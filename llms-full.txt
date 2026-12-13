@@ -106,7 +106,7 @@ Figures from [`docs/EVIDENCE.md`](docs/EVIDENCE.md); each case was run once.
 
 ## Gallery
 
-Click a preview for the MP4. All clips on one page: [`gallery/index.html`](gallery/index.html).
+Click a preview for the MP4, or a name for its recipe and script. All clips on one page: [`gallery/index.html`](gallery/index.html).
 
 <p align="center">
 <a href="media/cast-lineup.mp4"><img src="media/cast-lineup.webp" alt="Six people in a line-up" width="32%"></a>
@@ -133,23 +133,32 @@ Click a preview for the MP4. All clips on one page: [`gallery/index.html`](galle
 
 Seventeen five-second clips, each with a short recipe and the complete script that made it: watch one, copy it, change a skin or a number, and check it. Click a preview for the MP4.
 
-<p align="center">
-<a href="media/cases/stroll.mp4"><img src="media/cases/stroll.webp" alt="A relaxed stroll" width="32%"></a>
-<a href="media/cases/hurry.mp4"><img src="media/cases/hurry.webp" alt="Hurrying, late" width="32%"></a>
-<a href="media/cases/count.mp4"><img src="media/cases/count.webp" alt="Counting one, two, three" width="32%"></a>
-<a href="media/cases/calm.mp4"><img src="media/cases/calm.webp" alt="A calm explanation" width="32%"></a>
-<a href="media/cases/animal-dog-trot.mp4"><img src="media/cases/animal-dog-trot.webp" alt="A dog walks, trots and sits" width="32%"></a>
-<a href="media/cases/animal-cat-stretch.mp4"><img src="media/cases/animal-cat-stretch.webp" alt="A cat walks, stretches and sits" width="32%"></a>
-</p>
+**Walking**
 
-- **Relaxed stroll:** unhurried walking with loose arms that trail the shoulders.
-- **Hurrying, late:** quick, pumping steps with a forward lean and eyes on the goal.
-- **Counting:** each finger unfolds on a beat, with a small nod.
-- **Calm explanation:** slow beats on stressed words, a low cupped hand, and a listener who nods.
-- **Dog:** the walk speeds up into a trot with no stop, and the paws stay planted.
-- **Cat:** front paws reach forward, the chest drops and the rear stays high; then the tail curls round.
+<table>
+<tr><td align="center" width="25%"><a href="media/cases/stroll.mp4"><img src="media/cases/stroll.webp" alt="Relaxed stroll" width="100%"></a><br><a href="docs/cases/stroll.md"><b>Relaxed stroll</b></a></td><td align="center" width="25%"><a href="media/cases/hurry.mp4"><img src="media/cases/hurry.webp" alt="Hurrying, late" width="100%"></a><br><a href="docs/cases/hurry.md"><b>Hurrying, late</b></a></td><td align="center" width="25%"><a href="media/cases/trudge.mp4"><img src="media/cases/trudge.webp" alt="Tired trudge" width="100%"></a><br><a href="docs/cases/trudge.md"><b>Tired trudge</b></a></td><td align="center" width="25%"><a href="media/cases/carry.mp4"><img src="media/cases/carry.webp" alt="Carrying a heavy box" width="100%"></a><br><a href="docs/cases/carry.md"><b>Carrying a heavy box</b></a></td></tr>
+</table>
 
-All seventeen are on [`gallery/cases.html`](gallery/cases.html), with copy buttons for the script and for a ready prompt for your agent. The index with the notes, films and open faults is [`docs/cases/README.md`](docs/cases/README.md).
+**Hands**
+
+<table>
+<tr><td align="center" width="25%"><a href="media/cases/count.mp4"><img src="media/cases/count.webp" alt="Counting one, two, three" width="100%"></a><br><a href="docs/cases/count.md"><b>Counting one, two, three</b></a></td><td align="center" width="25%"><a href="media/cases/pinch.mp4"><img src="media/cases/pinch.webp" alt="Pinch and examine" width="100%"></a><br><a href="docs/cases/pinch.md"><b>Pinch and examine</b></a></td><td align="center" width="25%"><a href="media/cases/point-beckon.mp4"><img src="media/cases/point-beckon.webp" alt="Point, then beckon" width="100%"></a><br><a href="docs/cases/point-beckon.md"><b>Point, then beckon</b></a></td><td align="center" width="25%"><a href="media/cases/explain.mp4"><img src="media/cases/explain.webp" alt="Explaining with both hands" width="100%"></a><br><a href="docs/cases/explain.md"><b>Explaining with both hands</b></a></td></tr>
+</table>
+
+**Talking**
+
+<table>
+<tr><td align="center" width="25%"><a href="media/cases/calm.mp4"><img src="media/cases/calm.webp" alt="Calm explanation" width="100%"></a><br><a href="docs/cases/calm.md"><b>Calm explanation</b></a></td><td align="center" width="25%"><a href="media/cases/excited.mp4"><img src="media/cases/excited.webp" alt="Excited announcement" width="100%"></a><br><a href="docs/cases/excited.md"><b>Excited announcement</b></a></td><td align="center" width="25%"><a href="media/cases/whisper.mp4"><img src="media/cases/whisper.webp" alt="Whisper" width="100%"></a><br><a href="docs/cases/whisper.md"><b>Whisper</b></a></td><td align="center" width="25%"><a href="media/cases/disagree.mp4"><img src="media/cases/disagree.webp" alt="Disagreeing" width="100%"></a><br><a href="docs/cases/disagree.md"><b>Disagreeing</b></a></td></tr>
+</table>
+
+**Animals**
+
+<table>
+<tr><td align="center" width="25%"><a href="media/cases/animal-dog-trot.mp4"><img src="media/cases/animal-dog-trot.webp" alt="Dog: walk, trot, sit" width="100%"></a><br><a href="docs/cases/animal-dog-trot.md"><b>Dog: walk, trot, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-dog-bark.mp4"><img src="media/cases/animal-dog-bark.webp" alt="Dog: sniff, bark, lie down" width="100%"></a><br><a href="docs/cases/animal-dog-bark.md"><b>Dog: sniff, bark, lie down</b></a></td><td align="center" width="25%"><a href="media/cases/animal-cat-stretch.mp4"><img src="media/cases/animal-cat-stretch.webp" alt="Cat: walk, stretch, sit" width="100%"></a><br><a href="docs/cases/animal-cat-stretch.md"><b>Cat: walk, stretch, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-bird-hop.mp4"><img src="media/cases/animal-bird-hop.webp" alt="Bird: hop, peck, flutter" width="100%"></a><br><a href="docs/cases/animal-bird-hop.md"><b>Bird: hop, peck, flutter</b></a></td></tr>
+<tr><td align="center" width="25%"><a href="media/cases/animal-dog-child.mp4"><img src="media/cases/animal-dog-child.webp" alt="A dog and a child" width="100%"></a><br><a href="docs/cases/animal-dog-child.md"><b>A dog and a child</b></a></td></tr>
+</table>
+
+All seventeen are also on [`gallery/cases.html`](gallery/cases.html), with copy buttons for the script and for a ready prompt for your agent. The index with the notes, films and open faults is [`docs/cases/README.md`](docs/cases/README.md).
 
 What the library added, with the exact call:
 
