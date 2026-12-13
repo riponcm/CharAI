@@ -1,0 +1,8 @@
+film "Dog: walk, trot, sit" 5s
+stage width=1280 ground=560 scale=68
+puppet Rex = dog at 40
+
+0.0  cam: cut(to=600, zoom=1.35)
+0.0  Rex: walk(to=330)
++0   Rex: trot(to=930)
++0   Rex: sit(wag=1)

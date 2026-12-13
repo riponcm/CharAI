@@ -109,7 +109,7 @@ const PROP_PAIR = ['heel', 'toe', 'farShoulder'];
 const PROP_ALL = PROP_NUM.concat(PROP_PAIR, ['footGround', 'radius']);
 const RADIUS = ['hip', 'knee', 'shoulder', 'elbow', 'wrist', 'neck', 'hem'];
 const LAYERS = ['back', 'arm.far', 'leg.far', 'pelvis', 'leg.near', 'neck', 'torso', 'head', 'arm.near', 'front'];
-const SWAPS = { hand: ['relaxed', 'fist', 'open', 'point', 'grip', 'thumb'], eye: ['open', 'wide', 'narrow', 'closed', 'happy', 'sad'], brow: ['neutral', 'up', 'down', 'worried'], mouth: ['neutral', 'smile', 'open', 'o', 'worried', 'grit', 'sad', 'closed', 'rest', 'mbp', 'ah', 'ee', 'oh', 'oo', 'fv', 'l', 'wq'] };
+const SWAPS = { hand: ['relaxed', 'fist', 'open', 'point', 'grip', 'thumb', 'pinch', 'flat', 'cup', 'curl', 'count1', 'count2', 'count3', 'count4', 'count5'], eye: ['open', 'wide', 'narrow', 'closed', 'happy', 'sad'], brow: ['neutral', 'up', 'down', 'worried'], mouth: ['neutral', 'smile', 'open', 'o', 'worried', 'grit', 'sad', 'closed', 'rest', 'mbp', 'ah', 'ee', 'oh', 'oo', 'fv', 'l', 'wq'] };
 const ENTRY_KEYS = {
   path: ['d', 'fill', 'stroke', 'w', 'opacity', 'look', 'upright'], swap: ['swap'],
   tube: ['tube', 'from', 'to', 'flat', 'inset', 'fill'], cap: ['cap', 'from', 'to', 'inset', 'fill', 'mid'],

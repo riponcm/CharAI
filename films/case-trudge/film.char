@@ -1,0 +1,7 @@
+film "End of the day" 5s
+stage width=2900 ground=600 scale=60
+actor Gramps = skin gramps at 830
+actor Baker = skin baker at 500
+0 Gramps: walk(to=2000, gait=trudge), face(tired)
+0 Baker: walk(to=1800, gait=trudge), face(tired)
+0 cam: frame(on=Gramps+Baker, top=head, bottom=feet, over=0)

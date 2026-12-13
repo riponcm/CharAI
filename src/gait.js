@@ -30,7 +30,10 @@
   //   elbowBend: base elbow flexion, radians
   //   kneeLift : how high the swing knee drives in front (0..1.5)
   //   heelKick : how high the heel kicks up behind (0..1.5)
-  const base = { toeUp: 0.25, toeOff: 0.6, crouch: 0, reach: 0.96, armBias: 0, stanceShift: 0, lowAt: 0.2, mouth: 'open', heelFrac: 0.22, flatFrac: 0.5 };
+  // character parameters (docs/ACTIONS.md "Gait"): twist (chest counter-rotation scale), armLag (arm swing delay,
+  // cycles), headStab (0..1 head held level against the bob), dip (stance knee give after heel strike, leg
+  // lengths), clear (swing foot clearance scale; low = shuffle), drop (pelvis rock scale)
+  const base = { twist: 1, armLag: 0.04, headStab: 0, dip: 0, clear: 1, drop: 1, toeUp: 0.25, toeOff: 0.6, crouch: 0, reach: 0.96, armBias: 0, stanceShift: 0, lowAt: 0.2, mouth: 'open', heelFrac: 0.22, flatFrac: 0.5 };
   const presets = {
     walk: Object.assign({}, base, { speed: 1, stride: 1.5, cadence: 0.9, duty: 0.6, bounce: 0.045, lean: 0.06, armSwing: 0.5, elbowBend: 0.3, kneeLift: 0.3, heelKick: 0.25,
       toeUp: 0.38, toeOff: 0.55, reach: 0.975, stanceShift: 0.04, lowAt: 0.1, mouth: 'smile', heelFrac: 0.25, flatFrac: 0.55 }),
@@ -122,7 +125,7 @@
     const kick = bump(u, ck, 3.2), drive = bump(u, cd, 4);
     let x = herm(A0[0], A1[0], -S * w * 0.55, -S * w * 0.3, u) - p.heelKick * 0.42 * L * kick;
     let y = A0[1] + (A1[1] - A0[1]) * smooth(u) + p.heelKick * 0.62 * L * kick + p.kneeLift * 0.2 * L * drive
-      + 0.06 * L * Math.sin(Math.PI * u);
+      + 0.06 * L * p.clear * Math.sin(Math.PI * u);
     const hipY = rootYAt(s);
     // keep the swing ankle inside reach: soft radial clamp, identity below k0
     const R0 = (p.reach + 0.008) * L, R1 = 0.985 * L;
@@ -141,7 +144,7 @@
   }
 
   function armAt(p, ph) {
-    const f = -Math.cos(TAU * (ph - 0.04));          // -1 = arm fully back, +1 = fully forward
+    const f = -Math.cos(TAU * (ph - p.armLag));          // -1 = arm fully back, +1 = fully forward
     const amp = 1.1 * p.armSwing;
     return {
       shoulder: p.armBias + amp * f,
@@ -157,7 +160,9 @@
     const ph = frac(phase);
     const S = p.stride * k.L * Math.sqrt(p.speed);
     const baseH = pelvisBase(p, k, S);
-    const rootYAt = q => baseH + p.bounce * bounceNorm(p, q);
+    // dip: the stance knee gives just after each heel strike (weight acceptance), two per cycle
+    const dipAt = q => p.dip ? p.dip * k.L * (bump(frac(2 * q), 0.16, 5) ) : 0;
+    const rootYAt = q => baseH + p.bounce * bounceNorm(p, q) - dipAt(q);
     const rootY = rootYAt(ph);
     const rootX = ph * S;
     const legs = {};
@@ -168,18 +173,20 @@
     }
     const bn = bounceNorm(p, ph);
     const leanOsc = -0.05 * bn * Math.min(1.5, p.bounce / 0.06);       // a touch more lean when low
-    const fNear = -Math.cos(TAU * (ph - 0.04));
+    const fNear = -Math.cos(TAU * (ph - p.armLag));
+    const dipN = p.dip ? (bump(frac(2 * ph), 0.16, 5) - 0.3) * p.dip * 2 : 0;   // head and chest take the knee give
     const gs = S * p.cadence * Math.sqrt(p.speed);                  // ground speed, head heights / s
     const trail = 0.05 + 0.05 * gs;
     const rate = p.cadence * Math.sqrt(p.speed);
     const hairAmp = Math.min(0.6, 1.6 * p.bounce * 4 * rate * rate);   // follows vertical acceleration
     return {
       root: [rootX, rootY],
-      pelvisTilt: 0.04 * bn,
-      spineLean: p.lean + leanOsc,
-      chestTwist: 0.14 * p.armSwing * fNear,
+      pelvisTilt: 0.04 * bn * p.drop,
+      spineLean: p.lean + leanOsc + 0.6 * dipN,
+      chestTwist: 0.14 * p.armSwing * fNear * p.twist,
       neck: -0.2 * p.lean,
-      headTilt: 0.12 - 0.2 * p.lean - leanOsc * 0.9,
+      // head: rides the bob, or (headStab) is held level against the lean and the knee give
+      headTilt: 0.12 - 0.2 * p.lean - (leanOsc + 0.6 * dipN) * (0.9 + 0.1 * p.headStab) - p.headStab * 0.5 * bn * Math.min(1, p.bounce / 0.05) * 0.06,
       legs,
       arms: { near: armAt(p, ph), far: armAt(p, ph + 0.5) },
       face: { blink: 0, mouth: p.mouth, eye: [0.3, 0], brow: p.lean > 0.3 ? -0.5 : 0.2 },

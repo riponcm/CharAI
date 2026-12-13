@@ -1,0 +1,11 @@
+film "A heavy box" 5s
+stage width=2900 ground=600 scale=60
+prop box as boxA
+prop box as boxB
+actor Gramps = skin gramps at 830
+actor Kai = skin kai at 500
+0 Gramps: hold(prop=boxA, how=front, weight=1, quick=1), face(determined)
+0 Kai: hold(prop=boxB, how=front, weight=1, quick=1), face(determined)
+0 cam: frame(on=Gramps+Kai, top=head, bottom=feet, over=0)
+0.4 Gramps: walk(to=2000, gait=carry)
+0.4 Kai: walk(to=1800, gait=carry)

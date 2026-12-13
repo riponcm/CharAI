@@ -1,0 +1,14 @@
+film "Disagreeing" 5s
+stage width=1280 ground=600 scale=60
+actor Gramps = skin gramps at 560
+actor Baker = skin baker at 730 facing left
+0 cam: frame(on=Baker, top=head, bottom=waist, x=0.68, pad=0.2, over=0)
+0 Gramps: idle(), look(at=Baker), face(happy, strength=0.5)
+0 Baker: idle(), look(at=Gramps), face(neutral)
+0.15 Gramps: say("A little more salt?", for=1.1)
+1.0 Baker: face(angry, strength=0.7)
+1.05 Baker: shakehead()
+1.4 Baker: say("No. Not in MY bread.", for=1.7, style=firm)
+2.3 Baker: dismiss()
+3.0 Gramps: face(sad, strength=0.6)
+3.8 Gramps: look(at=down)

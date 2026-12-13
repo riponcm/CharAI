@@ -163,5 +163,17 @@
         { t: 1.18, armN: [124, 52, 16], armF: [148, 22, -26], h: 0.02, lean: -9, head: -12 },
         { t: 1.5, armN: [136, 40, 0], armF: [128, 44, 0], h: 0, lean: -5, head: -6 },
       ] },
+    // ---- walk characters: walk(to, gait=stroll). Not clips: a few numbers over the walk (docs/ACTIONS.md "Gait").
+    // Multipliers (1 = the body's own walk): stride, cadence, swing (arm swing), bounce, heel (heel-strike
+    // toe-up), toe (toe-off push), lift (knee lift and foot clearance), kick (heel kick), twist (shoulders
+    // counter to the hips). Added: elbow, lean, neck, head (degrees), duty (stance share), dip (knee give
+    // after heel strike, leg lengths), crouch (leg lengths), lag (arm swing delay, cycles), stab (0..1 head
+    // held level), clear (swing foot clearance multiplier).
+    gaits: {
+      stroll: { stride: 0.92, cadence: 0.84, swing: 1.25, elbow: -6, bounce: 1.25, heel: 1.15, toe: 1.0, lift: 1.0, kick: 0.9, twist: 2.2, lean: -3, head: -3, lag: 0.1, stab: 0.3, dip: 0.012, duty: 0.02 },
+      hurry: { stride: 1.18, cadence: 1.32, swing: 1.1, elbow: 40, bounce: 0.85, heel: 1.35, toe: 1.0, lift: 1.35, kick: 1.2, twist: 2.6, lean: 7, neck: 10, head: -4, lag: 0.02, stab: 0.8, dip: 0.01, duty: -0.05 },
+      trudge: { stride: 0.68, cadence: 0.7, swing: 0.4, elbow: -12, bounce: 0.55, heel: 0.3, toe: 0.7, lift: 0.6, kick: 0.35, clear: 0.5, twist: 0.7, lean: 4, neck: 6, head: 8, lag: 0.14, stab: 0, dip: 0.03, duty: 0.06 },
+      carry: { stride: 0.66, cadence: 0.8, swing: 0, bounce: 0.5, heel: 0.6, toe: 0.7, lift: 0.8, kick: 0.5, twist: 0.4, lean: -8, neck: 6, head: 2, stab: 0.9, dip: 0.045, duty: 0.08, crouch: 0.05 },
+    },
   };
 });

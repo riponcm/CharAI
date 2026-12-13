@@ -707,6 +707,72 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     return parts;
   }
   const oval = (x, y, rx, ry) => `M${fx(x - rx)} ${fx(y)}A${fx(rx)} ${fx(ry)} 0 1 0 ${fx(x + rx)} ${fx(y)}A${fx(rx)} ${fx(ry)} 0 1 0 ${fx(x - rx)} ${fx(y)}Z`;
+  // ---------- articulated hands (docs/RIG.md "Hands") ----------
+  // A hand pose is 14 numbers: [thumb spread, thumb curl 1, 2, index 1, 2, middle 1, 2, ring 1, 2,
+  // pinky 1, 2, fan, pinch, palm up]. Curls are radians (0 straight .. 1.75 folded), bending toward
+  // the palm (-y of the hand frame); fan spreads the fingers; pinch 1 puts the thumb tip on the index
+  // tip; palm up 1 mirrors the hand (the palm faces +y: up when the arm is forward). Poses blend.
+  const FC = 1.55, FT = 1.75;   // a folded finger
+  const HANDPOSES = {
+    relaxed: [0.45, 0.2, 0.15, 0.3, 0.3, 0.38, 0.36, 0.45, 0.42, 0.52, 0.48, 0.05, 0, 0],
+    open: [0.85, 0, 0, 0, 0, 0, 0, 0, 0, 0.03, 0.03, 0.13, 0, 0],
+    flat: [0.2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    cup: [0.7, 0.15, 0.1, 0.25, 0.2, 0.3, 0.25, 0.35, 0.3, 0.42, 0.35, 0.09, 0, 1],
+    curl: [0.5, 0.3, 0.3, 1.15, 1.3, 1.2, 1.3, 1.25, 1.3, 1.3, 1.3, 0.03, 0, 1],
+    fist: [0.15, 0.7, 0.9, FC, FT, FC, FT, FC, FT, FC, FT, 0.02, 0, 0],
+    grip: [0.5, 0.45, 0.45, 1.0, 1.05, 1.05, 1.05, 1.1, 1.05, 1.15, 1.05, 0.03, 0, 0],
+    point: [0.25, 0.6, 0.7, 0, 0.02, FC, FT, FC, FT, FC, FT, 0, 0, 0],
+    pinch: [0.6, 0.2, 0.2, 0.75, 0.7, 1.0, 0.9, 1.15, 0.95, 1.25, 1.0, 0.06, 1, 0],
+    thumb: [1.45, 0, 0.05, FC, FT, FC, FT, FC, FT, FC, FT, 0.02, 0, 0],
+    count1: [0.2, 0.75, 0.8, 0, 0, FC, FT, FC, FT, FC, FT, 0.17, 0, 0],
+    count2: [0.2, 0.75, 0.8, 0, 0, 0, 0, FC, FT, FC, FT, 0.27, 0, 0],
+    count3: [0.2, 0.75, 0.8, 0, 0, 0, 0, 0, 0, FC, FT, 0.27, 0, 0],
+    count4: [0.2, 0.75, 0.8, 0, 0, 0, 0, 0, 0, 0, 0, 0.27, 0, 0],
+    count5: [1.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.17, 0, 0],
+  };
+  // a drawn hand (swaps.hand) lacking a pose shows the nearest one it has
+  const HANDFB = { pinch: ['grip', 'point', 'fist'], count1: ['point'], count2: ['open', 'point'], count3: ['open'], count4: ['open'], count5: ['open'],
+    flat: ['open'], cup: ['open'], curl: ['grip', 'fist'], grip: ['fist'], thumb: ['fist'], point: ['open'] };
+  const handVec = name => (HANDPOSES[name] || HANDPOSES[HANDFB[name] && HANDFB[name][0]] || HANDPOSES.relaxed).slice();
+  // the drawing of a hand pose v in the hand frame (origin wrist, x along the fingers), hand length h
+  function fingerHand(v, h) {
+    const sup = clamp(v[13] || 0, 0, 1), fy = 1 - 2 * sup, fan = v[11] || 0;
+    const Q = p => [p[0] * h, p[1] * h * fy];
+    const FING = [   // base, segment lengths, radius; pinky first (drawn under)
+      { b: [0.46, -0.11], l: [0.19, 0.16], r: 0.062, c: 9, f: -1.5 },
+      { b: [0.5, -0.04], l: [0.24, 0.2], r: 0.07, c: 7, f: -0.5 },
+      { b: [0.52, 0.03], l: [0.26, 0.22], r: 0.072, c: 5, f: 0.5 },
+      { b: [0.5, 0.1], l: [0.24, 0.2], r: 0.07, c: 3, f: 1.5 },
+    ];
+    const out = [], tips = [];
+    for (const F of FING) {
+      const a1 = fan * F.f - v[F.c], a2 = a1 - v[F.c + 1];
+      const m = add(F.b, mul(dir(a1), F.l[0])), t = add(m, mul(dir(a2), F.l[1]));
+      tips.push(t);
+      const C = [F.b, m, t].map(Q), R = [F.r, F.r * 0.92, F.r * 0.8].map(r => r * h);
+      out.push({ d: tubeD(C, R, false, false), fill: 'skin' });
+      // a shaded strip on the palm side of each finger keeps neighbours apart
+      const sh = [F.b, m, t].map((p, i) => add(p, mul(dir((i ? (i === 1 ? (a1 + a2) / 2 : a2) : a1) - Math.PI / 2), F.r * 0.55)));
+      out.push({ d: tubeD(sh.map(Q), R.map(r => r * 0.45), false, false), fill: 'skinShade' });
+    }
+    // palm (drawn over the finger roots), knuckle line shading
+    out.splice(6, 0, { d: blobD([[0, -0.17], [0.2, -0.2], [0.44, -0.18], [0.56, -0.1], [0.58, 0.04], [0.54, 0.14], [0.32, 0.19], [0.06, 0.17]].map(Q), 0.9), fill: 'skin' },
+      { d: blobD([[0.02, -0.15], [0.25, -0.19], [0.46, -0.16], [0.4, -0.1], [0.2, -0.11]].map(Q), 0.9), fill: 'skinShade' });
+    // thumb: two segments from the base of the palm on the +y side; pinch bends it onto the index tip
+    const tb = [0.1, 0.13], T1 = 0.3, T2 = 0.24;
+    let a1 = v[0] - v[1], a2 = a1 - v[2];
+    const pin = clamp(v[12] || 0, 0, 1);
+    if (pin > 0) {
+      const tg = add(tips[3], [0.02, 0.03]), r = ik2(tb, tg, T1, T2, -1, 1.15);
+      const b1 = Math.atan2(r.mid[1] - tb[1], r.mid[0] - tb[0]), b2 = Math.atan2(r.end[1] - r.mid[1], r.end[0] - r.mid[0]);
+      a1 += wrapA(b1 - a1) * pin; a2 += wrapA(b2 - a2) * pin;
+    }
+    const tm = add(tb, mul(dir(a1), T1)), tt = add(tm, mul(dir(a2), T2));
+    out.push({ d: tubeD([tb, tm, tt].map(Q), [0.09 * h, 0.075 * h, 0.064 * h], false, false), fill: 'skin' });
+    return out;
+  }
+  const wrapA = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+
   function bodySwaps(b, pr) {
     const W = b.headWidth, EX = 0.3 * W, EY = 0.55, MX = 0.38 * W, MY = 0.24, h = pr.hand, s = h / 0.23;
     const S = q => q.map(p => [p[0] * s, p[1] * s * 0.82]);
@@ -1027,8 +1093,10 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       items.sort((p, q) => z(p[0]) - z(q[0]));
       for (const [b, F] of items) {
         if (b === 'hand') {
+          const fg = pose.fingers && pose.fingers[side];
           if (parts.hand) emit(layer, parts.hand, F, far);
-          else emit(layer, pick(swaps.hand, hs || 'relaxed', ['relaxed']), F, far);
+          else if (fg && ch.body && !(skin.swaps && skin.swaps.hand)) emit(layer, fingerHand(fg, pr.hand), F, far);   // generated hand: articulated fingers
+          else emit(layer, pick(swaps.hand, hs || 'relaxed', (HANDFB[hs] || []).concat(['relaxed'])), F, far);
         } else emit(layer, parts[b], F, far);
       }
       // a held object (holdNear / holdFar): drawn over the hand in the hand frame, or with
@@ -1211,7 +1279,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     return wrap(out, opts);
   }
 
-  return { defaultCharacter, solve, render, ik2, bendAt, footGeometry, footPoints, shade,
+  return { HANDPOSES, handVec, fingerHand, defaultCharacter, solve, render, ik2, bendAt, footGeometry, footPoints, shade,
     headTopOf, bboxOf, skinCharacter, heightOf, chainBase, chainPoints, LAYERS, tubeD, spineWarp, parsePath };
 });
 
@@ -1251,7 +1319,10 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
   //   elbowBend: base elbow flexion, radians
   //   kneeLift : how high the swing knee drives in front (0..1.5)
   //   heelKick : how high the heel kicks up behind (0..1.5)
-  const base = { toeUp: 0.25, toeOff: 0.6, crouch: 0, reach: 0.96, armBias: 0, stanceShift: 0, lowAt: 0.2, mouth: 'open', heelFrac: 0.22, flatFrac: 0.5 };
+  // character parameters (docs/ACTIONS.md "Gait"): twist (chest counter-rotation scale), armLag (arm swing delay,
+  // cycles), headStab (0..1 head held level against the bob), dip (stance knee give after heel strike, leg
+  // lengths), clear (swing foot clearance scale; low = shuffle), drop (pelvis rock scale)
+  const base = { twist: 1, armLag: 0.04, headStab: 0, dip: 0, clear: 1, drop: 1, toeUp: 0.25, toeOff: 0.6, crouch: 0, reach: 0.96, armBias: 0, stanceShift: 0, lowAt: 0.2, mouth: 'open', heelFrac: 0.22, flatFrac: 0.5 };
   const presets = {
     walk: Object.assign({}, base, { speed: 1, stride: 1.5, cadence: 0.9, duty: 0.6, bounce: 0.045, lean: 0.06, armSwing: 0.5, elbowBend: 0.3, kneeLift: 0.3, heelKick: 0.25,
       toeUp: 0.38, toeOff: 0.55, reach: 0.975, stanceShift: 0.04, lowAt: 0.1, mouth: 'smile', heelFrac: 0.25, flatFrac: 0.55 }),
@@ -1343,7 +1414,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     const kick = bump(u, ck, 3.2), drive = bump(u, cd, 4);
     let x = herm(A0[0], A1[0], -S * w * 0.55, -S * w * 0.3, u) - p.heelKick * 0.42 * L * kick;
     let y = A0[1] + (A1[1] - A0[1]) * smooth(u) + p.heelKick * 0.62 * L * kick + p.kneeLift * 0.2 * L * drive
-      + 0.06 * L * Math.sin(Math.PI * u);
+      + 0.06 * L * p.clear * Math.sin(Math.PI * u);
     const hipY = rootYAt(s);
     // keep the swing ankle inside reach: soft radial clamp, identity below k0
     const R0 = (p.reach + 0.008) * L, R1 = 0.985 * L;
@@ -1362,7 +1433,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
   }
 
   function armAt(p, ph) {
-    const f = -Math.cos(TAU * (ph - 0.04));          // -1 = arm fully back, +1 = fully forward
+    const f = -Math.cos(TAU * (ph - p.armLag));          // -1 = arm fully back, +1 = fully forward
     const amp = 1.1 * p.armSwing;
     return {
       shoulder: p.armBias + amp * f,
@@ -1378,7 +1449,9 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     const ph = frac(phase);
     const S = p.stride * k.L * Math.sqrt(p.speed);
     const baseH = pelvisBase(p, k, S);
-    const rootYAt = q => baseH + p.bounce * bounceNorm(p, q);
+    // dip: the stance knee gives just after each heel strike (weight acceptance), two per cycle
+    const dipAt = q => p.dip ? p.dip * k.L * (bump(frac(2 * q), 0.16, 5) ) : 0;
+    const rootYAt = q => baseH + p.bounce * bounceNorm(p, q) - dipAt(q);
     const rootY = rootYAt(ph);
     const rootX = ph * S;
     const legs = {};
@@ -1389,18 +1462,20 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     }
     const bn = bounceNorm(p, ph);
     const leanOsc = -0.05 * bn * Math.min(1.5, p.bounce / 0.06);       // a touch more lean when low
-    const fNear = -Math.cos(TAU * (ph - 0.04));
+    const fNear = -Math.cos(TAU * (ph - p.armLag));
+    const dipN = p.dip ? (bump(frac(2 * ph), 0.16, 5) - 0.3) * p.dip * 2 : 0;   // head and chest take the knee give
     const gs = S * p.cadence * Math.sqrt(p.speed);                  // ground speed, head heights / s
     const trail = 0.05 + 0.05 * gs;
     const rate = p.cadence * Math.sqrt(p.speed);
     const hairAmp = Math.min(0.6, 1.6 * p.bounce * 4 * rate * rate);   // follows vertical acceleration
     return {
       root: [rootX, rootY],
-      pelvisTilt: 0.04 * bn,
-      spineLean: p.lean + leanOsc,
-      chestTwist: 0.14 * p.armSwing * fNear,
+      pelvisTilt: 0.04 * bn * p.drop,
+      spineLean: p.lean + leanOsc + 0.6 * dipN,
+      chestTwist: 0.14 * p.armSwing * fNear * p.twist,
       neck: -0.2 * p.lean,
-      headTilt: 0.12 - 0.2 * p.lean - leanOsc * 0.9,
+      // head: rides the bob, or (headStab) is held level against the lean and the knee give
+      headTilt: 0.12 - 0.2 * p.lean - (leanOsc + 0.6 * dipN) * (0.9 + 0.1 * p.headStab) - p.headStab * 0.5 * bn * Math.min(1, p.bounce / 0.05) * 0.06,
       legs,
       arms: { near: armAt(p, ph), far: armAt(p, ph + 0.5) },
       face: { blink: 0, mouth: p.mouth, eye: [0.3, 0], brow: p.lean > 0.3 ? -0.5 : 0.2 },
@@ -1475,13 +1550,13 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
 
   const actions = {
     // ------------------------------------------------------------------ moves (code in perform.js)
-    walk: { channel: 'body', moves: true, args: { to: null, speed: 1, steps: 0 }, doc: 'walk to x or an anchor; speed 0.5..2; steps = exact number of steps (0 = automatic)',
+    walk: { channel: 'body', moves: true, args: { to: null, speed: 1, steps: 0, gait: '', stride: 0, cadence: 0, swing: 0, bounce: 0, lean: 0 }, doc: 'walk to x or an anchor; speed 0.5..2; steps = exact number of steps (0 = automatic); gait = stroll|hurry|trudge|carry; stride, cadence, swing, bounce = multipliers, lean = degrees',
       gait: 'walk', params: { cadence: 1.02 }, blendIn: 0.3, accel: 0.32, settle: 0.36, startLean: -3, stopLean: 5 },
     run: { channel: 'body', moves: true, args: { to: null, speed: 1, steps: 0, end: 'stop' }, doc: 'run to x or an anchor; steps = exact number of steps (0 = automatic); end = stop | skid (arrive at full speed and skid to a stop at the target)',
       gait: 'run', start: 'runStart', cycle: 'runCycle', params: { stride: 3.0, cadence: 1.43, duty: 0.26 }, blendIn: 0.26, accel: 0.42, settle: 0.5, startLean: -7, stopLean: 12, startDip: 0.05 },
     sneak: { channel: 'body', moves: true, args: { to: null, speed: 1 }, doc: 'tiptoe, crouched, to x or an anchor',
       gait: 'sneak', blendIn: 0.45, accel: 0.45, settle: 0.5, startLean: 4, stopLean: 3 },
-    enter: { channel: 'body', moves: true, args: { from: 'left', speed: 1 }, doc: 'walk in from off screen (left|right) to her place',
+    enter: { channel: 'body', moves: true, args: { from: 'left', speed: 1, gait: '', stride: 0, cadence: 0, swing: 0, bounce: 0, lean: 0 }, doc: 'walk in from off screen (left|right) to her place',
       gait: 'walk', params: { cadence: 1.02 }, blendIn: 0.0, accel: 0.25, settle: 0.42, startLean: 0, stopLean: 5 },
     turn: { channel: 'body', args: {}, doc: 'turn round to face the other way', dur: 0.34, clip: 'turn' },
     // ---- clip actions (data in clips.js) ----
@@ -1594,11 +1669,12 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         { dur: 0.22, ease: 'back', armN: [108, 14, 20], armF: [140, 40, 10], h: 0.02, lean: -9, head: -10, stretch: 1.1 },
         { dur: 0.85, ease: 'linear', wiggle: [{ arm: 'N', j: 0, amp: 9, hz: 2.2 }, { arm: 'F', j: 0, amp: 9, hz: 2.2, ph: 0.5 }], bob: [0.03, 2.2] },
       ] },
-    hold: { channel: 'arms', args: { prop: null, how: 'front', weight: 0, quick: 0 }, doc: 'take and keep holding a prop: how=up|front|side', hold: Infinity, release: 0.4,
+    hold: { channel: 'arms', args: { prop: null, how: 'front', weight: 0, quick: 0 }, doc: 'take and keep holding a prop: how=up|front|side|pinch', hold: Infinity, release: 0.4,
       variants: {
         front: [{ dur: 0.32, ease: 'inOut', armN: [42, 92, -10], armF: [48, 88, -10], hands: ['grip', 'grip'] }],
         up: [{ dur: 0.18, ease: 'out', armN: [60, 60, 0], hands: ['grip', 'relaxed'] }, { dur: 0.3, ease: 'back', armN: [172, 10, 0], armF: [-10, 24, 0], lean: -4, head: -8 }],
         side: [{ dur: 0.3, ease: 'inOut', armN: [6, 14, -6], hands: ['grip', 'relaxed'] }],
+        pinch: [{ dur: 0.35, ease: 'inOut', armN: [58, 108, -15], hands: ['pinch', 'relaxed'] }],   // a small thing between thumb and index, up in front
       } },
     // ---- added for films/ep1 (Kai): clench, pet ----
     clench: { channel: 'arms', args: { for: 1.2 }, doc: 'clench a fist in front of the chest and hold it, trembling with resolve', hold: 'for', release: 0.45, mood: 'determined',
@@ -1688,7 +1764,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     // ------------------------------------------------------------------ face and eyes (perform.js)
     face: { channel: 'face', args: { mood: 'neutral', strength: 1 }, doc: 'mood = happy|scared|determined|surprised|sad|neutral|excited|angry|tired|proud|shy; strength 0..2 (brows, lids, smile blend over 0.35 s)' },
     // ---- speech (docs/SPEECH.md) ----
-    say: { channel: 'say', args: { text: '', for: 0, track: '', words: '', visemes: '', beats: 0 }, doc: 'speak a line: say("text", for=seconds); track="lines/x.json" (Rhubarb or [{t,v}]), words="0:Good 0.3:morning", beats=1 for hand beats' },
+    say: { channel: 'say', args: { text: '', for: 0, track: '', words: '', visemes: '', beats: 0, style: '' }, doc: 'speak a line: say("text", for=seconds); track="lines/x.json" (Rhubarb or [{t,v}]), words="0:Good 0.3:morning", beats=1 for hand beats; style = calm|excited|whisper|firm (the body talks too)' },
     look: { channel: 'look', args: { at: 'front' }, doc: 'look at a place or name, or up|down|front|back' },
     nod: { channel: 'look', args: {}, doc: 'nod twice' },
     // ---- the mood layer (docs/ACTIONS.md): colours every motion until the next mood line ----
@@ -1903,6 +1979,18 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         { t: 1.18, armN: [124, 52, 16], armF: [148, 22, -26], h: 0.02, lean: -9, head: -12 },
         { t: 1.5, armN: [136, 40, 0], armF: [128, 44, 0], h: 0, lean: -5, head: -6 },
       ] },
+    // ---- walk characters: walk(to, gait=stroll). Not clips: a few numbers over the walk (docs/ACTIONS.md "Gait").
+    // Multipliers (1 = the body's own walk): stride, cadence, swing (arm swing), bounce, heel (heel-strike
+    // toe-up), toe (toe-off push), lift (knee lift and foot clearance), kick (heel kick), twist (shoulders
+    // counter to the hips). Added: elbow, lean, neck, head (degrees), duty (stance share), dip (knee give
+    // after heel strike, leg lengths), crouch (leg lengths), lag (arm swing delay, cycles), stab (0..1 head
+    // held level), clear (swing foot clearance multiplier).
+    gaits: {
+      stroll: { stride: 0.92, cadence: 0.84, swing: 1.25, elbow: -6, bounce: 1.25, heel: 1.15, toe: 1.0, lift: 1.0, kick: 0.9, twist: 2.2, lean: -3, head: -3, lag: 0.1, stab: 0.3, dip: 0.012, duty: 0.02 },
+      hurry: { stride: 1.18, cadence: 1.32, swing: 1.1, elbow: 40, bounce: 0.85, heel: 1.35, toe: 1.0, lift: 1.35, kick: 1.2, twist: 2.6, lean: 7, neck: 10, head: -4, lag: 0.02, stab: 0.8, dip: 0.01, duty: -0.05 },
+      trudge: { stride: 0.68, cadence: 0.7, swing: 0.4, elbow: -12, bounce: 0.55, heel: 0.3, toe: 0.7, lift: 0.6, kick: 0.35, clear: 0.5, twist: 0.7, lean: 4, neck: 6, head: 8, lag: 0.14, stab: 0, dip: 0.03, duty: 0.06 },
+      carry: { stride: 0.66, cadence: 0.8, swing: 0, bounce: 0.5, heel: 0.6, toe: 0.7, lift: 0.8, kick: 0.5, twist: 0.4, lean: -8, neck: 6, head: 2, stab: 0.9, dip: 0.045, duty: 0.08, crouch: 0.05 },
+    },
   };
 });
 
@@ -2093,7 +2181,29 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     out.stress = st; out.emph = em;
     return out;
   }
-  return { VISEMES, SHAPE, cues, at, fromText, fromTrack, fromWords, estimate, wordUnits };
+  // co-speech timing (perform.js talk layer): phrases = speaking stretches split at rests of at least
+  // `gap` s; beats = stressed syllables at least `minGap` apart (emphasised ones and each phrase's
+  // first stress win), times from the start of the line
+  function phrases(cs, gap) {
+    gap = gap === undefined ? 0.18 : gap;   // a comma rests about 0.2 s
+    const out = [];
+    let cur = null;
+    for (let i = 0; i < cs.length; i++) {
+      const c = cs[i], n = cs[i + 1], end = n ? n.t : c.t;
+      if (c.v === 'rest' && (end - c.t >= gap || !n)) { if (cur) { out.push(cur); cur = null; } continue; }
+      if (!cur) cur = [c.t, end]; else cur[1] = end;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  function beatTimes(cs, minGap) {
+    const ph = phrases(cs), st = cs.filter(c => c.stress), out = [];
+    const firsts = new Set(ph.map(p => { const q = st.find(c => c.t >= p[0] - 1e-6); return q ? q.t : -1; }));
+    const ranked = st.map(c => ({ t: c.t, r: (c.emph ? 2 : 0) + (firsts.has(c.t) ? 1 : 0) + (c.k || 1) * 0.1 })).sort((a, b) => b.r - a.r || a.t - b.t);
+    for (const c of ranked) if (out.every(t => Math.abs(t - c.t) >= minGap)) out.push(c.t);
+    return out.sort((a, b) => a - b);
+  }
+  return { VISEMES, SHAPE, cues, at, fromText, fromTrack, fromWords, estimate, wordUnits, phrases, beatTimes };
 });
 
 }).call(G);
@@ -2367,7 +2477,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       }
       if (!ok) return;
       // enumerations and places
-      const enumOf = { name: Object.keys(CharPoses.moodMotion || {}), mood: Object.keys(MOODS), how: ['up', 'front', 'side'], hand: ['near', 'far', 'both'], from: ['left', 'right'], end: ['stop', 'skid'] };
+      const enumOf = { name: Object.keys(CharPoses.moodMotion || {}), mood: Object.keys(MOODS), how: ['up', 'front', 'side', 'pinch'], hand: ['near', 'far', 'both'], from: ['left', 'right'], end: ['stop', 'skid'] };
       for (const a of Object.keys(enumOf)) if (a in args && enumOf[a].indexOf(args[a]) < 0) {
         // a misspelt mood or face name is an error: the film would show the wrong feeling (or none)
         if (a === 'mood' || (a === 'name' && name === 'mood')) {
@@ -2828,6 +2938,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         if (body && k.footNear) c._fN = footSpec(k.footNear); if (body && k.footFar) c._fF = footSpec(k.footFar);
         if (k.hands) c.hands = typeof k.hands === 'string' ? k.hands : [k.hands.near || 'relaxed', k.hands.far || 'relaxed'];
         if (k.mouth !== undefined) c.mouth = k.mouth;
+        if (k.wristNear !== undefined) c._wN = +k.wristNear; if (k.wristFar !== undefined) c._wF = +k.wristFar;   // wrist flex (degrees) on a key that places that arm
         const norm = h => { const s = typeof h === 'string' ? { at: h } : Array.isArray(h) ? { at: h[0], dx: h[1], dy: h[2] } : Object.assign({}, h); if (def.wall !== undefined) s.wall = +def.wall;
           if (/^partner\./.test(s.at)) { s.who = (args && args.with) || ''; s.apart = args && isFinite(+args.apart) ? +args.apart : 1; s.size = sz; }
           return s; };
@@ -2897,6 +3008,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         c['_tg' + side] = c[hk];
         delete c[hk];
       }
+      for (const c of out) for (const [wk, ak] of [['_wN', 'armN'], ['_wF', 'armF']]) if (c[wk] !== undefined) { if (c[ak]) c[ak][2] = c[wk]; delete c[wk]; }
       // anticipation: a small counter-move before the first key; settle: a small overshoot after the last
       const NUM = ['lean', 'bend', 'twist', 'head', 'neck', 'tilt', 'x', 'h', 'armN', 'armF'];
       const an = def.anticipation === undefined ? 1 : +def.anticipation, se = def.settle === undefined ? 1 : +def.settle;
@@ -2991,7 +3103,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     // beat grid step (s) at a time, 0 = none (stage.js passes env.grid from the script's clock: tempo)
     const gridAt = t => { try { const g = env.grid ? +env.grid(t) : 0; return g > 0.05 ? g : 0; } catch (e) { return 0; } };
     const onGrid = (t, g) => g ? Math.ceil(t / g - 1e-6) * g : t;
-    function gaitSegs(spec, t, cur, targetX, speed, steps, endMode, prev) {
+    function gaitSegs(spec, t, cur, targetX, speed, steps, endMode, prev, wa) {
       const list = [];
       const dirn = Math.sign(targetX - cur.x) || cur.facing;
       if (Math.abs(targetX - cur.x) < 0.05 * L * k) return list;
@@ -3017,6 +3129,20 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       p.bounce *= (1 - 0.5 * (MO.weight - 0.3)) * (0.8 + 0.4 * MO.energy); p.armSwing *= 0.8 + 0.4 * MO.energy;
       p.cadence *= 0.92 + 0.16 * MO.energy;
       { const mv = moodVec(t); p.cadence *= 1 + mv.cadence; p.stride *= 1 + mv.stride; p.armSwing *= Math.max(0, 1 + mv.swing); p.bounce *= Math.max(0, 1 + mv.bounce); }
+      // walk character (gait=stroll|hurry|trudge|carry, clips.js gaits) and per-call numbers on top
+      const GS = Object.assign({}, (wa && (CharClips.gaits || {})[wa.gait]) || {});
+      if (wa) for (const f of ['stride', 'cadence', 'swing', 'bounce']) if (+wa[f] > 0) GS[f] = (GS[f] || 1) * +wa[f];
+      if (wa && +wa.lean) GS.lean = (GS.lean || 0) + +wa.lean;
+      if (Object.keys(GS).length) {
+        const m = (f, d) => GS[f] === undefined ? d : +GS[f];
+        p.stride *= m('stride', 1); p.cadence *= m('cadence', 1); p.armSwing *= m('swing', 1); p.bounce *= m('bounce', 1);
+        p.toeUp *= m('heel', 1); p.toeOff *= m('toe', 1); p.kneeLift *= m('lift', 1); p.heelKick *= m('kick', 1); p.twist *= m('twist', 1);
+        p.clear *= m('clear', 1) * Math.sqrt(m('lift', 1));
+        p.elbowBend += m('elbow', 0) * D2R; p.lean += m('lean', 0) * D2R; p.duty = clamp(p.duty + m('duty', 0), 0.5, 0.75);
+        p.dip += m('dip', 0); p.crouch += m('crouch', 0); p.headStab = clamp(m('stab', p.headStab), 0, 1);
+        if (GS.lag !== undefined) p.armLag = +GS.lag;
+        p._neck = m('neck', 0) * D2R; p._head = m('head', 0) * D2R;
+      }
       if (spec.gait === 'run') {
         p.stride *= Math.pow(vSpeed, 0.5); p.cadence *= Math.pow(vSpeed, 0.35);
         p.duty = clamp(p.duty - 0.06 * (vSpeed - 1), AGE === 4 ? 0.52 : 0.2, 0.6); p.lean += 0.07 * (vSpeed - 1);
@@ -3059,7 +3185,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         const g = CharGait.pose(params, ph, ch), X = offset + Math.floor(ph) * S;
         const St = cloneS(E.S);
         St.rx = X + g.root[0]; St.ry = g.root[1];
-        St.lean = g.spineLean; St.tilt = g.pelvisTilt; St.twist = g.chestTwist; St.neck = g.neck; St.head = g.headTilt;
+        St.lean = g.spineLean; St.tilt = g.pelvisTilt; St.twist = g.chestTwist; St.neck = g.neck + (params._neck || 0); St.head = g.headTilt + (params._head || 0);
         for (const s of SIDES) {
           St.feet[s] = { x: X + g.legs[s].foot[0], y: g.legs[s].foot[1], a: g.legs[s].footAngle };
           St.arms[s] = [g.arms[s].shoulder, g.arms[s].elbow, g.arms[s].wrist];
@@ -3235,12 +3361,12 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       const spec = ev.spec;
       let list = [];
       if (ev.name === 'walk' || ev.name === 'run' || ev.name === 'sneak') {
-        list = gaitSegs(spec, ev.t, cur, resolvePlace(ev.args.to, ev.t)[0], ev.args.speed, ev.args.steps, ev.args.end, prevSeg);
+        list = gaitSegs(spec, ev.t, cur, resolvePlace(ev.args.to, ev.t)[0], ev.args.speed, ev.args.steps, ev.args.end, prevSeg, ev.args);
       } else if (ev.name === 'enter') {
         const fx = offX(ev.args.from);
         const st = Object.assign({}, cur, { x: fx, facing: ev.args.from === 'right' ? -1 : 1 });
         st.S = resolveKey(STAND, cur.S, {});
-        list = gaitSegs(spec, ev.t, st, x0, ev.args.speed, ev.args.steps);
+        list = gaitSegs(spec, ev.t, st, x0, ev.args.speed, ev.args.steps, undefined, undefined, ev.args);
         if (!list.length) list = [{ t0: ev.t, end: ev.t, at: () => mkState(st.S, fx, st.facing) }];
       } else if (ev.name === 'jump') {
         const useClip = spec.clip && prepClip(spec.clip) && ev.args.pose !== 'leap' && !gridAt(ev.t);
@@ -3360,11 +3486,26 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     const faces = evs.filter(e => e.channel === 'face');
     // ---- speech: say(text, for, track, words, visemes, beats) -> mouth cues per line (src/speech.js) ----
     const says = [];
+    // co-speech styles (docs/SPEECH.md): amp = beat size, gap = least time between beats, rest = hand in
+    // gesture space [shoulder, elbow] rad, hand shape, both hands, nod, brow (+ lift, - knit), lid, open
+    // (mouth), lean (toward the listener, rad), breath, gaze (looks away while forming a phrase), shift
+    // (weight between phrases), rise (up on the beats), mouthHand (hand beside the mouth)
+    const TALK = {
+      plain: { amp: 0, turn: 0, gap: 0.6, nod: 0.1, brow: 0.35, lid: 1, open: 1, lean: 0, breath: 0.7, gaze: 0.6, shift: 0.6 },
+      beats: { amp: 0.7, turn: 0, gap: 0.5, rest: [0.34, 1.45], hand: 'open', nod: 0.1, brow: 0.45, lid: 1, open: 1, lean: 0.01, breath: 0.8, gaze: 0.6, shift: 0.7 },
+      calm: { amp: 0.55, gap: 0.55, rest: [0.1, 1.5], hand: 'cup', nod: 0.08, brow: 0.45, lid: 0.97, open: 0.95, lean: 0.015, breath: 1, gaze: 1, shift: 1 },
+      excited: { amp: 1.35, gap: 0.34, rest: [0.55, 1.9], hand: 'open', both: 1, nod: 0.13, brow: 1.3, lid: 1.14, open: 1.25, lean: -0.035, breath: 1.6, gaze: 0.25, shift: 1.4, rise: 0.022 },
+      whisper: { amp: 0, gap: 0.6, nod: 0.05, brow: 0.4, lid: 0.94, open: 0.45, lean: 0.15, neck: 0.12, breath: 0.6, gaze: 0, dart: 1, shift: 0.3, mouthHand: [1.4, 1.95] },
+      firm: { amp: 1.15, gap: 0.42, rest: [0.46, 1.5], hand: 'flat', chop: 1, nod: 0.15, brow: -0.7, lid: 0.86, open: 1.08, lean: 0.045, breath: 1.2, gaze: 0.2, shift: 0.6 },
+    };
     for (const e of evs.filter(q => q.channel === 'say')) {
       const a = e.args, nv = a.visemes ? String(a.visemes).split(/[\s,]+/).filter(Boolean).length : 0;
       const dur = +a.for > 0 ? +a.for : nv ? nv * 0.4 : (CharSpeech ? CharSpeech.estimate(a.text) : 1);
       const cs = CharSpeech ? CharSpeech.cues(a, dur, env.tracks || (typeof globalThis !== 'undefined' && globalThis.CharTracks) || {}) : [];
-      says.push({ t: e.t, dur, cues: cs, beats: +a.beats > 0 });
+      const sty = TALK[a.style] ? a.style : (+a.beats > 0 ? 'beats' : 'plain'), TS0 = TALK[sty];
+      const ph = CharSpeech && CharSpeech.phrases ? CharSpeech.phrases(cs).map(p => [e.t + p[0], e.t + p[1]]) : [[e.t, e.t + dur]];
+      const bt = TS0.amp > 0 && CharSpeech && CharSpeech.beatTimes ? CharSpeech.beatTimes(cs, TS0.gap).map(q => e.t + q) : [];
+      says.push({ t: e.t, dur, cues: cs, beats: +a.beats > 0, style: sty, T: TS0, ph: ph.length ? ph : [[e.t, e.t + dur]], bt });
       endOf[e.i] = e.t + dur;
     }
     for (let i = 0; i + 1 < says.length; i++) says[i].dur = Math.min(says[i].dur, says[i + 1].t - says[i].t);
@@ -3375,6 +3516,35 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       const r = CharSpeech.at(s.cues, t - s.t), fade = 1 - smooth((t - s.t - s.dur) / 0.15);
       r.open *= fade; r.beats = s.beats;
       return r;
+    }
+    // the talk layer at t: gesture-space envelope E, beat strokes (p < 0 = the down stroke landing on
+    // the stressed syllable, a small lift before it), breath before each phrase, weight shift, gaze away
+    function talkAt(t) {
+      let q = null;
+      for (const s of says) if (s.t - 0.6 <= t && t < s.t + s.dur + 0.9) q = s;
+      if (!q) return null;
+      const T = q.T, end = q.t + q.dur;
+      let E = T.amp > 0 || T.mouthHand ? smooth((t - (q.t - 0.32)) / 0.42) * (1 - smooth((t - end - 0.05) / 0.6)) : 0;
+      // between phrases with a long pause the hands sink half way (a whisper's hand stays at the mouth)
+      if (!T.mouthHand) for (let i = 0; i + 1 < q.ph.length; i++) { const g0 = q.ph[i][1], g1 = q.ph[i + 1][0]; if (g1 - g0 > 0.45 && t > g0 && t < g1) E *= 1 - 0.5 * Math.sin(Math.PI * (t - g0) / (g1 - g0)); }
+      const sw = T.chop ? 0.055 : 0.075;
+      let p = 0, pf = 0;
+      for (const b of q.bt) {
+        const d = t - b, df = d - 0.035;
+        if (d > -0.4 && d < 0.4) p += 0.45 * Math.exp(-Math.pow((d + 0.17) / 0.08, 2)) - Math.exp(-Math.pow((d - 0.01) / sw, 2)) + 0.18 * Math.exp(-Math.pow((d - 0.2) / 0.09, 2));
+        if (df > -0.4 && df < 0.4) pf += 0.45 * Math.exp(-Math.pow((df + 0.17) / 0.08, 2)) - Math.exp(-Math.pow((df - 0.01) / sw, 2)) + 0.18 * Math.exp(-Math.pow((df - 0.2) / 0.09, 2));
+      }
+      // breath: an in-breath just before each phrase (bigger before the first)
+      let br = 0;
+      q.ph.forEach((ph, i) => { const d = t - (ph[0] - 0.42); if (d > 0 && d < 0.48) br = Math.max(br, (i ? 0.55 : 1) * Math.sin(Math.PI * d / 0.48)); });
+      // weight shift: each phrase settles the weight a little to the other side
+      let sh = 0;
+      q.ph.forEach((ph, i) => { sh += (i % 2 ? -1 : 1) * (i ? 2 : 1) * smooth((t - ph[0] + 0.25) / 0.5) * 0.5; });
+      sh *= 1 - smooth((t - end - 0.2) / 0.8);
+      // gaze: away while a phrase is being formed, back to the listener for its stressed words
+      let gz = 0;
+      for (const ph of q.ph) { const L0 = ph[1] - ph[0]; if (L0 < 0.7) continue; const u = (t - ph[0] + 0.15) / Math.min(1.1, 0.55 * L0); if (u > 0 && u < 1) gz = Math.max(gz, Math.sin(Math.PI * u)); }
+      return { q, T, E, p, pf, br, sh, gz, end };
     }
     // ---- face parameters (brows, lids, smile) blended between face/mood lines over 0.35 s ----
     const FP = CharPoses.faceParams || {};
@@ -3544,6 +3714,18 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       }
       S.lean += add.lean; S.head += add.head; S.twist += add.twist; S.ry += add.h; S.neck += add.neck; S.bend = (S.bend || 0) + add.bend; S.faceTurn = (S.faceTurn || 0) + add.turn;
       S.aim = { near: aimS.near || !!(st.aim && st.aim.near), far: aimS.far || !!(st.aim && st.aim.far) };
+      const busy = gestures.some(g => g.t0 <= t && t < Math.min(g.end, g.cut));
+      const TK = says.length ? talkAt(t) : null;
+      // whisper: the near hand goes beside the mouth, palm toward the listener
+      if (TK && TK.T.mouthHand && TK.E > 0 && !busy && !aimS.near && holdArm !== 'near') {
+        // raw angles, not a mouth landmark: the IK flips between branches while the head nods; the upper
+        // arm comes forward, the forearm folds up so the hand stands beside the mouth, fingers up
+        const mh = TK.T.mouthHand, ew = smooth(clamp(1.5 * TK.E - 0.5, 0, 1));   // the shoulder lags, the elbow leads: the hand rises and drops close to the body
+        S.arms.near[0] = lerp(S.arms.near[0], mh[0] - S.lean * 0.5, ew);
+        S.arms.near[1] = lerp(S.arms.near[1], mh[1], smooth(clamp(TK.E * 2, 0, 1)));
+        aimS.near = true; S.aim.near = true; if (TK.E > 0.3) handsOut.near = 'flat';
+        S.arms.near[2] = lerp(S.arms.near[2], -0.25, TK.E);
+      }
       // hands that a key sends to a landmark land on it on THIS body in THIS pose (posture, mood, lean)
       const rk = (st.reach || []).concat(gestReach), contacts = [];
       for (const sd of SIDES) {
@@ -3562,10 +3744,36 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       S.armStretch = armStretch;
       // speech: a small nod on stressed syllables, beat gestures of the free near hand (beats=1)
       const spk = speechAt(t);
+      const mvS = moodEvs.length ? moodVec(t) : { tempo: 0, swing: 0 };
       if (spk) {
-        const mvS = moodEvs.length ? moodVec(t) : { tempo: 0 };
-        S.head += 0.1 * spk.stress * (1 - 0.5 * clamp(mvS.tempo, 0, 1)) + 0.05 * spk.emph; S.neck += 0.04 * spk.stress; S.lean += 0.02 * spk.stress;
-        if (spk.beats && !aimS.near && !gestures.some(g => g.t0 <= t && t < Math.min(g.end, g.cut))) { S.arms.near[0] += 0.22 * spk.stress + 0.1; S.arms.near[1] += 0.35 * spk.stress + 0.4; S.hands.near = 'open'; }
+        const nod = TK ? TK.T.nod / 0.1 : 1;
+        S.head += (0.1 * spk.stress * (1 - 0.5 * clamp(mvS.tempo, 0, 1)) + 0.05 * spk.emph) * nod; S.neck += 0.04 * spk.stress * nod; S.lean += 0.02 * spk.stress * nod;
+      }
+      if (TK) {
+        // the body talks (docs/SPEECH.md "Co-speech"): breath, lean, weight shift, gaze, beats; a sad or
+        // tired mood shrinks the gestures, a happy or angry one grows them
+        const T = TK.T, ms = clamp(1 + 0.6 * (mvS.swing || 0), 0.35, 1.5) * (0.8 + 0.4 * MO.energy);
+        const b = TK.br * T.breath;
+        S.chest = (S.chest || 1) * (1 + 0.035 * b); S.ry += 0.01 * L * b; S.head -= 0.05 * b; S.neck -= 0.02 * b;
+        for (const s of SIDES) S.arms[s][0] += 0.04 * b;
+        S.rx += 0.022 * L * TK.sh * T.shift; S.lean += 0.012 * TK.sh * T.shift;
+        const inLine = clamp(Math.min((t - TK.q.t + 0.3) / 0.4, (TK.end + 0.6 - t) / 0.6), 0, 1);
+        S.lean += T.lean * smooth(inLine); S.neck += (T.neck || 0) * smooth(inLine); S.head += (T.neck || 0) * 0.5 * smooth(inLine);
+        if (T.turn !== 0) S.faceTurn = (S.faceTurn || 0) + 0.22 * TK.gz * T.gaze; S.head -= 0.06 * TK.gz * T.gaze;
+        if (T.rise) S.ry += T.rise * L * Math.max(0, -TK.p) * TK.E * ms;
+        if (T.amp > 0 && !busy) {
+          const A = T.amp * ms, sides = T.both ? SIDES : ['near'];
+          for (const sd of sides) {
+            if (aimS[sd] || S.aim[sd] || holdArm === sd || (holds.some(h => h.t0 <= t && t < h.end && h.how === 'front'))) continue;
+            const far = sd === 'far', pp = far ? TK.pf : TK.p, E = TK.E * (far ? 0.85 : 1), r = T.rest;
+            const w0 = clamp(E, 0, 1);
+            S.arms[sd][0] = lerp(S.arms[sd][0], r[0] - (far ? 0.08 : 0) + 0.12 * A * pp, w0);
+            S.arms[sd][1] = lerp(S.arms[sd][1], r[1] + 0.32 * A * pp, w0);
+            S.arms[sd][2] = lerp(S.arms[sd][2], (T.chop ? -0.1 : 0.15) + 0.25 * A * pp, w0);
+            if (E > 0.45) S.hands[sd] = T.hand;
+          }
+        }
+        S.talk = { brow: T.brow, lid: T.lid, open: T.open, gz: TK.gz * T.gaze, dart: T.dart ? TK.E : 0, E: TK.E };
       }
       // ---- look ----
       const lk = lookAt(t, st, S);
@@ -3877,6 +4085,49 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       return 0;
     })();
     const add2 = (a, b) => [a[0] + b[0], a[1] + b[1]];
+    // ---- hands (docs/RIG.md "Hands"): the named hand of each frame becomes finger curls that blend
+    // over about 0.2 s (centred, so the fingers start to form a little before the arm arrives); the
+    // wrist trails the forearm's swing and overshoots as it stops (a damped spring), and leads it a
+    // touch as a move starts. Values on a 1/60 s grid, cached, so sampling stays a pure function of t.
+    const handCache = new Map();
+    function handInfo(n) {
+      let r = handCache.get(n);
+      if (r) return r;
+      const c = core(n / 60), S = c.S, cp = ch.parts || {}, hn = Object.assign({}, S.hands);
+      if (cp.holdNear && hn.near === 'relaxed') hn.near = 'grip';
+      if (cp.holdFar && hn.far === 'relaxed') hn.far = 'grip';
+      if (c.held && (hn[c.held.side] === 'relaxed' || hn[c.held.side] === 'open')) hn[c.held.side] = 'grip';   // the hand closes on the prop
+      r = { hn, fa: { near: S.arms.near[0] + S.arms.near[1] - S.lean, far: S.arms.far[0] + S.arms.far[1] - S.lean }, aim: S.aim || {} };
+      if (handCache.size > 6000) handCache.clear();
+      handCache.set(n, r);
+      return r;
+    }
+    const WSPR = (() => { const w = [], om = TAU * 3.2, z = 0.45, od = om * Math.sqrt(1 - z * z); let tot = 0;
+      for (let i = 0; i <= 18; i++) { const tau = i / 60, v = Math.exp(-z * om * tau) * Math.sin(od * tau + 0.35); w.push(v); tot += v; }
+      return w.map(v => v / tot); })();
+    function handsAt(t) {
+      if (!CharRig.handVec) return null;
+      const n0 = Math.round(t * 60), fing = {}, wrist = {};
+      for (const sd of SIDES) {
+        let acc = null, wt = 0;
+        for (let i = -6; i <= 6; i++) {
+          const w = 7 - Math.abs(i), v = CharRig.handVec(handInfo(n0 + i).hn[sd]);
+          if (!acc) acc = v.map(x => x * w); else for (let j = 0; j < v.length; j++) acc[j] += v[j] * w;
+          wt += w;
+        }
+        const v = acc.map(x => x / wt);
+        // never quite still: the curl of a resting hand drifts a little
+        const dr = 0.05 * Math.sin(t * 0.83 + (sd === 'far' ? 1.9 : 0)) + 0.03 * Math.sin(t * 2.1 + 0.7);
+        for (let j = 3; j <= 10; j++) v[j] = Math.max(0, v[j] + dr * (0.6 + 0.1 * j) * (v[j] < 1.4 ? 1 : 0.3));
+        fing[sd] = v;
+        const a0 = handInfo(n0).fa[sd];
+        let lp = 0;
+        for (let i = 0; i < WSPR.length; i++) lp += WSPR[i] * (t - i / 60 < 0 ? a0 : handInfo(n0 - i).fa[sd]);
+        const lead = handInfo(n0 + 6).fa[sd] - a0, k = handInfo(n0).aim[sd] ? 0.35 : 1;
+        wrist[sd] = clamp(k * (0.6 * (lp - a0) + 0.22 * lead), -0.7, 0.7);
+      }
+      return { fing, wrist };
+    }
     function sample(t) {
       t = Number(t);
       if (!isFinite(t)) t = 0;
@@ -3906,7 +4157,21 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       const swaps = { hand: S.hands.near, handFar: S.hands.far, mouth: sp ? (sp.u < 0.5 ? sp.a : sp.b) : (S.mouth || mood.mouth), eye: mood.eye, brow: mood.brow };
       pose.face = { blink, eye, mouth: swaps.mouth, turn: S.faceTurn || 0, browH: fp.browH, browLift: sp ? sp.emph : 0, browA: fp.browA, lid: fp.lid, smile: fp.smile, speaking: !!sp };
       if (sp) Object.assign(pose.face, { open: sp.open, wide: sp.wide, round: sp.round, teeth: sp.teeth, tongue: sp.tongue, viseme: [sp.a, sp.b, sp.u] });
+      const tk = S.talk;
+      if (tk) {
+        // brows and lids mark the stressed syllables (firm: knit and narrowed), the mouth opens per style;
+        // the eyes leave the listener while a phrase forms (up), or dart about (whisper)
+        const st = sp ? sp.stress : 0, iw = clamp(tk.E || (sp ? 1 : 0), 0, 1);
+        pose.face.browLift = (sp ? sp.emph : 0) + Math.max(0, tk.brow) * st;
+        if (tk.brow < 0) { pose.face.browA = (pose.face.browA || 0) + tk.brow * 0.6 * iw; pose.face.browH = (pose.face.browH || 0) + tk.brow * (0.3 + 0.3 * st) * iw; }
+        pose.face.lid = (pose.face.lid || 1) * (1 + (tk.lid - 1) * iw * (tk.lid > 1 ? 0.6 + 0.6 * st : 1));
+        if (sp) pose.face.open *= tk.open;
+        eye[1] = clamp(eye[1] + 0.7 * tk.gz, -1.2, 1.2);
+        if (tk.dart) eye[0] = clamp(eye[0] + tk.dart * 1.4 * Math.sign(Math.sin(t * 2.6)) * Math.min(1, Math.abs(Math.sin(t * 2.6)) * 4) - 0.4 * tk.dart, -1.2, 1.2);
+      }
       pose.swaps = { hand: { near: S.hands.near, far: S.hands.far }, mouth: swaps.mouth, eye: swaps.eye, brow: swaps.brow };
+      const hd = handsAt(t);
+      if (hd) { pose.fingers = hd.fing; for (const s of SIDES) pose.arms[s].wrist += hd.wrist[s]; }
       pose.squash = S.squash.slice();
       const chains = {};
       if (sim && simNames.length) {
@@ -3999,6 +4264,566 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
 
 }).call(G);
 
+// ---- src/quad.js ----
+(function (module, exports, require) {
+// src/quad.js - CharQuad: a side-view four-legged rig with real gaits, for animal puppets (dog, cat, ...).
+// An animal file calls CharQuad.make({ name, body, palette, head, marks, ... }) and registers the result in
+// CharPuppets (see extras/puppets/dog.js and docs/ANIMALS.md). The result follows the puppet contract of
+// extras/puppets/bird.js: states, pose(state, since, t, ctx) -> numbers, render(numbers) -> SVG.
+//
+// Rig (side view, facing +x, origin on the ground under the middle of the body, px, y down):
+//   spine   hip joint H and shoulder joint S (free points) plus flex (arch); the trunk is drawn around them
+//   neck    from the withers, angle relative to the spine; head angle is absolute (muzzle level = 0)
+//   front   shoulder joint, upper arm, forearm, pastern + paw; the elbow bends backward
+//   hind    hip joint, thigh, shin, hock/metatarsus + paw; the stifle bends forward
+//   feet    each foot is a target [x, y, a]: paw point and the angle of the pastern or metatarsus
+//           (degrees, 90 = straight up from the paw, 180 = lying flat behind it); legs are solved by IK
+//   tail    five segments, angles relative to the one before (the first relative to the spine)
+// Legs are [near front, far front, near hind, far hind]; far legs are drawn behind, one shade darker.
+//
+// Gaits: every travelling state runs the same footfall simulation from the start of the move chain, so the
+// gait follows the real speed: walk (lateral four-beat), trot (diagonal pairs with a suspension), gallop
+// (rotary, if body.gallop). Planted paws keep their world x until the leg's phase lifts them, so they never
+// slide. The stage supplies ctx = { x, y, facing, path(t), moves, args, place(name) } (see src/stage.js).
+(function (g) {
+  'use strict';
+  const D2R = Math.PI / 180, TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const smooth = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const frac = x => x - Math.floor(x);
+  const wrap = x => x - Math.round(x);
+  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const r1 = v => Math.round(v * 10) / 10;
+  const bell = u => (u <= 0 || u >= 1) ? 0 : Math.sin(Math.PI * u);
+  // a window that rises over [a, b] and falls over [c, d]
+  const win = (x, a, b, c, d) => smooth((x - a) / (b - a)) * (1 - smooth((x - c) / (d - c)));
+
+  // ---------- body from numbers ----------
+  const BODY = { length: 112, chest: 46, leg: null, height: null, head: 40, neck: 40, tail: 58, ear: 'fold',
+    tuck: 0.5, thick: 1, paw: 1, tailWidth: [0.3, 0.1], tailCarry: 15, neckAngle: 48, headAngle: -12,
+    trotAt: 4.6, gallopAt: 11, gallop: false };
+  function bodyOf(spec) {
+    const b = Object.assign({}, BODY, spec.body || {});
+    if (b.leg == null) b.leg = b.height != null ? b.height - b.chest : 64;
+    b.height = b.leg + b.chest;
+    const c = b.chest, L = b.leg;
+    b.SJ = L + 0.45 * c; b.HJ = L + 0.5 * c;                         // shoulder and hip joint heights
+    b.fl = [0.5 * c + 0.15 * L, 0.72 * L, 0.24 * L];                   // upper arm, forearm, pastern
+    b.hl = [0.42 * c + 0.32 * L, 0.5 * L + 0.12 * c, 0.36 * L];        // thigh, shin, metatarsus
+    b.neutral = [b.length / 2 + 0.06 * L, b.length / 2 - 0.02 * L, -b.length / 2 + 0.05 * L, -b.length / 2 + 0.13 * L];
+    b.fk = Math.sqrt(64 / L);                                          // smaller animals step faster
+    b.ramp = b.ramp || 0.5;                                            // s to speed up from a stand (and to slow down)
+    b.total = b.height + 0.55 * b.neck + 0.5 * b.head;
+    return b;
+  }
+
+  // ---------- gaits ----------
+  // off: phase at which each leg [NF, FF, NH, FH] touches down (the near side is the animal's right).
+  // walk LH LF RH RF at 0 .25 .5 .75; trot LH+RF, RH+LF; rotary gallop LH RH RF LF.
+  const GAITS = {
+    walk: { off: [0.75, 0.25, 0.5, 0], duty: 0.64, f: vr => 0.9 + 0.18 * vr, liftF: 0.2, liftH: 0.15, vault: 0.035, bounce: 0, flex: 0, head: 1, tail: 5 },
+    trot: { off: [0, 0.5, 0.5, 0], duty: 0.4, f: vr => 1.5 + 0.11 * vr, liftF: 0.3, liftH: 0.22, vault: 0, bounce: 0.045, flex: 0.04, head: 0.45, tail: 8 },
+    gallop: { off: [0.48, 0.6, 0.1, 0], duty: 0.27, f: vr => 2.3 + 0.025 * vr, liftF: 0.42, liftH: 0.32, vault: 0, bounce: 0.06, flex: 0.38, head: 0.8, tail: 14 },
+  };
+  const NUM = ['duty', 'liftF', 'liftH', 'vault', 'bounce', 'flex', 'head', 'tail'];
+  function mixG(a, b, w, vr) {
+    const F = x => typeof x.f === 'function' ? x.f(vr) : x.f;
+    const o = { off: a.off.map((x, i) => frac(x + wrap(b.off[i] - x) * w)), f: lerp(F(a), F(b), w) };
+    for (const k of NUM) o[k] = lerp(a[k], b[k], w);
+    return o;
+  }
+  function gaitAt(B, vr) {
+    const wt = smooth((vr - B.trotAt + 0.6) / 1.2), wg = B.gallop ? smooth((vr - B.gallopAt + 1) / 2) : 0;
+    const m = mixG(mixG(GAITS.walk, GAITS.trot, wt, vr), GAITS.gallop, wg, vr);
+    m.w = [(1 - wt) * (1 - wg), wt * (1 - wg), wg];
+    return m;
+  }
+
+  // the move chain (moves that follow each other with no gap) that holds time t, or null
+  function chainAt(moves, t) {
+    let m = null;
+    for (const mm of moves || []) if (mm.t0 <= t && mm.t1 > mm.t0) m = mm;
+    if (!m) return null;
+    let c0 = m;
+    for (let k = 0; k < 50; k++) {
+      const pr = moves.find(o => o !== c0 && o.t1 > o.t0 && Math.abs(o.t1 - c0.t0) < 1e-6);
+      if (!pr) break;
+      c0 = pr;
+    }
+    return { first: c0, last: m };
+  }
+
+  // Footfall simulation from the start of the chain to t (fixed 1/60 s steps, so any seek order gives the same
+  // frame). Returns feet in local px, stance flags, stance progress, phase, speed and gait weights.
+  function locomote(B, ctx, t) {
+    const L = B.leg, N = B.neutral;
+    const out = { feet: N.map((x, i) => [x, 0, i < 2 ? 100 : 105]), stance: [1, 1, 1, 1], q: [0.5, 0.5, 0.5, 0.5], phase: 0, v: 0, vr: 0, w: [1, 0, 0], fr: 0, hr: 0, g: gaitAt(B, 0), moving: false };
+    const ch = ctx && ctx.path ? chainAt(ctx.moves, t) : null;
+    if (!ch) return out;
+    const ts = ch.first.t0, F = Math.sign(ch.first.to[0] - ch.first.from[0]) || 1;
+    const x0 = ctx.path(ts).x;
+    const D = tt => (ctx.path(tt).x - x0) * F;
+    const legs = N.map(nx => ({ st: 1, D: nx, lift: nx, cur: nx, y: 0, s: 0, p: null }));
+    let Phi = 0, dPrev = 0, tt = ts, v = 0, G = gaitAt(B, 0), f = 0;
+    const dt = 1 / 60;
+    while (tt < t - 1e-9) {
+      const h = Math.min(dt, t - tt); tt += h;
+      const d = D(tt); v = (d - dPrev) / h; dPrev = d;
+      const vr = Math.abs(v) / L;
+      G = gaitAt(B, vr);
+      f = G.f * B.fk * clamp(vr / 1.2, 0, 1);
+      if (vr < 1.2) {   // settle: near a stop, keep stepping until every paw is back under the body
+        let far = 0;
+        for (let i = 0; i < 4; i++) far = Math.max(far, Math.abs((legs[i].st ? legs[i].D : legs[i].cur) - d - N[i]));
+        if (far > 0.1 * L || legs.some(l => !l.st)) f = Math.max(f, 1.4 * B.fk);
+      }
+      Phi += f * h;
+      for (let i = 0; i < 4; i++) {
+        const lg = legs[i], p = frac(Phi - G.off[i]), pp = lg.p === null ? p : lg.p;
+        if (lg.p === null) lg.armed = p < G.duty;   // a leg that starts late in its cycle waits for its next touchdown
+        const wrapped = pp - p > 0.5;
+        if (wrapped) { if (!lg.st) { lg.st = 1; lg.D = lg.cur; lg.y = 0; } lg.armed = true; }
+        else if (!lg.st && p < G.duty && pp >= G.duty) { lg.st = 1; lg.D = lg.cur; lg.y = 0; lg.armed = true; }   // duty grew
+        if (lg.st && lg.armed && p >= G.duty && !wrapped) { lg.st = 0; lg.armed = false; lg.lift = lg.D; }
+        if (!lg.st) {
+          const s = clamp((p - G.duty) / (1 - G.duty), 0, 1), fe = Math.max(f, 0.3);
+          const reach = clamp(0.5 * v * G.duty / fe, -0.85 * L, 0.85 * L);
+          const tgt = d + v * (1 - s) * (1 - G.duty) / fe + N[i] + reach;
+          lg.cur = lerp(lg.lift, tgt, 0.5 - 0.5 * Math.cos(Math.PI * s));
+          const lift = (i < 2 ? G.liftF : G.liftH) * L * (0.45 + 0.55 * clamp(vr / 3, 0, 1));
+          lg.y = -lift * Math.pow(bell(s), 0.8); lg.s = s;
+        }
+        lg.p = p;
+      }
+    }
+    const d = dPrev, vr = Math.abs(v) / L;
+    out.phase = Phi; out.v = v; out.vr = vr; out.w = G.w; out.g = G; out.moving = vr > 0.05;
+    let fr = 0, hr = 0, fs = 0, hs = 0;
+    for (let i = 0; i < 4; i++) {
+      const lg = legs[i], front = i < 2;
+      const q = lg.st ? clamp((lg.p === null ? 0.5 : lg.p) / G.duty, 0, 1) : 0;
+      out.stance[i] = lg.st; out.q[i] = q;
+      let a;
+      if (lg.st) a = front ? 100 - 30 * smooth((q - 0.7) / 0.3) : 105 - 22 * smooth((q - 0.65) / 0.35);
+      else a = front ? 100 - 68 * Math.pow(bell(Math.min(1, lg.s * 1.25)), 0.7) : 105 + 28 * bell(lg.s);
+      out.feet[i] = [(lg.st ? lg.D : lg.cur) - d, lg.st ? 0 : lg.y, a];
+      if (lg.st) { const k = (G.vault - G.bounce) * bell(q); if (front) { fr += k; fs++; } else { hr += k; hs++; } }
+    }
+    if (!fs) fr += G.bounce * 0.6;
+    if (!hs) hr += G.bounce * 0.6;
+    const amp = clamp(vr / 2, 0, 1);
+    out.fr = fr * L * amp; out.hr = hr * L * amp;
+    return out;
+  }
+
+  // ---------- IK ----------
+  function twoBone(A, C, l1, l2, bend) {   // bend +1: middle joint behind the line A->C (elbow), -1: in front (stifle)
+    const dx = C[0] - A[0], dy = C[1] - A[1];
+    let dd = Math.hypot(dx, dy) || 1e-6;
+    const d = clamp(dd, Math.abs(l1 - l2) + 1e-3, l1 + l2 - 1e-3);
+    const ca = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), al = Math.acos(ca) * bend;
+    const ux = dx / dd, uy = dy / dd;
+    const mx = ux * Math.cos(al) - uy * Math.sin(al), my = ux * Math.sin(al) + uy * Math.cos(al);
+    const M = [A[0] + mx * l1, A[1] + my * l1];
+    const ex = C[0] - M[0], ey = C[1] - M[1], el = Math.hypot(ex, ey) || 1;
+    return [M, [M[0] + ex / el * l2, M[1] + ey / el * l2]];
+  }
+  const dirv = deg => [Math.cos(deg * D2R), -Math.sin(deg * D2R)];   // visual degrees: 0 forward, 90 up
+  // joint points of one leg (used by render and by the tests)
+  function legJoints(B, p, i) {
+    const front = i < 2, [fx, fy, fa] = p.f[i];
+    const root = front ? [p.sx + (i === 1 ? 0.04 * B.chest : 0), p.sy] : [p.hx + (i === 3 ? 0.06 * B.chest : 0), p.hy];
+    const ls = front ? B.fl : B.hl, u = dirv(fa);
+    const paw = [fx, fy], mid = [fx + u[0] * ls[2], fy + u[1] * ls[2]];   // wrist / hock
+    const [knee, end] = twoBone(root, mid, ls[0], ls[1], front ? 1 : -1);
+    return { root, knee, mid: end, paw };
+  }
+
+  // ---------- drawing helpers ----------
+  const P2 = p => r1(p[0]) + ' ' + r1(p[1]);
+  function blobD(pts) {   // closed Catmull-Rom curve through the points
+    const n = pts.length; let d = 'M' + P2(pts[0]);
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += 'C' + P2([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]) + ' ' + P2([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]) + ' ' + P2(p2);
+    }
+    return d + 'Z';
+  }
+  const blob = (pts, fill) => `<path d="${blobD(pts)}" fill="${fill}"/>`;
+  function limb(a, b, wa, wb, fill) {   // a tapered bone with round ends
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1e-6, nx = -dy / l, ny = dx / l;
+    const ra = wa / 2, rb = wb / 2;
+    return `<path d="M${P2([a[0] + nx * ra, a[1] + ny * ra])}L${P2([b[0] + nx * rb, b[1] + ny * rb])}A${r1(rb)} ${r1(rb)} 0 0 0 ${P2([b[0] - nx * rb, b[1] - ny * rb])}L${P2([a[0] - nx * ra, a[1] - ny * ra])}A${r1(ra)} ${r1(ra)} 0 0 0 ${P2([a[0] + nx * ra, a[1] + ny * ra])}Z" fill="${fill}"/>`;
+  }
+  const ell = (c, rx, ry, rot, fill) => `<ellipse cx="${r1(c[0])}" cy="${r1(c[1])}" rx="${r1(rx)}" ry="${r1(ry)}" transform="rotate(${r1(rot)} ${r1(c[0])} ${r1(c[1])})" fill="${fill}"/>`;
+  // generic ears in head space (origin at the back of the skull, muzzle +x): base point, size, angle offset
+  function ear(type, at, size, ang, fill, inner) {
+    const T = `translate(${P2(at)}) rotate(${r1(ang)})`;
+    if (type === 'prick') return `<g transform="${T}"><path d="M${r1(-0.35 * size)} 0L${r1(-0.12 * size)} ${r1(-size)}L${r1(0.35 * size)} 0Z" fill="${fill}"/>${inner ? `<path d="M${r1(-0.18 * size)} ${r1(-0.08 * size)}L${r1(-0.1 * size)} ${r1(-0.72 * size)}L${r1(0.16 * size)} ${r1(-0.08 * size)}Z" fill="${inner}"/>` : ''}</g>`;
+    if (type === 'fold') return `<g transform="${T}"><path d="M${r1(-0.4 * size)} 0C${r1(-0.4 * size)} ${r1(-0.6 * size)} ${r1(0.3 * size)} ${r1(-0.75 * size)} ${r1(0.6 * size)} ${r1(-0.35 * size)}C${r1(0.75 * size)} ${r1(-0.15 * size)} ${r1(0.55 * size)} ${r1(0.05 * size)} ${r1(0.35 * size)} ${r1(0.05 * size)}Z" fill="${fill}"/></g>`;
+    if (type === 'drop') return `<g transform="${T}"><path d="M${r1(-0.3 * size)} 0C${r1(-0.45 * size)} ${r1(0.5 * size)} ${r1(-0.3 * size)} ${r1(size)} ${r1(0.05 * size)} ${r1(1.05 * size)}C${r1(0.35 * size)} ${r1(0.95 * size)} ${r1(0.35 * size)} ${r1(0.4 * size)} ${r1(0.3 * size)} 0Z" fill="${fill}"/></g>`;
+    return '';
+  }
+
+  // ---------- the puppet ----------
+  function make(spec) {
+    const B = bodyOf(spec), L = B.leg, c = B.chest, len = B.length;
+    const C = Object.assign({ coat: '#b98a5a', coatDark: '#8f663e', belly: null, paw: null, pawDark: null, eye: '#1d1512' }, spec.palette || {});
+    const blink = t => { const k = Math.floor(t / 2.9), bt = k * 2.9 + 0.5 + hash(k + (spec.seed || 1)) * 1.7; return clamp(1 - Math.abs(t - bt) / 0.08, 0, 1); };
+
+    // the standing pose every state starts from
+    function base(t) {
+      const br = Math.sin(t * 1.8);
+      const carry = B.tailCarry;
+      return { hx: -len / 2, hy: -B.HJ, sx: len / 2, sy: -B.SJ - 0.012 * c * br, flex: 0.01 * br, neck: B.neckAngle, head: B.headAngle,
+        jaw: 0, mouth: 0, ear: 0, earFar: 0, tail: [carry, -8, -6, -4, -2], blink: blink(t), eye: 0, shake: 0, tongue: 0, squint: 0, tailFront: 0,
+        f: B.neutral.map((x, i) => [x, 0, i < 2 ? 100 : 105]) };
+    }
+    // an ear flick now and then, a slow head drift and a tail sway while standing
+    function idle(p, t, amt) {
+      const k = Math.floor(t / 1.7), ft = k * 1.7 + hash(k * 3 + 7) * 1.2, e = t - ft;
+      if (e > 0 && e < 0.35 && hash(k + 11) > 0.35) { const a = 28 * Math.sin(Math.PI * e / 0.35) * Math.exp(-e * 4); p.ear -= a * amt; p.earFar -= 0.6 * a * amt; }
+      p.head += amt * 4 * Math.sin(t * 0.55) * Math.sin(t * 0.21 + 1);
+      p.neck += amt * 3 * Math.sin(t * 0.4 + 2);
+      for (let i = 0; i < 5; i++) p.tail[i] += amt * 3 * Math.sin(t * 1.1 - i * 0.6);
+    }
+    function wag(p, t, a, hz) {
+      for (let i = 0; i < 5; i++) p.tail[i] += a * (0.4 + 0.25 * i) * Math.sin(TAU * hz * t - i * 0.7);
+      p.hx += a * 0.012 * c * Math.sin(TAU * hz * t);
+    }
+    const SIT = (() => {
+      const p = base(0);
+      const th = Math.asin(clamp((B.SJ - 0.32 * c) / len, 0.2, 0.95));   // spine pitch that puts the haunch on the ground
+      p.sx = B.neutral[0] - 0.04 * L; p.sy = -B.SJ * 0.98;
+      p.hx = p.sx - len * Math.cos(th); p.hy = p.sy + len * Math.sin(th);
+      p.f[2] = [p.hx + B.hl[2] + 0.3 * L, 0, 178]; p.f[3] = [p.hx + B.hl[2] + 0.3 * L + 0.1 * c, 0, 178];
+      p.f[0] = [B.neutral[0], 0, 95]; p.f[1] = [B.neutral[1] - 0.02 * L, 0, 95];
+      p.neck = B.neckAngle - th / D2R * 0.55; p.head = B.headAngle + 4;
+      const pd = th / D2R;
+      p.tail = [pd - 8, 2, -4, 6, 10];   // lying back along the ground
+
+      return p;
+    })();
+    const LIE = (() => {
+      const p = base(0);
+      p.sy = -0.62 * c; p.hy = -0.42 * c; p.sx = len / 2 - 0.05 * L; p.hx = -len / 2 + 0.05 * L;
+      p.f[0] = [p.sx + 0.95 * L, 0, 172]; p.f[1] = [p.sx + 0.85 * L, 0, 172];
+      p.f[2] = [p.hx + 0.55 * L, 0, 178]; p.f[3] = [p.hx + 0.65 * L, 0, 178];
+      p.neck = B.neckAngle - 8; p.head = B.headAngle + 2;
+      p.tail = [4, 2, -2, 4, 6];   // along the ground
+      return p;
+    })();
+    const BOW = (() => {   // play bow / cat stretch: front down, rear up
+      const p = base(0);
+      p.sy = -0.6 * c; p.sx = len / 2 - 0.1 * L; p.hy = -B.HJ - 0.12 * L; p.hx = -len / 2 + 0.02 * L;
+      p.f[0] = [p.sx + 0.95 * L, 0, 170]; p.f[1] = [p.sx + 0.85 * L, 0, 170];
+      p.f[2] = [B.neutral[2] - 0.05 * L, 0, 98]; p.f[3] = [B.neutral[3] - 0.05 * L, 0, 98];
+      p.neck = 50; p.head = 2; p.tail = [35, 12, 8, 6, 6];
+      return p;
+    })();
+    const mixP = (A, Bp, u) => {
+      const o = {};
+      for (const k of Object.keys(Bp)) {
+        const a = A[k], b = Bp[k];
+        if (typeof b === 'number') o[k] = lerp(a, b, u);
+        else if (k === 'f') o[k] = b.map((ft, i) => ft.map((v, j) => lerp(a[i][j], v, u)));
+        else if (Array.isArray(b)) o[k] = b.map((v, i) => lerp(a[i], v, u));
+      }
+      return o;
+    };
+    // front and hind halves on their own clocks (lying down, getting up); paws that move are lifted
+    function halves(A, Bp, uf, uh) {
+      const o = mixP(A, Bp, uf), h = mixP(A, Bp, uh);
+      o.hx = h.hx; o.hy = h.hy; o.f[2] = h.f[2]; o.f[3] = h.f[3];
+      for (let i = 0; i < 4; i++) {
+        const u = i < 2 ? uf : uh, dx = Math.abs(Bp.f[i][0] - A.f[i][0]);
+        if (dx > 0.08 * L) o.f[i][1] -= Math.min(0.25 * L, 0.5 * dx) * bell(u);
+      }
+      return o;
+    }
+    // aim the head at a place: ctx.place(name|x) -> world [x, y]; up/down/front are directions
+    function aim(p, at, ctx) {
+      let ang = null;
+      if (at === 'up') ang = 35; else if (at === 'down') ang = -55; else if (at === 'front' || at === undefined) ang = 0;
+      else if (ctx && ctx.place) {
+        const w = ctx.place(at);
+        if (w) {
+          const pitch = Math.atan2(-(p.sy - p.hy), p.sx - p.hx) / D2R;
+          const nk = dirv(pitch + p.neck), hx = p.sx + 0.2 * c + nk[0] * B.neck, hy = p.sy - 0.3 * c + nk[1] * B.neck;
+          const lx = (w[0] - ctx.x) * (ctx.facing || 1), ly = w[1] - ctx.y;
+          ang = Math.atan2(-(ly - hy), Math.max(lx - hx, 0.25 * Math.abs(ly - hy))) / D2R;
+          if (lx < hx) ang = Math.max(ang, 20);
+        }
+      }
+      if (ang === null) ang = 0;
+      ang = clamp(ang, -60, 50);
+      p.head = ang; p.neck += 0.45 * ang; p.eye = clamp(ang / 40, -1, 1) * 0.5;
+      return p;
+    }
+
+    // ---- states ----
+    const voice = spec.voice || 'bark';
+    const per = voice === 'meow' ? 0.8 : 0.42;
+    const states = {
+      stand: { loop: true, doc: 'stand: breathing, ear flicks, a slow look around' },
+      walk: { travel: 'ground', speed: r1(3 * L * B.fk), ramp: B.ramp, then: 'stand', doc: 'walk to= (four-beat lateral walk); speed= in px/s picks the gait' },
+      trot: { travel: 'ground', speed: r1(7 * L * B.fk), ramp: B.ramp, then: 'stand', doc: 'trot to= (diagonal pairs, a moment of suspension)' },
+    };
+    if (B.gallop) states.gallop = { travel: 'ground', speed: r1(15 * L * B.fk), ramp: B.ramp, then: 'stand', doc: 'gallop to= (rotary gallop: spine gathers and extends)' };
+    Object.assign(states, {
+      sit: { loop: true, blend: 0.75, args: { wag: 0 }, doc: spec.curl ? 'sit, then curl the tail round the paws' : 'sit; wag=1 wags the tail' },
+      lie: { loop: true, blend: 0.12, doc: 'lie down: hind end first, then the front paws walk out' },
+      getup: { dur: 1.0, then: 'stand', blend: 0.12, doc: 'get up from lying: front first, then the hind end' },
+      sniff: { dur: 2.2, then: 'stand', blend: 0.45, doc: 'nose to the ground, sniffing (for= seconds)' },
+      look: { loop: true, blend: 0.4, args: { at: 'front' }, doc: 'look at= a name, a place, up, down or front' },
+      [voice]: { dur: a => r1(per * (+a.times || 2) + 0.25), then: 'stand', blend: 0.15, args: { times: 2 }, doc: `${voice} times= times: jaw and a body jolt` },
+      shake: { dur: 1.3, then: 'stand', blend: 0.15, doc: 'shake the whole body, ears and tail flying' },
+    });
+    if (spec.wag !== false) states.wag = { loop: true, blend: 0.3, doc: 'stand and wag the tail' };
+    if (spec.stretch !== false) states.stretch = { dur: 2.6, then: 'stand', blend: 0.12, doc: 'stretch: front down, rear up, a yawn' };
+
+    function pose(state, since, t, ctx) {
+      const p = pose0(state, since, t, ctx || {});
+      p.blink = blink(t);
+      return p;
+    }
+    function pose0(state, since, t, ctx) {
+      const args = ctx.args || {};
+      let p = base(t);
+      const sd = states[state] || {};
+      if (sd.travel) {
+        const lo = locomote(B, ctx, t);
+        p.f = lo.feet.map(f => f.slice());
+        p.sy -= lo.fr; p.hy -= lo.hr;
+        const w = lo.w, ph = lo.phase;
+        const fc = Math.cos(TAU * (ph - 0.08));   // + gathered (back arched), - extended (back long and flat, not sagging)
+        p.flex += lo.g.flex * (fc > 0 ? fc : 0.25 * fc) * clamp(lo.vr / 3, 0, 1);
+        p.hx += 0.09 * len * w[2] * Math.cos(TAU * (ph - 0.08));
+        const bob = clamp(lo.fr / (0.035 * L), -1.5, 1.5);
+        p.neck -= lo.g.head * 14 * bob + 10 * w[1] + 26 * w[2];
+        p.head -= 6 * w[1] + 12 * w[2] - lo.g.head * 5 * bob;
+        const a = lo.g.tail * clamp(lo.vr / 2, 0, 1);
+        for (let i = 0; i < 5; i++) p.tail[i] += a * Math.sin(TAU * 2 * ph - 0.9 * (i + 1)) * (0.5 + 0.2 * i);
+        p.tail[0] += (spec.tailRun || -6) * w[1] + (spec.tailRun || -6) * 2 * w[2];
+        p.ear += -clamp(2.5 * lo.vr, 0, 35) + 7 * Math.sin(TAU * 2 * ph - 1.6) * clamp(lo.vr / 3, 0, 1);
+        p.earFar = p.ear * 0.8;
+        p.tongue = spec.pant ? clamp((lo.vr - 5) / 4, 0, 1) : 0;
+        p.jaw = 0.25 * p.tongue;
+        return p;
+      }
+      if (state === 'stand') { idle(p, t, 1); return p; }
+      if (state === 'wag') { idle(p, t, 0.5); wag(p, t, 22, 3.2); p.ear -= 8; p.tongue = spec.pant ? 0.6 : 0; p.jaw = 0.18 * p.tongue; return p; }
+      if (state === 'look') { idle(p, t, 0.3); return aim(p, args.at, ctx); }
+      if (state === 'sit') {
+        const u = clamp(since / 0.75, 0, 1);
+        p = mixP(p, SIT, 1);
+        p.sy -= 0.01 * c * Math.sin(t * 1.8);
+        p.f[2][1] -= 0.18 * L * bell(u); p.f[3][1] -= 0.18 * L * bell(u);
+        idle(p, t, 0.6);
+        if (+args.wag) { wag(p, t, 10 * +args.wag, 3.4); p.tail[0] += 6; p.tongue = spec.pant ? 0.7 : 0; p.jaw = 0.2 * p.tongue; }
+        if (spec.curl) {   // the tail sweeps forward round the paws and the tip keeps twitching
+          const curl = [-62, -70, -25, 0, -30];   // down to the ground, forward along it, the tip turned up
+          const k = smooth((since - 0.35) / 0.9);
+          p.tailFront = k > 0.3 ? 1 : 0;
+          for (let i = 0; i < 5; i++) p.tail[i] = lerp(SIT.tail[i], curl[i], smooth((since - 0.3 - 0.1 * i) / 0.7));
+          p.tail[4] += 18 * k * Math.sin(t * 2.3) * Math.sin(t * 0.9 + 1);
+          p.tail[3] += 6 * k * Math.sin(t * 2.3 - 0.7);
+        }
+        return p;
+      }
+      if (state === 'lie') {
+        const st = base(t);
+        p = halves(st, LIE, smooth((since - 0.35) / 0.65), smooth(since / 0.6));
+        p.sy -= 0.012 * c * Math.sin(t * 1.5);
+        idle(p, t, 0.5);
+        return p;
+      }
+      if (state === 'getup') {
+        p = halves(Object.assign({}, LIE, { blink: p.blink }), base(t), smooth(since / 0.55), smooth((since - 0.35) / 0.6));
+        return p;
+      }
+      if (state === 'sniff') {
+        const u = smooth(since / 0.5);
+        const dur = +args.for || 2.2, out = 1 - smooth((since - dur + 0.5) / 0.5);
+        const k = u * out;
+        p.neck = lerp(p.neck, -62, k); p.head = lerp(p.head, -72, k);
+        p.sy += 0.2 * c * k; p.sx -= 0.05 * c * k;
+        const burst = Math.sin(since * 2.4) > -0.2 ? 1 : 0;
+        p.head += k * burst * 3.5 * Math.sin(since * TAU * 6.5);
+        p.neck += k * 4 * Math.sin(since * 1.3);
+        p.ear += 6 * k; p.earFar += 6 * k;
+        p.tail[0] += 8 * k; for (let i = 0; i < 5; i++) p.tail[i] += k * 6 * Math.sin(t * 2.2 - i * 0.7);
+        return p;
+      }
+      if (state === voice) {
+        idle(p, t, 0.2);
+        const n = Math.max(1, Math.round(+args.times || 2));
+        aim(p, args.at || 'front', ctx);
+        p.head += 6;
+        let j = 0, jolt = 0;
+        for (let k = 0; k < n; k++) {
+          const e = since - 0.12 - k * per;
+          if (voice === 'meow') j = Math.max(j, win(e, 0, 0.12, 0.45, 0.7));
+          else j = Math.max(j, win(e, 0, 0.05, 0.12, 0.3));
+          jolt = Math.max(jolt, (e > -0.06 && e < 0.4) ? Math.sin(Math.PI * clamp((e + 0.06) / 0.46, 0, 1)) * Math.exp(-Math.max(0, e) * 5) : 0);
+        }
+        p.jaw = j; p.mouth = voice === 'meow' ? j : 0;
+        p.sy -= 0.07 * c * jolt; p.sx -= 0.05 * c * jolt; p.hy -= 0.02 * c * jolt;
+        p.neck += 10 * jolt; p.head += 10 * j;
+        p.ear -= 10 * jolt; p.earFar -= 8 * jolt;
+        p.tail[0] += 15 * jolt; p.tail[1] += 6 * jolt;
+        return p;
+      }
+      if (state === 'stretch') {
+        const T = +args.for || 2.6;
+        const k = win(since, 0.05, 0.75, T - 0.75, T - 0.05);
+        const st = base(t);
+        p = mixP(st, BOW, k);
+        const into = since < T / 2;
+        for (const i of [0, 1]) p.f[i][1] -= 0.16 * L * bell(into ? (since - 0.05) / 0.7 : (since - T + 0.75) / 0.7);
+        p.jaw = win(since, 0.8, 1.05, 1.6, 1.9); p.squint = p.jaw;
+        p.head += 18 * p.jaw; p.ear -= 15 * p.jaw;
+        p.tail[0] += 10 * k * Math.sin(t * 2);
+        return p;
+      }
+      if (state === 'shake') {
+        const T = 1.3, env = Math.pow(bell(since / T), 0.6), w = TAU * 6.5 * since;
+        p.sy += 0.05 * c * env * Math.sin(w); p.hy -= 0.05 * c * env * Math.sin(w);
+        p.sx -= 0.02 * c * env;
+        p.flex += 0.08 * env * Math.sin(w + 1);
+        p.head += 12 * env * Math.sin(w - 0.5); p.neck += 6 * env * Math.sin(w - 0.3);
+        p.ear += 45 * env * Math.sin(w - 1.4); p.earFar += 45 * env * Math.sin(w - 1.1);
+        for (let i = 0; i < 5; i++) p.tail[i] += 22 * env * Math.sin(w - 0.8 * (i + 1));
+        p.shake = env * Math.sin(w * 0.5); p.squint = env;
+        for (const i of [0, 1, 2, 3]) p.f[i][0] += (i % 2 ? 1 : -1) * 0.04 * L * smooth(since / 0.2);
+        return p;
+      }
+      idle(p, t, 1);
+      return p;
+    }
+
+    // ---- render ----
+    function render(p) {
+      const H = [p.hx, p.hy], S = [p.sx, p.sy];
+      const dx = S[0] - H[0], dy = S[1] - H[1], Ls = Math.hypot(dx, dy) || 1;
+      const u = [dx / Ls, dy / Ls], n = [u[1], -u[0]];
+      const pitch = Math.atan2(-dy, dx) / D2R;
+      const sh = p.shake || 0;
+      const at = (s, sa, h) => {
+        const hh = (h + p.flex * 0.9 * bell(clamp(s, 0, 1)) + sh * 0.05 * Math.sin(s * 9 + h * 7)) * c;
+        const ss = s * Ls + sa * c;
+        return [H[0] + u[0] * ss + n[0] * hh, H[1] + u[1] * ss + n[1] * hh];
+      };
+      const tk = B.tuck;
+      const torso = [[0, -0.42, 0.05], [0, -0.3, 0.32], [0.05, 0, 0.48], [0.45, 0, 0.42], [0.88, 0, 0.55], [1, 0.22, 0.46],
+        [1, 0.45, 0.08], [1, 0.36, -0.3], [1, 0.08, -0.5], [0.72, 0, -0.52], [0.48, 0, -0.5 + 0.3 * tk], [0.22, 0, -0.38 + 0.15 * tk], [0, -0.05, -0.42], [0, -0.3, -0.28]].map(q => at(q[0], q[1], q[2]));
+      const legs = [0, 1, 2, 3].map(i => legJoints(B, p, i));
+      const th = B.thick;
+      const coat = C.coat, dark = C.coatDark;
+      const pawC = i => (i % 2 ? (C.pawDark || dark) : (C.paw || coat));
+      const legC = i => (i % 2 ? dark : coat);
+      const drawLeg = i => {
+        const J = legs[i], col = legC(i), front = i < 2;
+        let o = '';
+        const wl = L * th;
+        if (front) {
+          o += limb(J.root, J.knee, 0.34 * c * th, 0.2 * wl, col);
+          o += limb(J.knee, J.mid, 0.19 * wl, 0.13 * wl, col);
+          o += limb(J.mid, J.paw, 0.13 * wl, 0.12 * wl, col);
+        } else {
+          o += limb(J.root, J.knee, 0.5 * c * th, 0.24 * wl, col);
+          const hc = [lerp(J.root[0], J.knee[0], 0.42), lerp(J.root[1], J.knee[1], 0.42)];   // the haunch
+          o += ell(hc, 0.5 * Math.hypot(J.knee[0] - J.root[0], J.knee[1] - J.root[1]) + 0.08 * c, 0.3 * c * th, Math.atan2(J.knee[1] - J.root[1], J.knee[0] - J.root[0]) / D2R, col);
+          o += limb(J.knee, J.mid, 0.19 * wl, 0.11 * wl, col);
+          o += limb(J.mid, J.paw, 0.11 * wl, 0.12 * wl, col);
+        }
+        const pa = p.f[i][1] < -0.5 ? (p.f[i][2] - (front ? 100 : 105)) * 0.6 : 0;
+        o += ell([J.paw[0] + 0.05 * L, J.paw[1] - 0.05 * L * B.paw], 0.13 * L * B.paw, 0.065 * L * B.paw, -pa, pawC(i));
+        return o;
+      };
+      // tail chain
+      const tailPts = [at(0, -0.3, 0.3)];
+      let ta = 180 + pitch - p.tail[0];
+      const segL = B.tail / 5;
+      for (let i = 0; i < 5; i++) {
+        if (i) ta -= p.tail[i];
+        const d = dirv(ta), q = tailPts[i];
+        tailPts.push([q[0] + d[0] * segL, Math.min(q[1] + d[1] * segL, -0.12 * c)]);   // a tail lies on the ground, never under it
+      }
+      let tail = '';
+      const tw = B.tailWidth;
+      for (let i = 0; i < 5; i++) tail += limb(tailPts[i], tailPts[i + 1], lerp(tw[0], tw[1], i / 5) * c, lerp(tw[0], tw[1], (i + 1) / 5) * c, i === 4 && C.tailTip ? C.tailTip : coat);
+      // neck and head
+      const N0 = at(1, 0.05, 0.22);
+      const na = pitch + p.neck, nd = dirv(na);
+      const N1 = [N0[0] + nd[0] * B.neck, N0[1] + nd[1] * B.neck];
+      const neck = limb(N0, N1, 0.62 * c * th, 0.5 * B.head, coat);
+      const kit = { r1, P2, blob, blobD, limb, ell, ear, dirv, lerp, clamp, at, B, C, legs };
+      const headSvg = spec.head ? spec.head(p, B, C, kit) : ell([0.4 * B.head, 0], 0.5 * B.head, 0.3 * B.head, 0, coat);
+      const headFar = spec.headFar ? spec.headFar(p, B, C, kit) : '';
+      const HT = `translate(${P2(N1)}) rotate(${r1(-p.head)})`;
+      let o = '';
+      o += `<g transform="${HT}">${headFar}</g>`;
+      const front = p.tailFront > 0.5;
+      o += drawLeg(3) + drawLeg(1) + (front ? '' : tail);
+      o += blob(torso, coat);
+      if (C.belly) o += blob([at(0.95, 0.1, -0.22), at(0.98, 0.3, -0.3), at(0.9, 0.05, -0.5), at(0.6, 0, -0.5), at(0.5, 0, -0.42 + 0.3 * tk)], C.belly);
+      if (spec.marks) o += spec.marks(p, B, C, kit);
+      o += neck + (spec.collar ? spec.collar(p, B, C, kit, N0, N1) : '');
+      o += drawLeg(2) + drawLeg(0) + (front ? tail : '');
+      o += `<g transform="${HT}">${headSvg}</g>`;
+      return o;
+    }
+
+    const def = {
+      name: spec.name, height: Math.round(B.total), initial: 'stand', blend: 0.25, quad: true, body: B,
+      states, pose, render, ease: easeFor(B),
+      draw: (t, state, since) => render(pose(state, since, t, {})),
+    };
+    return def;
+  }
+
+  // Travel speed profile: speed ramps up over the first ~0.6 s and down over the last ~0.6 s; a move that
+  // starts as the last one ends (same direction) carries its speed on, so walk -> trot never stops.
+  function easeFor(B) {
+    const prof = (m, moves, depth) => {
+      const T = m.t1 - m.t0, dist = Math.hypot(m.to[0] - m.from[0], m.to[1] - m.from[1]);
+      const dir = Math.sign(m.to[0] - m.from[0]);
+      const same = o => o !== m && o.t1 > o.t0 && Math.sign(o.to[0] - o.from[0]) === dir;
+      const prev = depth < 20 ? (moves || []).find(o => same(o) && Math.abs(o.t1 - m.t0) < 1e-6) : null;
+      const next = (moves || []).find(o => same(o) && Math.abs(o.t0 - m.t1) < 1e-6);
+      const v0 = prev ? prof(prev, moves, depth + 1).vc : 0;
+      const ta = Math.min(B.ramp, 0.45 * T), td = next ? 0 : Math.min(B.ramp, 0.45 * T);
+      let vc = (dist - ta * v0 / 2) / (T - ta / 2 - td / 2);
+      if (!(vc > 0)) vc = dist / T;
+      return { T, dist, v0, vc, ta, td };
+    };
+    return function (u, m, moves) {
+      const q = prof(m, moves, 0);
+      if (q.dist < 1e-6 || q.T <= 0) return u;
+      const tt = clamp(u, 0, 1) * q.T, sA = q.ta * (q.v0 + q.vc) / 2, mid = q.T - q.ta - q.td;
+      let s;
+      if (tt < q.ta) s = q.v0 * tt + (q.vc - q.v0) * tt * tt / (2 * q.ta);
+      else if (tt < q.ta + mid) s = sA + q.vc * (tt - q.ta);
+      else { const e = tt - q.ta - mid; s = sA + q.vc * mid + q.vc * e - q.vc * e * e / (2 * q.td); }
+      return clamp(s / q.dist, 0, 1);
+    };
+  }
+
+  // the order in which paws touch down during one cycle at a steady speed vr (leg lengths per second)
+  function footfalls(B, vr, cycles) {
+    const G = gaitAt(B, vr);
+    return { order: [0, 1, 2, 3].sort((a, b) => G.off[a] - G.off[b]), off: G.off, duty: G.duty, w: G.w };
+  }
+
+  const CharQuad = { make, bodyOf, locomote, legJoints, gaitAt, footfalls, GAITS, easeFor, chainAt, ear, blobD, limb };
+  g.CharQuad = CharQuad;
+  if (typeof module !== 'undefined' && module.exports) module.exports = CharQuad;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+}).call(G);
+
 // ---- src/script.js ----
 (function (module, exports, require) {
 // script.js - the char-lab film script language (STAGE.md section 4).
@@ -4035,7 +4860,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     point: { channel: 'arms', args: { at: REQ }, moves: false, doc: 'point at something' },
     reach: { channel: 'arms', args: { at: REQ }, moves: false, doc: 'reach toward something' },
     cheer: { channel: 'arms', args: {}, moves: false, doc: 'both arms up' },
-    hold: { channel: 'arms', args: { prop: REQ, how: 'front' }, moves: false, doc: 'hold a prop: how=up|front|side' },
+    hold: { channel: 'arms', args: { prop: REQ, how: 'front' }, moves: false, doc: 'hold a prop: how=up|front|side|pinch' },
     drop: { channel: 'arms', args: {}, moves: false, doc: 'let go of the held prop' },
     face: { channel: 'face', args: { mood: 'neutral' }, moves: false, doc: 'mood=happy|scared|determined|surprised|sad|neutral' },
     look: { channel: 'look', args: { at: 'front' }, moves: false, doc: 'look at=<name>|up|down|front' },
@@ -4070,7 +4895,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     blow: { channel: 'blow', args: { amount: 0.3, over: 1, from: 'right' }, doc: 'a steady wind from now on, reached over `over` s; amount 0 = calm' },
   };
   const LEVELS = ['head', 'chin', 'chest', 'waist', 'hip', 'thigh', 'knee', 'feet'];
-  const ENUMS = { 'frame.top': LEVELS, 'frame.bottom': LEVELS, 'fade.dir': ['in', 'out'], 'show.at': ['bottom', 'top'], 'gust.from': ['left', 'right'], 'blow.from': ['left', 'right'] };
+  const ENUMS = { 'frame.top': LEVELS, 'frame.bottom': LEVELS, 'fade.dir': ['in', 'out'], 'show.at': ['bottom', 'top'], 'gust.from': ['left', 'right'], 'blow.from': ['left', 'right'], 'walk.gait': ['', 'normal', 'stroll', 'hurry', 'trudge', 'carry'], 'enter.gait': ['', 'normal', 'stroll', 'hurry', 'trudge', 'carry'], 'say.style': ['', 'calm', 'excited', 'whisper', 'firm'] };
   const PLACE_KEYS = { to: 1, at: 1, from: 1, target: 1, by: 1, on: 1 };   // keys that accept names of places or things
   const LOOK_WORDS = ['up', 'down', 'front', 'back', 'left', 'right'];
 
@@ -4449,10 +5274,11 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         const states = Object.keys(def.states || {}).concat(['turn']);
         if (states.indexOf(c.name) < 0) { D('unknown-action', st.line, `puppet ${p.name} (${p.kind}) has no state '${c.name}'.${suggest(c.name, states)} Valid: ${list(states)}.`); continue; }
         const sd = (def.states || {})[c.name] || {};
-        const okArgs = ['for'].concat(sd.travel ? ['to', 'speed'] : []);
+        const okArgs = ['for'].concat(sd.travel ? ['to', 'speed'] : [], Object.keys(sd.args || {}));   // sd.args: a state's own arguments
         for (const k of Object.keys(c.given)) {
           if (k === '_pos') {
             if (sd.travel && c.given._pos.length === 1) { c.args.to = c.given._pos[0]; continue; }
+            if (!sd.travel && sd.args && c.given._pos.length === 1) { c.args[Object.keys(sd.args)[0]] = c.given._pos[0]; continue; }
             D('bad-arg', st.line, `write ${c.name} arguments as key=value. Valid keys: ${okArgs.join(', ')}.`); continue;
           }
           if (okArgs.indexOf(k) < 0) D('bad-arg', st.line, `${p.kind} state '${c.name}' has no argument '${k}'. Valid: ${okArgs.join(', ')}.${sd.travel ? '' : ' Only moving states (' + Object.keys(def.states).filter(n => def.states[n].travel).join(', ') + ') take to=.'}`);
@@ -4916,7 +5742,8 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       if (t >= m.t1) return { x: m.to[0], y: m.to[1], moving: false };
       const u = (t - m.t0) / (m.t1 - m.t0);
       let pu;
-      if (m.step) { const n = m.n, k = Math.min(n - 1, Math.floor(u * n)), f = u * n - k; pu = (k + smooth(f)) / n; }
+      if (U.def && U.def.ease) pu = U.def.ease(u, m, U.moves);   // the puppet's own speed profile (src/quad.js)
+      else if (m.step) { const n = m.n, k = Math.min(n - 1, Math.floor(u * n)), f = u * n - k; pu = (k + smooth(f)) / n; }
       else pu = ease(u);
       const x = lerp(m.from[0], m.to[0], pu);
       let y;
@@ -4928,12 +5755,12 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     function pupEnds(st) {
       const U = pupBy[st.target], c = st.calls[0];
       if (!U || !U.def) return [st.t];
-      if (U.pending && U.pending.t <= st.t) U.changes.push(U.pending);
+      if (U.pending && U.pending.t < st.t) U.changes.push(U.pending);   // a state that starts as the last ends replaces its 'then'
       U.pending = null;
       if (c.name === 'turn') { U.turns.push({ t: st.t }); return [st.t + 0.2]; }
       const sd = U.def.states[c.name];
       if (!sd) return [st.t];
-      U.changes.push({ t: st.t, state: c.name });
+      U.changes.push({ t: st.t, state: c.name, args: c.args });
       let end = st.t;
       if (sd.travel && c.args.to !== undefined) {
         const from = pupPos(U, st.t);
@@ -4943,11 +5770,11 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         const dist = Math.hypot(to[0] - from.x, to[1] - from.y);
         const mv = { t0: st.t, from: [from.x, from.y], to, travel: sd.travel, arc: sd.travel === 'air' ? Math.min(160, 0.3 * dist + 30) : 0 };
         if (sd.step) { mv.n = Math.max(1, Math.round(dist / (sd.stepLength || 40))); mv.step = sd.step; mv.t1 = st.t + mv.n * sd.step; }
-        else mv.t1 = st.t + (c.args.for || dist / (c.args.speed || sd.speed || 200));
+        else mv.t1 = st.t + (c.args.for || dist / (c.args.speed || sd.speed || 200) + (sd.ramp || 0));   // ramp: s lost speeding up and slowing down
         if (dist < 0.5) mv.t1 = st.t;
         U.moves.push(mv);
         end = mv.t1;
-      } else if (c.args.for || sd.dur) end = st.t + (c.args.for || sd.dur);
+      } else if (c.args.for || sd.dur) end = st.t + (c.args.for || (typeof sd.dur === 'function' ? sd.dur(c.args) : sd.dur));
       if (end > st.t && (sd.then || (!sd.loop && !sd.travel))) U.pending = { t: end, state: sd.then || U.changes[0].state, auto: true };
       return [end];
     }
@@ -5545,13 +6372,18 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       let ci = 0;
       for (let i = 0; i < U.changes.length; i++) if (U.changes[i].t <= t) ci = i;
       const cur = U.changes[ci], since = t - Math.max(0, cur.t);
-      const def = U.def, BL = def.blend || 0.25;
+      const def = U.def, BL = ((def.states || {})[cur.state] || {}).blend || def.blend || 0.25;
+      // what a pose may read besides the time: its arguments, its own path and moves, where a named place is now
+      const ctx = c => Object.assign({}, pos, { facing: f, args: c.args || {}, moves: U.moves, path: tt => pupPos(U, tt), place: v => {
+        const o = pupBy[v], a = anchors[v];
+        if (o) { const q = pupPos(o, t); return [q.x, q.y - ((o.def && o.def.height) || 40) * o.scale * 0.8]; }
+        return typeof a === 'function' ? a(t) : a ? a.slice() : typeof v === 'number' ? [v, ground(v) - 60] : null; } });
       let body;
       if (def.pose && def.render) {
-        let prm = def.pose(cur.state, since, t, pos);
+        let prm = def.pose(cur.state, since, t, ctx(cur));
         if (ci > 0 && since < BL) {
           const prev = U.changes[ci - 1];
-          const pp = def.pose(prev.state, t - Math.max(0, prev.t), t, pos);
+          const pp = def.pose(prev.state, t - Math.max(0, prev.t), t, ctx(prev));
           prm = lerpObj(pp, prm, smooth(since / BL));
         }
         body = def.render(prm, t);

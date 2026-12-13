@@ -1,0 +1,9 @@
+film "Counting on the fingers" 5s
+stage width=1280 ground=600 scale=60
+actor Vera = skin vera at 480
+actor Baker = skin baker at 840 facing left
+0 cam: frame(on=Vera, top=head, bottom=waist, x=0.4, over=0)
+0 Vera: idle(), look(at=Baker)
+0.1 Vera: count(n=3)
+2.5 cam: frame(on=Baker, top=head, bottom=waist, x=0.6, over=0)
+2.5 Baker: count(n=3), look(at=Vera)

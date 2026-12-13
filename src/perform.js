@@ -265,7 +265,7 @@
       }
       if (!ok) return;
       // enumerations and places
-      const enumOf = { name: Object.keys(CharPoses.moodMotion || {}), mood: Object.keys(MOODS), how: ['up', 'front', 'side'], hand: ['near', 'far', 'both'], from: ['left', 'right'], end: ['stop', 'skid'] };
+      const enumOf = { name: Object.keys(CharPoses.moodMotion || {}), mood: Object.keys(MOODS), how: ['up', 'front', 'side', 'pinch'], hand: ['near', 'far', 'both'], from: ['left', 'right'], end: ['stop', 'skid'] };
       for (const a of Object.keys(enumOf)) if (a in args && enumOf[a].indexOf(args[a]) < 0) {
         // a misspelt mood or face name is an error: the film would show the wrong feeling (or none)
         if (a === 'mood' || (a === 'name' && name === 'mood')) {
@@ -726,6 +726,7 @@
         if (body && k.footNear) c._fN = footSpec(k.footNear); if (body && k.footFar) c._fF = footSpec(k.footFar);
         if (k.hands) c.hands = typeof k.hands === 'string' ? k.hands : [k.hands.near || 'relaxed', k.hands.far || 'relaxed'];
         if (k.mouth !== undefined) c.mouth = k.mouth;
+        if (k.wristNear !== undefined) c._wN = +k.wristNear; if (k.wristFar !== undefined) c._wF = +k.wristFar;   // wrist flex (degrees) on a key that places that arm
         const norm = h => { const s = typeof h === 'string' ? { at: h } : Array.isArray(h) ? { at: h[0], dx: h[1], dy: h[2] } : Object.assign({}, h); if (def.wall !== undefined) s.wall = +def.wall;
           if (/^partner\./.test(s.at)) { s.who = (args && args.with) || ''; s.apart = args && isFinite(+args.apart) ? +args.apart : 1; s.size = sz; }
           return s; };
@@ -795,6 +796,7 @@
         c['_tg' + side] = c[hk];
         delete c[hk];
       }
+      for (const c of out) for (const [wk, ak] of [['_wN', 'armN'], ['_wF', 'armF']]) if (c[wk] !== undefined) { if (c[ak]) c[ak][2] = c[wk]; delete c[wk]; }
       // anticipation: a small counter-move before the first key; settle: a small overshoot after the last
       const NUM = ['lean', 'bend', 'twist', 'head', 'neck', 'tilt', 'x', 'h', 'armN', 'armF'];
       const an = def.anticipation === undefined ? 1 : +def.anticipation, se = def.settle === undefined ? 1 : +def.settle;
@@ -889,7 +891,7 @@
     // beat grid step (s) at a time, 0 = none (stage.js passes env.grid from the script's clock: tempo)
     const gridAt = t => { try { const g = env.grid ? +env.grid(t) : 0; return g > 0.05 ? g : 0; } catch (e) { return 0; } };
     const onGrid = (t, g) => g ? Math.ceil(t / g - 1e-6) * g : t;
-    function gaitSegs(spec, t, cur, targetX, speed, steps, endMode, prev) {
+    function gaitSegs(spec, t, cur, targetX, speed, steps, endMode, prev, wa) {
       const list = [];
       const dirn = Math.sign(targetX - cur.x) || cur.facing;
       if (Math.abs(targetX - cur.x) < 0.05 * L * k) return list;
@@ -915,6 +917,20 @@
       p.bounce *= (1 - 0.5 * (MO.weight - 0.3)) * (0.8 + 0.4 * MO.energy); p.armSwing *= 0.8 + 0.4 * MO.energy;
       p.cadence *= 0.92 + 0.16 * MO.energy;
       { const mv = moodVec(t); p.cadence *= 1 + mv.cadence; p.stride *= 1 + mv.stride; p.armSwing *= Math.max(0, 1 + mv.swing); p.bounce *= Math.max(0, 1 + mv.bounce); }
+      // walk character (gait=stroll|hurry|trudge|carry, clips.js gaits) and per-call numbers on top
+      const GS = Object.assign({}, (wa && (CharClips.gaits || {})[wa.gait]) || {});
+      if (wa) for (const f of ['stride', 'cadence', 'swing', 'bounce']) if (+wa[f] > 0) GS[f] = (GS[f] || 1) * +wa[f];
+      if (wa && +wa.lean) GS.lean = (GS.lean || 0) + +wa.lean;
+      if (Object.keys(GS).length) {
+        const m = (f, d) => GS[f] === undefined ? d : +GS[f];
+        p.stride *= m('stride', 1); p.cadence *= m('cadence', 1); p.armSwing *= m('swing', 1); p.bounce *= m('bounce', 1);
+        p.toeUp *= m('heel', 1); p.toeOff *= m('toe', 1); p.kneeLift *= m('lift', 1); p.heelKick *= m('kick', 1); p.twist *= m('twist', 1);
+        p.clear *= m('clear', 1) * Math.sqrt(m('lift', 1));
+        p.elbowBend += m('elbow', 0) * D2R; p.lean += m('lean', 0) * D2R; p.duty = clamp(p.duty + m('duty', 0), 0.5, 0.75);
+        p.dip += m('dip', 0); p.crouch += m('crouch', 0); p.headStab = clamp(m('stab', p.headStab), 0, 1);
+        if (GS.lag !== undefined) p.armLag = +GS.lag;
+        p._neck = m('neck', 0) * D2R; p._head = m('head', 0) * D2R;
+      }
       if (spec.gait === 'run') {
         p.stride *= Math.pow(vSpeed, 0.5); p.cadence *= Math.pow(vSpeed, 0.35);
         p.duty = clamp(p.duty - 0.06 * (vSpeed - 1), AGE === 4 ? 0.52 : 0.2, 0.6); p.lean += 0.07 * (vSpeed - 1);
@@ -957,7 +973,7 @@
         const g = CharGait.pose(params, ph, ch), X = offset + Math.floor(ph) * S;
         const St = cloneS(E.S);
         St.rx = X + g.root[0]; St.ry = g.root[1];
-        St.lean = g.spineLean; St.tilt = g.pelvisTilt; St.twist = g.chestTwist; St.neck = g.neck; St.head = g.headTilt;
+        St.lean = g.spineLean; St.tilt = g.pelvisTilt; St.twist = g.chestTwist; St.neck = g.neck + (params._neck || 0); St.head = g.headTilt + (params._head || 0);
         for (const s of SIDES) {
           St.feet[s] = { x: X + g.legs[s].foot[0], y: g.legs[s].foot[1], a: g.legs[s].footAngle };
           St.arms[s] = [g.arms[s].shoulder, g.arms[s].elbow, g.arms[s].wrist];
@@ -1133,12 +1149,12 @@
       const spec = ev.spec;
       let list = [];
       if (ev.name === 'walk' || ev.name === 'run' || ev.name === 'sneak') {
-        list = gaitSegs(spec, ev.t, cur, resolvePlace(ev.args.to, ev.t)[0], ev.args.speed, ev.args.steps, ev.args.end, prevSeg);
+        list = gaitSegs(spec, ev.t, cur, resolvePlace(ev.args.to, ev.t)[0], ev.args.speed, ev.args.steps, ev.args.end, prevSeg, ev.args);
       } else if (ev.name === 'enter') {
         const fx = offX(ev.args.from);
         const st = Object.assign({}, cur, { x: fx, facing: ev.args.from === 'right' ? -1 : 1 });
         st.S = resolveKey(STAND, cur.S, {});
-        list = gaitSegs(spec, ev.t, st, x0, ev.args.speed, ev.args.steps);
+        list = gaitSegs(spec, ev.t, st, x0, ev.args.speed, ev.args.steps, undefined, undefined, ev.args);
         if (!list.length) list = [{ t0: ev.t, end: ev.t, at: () => mkState(st.S, fx, st.facing) }];
       } else if (ev.name === 'jump') {
         const useClip = spec.clip && prepClip(spec.clip) && ev.args.pose !== 'leap' && !gridAt(ev.t);
@@ -1258,11 +1274,26 @@
     const faces = evs.filter(e => e.channel === 'face');
     // ---- speech: say(text, for, track, words, visemes, beats) -> mouth cues per line (src/speech.js) ----
     const says = [];
+    // co-speech styles (docs/SPEECH.md): amp = beat size, gap = least time between beats, rest = hand in
+    // gesture space [shoulder, elbow] rad, hand shape, both hands, nod, brow (+ lift, - knit), lid, open
+    // (mouth), lean (toward the listener, rad), breath, gaze (looks away while forming a phrase), shift
+    // (weight between phrases), rise (up on the beats), mouthHand (hand beside the mouth)
+    const TALK = {
+      plain: { amp: 0, turn: 0, gap: 0.6, nod: 0.1, brow: 0.35, lid: 1, open: 1, lean: 0, breath: 0.7, gaze: 0.6, shift: 0.6 },
+      beats: { amp: 0.7, turn: 0, gap: 0.5, rest: [0.34, 1.45], hand: 'open', nod: 0.1, brow: 0.45, lid: 1, open: 1, lean: 0.01, breath: 0.8, gaze: 0.6, shift: 0.7 },
+      calm: { amp: 0.55, gap: 0.55, rest: [0.1, 1.5], hand: 'cup', nod: 0.08, brow: 0.45, lid: 0.97, open: 0.95, lean: 0.015, breath: 1, gaze: 1, shift: 1 },
+      excited: { amp: 1.35, gap: 0.34, rest: [0.55, 1.9], hand: 'open', both: 1, nod: 0.13, brow: 1.3, lid: 1.14, open: 1.25, lean: -0.035, breath: 1.6, gaze: 0.25, shift: 1.4, rise: 0.022 },
+      whisper: { amp: 0, gap: 0.6, nod: 0.05, brow: 0.4, lid: 0.94, open: 0.45, lean: 0.15, neck: 0.12, breath: 0.6, gaze: 0, dart: 1, shift: 0.3, mouthHand: [1.4, 1.95] },
+      firm: { amp: 1.15, gap: 0.42, rest: [0.46, 1.5], hand: 'flat', chop: 1, nod: 0.15, brow: -0.7, lid: 0.86, open: 1.08, lean: 0.045, breath: 1.2, gaze: 0.2, shift: 0.6 },
+    };
     for (const e of evs.filter(q => q.channel === 'say')) {
       const a = e.args, nv = a.visemes ? String(a.visemes).split(/[\s,]+/).filter(Boolean).length : 0;
       const dur = +a.for > 0 ? +a.for : nv ? nv * 0.4 : (CharSpeech ? CharSpeech.estimate(a.text) : 1);
       const cs = CharSpeech ? CharSpeech.cues(a, dur, env.tracks || (typeof globalThis !== 'undefined' && globalThis.CharTracks) || {}) : [];
-      says.push({ t: e.t, dur, cues: cs, beats: +a.beats > 0 });
+      const sty = TALK[a.style] ? a.style : (+a.beats > 0 ? 'beats' : 'plain'), TS0 = TALK[sty];
+      const ph = CharSpeech && CharSpeech.phrases ? CharSpeech.phrases(cs).map(p => [e.t + p[0], e.t + p[1]]) : [[e.t, e.t + dur]];
+      const bt = TS0.amp > 0 && CharSpeech && CharSpeech.beatTimes ? CharSpeech.beatTimes(cs, TS0.gap).map(q => e.t + q) : [];
+      says.push({ t: e.t, dur, cues: cs, beats: +a.beats > 0, style: sty, T: TS0, ph: ph.length ? ph : [[e.t, e.t + dur]], bt });
       endOf[e.i] = e.t + dur;
     }
     for (let i = 0; i + 1 < says.length; i++) says[i].dur = Math.min(says[i].dur, says[i + 1].t - says[i].t);
@@ -1273,6 +1304,35 @@
       const r = CharSpeech.at(s.cues, t - s.t), fade = 1 - smooth((t - s.t - s.dur) / 0.15);
       r.open *= fade; r.beats = s.beats;
       return r;
+    }
+    // the talk layer at t: gesture-space envelope E, beat strokes (p < 0 = the down stroke landing on
+    // the stressed syllable, a small lift before it), breath before each phrase, weight shift, gaze away
+    function talkAt(t) {
+      let q = null;
+      for (const s of says) if (s.t - 0.6 <= t && t < s.t + s.dur + 0.9) q = s;
+      if (!q) return null;
+      const T = q.T, end = q.t + q.dur;
+      let E = T.amp > 0 || T.mouthHand ? smooth((t - (q.t - 0.32)) / 0.42) * (1 - smooth((t - end - 0.05) / 0.6)) : 0;
+      // between phrases with a long pause the hands sink half way (a whisper's hand stays at the mouth)
+      if (!T.mouthHand) for (let i = 0; i + 1 < q.ph.length; i++) { const g0 = q.ph[i][1], g1 = q.ph[i + 1][0]; if (g1 - g0 > 0.45 && t > g0 && t < g1) E *= 1 - 0.5 * Math.sin(Math.PI * (t - g0) / (g1 - g0)); }
+      const sw = T.chop ? 0.055 : 0.075;
+      let p = 0, pf = 0;
+      for (const b of q.bt) {
+        const d = t - b, df = d - 0.035;
+        if (d > -0.4 && d < 0.4) p += 0.45 * Math.exp(-Math.pow((d + 0.17) / 0.08, 2)) - Math.exp(-Math.pow((d - 0.01) / sw, 2)) + 0.18 * Math.exp(-Math.pow((d - 0.2) / 0.09, 2));
+        if (df > -0.4 && df < 0.4) pf += 0.45 * Math.exp(-Math.pow((df + 0.17) / 0.08, 2)) - Math.exp(-Math.pow((df - 0.01) / sw, 2)) + 0.18 * Math.exp(-Math.pow((df - 0.2) / 0.09, 2));
+      }
+      // breath: an in-breath just before each phrase (bigger before the first)
+      let br = 0;
+      q.ph.forEach((ph, i) => { const d = t - (ph[0] - 0.42); if (d > 0 && d < 0.48) br = Math.max(br, (i ? 0.55 : 1) * Math.sin(Math.PI * d / 0.48)); });
+      // weight shift: each phrase settles the weight a little to the other side
+      let sh = 0;
+      q.ph.forEach((ph, i) => { sh += (i % 2 ? -1 : 1) * (i ? 2 : 1) * smooth((t - ph[0] + 0.25) / 0.5) * 0.5; });
+      sh *= 1 - smooth((t - end - 0.2) / 0.8);
+      // gaze: away while a phrase is being formed, back to the listener for its stressed words
+      let gz = 0;
+      for (const ph of q.ph) { const L0 = ph[1] - ph[0]; if (L0 < 0.7) continue; const u = (t - ph[0] + 0.15) / Math.min(1.1, 0.55 * L0); if (u > 0 && u < 1) gz = Math.max(gz, Math.sin(Math.PI * u)); }
+      return { q, T, E, p, pf, br, sh, gz, end };
     }
     // ---- face parameters (brows, lids, smile) blended between face/mood lines over 0.35 s ----
     const FP = CharPoses.faceParams || {};
@@ -1442,6 +1502,18 @@
       }
       S.lean += add.lean; S.head += add.head; S.twist += add.twist; S.ry += add.h; S.neck += add.neck; S.bend = (S.bend || 0) + add.bend; S.faceTurn = (S.faceTurn || 0) + add.turn;
       S.aim = { near: aimS.near || !!(st.aim && st.aim.near), far: aimS.far || !!(st.aim && st.aim.far) };
+      const busy = gestures.some(g => g.t0 <= t && t < Math.min(g.end, g.cut));
+      const TK = says.length ? talkAt(t) : null;
+      // whisper: the near hand goes beside the mouth, palm toward the listener
+      if (TK && TK.T.mouthHand && TK.E > 0 && !busy && !aimS.near && holdArm !== 'near') {
+        // raw angles, not a mouth landmark: the IK flips between branches while the head nods; the upper
+        // arm comes forward, the forearm folds up so the hand stands beside the mouth, fingers up
+        const mh = TK.T.mouthHand, ew = smooth(clamp(1.5 * TK.E - 0.5, 0, 1));   // the shoulder lags, the elbow leads: the hand rises and drops close to the body
+        S.arms.near[0] = lerp(S.arms.near[0], mh[0] - S.lean * 0.5, ew);
+        S.arms.near[1] = lerp(S.arms.near[1], mh[1], smooth(clamp(TK.E * 2, 0, 1)));
+        aimS.near = true; S.aim.near = true; if (TK.E > 0.3) handsOut.near = 'flat';
+        S.arms.near[2] = lerp(S.arms.near[2], -0.25, TK.E);
+      }
       // hands that a key sends to a landmark land on it on THIS body in THIS pose (posture, mood, lean)
       const rk = (st.reach || []).concat(gestReach), contacts = [];
       for (const sd of SIDES) {
@@ -1460,10 +1532,36 @@
       S.armStretch = armStretch;
       // speech: a small nod on stressed syllables, beat gestures of the free near hand (beats=1)
       const spk = speechAt(t);
+      const mvS = moodEvs.length ? moodVec(t) : { tempo: 0, swing: 0 };
       if (spk) {
-        const mvS = moodEvs.length ? moodVec(t) : { tempo: 0 };
-        S.head += 0.1 * spk.stress * (1 - 0.5 * clamp(mvS.tempo, 0, 1)) + 0.05 * spk.emph; S.neck += 0.04 * spk.stress; S.lean += 0.02 * spk.stress;
-        if (spk.beats && !aimS.near && !gestures.some(g => g.t0 <= t && t < Math.min(g.end, g.cut))) { S.arms.near[0] += 0.22 * spk.stress + 0.1; S.arms.near[1] += 0.35 * spk.stress + 0.4; S.hands.near = 'open'; }
+        const nod = TK ? TK.T.nod / 0.1 : 1;
+        S.head += (0.1 * spk.stress * (1 - 0.5 * clamp(mvS.tempo, 0, 1)) + 0.05 * spk.emph) * nod; S.neck += 0.04 * spk.stress * nod; S.lean += 0.02 * spk.stress * nod;
+      }
+      if (TK) {
+        // the body talks (docs/SPEECH.md "Co-speech"): breath, lean, weight shift, gaze, beats; a sad or
+        // tired mood shrinks the gestures, a happy or angry one grows them
+        const T = TK.T, ms = clamp(1 + 0.6 * (mvS.swing || 0), 0.35, 1.5) * (0.8 + 0.4 * MO.energy);
+        const b = TK.br * T.breath;
+        S.chest = (S.chest || 1) * (1 + 0.035 * b); S.ry += 0.01 * L * b; S.head -= 0.05 * b; S.neck -= 0.02 * b;
+        for (const s of SIDES) S.arms[s][0] += 0.04 * b;
+        S.rx += 0.022 * L * TK.sh * T.shift; S.lean += 0.012 * TK.sh * T.shift;
+        const inLine = clamp(Math.min((t - TK.q.t + 0.3) / 0.4, (TK.end + 0.6 - t) / 0.6), 0, 1);
+        S.lean += T.lean * smooth(inLine); S.neck += (T.neck || 0) * smooth(inLine); S.head += (T.neck || 0) * 0.5 * smooth(inLine);
+        if (T.turn !== 0) S.faceTurn = (S.faceTurn || 0) + 0.22 * TK.gz * T.gaze; S.head -= 0.06 * TK.gz * T.gaze;
+        if (T.rise) S.ry += T.rise * L * Math.max(0, -TK.p) * TK.E * ms;
+        if (T.amp > 0 && !busy) {
+          const A = T.amp * ms, sides = T.both ? SIDES : ['near'];
+          for (const sd of sides) {
+            if (aimS[sd] || S.aim[sd] || holdArm === sd || (holds.some(h => h.t0 <= t && t < h.end && h.how === 'front'))) continue;
+            const far = sd === 'far', pp = far ? TK.pf : TK.p, E = TK.E * (far ? 0.85 : 1), r = T.rest;
+            const w0 = clamp(E, 0, 1);
+            S.arms[sd][0] = lerp(S.arms[sd][0], r[0] - (far ? 0.08 : 0) + 0.12 * A * pp, w0);
+            S.arms[sd][1] = lerp(S.arms[sd][1], r[1] + 0.32 * A * pp, w0);
+            S.arms[sd][2] = lerp(S.arms[sd][2], (T.chop ? -0.1 : 0.15) + 0.25 * A * pp, w0);
+            if (E > 0.45) S.hands[sd] = T.hand;
+          }
+        }
+        S.talk = { brow: T.brow, lid: T.lid, open: T.open, gz: TK.gz * T.gaze, dart: T.dart ? TK.E : 0, E: TK.E };
       }
       // ---- look ----
       const lk = lookAt(t, st, S);
@@ -1775,6 +1873,49 @@
       return 0;
     })();
     const add2 = (a, b) => [a[0] + b[0], a[1] + b[1]];
+    // ---- hands (docs/RIG.md "Hands"): the named hand of each frame becomes finger curls that blend
+    // over about 0.2 s (centred, so the fingers start to form a little before the arm arrives); the
+    // wrist trails the forearm's swing and overshoots as it stops (a damped spring), and leads it a
+    // touch as a move starts. Values on a 1/60 s grid, cached, so sampling stays a pure function of t.
+    const handCache = new Map();
+    function handInfo(n) {
+      let r = handCache.get(n);
+      if (r) return r;
+      const c = core(n / 60), S = c.S, cp = ch.parts || {}, hn = Object.assign({}, S.hands);
+      if (cp.holdNear && hn.near === 'relaxed') hn.near = 'grip';
+      if (cp.holdFar && hn.far === 'relaxed') hn.far = 'grip';
+      if (c.held && (hn[c.held.side] === 'relaxed' || hn[c.held.side] === 'open')) hn[c.held.side] = 'grip';   // the hand closes on the prop
+      r = { hn, fa: { near: S.arms.near[0] + S.arms.near[1] - S.lean, far: S.arms.far[0] + S.arms.far[1] - S.lean }, aim: S.aim || {} };
+      if (handCache.size > 6000) handCache.clear();
+      handCache.set(n, r);
+      return r;
+    }
+    const WSPR = (() => { const w = [], om = TAU * 3.2, z = 0.45, od = om * Math.sqrt(1 - z * z); let tot = 0;
+      for (let i = 0; i <= 18; i++) { const tau = i / 60, v = Math.exp(-z * om * tau) * Math.sin(od * tau + 0.35); w.push(v); tot += v; }
+      return w.map(v => v / tot); })();
+    function handsAt(t) {
+      if (!CharRig.handVec) return null;
+      const n0 = Math.round(t * 60), fing = {}, wrist = {};
+      for (const sd of SIDES) {
+        let acc = null, wt = 0;
+        for (let i = -6; i <= 6; i++) {
+          const w = 7 - Math.abs(i), v = CharRig.handVec(handInfo(n0 + i).hn[sd]);
+          if (!acc) acc = v.map(x => x * w); else for (let j = 0; j < v.length; j++) acc[j] += v[j] * w;
+          wt += w;
+        }
+        const v = acc.map(x => x / wt);
+        // never quite still: the curl of a resting hand drifts a little
+        const dr = 0.05 * Math.sin(t * 0.83 + (sd === 'far' ? 1.9 : 0)) + 0.03 * Math.sin(t * 2.1 + 0.7);
+        for (let j = 3; j <= 10; j++) v[j] = Math.max(0, v[j] + dr * (0.6 + 0.1 * j) * (v[j] < 1.4 ? 1 : 0.3));
+        fing[sd] = v;
+        const a0 = handInfo(n0).fa[sd];
+        let lp = 0;
+        for (let i = 0; i < WSPR.length; i++) lp += WSPR[i] * (t - i / 60 < 0 ? a0 : handInfo(n0 - i).fa[sd]);
+        const lead = handInfo(n0 + 6).fa[sd] - a0, k = handInfo(n0).aim[sd] ? 0.35 : 1;
+        wrist[sd] = clamp(k * (0.6 * (lp - a0) + 0.22 * lead), -0.7, 0.7);
+      }
+      return { fing, wrist };
+    }
     function sample(t) {
       t = Number(t);
       if (!isFinite(t)) t = 0;
@@ -1804,7 +1945,21 @@
       const swaps = { hand: S.hands.near, handFar: S.hands.far, mouth: sp ? (sp.u < 0.5 ? sp.a : sp.b) : (S.mouth || mood.mouth), eye: mood.eye, brow: mood.brow };
       pose.face = { blink, eye, mouth: swaps.mouth, turn: S.faceTurn || 0, browH: fp.browH, browLift: sp ? sp.emph : 0, browA: fp.browA, lid: fp.lid, smile: fp.smile, speaking: !!sp };
       if (sp) Object.assign(pose.face, { open: sp.open, wide: sp.wide, round: sp.round, teeth: sp.teeth, tongue: sp.tongue, viseme: [sp.a, sp.b, sp.u] });
+      const tk = S.talk;
+      if (tk) {
+        // brows and lids mark the stressed syllables (firm: knit and narrowed), the mouth opens per style;
+        // the eyes leave the listener while a phrase forms (up), or dart about (whisper)
+        const st = sp ? sp.stress : 0, iw = clamp(tk.E || (sp ? 1 : 0), 0, 1);
+        pose.face.browLift = (sp ? sp.emph : 0) + Math.max(0, tk.brow) * st;
+        if (tk.brow < 0) { pose.face.browA = (pose.face.browA || 0) + tk.brow * 0.6 * iw; pose.face.browH = (pose.face.browH || 0) + tk.brow * (0.3 + 0.3 * st) * iw; }
+        pose.face.lid = (pose.face.lid || 1) * (1 + (tk.lid - 1) * iw * (tk.lid > 1 ? 0.6 + 0.6 * st : 1));
+        if (sp) pose.face.open *= tk.open;
+        eye[1] = clamp(eye[1] + 0.7 * tk.gz, -1.2, 1.2);
+        if (tk.dart) eye[0] = clamp(eye[0] + tk.dart * 1.4 * Math.sign(Math.sin(t * 2.6)) * Math.min(1, Math.abs(Math.sin(t * 2.6)) * 4) - 0.4 * tk.dart, -1.2, 1.2);
+      }
       pose.swaps = { hand: { near: S.hands.near, far: S.hands.far }, mouth: swaps.mouth, eye: swaps.eye, brow: swaps.brow };
+      const hd = handsAt(t);
+      if (hd) { pose.fingers = hd.fing; for (const s of SIDES) pose.arms[s].wrist += hd.wrist[s]; }
       pose.squash = S.squash.slice();
       const chains = {};
       if (sim && simNames.length) {

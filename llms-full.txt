@@ -129,6 +129,35 @@ Click a preview for the MP4. All clips on one page: [`gallery/index.html`](galle
 - **Kai, the cave:** Claude Sonnet, 221,852 tokens, 13.9 minutes.
 - **First Jump:** Claude Opus, 391,611 tokens, 35.7 minutes. CharAI lost this comparison on cost and looks, and it has not been re-run.
 
+## Motion library
+
+Seventeen five-second clips, each with a short recipe and the complete script that made it: watch one, copy it, change a skin or a number, and check it. Click a preview for the MP4.
+
+<p align="center">
+<a href="media/cases/stroll.mp4"><img src="media/cases/stroll.webp" alt="A relaxed stroll" width="32%"></a>
+<a href="media/cases/hurry.mp4"><img src="media/cases/hurry.webp" alt="Hurrying, late" width="32%"></a>
+<a href="media/cases/count.mp4"><img src="media/cases/count.webp" alt="Counting one, two, three" width="32%"></a>
+<a href="media/cases/calm.mp4"><img src="media/cases/calm.webp" alt="A calm explanation" width="32%"></a>
+<a href="media/cases/animal-dog-trot.mp4"><img src="media/cases/animal-dog-trot.webp" alt="A dog walks, trots and sits" width="32%"></a>
+<a href="media/cases/animal-cat-stretch.mp4"><img src="media/cases/animal-cat-stretch.webp" alt="A cat walks, stretches and sits" width="32%"></a>
+</p>
+
+- **Relaxed stroll:** unhurried walking with loose arms that trail the shoulders.
+- **Hurrying, late:** quick, pumping steps with a forward lean and eyes on the goal.
+- **Counting:** each finger unfolds on a beat, with a small nod.
+- **Calm explanation:** slow beats on stressed words, a low cupped hand, and a listener who nods.
+- **Dog:** the walk speeds up into a trot with no stop, and the paws stay planted.
+- **Cat:** front paws reach forward, the chest drops and the rear stays high; then the tail curls round.
+
+All seventeen are on [`gallery/cases.html`](gallery/cases.html), with copy buttons for the script and for a ready prompt for your agent. The index with the notes, films and open faults is [`docs/cases/README.md`](docs/cases/README.md).
+
+What the library added, with the exact call:
+
+- **Walk styles:** `walk(to=2200, gait=stroll)`; also `hurry`, `trudge`, `carry`; per call `cadence=0.7, lean=-6`.
+- **Finger poses:** `count(n=3)`, `pointbeckon(times=2)`, `pluck(ahead=1.3, up=-0.9)` then `examine(for=1.3)`.
+- **Speaking styles:** `say("Psst.", for=2.8, style=whisper)`; also `calm`, `excited`, `firm`.
+- **Animals:** `puppet Rex = dog at 300`, then `Rex: trot(to=900)` and `Rex: sit(wag=1)`; also `cat`.
+
 ## FAQ
 
 **What is CharAI?**
@@ -323,6 +352,7 @@ It worked if the second prints `OK:` and the third writes the PNG. Sheet, render
 | "a fat chef with a moustache", "an old man with a cane" | Draw a character |
 | "make him do a cartwheel", "she should facepalm" | Add an action (`ls actions/` first) |
 | "they hug", "hand over a loaf" | Write a film (pair and prop calls) |
+| "make it move like a tired walk", "a whisper", "a dog trotting" | Start from a motion case: `docs/cases/README.md` (watch, copy the script, adapt, check) |
 | "put the character on my page", "MP4", "transparent video" | Embed or export |
 
 ## Write a film
@@ -377,18 +407,22 @@ Channels: calls on one line start together and must use different channels. Acto
 
 | Group | Calls (required arguments first) |
 | --- | --- |
-| moving | `walk(to, speed=1)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` `bounce(times=3)` |
+| moving | `walk(to, speed=1, gait=stroll\|hurry\|trudge\|carry, stride=1, cadence=1, swing=1, bounce=1, lean=0)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` `bounce(times=3)` |
 | poses | `idle()` `stand()` `kneel()` `crouch()` `sit(on=0)` `recoil()` |
-| gestures | `wave(hand=near\|far\|both)` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `bow()` `shrug()` `clap(times=4)` `dance()` |
+| gestures | `wave(hand=near\|far\|both)` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `bow()` `shrug()` `clap(times=4)` `dance()` `count(n=3)` `explain(for)` `dismiss()` `beckon()` `pointbeckon()` `shakehead()` |
 | feelings | `mood(name, strength=1)` neutral happy sad angry scared tired proud shy; `face(mood, strength=1)` adds excited surprised determined |
-| face, speech | `look(at=front)` a name or up down front back; `nod()`; `say("text", for=0, beats=0)` |
+| face, speech | `look(at=front)` a name or up down front back; `nod()`; `say("text", for=0, beats=0, style=calm\|excited\|whisper\|firm)`: the body talks too |
 | pairs | `hug(with)` `handshake(with)` `highfive(with)` `pat(with)` `shove(with)` `give(with, prop)` `throwto(with, prop)`; `speed=` or `for=` sets length |
-| props | `pickup(prop)` `putdown()` `hold(prop, how=front\|up\|side)` `drop()` `sit(on=chair)` `knock(on=door)` |
+| props | `pickup(prop)` `putdown()` `pluck(ahead, up)` `examine()` `hold(prop, how=front\|up\|side\|pinch, weight=0, quick=0)` `drop()` `sit(on=chair)` `knock(on=door)` |
 | camera | `cam: pan(to, over=1.5)` `follow(target)` `cut(to, zoom=0)` `zoom(to, over=1)` `shake(amount=8)` `fade(dir=out\|in)` `frame(on, top=head, bottom=thigh, x=0.35)` `home()` |
 | text | `caption: "text", for=3, by=Name, at=top` `caption: clear` `card: "text", for=0, sub="..."` |
 | world | `wind: gust(amount=1, over=1.5)` `wind: blow(amount=0.3)` |
 
 Levels for `frame`: head chin chest waist hip thigh knee feet. Full tables: `docs/AUTHORING.md`.
+
+Real-looking motion (`docs/cases/`): pick a walk character with `gait=` (`docs/ACTIONS.md` "Gait"),
+a speaking manner with `say(style=)` (`docs/SPEECH.md` "Co-speech"); generated hands have fingers
+(`docs/RIG.md` "Hands"). Frame close (`frame(on=X, top=head, bottom=waist)`) when hands or faces matter.
 
 ## Draw a character
 
@@ -457,7 +491,11 @@ Every `fill` is a palette name or `'#rrggbb'`. `swap` only in `parts.head`; garm
   ] }; })(typeof self !== 'undefined' ? self : this);
 ```
 
-Landmarks: top forehead eye mouth chin ear backhead neck chest belly hip back seat knee ground front up out down wall wallHigh wallLow. Pair files (`pair: true`, roles `a` and `b`): `docs/PAIRS.md`. All key fields: `docs/ACTIONS.md`.
+Hand shapes for `hands:` relaxed open flat cup curl fist grip point pinch thumb count1..count5; `wristNear: 20` flexes the wrist on a key that places that arm. Landmarks: top forehead eye mouth chin ear backhead neck chest belly hip back seat knee ground front up out down wall wallHigh wallLow. Pair files (`pair: true`, roles `a` and `b`): `docs/PAIRS.md`. All key fields: `docs/ACTIONS.md`.
+
+## Animals
+
+`puppet Rex = dog at 300` (also `cat`; older `bird bear lamb`). States: `walk(to)` `trot(to)` `gallop(to)` (the gait follows the speed), `stand` `sit(wag=1)` `lie` `getup` `sniff` `look(at=Kai)` `bark(times=2)` / `meow` `wag` `stretch` `shake`, e.g. `2.0 Rex: trot(to=900)`, `+0 Rex: sit()`. A new four-legged animal is body numbers plus a drawn head on `src/quad.js`: `docs/ANIMALS.md`.
 
 ## Embed or export
 
@@ -504,7 +542,7 @@ Warnings do not fail the check, but `camera wants x=5000 but stops at x=760` mea
 
 ## Limits and known issues
 
-- Side view only; flat cartoon styles; believable, not simulated, physics; simple hands.
+- Side view only; flat cartoon styles; believable, not simulated, physics; fingers in profile only (no crossing in depth).
 - Not built: hand in hand, carrying a child, pushing a heavy object, three or more people in one action.
 - Speech is text-driven, not polished; films over 30 s are untested. Details: `docs/KNOWN-ISSUES.md`.
 
@@ -514,6 +552,7 @@ Warnings do not fail the check, but `camera wants x=5000 but stops at x=760` mea
 - `docs/CHARACTER.md`: hair, clothes, face of a skin. `docs/RIG.md`: a skin field not in it.
 - `docs/ACTIONS.md`: action keys and landmark tables.
 - `docs/SPEECH.md`: lip sync and voice tracks. `docs/VOICE-WINDOWS.md`: a voice track on Windows.
+- `docs/cases/README.md`: 17 motion cases (walks, hands, talking, animals), each a clip, a recipe and a complete script to copy. `docs/ANIMALS.md`: dogs, cats, birds.
 - `docs/PAIRS.md`: two-character actions. `docs/PROPS.md`: pick up, sit on, knock, throw.
 - `docs/HOSTS.md`: web component, Remotion, transparent video.
 - `docs/KNOWN-ISSUES.md`: something looks wrong. `examples/README.md`: one runnable example per idea.
@@ -992,7 +1031,7 @@ falls back to the first one):
 
 | Kind | Frame | Names |
 | --- | --- | --- |
-| `hand` | hand frame | `relaxed`, `fist`, `open`, `point`, `grip`, `thumb` (thumb up) |
+| `hand` | hand frame | `relaxed`, `fist`, `open`, `point`, `grip`, `thumb` (thumb up); optional: `pinch`, `flat`, `cup`, `curl`, `count1` .. `count5` (see 8a) |
 | `eye` | head frame | `open`, `wide`, `narrow`, `closed`, `happy`, `sad` (an entry with `look: 1` follows the gaze) |
 | `brow` | head frame | `neutral`, `up`, `down`, `worried` |
 | `mouth` | head frame | `neutral`, `smile`, `open`, `o`, `worried`, `grit`, `sad` |
@@ -1020,6 +1059,36 @@ swaps: {
 A skin's swaps replace the generated ones kind by kind (giving `eye` keeps the generated
 mouth and brows). Where they draw: the `{ swap: 'eye' }` entries in `parts.head`, or on top
 of the head if `parts.head` has none.
+
+## 8a. Hands (generated fingers)
+
+A skin with `build` and no `swaps.hand` and no `parts.hand` gets an articulated hand: a palm, four
+fingers and a thumb, two segments each, drawn in the hand frame from 14 numbers per pose: [thumb
+spread, thumb curl 1, 2, index 1, 2, middle 1, 2, ring 1, 2, pinky 1, 2, fan, pinch, palm up]. Curls
+are radians (0 straight .. 1.75 folded) toward the palm (-y); `fan` spreads the fingers; `pinch` 1
+bends the thumb onto the index tip; `palm up` 1 mirrors the hand so the palm faces +y.
+
+| Pose | Shape |
+| --- | --- |
+| `relaxed` | soft curl, fingers stepped (pinky most) |
+| `open`, `flat` | fingers straight, spread / together (a chop, a "stop") |
+| `cup`, `curl` | palm up, soft (offering, explaining) / fingers curled in (beckoning) |
+| `fist`, `grip` | folded / closed round a handle |
+| `point`, `thumb` | index straight / thumb up, others folded |
+| `pinch` | thumb tip on the index tip, others curled (a coin, a pebble) |
+| `count1` .. `count5` | one to four fingers straight from the index, fanned; 5 adds the thumb |
+
+The hand name of each frame (from actions, gestures, moods, held props) becomes finger curls that
+blend over about 0.2 s, centred, so a hand starts forming a little before the arm arrives. A hand
+holding a prop closes to `grip` (unless an action shapes it). A resting hand's curl drifts a little.
+The wrist trails the forearm's swing and overshoots as it stops (a damped spring, about 3 Hz), and
+leads it slightly as a move starts; a hand on a landmark gets a third of that. The numbers are
+`CharRig.HANDPOSES` in `src/rig.js`; `CharRig.fingerHand(v, handLength)` draws one.
+
+A skin with its own `swaps.hand` keeps its drawings. A pose it lacks shows the nearest one it has:
+`pinch` -> `grip`, `point`, `fist`; `count1` -> `point`; `count2` .. `count5`, `flat`, `cup` ->
+`open`; `curl` -> `grip`, `fist`; then `relaxed`. No new skin fields: hand size is `build.hand`,
+the grip point `grip`, hand over or under the forearm `handZ`, as before.
 
 ## 8b. Face swaps (expressions and speech)
 
@@ -1588,6 +1657,14 @@ an argument), `clap` (landmarks, a loop), `stumble` (travel, feet), `getup` and 
 in a pose), `stepup` (a step, `y`), `lean` (a wall), `jumpjoy` (`air`), `skip`, `hi` (raw arm
 angles, `turn`), `scratchhead` (`contact`). Start a new action by copying the closest one.
 
+Hand and talk actions from the case library (`docs/cases/`): `count(n=3)` (fingers one per beat,
+the other index taps them), `pluck(ahead=1.1, up=0.1, lean=1)` (body: pinch a small thing off a
+table at `['hip', ahead, up]`; its grab key is at 0.65 s times the body's tempo; follow with
+`hold(prop=X, quick=1)` there), `examine(for=0)` (the pinched thing to the eyes, the wrist turns
+it), `explain(for=0)` (both hands: offer palms up, size, set down, turn over), `pointbeckon(times=2)`
+(point, then beckon with the same raised hand), `beckon(times=3)` (palm up, fingers curl),
+`dismiss()` (a backhand flick), `shakehead(times=3)`.
+
 ## 2. Moods
 
 `Mia: mood(sad)` or `mood(name=angry, strength=1.5)` colours everything she does until the next
@@ -1595,6 +1672,27 @@ angles, `turn`), `scratchhead` (`contact`). Start a new action by copying the cl
 blends over 0.6 s; `strength` 0..2. Moods: `neutral`, `happy`, `sad`, `angry`, `scared`,
 `tired`, `proud`, `shy`. `face(...)` still changes just the face. Set the mood before a walk:
 its step length and tempo are fixed when it starts (the posture still changes).
+
+### Gait: walk characters
+
+`walk(to, gait=stroll|hurry|trudge|carry)` (also on `enter`) gives a walk its own character; the
+mood still applies on top. Per-call numbers ride on top of either: `stride=`, `cadence=`, `swing=`
+(arm swing), `bounce=` are multipliers (1 = this body's own walk), `lean=` adds degrees.
+
+| gait | what changes |
+| --- | --- |
+| `stroll` | slower steps, loose arms that trail the legs (`lag`), more shoulder counter-twist, head up, a light bounce |
+| `hurry` | longer, much quicker steps, forward lean and neck, bent pumping elbows, strong heel strike |
+| `trudge` | short slow steps, flat feet that barely clear the ground, hanging arms, head down, knees give on each step |
+| `carry` | short careful steps, knees bent and giving, leaning back, head held level; pair with `hold(prop=box, weight=1)` |
+
+Each is a few numbers in `src/clips.js` (`gaits`); add a new one there with no code. Fields:
+multipliers `stride`, `cadence`, `swing`, `bounce`, `heel` (toe-up at heel strike), `toe` (toe-off
+push), `lift` (knee lift), `kick` (heel kick), `twist` (shoulders counter to the hips), `clear`
+(swing-foot clearance; low = shuffle); added `elbow`, `lean`, `neck`, `head` (degrees), `duty`
+(share of the cycle a foot is down), `dip` (stance knee give after heel strike, leg lengths),
+`crouch` (leg lengths), `lag` (arm swing delay, cycles), `stab` (0..1 head held level). Gait.js
+takes the same as `twist`, `armLag`, `headStab`, `dip`, `clear`, `drop` (pelvis rock).
 
 ## 3. Writing an action
 
@@ -1649,7 +1747,9 @@ standing (or at the first key's `pose`). A key with only `t` and `hold: true` is
 | `handNear`, `handFar` | both | put that wrist at a **landmark** (below), solved for this body |
 | `armNear`, `armFar` | both | raw angles `[shoulder, elbow, wrist]`: shoulder 0 hanging down, 90 forward, 180 up; elbow 0 straight .. 140 folded, bending the forearm forward and up; `[90, 90, 0]` puts the hand in front of the face on any body |
 | `footNear`, `footFar` | body | `[ahead, lift, toe angle]` in leg lengths from where the pelvis started (standing: `[0.12, 0, 0]`, `[-0.08, 0, 0]`), or `'step'` / `['step', dx]`. A foot down in the same place at two keys is planted between them |
-| `hands` | both | `'open'` or `{ near: 'open', far: 'fist' }`: relaxed, fist, open, point, grip, thumb (thumb up) |
+| `hands` | both | `'open'` or `{ near: 'open', far: 'fist' }`: relaxed, open, flat, cup (palm up), curl (palm up, fingers curled), fist, grip, point, pinch, thumb (thumb up), count1 .. count5. Poses blend over about 0.2 s (`docs/RIG.md` "Hands") |
+| `wristNear`, `wristFar` | both | wrist flex in degrees on a key that also places that arm (`handNear`/`armNear`); + bends the hand toward the back of the hand (up when the arm points forward) |
+| `grab` | body | `true`: the key at which a `prop=` action takes the prop (`docs/PROPS.md`) |
 | `mouth` | both | a mouth swap while this key plays (`'o'`, `'open'`, `'grit'`), `null` back to the mood |
 | `hold`, `stand` | both / body | `true`: arrive and leave with zero speed; `true`: this key is the standing pose |
 
@@ -1744,7 +1844,7 @@ only; sound is added at render time (section 5).
 | --- | --- | --- |
 | `face(mood, strength=1)` | face | brows, lids, smile and the face swaps of a mood, blended over 0.35 s. Moods: neutral, happy, excited, sad, angry, scared, surprised, determined, tired, proud, shy. strength 0..2 |
 | `mood(name, strength=1)` | mood | the body's mood (`docs/ACTIONS.md`); it also sets the face, unless a later `face` line changes it |
-| `say("text", for=0, track="", words="", beats=0)` | say | speak a line. `for` = seconds (0 = estimated, about 4.5 syllables a second plus pauses). `beats=1` adds small beat gestures of the near hand on stressed syllables |
+| `say("text", for=0, track="", words="", beats=0, style="")` | say | speak a line. `for` = seconds (0 = estimated, about 4.5 syllables a second plus pauses). `beats=1` adds beat gestures of the near hand; `style=calm\|excited\|whisper\|firm` makes the body talk in that manner (section 1b) |
 
 Speech runs beside everything else: an actor can walk, wave or sit while talking. A new `say`
 cuts the previous one. Automatic life is always on: blinks (also on every face change), small
@@ -1758,6 +1858,31 @@ eye darts, a nod on each stressed syllable, a brow lift on emphasis (the last st
 +0.3 Mia: face(sad, strength=0.7)
 +0   Mia: say("I lost my hat.")
 ```
+
+## 1b. Co-speech: the body talks too
+
+Every `say` drives the body from the line itself: phrases are split at pauses of 0.18 s or more
+(commas, full stops); an in-breath comes 0.4 s before each phrase (chest swells, shoulders and chin
+lift; bigger before the first); the weight settles to the other side at each phrase; the eyes leave
+the listener while a phrase forms and come back for its stressed words; head nods and brow lifts
+mark stressed syllables. `style=` sets the manner (`style` wins over `beats`):
+
+| style | hands | face and body |
+| --- | --- | --- |
+| (none) | none (`beats=1`: near hand, small) | breath, gaze, weight shift, nods |
+| `calm` | near hand low at the belly, cupped palm up; small down-strokes on stressed syllables at least 0.55 s apart | gaze leaves and returns, soft brows |
+| `excited` | both hands up at the chest, open; big strokes at least 0.34 s apart; rises on each stroke | brows high on stress, lids wide, mouth opens wider, deep breath, leans back |
+| `whisper` | near hand beside the mouth, flat, on the listener's side | leans in, neck forward, mouth half open, eyes dart |
+| `firm` | near hand flat, chopping strokes at least 0.42 s apart | brows knit and lids narrow on stress, slight lean in, sharp nods |
+
+A beat is a small lift 0.17 s before the stressed syllable, the down-stroke landing on it and a
+little rebound. Beats go to stressed syllables chosen at least `gap` apart: emphasised words (before
+`!`, in CAPITALS) and the first stress of each phrase first. Hands rise into gesture space 0.3 s
+before the line, sink half way in long pauses, and drop 0.6 s after it. A running arms gesture
+(`wave`, `dismiss`...), a held prop or a hand on a landmark keeps that hand out of the beats. A sad
+or tired mood shrinks the gestures, a happy or angry one grows them; low `energy` shrinks them too.
+The listener is whoever the speaker `look(at=...)`s. The numbers per style are the `TALK` table in
+`src/perform.js`; `CharSpeech.phrases(cues)` and `CharSpeech.beatTimes(cues, gap)` give the timing.
 
 ## 2. Timing sources, best first
 
@@ -1821,6 +1946,167 @@ place each line's `say` at the time the line starts in the sound file.
 - Give `for` from the real line when there is audio; without audio, leave it out.
 - Put `face(...)` just before `say`, and change it between lines, not inside one.
 - Keep lines under about 4 seconds; split long speeches into several `say` lines with `+0.2`.
+
+
+========================================
+FILE: docs/cases/README.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/README.md
+========================================
+
+# Motion library
+
+Seventeen motions, each a five-second, 30 fps clip with a short recipe and the complete `film.char` that made it. Twelve are human (on two different bodies each), five are animals. The page with all clips, copy buttons and a ready prompt for an AI agent is [`gallery/cases.html`](../../gallery/cases.html).
+
+## How to use a case
+
+1. **Watch.** Open the clip (or the preview below) and read "What to look for" in the note.
+2. **Copy.** The note has the recipe (the three to five things that make it read as real) and the full script in a code block. The page `gallery/cases.html` has a "Copy script" button and a "Copy recipe for my agent" button.
+3. **Adapt.** Each note lists two or three changes to try: another skin, another gait number, another line of speech. Copy `films/case-<slug>` to a new folder first if you want to keep the original.
+4. **Check.** Run `node tools/check.cjs films/case-<slug>`; it must print `OK`. Render with `node tools/render.cjs films/case-<slug> out.mp4 --fps=30 --bg=warm` and look at the result.
+
+An AI agent should read [`SKILL.md`](../../SKILL.md) first, then the note for the motion it wants.
+
+## Walking
+
+| Preview | Case | Main calls | Verdict | Links |
+| --- | --- | --- | --- | --- |
+| <a href="../../media/cases/stroll.mp4"><img src="../../media/cases/stroll.webp" alt="Relaxed stroll" width="180"></a> | **[Relaxed stroll](stroll.md)**<br>Unhurried walking with loose arms that trail the shoulders. | `walk(to, gait=stroll)` | somewhat better | [note](stroll.md) · [film](../../films/case-stroll/film.char) · [clip](../../media/cases/stroll.mp4) |
+| <a href="../../media/cases/hurry.mp4"><img src="../../media/cases/hurry.webp" alt="Hurrying, late" width="180"></a> | **[Hurrying, late](hurry.md)**<br>Quick, pumping steps with a forward lean and eyes on the goal. | `walk(to, gait=hurry)` | clearly better | [note](hurry.md) · [film](../../films/case-hurry/film.char) · [clip](../../media/cases/hurry.mp4) |
+| <a href="../../media/cases/trudge.mp4"><img src="../../media/cases/trudge.webp" alt="Tired trudge" width="180"></a> | **[Tired trudge](trudge.md)**<br>Short steps, feet close to the ground, arms hanging, head dropped. | `walk(to, gait=trudge)`, `face(tired)` | clearly better | [note](trudge.md) · [film](../../films/case-trudge/film.char) · [clip](../../media/cases/trudge.mp4) |
+| <a href="../../media/cases/carry.mp4"><img src="../../media/cases/carry.webp" alt="Carrying a heavy box" width="180"></a> | **[Carrying a heavy box](carry.md)**<br>Short careful steps, bent knees and a lean back against the load. | `hold(prop=box, weight=1)`, `walk(to, gait=carry)` | somewhat better | [note](carry.md) · [film](../../films/case-carry/film.char) · [clip](../../media/cases/carry.mp4) |
+
+## Hands
+
+| Preview | Case | Main calls | Verdict | Links |
+| --- | --- | --- | --- | --- |
+| <a href="../../media/cases/count.mp4"><img src="../../media/cases/count.webp" alt="Counting one, two, three" width="180"></a> | **[Counting one, two, three](count.md)**<br>Each finger unfolds on a beat, with a small nod. | `count(n=3)` | clearly better | [note](count.md) · [film](../../films/case-count/film.char) · [clip](../../media/cases/count.mp4) |
+| <a href="../../media/cases/pinch.mp4"><img src="../../media/cases/pinch.webp" alt="Pinch a small thing, examine it" width="180"></a> | **[Pinch a small thing, examine it](pinch.md)**<br>The fingers close on a pebble, lift it and turn it, with the free hand cupped under. | `pluck(ahead, up)`, `hold(prop, quick=1)`, `examine(for)` | somewhat better | [note](pinch.md) · [film](../../films/case-pinch/film.char) · [clip](../../media/cases/pinch.mp4) |
+| <a href="../../media/cases/point-beckon.mp4"><img src="../../media/cases/point-beckon.webp" alt="Point, then beckon" width="180"></a> | **[Point, then beckon](point-beckon.md)**<br>A fist cocks back and the index shoots out; then the fingers curl hard toward the palm. | `pointbeckon()` | clearly better | [note](point-beckon.md) · [film](../../films/case-point-beckon/film.char) · [clip](../../media/cases/point-beckon.mp4) |
+| <a href="../../media/cases/explain.mp4"><img src="../../media/cases/explain.webp" alt="Explaining with both hands" width="180"></a> | **[Explaining with both hands](explain.md)**<br>Palms up on the offer, then a size shown vertically, then the flat hands press down. | `explain(for)` | somewhat better | [note](explain.md) · [film](../../films/case-explain/film.char) · [clip](../../media/cases/explain.mp4) |
+
+## Talking
+
+| Preview | Case | Main calls | Verdict | Links |
+| --- | --- | --- | --- | --- |
+| <a href="../../media/cases/calm.mp4"><img src="../../media/cases/calm.webp" alt="Calm explanation" width="180"></a> | **[Calm explanation](calm.md)**<br>Slow beats on stressed words, a low cupped hand, and a listener who nods. | `say(..., style=calm)` | clearly better | [note](calm.md) · [film](../../films/case-calm/film.char) · [clip](../../media/cases/calm.mp4) |
+| <a href="../../media/cases/excited.mp4"><img src="../../media/cases/excited.webp" alt="Excited announcement" width="180"></a> | **[Excited announcement](excited.md)**<br>Big strokes on the key words, a deep breath first, and a listener who recoils then smiles. | `say(..., style=excited)` | clearly better | [note](excited.md) · [film](../../films/case-excited/film.char) · [clip](../../media/cases/excited.mp4) |
+| <a href="../../media/cases/whisper.mp4"><img src="../../media/cases/whisper.webp" alt="Whisper" width="180"></a> | **[Whisper](whisper.md)**<br>The hand rises beside the mouth, the speaker leans in, the eyes dart. | `say(..., style=whisper)` | clearly better | [note](whisper.md) · [film](../../films/case-whisper/film.char) · [clip](../../media/cases/whisper.mp4) |
+| <a href="../../media/cases/disagree.mp4"><img src="../../media/cases/disagree.webp" alt="Disagreeing" width="180"></a> | **[Disagreeing](disagree.md)**<br>A head shake that shrinks, then a dismissing flick of the hand on "bread". | `shakehead()`, `say(..., style=firm)`, `dismiss()` | somewhat better | [note](disagree.md) · [film](../../films/case-disagree/film.char) · [clip](../../media/cases/disagree.mp4) |
+
+## Animals
+
+| Preview | Case | Main calls | Verdict | Links |
+| --- | --- | --- | --- | --- |
+| <a href="../../media/cases/animal-dog-trot.mp4"><img src="../../media/cases/animal-dog-trot.webp" alt="Dog: walk, trot, sit" width="180"></a> | **[Dog: walk, trot, sit](animal-dog-trot.md)**<br>The walk speeds up into a trot with no stop, and the paws stay planted. | `walk`, `trot`, `sit(wag=1)` | none | [note](animal-dog-trot.md) · [film](../../films/case-animal-dog-trot/film.char) · [clip](../../media/cases/animal-dog-trot.mp4) |
+| <a href="../../media/cases/animal-dog-bark.mp4"><img src="../../media/cases/animal-dog-bark.webp" alt="Dog: sniff, bark, lie down" width="180"></a> | **[Dog: sniff, bark, lie down](animal-dog-bark.md)**<br>Nose to the ground, then two sharp barks, then the hind end goes down first. | `sniff`, `look`, `bark(times=2)`, `lie` | none | [note](animal-dog-bark.md) · [film](../../films/case-animal-dog-bark/film.char) · [clip](../../media/cases/animal-dog-bark.mp4) |
+| <a href="../../media/cases/animal-dog-child.mp4"><img src="../../media/cases/animal-dog-child.webp" alt="Dog trots to a child (bonus)" width="180"></a> | **[Dog trots to a child (bonus)](animal-dog-child.md)**<br>A dog slows from trot to walk and sits wagging next to a toddler. | `trot`, `sit(wag=1)` | none | [note](animal-dog-child.md) · [film](../../films/case-animal-dog-child/film.char) · [clip](../../media/cases/animal-dog-child.mp4) |
+| <a href="../../media/cases/animal-cat-stretch.mp4"><img src="../../media/cases/animal-cat-stretch.webp" alt="Cat: walk, stretch, sit" width="180"></a> | **[Cat: walk, stretch, sit](animal-cat-stretch.md)**<br>Front paws reach forward, chest drops, rear stays high; then the tail curls round. | `walk`, `stretch`, `sit` | none | [note](animal-cat-stretch.md) · [film](../../films/case-animal-cat-stretch/film.char) · [clip](../../media/cases/animal-cat-stretch.mp4) |
+| <a href="../../media/cases/animal-bird-hop.mp4"><img src="../../media/cases/animal-bird-hop.webp" alt="Bird: hop, peck, flutter" width="180"></a> | **[Bird: hop, peck, flutter](animal-bird-hop.md)**<br>Crouch, spring and arc on each hop; fast pecks; a hover and a landing squash. | `hop`, `peck`, `flutter` | none | [note](animal-bird-hop.md) · [film](../../films/case-animal-bird-hop/film.char) · [clip](../../media/cases/animal-bird-hop.mp4) |
+
+The verdict compares each human case with what `walk()`, `wave()`, `point()` and `say()` did before the library; the animal cases have none.
+
+What the library added to the engine (details in `docs/ACTIONS.md` "Gait", `docs/SPEECH.md` "Co-speech", `docs/RIG.md` "Hands", `docs/ANIMALS.md`):
+
+- **Gait characters**: `walk(gait=...)` plus `stride`, `cadence`, `swing`, `bounce`, `lean` per call; the characters are a few numbers each in `src/clips.js` (`gaits`).
+- **Hands**: five fingers of two segments each on every generated hand, 15 named poses that blend, wrists that trail and overshoot the forearm, `wristNear` / `wristFar` in action keys.
+- **Talking with the body**: `say(style=calm|excited|whisper|firm)`: beats on chosen stressed syllables, a breath before each phrase, weight shifts, gaze away and back, brows and lids.
+- **Animals**: four-legged puppets (`dog`, `cat`) with walk, trot, gallop, sit, lie, sniff, bark and stretch, plus the hand-made bird.
+
+Still out of reach without motion-capture data or a new view: true pelvis rotation and lateral sway (front view), hands crossing in depth, a head shake that turns away from the camera, and the timing variety of real conversation gesture (beats are rule-based). The open points of each case are in [`docs/KNOWN-ISSUES.md`](../KNOWN-ISSUES.md).
+
+
+========================================
+FILE: docs/ANIMALS.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS.md
+========================================
+
+# Animals
+
+Four-legged animals are puppets built on `src/quad.js` (`CharQuad`): body numbers, a palette and a drawn head. The engine supplies skeleton, gaits, behaviours and springs. Shipped: `dog`, `cat` (`bird`, `lamb`, `bear` are older hand-made puppets).
+
+```
+puppet Rex = dog at 300 [facing left] [scale=1]
+2.0  Rex: trot(to=900)
++0   Rex: sit(wag=1)
+5.0  Rex: look(at=Kai)
+```
+
+## States and arguments
+
+Every state takes `for=` (seconds); moving states take `to=` and `speed=` (px/s).
+
+| State | Arguments | What it does |
+| --- | --- | --- |
+| `stand` | | breathing, ear flicks, a slow look around |
+| `walk` | `to`, `speed` | four-beat walk: LH, LF, RH, RF |
+| `trot` | `to`, `speed` | diagonal pairs with a moment of suspension |
+| `gallop` | `to`, `speed` | rotary gallop, spine gathers and extends (dog) |
+| `sit` | `wag=0` | haunch down, hind paws step forward; `wag=1` wags; the cat curls its tail round its paws |
+| `lie` | | hind end first, then the front paws walk out |
+| `getup` | | front first, then the hind end |
+| `sniff` | | nose to the ground, twitching |
+| `look` | `at=front` | head to a name, an x, `up`, `down` or `front` (holds) |
+| `bark` / `meow` | `times=2` | jaw, body jolt, ears and tail; the length follows `times` |
+| `wag` | | stand and wag (dog) |
+| `stretch` | | front down, rear up, a yawn |
+| `shake` | | whole-body shake |
+| `turn` | | face the other way |
+
+`look(Kai)`, `bark(3)` work too. Timed states return to `stand`.
+
+**Gait from speed.** The gait follows the real speed in leg lengths per second, not the state name: walk below `trotAt`, trot below `gallopAt`, else gallop. So `walk(to=900, speed=500)` trots, and every move starts and ends with walking steps. A move that starts as the last ends keeps its speed. A planted paw keeps its place until its leg lifts.
+
+## Body numbers
+
+All numbers are px at scale 1; the shoulders face +x.
+
+| Number | Dog | Cat | Meaning |
+| --- | --- | --- | --- |
+| `length` | 112 | 72 | hip joint to shoulder joint |
+| `chest` | 46 | 31 | chest depth |
+| `leg` | 64 | 33 | ground to chest bottom (or `height` = leg + chest) |
+| `head`, `neck`, `tail` | 42, 44, 56 | 32, 16, 68 | lengths; the tail has five spring segments |
+| `tailWidth`, `tailCarry` | [0.26, 0.1], 18 | [0.34, 0.24], 40 | root and tip width in chests; rest angle |
+| `neckAngle`, `headAngle` | 50, -10 | 38, -6 | degrees |
+| `tuck`, `thick`, `paw` | 0.6, 1, 1 | 0.35, 1.15, 1 | belly tuck-up 0..1; limb and paw size |
+| `ear` | `drop` | `prick` | `prick fold drop none` |
+| `gallop`, `trotAt`, `gallopAt`, `ramp` | true, 4.6, 11, 0.5 | false, 5.2, -, 0.4 | `ramp` = s to reach speed |
+
+Bones come from these: upper arm, forearm, pastern (elbow back); thigh, shin, hock (stifle forward). Horse-like `{ length: 170, chest: 70, leg: 120, neck: 80, head: 70, tuck: 0.3 }`, lamb-like `{ length: 80, chest: 44, leg: 40, tail: 18, ear: 'drop', tuck: 0.1 }`.
+
+## Make a new animal
+
+Copy `extras/puppets/cat.js` to `extras/puppets/<name>.js` (or `films/<film>/puppets/`), then:
+
+1. Set body numbers and `palette` (`coat`, `coatDark` = the one shadow tone, `paw`, `pawDark`, `tailTip`).
+2. Draw `head(p, B, C, kit)`: origin at the back of the skull, muzzle +x, y down, px. Read `p.jaw` (0..1), `p.blink`, `p.squint`, `p.ear`, `p.earFar`, `p.tongue`. Kit: `blob`, `limb`, `ell`, `ear(type, at, size, angle, fill, inner)`, `r1`.
+3. Optional `headFar`, `marks` (trunk patches via `kit.at(s, sAbs, h)`: s 0 hip to 1 shoulder, h in chests), `collar`.
+4. Options: `voice: 'bark'|'meow'`, `curl`, `wag: false`, `stretch: false`, `pant`.
+5. Check, then look at one stride: `node tools/sheet.cjs films/<film> s.png --n=16 --from=2 --to=2.7`.
+
+A minimal complete animal:
+
+```js
+// extras/puppets/fox.js
+(function (g) {
+  const Q = g.CharQuad; if (!Q) return;
+  const head = (p, B, C, k) => {
+    const s = B.head;
+    return k.ear('prick', [0.15 * s, -0.3 * s], 0.5 * s, -10 - p.ear, C.coat) +
+      k.blob([[0, 0.1 * s], [0.1 * s, -0.3 * s], [0.5 * s, -0.3 * s], [1.1 * s, 0], [0.5 * s, 0.2 * s]], C.coat) +
+      `<circle cx="${k.r1(0.5 * s)}" cy="${k.r1(-0.12 * s)}" r="${k.r1(0.05 * s)}" fill="#222"/>`;
+  };
+  (g.CharPuppets = g.CharPuppets || {}).fox = Q.make({ name: 'fox', head, voice: 'bark',
+    body: { length: 90, chest: 34, leg: 44, head: 36, neck: 26, tail: 70, tailWidth: [0.4, 0.3], tailCarry: 5 },
+    palette: { coat: '#c8642c', coatDark: '#9a4a1f', paw: '#3a2a22', pawDark: '#2a1e18', tailTip: '#f3ece0' } });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+```
+
+Use: `puppet Red = fox at 200`.
+
+Puppet contract additions (all puppets): `pose(state, since, t, ctx)` gets `ctx = { x, y, facing, args, path(t), moves, place(name) }`; a state may set `blend`, `args` and a `dur` function; a puppet may set `ease(u, move, moves)`. Tests: `tests/quad.test.cjs`.
+
+**Known gaps.** Side view only, so a wag is drawn up and down. `look` and `bark` stand a sitting animal up. No jumps or slopes. Far legs are a flat shade.
 
 
 ========================================
@@ -2391,6 +2677,13 @@ code; no person has reviewed it line by line yet.
   about half a second at commas. A beard hides most mouth movement.
 - **Foot slides.** The film checker warns of planted feet sliding 3 to 12 px for a single
   frame in several example films. These are warnings, not errors.
+- **Motion cases** (`docs/cases/`; each note has its own "Not right yet"):
+  - A heavy box is held at chest height with bent elbows during the carry walk, so it rides high and looks light.
+  - Pinch: for about 0.3 s after the grab, a hand dips into the belly (`hold` puts the arm in its front pose and `examine` waits for it).
+  - Counting and explaining: the far hand is mostly hidden behind the near arm in side view.
+  - Disagreeing: the head shake is weak in side view, because only the swing toward the camera shows.
+  - Cat: the sitting cat is too long and low, and its tail curl ends under the belly.
+  - Animals: `look` and `bark` stand a sitting animal up, so a dog cannot sit and look at a child or bark from a sit.
 - **Paired actions are long.** With the walk-up they take 3 to 5 seconds. The table in
   `PAIRS.md` gives each length; use `speed=` or `for=` to change it.
 
@@ -2490,3 +2783,1031 @@ actor Tess = skin tess at 640
 
 # a card fades a title over the whole frame at the end
 6.0  card: "The End"
+
+
+========================================
+FILE: docs/cases/animal-bird-hop.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-bird-hop.md
+========================================
+
+# Case: bird hops, pecks, flutters up and lands
+
+![preview](../../media/cases/animal-bird-hop.webp)
+
+[Watch the clip](../../media/cases/animal-bird-hop.mp4) · [Film](../../films/case-animal-bird-hop/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A bird hops, pecks, flutters up and lands.
+
+## What to look for
+
+Crouch, spring and arc on each hop; fast pecks; a hover and a landing squash.
+
+## Recipe
+
+- Each hop has a crouch (squash), a spring (stretch) and an arc with the wings half open for balance.
+- It lands with a squash while the tail dips.
+- The bird moves forward only while it is in the air, so its feet never slide.
+- Each peck is a fast dart until the beak meets the ground, a short hold.
+- The flutter is a quick beat straight up, a hover, then a drop and a landing squash.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-bird-hop
+node tools/render.cjs films/case-animal-bird-hop out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-bird-hop/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Bird: hop, peck, flutter" 5s
+stage width=1280 ground=560 scale=24
+puppet Pip = bird at 520
+
+0.0  cam: cut(to=640, zoom=4)
+0.3  Pip: hop(to=650)
++0.2 Pip: peck()
++0.2 Pip: flutter()
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-bird-hop` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. A longer hop: change the film length `5s` to `8s` and `hop(to=650)` to `hop(to=900)`.
+2. A second peck: change the film length to `8s` and add the line `+0.3 Pip: peck()` after the first peck.
+
+## Not right yet
+
+The squash scales the legs as well. The wings are one flat fan, with no feathers opening. The flutter beats at a fixed rate.
+
+
+========================================
+FILE: docs/cases/animal-cat-stretch.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-cat-stretch.md
+========================================
+
+# Case: cat walks, stretches, sits and curls its tail
+
+![preview](../../media/cases/animal-cat-stretch.webp)
+
+[Watch the clip](../../media/cases/animal-cat-stretch.mp4) · [Film](../../films/case-animal-cat-stretch/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A cat walks, stretches, sits and curls its tail.
+
+## What to look for
+
+Front paws reach forward, chest drops, rear stays high; then the tail curls round.
+
+## Recipe
+
+- The walk uses the same lateral four-beat sequence as the dog.
+- In the stretch the front paws lift and reach forward flat, the chest drops and the rear and tail stay high. The cat yawns at the deepest point.
+- When it sits, the tail comes down to the ground and sweeps forward round the haunch, and the tip keeps twitching.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-cat-stretch
+node tools/render.cjs films/case-animal-cat-stretch out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-cat-stretch/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Cat: walk, stretch, sit" 5s
+stage width=1280 ground=560 scale=50
+puppet Mog = cat at 470
+
+0.0  cam: cut(to=640, zoom=2.6)
+0.0  Mog: walk(to=640)
++0   Mog: stretch(for=1.9)
++0   Mog: sit()
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-cat-stretch` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. A longer stretch: change `stretch(for=1.9)` to `stretch(for=3)`.
+2. A dog instead: change `puppet Mog = cat at 470` to `puppet Mog = dog at 470`.
+3. A longer walk: change the film line to `8s` and `walk(to=640)` to `walk(to=900)`.
+
+## Not right yet
+
+The sitting cat is too long and low; a real cat sits more upright and compact. The tail curl ends under the belly instead of round the front paws. The walk does not have the cat's smooth, flat-backed glide.
+
+
+========================================
+FILE: docs/cases/animal-dog-bark.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-bark.md
+========================================
+
+# Case: dog sniffs, looks up, barks twice, lies down
+
+![preview](../../media/cases/animal-dog-bark.webp)
+
+[Watch the clip](../../media/cases/animal-dog-bark.mp4) · [Film](../../films/case-animal-dog-bark/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A dog sniffs, looks up, barks twice and lies down.
+
+## What to look for
+
+Nose to the ground, then two sharp barks, then the hind end goes down first.
+
+## Recipe
+
+- During the sniff the elbows bend, the neck drops until the nose is at the ground, and the nose twitches in bursts while the tail lifts.
+- Each bark snaps the jaw open for about a tenth of a second.
+- The shoulders jolt up and back on a bark, the ears flick back and the tail stiffens.
+- To lie down, the hind end goes down first, then the front paws lift and walk forward until the elbows are on the ground.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-dog-bark
+node tools/render.cjs films/case-animal-dog-bark out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-dog-bark/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Dog: sniff, bark, lie down" 5s
+stage width=1280 ground=560 scale=68
+puppet Rex = dog at 600
+
+0.0  cam: cut(to=640, zoom=2.2)
+0.2  Rex: sniff(for=1.8)
++0   Rex: look(at=up)
++0.5 Rex: bark(times=2)
++0   Rex: lie()
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-dog-bark` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. More barks: change `bark(times=2)` to `bark(times=4)`.
+2. A shorter sniff: change `sniff(for=1.8)` to `sniff(for=1)`.
+3. A cat instead: change `dog` to `cat` in the puppet line and `bark(times=2)` to `meow(times=2)`.
+
+## Not right yet
+
+The barks have no sound and no chest heave. The sniff never moves the paws. When lying, the hind legs fold flat with no rounded hip on top.
+
+
+========================================
+FILE: docs/cases/animal-dog-child.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-child.md
+========================================
+
+# Case: dog trots to a child and sits
+
+![preview](../../media/cases/animal-dog-child.webp)
+
+[Watch the clip](../../media/cases/animal-dog-child.mp4) · [Film](../../films/case-animal-dog-child/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A bonus case: a dog trots to a toddler and sits, wagging.
+
+## What to look for
+
+A dog slows from trot to walk and sits wagging next to a toddler.
+
+## Recipe
+
+- The dog speeds up from a standstill through a few walking steps into a trot.
+- It slows down through a walk again, then settles into a sit with its tail wagging.
+- Next to the toddler it is the size of a medium dog.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-dog-child
+node tools/render.cjs films/case-animal-dog-child out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-dog-child/film.char`, and the toddler skin sits next to it in `skins/`.
+
+```
+film "Dog and child" 5s
+stage width=1280 ground=560 scale=68
+actor Tot = skin tot at 880 facing left
+puppet Rex = dog at 120
+
+0.0  cam: cut(to=560, zoom=1.3)
+0.0  Tot: face(happy)
+0.0  Rex: trot(to=650)
++0   Rex: sit(wag=1)
+2.0  Tot: wave()
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-dog-child` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Faster: change `trot(to=650)` to `gallop(to=650)`.
+2. A quiet sit: change `sit(wag=1)` to `sit()`.
+3. A cat instead: change `puppet Rex = dog at 120` to `puppet Rex = cat at 120`.
+
+## Not right yet
+
+The dog does not look at the child while sitting (`look` is a standing state). The child does not react to the dog, and the two never touch.
+
+
+========================================
+FILE: docs/cases/animal-dog-trot.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-trot.md
+========================================
+
+# Case: dog walks, trots, sits
+
+![preview](../../media/cases/animal-dog-trot.webp)
+
+[Watch the clip](../../media/cases/animal-dog-trot.mp4) · [Film](../../films/case-animal-dog-trot/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A dog walks, speeds up into a trot and sits.
+
+## What to look for
+
+The walk speeds up into a trot with no stop, and the paws stay planted.
+
+## Recipe
+
+- The walk is a four-beat lateral sequence (left hind, left fore, right hind, right fore).
+- The trot moves diagonal pairs with a moment when all four paws are off the ground.
+- The gait comes from the real speed, so the walk speeds up into the trot without stopping. Planted paws hold their spot on the ground.
+- The shoulders and hips rise over the stance legs, the head bobs against the forelegs, and the tail and ears lag behind.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-dog-trot
+node tools/render.cjs films/case-animal-dog-trot out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-dog-trot/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Dog: walk, trot, sit" 5s
+stage width=1280 ground=560 scale=68
+puppet Rex = dog at 40
+
+0.0  cam: cut(to=600, zoom=1.35)
+0.0  Rex: walk(to=330)
++0   Rex: trot(to=930)
++0   Rex: sit(wag=1)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-dog-trot` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Faster: change `trot(to=930)` to `gallop(to=930)`.
+2. Another animal: change `puppet Rex = dog at 40` to `puppet Rex = cat at 40`.
+3. A longer first walk: change `walk(to=330)` to `walk(to=500)`.
+
+## Not right yet
+
+The sit looks mechanical. There is no side-to-side tail wag, only up and down. The far legs are a flat darker copy of the near legs.
+
+
+========================================
+FILE: docs/cases/calm.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/calm.md
+========================================
+
+# Case: calm explanation
+
+![preview](../../media/cases/calm.webp)
+
+[Watch the clip](../../media/cases/calm.mp4) · [Film](../../films/case-calm/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+Gramps explains to Skye, framed head to waist.
+
+## What to look for
+
+Slow beats on stressed words, a low cupped hand, and a listener who nods.
+
+## Recipe
+
+- The phrases are split at the commas, so there are three in-breaths and three weight shifts, not one.
+- Four beats land on stressed syllables only (see, water, here, comes), about 0.85 s apart: a calm tempo.
+- The near hand rests low at the belly with a cupped palm. Each beat is a small drop with a lift before it, so it reads as explaining, not reaching.
+- Skye nods twice as the listener.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-calm
+node tools/render.cjs films/case-calm out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-calm/film.char`, and the skins it uses sit next to it in `skins/`.
+
+```
+film "A calm explanation" 5s
+stage width=1280 ground=600 scale=60
+actor Gramps = skin gramps at 600
+actor Skye = skin skye at 790 facing left
+0 cam: frame(on=Gramps, top=head, bottom=waist, x=0.24, over=0)
+0 Gramps: idle(), look(at=Skye), face(neutral)
+0 Skye: idle(), look(at=Gramps), face(neutral)
+0.5 Gramps: say("You see, the water goes in here, and it comes out there.", for=3.6, style=calm)
+2.5 Skye: nod()
+3.9 Skye: face(happy, strength=0.5)
+4.2 Gramps: face(happy, strength=0.4)
+4.3 Skye: nod()
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-calm` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Another style: change `style=calm` to `style=firm`.
+2. Another line of speech: replace the text with `"First you fill the pot, then you wait."`.
+3. Another skin: change `actor Skye = skin skye at 790 facing left` to `skin tess` (a shared skin in `skins/`).
+
+## Not right yet
+
+The moustache hides the mouth. The wrist and palm angle barely vary from beat to beat, so the strokes look alike. Only one hand moves.
+
+
+========================================
+FILE: docs/cases/carry.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/carry.md
+========================================
+
+# Case: carrying a heavy box
+
+![preview](../../media/cases/carry.webp)
+
+[Watch the clip](../../media/cases/carry.mp4) · [Film](../../films/case-carry/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+Gramps and Kai (elderly man, child) carry boxes.
+
+## What to look for
+
+Short careful steps, bent knees and a lean back against the load.
+
+## Recipe
+
+- Short, careful steps (stride 0.66x, cadence 0.8x) with long double support (duty +0.08).
+- Knees stay bent (crouch 0.05) and give more after each heel strike (dip 0.045).
+- The body leans back against the load (-8 deg on top of the hold's lean); the head stays level (stab 0.9).
+- No arm swing: the arms belong to the box.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-carry
+node tools/render.cjs films/case-carry out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-carry/film.char`, and the skins it uses sit next to it in `skins/`.
+
+```
+film "A heavy box" 5s
+stage width=2900 ground=600 scale=60
+prop box as boxA
+prop box as boxB
+actor Gramps = skin gramps at 830
+actor Kai = skin kai at 500
+0 Gramps: hold(prop=boxA, how=front, weight=1, quick=1), face(determined)
+0 Kai: hold(prop=boxB, how=front, weight=1, quick=1), face(determined)
+0 cam: frame(on=Gramps+Kai, top=head, bottom=feet, over=0)
+0.4 Gramps: walk(to=2000, gait=carry)
+0.4 Kai: walk(to=1800, gait=carry)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-carry` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Another skin: change `actor Kai = skin kai at 500` to `skin tess` (a shared skin in `skins/`).
+2. A lighter load: change `weight=1` to `weight=0.4` on both `hold` lines.
+3. Another distance: change Gramps's `walk(to=2000` to `walk(to=2400`.
+
+## Not right yet
+
+During the walk the box is held at chest height with bent elbows, so it looks light; standing, it hangs at the waist. The box does not bob or lag behind the steps. Versus plain `walk()` + the same `hold`: somewhat better (lean and bent knees), but the arms still say "light".
+
+
+========================================
+FILE: docs/cases/count.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/count.md
+========================================
+
+# Case: counting on the fingers
+
+![preview](../../media/cases/count.webp)
+
+[Watch the clip](../../media/cases/count.mp4) · [Film](../../films/case-count/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+## What to look for
+
+Each finger unfolds on a beat, with a small nod.
+
+## Recipe
+
+- Each count has a beat: the fist cocks back a touch, then pops forward and up as one more finger flicks out, with a small nod.
+- Fingers blend open over ~0.2 s instead of snapping, so the new finger visibly unfolds.
+- The far index comes in to tap each new finger.
+- Raw arm angles (not landmarks) bend Baker's short arm, so both bodies hold the hand upright beside the face.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-count
+node tools/render.cjs films/case-count out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-count/film.char`, and the skins it uses sit next to it in `skins/`.
+
+```
+film "Counting on the fingers" 5s
+stage width=1280 ground=600 scale=60
+actor Vera = skin vera at 480
+actor Baker = skin baker at 840 facing left
+0 cam: frame(on=Vera, top=head, bottom=waist, x=0.4, over=0)
+0 Vera: idle(), look(at=Baker)
+0.1 Vera: count(n=3)
+2.5 cam: frame(on=Baker, top=head, bottom=waist, x=0.6, over=0)
+2.5 Baker: count(n=3), look(at=Vera)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-count` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Another number: change `count(n=3)` to `count(n=5)` on both lines.
+2. Another skin: change `actor Vera = skin vera at 480` to `skin tess` (a shared skin in `skins/`).
+3. A different count for Baker: change his line to `count(n=2), look(at=Vera)`.
+
+## Not right yet
+
+The far hand is mostly hidden behind the near arm, so the tap barely shows. At this size the third finger only half separates from the second. Clearly better than the old 4-shape hands, which had no way to show two or three fingers at all.
+
+
+========================================
+FILE: docs/cases/disagree.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/disagree.md
+========================================
+
+# Case: disagreeing
+
+![preview](../../media/cases/disagree.webp)
+
+[Watch the clip](../../media/cases/disagree.mp4) · [Film](../../films/case-disagree/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+Gramps offers, Baker refuses.
+
+## What to look for
+
+A head shake that shrinks, then a dismissing flick of the hand on "bread".
+
+## Recipe
+
+- The head shake starts with a small turn toward the listener, then swings with shrinking amplitude. The shoulders counter-twist and the chin stays down, on "No.".
+- The dismiss gathers the hand loose at the chest with the fingers curled. It flicks out and open exactly on the stressed "bread" (2.74 s) as the chin lifts and the face turns away, then drops slack.
+- The firm style knits the brows and narrows the lids on stress.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-disagree
+node tools/render.cjs films/case-disagree out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-disagree/film.char`, and the skins it uses sit next to it in `skins/`.
+
+```
+film "Disagreeing" 5s
+stage width=1280 ground=600 scale=60
+actor Gramps = skin gramps at 560
+actor Baker = skin baker at 730 facing left
+0 cam: frame(on=Baker, top=head, bottom=waist, x=0.68, pad=0.2, over=0)
+0 Gramps: idle(), look(at=Baker), face(happy, strength=0.5)
+0 Baker: idle(), look(at=Gramps), face(neutral)
+0.15 Gramps: say("A little more salt?", for=1.1)
+1.0 Baker: face(angry, strength=0.7)
+1.05 Baker: shakehead()
+1.4 Baker: say("No. Not in MY bread.", for=1.7, style=firm)
+2.3 Baker: dismiss()
+3.0 Gramps: face(sad, strength=0.6)
+3.8 Gramps: look(at=down)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-disagree` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Another line of speech: replace the text with `"Never. Not in MY house."`.
+2. Another style: change `style=firm` to `style=excited`.
+
+## Not right yet
+
+In side view only the swing toward the camera shows, so the swing away looks like plain profile. There are no firm chop beats, because both gestures block them. "MY" gets no stress.
+
+
+========================================
+FILE: docs/cases/excited.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/excited.md
+========================================
+
+# Case: excited announcement
+
+![preview](../../media/cases/excited.webp)
+
+[Watch the clip](../../media/cases/excited.mp4) · [Film](../../films/case-excited/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+Skye tells Baker, framed head to waist.
+
+## What to look for
+
+Big strokes on the key words, a deep breath first, and a listener who recoils then smiles.
+
+## Recipe
+
+- Both hands work at chest height, with the far hand slightly behind the near one. Big strokes land on Guess, what, WON, big and prize.
+- The body rises on each down-stroke, and there is a deep breath before "Guess what?".
+- The swinging backpack and the hair carry the energy through the body.
+- Baker reacts in order: surprised face, a recoil, a happy face, then a nod. Skye ends with claps.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-excited
+node tools/render.cjs films/case-excited out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-excited/film.char`, and the skins it uses sit next to it in `skins/`.
+
+```
+film "An excited announcement" 5s
+stage width=1280 ground=600 scale=60
+actor Skye = skin skye at 600
+actor Baker = skin baker at 770 facing left
+0 cam: frame(on=Skye, top=head, bottom=waist, x=0.26, pad=0.22, over=0)
+0 Skye: idle(), look(at=Baker), mood(happy)
+0 Baker: idle(), look(at=Skye), face(neutral)
+0.1 Skye: face(excited)
+0.45 Skye: say("Guess what? We WON the big prize!", for=2.6, style=excited)
+2.1 Baker: face(surprised)
+2.6 Baker: recoil()
+3.25 Skye: clap(times=2), face(happy, strength=1.4)
+3.6 Baker: face(happy, strength=1.3)
+4.0 Baker: nod()
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-excited` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Another line of speech: replace the text with `"Look! It WORKED, it really WORKED!"`.
+2. Another style: change `style=excited` to `style=calm`.
+
+## Not right yet
+
+Nearly every content word gets a beat. The strokes reach far toward the listener and the two hands mirror each other. Baker's hands stay up after the recoil.
+
+
+========================================
+FILE: docs/cases/explain.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/explain.md
+========================================
+
+# Case: explaining with both hands
+
+![preview](../../media/cases/explain.webp)
+
+[Watch the clip](../../media/cases/explain.mp4) · [Film](../../films/case-explain/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+## What to look for
+
+Palms up on the offer, then a size shown vertically, then the flat hands press down.
+
+## Recipe
+
+- Palms up on the offer: the cupped hands show their palms.
+- The size is shown vertically ("about this big"), one flat hand above and one cupped below, so it reads in profile. A side-to-side spread hides in side view.
+- The flat hands press down with a nod to set the idea on the table, then the near hand turns over.
+- Reach scales with body height, and the two hands move out of phase, not mirrored.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-explain
+node tools/render.cjs films/case-explain out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-explain/film.char`, and the skins it uses sit next to it in `skins/`.
+
+```
+film "Explaining with both hands" 5s
+stage width=1280 ground=600 scale=60
+actor Duchess = skin duchess at 420
+actor Baker = skin baker at 820 facing left
+0 cam: frame(on=Duchess, top=head, bottom=waist, x=0.35, over=0)
+0 Duchess: look(at=Baker)
+0.1 Duchess: explain(for=2.2), say("It's about this big, and it goes here.", for=2.2)
+2.45 cam: frame(on=Baker, top=head, bottom=waist, x=0.65, over=0)
+2.45 Baker: explain(for=2.2), look(at=Duchess)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-explain` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. A longer explanation: change every `for=2.2` to `for=3`.
+2. Another skin: change `actor Duchess = skin duchess at 420` to `skin tess` (a shared skin in `skins/`).
+3. Another line of speech: replace the text with `"It is this wide, and it goes on the shelf."`.
+
+## Not right yet
+
+The Duchess's long gloves end in dark cuffs that crowd her hands. The far hand is partly hidden behind the near one. A toddler (tot) cannot do it: its arms lock straight even at reduced reach. Somewhat better than the old hands.
+
+
+========================================
+FILE: docs/cases/hurry.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/hurry.md
+========================================
+
+# Case: hurrying, late
+
+![preview](../../media/cases/hurry.webp)
+
+[Watch the clip](../../media/cases/hurry.mp4) · [Film](../../films/case-hurry/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+Skye and Baker (slim, heavy) hurry.
+
+## What to look for
+
+Quick, pumping steps with a forward lean and eyes on the goal.
+
+## Recipe
+
+- Higher cadence (1.32x) and longer stride (1.18x): speed from both, as people really do.
+- Elbows bent about 40 deg more, arms pumping; shorter stance share (duty -0.05).
+- Forward lean (7 deg) with the neck pushed forward and the head held level (stab 0.8): eyes on the goal.
+- Strong heel strike and toe push-off, higher knee drive.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-hurry
+node tools/render.cjs films/case-hurry out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-hurry/film.char`, and the skins it uses sit next to it in `skins/`.
+
+```
+film "Hurrying, late" 5s
+stage width=3900 ground=600 scale=60
+actor Skye = skin skye at 500
+actor Baker = skin baker at 1020
+0 Skye: walk(to=3500, gait=hurry), face(determined)
+0 Baker: walk(to=3500, gait=hurry), face(scared)
+0 cam: frame(on=Skye+Baker, top=head, bottom=feet, over=0)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-hurry` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Another skin: change `actor Baker = skin baker at 1020` to `skin mannequin` (a shared skin in `skins/`).
+2. Another gait number: write `walk(to=3500, gait=hurry, cadence=1.5)` on both walk lines.
+3. Another face: change Baker's `face(scared)` to `face(happy)`.
+
+## Not right yet
+
+The forward hand rises to chest height, which edges toward a power-walk cartoon; the push-off foot goes nearly vertical in early swing; Baker's apron hides his knees. Versus plain `walk()`: clearly better, it reads as a person with somewhere to be, not just a faster walk.
+
+
+========================================
+FILE: docs/cases/pinch.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/pinch.md
+========================================
+
+# Case: pinching a small thing off a table
+
+![preview](../../media/cases/pinch.webp)
+
+[Watch the clip](../../media/cases/pinch.mp4) · [Film](../../films/case-pinch/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+Vera, then Baker.
+
+## What to look for
+
+The fingers close on a pebble, lift it and turn it, with the free hand cupped under.
+
+## Recipe
+
+- The open hand eases into the last few centimetres, then thumb and index close.
+- The pebble stays on the table until the pinch closes, then rises with the fingertips (film-local skin `grip: [0.21, -0.1]`).
+- On the way up the wrist turns the pebble one way and back, the head tips in, and the free hand cups under it.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-pinch
+node tools/render.cjs films/case-pinch out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-pinch/film.char`, and the skins it uses sit next to it in `skins/` (the pebble and table in `props/`).
+
+```
+film "Pinch and look" 5s
+stage width=1280 ground=600 scale=60
+prop table as tableA at 460
+prop table as tableB at 840
+prop pebble as stoneA at 403
+prop pebble as stoneB at 905
+actor Vera = skin vera at 320
+actor Baker = skin baker at 990 facing left
+0 cam: frame(on=Vera, top=head, bottom=thigh, x=0.3, over=0)
+0 Vera: look(at=down)
+0.1 Vera: pluck(ahead=1.3, up=-0.9)
+0.62 Vera: hold(prop=stoneA, quick=1)
+0.9 Vera: examine(for=1.3)
+2.45 cam: frame(on=Baker, top=head, bottom=thigh, x=0.7, over=0)
+2.45 Baker: pluck(ahead=1.1, up=0.45, lean=0.45), look(at=down)
+3.08 Baker: hold(prop=stoneB, quick=1)
+3.36 Baker: examine(for=1.3)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-pinch` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. A smaller reach up: change Vera's `up=-0.9` to `up=-0.4`.
+2. A longer look: change both `examine(for=1.3)` to `examine(for=2)`.
+3. A deeper lean: change Baker's `lean=0.45` to `lean=0.8`.
+
+## Not right yet
+
+For about 0.3 s after the grab, Baker's hand dips into his belly. `hold` puts the arm in its front pose, and `examine` waits until that pose is done. Somewhat better than the old hands: the pinch reads, the hand-off does not.
+
+
+========================================
+FILE: docs/cases/point-beckon.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/point-beckon.md
+========================================
+
+# Case: point, then beckon
+
+![preview](../../media/cases/point-beckon.webp)
+
+[Watch the clip](../../media/cases/point-beckon.mp4) · [Film](../../films/case-point-beckon/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+## What to look for
+
+A fist cocks back and the index shoots out; then the fingers curl hard toward the palm.
+
+## Recipe
+
+- Anticipation: a fist cocks back before the index shoots out, and the point holds still.
+- The arm stays up while the hand rolls from pointing to palm up.
+- On the beckon the fingers curl hard toward the palm as the wrist flexes back, then fall open. Without the curl the hand does not say "come here".
+- Gramps (elder tempo) does the same thing slower and smaller than Skye.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-point-beckon
+node tools/render.cjs films/case-point-beckon out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-point-beckon/film.char`, and the skins it uses sit next to it in `skins/`.
+
+`pointbeckon` is a new action; `beckon` alone now uses `cup` and `curl` too.
+
+```
+film "Point, then come here" 5s
+stage width=1280 ground=600 scale=60
+actor Gramps = skin gramps at 420
+actor Skye = skin skye at 860 facing left
+0 cam: frame(on=Gramps, top=head, bottom=waist, x=0.35, over=0)
+0 Gramps: look(at=Skye)
+0.1 Gramps: pointbeckon(times=2)
+2.4 cam: frame(on=Skye, top=head, bottom=waist, x=0.65, over=0)
+2.4 Skye: pointbeckon(times=2), look(at=Gramps)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-point-beckon` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. More beckons: change `pointbeckon(times=2)` to `pointbeckon(times=3)` on both lines.
+2. Another skin: change `actor Skye = skin skye at 860 facing left` to `skin tess` (a shared skin in `skins/`).
+
+## Not right yet
+
+A separate `point` followed by `beckon` drops the arm to the side between them, because a new arms line blends in from rest. The finger curl is small at this framing. Clearly better than the old beckon, which swapped a grip mitten.
+
+
+========================================
+FILE: docs/cases/stroll.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/stroll.md
+========================================
+
+# Case: relaxed stroll
+
+![preview](../../media/cases/stroll.webp)
+
+[Watch the clip](../../media/cases/stroll.mp4) · [Film](../../films/case-stroll/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+Skye and Tess (adult, child) stroll side by side.
+
+## What to look for
+
+Unhurried walking with loose arms that trail the shoulders.
+
+## Recipe
+
+- Slow cadence (0.84x) with a near-normal stride: unhurried, not short-stepped.
+- Loose, longer arm swing (1.25x) with straighter elbows and a 0.1-cycle lag, so hands trail the shoulders.
+- Upright, slightly back (-3 deg), chin up: nothing to get to.
+- Extra shoulder counter-rotation (twist 2.2) and a soft knee give at heel strike.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-stroll
+node tools/render.cjs films/case-stroll out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-stroll/film.char`, and the skins it uses sit next to it in `skins/`.
+
+```
+film "A relaxed stroll" 5s
+stage width=2900 ground=600 scale=60
+actor Tess = skin tess at 500
+actor Skye = skin skye at 800
+0 Skye: walk(to=2200, gait=stroll), face(happy)
+0 Tess: walk(to=2200, gait=stroll), face(happy)
+0 cam: frame(on=Skye+Tess, top=head, bottom=feet, over=0)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-stroll` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Another skin: on the Skye line change `skin skye` to `skin kai` (a shared skin in `skins/`).
+2. Another gait: change `gait=stroll` to `gait=hurry` on both walk lines.
+3. Another gait number: write `walk(to=2200, gait=stroll, cadence=0.7, lean=-6)` on both walk lines (per-call `stride`, `cadence`, `swing`, `bounce` multiply, `lean` adds degrees).
+
+## Not right yet
+
+Arms still swing as rigid pendulums from one shoulder angle; no weight shift side to side (side view hides it anyway); the child's stroll is barely distinct from her plain walk because the toddler/child arm rules dominate. Versus plain `walk()`: somewhat better; the difference is mostly tempo and arm looseness, and a casual viewer may not name it.
+
+
+========================================
+FILE: docs/cases/trudge.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/trudge.md
+========================================
+
+# Case: tired trudge
+
+![preview](../../media/cases/trudge.webp)
+
+[Watch the clip](../../media/cases/trudge.mp4) · [Film](../../films/case-trudge/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+Baker and Gramps (heavy, elderly) trudge home.
+
+## What to look for
+
+Short steps, feet close to the ground, arms hanging, head dropped.
+
+## Recipe
+
+- Short stride (0.68x) at slow cadence (0.7x); long stance share (duty +0.06).
+- Low foot clearance (clear 0.5) and weak heel strike: feet stay close to the ground, almost a scuff.
+- Arms hang and barely swing (0.4x), lagging behind the body.
+- Head and neck drop (neck 6, head 8 deg) on a small forward slump; the knee sinks after each heel strike (dip).
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-trudge
+node tools/render.cjs films/case-trudge out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-trudge/film.char`, and the skins it uses sit next to it in `skins/`.
+
+```
+film "End of the day" 5s
+stage width=2900 ground=600 scale=60
+actor Gramps = skin gramps at 830
+actor Baker = skin baker at 500
+0 Gramps: walk(to=2000, gait=trudge), face(tired)
+0 Baker: walk(to=1800, gait=trudge), face(tired)
+0 cam: frame(on=Gramps+Baker, top=head, bottom=feet, over=0)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-trudge` and printed `OK` (with the same planted-foot warnings as the original). Copy the folder first if you want to keep the original.
+
+1. Another gait: change `gait=trudge` to `gait=stroll` on both walk lines.
+2. Another distance: change Baker's `walk(to=1800` to `walk(to=1200`.
+3. Another face: change Baker's `face(tired)` to `face(sad)`.
+
+## Not right yet
+
+The scuff makes check warn of 3-5 px planted-foot slides; Gramps already stoops (elder posture), so he looks old rather than tired. Adding `mood(tired)` on top over-hunches. Versus `walk()` + `mood(tired)`: clearly better; the old version is a normal walk with a sad posture, this one has tired legs.
+
+
+========================================
+FILE: docs/cases/whisper.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/whisper.md
+========================================
+
+# Case: whisper
+
+![preview](../../media/cases/whisper.webp)
+
+[Watch the clip](../../media/cases/whisper.mp4) · [Film](../../films/case-whisper/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+## What to look for
+
+The hand rises beside the mouth, the speaker leans in, the eyes dart.
+
+## Recipe
+
+- The elbow folds first and the shoulder follows, so the hand rises close to the body. On the way down, the shoulder drops while the elbow stays folded.
+- The hand stands beside the mouth on the listener's side, fingers up. It stays there through the pause after "Psst."
+- The lean and the forward neck close the gap, and the mouth opens about half as wide.
+- The eyes dart. The Captain's eyes go wide, then he smiles and nods.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-whisper
+node tools/render.cjs films/case-whisper out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-whisper/film.char`, and the skins it uses sit next to it in `skins/`.
+
+```
+film "A whisper" 5s
+stage width=1280 ground=600 scale=60
+actor Skye = skin skye at 610
+actor Captain = skin captain at 790 facing left
+0 cam: frame(on=Skye, top=head, bottom=waist, x=0.25, pad=0.2, over=0)
+0 Skye: idle(), look(at=Captain), face(neutral)
+0 Captain: idle(), look(at=Skye), face(neutral)
+0.3 Skye: face(determined, strength=0.5)
+0.6 Skye: say("Psst. The cake is in the cupboard.", for=2.8, style=whisper)
+1.4 Captain: face(surprised, strength=0.6)
+2.6 Captain: look(at=front)
+3.2 Captain: face(happy, strength=0.8)
+3.5 Captain: look(at=Skye)
+3.9 Skye: face(happy, strength=0.6)
+4.0 Captain: nod()
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-whisper` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Another line of speech: replace the text with `"Psst. The door is open."`.
+2. Another style: change `style=whisper` to `style=firm`.
+3. Another skin: change `actor Captain = skin captain at 790 facing left` to `skin kai` (a shared skin in `skins/`).
+
+## Not right yet
+
+On its way up, the hand passes forward at waist height for about 0.15 s, which reads as a small reach. The Captain does not lean in to listen.

@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CharAI motion library: watch a motion, copy the script, adapt it</title>
+<meta name="description" content="Seventeen five-second CharAI clips, each with a short recipe and the complete .char script that made it. Copy the script or a ready prompt for your AI agent.">
+<style>
+:root { color-scheme: light dark; --bg:#fbf7f0; --fg:#2a241c; --muted:#6b5f50; --card:#ffffff; --line:#e6dccb; --accent:#a3470f; --on-accent:#ffffff; --sky1:#f4e6d0; --ok:#2f7a3b; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17130f; --fg:#f1e8da; --muted:#b5a893; --card:#221c15; --line:#3a3125; --accent:#f0a46a; --on-accent:#17130f; --sky1:#2b2318; --ok:#6fcf7f; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color:var(--accent); }
+header, main, footer { max-width:1200px; margin:0 auto; padding-left:16px; padding-right:16px; }
+header { padding-top:40px; padding-bottom:12px; }
+h1 { font-size:clamp(1.8rem,5vw,3rem); margin:0 0 8px; line-height:1.1; }
+.lead { max-width:46em; color:var(--muted); font-size:1.05rem; margin:0 0 12px; }
+.steps { max-width:46em; margin:0 0 16px; padding-left:1.2em; color:var(--muted); }
+h2 { font-size:1.5rem; margin:36px 0 12px; }
+h4 { margin:12px 0 4px; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:20px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; min-width:0; }
+video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:var(--sky1); }
+.cap { padding:12px 16px 16px; display:flex; flex-direction:column; flex:1; min-width:0; }
+.cap h3 { margin:0 0 4px; font-size:1.15rem; }
+.cap p { margin:0 0 6px; }
+.recipe { margin:0 0 4px; padding-left:1.2em; font-size:.93rem; }
+.recipe li { margin-bottom:3px; }
+code { font:.9em ui-monospace, Consolas, monospace; background:var(--bg); padding:0 4px; border-radius:4px; }
+.wrong { color:var(--muted); font-size:.92rem; margin-top:auto; padding-top:10px; }
+.src { font:12.5px/1.45 ui-monospace, Consolas, monospace; background:var(--bg); border:1px solid var(--line); padding:10px; border-radius:8px; overflow:auto; margin:0 0 8px; white-space:pre; max-height:260px; }
+.btns { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+button { font:inherit; font-size:.9rem; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); cursor:pointer; min-height:40px; }
+button:hover, button:focus-visible { border-color:var(--accent); }
+button.main { background:var(--accent); color:var(--on-accent); border-color:transparent; font-weight:600; }
+button.done { background:var(--ok); color:#fff; border-color:transparent; }
+.note { font-size:.9rem; margin-left:auto; }
+.tools { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+footer { padding-top:32px; padding-bottom:48px; color:var(--muted); font-size:.92rem; }
+@media (max-width:480px) { .btns button { flex:1 1 100%; } .note { margin-left:0; } }
+</style></head>
+<body>
+<header>
+  <h1>Motion library</h1>
+  <p class="lead">Seventeen five-second clips, each made from a short text script. Watch one, read what makes it look real, copy the script, and change it to suit your character. The clips are 30 fps, made with CharAI, a 2D character animation engine; every script here passes its checker.</p>
+  <ol class="steps"><li>Watch the clip.</li><li>Copy the script, or the ready prompt for your AI agent.</li><li>Change a skin, a gait number or a line of speech.</li><li>Run <code>node tools/check.cjs films/case-&lt;name&gt;</code> and look at the result.</li></ol>
+  <div class="tools"><button type="button" id="playall">Play all</button><a href="index.html">All gallery clips</a><a href="https://github.com/riponcm/CharAI/blob/main/docs/cases/README.md">Case index on GitHub</a><a href="https://github.com/riponcm/CharAI">CharAI on GitHub</a></div>
+</header>
+<main>
+<section aria-labelledby="g-walking"><h2 id="g-walking">Walking</h2>
+<div class="grid">
+<article class="card" data-slug="stroll">
+<video controls loop muted playsinline preload="none" poster="../media/cases/stroll.webp" aria-label="Relaxed stroll"><source src="../media/cases/stroll.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Relaxed stroll</h3>
+<p class="look"><strong>What to look for.</strong> Unhurried walking with loose arms that trail the shoulders.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Slow cadence (0.84x) with a near-normal stride: unhurried, not short-stepped.</li>
+<li>Loose, longer arm swing (1.25x) with straighter elbows and a 0.1-cycle lag, so hands trail the shoulders.</li>
+<li>Upright, slightly back (-3 deg), chin up: nothing to get to.</li>
+<li>Extra shoulder counter-rotation (twist 2.2) and a soft knee give at heel strike.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;A relaxed stroll&quot; 5s
+stage width=2900 ground=600 scale=60
+actor Tess = skin tess at 500
+actor Skye = skin skye at 800
+0 Skye: walk(to=2200, gait=stroll), face(happy)
+0 Tess: walk(to=2200, gait=stroll), face(happy)
+0 cam: frame(on=Skye+Tess, top=head, bottom=feet, over=0)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/stroll.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> Arms still swing as rigid pendulums, and the child's stroll is barely distinct from her plain walk.</p>
+</div>
+</article>
+<article class="card" data-slug="hurry">
+<video controls loop muted playsinline preload="none" poster="../media/cases/hurry.webp" aria-label="Hurrying, late"><source src="../media/cases/hurry.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Hurrying, late</h3>
+<p class="look"><strong>What to look for.</strong> Quick, pumping steps with a forward lean and eyes on the goal.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Higher cadence (1.32x) and longer stride (1.18x): speed from both, as people really do.</li>
+<li>Elbows bent about 40 deg more, arms pumping; shorter stance share (duty -0.05).</li>
+<li>Forward lean (7 deg) with the neck pushed forward and the head held level (stab 0.8): eyes on the goal.</li>
+<li>Strong heel strike and toe push-off, higher knee drive.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Hurrying, late&quot; 5s
+stage width=3900 ground=600 scale=60
+actor Skye = skin skye at 500
+actor Baker = skin baker at 1020
+0 Skye: walk(to=3500, gait=hurry), face(determined)
+0 Baker: walk(to=3500, gait=hurry), face(scared)
+0 cam: frame(on=Skye+Baker, top=head, bottom=feet, over=0)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/hurry.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The forward hand rises to chest height, which edges toward a power-walk cartoon; the push-off foot goes nearly vertical in early swing.</p>
+</div>
+</article>
+<article class="card" data-slug="trudge">
+<video controls loop muted playsinline preload="none" poster="../media/cases/trudge.webp" aria-label="Tired trudge"><source src="../media/cases/trudge.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Tired trudge</h3>
+<p class="look"><strong>What to look for.</strong> Short steps, feet close to the ground, arms hanging, head dropped.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Short stride (0.68x) at slow cadence (0.7x); long stance share (duty +0.06).</li>
+<li>Low foot clearance (clear 0.5) and weak heel strike: feet stay close to the ground, almost a scuff.</li>
+<li>Arms hang and barely swing (0.4x), lagging behind the body.</li>
+<li>Head and neck drop (neck 6, head 8 deg) on a small forward slump; the knee sinks after each heel strike (dip).</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;End of the day&quot; 5s
+stage width=2900 ground=600 scale=60
+actor Gramps = skin gramps at 830
+actor Baker = skin baker at 500
+0 Gramps: walk(to=2000, gait=trudge), face(tired)
+0 Baker: walk(to=1800, gait=trudge), face(tired)
+0 cam: frame(on=Gramps+Baker, top=head, bottom=feet, over=0)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/trudge.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The scuff makes check warn of 3-5 px planted-foot slides, and Gramps already stoops, so he looks old rather than tired.</p>
+</div>
+</article>
+<article class="card" data-slug="carry">
+<video controls loop muted playsinline preload="none" poster="../media/cases/carry.webp" aria-label="Carrying a heavy box"><source src="../media/cases/carry.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Carrying a heavy box</h3>
+<p class="look"><strong>What to look for.</strong> Short careful steps, bent knees and a lean back against the load.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Short, careful steps (stride 0.66x, cadence 0.8x) with long double support (duty +0.08).</li>
+<li>Knees stay bent (crouch 0.05) and give more after each heel strike (dip 0.045).</li>
+<li>The body leans back against the load (-8 deg on top of the hold's lean); the head stays level (stab 0.9).</li>
+<li>No arm swing: the arms belong to the box.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;A heavy box&quot; 5s
+stage width=2900 ground=600 scale=60
+prop box as boxA
+prop box as boxB
+actor Gramps = skin gramps at 830
+actor Kai = skin kai at 500
+0 Gramps: hold(prop=boxA, how=front, weight=1, quick=1), face(determined)
+0 Kai: hold(prop=boxB, how=front, weight=1, quick=1), face(determined)
+0 cam: frame(on=Gramps+Kai, top=head, bottom=feet, over=0)
+0.4 Gramps: walk(to=2000, gait=carry)
+0.4 Kai: walk(to=1800, gait=carry)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/carry.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> During the walk the box is held at chest height with bent elbows, so it looks light.</p>
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="g-hands"><h2 id="g-hands">Hands</h2>
+<div class="grid">
+<article class="card" data-slug="count">
+<video controls loop muted playsinline preload="none" poster="../media/cases/count.webp" aria-label="Counting one, two, three"><source src="../media/cases/count.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Counting one, two, three</h3>
+<p class="look"><strong>What to look for.</strong> Each finger unfolds on a beat, with a small nod.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Each count has a beat: the fist cocks back a touch, then pops forward and up as one more finger flicks out, with a small nod.</li>
+<li>Fingers blend open over ~0.2 s instead of snapping, so the new finger visibly unfolds.</li>
+<li>The far index comes in to tap each new finger.</li>
+<li>Raw arm angles (not landmarks) bend Baker's short arm, so both bodies hold the hand upright beside the face.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Counting on the fingers&quot; 5s
+stage width=1280 ground=600 scale=60
+actor Vera = skin vera at 480
+actor Baker = skin baker at 840 facing left
+0 cam: frame(on=Vera, top=head, bottom=waist, x=0.4, over=0)
+0 Vera: idle(), look(at=Baker)
+0.1 Vera: count(n=3)
+2.5 cam: frame(on=Baker, top=head, bottom=waist, x=0.6, over=0)
+2.5 Baker: count(n=3), look(at=Vera)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/count.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The far hand is mostly hidden behind the near arm, so the tap barely shows; the third finger only half separates from the second.</p>
+</div>
+</article>
+<article class="card" data-slug="pinch">
+<video controls loop muted playsinline preload="none" poster="../media/cases/pinch.webp" aria-label="Pinch a small thing, examine it"><source src="../media/cases/pinch.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Pinch a small thing, examine it</h3>
+<p class="look"><strong>What to look for.</strong> The fingers close on a pebble, lift it and turn it, with the free hand cupped under.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The open hand eases into the last few centimetres, then thumb and index close.</li>
+<li>The pebble stays on the table until the pinch closes, then rises with the fingertips (film-local skin <code>grip: [0.21, -0.1]</code>).</li>
+<li>On the way up the wrist turns the pebble one way and back, the head tips in, and the free hand cups under it.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Pinch and look&quot; 5s
+stage width=1280 ground=600 scale=60
+prop table as tableA at 460
+prop table as tableB at 840
+prop pebble as stoneA at 403
+prop pebble as stoneB at 905
+actor Vera = skin vera at 320
+actor Baker = skin baker at 990 facing left
+0 cam: frame(on=Vera, top=head, bottom=thigh, x=0.3, over=0)
+0 Vera: look(at=down)
+0.1 Vera: pluck(ahead=1.3, up=-0.9)
+0.62 Vera: hold(prop=stoneA, quick=1)
+0.9 Vera: examine(for=1.3)
+2.45 cam: frame(on=Baker, top=head, bottom=thigh, x=0.7, over=0)
+2.45 Baker: pluck(ahead=1.1, up=0.45, lean=0.45), look(at=down)
+3.08 Baker: hold(prop=stoneB, quick=1)
+3.36 Baker: examine(for=1.3)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/pinch.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> For about 0.3 s after the grab, Baker's hand dips into his belly.</p>
+</div>
+</article>
+<article class="card" data-slug="point-beckon">
+<video controls loop muted playsinline preload="none" poster="../media/cases/point-beckon.webp" aria-label="Point, then beckon"><source src="../media/cases/point-beckon.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Point, then beckon</h3>
+<p class="look"><strong>What to look for.</strong> A fist cocks back and the index shoots out; then the fingers curl hard toward the palm.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Anticipation: a fist cocks back before the index shoots out, and the point holds still.</li>
+<li>The arm stays up while the hand rolls from pointing to palm up.</li>
+<li>On the beckon the fingers curl hard toward the palm as the wrist flexes back, then fall open. Without the curl the hand does not say &quot;come here&quot;.</li>
+<li>Gramps (elder tempo) does the same thing slower and smaller than Skye.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Point, then come here&quot; 5s
+stage width=1280 ground=600 scale=60
+actor Gramps = skin gramps at 420
+actor Skye = skin skye at 860 facing left
+0 cam: frame(on=Gramps, top=head, bottom=waist, x=0.35, over=0)
+0 Gramps: look(at=Skye)
+0.1 Gramps: pointbeckon(times=2)
+2.4 cam: frame(on=Skye, top=head, bottom=waist, x=0.65, over=0)
+2.4 Skye: pointbeckon(times=2), look(at=Gramps)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/point-beckon.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> A separate point followed by beckon drops the arm to the side between them, and the finger curl is small at this framing.</p>
+</div>
+</article>
+<article class="card" data-slug="explain">
+<video controls loop muted playsinline preload="none" poster="../media/cases/explain.webp" aria-label="Explaining with both hands"><source src="../media/cases/explain.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Explaining with both hands</h3>
+<p class="look"><strong>What to look for.</strong> Palms up on the offer, then a size shown vertically, then the flat hands press down.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Palms up on the offer: the cupped hands show their palms.</li>
+<li>The size is shown vertically (&quot;about this big&quot;), one flat hand above and one cupped below, so it reads in profile. A side-to-side spread hides in side view.</li>
+<li>The flat hands press down with a nod to set the idea on the table, then the near hand turns over.</li>
+<li>Reach scales with body height, and the two hands move out of phase, not mirrored.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Explaining with both hands&quot; 5s
+stage width=1280 ground=600 scale=60
+actor Duchess = skin duchess at 420
+actor Baker = skin baker at 820 facing left
+0 cam: frame(on=Duchess, top=head, bottom=waist, x=0.35, over=0)
+0 Duchess: look(at=Baker)
+0.1 Duchess: explain(for=2.2), say(&quot;It's about this big, and it goes here.&quot;, for=2.2)
+2.45 cam: frame(on=Baker, top=head, bottom=waist, x=0.65, over=0)
+2.45 Baker: explain(for=2.2), look(at=Duchess)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/explain.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The Duchess's long gloves end in dark cuffs that crowd her hands, and the far hand is partly hidden behind the near one.</p>
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="g-talking"><h2 id="g-talking">Talking</h2>
+<div class="grid">
+<article class="card" data-slug="calm">
+<video controls loop muted playsinline preload="none" poster="../media/cases/calm.webp" aria-label="Calm explanation"><source src="../media/cases/calm.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Calm explanation</h3>
+<p class="look"><strong>What to look for.</strong> Slow beats on stressed words, a low cupped hand, and a listener who nods.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The phrases are split at the commas, so there are three in-breaths and three weight shifts, not one.</li>
+<li>Four beats land on stressed syllables only (see, water, here, comes), about 0.85 s apart: a calm tempo.</li>
+<li>The near hand rests low at the belly with a cupped palm. Each beat is a small drop with a lift before it, so it reads as explaining, not reaching.</li>
+<li>Skye nods twice as the listener.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;A calm explanation&quot; 5s
+stage width=1280 ground=600 scale=60
+actor Gramps = skin gramps at 600
+actor Skye = skin skye at 790 facing left
+0 cam: frame(on=Gramps, top=head, bottom=waist, x=0.24, over=0)
+0 Gramps: idle(), look(at=Skye), face(neutral)
+0 Skye: idle(), look(at=Gramps), face(neutral)
+0.5 Gramps: say(&quot;You see, the water goes in here, and it comes out there.&quot;, for=3.6, style=calm)
+2.5 Skye: nod()
+3.9 Skye: face(happy, strength=0.5)
+4.2 Gramps: face(happy, strength=0.4)
+4.3 Skye: nod()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/calm.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The moustache hides the mouth, the wrist and palm angle barely vary from beat to beat, and only one hand moves.</p>
+</div>
+</article>
+<article class="card" data-slug="excited">
+<video controls loop muted playsinline preload="none" poster="../media/cases/excited.webp" aria-label="Excited announcement"><source src="../media/cases/excited.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Excited announcement</h3>
+<p class="look"><strong>What to look for.</strong> Big strokes on the key words, a deep breath first, and a listener who recoils then smiles.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Both hands work at chest height, with the far hand slightly behind the near one. Big strokes land on Guess, what, WON, big and prize.</li>
+<li>The body rises on each down-stroke, and there is a deep breath before &quot;Guess what?&quot;.</li>
+<li>The swinging backpack and the hair carry the energy through the body.</li>
+<li>Baker reacts in order: surprised face, a recoil, a happy face, then a nod. Skye ends with claps.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;An excited announcement&quot; 5s
+stage width=1280 ground=600 scale=60
+actor Skye = skin skye at 600
+actor Baker = skin baker at 770 facing left
+0 cam: frame(on=Skye, top=head, bottom=waist, x=0.26, pad=0.22, over=0)
+0 Skye: idle(), look(at=Baker), mood(happy)
+0 Baker: idle(), look(at=Skye), face(neutral)
+0.1 Skye: face(excited)
+0.45 Skye: say(&quot;Guess what? We WON the big prize!&quot;, for=2.6, style=excited)
+2.1 Baker: face(surprised)
+2.6 Baker: recoil()
+3.25 Skye: clap(times=2), face(happy, strength=1.4)
+3.6 Baker: face(happy, strength=1.3)
+4.0 Baker: nod()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/excited.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> Nearly every content word gets a beat, the strokes reach far toward the listener and the two hands mirror each other.</p>
+</div>
+</article>
+<article class="card" data-slug="whisper">
+<video controls loop muted playsinline preload="none" poster="../media/cases/whisper.webp" aria-label="Whisper"><source src="../media/cases/whisper.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Whisper</h3>
+<p class="look"><strong>What to look for.</strong> The hand rises beside the mouth, the speaker leans in, the eyes dart.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The elbow folds first and the shoulder follows, so the hand rises close to the body. On the way down, the shoulder drops while the elbow stays folded.</li>
+<li>The hand stands beside the mouth on the listener's side, fingers up. It stays there through the pause after &quot;Psst.&quot;</li>
+<li>The lean and the forward neck close the gap, and the mouth opens about half as wide.</li>
+<li>The eyes dart. The Captain's eyes go wide, then he smiles and nods.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;A whisper&quot; 5s
+stage width=1280 ground=600 scale=60
+actor Skye = skin skye at 610
+actor Captain = skin captain at 790 facing left
+0 cam: frame(on=Skye, top=head, bottom=waist, x=0.25, pad=0.2, over=0)
+0 Skye: idle(), look(at=Captain), face(neutral)
+0 Captain: idle(), look(at=Skye), face(neutral)
+0.3 Skye: face(determined, strength=0.5)
+0.6 Skye: say(&quot;Psst. The cake is in the cupboard.&quot;, for=2.8, style=whisper)
+1.4 Captain: face(surprised, strength=0.6)
+2.6 Captain: look(at=front)
+3.2 Captain: face(happy, strength=0.8)
+3.5 Captain: look(at=Skye)
+3.9 Skye: face(happy, strength=0.6)
+4.0 Captain: nod()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/whisper.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> On its way up the hand passes forward at waist height for about 0.15 s, which reads as a small reach; the Captain does not lean in to listen.</p>
+</div>
+</article>
+<article class="card" data-slug="disagree">
+<video controls loop muted playsinline preload="none" poster="../media/cases/disagree.webp" aria-label="Disagreeing"><source src="../media/cases/disagree.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Disagreeing</h3>
+<p class="look"><strong>What to look for.</strong> A head shake that shrinks, then a dismissing flick of the hand on &quot;bread&quot;.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The head shake starts with a small turn toward the listener, then swings with shrinking amplitude. The shoulders counter-twist and the chin stays down, on &quot;No.&quot;.</li>
+<li>The dismiss gathers the hand loose at the chest with the fingers curled. It flicks out and open exactly on the stressed &quot;bread&quot; (2.74 s) as the chin lifts and the face turns away, then drops slack.</li>
+<li>The firm style knits the brows and narrows the lids on stress.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Disagreeing&quot; 5s
+stage width=1280 ground=600 scale=60
+actor Gramps = skin gramps at 560
+actor Baker = skin baker at 730 facing left
+0 cam: frame(on=Baker, top=head, bottom=waist, x=0.68, pad=0.2, over=0)
+0 Gramps: idle(), look(at=Baker), face(happy, strength=0.5)
+0 Baker: idle(), look(at=Gramps), face(neutral)
+0.15 Gramps: say(&quot;A little more salt?&quot;, for=1.1)
+1.0 Baker: face(angry, strength=0.7)
+1.05 Baker: shakehead()
+1.4 Baker: say(&quot;No. Not in MY bread.&quot;, for=1.7, style=firm)
+2.3 Baker: dismiss()
+3.0 Gramps: face(sad, strength=0.6)
+3.8 Gramps: look(at=down)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/disagree.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> In side view only the swing toward the camera shows, there are no firm chop beats, and &quot;MY&quot; gets no stress.</p>
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="g-animals"><h2 id="g-animals">Animals</h2>
+<div class="grid">
+<article class="card" data-slug="animal-dog-trot">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-dog-trot.webp" aria-label="Dog: walk, trot, sit"><source src="../media/cases/animal-dog-trot.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Dog: walk, trot, sit</h3>
+<p class="look"><strong>What to look for.</strong> The walk speeds up into a trot with no stop, and the paws stay planted.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The walk is a four-beat lateral sequence (left hind, left fore, right hind, right fore).</li>
+<li>The trot moves diagonal pairs with a moment when all four paws are off the ground.</li>
+<li>The gait comes from the real speed, so the walk speeds up into the trot without stopping. Planted paws hold their spot on the ground.</li>
+<li>The shoulders and hips rise over the stance legs, the head bobs against the forelegs, and the tail and ears lag behind.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Dog: walk, trot, sit&quot; 5s
+stage width=1280 ground=560 scale=68
+puppet Rex = dog at 40
+
+0.0  cam: cut(to=600, zoom=1.35)
+0.0  Rex: walk(to=330)
++0   Rex: trot(to=930)
++0   Rex: sit(wag=1)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-trot.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The sit looks mechanical, there is no side-to-side tail wag, and the far legs are a flat darker copy of the near legs.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-dog-bark">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-dog-bark.webp" aria-label="Dog: sniff, bark, lie down"><source src="../media/cases/animal-dog-bark.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Dog: sniff, bark, lie down</h3>
+<p class="look"><strong>What to look for.</strong> Nose to the ground, then two sharp barks, then the hind end goes down first.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>During the sniff the elbows bend, the neck drops until the nose is at the ground, and the nose twitches in bursts while the tail lifts.</li>
+<li>Each bark snaps the jaw open for about a tenth of a second.</li>
+<li>The shoulders jolt up and back on a bark, the ears flick back and the tail stiffens.</li>
+<li>To lie down, the hind end goes down first, then the front paws lift and walk forward until the elbows are on the ground.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Dog: sniff, bark, lie down&quot; 5s
+stage width=1280 ground=560 scale=68
+puppet Rex = dog at 600
+
+0.0  cam: cut(to=640, zoom=2.2)
+0.2  Rex: sniff(for=1.8)
++0   Rex: look(at=up)
++0.5 Rex: bark(times=2)
++0   Rex: lie()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-bark.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The barks have no sound and no chest heave, the sniff never moves the paws, and the lying hind legs have no rounded hip.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-dog-child">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-dog-child.webp" aria-label="Dog trots to a child (bonus)"><source src="../media/cases/animal-dog-child.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Dog trots to a child (bonus)</h3>
+<p class="look"><strong>What to look for.</strong> A dog slows from trot to walk and sits wagging next to a toddler.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The dog speeds up from a standstill through a few walking steps into a trot.</li>
+<li>It slows down through a walk again, then settles into a sit with its tail wagging.</li>
+<li>Next to the toddler it is the size of a medium dog.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Dog and child&quot; 5s
+stage width=1280 ground=560 scale=68
+actor Tot = skin tot at 880 facing left
+puppet Rex = dog at 120
+
+0.0  cam: cut(to=560, zoom=1.3)
+0.0  Tot: face(happy)
+0.0  Rex: trot(to=650)
++0   Rex: sit(wag=1)
+2.0  Tot: wave()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-child.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The dog does not look at the child while sitting, the child does not react to the dog, and the two never touch.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-cat-stretch">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-cat-stretch.webp" aria-label="Cat: walk, stretch, sit"><source src="../media/cases/animal-cat-stretch.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Cat: walk, stretch, sit</h3>
+<p class="look"><strong>What to look for.</strong> Front paws reach forward, chest drops, rear stays high; then the tail curls round.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The walk uses the same lateral four-beat sequence as the dog.</li>
+<li>In the stretch the front paws lift and reach forward flat, the chest drops and the rear and tail stay high. The cat yawns at the deepest point.</li>
+<li>When it sits, the tail comes down to the ground and sweeps forward round the haunch, and the tip keeps twitching.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Cat: walk, stretch, sit&quot; 5s
+stage width=1280 ground=560 scale=50
+puppet Mog = cat at 470
+
+0.0  cam: cut(to=640, zoom=2.6)
+0.0  Mog: walk(to=640)
++0   Mog: stretch(for=1.9)
++0   Mog: sit()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-cat-stretch.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The sitting cat is too long and low, the tail curl ends under the belly, and the walk lacks the cat's smooth, flat-backed glide.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-bird-hop">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-bird-hop.webp" aria-label="Bird: hop, peck, flutter"><source src="../media/cases/animal-bird-hop.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Bird: hop, peck, flutter</h3>
+<p class="look"><strong>What to look for.</strong> Crouch, spring and arc on each hop; fast pecks; a hover and a landing squash.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Each hop has a crouch (squash), a spring (stretch) and an arc with the wings half open for balance.</li>
+<li>It lands with a squash while the tail dips.</li>
+<li>The bird moves forward only while it is in the air, so its feet never slide.</li>
+<li>Each peck is a fast dart until the beak meets the ground, a short hold.</li>
+<li>The flutter is a quick beat straight up, a hover, then a drop and a landing squash.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Bird: hop, peck, flutter&quot; 5s
+stage width=1280 ground=560 scale=24
+puppet Pip = bird at 520
+
+0.0  cam: cut(to=640, zoom=4)
+0.3  Pip: hop(to=650)
++0.2 Pip: peck()
++0.2 Pip: flutter()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-bird-hop.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The squash scales the legs as well, the wings are one flat fan, and the flutter beats at a fixed rate.</p>
+</div>
+</article>
+</div>
+</section>
+</main>
+<footer>
+  <p>Each clip is a 5-second film at 30 fps. Render one yourself with <code>node tools/render.cjs films/case-&lt;name&gt; out.mp4 --fps=30 --bg=warm</code>. The "Not right yet" lines are the known faults, also listed in <a href="https://github.com/riponcm/CharAI/blob/main/docs/KNOWN-ISSUES.md">docs/KNOWN-ISSUES.md</a>. Licence: Apache 2.0.</p>
+</footer>
+<script>
+(function(){
+function text(el){ return el.textContent.replace(/\s+/g,' ').trim(); }
+function build(card, what){
+  var slug=card.dataset.slug, name=card.querySelector('h3').textContent;
+  var script=card.querySelector('.src').textContent.replace(/\s+$/,'');
+  if(what==='script') return script+'\n';
+  var look=text(card.querySelector('.look')).replace(/^What to look for\.\s*/,'');
+  var rec=[].map.call(card.querySelectorAll('.recipe li'),function(li){ return '- '+text(li); }).join('\n');
+  return 'Motion case: '+name+' (CharAI, films/case-'+slug+'/film.char)\n\n'+
+    'What to look for: '+look+'\n\nRecipe:\n'+rec+'\n\nScript:\n'+script+'\n\n'+
+    'Read SKILL.md in the CharAI repository (https://github.com/riponcm/CharAI), then adapt this motion to my character and check it with node tools/check.cjs before you say it is done.\n';
+}
+function copyText(t, cb){
+  function fallback(){
+    var ok=false, ta=document.createElement('textarea');
+    ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta); cb(ok);
+  }
+  try {
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){cb(true);},fallback); }
+    else fallback();
+  } catch(e){ try{ fallback(); }catch(e2){ cb(false); } }
+}
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('button.copy'); if(!b) return;
+  var card=b.closest('.card'), label=b.dataset.label||(b.dataset.label=b.textContent);
+  copyText(build(card,b.dataset.what),function(ok){
+    b.textContent=ok?'Copied':'Could not copy: select the script by hand';
+    b.classList.toggle('done',ok);
+    clearTimeout(b._t); b._t=setTimeout(function(){ b.textContent=label; b.classList.remove('done'); },2000);
+  });
+});
+var vids=[].slice.call(document.querySelectorAll('video')), all=document.getElementById('playall'), playing=false;
+all.addEventListener('click',function(){
+  playing=!playing;
+  vids.forEach(function(v){ if(playing){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); });
+  all.textContent=playing?'Pause all':'Play all';
+});
+})();
+</script>
+</body></html>

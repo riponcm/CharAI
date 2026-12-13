@@ -32,7 +32,7 @@
     point: { channel: 'arms', args: { at: REQ }, moves: false, doc: 'point at something' },
     reach: { channel: 'arms', args: { at: REQ }, moves: false, doc: 'reach toward something' },
     cheer: { channel: 'arms', args: {}, moves: false, doc: 'both arms up' },
-    hold: { channel: 'arms', args: { prop: REQ, how: 'front' }, moves: false, doc: 'hold a prop: how=up|front|side' },
+    hold: { channel: 'arms', args: { prop: REQ, how: 'front' }, moves: false, doc: 'hold a prop: how=up|front|side|pinch' },
     drop: { channel: 'arms', args: {}, moves: false, doc: 'let go of the held prop' },
     face: { channel: 'face', args: { mood: 'neutral' }, moves: false, doc: 'mood=happy|scared|determined|surprised|sad|neutral' },
     look: { channel: 'look', args: { at: 'front' }, moves: false, doc: 'look at=<name>|up|down|front' },
@@ -67,7 +67,7 @@
     blow: { channel: 'blow', args: { amount: 0.3, over: 1, from: 'right' }, doc: 'a steady wind from now on, reached over `over` s; amount 0 = calm' },
   };
   const LEVELS = ['head', 'chin', 'chest', 'waist', 'hip', 'thigh', 'knee', 'feet'];
-  const ENUMS = { 'frame.top': LEVELS, 'frame.bottom': LEVELS, 'fade.dir': ['in', 'out'], 'show.at': ['bottom', 'top'], 'gust.from': ['left', 'right'], 'blow.from': ['left', 'right'] };
+  const ENUMS = { 'frame.top': LEVELS, 'frame.bottom': LEVELS, 'fade.dir': ['in', 'out'], 'show.at': ['bottom', 'top'], 'gust.from': ['left', 'right'], 'blow.from': ['left', 'right'], 'walk.gait': ['', 'normal', 'stroll', 'hurry', 'trudge', 'carry'], 'enter.gait': ['', 'normal', 'stroll', 'hurry', 'trudge', 'carry'], 'say.style': ['', 'calm', 'excited', 'whisper', 'firm'] };
   const PLACE_KEYS = { to: 1, at: 1, from: 1, target: 1, by: 1, on: 1 };   // keys that accept names of places or things
   const LOOK_WORDS = ['up', 'down', 'front', 'back', 'left', 'right'];
 
@@ -446,10 +446,11 @@
         const states = Object.keys(def.states || {}).concat(['turn']);
         if (states.indexOf(c.name) < 0) { D('unknown-action', st.line, `puppet ${p.name} (${p.kind}) has no state '${c.name}'.${suggest(c.name, states)} Valid: ${list(states)}.`); continue; }
         const sd = (def.states || {})[c.name] || {};
-        const okArgs = ['for'].concat(sd.travel ? ['to', 'speed'] : []);
+        const okArgs = ['for'].concat(sd.travel ? ['to', 'speed'] : [], Object.keys(sd.args || {}));   // sd.args: a state's own arguments
         for (const k of Object.keys(c.given)) {
           if (k === '_pos') {
             if (sd.travel && c.given._pos.length === 1) { c.args.to = c.given._pos[0]; continue; }
+            if (!sd.travel && sd.args && c.given._pos.length === 1) { c.args[Object.keys(sd.args)[0]] = c.given._pos[0]; continue; }
             D('bad-arg', st.line, `write ${c.name} arguments as key=value. Valid keys: ${okArgs.join(', ')}.`); continue;
           }
           if (okArgs.indexOf(k) < 0) D('bad-arg', st.line, `${p.kind} state '${c.name}' has no argument '${k}'. Valid: ${okArgs.join(', ')}.${sd.travel ? '' : ' Only moving states (' + Object.keys(def.states).filter(n => def.states[n].travel).join(', ') + ') take to=.'}`);

@@ -1,0 +1,12 @@
+film "A calm explanation" 5s
+stage width=1280 ground=600 scale=60
+actor Gramps = skin gramps at 600
+actor Skye = skin skye at 790 facing left
+0 cam: frame(on=Gramps, top=head, bottom=waist, x=0.24, over=0)
+0 Gramps: idle(), look(at=Skye), face(neutral)
+0 Skye: idle(), look(at=Gramps), face(neutral)
+0.5 Gramps: say("You see, the water goes in here, and it comes out there.", for=3.6, style=calm)
+2.5 Skye: nod()
+3.9 Skye: face(happy, strength=0.5)
+4.2 Gramps: face(happy, strength=0.4)
+4.3 Skye: nod()

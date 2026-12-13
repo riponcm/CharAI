@@ -1,0 +1,7 @@
+film "Hurrying, late" 5s
+stage width=3900 ground=600 scale=60
+actor Skye = skin skye at 500
+actor Baker = skin baker at 1020
+0 Skye: walk(to=3500, gait=hurry), face(determined)
+0 Baker: walk(to=3500, gait=hurry), face(scared)
+0 cam: frame(on=Skye+Baker, top=head, bottom=feet, over=0)

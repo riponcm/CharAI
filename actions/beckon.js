@@ -1,9 +1,11 @@
-// actions/beckon.js - come here: arm out, palm up, fingers curl in hard and flick open, with a head tilt.
+// actions/beckon.js - come here: the arm goes out, palm up and open, then the fingers curl in hard
+// toward the palm as the wrist flexes back (the hand draws the person in) and fall open again; the
+// head tilts toward the beckoned one. times = curls.
 (function (g) { (g.CharActions = g.CharActions || {}).beckon = {
-  channel: 'arms', doc: 'come here: repeated curl of the hand (times = curls)', args: { times: 3, for: 0 }, loop: [0.5, 0.8], hold: 0.2, release: 0.4, face: 'happy',
+  channel: 'arms', doc: 'come here: palm up, repeated curl of the fingers (times = curls)', args: { times: 3, for: 0 }, loop: [0.5, 0.86], hold: 0.15, release: 0.45, face: 'happy',
   keys: [
-    { t: 0.3, armNear: [80, 40, 40], hands: 'open', head: -5, lean: -2, turn: 0.2 },
-    { t: 0.5, armNear: [85, 20, 55], hands: 'open', lean: -3 },
-    { t: 0.65, armNear: [70, 75, -45], hands: 'grip', lean: 4, head: 3 },
-    { t: 0.8, armNear: [85, 20, 55], hands: 'open', lean: -3, head: -5 },
+    { t: 0.3, armNear: [72, 38, 5], hands: 'cup', head: -4, lean: -1, turn: 0.15 },
+    { t: 0.5, armNear: [76, 30, 12], hands: 'cup', lean: -2, head: -5 },
+    { t: 0.68, armNear: [70, 52, -28], hands: 'curl', lean: 1, head: 0 },
+    { t: 0.86, armNear: [76, 30, 12], hands: 'cup', lean: -2, head: -5 },
   ] }; })(typeof self !== 'undefined' ? self : this);

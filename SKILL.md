@@ -25,6 +25,7 @@ It worked if the second prints `OK:` and the third writes the PNG. Sheet, render
 | "a fat chef with a moustache", "an old man with a cane" | Draw a character |
 | "make him do a cartwheel", "she should facepalm" | Add an action (`ls actions/` first) |
 | "they hug", "hand over a loaf" | Write a film (pair and prop calls) |
+| "make it move like a tired walk", "a whisper", "a dog trotting" | Start from a motion case: `docs/cases/README.md` (watch, copy the script, adapt, check) |
 | "put the character on my page", "MP4", "transparent video" | Embed or export |
 
 ## Write a film
@@ -79,18 +80,22 @@ Channels: calls on one line start together and must use different channels. Acto
 
 | Group | Calls (required arguments first) |
 | --- | --- |
-| moving | `walk(to, speed=1)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` `bounce(times=3)` |
+| moving | `walk(to, speed=1, gait=stroll\|hurry\|trudge\|carry, stride=1, cadence=1, swing=1, bounce=1, lean=0)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` `bounce(times=3)` |
 | poses | `idle()` `stand()` `kneel()` `crouch()` `sit(on=0)` `recoil()` |
-| gestures | `wave(hand=near\|far\|both)` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `bow()` `shrug()` `clap(times=4)` `dance()` |
+| gestures | `wave(hand=near\|far\|both)` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `bow()` `shrug()` `clap(times=4)` `dance()` `count(n=3)` `explain(for)` `dismiss()` `beckon()` `pointbeckon()` `shakehead()` |
 | feelings | `mood(name, strength=1)` neutral happy sad angry scared tired proud shy; `face(mood, strength=1)` adds excited surprised determined |
-| face, speech | `look(at=front)` a name or up down front back; `nod()`; `say("text", for=0, beats=0)` |
+| face, speech | `look(at=front)` a name or up down front back; `nod()`; `say("text", for=0, beats=0, style=calm\|excited\|whisper\|firm)`: the body talks too |
 | pairs | `hug(with)` `handshake(with)` `highfive(with)` `pat(with)` `shove(with)` `give(with, prop)` `throwto(with, prop)`; `speed=` or `for=` sets length |
-| props | `pickup(prop)` `putdown()` `hold(prop, how=front\|up\|side)` `drop()` `sit(on=chair)` `knock(on=door)` |
+| props | `pickup(prop)` `putdown()` `pluck(ahead, up)` `examine()` `hold(prop, how=front\|up\|side\|pinch, weight=0, quick=0)` `drop()` `sit(on=chair)` `knock(on=door)` |
 | camera | `cam: pan(to, over=1.5)` `follow(target)` `cut(to, zoom=0)` `zoom(to, over=1)` `shake(amount=8)` `fade(dir=out\|in)` `frame(on, top=head, bottom=thigh, x=0.35)` `home()` |
 | text | `caption: "text", for=3, by=Name, at=top` `caption: clear` `card: "text", for=0, sub="..."` |
 | world | `wind: gust(amount=1, over=1.5)` `wind: blow(amount=0.3)` |
 
 Levels for `frame`: head chin chest waist hip thigh knee feet. Full tables: `docs/AUTHORING.md`.
+
+Real-looking motion (`docs/cases/`): pick a walk character with `gait=` (`docs/ACTIONS.md` "Gait"),
+a speaking manner with `say(style=)` (`docs/SPEECH.md` "Co-speech"); generated hands have fingers
+(`docs/RIG.md` "Hands"). Frame close (`frame(on=X, top=head, bottom=waist)`) when hands or faces matter.
 
 ## Draw a character
 
@@ -159,7 +164,11 @@ Every `fill` is a palette name or `'#rrggbb'`. `swap` only in `parts.head`; garm
   ] }; })(typeof self !== 'undefined' ? self : this);
 ```
 
-Landmarks: top forehead eye mouth chin ear backhead neck chest belly hip back seat knee ground front up out down wall wallHigh wallLow. Pair files (`pair: true`, roles `a` and `b`): `docs/PAIRS.md`. All key fields: `docs/ACTIONS.md`.
+Hand shapes for `hands:` relaxed open flat cup curl fist grip point pinch thumb count1..count5; `wristNear: 20` flexes the wrist on a key that places that arm. Landmarks: top forehead eye mouth chin ear backhead neck chest belly hip back seat knee ground front up out down wall wallHigh wallLow. Pair files (`pair: true`, roles `a` and `b`): `docs/PAIRS.md`. All key fields: `docs/ACTIONS.md`.
+
+## Animals
+
+`puppet Rex = dog at 300` (also `cat`; older `bird bear lamb`). States: `walk(to)` `trot(to)` `gallop(to)` (the gait follows the speed), `stand` `sit(wag=1)` `lie` `getup` `sniff` `look(at=Kai)` `bark(times=2)` / `meow` `wag` `stretch` `shake`, e.g. `2.0 Rex: trot(to=900)`, `+0 Rex: sit()`. A new four-legged animal is body numbers plus a drawn head on `src/quad.js`: `docs/ANIMALS.md`.
 
 ## Embed or export
 
@@ -206,7 +215,7 @@ Warnings do not fail the check, but `camera wants x=5000 but stops at x=760` mea
 
 ## Limits and known issues
 
-- Side view only; flat cartoon styles; believable, not simulated, physics; simple hands.
+- Side view only; flat cartoon styles; believable, not simulated, physics; fingers in profile only (no crossing in depth).
 - Not built: hand in hand, carrying a child, pushing a heavy object, three or more people in one action.
 - Speech is text-driven, not polished; films over 30 s are untested. Details: `docs/KNOWN-ISSUES.md`.
 
@@ -216,6 +225,7 @@ Warnings do not fail the check, but `camera wants x=5000 but stops at x=760` mea
 - `docs/CHARACTER.md`: hair, clothes, face of a skin. `docs/RIG.md`: a skin field not in it.
 - `docs/ACTIONS.md`: action keys and landmark tables.
 - `docs/SPEECH.md`: lip sync and voice tracks. `docs/VOICE-WINDOWS.md`: a voice track on Windows.
+- `docs/cases/README.md`: 17 motion cases (walks, hands, talking, animals), each a clip, a recipe and a complete script to copy. `docs/ANIMALS.md`: dogs, cats, birds.
 - `docs/PAIRS.md`: two-character actions. `docs/PROPS.md`: pick up, sit on, knock, throw.
 - `docs/HOSTS.md`: web component, Remotion, transparent video.
 - `docs/KNOWN-ISSUES.md`: something looks wrong. `examples/README.md`: one runnable example per idea.

@@ -1,0 +1,14 @@
+film "An excited announcement" 5s
+stage width=1280 ground=600 scale=60
+actor Skye = skin skye at 600
+actor Baker = skin baker at 770 facing left
+0 cam: frame(on=Skye, top=head, bottom=waist, x=0.26, pad=0.22, over=0)
+0 Skye: idle(), look(at=Baker), mood(happy)
+0 Baker: idle(), look(at=Skye), face(neutral)
+0.1 Skye: face(excited)
+0.45 Skye: say("Guess what? We WON the big prize!", for=2.6, style=excited)
+2.1 Baker: face(surprised)
+2.6 Baker: recoil()
+3.25 Skye: clap(times=2), face(happy, strength=1.4)
+3.6 Baker: face(happy, strength=1.3)
+4.0 Baker: nod()

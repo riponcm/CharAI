@@ -1,0 +1,10 @@
+film "Dog and child" 5s
+stage width=1280 ground=560 scale=68
+actor Tot = skin tot at 880 facing left
+puppet Rex = dog at 120
+
+0.0  cam: cut(to=560, zoom=1.3)
+0.0  Tot: face(happy)
+0.0  Rex: trot(to=650)
++0   Rex: sit(wag=1)
+2.0  Tot: wave()

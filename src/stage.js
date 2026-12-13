@@ -414,7 +414,8 @@
       if (t >= m.t1) return { x: m.to[0], y: m.to[1], moving: false };
       const u = (t - m.t0) / (m.t1 - m.t0);
       let pu;
-      if (m.step) { const n = m.n, k = Math.min(n - 1, Math.floor(u * n)), f = u * n - k; pu = (k + smooth(f)) / n; }
+      if (U.def && U.def.ease) pu = U.def.ease(u, m, U.moves);   // the puppet's own speed profile (src/quad.js)
+      else if (m.step) { const n = m.n, k = Math.min(n - 1, Math.floor(u * n)), f = u * n - k; pu = (k + smooth(f)) / n; }
       else pu = ease(u);
       const x = lerp(m.from[0], m.to[0], pu);
       let y;
@@ -426,12 +427,12 @@
     function pupEnds(st) {
       const U = pupBy[st.target], c = st.calls[0];
       if (!U || !U.def) return [st.t];
-      if (U.pending && U.pending.t <= st.t) U.changes.push(U.pending);
+      if (U.pending && U.pending.t < st.t) U.changes.push(U.pending);   // a state that starts as the last ends replaces its 'then'
       U.pending = null;
       if (c.name === 'turn') { U.turns.push({ t: st.t }); return [st.t + 0.2]; }
       const sd = U.def.states[c.name];
       if (!sd) return [st.t];
-      U.changes.push({ t: st.t, state: c.name });
+      U.changes.push({ t: st.t, state: c.name, args: c.args });
       let end = st.t;
       if (sd.travel && c.args.to !== undefined) {
         const from = pupPos(U, st.t);
@@ -441,11 +442,11 @@
         const dist = Math.hypot(to[0] - from.x, to[1] - from.y);
         const mv = { t0: st.t, from: [from.x, from.y], to, travel: sd.travel, arc: sd.travel === 'air' ? Math.min(160, 0.3 * dist + 30) : 0 };
         if (sd.step) { mv.n = Math.max(1, Math.round(dist / (sd.stepLength || 40))); mv.step = sd.step; mv.t1 = st.t + mv.n * sd.step; }
-        else mv.t1 = st.t + (c.args.for || dist / (c.args.speed || sd.speed || 200));
+        else mv.t1 = st.t + (c.args.for || dist / (c.args.speed || sd.speed || 200) + (sd.ramp || 0));   // ramp: s lost speeding up and slowing down
         if (dist < 0.5) mv.t1 = st.t;
         U.moves.push(mv);
         end = mv.t1;
-      } else if (c.args.for || sd.dur) end = st.t + (c.args.for || sd.dur);
+      } else if (c.args.for || sd.dur) end = st.t + (c.args.for || (typeof sd.dur === 'function' ? sd.dur(c.args) : sd.dur));
       if (end > st.t && (sd.then || (!sd.loop && !sd.travel))) U.pending = { t: end, state: sd.then || U.changes[0].state, auto: true };
       return [end];
     }
@@ -1043,13 +1044,18 @@
       let ci = 0;
       for (let i = 0; i < U.changes.length; i++) if (U.changes[i].t <= t) ci = i;
       const cur = U.changes[ci], since = t - Math.max(0, cur.t);
-      const def = U.def, BL = def.blend || 0.25;
+      const def = U.def, BL = ((def.states || {})[cur.state] || {}).blend || def.blend || 0.25;
+      // what a pose may read besides the time: its arguments, its own path and moves, where a named place is now
+      const ctx = c => Object.assign({}, pos, { facing: f, args: c.args || {}, moves: U.moves, path: tt => pupPos(U, tt), place: v => {
+        const o = pupBy[v], a = anchors[v];
+        if (o) { const q = pupPos(o, t); return [q.x, q.y - ((o.def && o.def.height) || 40) * o.scale * 0.8]; }
+        return typeof a === 'function' ? a(t) : a ? a.slice() : typeof v === 'number' ? [v, ground(v) - 60] : null; } });
       let body;
       if (def.pose && def.render) {
-        let prm = def.pose(cur.state, since, t, pos);
+        let prm = def.pose(cur.state, since, t, ctx(cur));
         if (ci > 0 && since < BL) {
           const prev = U.changes[ci - 1];
-          const pp = def.pose(prev.state, t - Math.max(0, prev.t), t, pos);
+          const pp = def.pose(prev.state, t - Math.max(0, prev.t), t, ctx(prev));
           prm = lerpObj(pp, prm, smooth(since / BL));
         }
         body = def.render(prm, t);

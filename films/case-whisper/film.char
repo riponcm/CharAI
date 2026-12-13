@@ -1,0 +1,15 @@
+film "A whisper" 5s
+stage width=1280 ground=600 scale=60
+actor Skye = skin skye at 610
+actor Captain = skin captain at 790 facing left
+0 cam: frame(on=Skye, top=head, bottom=waist, x=0.25, pad=0.2, over=0)
+0 Skye: idle(), look(at=Captain), face(neutral)
+0 Captain: idle(), look(at=Skye), face(neutral)
+0.3 Skye: face(determined, strength=0.5)
+0.6 Skye: say("Psst. The cake is in the cupboard.", for=2.8, style=whisper)
+1.4 Captain: face(surprised, strength=0.6)
+2.6 Captain: look(at=front)
+3.2 Captain: face(happy, strength=0.8)
+3.5 Captain: look(at=Skye)
+3.9 Skye: face(happy, strength=0.6)
+4.0 Captain: nod()

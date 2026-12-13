@@ -17,6 +17,14 @@ an argument), `clap` (landmarks, a loop), `stumble` (travel, feet), `getup` and 
 in a pose), `stepup` (a step, `y`), `lean` (a wall), `jumpjoy` (`air`), `skip`, `hi` (raw arm
 angles, `turn`), `scratchhead` (`contact`). Start a new action by copying the closest one.
 
+Hand and talk actions from the case library (`docs/cases/`): `count(n=3)` (fingers one per beat,
+the other index taps them), `pluck(ahead=1.1, up=0.1, lean=1)` (body: pinch a small thing off a
+table at `['hip', ahead, up]`; its grab key is at 0.65 s times the body's tempo; follow with
+`hold(prop=X, quick=1)` there), `examine(for=0)` (the pinched thing to the eyes, the wrist turns
+it), `explain(for=0)` (both hands: offer palms up, size, set down, turn over), `pointbeckon(times=2)`
+(point, then beckon with the same raised hand), `beckon(times=3)` (palm up, fingers curl),
+`dismiss()` (a backhand flick), `shakehead(times=3)`.
+
 ## 2. Moods
 
 `Mia: mood(sad)` or `mood(name=angry, strength=1.5)` colours everything she does until the next
@@ -24,6 +32,27 @@ angles, `turn`), `scratchhead` (`contact`). Start a new action by copying the cl
 blends over 0.6 s; `strength` 0..2. Moods: `neutral`, `happy`, `sad`, `angry`, `scared`,
 `tired`, `proud`, `shy`. `face(...)` still changes just the face. Set the mood before a walk:
 its step length and tempo are fixed when it starts (the posture still changes).
+
+### Gait: walk characters
+
+`walk(to, gait=stroll|hurry|trudge|carry)` (also on `enter`) gives a walk its own character; the
+mood still applies on top. Per-call numbers ride on top of either: `stride=`, `cadence=`, `swing=`
+(arm swing), `bounce=` are multipliers (1 = this body's own walk), `lean=` adds degrees.
+
+| gait | what changes |
+| --- | --- |
+| `stroll` | slower steps, loose arms that trail the legs (`lag`), more shoulder counter-twist, head up, a light bounce |
+| `hurry` | longer, much quicker steps, forward lean and neck, bent pumping elbows, strong heel strike |
+| `trudge` | short slow steps, flat feet that barely clear the ground, hanging arms, head down, knees give on each step |
+| `carry` | short careful steps, knees bent and giving, leaning back, head held level; pair with `hold(prop=box, weight=1)` |
+
+Each is a few numbers in `src/clips.js` (`gaits`); add a new one there with no code. Fields:
+multipliers `stride`, `cadence`, `swing`, `bounce`, `heel` (toe-up at heel strike), `toe` (toe-off
+push), `lift` (knee lift), `kick` (heel kick), `twist` (shoulders counter to the hips), `clear`
+(swing-foot clearance; low = shuffle); added `elbow`, `lean`, `neck`, `head` (degrees), `duty`
+(share of the cycle a foot is down), `dip` (stance knee give after heel strike, leg lengths),
+`crouch` (leg lengths), `lag` (arm swing delay, cycles), `stab` (0..1 head held level). Gait.js
+takes the same as `twist`, `armLag`, `headStab`, `dip`, `clear`, `drop` (pelvis rock).
 
 ## 3. Writing an action
 
@@ -78,7 +107,9 @@ standing (or at the first key's `pose`). A key with only `t` and `hold: true` is
 | `handNear`, `handFar` | both | put that wrist at a **landmark** (below), solved for this body |
 | `armNear`, `armFar` | both | raw angles `[shoulder, elbow, wrist]`: shoulder 0 hanging down, 90 forward, 180 up; elbow 0 straight .. 140 folded, bending the forearm forward and up; `[90, 90, 0]` puts the hand in front of the face on any body |
 | `footNear`, `footFar` | body | `[ahead, lift, toe angle]` in leg lengths from where the pelvis started (standing: `[0.12, 0, 0]`, `[-0.08, 0, 0]`), or `'step'` / `['step', dx]`. A foot down in the same place at two keys is planted between them |
-| `hands` | both | `'open'` or `{ near: 'open', far: 'fist' }`: relaxed, fist, open, point, grip, thumb (thumb up) |
+| `hands` | both | `'open'` or `{ near: 'open', far: 'fist' }`: relaxed, open, flat, cup (palm up), curl (palm up, fingers curled), fist, grip, point, pinch, thumb (thumb up), count1 .. count5. Poses blend over about 0.2 s (`docs/RIG.md` "Hands") |
+| `wristNear`, `wristFar` | both | wrist flex in degrees on a key that also places that arm (`handNear`/`armNear`); + bends the hand toward the back of the hand (up when the arm points forward) |
+| `grab` | body | `true`: the key at which a `prop=` action takes the prop (`docs/PROPS.md`) |
 | `mouth` | both | a mouth swap while this key plays (`'o'`, `'open'`, `'grit'`), `null` back to the mood |
 | `hold`, `stand` | both / body | `true`: arrive and leave with zero speed; `true`: this key is the standing pose |
 

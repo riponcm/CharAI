@@ -1,0 +1,17 @@
+film "Pinch and look" 5s
+stage width=1280 ground=600 scale=60
+prop table as tableA at 460
+prop table as tableB at 840
+prop pebble as stoneA at 403
+prop pebble as stoneB at 905
+actor Vera = skin vera at 320
+actor Baker = skin baker at 990 facing left
+0 cam: frame(on=Vera, top=head, bottom=thigh, x=0.3, over=0)
+0 Vera: look(at=down)
+0.1 Vera: pluck(ahead=1.3, up=-0.9)
+0.62 Vera: hold(prop=stoneA, quick=1)
+0.9 Vera: examine(for=1.3)
+2.45 cam: frame(on=Baker, top=head, bottom=thigh, x=0.7, over=0)
+2.45 Baker: pluck(ahead=1.1, up=0.45, lean=0.45), look(at=down)
+3.08 Baker: hold(prop=stoneB, quick=1)
+3.36 Baker: examine(for=1.3)

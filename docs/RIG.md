@@ -220,7 +220,7 @@ falls back to the first one):
 
 | Kind | Frame | Names |
 | --- | --- | --- |
-| `hand` | hand frame | `relaxed`, `fist`, `open`, `point`, `grip`, `thumb` (thumb up) |
+| `hand` | hand frame | `relaxed`, `fist`, `open`, `point`, `grip`, `thumb` (thumb up); optional: `pinch`, `flat`, `cup`, `curl`, `count1` .. `count5` (see 8a) |
 | `eye` | head frame | `open`, `wide`, `narrow`, `closed`, `happy`, `sad` (an entry with `look: 1` follows the gaze) |
 | `brow` | head frame | `neutral`, `up`, `down`, `worried` |
 | `mouth` | head frame | `neutral`, `smile`, `open`, `o`, `worried`, `grit`, `sad` |
@@ -248,6 +248,36 @@ swaps: {
 A skin's swaps replace the generated ones kind by kind (giving `eye` keeps the generated
 mouth and brows). Where they draw: the `{ swap: 'eye' }` entries in `parts.head`, or on top
 of the head if `parts.head` has none.
+
+## 8a. Hands (generated fingers)
+
+A skin with `build` and no `swaps.hand` and no `parts.hand` gets an articulated hand: a palm, four
+fingers and a thumb, two segments each, drawn in the hand frame from 14 numbers per pose: [thumb
+spread, thumb curl 1, 2, index 1, 2, middle 1, 2, ring 1, 2, pinky 1, 2, fan, pinch, palm up]. Curls
+are radians (0 straight .. 1.75 folded) toward the palm (-y); `fan` spreads the fingers; `pinch` 1
+bends the thumb onto the index tip; `palm up` 1 mirrors the hand so the palm faces +y.
+
+| Pose | Shape |
+| --- | --- |
+| `relaxed` | soft curl, fingers stepped (pinky most) |
+| `open`, `flat` | fingers straight, spread / together (a chop, a "stop") |
+| `cup`, `curl` | palm up, soft (offering, explaining) / fingers curled in (beckoning) |
+| `fist`, `grip` | folded / closed round a handle |
+| `point`, `thumb` | index straight / thumb up, others folded |
+| `pinch` | thumb tip on the index tip, others curled (a coin, a pebble) |
+| `count1` .. `count5` | one to four fingers straight from the index, fanned; 5 adds the thumb |
+
+The hand name of each frame (from actions, gestures, moods, held props) becomes finger curls that
+blend over about 0.2 s, centred, so a hand starts forming a little before the arm arrives. A hand
+holding a prop closes to `grip` (unless an action shapes it). A resting hand's curl drifts a little.
+The wrist trails the forearm's swing and overshoots as it stops (a damped spring, about 3 Hz), and
+leads it slightly as a move starts; a hand on a landmark gets a third of that. The numbers are
+`CharRig.HANDPOSES` in `src/rig.js`; `CharRig.fingerHand(v, handLength)` draws one.
+
+A skin with its own `swaps.hand` keeps its drawings. A pose it lacks shows the nearest one it has:
+`pinch` -> `grip`, `point`, `fist`; `count1` -> `point`; `count2` .. `count5`, `flat`, `cup` ->
+`open`; `curl` -> `grip`, `fist`; then `relaxed`. No new skin fields: hand size is `build.hand`,
+the grip point `grip`, hand over or under the forearm `handZ`, as before.
 
 ## 8b. Face swaps (expressions and speech)
 

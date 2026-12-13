@@ -1,0 +1,7 @@
+film "A relaxed stroll" 5s
+stage width=2900 ground=600 scale=60
+actor Tess = skin tess at 500
+actor Skye = skin skye at 800
+0 Skye: walk(to=2200, gait=stroll), face(happy)
+0 Tess: walk(to=2200, gait=stroll), face(happy)
+0 cam: frame(on=Skye+Tess, top=head, bottom=feet, over=0)

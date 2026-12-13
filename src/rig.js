@@ -701,6 +701,72 @@
     return parts;
   }
   const oval = (x, y, rx, ry) => `M${fx(x - rx)} ${fx(y)}A${fx(rx)} ${fx(ry)} 0 1 0 ${fx(x + rx)} ${fx(y)}A${fx(rx)} ${fx(ry)} 0 1 0 ${fx(x - rx)} ${fx(y)}Z`;
+  // ---------- articulated hands (docs/RIG.md "Hands") ----------
+  // A hand pose is 14 numbers: [thumb spread, thumb curl 1, 2, index 1, 2, middle 1, 2, ring 1, 2,
+  // pinky 1, 2, fan, pinch, palm up]. Curls are radians (0 straight .. 1.75 folded), bending toward
+  // the palm (-y of the hand frame); fan spreads the fingers; pinch 1 puts the thumb tip on the index
+  // tip; palm up 1 mirrors the hand (the palm faces +y: up when the arm is forward). Poses blend.
+  const FC = 1.55, FT = 1.75;   // a folded finger
+  const HANDPOSES = {
+    relaxed: [0.45, 0.2, 0.15, 0.3, 0.3, 0.38, 0.36, 0.45, 0.42, 0.52, 0.48, 0.05, 0, 0],
+    open: [0.85, 0, 0, 0, 0, 0, 0, 0, 0, 0.03, 0.03, 0.13, 0, 0],
+    flat: [0.2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    cup: [0.7, 0.15, 0.1, 0.25, 0.2, 0.3, 0.25, 0.35, 0.3, 0.42, 0.35, 0.09, 0, 1],
+    curl: [0.5, 0.3, 0.3, 1.15, 1.3, 1.2, 1.3, 1.25, 1.3, 1.3, 1.3, 0.03, 0, 1],
+    fist: [0.15, 0.7, 0.9, FC, FT, FC, FT, FC, FT, FC, FT, 0.02, 0, 0],
+    grip: [0.5, 0.45, 0.45, 1.0, 1.05, 1.05, 1.05, 1.1, 1.05, 1.15, 1.05, 0.03, 0, 0],
+    point: [0.25, 0.6, 0.7, 0, 0.02, FC, FT, FC, FT, FC, FT, 0, 0, 0],
+    pinch: [0.6, 0.2, 0.2, 0.75, 0.7, 1.0, 0.9, 1.15, 0.95, 1.25, 1.0, 0.06, 1, 0],
+    thumb: [1.45, 0, 0.05, FC, FT, FC, FT, FC, FT, FC, FT, 0.02, 0, 0],
+    count1: [0.2, 0.75, 0.8, 0, 0, FC, FT, FC, FT, FC, FT, 0.17, 0, 0],
+    count2: [0.2, 0.75, 0.8, 0, 0, 0, 0, FC, FT, FC, FT, 0.27, 0, 0],
+    count3: [0.2, 0.75, 0.8, 0, 0, 0, 0, 0, 0, FC, FT, 0.27, 0, 0],
+    count4: [0.2, 0.75, 0.8, 0, 0, 0, 0, 0, 0, 0, 0, 0.27, 0, 0],
+    count5: [1.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.17, 0, 0],
+  };
+  // a drawn hand (swaps.hand) lacking a pose shows the nearest one it has
+  const HANDFB = { pinch: ['grip', 'point', 'fist'], count1: ['point'], count2: ['open', 'point'], count3: ['open'], count4: ['open'], count5: ['open'],
+    flat: ['open'], cup: ['open'], curl: ['grip', 'fist'], grip: ['fist'], thumb: ['fist'], point: ['open'] };
+  const handVec = name => (HANDPOSES[name] || HANDPOSES[HANDFB[name] && HANDFB[name][0]] || HANDPOSES.relaxed).slice();
+  // the drawing of a hand pose v in the hand frame (origin wrist, x along the fingers), hand length h
+  function fingerHand(v, h) {
+    const sup = clamp(v[13] || 0, 0, 1), fy = 1 - 2 * sup, fan = v[11] || 0;
+    const Q = p => [p[0] * h, p[1] * h * fy];
+    const FING = [   // base, segment lengths, radius; pinky first (drawn under)
+      { b: [0.46, -0.11], l: [0.19, 0.16], r: 0.062, c: 9, f: -1.5 },
+      { b: [0.5, -0.04], l: [0.24, 0.2], r: 0.07, c: 7, f: -0.5 },
+      { b: [0.52, 0.03], l: [0.26, 0.22], r: 0.072, c: 5, f: 0.5 },
+      { b: [0.5, 0.1], l: [0.24, 0.2], r: 0.07, c: 3, f: 1.5 },
+    ];
+    const out = [], tips = [];
+    for (const F of FING) {
+      const a1 = fan * F.f - v[F.c], a2 = a1 - v[F.c + 1];
+      const m = add(F.b, mul(dir(a1), F.l[0])), t = add(m, mul(dir(a2), F.l[1]));
+      tips.push(t);
+      const C = [F.b, m, t].map(Q), R = [F.r, F.r * 0.92, F.r * 0.8].map(r => r * h);
+      out.push({ d: tubeD(C, R, false, false), fill: 'skin' });
+      // a shaded strip on the palm side of each finger keeps neighbours apart
+      const sh = [F.b, m, t].map((p, i) => add(p, mul(dir((i ? (i === 1 ? (a1 + a2) / 2 : a2) : a1) - Math.PI / 2), F.r * 0.55)));
+      out.push({ d: tubeD(sh.map(Q), R.map(r => r * 0.45), false, false), fill: 'skinShade' });
+    }
+    // palm (drawn over the finger roots), knuckle line shading
+    out.splice(6, 0, { d: blobD([[0, -0.17], [0.2, -0.2], [0.44, -0.18], [0.56, -0.1], [0.58, 0.04], [0.54, 0.14], [0.32, 0.19], [0.06, 0.17]].map(Q), 0.9), fill: 'skin' },
+      { d: blobD([[0.02, -0.15], [0.25, -0.19], [0.46, -0.16], [0.4, -0.1], [0.2, -0.11]].map(Q), 0.9), fill: 'skinShade' });
+    // thumb: two segments from the base of the palm on the +y side; pinch bends it onto the index tip
+    const tb = [0.1, 0.13], T1 = 0.3, T2 = 0.24;
+    let a1 = v[0] - v[1], a2 = a1 - v[2];
+    const pin = clamp(v[12] || 0, 0, 1);
+    if (pin > 0) {
+      const tg = add(tips[3], [0.02, 0.03]), r = ik2(tb, tg, T1, T2, -1, 1.15);
+      const b1 = Math.atan2(r.mid[1] - tb[1], r.mid[0] - tb[0]), b2 = Math.atan2(r.end[1] - r.mid[1], r.end[0] - r.mid[0]);
+      a1 += wrapA(b1 - a1) * pin; a2 += wrapA(b2 - a2) * pin;
+    }
+    const tm = add(tb, mul(dir(a1), T1)), tt = add(tm, mul(dir(a2), T2));
+    out.push({ d: tubeD([tb, tm, tt].map(Q), [0.09 * h, 0.075 * h, 0.064 * h], false, false), fill: 'skin' });
+    return out;
+  }
+  const wrapA = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+
   function bodySwaps(b, pr) {
     const W = b.headWidth, EX = 0.3 * W, EY = 0.55, MX = 0.38 * W, MY = 0.24, h = pr.hand, s = h / 0.23;
     const S = q => q.map(p => [p[0] * s, p[1] * s * 0.82]);
@@ -1021,8 +1087,10 @@
       items.sort((p, q) => z(p[0]) - z(q[0]));
       for (const [b, F] of items) {
         if (b === 'hand') {
+          const fg = pose.fingers && pose.fingers[side];
           if (parts.hand) emit(layer, parts.hand, F, far);
-          else emit(layer, pick(swaps.hand, hs || 'relaxed', ['relaxed']), F, far);
+          else if (fg && ch.body && !(skin.swaps && skin.swaps.hand)) emit(layer, fingerHand(fg, pr.hand), F, far);   // generated hand: articulated fingers
+          else emit(layer, pick(swaps.hand, hs || 'relaxed', (HANDFB[hs] || []).concat(['relaxed'])), F, far);
         } else emit(layer, parts[b], F, far);
       }
       // a held object (holdNear / holdFar): drawn over the hand in the hand frame, or with
@@ -1205,6 +1273,6 @@
     return wrap(out, opts);
   }
 
-  return { defaultCharacter, solve, render, ik2, bendAt, footGeometry, footPoints, shade,
+  return { HANDPOSES, handVec, fingerHand, defaultCharacter, solve, render, ik2, bendAt, footGeometry, footPoints, shade,
     headTopOf, bboxOf, skinCharacter, heightOf, chainBase, chainPoints, LAYERS, tubeD, spineWarp, parsePath };
 });

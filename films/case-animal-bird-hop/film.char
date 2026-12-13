@@ -1,0 +1,8 @@
+film "Bird: hop, peck, flutter" 5s
+stage width=1280 ground=560 scale=24
+puppet Pip = bird at 520
+
+0.0  cam: cut(to=640, zoom=4)
+0.3  Pip: hop(to=650)
++0.2 Pip: peck()
++0.2 Pip: flutter()

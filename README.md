@@ -117,6 +117,35 @@ Click a preview for the MP4. All clips on one page: [`gallery/index.html`](galle
 - **Kai, the cave:** Claude Sonnet, 221,852 tokens, 13.9 minutes.
 - **First Jump:** Claude Opus, 391,611 tokens, 35.7 minutes. CharAI lost this comparison on cost and looks, and it has not been re-run.
 
+## Motion library
+
+Seventeen five-second clips, each with a short recipe and the complete script that made it: watch one, copy it, change a skin or a number, and check it. Click a preview for the MP4.
+
+<p align="center">
+<a href="media/cases/stroll.mp4"><img src="media/cases/stroll.webp" alt="A relaxed stroll" width="32%"></a>
+<a href="media/cases/hurry.mp4"><img src="media/cases/hurry.webp" alt="Hurrying, late" width="32%"></a>
+<a href="media/cases/count.mp4"><img src="media/cases/count.webp" alt="Counting one, two, three" width="32%"></a>
+<a href="media/cases/calm.mp4"><img src="media/cases/calm.webp" alt="A calm explanation" width="32%"></a>
+<a href="media/cases/animal-dog-trot.mp4"><img src="media/cases/animal-dog-trot.webp" alt="A dog walks, trots and sits" width="32%"></a>
+<a href="media/cases/animal-cat-stretch.mp4"><img src="media/cases/animal-cat-stretch.webp" alt="A cat walks, stretches and sits" width="32%"></a>
+</p>
+
+- **Relaxed stroll:** unhurried walking with loose arms that trail the shoulders.
+- **Hurrying, late:** quick, pumping steps with a forward lean and eyes on the goal.
+- **Counting:** each finger unfolds on a beat, with a small nod.
+- **Calm explanation:** slow beats on stressed words, a low cupped hand, and a listener who nods.
+- **Dog:** the walk speeds up into a trot with no stop, and the paws stay planted.
+- **Cat:** front paws reach forward, the chest drops and the rear stays high; then the tail curls round.
+
+All seventeen are on [`gallery/cases.html`](gallery/cases.html), with copy buttons for the script and for a ready prompt for your agent. The index with the notes, films and open faults is [`docs/cases/README.md`](docs/cases/README.md).
+
+What the library added, with the exact call:
+
+- **Walk styles:** `walk(to=2200, gait=stroll)`; also `hurry`, `trudge`, `carry`; per call `cadence=0.7, lean=-6`.
+- **Finger poses:** `count(n=3)`, `pointbeckon(times=2)`, `pluck(ahead=1.3, up=-0.9)` then `examine(for=1.3)`.
+- **Speaking styles:** `say("Psst.", for=2.8, style=whisper)`; also `calm`, `excited`, `firm`.
+- **Animals:** `puppet Rex = dog at 300`, then `Rex: trot(to=900)` and `Rex: sit(wag=1)`; also `cat`.
+
 ## FAQ
 
 **What is CharAI?**

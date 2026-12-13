@@ -17,6 +17,8 @@
 - [docs/AUTHORING.md](https://github.com/riponcm/CharAI/blob/main/docs/AUTHORING.md): Write a film as a .char script: actors, actions, camera, captions.
 - [docs/ACTIONS.md](https://github.com/riponcm/CharAI/blob/main/docs/ACTIONS.md): Action catalogue, moods, and how to write a new action.
 - [docs/SPEECH.md](https://github.com/riponcm/CharAI/blob/main/docs/SPEECH.md): Faces, expressions, speech and lip sync.
+- [docs/cases/README.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/README.md): Motion library: 17 clips (walks, hands, talking, animals), each with a recipe and the complete script to copy and adapt.
+- [docs/ANIMALS.md](https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS.md): Four-legged puppets: dog, cat and the older animals; states, arguments and how to add a new animal.
 - [docs/PAIRS.md](https://github.com/riponcm/CharAI/blob/main/docs/PAIRS.md): Two-character actions: hug, handshake, shove, hand over.
 - [docs/PROPS.md](https://github.com/riponcm/CharAI/blob/main/docs/PROPS.md): Props: pick up, carry, throw, sit on, lean on.
 - [docs/HOSTS.md](https://github.com/riponcm/CharAI/blob/main/docs/HOSTS.md): Use CharAI from a web page, <char-stage>, HyperFrames, Remotion, GSAP; video and SVG export.
@@ -43,6 +45,27 @@
 - [examples/timeline.html](https://github.com/riponcm/CharAI/blob/main/examples/timeline.html): Host page example (plain HTML).
 - [examples/walk-run-jump.char](https://github.com/riponcm/CharAI/blob/main/examples/walk-run-jump.char): Single-file .char example: one actor walks, runs, jumps and skids while the camera pans, zooms and follows.
 
+## Motion cases
+
+- [docs/cases/animal-bird-hop.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-bird-hop.md): Motion case: bird hops, pecks, flutters up and lands. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/animal-cat-stretch.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-cat-stretch.md): Motion case: cat walks, stretches, sits and curls its tail. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/animal-dog-bark.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-bark.md): Motion case: dog sniffs, looks up, barks twice, lies down. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/animal-dog-child.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-child.md): Motion case: dog trots to a child and sits. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/animal-dog-trot.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-trot.md): Motion case: dog walks, trots, sits. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/calm.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/calm.md): Motion case: calm explanation. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/carry.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/carry.md): Motion case: carrying a heavy box. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/count.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/count.md): Motion case: counting on the fingers. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/disagree.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/disagree.md): Motion case: disagreeing. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/excited.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/excited.md): Motion case: excited announcement. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/explain.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/explain.md): Motion case: explaining with both hands. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/hurry.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/hurry.md): Motion case: hurrying, late. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/pinch.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/pinch.md): Motion case: pinching a small thing off a table. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/point-beckon.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/point-beckon.md): Motion case: point, then beckon. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/stroll.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/stroll.md): Motion case: relaxed stroll. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/trudge.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/trudge.md): Motion case: tired trudge. Recipe, the complete .char script and how to adapt it.
+- [docs/cases/whisper.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/whisper.md): Motion case: whisper. Recipe, the complete .char script and how to adapt it.
+
 ## Optional
 
 - [gallery/index.html](https://github.com/riponcm/CharAI/blob/main/gallery/index.html): All preview clips on one page.
+- [gallery/cases.html](https://github.com/riponcm/CharAI/blob/main/gallery/cases.html): The motion library page: every case with a copy-script button.

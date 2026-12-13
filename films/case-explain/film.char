@@ -1,0 +1,9 @@
+film "Explaining with both hands" 5s
+stage width=1280 ground=600 scale=60
+actor Duchess = skin duchess at 420
+actor Baker = skin baker at 820 facing left
+0 cam: frame(on=Duchess, top=head, bottom=waist, x=0.35, over=0)
+0 Duchess: look(at=Baker)
+0.1 Duchess: explain(for=2.2), say("It's about this big, and it goes here.", for=2.2)
+2.45 cam: frame(on=Baker, top=head, bottom=waist, x=0.65, over=0)
+2.45 Baker: explain(for=2.2), look(at=Duchess)

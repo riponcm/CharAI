@@ -52,13 +52,13 @@
 
   const actions = {
     // ------------------------------------------------------------------ moves (code in perform.js)
-    walk: { channel: 'body', moves: true, args: { to: null, speed: 1, steps: 0 }, doc: 'walk to x or an anchor; speed 0.5..2; steps = exact number of steps (0 = automatic)',
+    walk: { channel: 'body', moves: true, args: { to: null, speed: 1, steps: 0, gait: '', stride: 0, cadence: 0, swing: 0, bounce: 0, lean: 0 }, doc: 'walk to x or an anchor; speed 0.5..2; steps = exact number of steps (0 = automatic); gait = stroll|hurry|trudge|carry; stride, cadence, swing, bounce = multipliers, lean = degrees',
       gait: 'walk', params: { cadence: 1.02 }, blendIn: 0.3, accel: 0.32, settle: 0.36, startLean: -3, stopLean: 5 },
     run: { channel: 'body', moves: true, args: { to: null, speed: 1, steps: 0, end: 'stop' }, doc: 'run to x or an anchor; steps = exact number of steps (0 = automatic); end = stop | skid (arrive at full speed and skid to a stop at the target)',
       gait: 'run', start: 'runStart', cycle: 'runCycle', params: { stride: 3.0, cadence: 1.43, duty: 0.26 }, blendIn: 0.26, accel: 0.42, settle: 0.5, startLean: -7, stopLean: 12, startDip: 0.05 },
     sneak: { channel: 'body', moves: true, args: { to: null, speed: 1 }, doc: 'tiptoe, crouched, to x or an anchor',
       gait: 'sneak', blendIn: 0.45, accel: 0.45, settle: 0.5, startLean: 4, stopLean: 3 },
-    enter: { channel: 'body', moves: true, args: { from: 'left', speed: 1 }, doc: 'walk in from off screen (left|right) to her place',
+    enter: { channel: 'body', moves: true, args: { from: 'left', speed: 1, gait: '', stride: 0, cadence: 0, swing: 0, bounce: 0, lean: 0 }, doc: 'walk in from off screen (left|right) to her place',
       gait: 'walk', params: { cadence: 1.02 }, blendIn: 0.0, accel: 0.25, settle: 0.42, startLean: 0, stopLean: 5 },
     turn: { channel: 'body', args: {}, doc: 'turn round to face the other way', dur: 0.34, clip: 'turn' },
     // ---- clip actions (data in clips.js) ----
@@ -171,11 +171,12 @@
         { dur: 0.22, ease: 'back', armN: [108, 14, 20], armF: [140, 40, 10], h: 0.02, lean: -9, head: -10, stretch: 1.1 },
         { dur: 0.85, ease: 'linear', wiggle: [{ arm: 'N', j: 0, amp: 9, hz: 2.2 }, { arm: 'F', j: 0, amp: 9, hz: 2.2, ph: 0.5 }], bob: [0.03, 2.2] },
       ] },
-    hold: { channel: 'arms', args: { prop: null, how: 'front', weight: 0, quick: 0 }, doc: 'take and keep holding a prop: how=up|front|side', hold: Infinity, release: 0.4,
+    hold: { channel: 'arms', args: { prop: null, how: 'front', weight: 0, quick: 0 }, doc: 'take and keep holding a prop: how=up|front|side|pinch', hold: Infinity, release: 0.4,
       variants: {
         front: [{ dur: 0.32, ease: 'inOut', armN: [42, 92, -10], armF: [48, 88, -10], hands: ['grip', 'grip'] }],
         up: [{ dur: 0.18, ease: 'out', armN: [60, 60, 0], hands: ['grip', 'relaxed'] }, { dur: 0.3, ease: 'back', armN: [172, 10, 0], armF: [-10, 24, 0], lean: -4, head: -8 }],
         side: [{ dur: 0.3, ease: 'inOut', armN: [6, 14, -6], hands: ['grip', 'relaxed'] }],
+        pinch: [{ dur: 0.35, ease: 'inOut', armN: [58, 108, -15], hands: ['pinch', 'relaxed'] }],   // a small thing between thumb and index, up in front
       } },
     // ---- added for films/ep1 (Kai): clench, pet ----
     clench: { channel: 'arms', args: { for: 1.2 }, doc: 'clench a fist in front of the chest and hold it, trembling with resolve', hold: 'for', release: 0.45, mood: 'determined',
@@ -265,7 +266,7 @@
     // ------------------------------------------------------------------ face and eyes (perform.js)
     face: { channel: 'face', args: { mood: 'neutral', strength: 1 }, doc: 'mood = happy|scared|determined|surprised|sad|neutral|excited|angry|tired|proud|shy; strength 0..2 (brows, lids, smile blend over 0.35 s)' },
     // ---- speech (docs/SPEECH.md) ----
-    say: { channel: 'say', args: { text: '', for: 0, track: '', words: '', visemes: '', beats: 0 }, doc: 'speak a line: say("text", for=seconds); track="lines/x.json" (Rhubarb or [{t,v}]), words="0:Good 0.3:morning", beats=1 for hand beats' },
+    say: { channel: 'say', args: { text: '', for: 0, track: '', words: '', visemes: '', beats: 0, style: '' }, doc: 'speak a line: say("text", for=seconds); track="lines/x.json" (Rhubarb or [{t,v}]), words="0:Good 0.3:morning", beats=1 for hand beats; style = calm|excited|whisper|firm (the body talks too)' },
     look: { channel: 'look', args: { at: 'front' }, doc: 'look at a place or name, or up|down|front|back' },
     nod: { channel: 'look', args: {}, doc: 'nod twice' },
     // ---- the mood layer (docs/ACTIONS.md): colours every motion until the next mood line ----

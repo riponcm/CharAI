@@ -1,0 +1,9 @@
+film "Point, then come here" 5s
+stage width=1280 ground=600 scale=60
+actor Gramps = skin gramps at 420
+actor Skye = skin skye at 860 facing left
+0 cam: frame(on=Gramps, top=head, bottom=waist, x=0.35, over=0)
+0 Gramps: look(at=Skye)
+0.1 Gramps: pointbeckon(times=2)
+2.4 cam: frame(on=Skye, top=head, bottom=waist, x=0.65, over=0)
+2.4 Skye: pointbeckon(times=2), look(at=Gramps)

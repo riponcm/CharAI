@@ -9,7 +9,7 @@ only; sound is added at render time (section 5).
 | --- | --- | --- |
 | `face(mood, strength=1)` | face | brows, lids, smile and the face swaps of a mood, blended over 0.35 s. Moods: neutral, happy, excited, sad, angry, scared, surprised, determined, tired, proud, shy. strength 0..2 |
 | `mood(name, strength=1)` | mood | the body's mood (`docs/ACTIONS.md`); it also sets the face, unless a later `face` line changes it |
-| `say("text", for=0, track="", words="", beats=0)` | say | speak a line. `for` = seconds (0 = estimated, about 4.5 syllables a second plus pauses). `beats=1` adds small beat gestures of the near hand on stressed syllables |
+| `say("text", for=0, track="", words="", beats=0, style="")` | say | speak a line. `for` = seconds (0 = estimated, about 4.5 syllables a second plus pauses). `beats=1` adds beat gestures of the near hand; `style=calm\|excited\|whisper\|firm` makes the body talk in that manner (section 1b) |
 
 Speech runs beside everything else: an actor can walk, wave or sit while talking. A new `say`
 cuts the previous one. Automatic life is always on: blinks (also on every face change), small
@@ -23,6 +23,31 @@ eye darts, a nod on each stressed syllable, a brow lift on emphasis (the last st
 +0.3 Mia: face(sad, strength=0.7)
 +0   Mia: say("I lost my hat.")
 ```
+
+## 1b. Co-speech: the body talks too
+
+Every `say` drives the body from the line itself: phrases are split at pauses of 0.18 s or more
+(commas, full stops); an in-breath comes 0.4 s before each phrase (chest swells, shoulders and chin
+lift; bigger before the first); the weight settles to the other side at each phrase; the eyes leave
+the listener while a phrase forms and come back for its stressed words; head nods and brow lifts
+mark stressed syllables. `style=` sets the manner (`style` wins over `beats`):
+
+| style | hands | face and body |
+| --- | --- | --- |
+| (none) | none (`beats=1`: near hand, small) | breath, gaze, weight shift, nods |
+| `calm` | near hand low at the belly, cupped palm up; small down-strokes on stressed syllables at least 0.55 s apart | gaze leaves and returns, soft brows |
+| `excited` | both hands up at the chest, open; big strokes at least 0.34 s apart; rises on each stroke | brows high on stress, lids wide, mouth opens wider, deep breath, leans back |
+| `whisper` | near hand beside the mouth, flat, on the listener's side | leans in, neck forward, mouth half open, eyes dart |
+| `firm` | near hand flat, chopping strokes at least 0.42 s apart | brows knit and lids narrow on stress, slight lean in, sharp nods |
+
+A beat is a small lift 0.17 s before the stressed syllable, the down-stroke landing on it and a
+little rebound. Beats go to stressed syllables chosen at least `gap` apart: emphasised words (before
+`!`, in CAPITALS) and the first stress of each phrase first. Hands rise into gesture space 0.3 s
+before the line, sink half way in long pauses, and drop 0.6 s after it. A running arms gesture
+(`wave`, `dismiss`...), a held prop or a hand on a landmark keeps that hand out of the beats. A sad
+or tired mood shrinks the gestures, a happy or angry one grows them; low `energy` shrinks them too.
+The listener is whoever the speaker `look(at=...)`s. The numbers per style are the `TALK` table in
+`src/perform.js`; `CharSpeech.phrases(cues)` and `CharSpeech.beatTimes(cues, gap)` give the timing.
 
 ## 2. Timing sources, best first
 

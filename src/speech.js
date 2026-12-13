@@ -181,5 +181,27 @@
     out.stress = st; out.emph = em;
     return out;
   }
-  return { VISEMES, SHAPE, cues, at, fromText, fromTrack, fromWords, estimate, wordUnits };
+  // co-speech timing (perform.js talk layer): phrases = speaking stretches split at rests of at least
+  // `gap` s; beats = stressed syllables at least `minGap` apart (emphasised ones and each phrase's
+  // first stress win), times from the start of the line
+  function phrases(cs, gap) {
+    gap = gap === undefined ? 0.18 : gap;   // a comma rests about 0.2 s
+    const out = [];
+    let cur = null;
+    for (let i = 0; i < cs.length; i++) {
+      const c = cs[i], n = cs[i + 1], end = n ? n.t : c.t;
+      if (c.v === 'rest' && (end - c.t >= gap || !n)) { if (cur) { out.push(cur); cur = null; } continue; }
+      if (!cur) cur = [c.t, end]; else cur[1] = end;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  function beatTimes(cs, minGap) {
+    const ph = phrases(cs), st = cs.filter(c => c.stress), out = [];
+    const firsts = new Set(ph.map(p => { const q = st.find(c => c.t >= p[0] - 1e-6); return q ? q.t : -1; }));
+    const ranked = st.map(c => ({ t: c.t, r: (c.emph ? 2 : 0) + (firsts.has(c.t) ? 1 : 0) + (c.k || 1) * 0.1 })).sort((a, b) => b.r - a.r || a.t - b.t);
+    for (const c of ranked) if (out.every(t => Math.abs(t - c.t) >= minGap)) out.push(c.t);
+    return out.sort((a, b) => a - b);
+  }
+  return { VISEMES, SHAPE, cues, at, fromText, fromTrack, fromWords, estimate, wordUnits, phrases, beatTimes };
 });
