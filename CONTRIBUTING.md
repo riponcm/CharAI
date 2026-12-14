@@ -6,7 +6,7 @@ First, get it running: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
 ## Ways to contribute
 
-**Draw a character.** Characters are added as examples, not as a library: each one shows a different body or style, so a new one should add something the existing ones do not (age, build, clothes, culture). Read `docs/CHARACTER.md` and `docs/RIG.md`. Make `examples/skins/<name>.js`. Check: `node tools/skincheck.cjs examples/skins/<name>.js`. Show: `node tools/cast.cjs examples/skins/<name>.js name.png` and put the cast sheet in your pull request.
+**Draw a character.** The characters are a library of examples, free to reuse and customise under Apache 2.0 (`docs/CHARACTERS.md`). A new one should add something the existing ones do not (age, build, clothes, culture, an animal). Read `docs/CHARACTER.md` and `docs/RIG.md`. Make `skins/<name>.js`. Check: `node tools/skincheck.cjs skins/<name>.js`. Show: `node tools/cast.cjs skins/<name>.js name.png`, scale it to 960 px wide into `docs/img/characters/<name>.png`, add a line for it to the roster in `tools/characters.cjs` and run `node tools/characters.cjs`; put the cast sheet in your pull request.
 
 **Add an action.** Read `docs/ACTIONS.md`. Make `actions/<name>.js`, a few key poses. Check: `node tools/actioncheck.cjs actions/<name>.js`. Show: `node tools/action.cjs <name> strip.png` on two or three different bodies, and attach the strip.
 

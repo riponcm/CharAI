@@ -18,6 +18,7 @@ const sections = [
     ['CONTRIBUTING.md', 'How to contribute: characters, actions, films, fixes, documents, hosts; the rules.'],
   ]],
   ['Documents', [
+    ['docs/CHARACTERS.md', 'Character library: 20 people and 15 animals free to reuse and customise, with a use line each, six tested customising recipes and what each can do.'],
     ['docs/CHARACTER.md', 'Draw a character: one skin file of numbers plus a few SVG paths.'],
     ['docs/RIG.md', 'The skin contract: every field and default.'],
     ['docs/AUTHORING.md', 'Write a film as a .char script: actors, actions, camera, captions.'],
@@ -53,7 +54,7 @@ if (ex.length) sections.push(['Examples', ex]);
 const caseNotes = exists('docs/cases') ? fs.readdirSync(path.join(root, 'docs/cases')).filter(f => f.endsWith('.md') && f !== 'README.md').sort() : [];
 const caseTitle = f => read('docs/cases/' + f).split('\n')[0].replace(/^#\s*Case( \(bonus\))?:\s*/, '');
 if (caseNotes.length) sections.push(['Motion cases', caseNotes.map(f => ['docs/cases/' + f, 'Motion case: ' + caseTitle(f) + '. Recipe, the complete .char script and how to adapt it.'])]);
-sections.push(['Optional', [['gallery/index.html', 'All preview clips on one page.'], ['gallery/cases.html', 'The motion library page: every case with a copy-script button.']]]);
+sections.push(['Optional', [['gallery/index.html', 'All preview clips on one page.'], ['gallery/cases.html', 'The motion library page: every case with a copy-script button.'], ['gallery/characters.html', 'The character library page: every character with a use-line button and a ready prompt to customise it.']]]);
 
 let idx = '# CharAI\n\n> ' + summary + '\n\n';
 const full = [];

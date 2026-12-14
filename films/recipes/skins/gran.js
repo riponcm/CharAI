@@ -1,4 +1,4 @@
-// films/rig-example/skins/gran.js - RIG.md recipes in one skin: hat, glasses, earrings, cane, cardigan over a blouse, coat tails.
+// skins/gran.js - RIG.md recipes in one skin: hat, glasses, earrings, cane, cardigan over a blouse, coat tails.
 (function (g) {
   (g.CharSkins = g.CharSkins || {}).gran = { name: 'gran', extends: 'mannequin',
     build: { heads: 6.4, belly: 0.12, bust: 0.06, hide: ['hair'] },

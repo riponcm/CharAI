@@ -16,8 +16,8 @@ films/<name>/skins|sets|puppets|props/*.js   your own library files (optional; t
 
 ## Layout, bare stage and Char.mount
 
-Run everything from the engine folder. Paths: engine files in `src/`, example skins in `skins/`
-(`tess.js kai.js mannequin.js`, worked examples, not a character library), optional scenery and
+Run everything from the engine folder. Paths: engine files in `src/`, the character library in `skins/`
+(20 people, listed in `docs/CHARACTERS.md`; use any by name), optional scenery and
 creatures in `extras/sets|puppets|props/`, regression films in `films/`, a host page in
 `examples/host.html`. A film's own `skins|sets|puppets|props/` still win over the shared ones.
 Tests: `node --test tests/*.cjs`. `tools/shot.cjs` needs `puppeteer-core` (installed in this

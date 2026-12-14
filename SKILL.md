@@ -26,12 +26,13 @@ It worked if the second prints `OK:` and the third writes the PNG. Sheet, render
 | "make him do a cartwheel", "she should facepalm" | Add an action (`ls actions/` first) |
 | "they hug", "hand over a loaf" | Write a film (pair and prop calls) |
 | "make it move like a tired walk", "a whisper", "a dog trotting" | Start from a motion case: `docs/cases/README.md` (watch, copy the script, adapt, check) |
+| "use the baker", "make the dog a dalmatian", "that girl but in red" | Use or customise an existing character: `docs/CHARACTERS.md` (copy a use line, or a recipe) |
 | "put the character on my page", "MP4", "transparent video" | Embed or export |
 
 ## Write a film
 
-1. Pick the cast. Skins: `tess`, `kai`; in `examples/skins/`: `tot` (toddler), `baker`, `captain`, `duchess`, `gramps`, `skye`, `vera`. Props: `ball box chair door lantern loaf thorn`.
-2. Make `films/<name>/film.char`. Copy any skins you use into `films/<name>/skins/`.
+1. Pick the cast from the character library (`docs/CHARACTERS.md`; free to reuse and customise). People, in `skins/`, use any by name (`actor Baker = skin baker at 500`): mannequin, tess, kai, ren, tot, toddler, teen, nora, skye, vera, tallwoman, athlete, titan, baker, bigman, captain, duchess, gramps, gran, oldman. Animals, in `extras/puppets/`: dog, cat, tiger, lion, deer, zebra, camel, elephant, bear, lamb, bird, snake, frog, monkey, eagle (`puppet Rex = dog at 300`). Props: `ball box chair door lantern loaf thorn`.
+2. Make `films/<name>/film.char`. Shared skins need no copying; only a skin you draw yourself goes in `films/<name>/skins/`.
 3. Write the header, then timed lines (below). Start from `examples/skill-demo.char`.
 4. Check: `node tools/check.cjs films/<name> --timeline`. Success: last line `OK: 0 errors`. Fix every ERROR; read every WARNING. `--timeline` prints real end times for `+n`.
 5. Look: `node tools/sheet.cjs films/<name> sheet.png --n=12`, then open `sheet.png`. Success: every actor visible, nobody inside another, the end card shows.

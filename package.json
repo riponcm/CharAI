@@ -32,7 +32,8 @@
   "scripts": {
     "build": "node tools/build.cjs",
     "test": "node --test tests/*.cjs",
-    "llms": "node tools/llms.cjs"
+    "llms": "node tools/llms.cjs",
+    "characters": "node tools/characters.cjs"
   },
   "devDependencies": {
     "puppeteer-core": "^24.0.0"

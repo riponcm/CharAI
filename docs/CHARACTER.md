@@ -2,7 +2,7 @@
 
 You write ONE file, a **skin**: numbers for the body and SVG paths for what is distinctive (head,
 hair, clothes, accessories). CharAI supplies skeleton, motion and the physics of hair and cloth.
-Full fields and recipes: `docs/RIG.md`. Follow this page in order.
+Full fields and recipes: `docs/RIG.md`. Follow this page in order. Before drawing, look at the library of 20 people and 15 animals in `docs/CHARACTERS.md`: any of them can be used by name or changed with a new skin that `extends` it, and you can still draw your own.
 
 ## Commands
 

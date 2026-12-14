@@ -12,6 +12,7 @@
 
 ## Documents
 
+- [docs/CHARACTERS.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md): Character library: 20 people and 15 animals free to reuse and customise, with a use line each, six tested customising recipes and what each can do.
 - [docs/CHARACTER.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTER.md): Draw a character: one skin file of numbers plus a few SVG paths.
 - [docs/RIG.md](https://github.com/riponcm/CharAI/blob/main/docs/RIG.md): The skin contract: every field and default.
 - [docs/AUTHORING.md](https://github.com/riponcm/CharAI/blob/main/docs/AUTHORING.md): Write a film as a .char script: actors, actions, camera, captions.
@@ -84,3 +85,4 @@
 
 - [gallery/index.html](https://github.com/riponcm/CharAI/blob/main/gallery/index.html): All preview clips on one page.
 - [gallery/cases.html](https://github.com/riponcm/CharAI/blob/main/gallery/cases.html): The motion library page: every case with a copy-script button.
+- [gallery/characters.html](https://github.com/riponcm/CharAI/blob/main/gallery/characters.html): The character library page: every character with a use-line button and a ready prompt to customise it.

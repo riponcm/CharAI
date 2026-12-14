@@ -40,7 +40,7 @@ const CENTRE = WID.map((w, i) => 1280 * (WID.slice(0, i).reduce((a, b) => a + b,
   const compile = text => eng.CharStage.compile(eng.CharScript.parse(text), eng.lib);
   const head = S => `film "cast ${name}" 8s\nstage width=1280 ground=${GROUND} scale=${S}\n` + POSES.map((_, i) => `actor A${i} = skin ${name} at @X${i}@`).join('\n') + '\n';
   const script = (S, xs, ts) => {
-    const L = [[0, 'A0: stand()'], [ts[1], `A1: walk(to=${Math.round(xs[1] + 4000)})`], [ts[2], `A2: run(to=${Math.round(xs[2] + 6000)})`],
+    const L = [[0, 'A0: stand()'], [ts[1], `A1: walk(to=${Math.min(1280, Math.round(xs[1] + 4000))})`], [ts[2], `A2: run(to=${Math.min(1280, Math.round(xs[2] + 6000))})`],
       [ts[3], `A3: jump(to=${Math.round(xs[3] + 1.6 * S)}, height=1)`], [0, 'A4: stand()'], [ts[4], 'A4: wave()'], [ts[5], 'A5: sit()']];
     return head(S).replace(/@X(\d)@/g, (m, i) => Math.round(xs[+i])) + L.sort((a, b) => a[0] - b[0]).map(([t, s]) => `${t.toFixed(3)} ${s}`).join('\n') + '\n';
   };
