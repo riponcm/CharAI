@@ -1,0 +1,10 @@
+film "Monkey: lope in, sit, scratch, pick up, stand" 5s
+stage width=1280 ground=560 scale=68
+puppet Miko = monkey at 230
+
+0.0  cam: cut(to=520, zoom=2.6)
+0.0  Miko: run(to=560, speed=320)
++0   Miko: sit()
+1.9  Miko: scratch(for=1.0)
++0   Miko: pickup(for=1.5)
++0   Miko: stand()

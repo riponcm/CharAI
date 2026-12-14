@@ -1,0 +1,9 @@
+film "Zebra: walk, trot, graze" 5s
+stage width=1280 ground=560 scale=68
+puppet Zed = zebra at 200
+
+0.0  cam: cut(to=440, zoom=1.6)
+0.0  Zed: walk(to=560, speed=170)
++0   Zed: trot(to=880, speed=420)
++0   Zed: graze()
+2.4  cam: pan(to=720, over=1.5)

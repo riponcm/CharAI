@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CharAI motion library: watch a motion, copy the script, adapt it</title>
-<meta name="description" content="Seventeen five-second CharAI clips, each with a short recipe and the complete .char script that made it. Copy the script or a ready prompt for your AI agent.">
+<meta name="description" content="Thirty five-second CharAI clips, each with a short recipe and the complete .char script that made it. Copy the script or a ready prompt for your AI agent.">
 <style>
 :root { color-scheme: light dark; --bg:#fbf7f0; --fg:#2a241c; --muted:#6b5f50; --card:#ffffff; --line:#e6dccb; --accent:#a3470f; --on-accent:#ffffff; --sky1:#f4e6d0; --ok:#2f7a3b; }
 @media (prefers-color-scheme: dark) { :root { --bg:#17130f; --fg:#f1e8da; --muted:#b5a893; --card:#221c15; --line:#3a3125; --accent:#f0a46a; --on-accent:#17130f; --sky1:#2b2318; --ok:#6fcf7f; } }
@@ -39,7 +39,7 @@ footer { padding-top:32px; padding-bottom:48px; color:var(--muted); font-size:.9
 <body>
 <header>
   <h1>Motion library</h1>
-  <p class="lead">Seventeen five-second clips, each made from a short text script. Watch one, read what makes it look real, copy the script, and change it to suit your character. The clips are 30 fps, made with CharAI, a 2D character animation engine; every script here passes its checker.</p>
+  <p class="lead">Thirty five-second clips, each made from a short text script. Watch one, read what makes it look real, copy the script, and change it to suit your character. The clips are 30 fps, made with CharAI, a 2D character animation engine; every script here passes its checker.</p>
   <ol class="steps"><li>Watch the clip.</li><li>Copy the script, or the ready prompt for your AI agent.</li><li>Change a skin, a gait number or a line of speech.</li><li>Run <code>node tools/check.cjs films/case-&lt;name&gt;</code> and look at the result.</li></ol>
   <div class="tools"><button type="button" id="playall">Play all</button><a href="index.html">All gallery clips</a><a href="https://github.com/riponcm/CharAI/blob/main/docs/cases/README.md">Case index on GitHub</a><a href="https://github.com/riponcm/CharAI">CharAI on GitHub</a></div>
 </header>
@@ -389,7 +389,7 @@ actor Baker = skin baker at 730 facing left
 </article>
 </div>
 </section>
-<section aria-labelledby="g-animals"><h2 id="g-animals">Animals</h2>
+<section aria-labelledby="g-four-legged"><h2 id="g-four-legged">Animals: four-legged</h2>
 <div class="grid">
 <article class="card" data-slug="animal-dog-trot">
 <video controls loop muted playsinline preload="none" poster="../media/cases/animal-dog-trot.webp" aria-label="Dog: walk, trot, sit"><source src="../media/cases/animal-dog-trot.mp4" type="video/mp4"></video>
@@ -413,7 +413,7 @@ puppet Rex = dog at 40
 +0   Rex: trot(to=930)
 +0   Rex: sit(wag=1)</pre>
 <div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-trot.md">Note on GitHub</a></div>
-<p class="wrong"><strong>Not right yet.</strong> The sit looks mechanical, there is no side-to-side tail wag, and the far legs are a flat darker copy of the near legs.</p>
+<p class="wrong"><strong>Not right yet.</strong> The side-to-side wag is drawn as the tail shortening and swinging in front of and behind the body, which reads at a glance but not as a true sweep. The far legs are a flat darker copy of the near legs.</p>
 </div>
 </article>
 <article class="card" data-slug="animal-dog-bark">
@@ -439,7 +439,424 @@ puppet Rex = dog at 600
 +0.5 Rex: bark(times=2)
 +0   Rex: lie()</pre>
 <div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-bark.md">Note on GitHub</a></div>
-<p class="wrong"><strong>Not right yet.</strong> The barks have no sound and no chest heave, the sniff never moves the paws, and the lying hind legs have no rounded hip.</p>
+<p class="wrong"><strong>Not right yet.</strong> The barks have no sound and no chest heave. The sniff never moves the paws. When lying, the hind legs fold flat with no rounded hip on top.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-cat-stretch">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-cat-stretch.webp" aria-label="Cat: walk, stretch, sit"><source src="../media/cases/animal-cat-stretch.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Cat: walk, stretch, sit</h3>
+<p class="look"><strong>What to look for.</strong> Front paws reach forward, chest drops, rear stays high; then the tail curls round.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The walk uses the same lateral four-beat sequence as the dog.</li>
+<li>In the stretch the front paws lift and reach forward flat, the chest drops and the rear and tail stay high. The cat yawns at the deepest point.</li>
+<li>When it sits, the tail comes down to the ground and sweeps forward round the haunch, and the tip keeps twitching.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Cat: walk, stretch, sit&quot; 5s
+stage width=1280 ground=560 scale=50
+puppet Mog = cat at 470
+
+0.0  cam: cut(to=640, zoom=2.6)
+0.0  Mog: walk(to=640)
++0   Mog: stretch(for=1.9)
++0   Mog: sit()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-cat-stretch.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The curled tail is thick and lies over the haunch with only a shadow edge to separate it. The walk does not have the cat's smooth, flat-backed glide.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-tiger-stalk">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-tiger-stalk.webp" aria-label="Tiger: stalk, freeze, pounce"><source src="../media/cases/animal-tiger-stalk.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Tiger: stalk, freeze, pounce</h3>
+<p class="look"><strong>What to look for.</strong> The body stays low and the head stays still while one paw at a time is lifted and set down; in the freeze only the tail tip moves, then the rear wiggles and the tiger leaps with its fore legs reaching.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The stalk is a slow four-beat walk with three feet always down: shoulders dropped below the shoulder blades, neck level with the back, no head bob.</li>
+<li>The crouch holds the chest almost on the ground with the hind feet gathered; the tail tip twitches; in the last second the rear wiggles and the hind feet tread.</li>
+<li>The pounce gathers, springs from the hind legs, flies on a ballistic arc whose height comes from the flight time and the animal's weight (<code>mass</code>), and lands front feet first; the planted front feet do not slide while the hind end comes down.</li>
+<li>The travel of the pounce is still while gathering, steady in the air and a short slide after landing.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Tiger: stalk, freeze, pounce&quot; 5s
+stage width=1280 ground=560 scale=68
+puppet Tig = tiger at 240
+
+0.0  cam: cut(to=580, zoom=1.45)
+0.0  Tig: stalk(to=440, for=2.4)
++0   Tig: crouch(for=1.2)
++0   Tig: pounce(to=780)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-tiger-stalk.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The far legs are a flat darker copy of the near legs, so in the crouch the four legs read as two. The pounce lands on flat ground only and has no turn in the air. The tail is stiff in the flight.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-deer-graze">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-deer-graze.webp" aria-label="Deer: graze, startle, bound away"><source src="../media/cases/animal-deer-graze.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Deer: graze, startle, bound away</h3>
+<p class="look"><strong>What to look for.</strong> The muzzle reaches the grass with the chest dropped and the front legs braced; the startle is a single sharp snap of head and ears with a stiff hop; in the bound both hind feet push together and the body flies stretched out before the fore feet land.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Graze brings the muzzle to the ground for any leg and neck length: the neck tips at most about 62 degrees and the chest drops for the rest. The head tugs at the grass and the jaw chews; every few seconds the head comes half up.</li>
+<li>Startle: in 0.1 s the head and ears go up and the tail flags up white, then a stiff jump on the spot (its height from the flight time), a landing dip, and alert stillness.</li>
+<li>The bound puts both hinds down together, then both fores, with the long flight after the hinds push off and a short gathered flight after the fores. Hooves sit on long cannon bones, so the lower legs are thin and long.</li>
+<li>The first strides after a stand are walking steps that turn into the bound as the speed rises; a hoof left far behind by the burst lifts early instead of stretching the leg.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Deer: graze, startle, bound away&quot; 5s
+stage width=1600 ground=560 scale=68
+puppet Doe = deer at 420
+
+0.0  cam: cut(to=640, zoom=1.4)
+0.0  Doe: graze()
+2.2  Doe: startle()
++0   Doe: bound(to=1450)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-deer-graze.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The bound starts with two walking steps before the speed builds. The antlers point forward while the head is down. The far legs are a flat darker copy of the near legs.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-lion-walk-roar">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-lion-walk-roar.webp" aria-label="Lion: walk in, roar, look around"><source src="../media/cases/animal-lion-walk-roar.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Lion: walk in, roar, look around</h3>
+<p class="look"><strong>What to look for.</strong> The mane rides the neck without gaps, the jaw opens wide on the roar, and the paws stay planted.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The lion is a puppet on the four-legged rig: body numbers (short legs, deep chest, big head) plus a drawn head with the mane behind the skull.</li>
+<li>The walk is a four-beat lateral sequence; the heavy paws and low belly give the slow, weighty look.</li>
+<li>The roar is the rig's <code>roar</code> state: the head draws back, then is thrown forward with the jaw wide. The mane is the rig's <code>ruff</code> part, so it follows the neck.</li>
+<li>The look turns the head to a point on the right, then to the left.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Lion: walk in, roar, look around&quot; 5s
+stage width=1280 ground=560 scale=68
+puppet Leo = lion at 90
+
+0.0  cam: cut(to=400, zoom=2.4)
+0.0  Leo: walk(to=330)
++0   Leo: roar()
++0   Leo: look(at=700)
++0   Leo: look(at=100)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-lion-walk-roar.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The look-around is small next to the roar. The mane sways only a little.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-zebra-trot">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-zebra-trot.webp" aria-label="Zebra: walk, trot, graze"><source src="../media/cases/animal-zebra-trot.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Zebra: walk, trot, graze</h3>
+<p class="look"><strong>What to look for.</strong> Two full walk strides in a four-beat sequence, each lifted leg folding at the knee or hock, the head nodding with the fore feet; then the diagonal pairs of the trot.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The zebra is a stocky puppet on the four-legged rig with hoofed legs: a deep barrel, a thick neck, and legs about as long as the chest is deep.</li>
+<li>Hoofed legs have a muscled forearm and gaskin over a thin cannon, with knobs at the knee, hock and fetlock; their widths follow the barrel, not the leg length.</li>
+<li>The walk is the lateral four-beat sequence (left hind, left fore, right hind, right fore); the barrel stays steady and the head nods as each fore foot lands. The walk speeds up into a trot with no stop.</li>
+<li>The stripes are the rig's <code>stripes</code> pattern with <code>full: true</code>: they run from rump to shoulder and down to the belly, follow the spine, and band the neck (<code>neckN</code>), legs and tail.</li>
+<li>The <code>graze</code> state lowers the head to the grass, then tugs and chews.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Zebra: walk, trot, graze&quot; 5s
+stage width=1280 ground=560 scale=68
+puppet Zed = zebra at 200
+
+0.0  cam: cut(to=440, zoom=1.6)
+0.0  Zed: walk(to=560, speed=170)
++0   Zed: trot(to=880, speed=420)
++0   Zed: graze()
+2.4  cam: pan(to=720, over=1.5)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-zebra-trot.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The neck stripes are thin bands and the hind leg looks thin in the trot. The stripes do not wrap the face.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-camel-walk">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-camel-walk.webp" aria-label="Camel: pacing, then slow and stop"><source src="../media/cases/animal-camel-walk.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Camel: pacing, then slow and stop</h3>
+<p class="look"><strong>What to look for.</strong> The two legs of one side swing together, then the other two (a pace), under a steady body with the hump staying on the back. Then the steps shorten, the camel stops and the head goes down to the ground.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The camel is a puppet on the four-legged rig: hoofed legs, a neck with an S bend, a small head with a split lip and the rig's <code>hump</code> part.</li>
+<li>The gait is set to <code>pace</code> (both legs of one side), but it only shows at speed: the gait follows the real speed in leg lengths per second, and this camel (leg 136 px) is a pure pace from about 490 px/s. The clip runs it at <code>speed=540</code>, a pace for about 2.4 s.</li>
+<li>The move ends in walking steps: the speed falls through the walk and the camel stops, then <code>graze</code> follows.</li>
+<li>The camera cuts in at zoom 1.8 and follows the camel.</li>
+<li>The <code>graze</code> state lowers the neck until the muzzle reaches the ground.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Camel: pacing, then slow and stop&quot; 5s
+stage width=2400 ground=560 scale=68
+puppet Cam = camel at 340
+
+0.0  cam: cut(to=470, zoom=1.8)
+0.0  Cam: trot(to=1800, speed=540)
++0   Cam: graze(for=1.5)
+0.0  cam: follow(target=Cam)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-camel-walk.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> Below about 490 px/s the gait is the four-beat walk, so the pace shows only from trot speed. The stop is the end of the move, with no separate easing-off walk. The legs look thin under the body.</p>
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="g-other-bodies"><h2 id="g-other-bodies">Animals: other bodies</h2>
+<div class="grid">
+<article class="card" data-slug="animal-bird-hop">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-bird-hop.webp" aria-label="Bird: hop, peck, flutter"><source src="../media/cases/animal-bird-hop.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Bird: hop, peck, flutter</h3>
+<p class="look"><strong>What to look for.</strong> Crouch, spring and arc on each hop; fast pecks; a hover and a landing squash.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Each hop has a crouch (squash), a spring (stretch) and an arc with the wings half open for balance.</li>
+<li>It lands with a squash while the tail dips.</li>
+<li>The bird moves forward only while it is in the air, so its feet never slide.</li>
+<li>Each peck is a fast dart until the beak meets the ground, a short hold.</li>
+<li>The flutter is a quick beat straight up, a hover, then a drop and a landing squash.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Bird: hop, peck, flutter&quot; 5s
+stage width=1280 ground=560 scale=24
+puppet Pip = bird at 520
+
+0.0  cam: cut(to=640, zoom=4)
+0.3  Pip: hop(to=650)
++0.2 Pip: peck()
++0.2 Pip: flutter()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-bird-hop.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The squash scales the legs as well. The wings are one flat fan, with no feathers opening. The flutter beats at a fixed rate.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-bird-flight">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-bird-flight.webp" aria-label="Eagle: take off, fly, glide, land"><source src="../media/cases/animal-bird-flight.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Eagle: take off, fly, glide, land</h3>
+<p class="look"><strong>What to look for.</strong> Each beat has a real downstroke (wing extended and sweeping down, body rising) and upstroke (wing folded at the wrist, hand swept back, body sinking). The landing flare: body rears back, wings spread forward and cup, tail fans, legs reach forward, then two settling beats and the wings fold.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The bird is <code>src/wing.js</code>: shoulder, humerus, forearm, hand, six fingered primaries and the secondaries, posed in 3D and drawn from slightly in front and above, so a wing held out toward the camera still shows.</li>
+<li>Height comes from the bird's own timeline: takeoff rises about one body height, fly climbs to <code>height=</code>, glide loses a fifth of the distance, land comes down with a flat end (a soft touchdown).</li>
+<li>Climbing uses deeper, faster power strokes and a nose-up body; level flight is slower. The glide makes small wrist and tail corrections and banks (a tilt of the wings).</li>
+<li>The perch after a landing plays settling beats, then folds the wings.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Eagle: take off, fly, glide, land&quot; 5s
+stage width=1280 ground=600 scale=68
+puppet Aru = eagle at 250 scale=1.3
+
+0.0  cam: cut(to=585, zoom=1.55)
+0.1  Aru: takeoff(for=0.9)
++0   Aru: fly(to=560, height=220, speed=380)
++0   Aru: glide(to=750, speed=320)
++0   Aru: land(to=920, speed=260)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-bird-flight.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The bank is shown only as a tilt of the wings, never a turn. The beat is the same on both wings. The takeoff push is quick and the legs tuck a little late. Feather detail is coarse at this size.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-snake-slither">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-snake-slither.webp" aria-label="Snake: slither, coil, rear, flick"><source src="../media/cases/animal-snake-slither.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Snake: slither, coil, rear, flick</h3>
+<p class="look"><strong>What to look for.</strong> The bands slide along a wavy track that stays still on the ground: the body travels through its own bends instead of waving in place.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The head lays down a track and every body point sits on it at a fixed distance behind the head, so each point passes where the one before it passed.</li>
+<li>Lateral undulation is seen slightly from above: far bends sit a little higher and are drawn behind near ones, and the near bends rest on the ground line. The track never moves, so no ground point slides sideways.</li>
+<li>The coil is more track. The head spirals inward and climbs onto its own outer loop, and the body follows it round.</li>
+<li>The rear lifts the front 42% into an S standing on the track. The tongue flicks three times; snakes do not blink.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Snake: slither, coil, rear, flick&quot; 5s
+stage width=1280 ground=560 scale=68
+puppet Sable = snake at 300
+
+0.0  cam: cut(to=640, zoom=1.9)
+0.0  Sable: slither(to=690, speed=250)
++0   Sable: coil()
++0   Sable: rear()
++0   Sable: flick()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-snake-slither.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> Seen from the side only. The coil is a flat spiral with the inner loop laid on top, not a full stacked pile. When the head turns straight away from the camera inside the coil, it is drawn shorter rather than turned. There is no swallow bulge yet.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-frog-hop">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-frog-hop.webp" aria-label="Frog: croak, two hops, a long leap"><source src="../media/cases/animal-frog-hop.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Frog: croak, two hops, a long leap</h3>
+<p class="look"><strong>What to look for.</strong> On the leap, look for the crouch, then the legs opening all the way, then the arc. The front feet land first, the body squashes and the hind legs fold back under.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>Croak: the throat sac swells under the chin and the body tips up slightly. At rest the throat keeps pulsing.</li>
+<li>Anticipation: the body sinks and flattens while x stays still.</li>
+<li>Push: the toes stay planted. The hip lifts and drives forward while hip and knee open, then the heel rises and the foot rolls over the toes. It leaves at about the flight speed.</li>
+<li>Flight: x moves at a steady speed and height follows a parabola. The body follows the path, the hind legs trail straight and the front legs tuck, then reach down.</li>
+<li>Landing: the hands touch where they will rest, the body slides on over them and squashes, and the hind feet fold back to their sitting place. Small hops open the legs only part way.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Frog: croak, two hops, a long leap&quot; 5s
+stage width=1280 ground=560 scale=68
+puppet Fern = frog at 385
+
+0.0  cam: cut(to=575, zoom=2.6)
+0.1  Fern: croak(times=2)
++0.1 Fern: hop(to=505)
++0.15 Fern: leap(to=785)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-frog-hop.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The far legs are a flat darker copy of the near legs. A leap always lasts the same time, so a very short one floats and a very long one rushes. A <code>turn</code> flips the frog at once instead of hopping round.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-elephant-walk">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-elephant-walk.webp" aria-label="Elephant: walk in, flap, trumpet"><source src="../media/cases/animal-elephant-walk.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Elephant: walk in, flap, trumpet</h3>
+<p class="look"><strong>What to look for.</strong> The weight: the legs stay nearly straight, the feet lift only a little and stay planted, the back hardly bobs, and the head nods once for each front step.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The elephant is <code>src/trunk.js</code> on the four-legged rig: the same footfall simulation as the dog, with column legs (long upper bones, a short foot, knees almost straight) and only the walk gait, so there is never a moment with all four feet off the ground.</li>
+<li>The shoulders sink and the head nods just after each forefoot lands; the body bob is half the dog's.</li>
+<li>The ears hang on two springs (hinge and rim): the flap overshoots and the rim lags.</li>
+<li>The trumpet: a short dip, then the head goes up, the trunk curls up with the tip arriving last, the mouth opens, the ears spread and a forefoot lifts and stamps.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Elephant: walk in, flap, trumpet&quot; 5s
+stage width=1280 ground=600 scale=68
+puppet Tembo = elephant at 40
+
+0.0  cam: cut(to=480, zoom=1.33)
+0.0  Tembo: walk(to=250, speed=130)
++0   Tembo: flap(times=1, for=0.85)
++0   Tembo: trumpet()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-elephant-walk.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The ears are a flat 2D cheat: spreading lifts and narrows the near ear and shows its pink inside, it does not turn toward the camera. The trunk has no side-to-side swing (side view only). The far legs are a flat darker copy.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-monkey-play">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-monkey-play.webp" aria-label="Monkey: lope in, sit, scratch, pick up, stand"><source src="../media/cases/animal-monkey-play.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Monkey: lope in, sit, scratch, pick up, stand</h3>
+<p class="look"><strong>What to look for.</strong> The lope bounds: the hind feet land close behind the hands and the back gathers and stretches. The long tail arches up and overshoots when the posture changes. The monkey keeps the fruit after picking it up.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The monkey is <code>src/primate.js</code>: long arms, short legs, the shoulders higher than the hips on all fours, knuckles down.</li>
+<li>On all fours it runs its own footfall simulation with primate gaits: a diagonal-sequence walk (left foot, right hand, right foot, left hand, the way monkeys walk) that turns into a bounding lope with speed.</li>
+<li>Sit, stand, scratch and pickup are body poses the stage blends between; the tail root is a damped spring driven by the posture, with a wave down the chain.</li>
+<li>Pickup: reach to the ground, grip, bring the fruit up and turn it over with the head tilting; after it the fruit stays in the near hand.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Monkey: lope in, sit, scratch, pick up, stand&quot; 5s
+stage width=1280 ground=560 scale=68
+puppet Miko = monkey at 230
+
+0.0  cam: cut(to=520, zoom=2.6)
+0.0  Miko: run(to=560, speed=320)
++0   Miko: sit()
+1.9  Miko: scratch(for=1.0)
++0   Miko: pickup(for=1.5)
++0   Miko: stand()</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-monkey-play.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The sit hides the knees, so it reads as a round blob with a head. The fruit pops into being at the start of pickup. Stand is upright on bent legs but there is no smooth rise: the stage blends sit into stand.</p>
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="g-encounters"><h2 id="g-encounters">Animals: encounters</h2>
+<div class="grid">
+<article class="card" data-slug="animal-tiger-deer-chase">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-tiger-deer-chase.webp" aria-label="Tiger and deer: stalk, startle, chase"><source src="../media/cases/animal-tiger-deer-chase.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Tiger and deer: stalk, startle, chase</h3>
+<p class="look"><strong>What to look for.</strong> Two gaits at once that are clearly different: the tiger's rotary gallop with the spine gathering and stretching, and the deer's bound with both hind feet together and the long flight. The gap between them grows, so the escape reads without any contact, and both stay in view to the end.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li><code>stalk</code> keeps the tiger low and quiet until the deer moves.</li>
+<li><code>startle</code> then <code>flee(from=Tig)</code>: the deer runs away from the tiger, whichever side it is on, in its escape gait (<code>body.flee: 'bound'</code>), tail flagged up white.</li>
+<li><code>chase(Doe)</code> asks where the deer will be: the tiger runs at <code>speed=</code> (or <code>close=</code> px/s faster or slower than the deer), never passes it and stops short. The deer's line comes first in the script, so the chase can see its move.</li>
+<li>The gait comes from each animal's speed in leg lengths per second: the tiger at 640 px/s is galloping, the deer at 800 px/s is bounding.</li>
+<li>The camera is at zoom 1 (the widest) and pans in steps (<code>+0</code> chains the <code>pan</code> lines) towards the middle of the pair, so the deer's escape and the tiger falling behind both stay in frame to the end.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Tiger and deer: stalk, startle, chase&quot; 5s
+stage width=4200 ground=560 scale=68
+puppet Doe = deer at 1100
+puppet Tig = tiger at 400
+
+0.0  cam: cut(to=800, zoom=1.05)
+0.0  Doe: graze()
+1.3  Doe: startle()
++0   Doe: flee(from=Tig, speed=800, for=2.6)
+0.0  Tig: stalk(to=620, for=1.9)
++0   Tig: chase(Doe, for=2.8, speed=640)
+1.9  cam: pan(to=1050, over=0.7), zoom(1, over=0.7)
++0   cam: pan(to=1500, over=0.6)
++0   cam: pan(to=1950, over=0.6)
++0   cam: pan(to=2300, over=0.6)
++0   cam: pan(to=2370, over=0.6)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-tiger-deer-chase.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The camera steps are set by hand for these two speeds: change <code>speed=</code> and the pans may need new targets, or the pair leaves the frame. The tiger's switch from stalk to gallop happens in a few strides with no crouch and spring. Nothing turns: both run straight to the right.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-snake-frog">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-snake-frog.webp" aria-label="Snake and frog: the strike that misses"><source src="../media/cases/animal-snake-frog.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Snake and frog: the strike that misses</h3>
+<p class="look"><strong>What to look for.</strong> The strike opens the S into a straight line in three frames and lands where the frog was a moment before. The frog's toes leave the ground just as the head arrives.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li><code>slither(rise=0.8)</code> lifts the neck into the S during the last 0.8 s of the approach, so the snake stops already coiled to strike.</li>
+<li>The strike aims at where its target was just before the strike, not where it is going. The S straightens in 0.1 s, holds, then recoils into the S with the mouth open.</li>
+<li>The frog's leap starts 0.4 s before the strike: the crouch takes 0.26 s and the push 0.16 s, so it is airborne as the head arrives.</li>
+<li>Both bodies are pure functions of time, so any frame looks the same in any seek order.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Snake and frog: the strike that misses&quot; 5s
+stage width=1600 ground=560 scale=68
+puppet Fern = frog at 780
+puppet Sable = snake at 250
+
+0.0  cam: cut(to=620, zoom=1.7)
+0.1  Fern: croak(times=3)
+0.0  Sable: slither(to=790, speed=240, rise=0.8)
+2.3  Fern: look(at=Sable)
++0.05 Sable: look(at=Fern)
+2.72 Fern: leap(to=1010)
+3.1  Sable: strike(at=Fern)
+3.3  cam: pan(to=800, over=1.2)
++0   Sable: flick()
+4.1  Fern: hop(to=1080)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-snake-frog.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The timing is set by hand: move the leap later than 2.75 and the strike appears to hit. The frog cannot see behind it, so <code>look(at=Sable)</code> only moves its eye. The straightened strike is a stiff rod with no follow-through of the body behind it.</p>
+</div>
+</article>
+<article class="card" data-slug="animal-lion-elephant">
+<video controls loop muted playsinline preload="none" poster="../media/cases/animal-lion-elephant.webp" aria-label="Lion and elephant: a standoff"><source src="../media/cases/animal-lion-elephant.mp4" type="video/mp4"></video>
+<div class="cap">
+<h3>Lion and elephant: a standoff</h3>
+<p class="look"><strong>What to look for.</strong> The size: the elephant stands about two and a half times the lion's height. The elephant turns through a squashed front view; its ears go out before the trumpet; the charge is a fast walk, never airborne, with the trunk whipping forward and up, tip last.</p>
+<h4>Recipe</h4>
+<ul class="recipe">
+<li>The lion is <code>extras/puppets/lion.js</code> on <code>src/quad.js</code>; the elephant is <code>src/trunk.js</code>.</li>
+<li><code>reach(at=x)</code> solves the trunk to a point (FABRIK) for the browsing at the start.</li>
+<li><code>turn()</code> flips the facing; the elephant squashes through a front view and lifts its feet while it turns.</li>
+<li><code>threat</code> spreads the ears, raises the head and steps the forefoot forward and back; <code>charge(swing=1)</code> swings the trunk as a blow during the charging step.</li>
+<li>The lion lies low (its crouch), then <code>getup</code>, <code>turn</code> and <code>trot</code> carry it away.</li>
+</ul>
+<h4>Script</h4>
+<pre class="src" tabindex="0">film &quot;Lion and elephant: a standoff&quot; 5s
+stage width=1280 ground=600 scale=68
+puppet Leo = lion at 60
+puppet Tembo = elephant at 950
+
+0.0  cam: cut(to=640, zoom=1.0)
+0.0  Tembo: reach(at=1130)
+0.0  Leo: walk(to=290, speed=185)
++0   Leo: lie()
+1.0  Tembo: turn()
+1.2  Tembo: threat(for=0.9)
++0   Tembo: trumpet(for=1.2)
++0   Tembo: charge(to=860, swing=1)
+3.0  Leo: getup()
++0   Leo: turn()
++0   Leo: trot(to=-150)</pre>
+<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-lion-elephant.md">Note on GitHub</a></div>
+<p class="wrong"><strong>Not right yet.</strong> The lion cannot back away while facing the elephant (the four-legged rig only moves forward), so it turns at once and trots. Its crouch is the lie-down state, not a stalking crouch. The lion's turn is an instant flip. The 5 s is tight: the crouch lasts about a second.</p>
 </div>
 </article>
 <article class="card" data-slug="animal-dog-child">
@@ -465,57 +882,7 @@ puppet Rex = dog at 120
 +0   Rex: sit(wag=1)
 2.0  Tot: wave()</pre>
 <div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-dog-child.md">Note on GitHub</a></div>
-<p class="wrong"><strong>Not right yet.</strong> The dog does not look at the child while sitting, the child does not react to the dog, and the two never touch.</p>
-</div>
-</article>
-<article class="card" data-slug="animal-cat-stretch">
-<video controls loop muted playsinline preload="none" poster="../media/cases/animal-cat-stretch.webp" aria-label="Cat: walk, stretch, sit"><source src="../media/cases/animal-cat-stretch.mp4" type="video/mp4"></video>
-<div class="cap">
-<h3>Cat: walk, stretch, sit</h3>
-<p class="look"><strong>What to look for.</strong> Front paws reach forward, chest drops, rear stays high; then the tail curls round.</p>
-<h4>Recipe</h4>
-<ul class="recipe">
-<li>The walk uses the same lateral four-beat sequence as the dog.</li>
-<li>In the stretch the front paws lift and reach forward flat, the chest drops and the rear and tail stay high. The cat yawns at the deepest point.</li>
-<li>When it sits, the tail comes down to the ground and sweeps forward round the haunch, and the tip keeps twitching.</li>
-</ul>
-<h4>Script</h4>
-<pre class="src" tabindex="0">film &quot;Cat: walk, stretch, sit&quot; 5s
-stage width=1280 ground=560 scale=50
-puppet Mog = cat at 470
-
-0.0  cam: cut(to=640, zoom=2.6)
-0.0  Mog: walk(to=640)
-+0   Mog: stretch(for=1.9)
-+0   Mog: sit()</pre>
-<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-cat-stretch.md">Note on GitHub</a></div>
-<p class="wrong"><strong>Not right yet.</strong> The sitting cat is too long and low, the tail curl ends under the belly, and the walk lacks the cat's smooth, flat-backed glide.</p>
-</div>
-</article>
-<article class="card" data-slug="animal-bird-hop">
-<video controls loop muted playsinline preload="none" poster="../media/cases/animal-bird-hop.webp" aria-label="Bird: hop, peck, flutter"><source src="../media/cases/animal-bird-hop.mp4" type="video/mp4"></video>
-<div class="cap">
-<h3>Bird: hop, peck, flutter</h3>
-<p class="look"><strong>What to look for.</strong> Crouch, spring and arc on each hop; fast pecks; a hover and a landing squash.</p>
-<h4>Recipe</h4>
-<ul class="recipe">
-<li>Each hop has a crouch (squash), a spring (stretch) and an arc with the wings half open for balance.</li>
-<li>It lands with a squash while the tail dips.</li>
-<li>The bird moves forward only while it is in the air, so its feet never slide.</li>
-<li>Each peck is a fast dart until the beak meets the ground, a short hold.</li>
-<li>The flutter is a quick beat straight up, a hover, then a drop and a landing squash.</li>
-</ul>
-<h4>Script</h4>
-<pre class="src" tabindex="0">film &quot;Bird: hop, peck, flutter&quot; 5s
-stage width=1280 ground=560 scale=24
-puppet Pip = bird at 520
-
-0.0  cam: cut(to=640, zoom=4)
-0.3  Pip: hop(to=650)
-+0.2 Pip: peck()
-+0.2 Pip: flutter()</pre>
-<div class="btns"><button type="button" class="copy" data-what="script">Copy script</button><button type="button" class="copy main" data-what="agent">Copy recipe for my agent</button><a class="note" href="https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-bird-hop.md">Note on GitHub</a></div>
-<p class="wrong"><strong>Not right yet.</strong> The squash scales the legs as well, the wings are one flat fan, and the flutter beats at a fixed rate.</p>
+<p class="wrong"><strong>Not right yet.</strong> The film does not ask the dog to look at the child; <code>look(at=Tot)</code> now plays sitting. The child does not react to the dog, and the two never touch.</p>
 </div>
 </article>
 </div>

@@ -119,7 +119,7 @@ Click a preview for the MP4, or a name for its recipe and script. All clips on o
 
 ## Motion library
 
-Seventeen five-second clips, each with a short recipe and the complete script that made it: watch one, copy it, change a skin or a number, and check it. Click a preview for the MP4.
+Thirty five-second clips, each with a short recipe and the complete script that made it: watch one, copy it, change a skin or a number, and check it. Click a preview for the MP4.
 
 **Walking**
 
@@ -139,21 +139,34 @@ Seventeen five-second clips, each with a short recipe and the complete script th
 <tr><td align="center" width="25%"><a href="media/cases/calm.mp4"><img src="media/cases/calm.webp" alt="Calm explanation" width="100%"></a><br><a href="docs/cases/calm.md"><b>Calm explanation</b></a></td><td align="center" width="25%"><a href="media/cases/excited.mp4"><img src="media/cases/excited.webp" alt="Excited announcement" width="100%"></a><br><a href="docs/cases/excited.md"><b>Excited announcement</b></a></td><td align="center" width="25%"><a href="media/cases/whisper.mp4"><img src="media/cases/whisper.webp" alt="Whisper" width="100%"></a><br><a href="docs/cases/whisper.md"><b>Whisper</b></a></td><td align="center" width="25%"><a href="media/cases/disagree.mp4"><img src="media/cases/disagree.webp" alt="Disagreeing" width="100%"></a><br><a href="docs/cases/disagree.md"><b>Disagreeing</b></a></td></tr>
 </table>
 
-**Animals**
+**Animals: four-legged**
 
 <table>
-<tr><td align="center" width="25%"><a href="media/cases/animal-dog-trot.mp4"><img src="media/cases/animal-dog-trot.webp" alt="Dog: walk, trot, sit" width="100%"></a><br><a href="docs/cases/animal-dog-trot.md"><b>Dog: walk, trot, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-dog-bark.mp4"><img src="media/cases/animal-dog-bark.webp" alt="Dog: sniff, bark, lie down" width="100%"></a><br><a href="docs/cases/animal-dog-bark.md"><b>Dog: sniff, bark, lie down</b></a></td><td align="center" width="25%"><a href="media/cases/animal-cat-stretch.mp4"><img src="media/cases/animal-cat-stretch.webp" alt="Cat: walk, stretch, sit" width="100%"></a><br><a href="docs/cases/animal-cat-stretch.md"><b>Cat: walk, stretch, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-bird-hop.mp4"><img src="media/cases/animal-bird-hop.webp" alt="Bird: hop, peck, flutter" width="100%"></a><br><a href="docs/cases/animal-bird-hop.md"><b>Bird: hop, peck, flutter</b></a></td></tr>
-<tr><td align="center" width="25%"><a href="media/cases/animal-dog-child.mp4"><img src="media/cases/animal-dog-child.webp" alt="A dog and a child" width="100%"></a><br><a href="docs/cases/animal-dog-child.md"><b>A dog and a child</b></a></td></tr>
+<tr><td align="center" width="25%"><a href="media/cases/animal-dog-trot.mp4"><img src="media/cases/animal-dog-trot.webp" alt="Dog: walk, trot, sit" width="100%"></a><br><a href="docs/cases/animal-dog-trot.md"><b>Dog: walk, trot, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-dog-bark.mp4"><img src="media/cases/animal-dog-bark.webp" alt="Dog: sniff, bark, lie down" width="100%"></a><br><a href="docs/cases/animal-dog-bark.md"><b>Dog: sniff, bark, lie down</b></a></td><td align="center" width="25%"><a href="media/cases/animal-cat-stretch.mp4"><img src="media/cases/animal-cat-stretch.webp" alt="Cat: walk, stretch, sit" width="100%"></a><br><a href="docs/cases/animal-cat-stretch.md"><b>Cat: walk, stretch, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-tiger-stalk.mp4"><img src="media/cases/animal-tiger-stalk.webp" alt="Tiger: stalk, freeze, pounce" width="100%"></a><br><a href="docs/cases/animal-tiger-stalk.md"><b>Tiger: stalk, freeze, pounce</b></a></td></tr>
+<tr><td align="center" width="25%"><a href="media/cases/animal-deer-graze.mp4"><img src="media/cases/animal-deer-graze.webp" alt="Deer: graze, startle, bound away" width="100%"></a><br><a href="docs/cases/animal-deer-graze.md"><b>Deer: graze, startle, bound away</b></a></td><td align="center" width="25%"><a href="media/cases/animal-lion-walk-roar.mp4"><img src="media/cases/animal-lion-walk-roar.webp" alt="Lion: walk in, roar, look around" width="100%"></a><br><a href="docs/cases/animal-lion-walk-roar.md"><b>Lion: walk in, roar, look around</b></a></td><td align="center" width="25%"><a href="media/cases/animal-zebra-trot.mp4"><img src="media/cases/animal-zebra-trot.webp" alt="Zebra: walk, trot, graze" width="100%"></a><br><a href="docs/cases/animal-zebra-trot.md"><b>Zebra: walk, trot, graze</b></a></td><td align="center" width="25%"><a href="media/cases/animal-camel-walk.mp4"><img src="media/cases/animal-camel-walk.webp" alt="Camel: pacing, then slow and stop" width="100%"></a><br><a href="docs/cases/animal-camel-walk.md"><b>Camel: pacing, then slow and stop</b></a></td></tr>
 </table>
 
-All seventeen are also on [`gallery/cases.html`](gallery/cases.html), with copy buttons for the script and for a ready prompt for your agent. The index with the notes, films and open faults is [`docs/cases/README.md`](docs/cases/README.md).
+**Animals: other bodies**
+
+<table>
+<tr><td align="center" width="25%"><a href="media/cases/animal-bird-hop.mp4"><img src="media/cases/animal-bird-hop.webp" alt="Bird: hop, peck, flutter" width="100%"></a><br><a href="docs/cases/animal-bird-hop.md"><b>Bird: hop, peck, flutter</b></a></td><td align="center" width="25%"><a href="media/cases/animal-bird-flight.mp4"><img src="media/cases/animal-bird-flight.webp" alt="Eagle: take off, fly, glide, land" width="100%"></a><br><a href="docs/cases/animal-bird-flight.md"><b>Eagle: take off, fly, glide, land</b></a></td><td align="center" width="25%"><a href="media/cases/animal-snake-slither.mp4"><img src="media/cases/animal-snake-slither.webp" alt="Snake: slither, coil, rear, flick" width="100%"></a><br><a href="docs/cases/animal-snake-slither.md"><b>Snake: slither, coil, rear, flick</b></a></td><td align="center" width="25%"><a href="media/cases/animal-frog-hop.mp4"><img src="media/cases/animal-frog-hop.webp" alt="Frog: croak, two hops, a long leap" width="100%"></a><br><a href="docs/cases/animal-frog-hop.md"><b>Frog: croak, two hops, a long leap</b></a></td></tr>
+<tr><td align="center" width="25%"><a href="media/cases/animal-elephant-walk.mp4"><img src="media/cases/animal-elephant-walk.webp" alt="Elephant: walk in, flap, trumpet" width="100%"></a><br><a href="docs/cases/animal-elephant-walk.md"><b>Elephant: walk in, flap, trumpet</b></a></td><td align="center" width="25%"><a href="media/cases/animal-monkey-play.mp4"><img src="media/cases/animal-monkey-play.webp" alt="Monkey: lope in, sit, scratch, pick up, stand" width="100%"></a><br><a href="docs/cases/animal-monkey-play.md"><b>Monkey: lope in, sit, scratch, pick up, stand</b></a></td></tr>
+</table>
+
+**Animals: encounters**
+
+<table>
+<tr><td align="center" width="25%"><a href="media/cases/animal-tiger-deer-chase.mp4"><img src="media/cases/animal-tiger-deer-chase.webp" alt="Tiger and deer: stalk, startle, chase" width="100%"></a><br><a href="docs/cases/animal-tiger-deer-chase.md"><b>Tiger and deer: stalk, startle, chase</b></a></td><td align="center" width="25%"><a href="media/cases/animal-snake-frog.mp4"><img src="media/cases/animal-snake-frog.webp" alt="Snake and frog: the strike that misses" width="100%"></a><br><a href="docs/cases/animal-snake-frog.md"><b>Snake and frog: the strike that misses</b></a></td><td align="center" width="25%"><a href="media/cases/animal-lion-elephant.mp4"><img src="media/cases/animal-lion-elephant.webp" alt="Lion and elephant: a standoff" width="100%"></a><br><a href="docs/cases/animal-lion-elephant.md"><b>Lion and elephant: a standoff</b></a></td><td align="center" width="25%"><a href="media/cases/animal-dog-child.mp4"><img src="media/cases/animal-dog-child.webp" alt="A dog and a child" width="100%"></a><br><a href="docs/cases/animal-dog-child.md"><b>A dog and a child</b></a></td></tr>
+</table>
+
+All thirty are also on [`gallery/cases.html`](gallery/cases.html), with copy buttons for the script and for a ready prompt for your agent. The index with the notes, films and open faults is [`docs/cases/README.md`](docs/cases/README.md).
 
 What the library added, with the exact call:
 
 - **Walk styles:** `walk(to=2200, gait=stroll)`; also `hurry`, `trudge`, `carry`; per call `cadence=0.7, lean=-6`.
 - **Finger poses:** `count(n=3)`, `pointbeckon(times=2)`, `pluck(ahead=1.3, up=-0.9)` then `examine(for=1.3)`.
 - **Speaking styles:** `say("Psst.", for=2.8, style=whisper)`; also `calm`, `excited`, `firm`.
-- **Animals:** `puppet Rex = dog at 300`, then `Rex: trot(to=900)` and `Rex: sit(wag=1)`; also `cat`.
+- **Animals:** `puppet Rex = dog at 300`, then `Rex: trot(to=900)` and `Rex: sit(wag=1)`; the same puppet line works for `cat`, `tiger` (`Tig: pounce(to=780)`), `deer` (`Doe: bound(to=1450)`), `lion` (`Leo: roar()`), `zebra` (`Zed: trot(to=300)`), `camel` (`Cam: trot(to=1800, speed=540)`, a pace), `snake` (`Sable: coil()`), `frog` (`Fern: leap(to=785)`), `elephant` (`Tembo: trumpet()`), `monkey` (`Miko: pickup(for=1.5)`) and `eagle` (`Aru: fly(to=560, height=220, speed=380)`). The states are in `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md` and `docs/ANIMALS-MORE.md`.
 
 ## FAQ
 

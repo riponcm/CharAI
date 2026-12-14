@@ -11,7 +11,7 @@ CharAI is a 2D character animation engine and agent skill. You draw a human as a
 | Add an action | `docs/ACTIONS.md` |
 | Embed or export | `docs/HOSTS.md` |
 
-Speech `docs/SPEECH.md`; pairs `docs/PAIRS.md`; props `docs/PROPS.md`.
+Speech `docs/SPEECH.md`; pairs `docs/PAIRS.md`; props `docs/PROPS.md`; animals `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`; motion cases `docs/cases/README.md`.
 
 ## Commands
 

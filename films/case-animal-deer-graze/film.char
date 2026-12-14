@@ -1,0 +1,8 @@
+film "Deer: graze, startle, bound away" 5s
+stage width=1600 ground=560 scale=68
+puppet Doe = deer at 420
+
+0.0  cam: cut(to=640, zoom=1.4)
+0.0  Doe: graze()
+2.2  Doe: startle()
++0   Doe: bound(to=1450)

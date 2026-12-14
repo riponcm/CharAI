@@ -32,8 +32,19 @@ code; no person has reviewed it line by line yet.
   - Pinch: for about 0.3 s after the grab, a hand dips into the belly (`hold` puts the arm in its front pose and `examine` waits for it).
   - Counting and explaining: the far hand is mostly hidden behind the near arm in side view.
   - Disagreeing: the head shake is weak in side view, because only the swing toward the camera shows.
-  - Cat: the sitting cat is too long and low, and its tail curl ends under the belly.
-  - Animals: `look` and `bark` stand a sitting animal up, so a dog cannot sit and look at a child or bark from a sit.
+- **Animals** (`docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`; the notes in `docs/cases/animal-*.md` list each one):
+  - Far legs are a flat darker copy of the near legs (four-legged animals, elephant, frog); the dog's wag is a tail that shortens and swings, not a sweep.
+  - Nothing turns in the air or on the ground: the pounce, the lion's turn and the frog's `turn` are instant flips or flat-ground only, and the tiger goes from stalk to gallop with no crouch and spring.
+  - The pace shows only from about 490 px/s for the camel; below that it is the four-beat walk.
+  - The lion cannot back away while facing the elephant, and its crouch is the lie-down state.
+  - Cat: the curled tail is thick and lies over the haunch, and the walk is not the flat-backed glide.
+  - Dog: no bark sound or chest heave, the sniff never moves the paws, and a lying dog folds its hind legs flat.
+  - Birds: the hop squashes the legs with the body, the wings are a flat fan, and the eagle's bank is only a wing tilt.
+  - Snake and frog: the coil is a flat spiral, there is no swallow bulge, the frog's leap always lasts the same time, and a frog cannot see behind it (`look` moves only the eye).
+  - Elephant: the ears are a flat 2D cheat and the trunk cannot swing sideways (side view only).
+  - Monkey: the sit hides the knees, the fruit pops into being at pickup, and sit to stand has no smooth rise.
+  - Dog and child: the dog is not asked to look at the child, and the child does not react.
+  - Tiger and deer: the camera steps are set by hand for the two speeds.
 - **Paired actions are long.** With the walk-up they take 3 to 5 seconds. The table in
   `PAIRS.md` gives each length; use `speed=` or `for=` to change it.
 

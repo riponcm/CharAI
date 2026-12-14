@@ -49,4 +49,4 @@ Each change below was run through `node tools/check.cjs films/case-animal-dog-tr
 
 ## Not right yet
 
-The sit looks mechanical. There is no side-to-side tail wag, only up and down. The far legs are a flat darker copy of the near legs.
+The side-to-side wag is drawn as the tail shortening and swinging in front of and behind the body, which reads at a glance but not as a true sweep. The far legs are a flat darker copy of the near legs.

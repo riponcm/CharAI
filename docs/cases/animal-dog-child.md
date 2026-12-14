@@ -50,4 +50,4 @@ Each change below was run through `node tools/check.cjs films/case-animal-dog-ch
 
 ## Not right yet
 
-The dog does not look at the child while sitting (`look` is a standing state). The child does not react to the dog, and the two never touch.
+The film does not ask the dog to look at the child; `look(at=Tot)` now plays sitting. The child does not react to the dog, and the two never touch.

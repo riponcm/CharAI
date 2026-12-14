@@ -1,0 +1,9 @@
+film "Snake: slither, coil, rear, flick" 5s
+stage width=1280 ground=560 scale=68
+puppet Sable = snake at 300
+
+0.0  cam: cut(to=640, zoom=1.9)
+0.0  Sable: slither(to=690, speed=250)
++0   Sable: coil()
++0   Sable: rear()
++0   Sable: flick()

@@ -449,14 +449,14 @@
         const okArgs = ['for'].concat(sd.travel ? ['to', 'speed'] : [], Object.keys(sd.args || {}));   // sd.args: a state's own arguments
         for (const k of Object.keys(c.given)) {
           if (k === '_pos') {
-            if (sd.travel && c.given._pos.length === 1) { c.args.to = c.given._pos[0]; continue; }
+            if (sd.travel && c.given._pos.length === 1) { c.args[sd.pos || 'to'] = c.given._pos[0]; continue; }
             if (!sd.travel && sd.args && c.given._pos.length === 1) { c.args[Object.keys(sd.args)[0]] = c.given._pos[0]; continue; }
             D('bad-arg', st.line, `write ${c.name} arguments as key=value. Valid keys: ${okArgs.join(', ')}.`); continue;
           }
           if (okArgs.indexOf(k) < 0) D('bad-arg', st.line, `${p.kind} state '${c.name}' has no argument '${k}'. Valid: ${okArgs.join(', ')}.${sd.travel ? '' : ' Only moving states (' + Object.keys(def.states).filter(n => def.states[n].travel).join(', ') + ') take to=.'}`);
         }
         delete c.args._pos;
-        if (sd.travel && (c.args.to === undefined)) D('bad-arg', st.line, `${c.name} needs to=<x or anchor>, for example ${p.name}: ${c.name}(to=${anchors[0] || 400}).`);
+        if (sd.travel && (c.args.to === undefined) && !sd.aim) D('bad-arg', st.line, `${c.name} needs to=<x or anchor>, for example ${p.name}: ${c.name}(to=${anchors[0] || 400}).`);
         place(c.args.to, st.line, `${p.name}: ${c.name} to`);
       }
     }

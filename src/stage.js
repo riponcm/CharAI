@@ -425,13 +425,16 @@
       return { x, y, moving: true, dir: Math.sign(m.to[0] - m.from[0]) };
     }
     function pupEnds(st) {
-      const U = pupBy[st.target], c = st.calls[0];
+      const U = pupBy[st.target];
+      let c = st.calls[0];
       if (!U || !U.def) return [st.t];
       if (U.pending && U.pending.t < st.t) U.changes.push(U.pending);   // a state that starts as the last ends replaces its 'then'
       U.pending = null;
       if (c.name === 'turn') { U.turns.push({ t: st.t }); return [st.t + 0.2]; }
       const sd = U.def.states[c.name];
       if (!sd) return [st.t];
+      // a state may pick its own goal from a moving target (src/quad.js chase, flee, pounce): sd.aim -> { to, for, speed }
+      if (sd.aim) { const r = sd.aim(c.args, pupPos(U, st.t), st.t, v => pupBy[v] ? (tt => pupPos(pupBy[v], tt)) : (q => q ? () => ({ x: q[0], y: q[1] }) : null)(placeOf(v))); if (r) c = Object.assign({}, c, { args: Object.assign({}, c.args, r) }); }
       U.changes.push({ t: st.t, state: c.name, args: c.args });
       let end = st.t;
       if (sd.travel && c.args.to !== undefined) {
@@ -440,7 +443,7 @@
         for (const mm of U.moves) if (mm.t1 > st.t) { mm.to = [from.x, from.y]; mm.t1 = st.t; }
         let to = placeOf(c.args.to) || [from.x, from.y];
         const dist = Math.hypot(to[0] - from.x, to[1] - from.y);
-        const mv = { t0: st.t, from: [from.x, from.y], to, travel: sd.travel, arc: sd.travel === 'air' ? Math.min(160, 0.3 * dist + 30) : 0 };
+        const mv = { t0: st.t, state: c.name, from: [from.x, from.y], to, travel: sd.travel, arc: sd.travel === 'air' ? Math.min(160, 0.3 * dist + 30) : 0 };
         if (sd.step) { mv.n = Math.max(1, Math.round(dist / (sd.stepLength || 40))); mv.step = sd.step; mv.t1 = st.t + mv.n * sd.step; }
         else mv.t1 = st.t + (c.args.for || dist / (c.args.speed || sd.speed || 200) + (sd.ramp || 0));   // ramp: s lost speeding up and slowing down
         if (dist < 0.5) mv.t1 = st.t;
@@ -1046,10 +1049,10 @@
       const cur = U.changes[ci], since = t - Math.max(0, cur.t);
       const def = U.def, BL = ((def.states || {})[cur.state] || {}).blend || def.blend || 0.25;
       // what a pose may read besides the time: its arguments, its own path and moves, where a named place is now
-      const ctx = c => Object.assign({}, pos, { facing: f, args: c.args || {}, moves: U.moves, path: tt => pupPos(U, tt), place: v => {
-        const o = pupBy[v], a = anchors[v];
-        if (o) { const q = pupPos(o, t); return [q.x, q.y - ((o.def && o.def.height) || 40) * o.scale * 0.8]; }
-        return typeof a === 'function' ? a(t) : a ? a.slice() : typeof v === 'number' ? [v, ground(v) - 60] : null; } });
+      const ctx = c => Object.assign({}, pos, { facing: f, args: c.args || {}, moves: U.moves, changes: U.changes, change: c, turns: U.turns, scale: U.scale, path: tt => pupPos(U, tt), place: (v, tt) => {   // tt: where it was at another time (a strike aims where its prey was)
+        const o = pupBy[v], a = anchors[v], at = tt === undefined ? t : tt;
+        if (o) { const q = pupPos(o, at); return [q.x, q.y - ((o.def && o.def.height) || 40) * o.scale * 0.8]; }
+        return typeof a === 'function' ? a(at) : a ? a.slice() : typeof v === 'number' ? [v, ground(v) - 60] : null; } });
       let body;
       if (def.pose && def.render) {
         let prm = def.pose(cur.state, since, t, ctx(cur));

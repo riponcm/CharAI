@@ -48,4 +48,4 @@ Each change below was run through `node tools/check.cjs films/case-animal-cat-st
 
 ## Not right yet
 
-The sitting cat is too long and low; a real cat sits more upright and compact. The tail curl ends under the belly instead of round the front paws. The walk does not have the cat's smooth, flat-backed glide.
+The curled tail is thick and lies over the haunch with only a shadow edge to separate it. The walk does not have the cat's smooth, flat-backed glide.

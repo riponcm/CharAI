@@ -4264,27 +4264,807 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
 
 }).call(G);
 
+// ---- src/hopper.js ----
+(function (module, exports, require) {
+// src/hopper.js - CharHopper: a side-view leaper (frogs, toads) for puppets. A frog file calls
+// CharHopper.make({ name, body, palette, spots }) and registers the result in CharPuppets (see
+// extras/puppets/frog.js and docs/ANIMALS-OTHER.md). The result follows the puppet contract of
+// extras/puppets/bird.js: states, pose(state, since, t, ctx) -> numbers, render(numbers) -> SVG.
+//
+// Rig (side view, facing +x, origin on the ground under the sitting body, px, h up in the maths, y down in SVG):
+//   body    a rigid blob about the hip joint H, pitched by psi (degrees, nose up +); squash sq keeps the volume
+//   hind    hip, thigh, shin, long foot (ankle to toe tip); the knee folds forward, the foot lies forward when sitting
+//   front   shoulder, upper arm, forearm, hand; the elbow points back
+// A jump (hop, leap) is: anticipation (deeper crouch, x still), push (the hip travels along the launch line while
+// the toes stay planted: hip and knee open first, then the heel lifts about the toes), a ballistic flight (x at a
+// constant speed, height a parabola, body along the path, hind legs trailing straight, front legs tucked then
+// reaching), landing (hands touch first where they will stay, the body squashes, hind legs fold back under).
+// The stage moves x through ease(); pose reads the real x from ctx so planted hands and toes never slide.
+(function (g) {
+  'use strict';
+  const D2R = Math.PI / 180, TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const smooth = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const bell = u => (u <= 0 || u >= 1) ? 0 : Math.sin(Math.PI * u);
+  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const r1 = v => Math.round(v * 10) / 10;
+  const r2 = v => Math.round(v * 100) / 100;
+  const dirv = a => [Math.cos(a * D2R), Math.sin(a * D2R)];
+  const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+  const angOf = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) / D2R;
+  const angLerp = (a, b, u) => a + ((((b - a) % 360) + 540) % 360 - 180) * u;
+
+  // ---------- body from numbers ----------
+  // lengths in body lengths (snout to rump); the body frame has the hip joint at the origin, x toward the snout, y up
+  const BODY = { length: 50, thigh: 0.52, shin: 0.5, foot: 0.64, arm: 0.2, fore: 0.21, hand: 0.13, eye: 0.095, sac: 1,
+    sitPitch: 24, hipHeight: 0.17, legWidth: 1 };
+  const OUT = [[-0.16, 0.03], [-0.11, 0.15], [0.1, 0.23], [0.34, 0.24], [0.52, 0.24], [0.68, 0.19], [0.81, 0.11], [0.885, 0.03],
+    [0.86, -0.04], [0.68, -0.1], [0.42, -0.15], [0.14, -0.15], [-0.08, -0.09]];
+  const BELLY = [[-0.07, -0.08], [0.14, -0.14], [0.42, -0.14], [0.68, -0.09], [0.84, -0.04], [0.68, -0.05], [0.42, -0.07], [0.14, -0.07]];
+  const SHOULDER = [0.44, -0.06], EYE = [0.6, 0.2], MOUTH = [0.86, -0.01], THROAT = [0.66, -0.1];
+  // per-jump timings (s) and shape: ta anticipation, tp push, tf flight, tl landing; ang launch angle; crouch in body lengths
+  const KIND = {
+    leap: { ta: 0.26, tp: 0.16, tf: 0.44, tl: 0.32, ang: 34, crouch: 0.085, cap: 0.22 },
+    hop: { ta: 0.15, tp: 0.1, tf: 0.26, tl: 0.18, ang: 46, crouch: 0.055, cap: 0.35 },
+  };
+  for (const k in KIND) KIND[k].T = r2(KIND[k].ta + KIND[k].tp + KIND[k].tf + KIND[k].tl);
+  const CRAWL = 0.6;
+
+  function ik(A, T, l1, l2, pref) {   // two bones from A toward T; the middle joint on the side of pref (a direction, or 1)
+    const dx = T[0] - A[0], dy = T[1] - A[1], d0 = Math.hypot(dx, dy) || 1e-6;
+    const d = clamp(d0, Math.abs(l1 - l2) + 1e-3, l1 + l2 - 1e-3), u = [dx / d0, dy / d0];
+    const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+    const p = [-u[1], u[0]], s = pref === 1 || p[0] * pref[0] + p[1] * pref[1] >= 0 ? 1 : -1;   // pref 1: always the left side of A->T
+    const M = [A[0] + u[0] * a + p[0] * h * s, A[1] + u[1] * a + p[1] * h * s];
+    return [M, add(A, u, d)];
+  }
+  const fk = (A, angs, lens) => { const out = []; let p = A; for (let i = 0; i < angs.length; i++) { p = add(p, dirv(angs[i]), lens[i]); out.push(p); } return out; };
+
+  function bodyOf(spec) {
+    const b = Object.assign({}, BODY, (spec && spec.body) || {});
+    const L = b.length;
+    b.th = b.thigh * L; b.sh = b.shin * L; b.ft = b.foot * L; b.ua = b.arm * L; b.fa = b.fore * L; b.hd = b.hand * L;
+    b.hip = [-0.3 * L, b.hipHeight * L]; b.psi = b.sitPitch;
+    b.heel = [b.hip[0] + 0.07 * L, 0.035 * L]; b.toe = [b.heel[0] + b.ft, 0.02 * L];
+    const sh = add(b.hip, rot(SHOULDER, b.psi), L);
+    b.wrist = [sh[0] + 0.06 * L, 0.035 * L]; b.handTip = [b.wrist[0] + b.hd, 0.015 * L];
+    // the sitting legs, as absolute angles relative to the body pitch (for folding in the air)
+    const fwd = dirv(b.psi), back = [-fwd[0], -fwd[1]];
+    const [kn] = ik(b.hip, b.heel, b.th, b.sh, 1);
+    b.hindRel = [angOf(b.hip, kn) - b.psi, angOf(kn, b.heel) - b.psi, angOf(b.heel, b.toe) - b.psi];
+    const [el] = ik(sh, b.wrist, b.ua, b.fa, back);
+    b.frontRel = [angOf(sh, el) - b.psi, angOf(el, b.wrist) - b.psi, angOf(b.wrist, b.handTip) - b.psi];
+    b.height = r1(add(b.hip, rot([EYE[0], EYE[1] + b.eye], b.psi), L)[1] + 2);
+    return b;
+  }
+  function rot(p, deg) { const c = Math.cos(deg * D2R), s = Math.sin(deg * D2R); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
+  const shoulderOf = (B, H, psi) => add(H, rot(SHOULDER, psi), B.length);
+  // the push: the hip lifts first, then drives forward along the launch line, speeding up to leave at about the
+  // flight speed; the toes stay planted, the foot stays flat until thigh and shin are nearly straight, then the
+  // heel lifts and the foot rolls over the toes (hip and knee open first, the ankle last)
+  function pushHip(B, J, v) {
+    const a = J.K.ang * D2R;
+    return [J.Hc[0] + J.S * Math.cos(a) * Math.pow(v, 1.7), J.Hc[1] + J.S * Math.sin(a) * Math.pow(v, 1.1)];
+  }
+  function hindPush(B, H) {
+    const lim = 0.985 * (B.th + B.sh), toe = B.toe, heel = B.heel;
+    let an = heel.slice();
+    if (Math.hypot(H[0] - heel[0], H[1] - heel[1]) > lim) {
+      const dx = H[0] - toe[0], dy = H[1] - toe[1], d = Math.hypot(dx, dy), u = [dx / d, dy / d];
+      if (d >= lim + B.ft) an = add(toe, u, B.ft);
+      else {   // the circle (toe, foot) meets the circle (hip, lim): the upper point
+        const a = (B.ft * B.ft - lim * lim + d * d) / (2 * d), h = Math.sqrt(Math.max(0, B.ft * B.ft - a * a));
+        const c1 = [toe[0] + u[0] * a - u[1] * h, toe[1] + u[1] * a + u[0] * h], c2 = [toe[0] + u[0] * a + u[1] * h, toe[1] + u[1] * a - u[0] * h];
+        an = c1[1] > c2[1] ? c1 : c2;
+      }
+    }
+    const [kn] = ik(H, an, B.th, B.sh, 1);
+    kn[1] = Math.max(kn[1], 0.04 * B.length);
+    return [kn, an, toe.slice()];
+  }
+
+  // ---------- a jump ----------
+  // d: distance of this jump (body px), H: apex height above the chord (body px)
+  function plan(B, kind, d, H) {
+    const K = KIND[kind], L = B.length;
+    const Hc = [B.hip[0], B.hip[1] - K.crouch * L];
+    const a = K.ang * D2R, ca = Math.cos(a), sa = Math.sin(a);
+    const Lt = 0.985 * (B.th + B.sh + B.ft), vx = Hc[0] - B.toe[0], vy = Hc[1] - B.toe[1];
+    const bq = 2 * (vx * ca + vy * sa), cq = vx * vx + vy * vy - Lt * Lt;
+    const Sf = (-bq + Math.sqrt(Math.max(0, bq * bq - 4 * cq))) / 2;   // stroke to full extension
+    const S = Math.max(0, Math.min(Sf, K.cap * d)), P1 = [Hc[0] + S * ca, Hc[1] + S * sa];
+    // touchdown: hands reach the spot where they will rest when sitting again
+    const psiT = kind === 'leap' ? -22 : -12, q2 = d + B.hip[0] - (kind === 'leap' ? 0.24 : 0.1) * L;
+    const so = rot(SHOULDER, psiT).map(v => v * L), W = [d + B.wrist[0], B.wrist[1]], R = 0.95 * (B.ua + B.fa);
+    const dq = W[0] - (q2 + so[0]);
+    const P2 = [q2, W[1] + Math.sqrt(Math.max(R * R - dq * dq, 0.09 * R * R)) - so[1]];
+    const ext = Sf > 0 ? S / Sf : 1, leap = kind === 'leap';
+    return { K, kind, d, Hc, S, ext, open: leap ? 1 : 0.3 + 0.7 * ext, fold: leap ? 0.18 : 0.22 + 0.45 * (1 - ext), foldAt: leap ? 0.72 : 0.6 - 0.3 * (1 - ext), P1, P2, psiT, W, Hap: Math.max(H, 0.2 * L, P2[1] - P1[1] + 0.15 * L), psiP: 0.8 * K.ang };
+  }
+  // hip [q, h], pitch, squash and the phase at time tau of the jump
+  function hipAt(B, J, tau) {
+    const K = J.K, L = B.length;
+    if (tau < K.ta) { const c = smooth(tau / K.ta); return { ph: 'a', v: tau / K.ta, H: [lerp(B.hip[0], J.Hc[0], c), lerp(B.hip[1], J.Hc[1], c)], psi: B.psi - 3 * c, sq: 0.14 * c }; }
+    tau -= K.ta;
+    if (tau < K.tp) {
+      const v = tau / K.tp;
+      return { ph: 'p', v, H: pushHip(B, J, v), psi: lerp(B.psi - 3, J.psiP, smooth(v)), sq: lerp(0.14, -0.1, smooth(v)) };
+    }
+    tau -= K.tp;
+    if (tau < K.tf) {
+      const w = tau / K.tf, dq = J.P2[0] - J.P1[0], dh = (J.P2[1] - J.P1[1]) + 4 * J.Hap * (1 - 2 * w);
+      const tan = clamp((J.kind === 'leap' ? 0.75 : 0.45) * Math.atan2(dh, Math.max(1e-3, dq)) / D2R, -30, 42);
+      let psi = lerp(J.psiP, tan, smooth(w / 0.2));
+      psi = lerp(psi, J.psiT, smooth((w - 0.7) / 0.3));
+      return { ph: 'f', v: w, H: [lerp(J.P1[0], J.P2[0], w), lerp(J.P1[1], J.P2[1], w) + 4 * J.Hap * w * (1 - w)], psi, sq: -0.1 * (1 - smooth(w / 0.5)) };
+    }
+    tau -= K.tf;
+    const v = clamp(tau / K.tl, 0, 1), c = smooth(v), dip = bell(Math.min(1, v / 0.75)), cs = 1 - Math.pow(1 - v, 2.2);   // the body slides on over the planted hands
+    return { ph: 'l', v, H: [lerp(J.P2[0], J.d + B.hip[0], cs), lerp(J.P2[1], B.hip[1], c) - 0.05 * L * dip], psi: lerp(J.psiT, B.psi, smooth((v - 0.12) / 0.88)), sq: 0.24 * dip };
+  }
+
+  function make(spec) {
+    const B = bodyOf(spec), L = B.length;
+    const C = Object.assign({ skin: '#7fb04a', skinDark: '#5b8834', spot: '#3d6a2a', belly: '#efe7c6', bellyDark: '#cfc29a',
+      eye: '#e3b23c', pupil: '#1b1714', mask: '#4a5a2a', tongue: '#e9737f', mouth: '#7b2f35' }, spec.palette || {});
+    const spots = spec.spots || [[0.08, 0.14, 0.05], [0.28, 0.19, 0.045], [0.18, 0.06, 0.035], [0.42, 0.15, 0.03]];
+    const FAR = [0.05 * L, 0.025 * L];   // far limbs drawn this much forward and up, one shade darker
+
+    // ---------- limbs ----------
+    function hindPlanted(H, psi, heel, toe) {
+      const [kn, an] = ik(H, heel, B.th, B.sh, 1);
+      return [kn, an, toe.slice()];
+    }
+    const hindFK = (H, angs) => fk(H, angs, [B.th, B.sh, B.ft]);
+    const angsOf = (R, j) => [angOf(R, j[0]), angOf(j[0], j[1]), angOf(j[1], j[2])];
+    function frontPlanted(H, psi, wrist, tip) {
+      const S = shoulderOf(B, H, psi), [el, wr] = ik(S, wrist, B.ua, B.fa, dirv(psi + 180));
+      return [el, wr, add(wr, sub(tip, wrist))];
+    }
+    const frontFK = (H, psi, angs) => fk(shoulderOf(B, H, psi), angs, [B.ua, B.fa, B.hd]);
+    const blendAngs = (a, b, u) => a.map((v, i) => angLerp(v, b[i], u));
+    const rel = (arr, psi) => arr.map(v => v + psi);
+    const TUCK = [-150, -35, -15], TRAIL = [192, 192, 186];
+
+    function jumpPose(J, tau, p) {
+      const K = J.K, hp = hipAt(B, J, tau), H = hp.H, psi = hp.psi;
+      p.H = H; p.psi = psi; p.sq = hp.sq;
+      let hind, front;
+      if (hp.ph === 'a') { hind = hindPlanted(H, psi, B.heel, B.toe); front = frontPlanted(H, psi, B.wrist, B.handTip); }
+      else if (hp.ph === 'p') {
+        hind = hindPush(B, H);
+        const fp = frontPlanted(H, psi, B.wrist, B.handTip), S = shoulderOf(B, H, psi);
+        front = fk(S, blendAngs(angsOf(S, fp), rel(TUCK, psi), smooth(hp.v * 1.3)), [B.ua, B.fa, B.hd]);
+      } else {
+        const push = angsOf(J.P1, hindPush(B, J.P1));
+        if (hp.ph === 'f') {
+          const w = hp.v;
+          // a full leap trails the legs straight; a short hop only half-opens them and folds sooner
+          let a = blendAngs(push, rel(TRAIL, psi), smooth(w / 0.28) * J.open);
+          a = blendAngs(a, rel(B.hindRel, psi), J.fold * smooth((w - J.foldAt) / (1 - J.foldAt)));
+          hind = hindFK(H, a);
+          for (const j of hind) j[1] = Math.max(j[1], 0.012 * L);
+          const S = shoulderOf(B, H, psi), [el, wr] = ik(S, J.W, B.ua, B.fa, dirv(psi + 180));
+          const reach = [angOf(S, el), angOf(el, wr), psi - 5];
+          front = fk(S, blendAngs(rel(TUCK, psi), reach, smooth((w - 0.4) / 0.42)), [B.ua, B.fa, B.hd]);
+        } else {
+          const v = hp.v, f0 = hipAt(B, J, K.ta + K.tp + K.tf - 1e-6);
+          let a0 = blendAngs(push, rel(TRAIL, f0.psi), J.open);
+          a0 = blendAngs(a0, rel(B.hindRel, f0.psi), J.fold);
+          hind = hindFK(H, blendAngs(a0, rel(B.hindRel, psi), smooth(v / 0.85)));
+          for (const j of hind) j[1] = Math.max(j[1], 0.012 * L);
+          front = frontPlanted(H, psi, J.W, [J.W[0] + B.hd, B.handTip[1]]);
+        }
+      }
+      p.hind = hind; p.front = front;
+      return p;
+    }
+
+    function crawlPose(m, k, f, sl, oq, p) {
+      const H = [B.hip[0] + oq + 0.0, B.hip[1] - 0.03 * L + 0.008 * L * Math.sin(TAU * 2 * f)], psi = B.psi - 6 + 2 * Math.sin(TAU * f);
+      const sw = (lo) => { const u = smooth((f - lo) / 0.5); return [u * sl, 0.07 * L * bell((f - lo) / 0.5)]; };
+      const A = sw(0), Bb = sw(0.5);
+      const hindAt = o => hindPlanted(H, psi, [B.heel[0] + o[0], B.heel[1] + o[1]], [B.toe[0] + o[0], B.toe[1] + o[1] * 0.6]);
+      const frontAt = o => frontPlanted(H, psi, [B.wrist[0] + o[0], B.wrist[1] + o[1]], [B.handTip[0] + o[0], B.handTip[1] + o[1]]);
+      p.H = H; p.psi = psi; p.hind = hindAt(Bb); p.front = frontAt(A); p.hindFar = hindAt(A); p.frontFar = frontAt(Bb);
+      return p;
+    }
+
+    function blinkAt(t) { const k = Math.floor(t / 2.7), bt = k * 2.7 + 0.5 + hash(k + 3) * 1.6; return clamp(1 - Math.abs(t - bt) / 0.07, 0, 1); }
+    function findMove(ctx, t, since) {
+      const ms = ctx.moves || [], t0 = t - since;
+      let m = ms.find(o => Math.abs(o.t0 - t0) < 1e-6);
+      if (!m) for (const o of ms) if (o.t0 <= t + 1e-9) m = o;
+      return m;
+    }
+
+    function pose(state, since, t, ctx) {
+      ctx = ctx || {};
+      const sc = ctx.scale || 1, args = ctx.args || {};
+      const p = { H: B.hip.slice(), psi: B.psi + 0.6 * Math.sin(t * 1.3), sq: 0, hind: null, front: null, sac: 0.06 + 0.05 * Math.sin(t * TAU * 2.3), blink: blinkAt(t),
+        eye: [0, 0], jaw: 0, tg: [0, 0, 0], breath: 0.012 * Math.sin(t * 1.9) };
+      const sd = states[state] || {};
+      if (sd.travel) {
+        const m = findMove(ctx, t, since);
+        if (m && Math.abs(m.to[0] - m.from[0]) > 1e-6) {
+          const dW = Math.abs(m.to[0] - m.from[0]), dir = Math.sign(m.to[0] - m.from[0]), n = Math.max(1, m.n || 1), T = m.step || 1;
+          const tt = clamp(t - m.t0, 0, n * T), k = Math.min(n - 1, Math.floor(tt / T)), tau = tt - k * T;
+          const d = dW / n / sc, oq = ((ctx.x === undefined ? m.from[0] : ctx.x) - m.from[0]) * dir / sc - k * d;
+          if (state === 'crawl') crawlPose(m, k, tau / T, d, oq, p);
+          else {
+            const J = plan(B, state, d, state === 'hop' ? (+args.height > 0 ? +args.height / sc : 0.5 * L) : clamp(0.28 * d, 0.6 * L, 2.6 * L));
+            jumpPose(J, Math.min(tau, J.K.T), p);
+            p.sac = 0;
+          }
+          // local x: subtract where the stage has put the origin (planted feet stay put whatever the ease did)
+          const sh = j => j && (j[0] -= oq);
+          sh(p.H); for (const a of [p.hind, p.front, p.hindFar, p.frontFar]) if (a) a.forEach(sh);
+        }
+      }
+      if (!p.hind) { p.hind = hindPlanted(p.H, p.psi, B.heel, B.toe); p.front = frontPlanted(p.H, p.psi, B.wrist, B.handTip); }
+      if (state === 'croak') {
+        const per = 0.62, n = Math.max(1, Math.round(+args.times || 2)), i = Math.floor(since / per);
+        if (i < n) {
+          const u = since - i * per, s = smooth(u / 0.2) * (1 - smooth((u - 0.4) / 0.18));
+          p.sac = Math.max(p.sac, s * (1 + 0.04 * Math.sin(u * 70))); p.psi += 4 * s; p.breath -= 0.03 * s;
+        }
+      }
+      if (state === 'tongue' || state === 'look') {
+        let w = null;
+        if (args.at !== undefined && args.at !== '' && args.at !== 'front' && ctx.place) w = ctx.place(args.at);
+        const f = ctx.facing || 1, mo = add(p.H, rot(MOUTH, p.psi), L);
+        let tx = mo[0] + L, th = mo[1];
+        if (w) { tx = (w[0] - ctx.x) * f / sc; th = (ctx.y - w[1]) / sc; }
+        const dx = tx - mo[0], dh = th - mo[1], dd = Math.hypot(dx, dh) || 1;
+        if (state === 'look') {
+          const k = smooth(since / 0.3);
+          p.eye = [r2(clamp(dx / dd, -1, 1) * k), r2(clamp(dh / dd, -1, 1) * k)];
+          if (dx > 0) p.psi += k * clamp(Math.atan2(dh, dx) / D2R * 0.3, -6, 9);
+        } else {
+          const ext = since < 0.05 ? 0 : since < 0.13 ? smooth((since - 0.05) / 0.08) : since < 0.2 ? 1 : 1 - smooth((since - 0.2) / 0.16);
+          const lunge = bell(clamp(since / 0.45, 0, 1));
+          p.psi += lunge * clamp(Math.atan2(dh, Math.abs(dx)) / D2R * 0.25, -8, 8); p.H[0] += 0.04 * L * lunge;
+          p.jaw = bell(clamp((since - 0.02) / 0.38, 0, 1));
+          const len = Math.min(dd, 1.6 * L) * ext;
+          p.tg = [r1(mo[0] + dx / dd * len), r1(mo[1] + dh / dd * len), r2(ext)];
+          p.eye = [0.6, 0];
+          p.front = frontPlanted(p.H, p.psi, B.wrist, B.handTip);
+        }
+      }
+      if (sd.travel || state === 'tongue') p.blink = 0;
+      p.H = p.H.map(r1); p.hind = p.hind.map(j => j.map(r1)); p.front = p.front.map(j => j.map(r1));
+      p.hindFar = (p.hindFar || p.hind).map(j => j.map(r1)); p.frontFar = (p.frontFar || p.front).map(j => j.map(r1));
+      p.psi = r1(p.psi); p.sq = r2(p.sq); p.sac = r2(p.sac); p.breath = r2(p.breath); p.jaw = r2(p.jaw); p.blink = r2(p.blink);
+      return p;
+    }
+
+    // ---------- drawing ----------
+    const Y = q => [r1(q[0]), r1(-q[1])];           // h up -> SVG y down
+    const PS = q => { const v = Y(q); return v[0] + ' ' + v[1]; };
+    function blobD(pts) {
+      const n = pts.length, P = pts.map(Y);
+      let d = 'M' + P[0][0] + ' ' + P[0][1];
+      for (let i = 0; i < n; i++) {
+        const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+        d += `C${r1(p1[0] + (p2[0] - p0[0]) / 6)} ${r1(p1[1] + (p2[1] - p0[1]) / 6)} ${r1(p2[0] - (p3[0] - p1[0]) / 6)} ${r1(p2[1] - (p3[1] - p1[1]) / 6)} ${p2[0]} ${p2[1]}`;
+      }
+      return d + 'Z';
+    }
+    function bone(a, b, wa, wb, fill) {
+      const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1e-6, nx = -dy / l, ny = dx / l, ra = wa / 2, rb = wb / 2;
+      return `<path d="M${PS([a[0] + nx * ra, a[1] + ny * ra])}L${PS([b[0] + nx * rb, b[1] + ny * rb])}L${PS([b[0] - nx * rb, b[1] - ny * rb])}L${PS([a[0] - nx * ra, a[1] - ny * ra])}Z" fill="${fill}"/>` +
+        `<circle cx="${Y(a)[0]}" cy="${Y(a)[1]}" r="${r1(ra)}" fill="${fill}"/><circle cx="${Y(b)[0]}" cy="${Y(b)[1]}" r="${r1(rb)}" fill="${fill}"/>`;
+    }
+    const bar = (a, b, u, w, col) => { const c = add(a, sub(b, a), u), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * w / 2, ny = (b[0] - a[0]) / l * w / 2;
+      return `<path d="M${PS([c[0] + nx, c[1] + ny])}L${PS([c[0] - nx, c[1] - ny])}" stroke="${col}" stroke-width="${r1(0.045 * L)}" stroke-linecap="round"/>`; };
+    function digits(base, tip, n, spread, len, w, col, web) {
+      const a0 = angOf(base, tip);
+      let o = '';
+      const tips = [];
+      for (let i = 0; i < n; i++) { const a = a0 + spread * (i - (n - 1) / 2); tips.push(add(base, dirv(a), len)); }
+      if (web) o += `<path d="M${PS(base)}${tips.map(q => 'L' + PS(add(base, sub(q, base), 0.8))).join('')}Z" fill="${web}"/>`;
+      for (const q of tips) o += `<path d="M${PS(base)}L${PS(q)}" stroke="${col}" stroke-width="${r1(w)}" stroke-linecap="round"/><circle cx="${Y(q)[0]}" cy="${Y(q)[1]}" r="${r1(w * 0.75)}" fill="${col}"/>`;
+      return o;
+    }
+    function hindLeg(H, j, col, web, marks) {
+      const lw = B.legWidth, [kn, an, toe] = j, mid = add(an, sub(toe, an), 0.55);
+      let o = bone(an, mid, 0.075 * L * lw, 0.05 * L * lw, col) + digits(mid, toe, 3, 13, 0.45 * B.ft, 0.03 * L * lw, col, web);
+      o += bone(kn, an, 0.1 * L * lw, 0.06 * L * lw, col);
+      if (marks) o += bar(kn, an, 0.35, 0.09 * L * lw, C.spot) + bar(kn, an, 0.7, 0.07 * L * lw, C.spot);
+      o += bone(H, kn, 0.2 * L * lw, 0.1 * L * lw, col);
+      if (marks) o += bar(H, kn, 0.55, 0.15 * L * lw, C.spot) + bar(H, kn, 0.85, 0.1 * L * lw, C.spot);
+      return o;
+    }
+    function frontLeg(S, j, col) {
+      const lw = B.legWidth, [el, wr, tip] = j;
+      return bone(S, el, 0.08 * L * lw, 0.065 * L * lw, col) + bone(el, wr, 0.065 * L * lw, 0.05 * L * lw, col) + digits(wr, tip, 3, 26, B.hd, 0.028 * L * lw, col, null);
+    }
+
+    function render(p) {
+      const H = p.H, psi = p.psi, sq = p.sq || 0, ax = 1 + 0.5 * sq, ay = (1 - sq) * (1 + (p.breath || 0));
+      const bp = q => add(H, rot([q[0] * ax, q[1] * ay], psi), L);
+      const S = shoulderOf(B, H, psi);
+      const far = j => j.map(q => add(q, FAR));
+      let o = '';
+      // far limbs behind the body, in the shadow tone
+      o += hindLeg(add(H, FAR), far(p.hindFar), C.skinDark, C.skinDark, false) + frontLeg(add(S, FAR), far(p.frontFar), C.skinDark);
+      // tongue behind the lower jaw
+      const mo = bp(MOUTH);
+      if (p.jaw > 0.02) o += `<path d="M${PS(bp([0.5, -0.02]))}L${PS(mo)}L${PS(bp([0.84, -0.04 - 0.12 * p.jaw]))}L${PS(bp([0.5, -0.06]))}Z" fill="${C.mouth}"/>`;
+      if (p.tg && p.tg[2] > 0.02) {
+        const tip = [p.tg[0], p.tg[1]];
+        o += `<path d="M${PS(bp([0.62, -0.03]))}L${PS(tip)}" stroke="${C.tongue}" stroke-width="${r1(0.06 * L)}" stroke-linecap="round"/><circle cx="${Y(tip)[0]}" cy="${Y(tip)[1]}" r="${r1(0.06 * L)}" fill="${C.tongue}"/>`;
+      }
+      // body, belly, spots, mask, eardrum
+      o += `<path d="${blobD(OUT.map(bp))}" fill="${C.skin}"/>`;
+      o += `<path d="${blobD(BELLY.map(bp))}" fill="${C.belly}"/>`;
+      for (const s of spots) { const c = bp([s[0], s[1]]); o += `<ellipse cx="${Y(c)[0]}" cy="${Y(c)[1]}" rx="${r1(s[2] * L * ax * 1.25)}" ry="${r1(s[2] * L * ay)}" transform="rotate(${r1(-psi)} ${Y(c)[0]} ${Y(c)[1]})" fill="${C.spot}"/>`; }
+      o += `<path d="${blobD([[0.86, 0.04], [0.7, 0.14], [0.5, 0.12], [0.34, 0.08], [0.36, 0.03], [0.52, 0.06], [0.7, 0.05]].map(bp))}" fill="${C.mask}"/>`;
+      const ty = Y(bp([0.43, 0.09]));
+      o += `<circle cx="${ty[0]}" cy="${ty[1]}" r="${r1(0.055 * L)}" fill="${C.skinDark}"/>`;
+      // vocal sac under the chin
+      if (p.sac > 0.02) {
+        const c = Y(bp(THROAT)), rx = r1((0.05 + 0.14 * p.sac) * L), ry = r1((0.025 + 0.15 * p.sac) * L);
+        const cy = r1(c[1] + ry * 0.55);
+        o += `<ellipse cx="${c[0]}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${C.belly}"/>` +
+          `<path d="M${r1(c[0] - rx * 0.85)} ${r1(cy + ry * 0.3)}Q${c[0]} ${r1(cy + ry * 1.25)} ${r1(c[0] + rx * 0.85)} ${r1(cy + ry * 0.3)}Q${c[0]} ${r1(cy + ry * 0.85)} ${r1(c[0] - rx * 0.85)} ${r1(cy + ry * 0.3)}Z" fill="${C.bellyDark}"/>`;
+      }
+      // mouth line
+      o += `<path d="M${PS(mo)}Q${PS(bp([0.7, -0.05]))} ${PS(bp([0.5, -0.02]))}" stroke="${C.skinDark}" stroke-width="${r1(0.025 * L)}" fill="none" stroke-linecap="round"/>`;
+      // the eye: a bulge, a gold ball, a level pupil; a blink pulls the lid down
+      const e = Y(bp(EYE)), er = B.eye * L;
+      o += `<circle cx="${e[0]}" cy="${e[1]}" r="${r1(er * 1.22)}" fill="${C.skin}"/>`;
+      o += `<circle cx="${e[0]}" cy="${e[1]}" r="${r1(er)}" fill="${C.eye}"/>`;
+      const ex = (p.eye || [0, 0])[0], ey = (p.eye || [0, 0])[1];
+      o += `<ellipse cx="${r1(e[0] + 0.3 * er * ex)}" cy="${r1(e[1] - 0.25 * er * ey)}" rx="${r1(er * 0.62)}" ry="${r1(er * 0.36)}" transform="rotate(${r1(-psi * 0.6)} ${e[0]} ${e[1]})" fill="${C.pupil}"/>`;
+      o += `<circle cx="${r1(e[0] + 0.3 * er)}" cy="${r1(e[1] - 0.4 * er)}" r="${r1(er * 0.2)}" fill="#fff"/>`;
+      const bl = clamp(p.blink || 0, 0, 1);
+      if (bl > 0.05) { const lid = r1(e[1] - er * 1.1 + 2.2 * er * bl); o += `<path d="M${r1(e[0] - er * 1.15)} ${r1(e[1] - 0.2 * er)}A${r1(er * 1.15)} ${r1(er * 1.15)} 0 0 1 ${r1(e[0] + er * 1.15)} ${r1(e[1] - 0.2 * er)}Q${e[0]} ${lid} ${r1(e[0] - er * 1.15)} ${r1(e[1] - 0.2 * er)}Z" fill="${C.skinDark}"/>`; }
+      // near limbs over the body: thigh on the flank, arm in front
+      o += hindLeg(H, p.hind, C.skin, C.skinDark, true) + frontLeg(S, p.front, C.skin);
+      return o;
+    }
+
+    const states = {
+      sit: { loop: true, doc: 'sit: breathing, the throat pulsing, a blink now and then' },
+      hop: { travel: 'ground', step: KIND.hop.T, stepLength: r1(1.3 * L), blend: 0.06, args: { height: 0 }, then: 'sit', doc: 'small hops to= (height= px of each hop)' },
+      leap: { travel: 'ground', step: KIND.leap.T, stepLength: 1e6, blend: 0.06, then: 'sit', doc: 'one long leap to=: crouch, full extension, arc, front feet first, squash' },
+      crawl: { travel: 'ground', step: CRAWL, stepLength: r1(0.22 * L), blend: 0.15, then: 'sit', doc: 'a slow crawl to=, diagonal limbs together' },
+      croak: { dur: a => r2(0.62 * Math.max(1, Math.round(+a.times || 2)) + 0.25), args: { times: 2 }, then: 'sit', blend: 0.12, doc: 'croak times= times: the throat sac swells' },
+      tongue: { dur: 0.6, args: { at: '' }, then: 'sit', blend: 0.08, doc: 'shoot the tongue at= a name or x and pull it back' },
+      look: { loop: true, blend: 0.3, args: { at: 'front' }, doc: 'eyes (and a little pitch) toward at=' },
+    };
+    // x along a jump follows the hip (still in the crouch, fast in the push, steady in the air, settling on landing)
+    function ease(u, m) {
+      u = clamp(u, 0, 1);
+      const kind = Math.abs(m.step - KIND.leap.T) < 1e-6 ? 'leap' : Math.abs(m.step - KIND.hop.T) < 1e-6 ? 'hop' : null;
+      const n = Math.max(1, m.n || 1);
+      if (!kind) return u;
+      const dW = Math.abs(m.to[0] - m.from[0]), d = dW / n;
+      if (d < 1e-6) return u;
+      const k = Math.min(n - 1, Math.floor(u * n)), tau = (u * n - k) * KIND[kind].T;
+      const J = plan(B, kind, d, 0), q = hipAt(B, J, tau).H[0] - B.hip[0];
+      return clamp((k + clamp(q / d, 0, 1)) / n, 0, 1);
+    }
+    return { name: spec.name || 'frog', height: B.height, initial: 'sit', blend: 0.2, body: B, palette: C,
+      states, pose, render, ease, draw: (t, st, since) => render(pose(st, since, t, {})) };
+  }
+
+  const CharHopper = { make, bodyOf, plan, hipAt, KIND };
+  g.CharHopper = CharHopper;
+  if (typeof module !== 'undefined' && module.exports) module.exports = CharHopper;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+}).call(G);
+
+// ---- src/primate.js ----
+(function (module, exports, require) {
+// src/primate.js - CharPrimate: a side-view monkey rig (long arms, short legs, a long tail on springs).
+// CharPrimate.make({ name, body, palette, head }) -> a puppet (contract of extras/puppets/bird.js).
+//
+// Rig (facing +x, origin on the ground, px, y down):
+//   torso   hip H and shoulder S (free points); on all fours S is higher than H (long arms)
+//   arms    shoulder, upper arm, forearm (elbow behind), hand from the wrist at an angle
+//   legs    hip, thigh, shin (knee forward), a long flat foot from the ankle
+//   tail    segs segments, angles relative to the one before; the root carry is a damped spring
+//   f       [near hand, far hand, near foot, far foot] = [wrist/ankle x, y, hand/foot angle deg]
+// On all fours it runs its own footfall simulation (the one in src/quad.js with primate gaits): a
+// diagonal-sequence walk (LH, RF, RH, LF, as monkeys walk) and a bounding lope. Planted hands and feet
+// never slide. On two legs (walk legs=2) the steps follow the distance walked. Springs are integrated
+// over a fixed window, so any seek order gives the same frame. Docs: docs/ANIMALS-MORE.md.
+(function (g) {
+  'use strict';
+  const D2R = Math.PI / 180, TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const smooth = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const bell = u => (u <= 0 || u >= 1) ? 0 : Math.sin(Math.PI * u);
+  const frac = x => x - Math.floor(x);
+  const wrap = x => x - Math.round(x);
+  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const r1 = v => Math.round(v * 10) / 10;
+  const win = (x, a, b, c, d) => smooth((x - a) / (b - a)) * (1 - smooth((x - c) / (d - c)));
+  const dirv = deg => [Math.cos(deg * D2R), -Math.sin(deg * D2R)];
+  const P2 = p => r1(p[0]) + ' ' + r1(p[1]);
+  const add = (a, b, k) => [a[0] + b[0] * (k === undefined ? 1 : k), a[1] + b[1] * (k === undefined ? 1 : k)];
+
+  // ---------- gaits: off = touchdown phase of [near hand, far hand, near foot, far foot] ----------
+  // diagonal-sequence walk: far foot 0, near hand .25, near foot .5, far hand .75 (LH RF RH LF)
+  const GAITS = {
+    walk: { off: [0.25, 0.75, 0.5, 0], duty: 0.62, f: 1.0, lift: [0.22, 0.22, 0.2, 0.2], bounce: 0, flex: 0 },
+    lope: { off: [0.5, 0.62, 0.08, 0], duty: 0.3, f: 2.4, lift: [0.4, 0.4, 0.32, 0.32], bounce: 0.09, flex: 0.35 },
+  };
+  function gaitAt(B, vr) {
+    const w = smooth((vr - B.runAt + 0.8) / 1.6), a = GAITS.walk, b = GAITS.lope;
+    return { off: a.off.map((x, i) => frac(x + wrap(b.off[i] - x) * w)), duty: lerp(a.duty, b.duty, w), f: lerp(a.f + 0.15 * vr, b.f + 0.03 * vr, w),
+      lift: a.lift.map((x, i) => lerp(x, b.lift[i], w)), bounce: lerp(a.bounce, b.bounce, w), flex: lerp(a.flex, b.flex, w), w };
+  }
+  function chainAt(moves, t) {
+    let m = null;
+    for (const mm of moves || []) if (mm.t0 <= t && mm.t1 > mm.t0) m = mm;
+    if (!m) return null;
+    let c0 = m;
+    for (let k = 0; k < 50; k++) { const pr = moves.find(o => o !== c0 && o.t1 > o.t0 && Math.abs(o.t1 - c0.t0) < 1e-6); if (!pr) break; c0 = pr; }
+    return { first: c0, last: m };
+  }
+  // footfall simulation from the start of the move chain (1/60 s steps): contact points in local px
+  function locomote(B, ctx, t) {
+    const L = B.L, N = B.neutral;
+    const out = { feet: N.map(x => [x, 0]), stance: [1, 1, 1, 1], phase: 0, vr: 0, v: 0, w: 0, bob: 0, g: gaitAt(B, 0) };
+    const ch = ctx && ctx.path ? chainAt(ctx.moves, t) : null;
+    if (!ch) return out;
+    const ts = ch.first.t0, F = Math.sign(ch.first.to[0] - ch.first.from[0]) || 1, x0 = ctx.path(ts).x;
+    const D = tt => (ctx.path(tt).x - x0) * F;
+    const legs = N.map(nx => ({ st: 1, D: nx, lift: nx, cur: nx, y: 0, s: 0, p: null }));
+    let Phi = 0, dPrev = 0, tt = ts, v = 0, G = gaitAt(B, 0), f = 0;
+    while (tt < t - 1e-9) {
+      const h = Math.min(1 / 60, t - tt); tt += h;
+      const d = D(tt); v = (d - dPrev) / h; dPrev = d;
+      const vr = Math.abs(v) / L;
+      G = gaitAt(B, vr);
+      f = G.f * B.fk * clamp(vr / 1.2, 0, 1);
+      if (vr < 1.2) {
+        let far = 0;
+        for (let i = 0; i < 4; i++) far = Math.max(far, Math.abs((legs[i].st ? legs[i].D : legs[i].cur) - d - N[i]));
+        if (far > 0.12 * L || legs.some(l => !l.st)) f = Math.max(f, 1.6 * B.fk);
+      }
+      Phi += f * h;
+      for (let i = 0; i < 4; i++) {
+        const lg = legs[i], p = frac(Phi - G.off[i]), pp = lg.p === null ? p : lg.p;
+        if (lg.p === null) lg.armed = p < G.duty;
+        const wrapped = pp - p > 0.5;
+        if (wrapped) { if (!lg.st) { lg.st = 1; lg.D = lg.cur; lg.y = 0; } lg.armed = true; }
+        else if (!lg.st && p < G.duty && pp >= G.duty) { lg.st = 1; lg.D = lg.cur; lg.y = 0; lg.armed = true; }
+        if (lg.st && lg.armed && p >= G.duty && !wrapped) { lg.st = 0; lg.armed = false; lg.lift = lg.D; }
+        if (!lg.st) {
+          const s = clamp((p - G.duty) / (1 - G.duty), 0, 1), fe = Math.max(f, 0.3);
+          const reach = clamp(0.5 * v * G.duty / fe, -0.9 * L, 0.9 * L);
+          const tgt = d + v * (1 - s) * (1 - G.duty) / fe + N[i] + reach;
+          lg.cur = lerp(lg.lift, tgt, 0.5 - 0.5 * Math.cos(Math.PI * s));
+          lg.y = -G.lift[i] * L * (0.5 + 0.5 * clamp(vr / 3, 0, 1)) * Math.pow(bell(s), 0.8); lg.s = s;
+        }
+        lg.p = p;
+      }
+    }
+    const d = dPrev, vr = Math.abs(v) / L;
+    out.phase = Phi; out.v = v; out.vr = vr; out.w = G.w; out.g = G;
+    let air = 1;
+    for (let i = 0; i < 4; i++) { const lg = legs[i]; out.stance[i] = lg.st; out.feet[i] = [(lg.st ? lg.D : lg.cur) - d, lg.st ? 0 : lg.y, lg.s]; if (lg.st) air = 0; }
+    out.bob = (air ? 1 : 0.2) * G.bounce * L * clamp(vr / 3, 0, 1);
+    return out;
+  }
+  function twoBone(A, C, l1, l2, bend) {
+    const dx = C[0] - A[0], dy = C[1] - A[1], dd = Math.hypot(dx, dy) || 1e-6, d = clamp(dd, Math.abs(l1 - l2) + 1e-3, l1 + l2 - 1e-3);
+    const al = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)) * bend, ux = dx / dd, uy = dy / dd;
+    const M = [A[0] + (ux * Math.cos(al) - uy * Math.sin(al)) * l1, A[1] + (ux * Math.sin(al) + uy * Math.cos(al)) * l1];
+    const ex = C[0] - M[0], ey = C[1] - M[1], el = Math.hypot(ex, ey) || 1;
+    return [M, [M[0] + ex / el * l2, M[1] + ey / el * l2]];
+  }
+  function spring(drv, t, hz, zeta, span) {
+    const w = TAU * hz, dt = 1 / 120, n = Math.round(span / dt), t0 = t - n * dt;
+    let x = drv(t0), v = 0;
+    for (let k = 1; k <= n; k++) { v += (w * w * (drv(t0 + k * dt) - x) - 2 * zeta * w * v) * dt; x += v * dt; }
+    return x;
+  }
+  const blobD = pts => {
+    const n = pts.length; let d = 'M' + P2(pts[0]);
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += 'C' + P2([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]) + ' ' + P2([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]) + ' ' + P2(p2);
+    }
+    return d + 'Z';
+  };
+  const blob = (pts, fill) => `<path d="${blobD(pts)}" fill="${fill}"/>`;
+  function limb(a, b, wa, wb, fill) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1e-6, nx = -dy / l, ny = dx / l, ra = wa / 2, rb = wb / 2;
+    return `<path d="M${P2([a[0] + nx * ra, a[1] + ny * ra])}L${P2([b[0] + nx * rb, b[1] + ny * rb])}A${r1(rb)} ${r1(rb)} 0 0 0 ${P2([b[0] - nx * rb, b[1] - ny * rb])}L${P2([a[0] - nx * ra, a[1] - ny * ra])}A${r1(ra)} ${r1(ra)} 0 0 0 ${P2([a[0] + nx * ra, a[1] + ny * ra])}Z" fill="${fill}"/>`;
+  }
+  const ell = (c, rx, ry, rot, fill) => `<ellipse cx="${r1(c[0])}" cy="${r1(c[1])}" rx="${r1(rx)}" ry="${r1(ry)}" transform="rotate(${r1(rot)} ${r1(c[0])} ${r1(c[1])})" fill="${fill}"/>`;
+
+  // ---------- the monkey ----------
+  const BODY = { torso: 54, chest: 30, arm: [31, 31, 13], leg: [24, 24, 17], head: 30, neck: 6, tail: 115, segs: 9,
+    walk: 95, run: 300, runAt: 4.2, leap: 330, swing: 260 };
+
+  function make(spec) {
+    const b = Object.assign({}, BODY, spec.body || {});
+    const c = b.chest, A = b.arm, Lg = b.leg, NT = b.segs;
+    const C = Object.assign({ fur: '#7b5234', furDark: '#5d3c25', cap: '#3d2b20', face: '#ecc9a2', faceDark: '#cfa77d', skin: '#5b4537', skinDark: '#45342a',
+      eye: '#1d1410', mouth: '#5a2a24', fruit: '#e0a32e', fruitDark: '#b97f1c', leaf: '#5f8f3a', vine: '#6b5a2e' }, spec.palette || {});
+    // all fours: wrists under the shoulders on nearly straight arms, knees bent, the back slopes up to the shoulders
+    const SH = 0.96 * (A[0] + A[1]) + 0.8 * A[2], HH = 0.8 * (Lg[0] + Lg[1]) + 0.3 * Lg[2];
+    const run = Math.sqrt(Math.max(1, b.torso * b.torso - (SH - HH) * (SH - HH)));
+    const FOUR = { hx: -run / 2, hy: -HH, sx: run / 2, sy: -SH };
+    const B = { L: (A[0] + A[1] + Lg[0] + Lg[1]) / 2, neutral: [run / 2 + 4, run / 2 - 2, -run / 2 + 12, -run / 2 + 18], fk: 1.25, runAt: b.runAt };
+    const blink = t => { const k = Math.floor(t / 2.6), bt = k * 2.6 + 0.4 + hash(k + (spec.seed || 9)) * 1.6; return clamp(1 - Math.abs(t - bt) / 0.07, 0, 1); };
+    const states = {
+      rest: { loop: true, doc: 'rest on all fours: looks about, tail swaying' },
+      walk: { travel: 'ground', speed: b.walk, ramp: 0.4, then: 'rest', args: { legs: 4 }, doc: 'walk to= on all fours (diagonal-sequence walk); legs=2 walks upright' },
+      run: { travel: 'ground', speed: b.run, ramp: 0.5, then: 'rest', doc: 'run to= (a bounding lope, back flexing)' },
+      sit: { loop: true, blend: 0.5, doc: 'sit upright on the haunches, hands on the ground' },
+      stand: { loop: true, blend: 0.5, doc: 'stand upright on bent legs, long arms hanging, tail up for balance' },
+      scratch: { dur: 1.8, then: 'sit', blend: 0.3, args: { where: 'head' }, doc: 'scratch where=head|side with the near hand (sitting)' },
+      pickup: { dur: 3.0, then: 'sit', blend: 0.3, doc: 'reach down, pick up a fruit, bring it to the face and look at it; keeps holding it' },
+      hoot: { dur: a => r1(0.42 * (+a.times || 3) + 0.5), then: 'sit', blend: 0.2, args: { times: 3 }, doc: 'hoot times= times with pursed lips, head up' },
+      leap: { travel: 'air', speed: b.leap, ramp: 0.45, then: 'rest', doc: 'leap to=: crouch, stretch out in the air, land hands first' },
+      swing: { travel: 'ground', speed: b.swing, ramp: 0.6, then: 'rest', doc: 'swing to=: jump up, swing by one arm from a vine overhead, drop and land' },
+    };
+    // the posture a state leaves the monkey in: 4 all fours, 1 sitting, 2 upright
+    const postureOf = (st, args) => st === 'sit' || st === 'scratch' || st === 'pickup' ? 1 : st === 'stand' || (st === 'walk' && +(args || {}).legs === 2) ? 2 : 4;
+    const changeAt = (ctx, t) => { let c0 = null, prev = null; for (const ch of ctx.changes || []) if (ch.t <= t) { prev = c0; c0 = ch; } return { cur: c0, prev }; };
+    const held = (ctx, t) => (ctx.changes || []).some(ch => ch.state === 'pickup' && t - ch.t > 0.95);
+
+    const SIT = (() => {
+      const hx = -8, hy = -9, lean = 12, sx = hx + b.torso * Math.sin(lean * D2R), sy = hy - b.torso * Math.cos(lean * D2R);
+      return { hx, hy, sx, sy, f: [[sx + 16, -9, -80], [sx + 10, -9, -80], [hx + 30, -5, 0], [hx + 34, -5, 0]] };
+    })();
+    const STAND = (() => {
+      const hx = 0, hy = -(0.86 * (Lg[0] + Lg[1]) + 0.3 * Lg[2]), lean = 30, sx = hx + b.torso * Math.sin(lean * D2R), sy = hy - b.torso * Math.cos(lean * D2R);
+      return { hx, hy, sx, sy, f: [[sx + 8, sy + 0.9 * (A[0] + A[1]), -70], [sx + 3, sy + 0.9 * (A[0] + A[1]), -70], [hx + 7, -0.3 * Lg[2], 0], [hx - 5, -0.3 * Lg[2], 0]] };
+    })();
+    function base(t, posture) {
+      const P = posture === 1 ? SIT : posture === 2 ? STAND : FOUR, br = Math.sin(t * 2.2);
+      const p = { hx: P.hx, hy: P.hy, sx: P.sx, sy: P.sy - 0.6 * br, head: posture === 4 ? 4 : 0, neck: 0, jaw: 0, purse: 0, blink: 0, squint: 0,
+        tail: [0, 0, 0, 0, 0, 0, 0, 0, 0].slice(0, NT), carry: 0, rot: 0, ox: 0, oy: 0, vine: 0, vx: 0, vy: 0, fruit: 0, fx: 0, fy: 0, hold: 0,
+        f: P.f ? P.f.map(q => q.slice()) : null };
+      if (!p.f) p.f = B.neutral.map((x, i) => i < 2 ? [x - 0.04 * A[2], -0.8 * A[2], -90] : [x - 0.3 * Lg[2], -0.3 * Lg[2], 0]);
+      return p;
+    }
+    // look about: quick monkey head turns (snaps, then holds)
+    function glance(p, t, k) {
+      const n = Math.floor(t / 0.9), e = t - n * 0.9, a0 = (hash(n + 3) - 0.5) * 36, a1 = (hash(n + 4) - 0.5) * 36;
+      p.head += k * lerp(a0, a1, smooth(e / 0.15));
+    }
+    const tailBase = posture => posture === 1 ? [-38, -12, -10, -6, 0, 6, 12, 18, 24] : posture === 2 ? [42, 22, 16, 10, 4, -4, -14, -24, -34] : [28, 22, 16, 8, 0, -10, -20, -30, -38];
+
+    function pose(state, since, t, ctx) {
+      ctx = ctx || {};
+      const args = ctx.args || {}, sd = states[state] || {};
+      const dur = +args.for || (typeof sd.dur === 'function' ? sd.dur(args) : sd.dur) || 1e9;
+      let posture = postureOf(state, args);
+      if (state === 'hoot') { const pr = changeAt(ctx, t - since - 1e-6).cur; posture = pr ? postureOf(pr.state, pr.args) : 4; if (posture === 4) posture = 1; }
+      const p = base(t, posture);
+      let near = null;   // override of the near arm's wrist target [x, y, handAngle]
+      if (state === 'walk' || state === 'run') {
+        if (posture === 2) biped(p, t, ctx);
+        else {
+          const lo = locomote(B, ctx, t), w = lo.w;
+          p.f = lo.feet.map((f, i) => i < 2 ? [f[0] - 0.04 * A[2], f[1] - 0.8 * A[2], -90 - 70 * bell(f[2])] : [f[0] - 0.3 * Lg[2], f[1] - 0.3 * Lg[2], -45 * bell(f[2])]);
+          const fc = Math.cos(TAU * (lo.phase - 0.1)), k = clamp(lo.vr / 3, 0, 1);
+          // lope: the back gathers (hind end comes under) and extends; the body bounds
+          p.hx += 0.22 * b.torso * w * fc * k; p.hy -= lo.bob + 3 * w * Math.max(0, fc); p.sy -= lo.bob;
+          p.sy += 0.6 * Math.sin(TAU * 2 * lo.phase) * (1 - w);
+          p.head -= 6 * w + 4 * w * Math.sin(TAU * lo.phase);
+          p.carry = 10 * w;
+        }
+      } else if (state === 'rest') glance(p, t, 1);
+      else if (state === 'sit') { glance(p, t, 0.8); }
+      else if (state === 'stand') { glance(p, t, 0.6); p.hx += 1.5 * Math.sin(t * 1.7); p.sx += 2 * Math.sin(t * 1.7 - 0.4); }
+      else if (state === 'scratch') {
+        const k = win(since, 0, 0.3, dur - 0.3, dur), sc = Math.sin(TAU * 6 * since);
+        if (args.where === 'side') near = [lerp(p.hx, p.sx, 0.5) + 6 + 3 * sc, lerp(p.hy, p.sy, 0.5) + 2 * sc, -150];
+        else { near = [p.sx - 12 + 3 * sc, p.sy - 34 - 2 * sc, -20]; p.head -= 14 * k; }
+        p.squint = 0.8 * k; p.head += 8 * k; p.neck += 4 * k * sc;
+        near.push(k);
+      } else if (state === 'pickup') {
+        const down = win(since, 0, 0.5, 0.75, 1.15), up = smooth((since - 0.85) / 0.4) * (1 - smooth((since - dur + 0.35) / 0.35));
+        const G = [p.sx + 34, -4], face = [p.sx + 26, p.sy - 14];
+        const w = [lerp(G[0], face[0], up), lerp(G[1], face[1], up)];
+        near = [w[0] + 1.5 * Math.sin(TAU * 1.3 * since) * up, w[1] + 2 * Math.sin(TAU * 0.9 * since) * up, lerp(-60, 20, up), Math.max(down, up)];
+        p.sx += 8 * down; p.sy += 10 * down; p.head -= 35 * down;
+        p.head += -18 * up + 14 * up * Math.sin(TAU * 0.6 * (since - 1)) * smooth((since - 1.3) / 0.3);   // turns it over and peers at it
+        p.neck += 6 * up;
+        p.fruit = since < 0.15 ? since / 0.15 : 1; p.fx = G[0]; p.fy = G[1];
+        p.hold = since > 0.9 ? 1 : 0;
+      } else if (state === 'hoot') {
+        const n = Math.max(1, Math.round(+args.times || 3)); let h = 0;
+        for (let k = 0; k < n; k++) h = Math.max(h, win(since - 0.25 - 0.42 * k, 0, 0.08, 0.22, 0.36));
+        const on = win(since, 0, 0.25, dur - 0.25, dur);
+        p.purse = on; p.head += 22 * on + 8 * h; p.sy -= 4 * h; p.jaw = 0.4 * h;
+        p.carry = 15 * h;
+      } else if (state === 'leap') leap(p, t, since, ctx);
+      else if (state === 'swing') swing(p, t, since, ctx);
+      // held fruit: once picked up it stays in the near hand
+      if (state !== 'pickup' && held(ctx, t)) { p.hold = 1; p.fruit = 1; if (posture !== 4 && !near) near = [p.sx + 16, p.sy + 10, 40, 1]; }
+      if (near) { const k = near[3] === undefined ? 1 : near[3]; p.f[0] = [lerp(p.f[0][0], near[0], k), lerp(p.f[0][1], near[1], k), lerp(p.f[0][2], near[2], k)]; }
+      // tail: a spring on the root carry (posture changes overshoot), a wave down the chain
+      const tb = tailBase(posture);
+      const drv = tt => { const ch = changeAt(ctx, tt).cur; return ch ? tailBase(postureOf(ch.state, ch.args))[0] : tb[0]; };
+      const root = ctx.changes ? spring(drv, t, 1.3, 0.3, 1.2) : tb[0];
+      const amp = state === 'run' ? 10 : state === 'walk' ? 7 : 4;
+      for (let i = 0; i < NT; i++) p.tail[i] = (i ? tb[i] : root) + amp * Math.sin(TAU * 0.5 * t - 0.7 * i) * (0.4 + i / NT) - (i ? 0 : p.carry);
+      p.blink = blink(t);
+      return p;
+    }
+    // upright walk: distance-driven steps (feet never slide), bent knees, arms up for balance, a waddle
+    function biped(p, t, ctx) {
+      const m = (ctx.moves || []).filter(o => o.t0 <= t).pop();
+      if (!m || !ctx.path) return;
+      const dist = Math.abs(m.to[0] - m.from[0]), S0 = 0.85 * (Lg[0] + Lg[1]), n = Math.max(1, Math.round(dist / S0)), S = dist / n;
+      const d = Math.abs(ctx.path(t).x - m.from[0]), duty = 0.6;
+      for (const i of [2, 3]) {
+        const o = i === 2 ? 0 : 0.5, u = d / S + o, f = frac(u), nx = p.f[i][0];
+        let x, y = p.f[i][1];
+        if (f < duty) x = nx + S * (duty / 2 - f);
+        else { const s = (f - duty) / (1 - duty); x = nx + S * (-duty / 2 + duty * (0.5 - 0.5 * Math.cos(Math.PI * s))); y -= 0.3 * Lg[1] * bell(s); }
+        p.f[i] = [x, y, 0];
+      }
+      const ph = d / S;
+      p.hy -= 2 * Math.abs(Math.sin(Math.PI * ph)); p.sy -= 2 * Math.abs(Math.sin(Math.PI * ph));
+      p.head += 3 * Math.sin(TAU * ph);
+      p.f[0] = [p.sx + 18, p.sy - 18 + 4 * Math.sin(TAU * ph / 2), 60]; p.f[1] = [p.sx + 10, p.sy - 14 - 4 * Math.sin(TAU * ph / 2), 60];
+    }
+    // leap: the stage carries the body on an arc; crouch, stretch out, reach forward, land hands first
+    function leap(p, t, since, ctx) {
+      const m = (ctx.moves || []).filter(o => o.t0 <= t + 1e-9).pop();
+      const T = m ? m.t1 - m.t0 : 1, u = since / T, a = LEAP[0], z = LEAP[1];
+      const crouch = win(u, 0, a * 0.7, a * 0.8, a), air = win(u, a * 0.85, a + 0.08, z - 0.1, z), land = win(u, z - 0.05, z, 0.95, 1);
+      p.hy += 14 * crouch + 8 * land; p.sy += 12 * crouch + 12 * land;
+      if (air > 0) {
+        const fl = smooth((u - a) / (z - a));
+        p.sx = lerp(p.sx, p.hx + b.torso * 0.98, air); p.sy = lerp(p.sy, p.hy - 6 - 10 * (1 - fl), air);
+        const reachF = [p.sx + 0.8 * (A[0] + A[1]), p.sy - 14 + 30 * fl];
+        p.f[0] = [lerp(p.f[0][0], reachF[0], air), lerp(p.f[0][1], reachF[1], air), lerp(-90, -10, air)];
+        p.f[1] = [lerp(p.f[1][0], reachF[0] - 6, air), lerp(p.f[1][1], reachF[1] + 3, air), lerp(-90, -10, air)];
+        const trail = [p.hx - 0.75 * (Lg[0] + Lg[1]), p.hy + 6];
+        p.f[2] = [lerp(p.f[2][0], trail[0], air), lerp(p.f[2][1], trail[1], air), lerp(0, -60, air)];
+        p.f[3] = [lerp(p.f[3][0], trail[0] + 5, air), lerp(p.f[3][1], trail[1] - 3, air), lerp(0, -60, air)];
+        p.head += 10 * air; p.carry = 30 * air;
+      }
+    }
+    const LEAP = [0.22, 0.86];
+    // swing: grab the end of a vine hanging from overhead, swing under it, let go and drop
+    function swing(p, t, since, ctx) {
+      const m = (ctx.moves || []).filter(o => o.t0 <= t + 1e-9).pop();
+      if (!m || !ctx.path) return;
+      const T = m.t1 - m.t0, u = clamp(since / T, 0, 1), D = Math.abs(m.to[0] - m.from[0]);
+      const Lh = A[0] + A[1] + b.torso + 0.8 * (Lg[0] + Lg[1]), R = Math.max(60, 0.55 * D), clear = 24;
+      const th0 = Math.asin(clamp(0.32 * D / (R + Lh), 0.15, 0.85));
+      const anchor = [D / 2, -(clear + Lh + R)];
+      const hand = th => [anchor[0] + R * Math.sin(th), anchor[1] + R * Math.cos(th)];
+      const feet = th => add(hand(th), [Math.sin(th), Math.cos(th)], Lh);
+      const a = 0.2, z = 0.78;
+      let X, Y, th = 0, hang = 0;
+      if (u < a) {   // jump up to the vine
+        const k = smooth((u - 0.06) / (a - 0.06)), F0 = feet(-th0);
+        X = lerp(0, F0[0], k); Y = lerp(0, F0[1], k) - 30 * bell(k); th = -th0 * k; hang = k;
+        p.hy += 12 * win(u, 0, 0.04, 0.05, 0.08); p.sy += 10 * win(u, 0, 0.04, 0.05, 0.08);
+      } else if (u < z) {   // pendulum: fast at the bottom
+        const k = (u - a) / (z - a); th = -th0 * Math.cos(Math.PI * k); const F = feet(th); X = F[0]; Y = F[1]; hang = 1;
+      } else {   // let go: a short fall to the ground at to=
+        const k = smooth((u - z) / (1 - z)), F1 = feet(th0);
+        X = lerp(F1[0], D, k); Y = lerp(F1[1], 0, k * k) - 10 * bell(k); th = th0 * (1 - k); hang = 1 - smooth((u - z) / 0.12);
+        p.hy += 10 * win(u, 0.93, 0.97, 0.98, 1); p.sy += 12 * win(u, 0.93, 0.97, 0.98, 1);
+      }
+      const here = Math.abs(ctx.path(t).x - m.from[0]);
+      p.ox = X - here; p.oy = Y;
+      if (hang > 0) {   // hanging pose: near arm straight up over the head, body long, legs together
+        const top = [0, -Lh], sx = 3, sy = top[1] + A[0] + A[1];
+        const H2 = [-2, sy + b.torso];
+        const mix = (q, r) => [lerp(q[0], r[0], hang), lerp(q[1], r[1], hang)];
+        const S2 = mix([p.sx, p.sy], [sx, sy]), Hh = mix([p.hx, p.hy], H2);
+        p.sx = S2[0]; p.sy = S2[1]; p.hx = Hh[0]; p.hy = Hh[1];
+        p.f[0] = [lerp(p.f[0][0], 0, hang), lerp(p.f[0][1], top[1] + 4, hang), lerp(p.f[0][2], 90, hang)];
+        p.f[1] = [lerp(p.f[1][0], 16, hang), lerp(p.f[1][1], sy + 30, hang), lerp(p.f[1][2], -60, hang)];
+        const sw = 12 * Math.sin(th * 2);
+        p.f[2] = [lerp(p.f[2][0], -4 + sw, hang), lerp(p.f[2][1], -4, hang), lerp(p.f[2][2], -50, hang)];
+        p.f[3] = [lerp(p.f[3][0], 4 + sw, hang), lerp(p.f[3][1], -8, hang), lerp(p.f[3][2], -50, hang)];
+        p.rot = -th / D2R * hang; p.vx = 0; p.vy = -Lh;
+        p.head += 20 * hang; p.carry = -20 * hang;
+      }
+      p.vine = 1; p.ax = anchor[0] - X; p.ay = anchor[1] - Y; p.gx = hand(th)[0] - X; p.gy = hand(th)[1] - Y;
+    }
+    // leap timing: crouch, then the arc, then a landing crouch
+    function ease(u, m) {
+      if (m.travel === 'air') return clamp((u - LEAP[0]) / (LEAP[1] - LEAP[0]), 0, 1);
+      return smooth(u);
+    }
+
+    // ---- render ----
+    function render(p) {
+      const H = [p.hx, p.hy], S = [p.sx, p.sy], dx = S[0] - H[0], dy = S[1] - H[1], Ls = Math.hypot(dx, dy) || 1;
+      const u = [dx / Ls, dy / Ls], n = [u[1], -u[0]], pitch = Math.atan2(-dy, dx) / D2R;
+      const at = (s, h) => add(add(H, u, s * Ls), n, h * c);
+      const arm = i => {
+        const w = p.f[i], hd = dirv(w[2]);
+        const root = add(S, [i === 1 ? -2 : 0, 0]), [el, wr] = twoBone(root, [w[0], w[1]], A[0], A[1], 1);
+        return { root, el, wr, tip: add(wr, hd, A[2]) };
+      };
+      const leg = i => {
+        const w = p.f[i], fd = dirv(w[2]);
+        const root = add(H, [i === 3 ? 3 : 0, 0]), [kn, an] = twoBone(root, [w[0], w[1]], Lg[0], Lg[1], -1);
+        return { root, kn, an, toe: add(an, fd, Lg[2]), heel: add(an, fd, -0.25 * Lg[2]) };
+      };
+      const drawArm = i => {
+        const J = arm(i), col = i ? C.furDark : C.fur, sk = i ? C.skinDark : C.skin;
+        return limb(J.root, J.el, 0.42 * c, 0.3 * c, col) + limb(J.el, J.wr, 0.3 * c, 0.24 * c, col) + limb(J.wr, J.tip, 0.24 * c, 0.2 * c, sk);
+      };
+      const drawLeg = i => {
+        const J = leg(i), col = i === 3 ? C.furDark : C.fur, sk = i === 3 ? C.skinDark : C.skin;
+        return limb(J.root, J.kn, 0.6 * c, 0.34 * c, col) + limb(J.kn, J.an, 0.34 * c, 0.24 * c, col) + limb(J.heel, J.toe, 0.24 * c, 0.18 * c, sk);
+      };
+      // tail
+      const tp = [at(-0.02, 0.1)];
+      let ta = 180;
+      const sl = b.tail / NT;
+      for (let i = 0; i < NT; i++) { ta -= p.tail[i]; const q = tp[i], d = dirv(ta); tp.push([q[0] + d[0] * sl, Math.min(q[1] + d[1] * sl, -0.06 * c + (p.oy || 0) * 0)]); }
+      let tail = '';
+      for (let i = 0; i < NT; i++) tail += limb(tp[i], tp[i + 1], lerp(0.3, 0.14, i / NT) * c, lerp(0.3, 0.14, (i + 1) / NT) * c, C.furDark);
+      const torso = [at(-0.12, 0.05), at(-0.06, 0.5), at(0.3, 0.55), at(0.75, 0.62), at(1.06, 0.45), at(1.12, 0), at(1.02, -0.5), at(0.7, -0.52), at(0.4, -0.42), at(0.05, -0.48)];
+      // head
+      const N0 = at(1.0, 0.3), nd = dirv(pitch * 0.4 + 15 + p.neck), N1 = add(N0, nd, b.neck);
+      const kit = { r1, P2, blob, limb, ell, dirv, lerp, C, B: b };
+      const headSvg = spec.head ? spec.head(p, b, C, kit) : ell([0.5 * b.head, -0.3 * b.head], 0.5 * b.head, 0.45 * b.head, 0, C.fur);
+      let o = '';
+      if (p.vine) {
+        const G = [p.gx, p.gy], An = [p.ax, p.ay];
+        o += `<path d="M${P2([An[0], An[1] - 900])}L${P2(An)}L${P2(G)}" stroke="${C.vine}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+      }
+      if (p.fruit && !p.hold) o += fruit([p.fx, p.fy - 5], p.fruit);
+      let body = drawArm(1) + drawLeg(3) + tail + blob(torso, C.fur) + drawLeg(2) + `<g transform="translate(${P2(N1)}) rotate(${r1(-p.head)})">${headSvg}</g>` + drawArm(0);
+      if (p.hold) { const J = arm(0); body += fruit(add(J.wr, dirv(p.f[0][2]), 0.7 * A[2]), 1); }
+      if (p.rot) body = `<g transform="rotate(${r1(p.rot)} ${P2([p.vx, p.vy])})">${body}</g>`;
+      o += body;
+      if (p.ox || p.oy) o = `<g transform="translate(${P2([p.ox, p.oy])})">${o}</g>`;
+      return o;
+    }
+    const fruit = (q, k) => ell(q, 5.5 * k, 6.5 * k, 0, C.fruit) + ell([q[0] + 1.6 * k, q[1] + 1.2 * k], 2.5 * k, 3.6 * k, 0, C.fruitDark) + ell([q[0] + 2, q[1] - 7 * k], 3 * k, 1.4 * k, -30, C.leaf);
+
+    return { name: spec.name || 'monkey', height: Math.round(-STAND.sy + 1.1 * b.head), initial: 'rest', blend: 0.3, primate: true, body: b, rig: B,
+      states, pose, render, ease, locomote: (ctx, t) => locomote(B, ctx, t), draw: (t, state, since) => render(pose(state, since, t, {})) };
+  }
+
+  const CharPrimate = { make, GAITS, gaitAt, locomote };
+  g.CharPrimate = CharPrimate;
+  if (typeof module !== 'undefined' && module.exports) module.exports = CharPrimate;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+}).call(G);
+
 // ---- src/quad.js ----
 (function (module, exports, require) {
-// src/quad.js - CharQuad: a side-view four-legged rig with real gaits, for animal puppets (dog, cat, ...).
+// src/quad.js - CharQuad: a side-view four-legged rig with real gaits, for animal puppets (dog, cat, tiger, deer, ...).
 // An animal file calls CharQuad.make({ name, body, palette, head, marks, ... }) and registers the result in
 // CharPuppets (see extras/puppets/dog.js and docs/ANIMALS.md). The result follows the puppet contract of
 // extras/puppets/bird.js: states, pose(state, since, t, ctx) -> numbers, render(numbers) -> SVG.
 //
 // Rig (side view, facing +x, origin on the ground under the middle of the body, px, y down):
 //   spine   hip joint H and shoulder joint S (free points) plus flex (arch); the trunk is drawn around them
-//   neck    from the withers, angle relative to the spine; head angle is absolute (muzzle level = 0)
-//   front   shoulder joint, upper arm, forearm, pastern + paw; the elbow bends backward
-//   hind    hip joint, thigh, shin, hock/metatarsus + paw; the stifle bends forward
-//   feet    each foot is a target [x, y, a]: paw point and the angle of the pastern or metatarsus
-//           (degrees, 90 = straight up from the paw, 180 = lying flat behind it); legs are solved by IK
-//   tail    five segments, angles relative to the one before (the first relative to the spine)
+//   neck    from the withers, angle relative to the spine (optionally bent in two); head angle is absolute
+//   front   shoulder joint, upper arm, forearm, pastern (paw) or cannon (hoof); the elbow bends backward
+//   hind    hip joint, thigh, shin, hock/metatarsus (paw) or cannon (hoof); the stifle bends forward
+//   feet    each foot is a target [x, y, a]: paw point and the angle of the pastern or cannon
+//           (degrees, 90 = straight up from the foot, 180 = lying flat behind it); legs are solved by IK
+//   tail    five segments, angles relative to the one before (the first relative to the spine), plus a yaw
+//           per segment (degrees out of the picture: + toward the viewer) so a wag swings side to side
 // Legs are [near front, far front, near hind, far hind]; far legs are drawn behind, one shade darker.
 //
 // Gaits: every travelling state runs the same footfall simulation from the start of the move chain, so the
-// gait follows the real speed: walk (lateral four-beat), trot (diagonal pairs with a suspension), gallop
-// (rotary, if body.gallop). Planted paws keep their world x until the leg's phase lifts them, so they never
-// slide. The stage supplies ctx = { x, y, facing, path(t), moves, args, place(name) } (see src/stage.js).
+// gait follows the real speed (walk, trot or pace, canter, gallop rotary or transverse) unless the state
+// forces one (stalk, bound, stot). Planted feet keep their world x until the leg's phase lifts them, so they
+// never slide; when all four feet are off the ground the body flies on a ballistic arc.
+// The stage supplies ctx = { x, y, facing, path(t), moves, args, place(name), change, changes } (src/stage.js).
 (function (g) {
   'use strict';
   const D2R = Math.PI / 180, TAU = Math.PI * 2;
@@ -4302,29 +5082,54 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
   // ---------- body from numbers ----------
   const BODY = { length: 112, chest: 46, leg: null, height: null, head: 40, neck: 40, tail: 58, ear: 'fold',
     tuck: 0.5, thick: 1, paw: 1, tailWidth: [0.3, 0.1], tailCarry: 15, neckAngle: 48, headAngle: -12,
-    trotAt: 4.6, gallopAt: 11, gallop: false };
+    trotAt: 4.6, gallopAt: 11, canterAt: null, gallop: false, trot: 'trot', foot: 'paw', mass: null,
+    neckThick: 1, neckBend: 0, flee: null, hunter: false, bound: false, graze: null,
+    mane: null, antlers: null, horns: null, hump: null, pattern: null };
   function bodyOf(spec) {
     const b = Object.assign({}, BODY, spec.body || {});
     if (b.leg == null) b.leg = b.height != null ? b.height - b.chest : 64;
     b.height = b.leg + b.chest;
     const c = b.chest, L = b.leg;
     b.SJ = L + 0.45 * c; b.HJ = L + 0.5 * c;                         // shoulder and hip joint heights
-    b.fl = [0.5 * c + 0.15 * L, 0.72 * L, 0.24 * L];                   // upper arm, forearm, pastern
-    b.hl = [0.42 * c + 0.32 * L, 0.5 * L + 0.12 * c, 0.36 * L];        // thigh, shin, metatarsus
     b.neutral = [b.length / 2 + 0.06 * L, b.length / 2 - 0.02 * L, -b.length / 2 + 0.05 * L, -b.length / 2 + 0.13 * L];
-    b.fk = Math.sqrt(64 / L);                                          // smaller animals step faster
-    b.ramp = b.ramp || 0.5;                                            // s to speed up from a stand (and to slow down)
+    b.hoof = b.foot === 'hoof';
+    if (b.hoof) {   // long cannon bones under a short upper leg; the leg is sized so it reaches with room to spare
+      const cf = 0.36 * L, ch = 0.46 * L;
+      const Df = Math.hypot(b.neutral[0] + cf * Math.cos(100 * D2R) - b.length / 2, b.SJ - cf * Math.sin(100 * D2R));
+      const Dh = Math.hypot(b.neutral[2] + ch * Math.cos(105 * D2R) + b.length / 2, b.HJ - ch * Math.sin(105 * D2R));
+      b.fl = [0.42 * 1.12 * Df, 0.58 * 1.12 * Df, cf];
+      b.hl = [0.5 * 1.1 * Dh, 0.5 * 1.1 * Dh, ch];
+    } else {
+      b.fl = [0.5 * c + 0.15 * L, 0.72 * L, 0.24 * L];                 // upper arm, forearm, pastern
+      b.hl = [0.42 * c + 0.32 * L, 0.5 * L + 0.12 * c, 0.36 * L];      // thigh, shin, metatarsus
+    }
+    // size and weight: mass (kg) sets the real shoulder height, so timing and jump heights scale like the animal
+    b.shoulder = b.mass ? 0.18 * Math.cbrt(b.mass) : 0.55 * L / 64;     // m
+    b.fk = Math.sqrt(0.55 / b.shoulder);                               // smaller animals step faster
+    b.pxm = b.height / b.shoulder;                                     // px per metre
+    b.gpx = 9.8 * b.pxm;                                               // gravity in px/s2
+    b.spring = b.mass ? clamp(Math.pow(20 / b.mass, 0.15), 0.6, 1.4) : 1;   // bounce and flop: heavy animals less
+    b.ramp = b.ramp || 0.5 * (b.mass ? clamp(Math.pow(b.mass / 20, 0.12), 0.7, 1.6) : 1);   // s to reach speed
     b.total = b.height + 0.55 * b.neck + 0.5 * b.head;
+    if (b.gallop === true) b.gallop = 'rotary';
+    if (b.graze == null) b.graze = b.hoof;
     return b;
   }
 
   // ---------- gaits ----------
   // off: phase at which each leg [NF, FF, NH, FH] touches down (the near side is the animal's right).
-  // walk LH LF RH RF at 0 .25 .5 .75; trot LH+RF, RH+LF; rotary gallop LH RH RF LF.
+  // walk LH LF RH RF; trot LH+RF, RH+LF; pace LH+LF, RH+RF; canter LH, RH+LF, RF; rotary gallop LH RH RF LF;
+  // transverse gallop LH RH LF RF; bound both hinds then both fores; stot all four together; stalk a slow walk.
   const GAITS = {
     walk: { off: [0.75, 0.25, 0.5, 0], duty: 0.64, f: vr => 0.9 + 0.18 * vr, liftF: 0.2, liftH: 0.15, vault: 0.035, bounce: 0, flex: 0, head: 1, tail: 5 },
+    stalk: { off: [0.75, 0.25, 0.5, 0], duty: 0.8, f: vr => 0.55 + 0.5 * vr, liftF: 0.16, liftH: 0.1, vault: 0.008, bounce: 0, flex: 0, head: 0.1, tail: 2 },
     trot: { off: [0, 0.5, 0.5, 0], duty: 0.4, f: vr => 1.5 + 0.11 * vr, liftF: 0.3, liftH: 0.22, vault: 0, bounce: 0.045, flex: 0.04, head: 0.45, tail: 8 },
+    pace: { off: [0.5, 0, 0.5, 0], duty: 0.44, f: vr => 1.25 + 0.1 * vr, liftF: 0.24, liftH: 0.18, vault: 0, bounce: 0.03, flex: 0.02, head: 0.6, tail: 6 },
+    canter: { off: [0.55, 0.3, 0.3, 0], duty: 0.4, f: vr => 1.7 + 0.04 * vr, liftF: 0.36, liftH: 0.26, vault: 0, bounce: 0.05, flex: 0.2, head: 1.1, tail: 10 },
     gallop: { off: [0.48, 0.6, 0.1, 0], duty: 0.27, f: vr => 2.3 + 0.025 * vr, liftF: 0.42, liftH: 0.32, vault: 0, bounce: 0.06, flex: 0.38, head: 0.8, tail: 14 },
+    transverse: { off: [0.6, 0.48, 0.1, 0], duty: 0.27, f: vr => 2.2 + 0.025 * vr, liftF: 0.42, liftH: 0.32, vault: 0, bounce: 0.06, flex: 0.3, head: 1, tail: 12 },
+    bound: { off: [0.6, 0.57, 0.03, 0], duty: 0.22, f: vr => 1.45 + 0.03 * vr, liftF: 0.45, liftH: 0.4, vault: 0, bounce: 0.04, flex: 0.5, head: 0.6, tail: 6 },
+    stot: { off: [0.01, 0, 0.02, 0.01], duty: 0.3, f: () => 1.15, liftF: 0.07, liftH: 0.07, vault: 0, bounce: 0.03, flex: 0, head: 0.3, tail: 3 },
   };
   const NUM = ['duty', 'liftF', 'liftH', 'vault', 'bounce', 'flex', 'head', 'tail'];
   function mixG(a, b, w, vr) {
@@ -4333,37 +5138,61 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     for (const k of NUM) o[k] = lerp(a[k], b[k], w);
     return o;
   }
-  function gaitAt(B, vr) {
-    const wt = smooth((vr - B.trotAt + 0.6) / 1.2), wg = B.gallop ? smooth((vr - B.gallopAt + 1) / 2) : 0;
-    const m = mixG(mixG(GAITS.walk, GAITS.trot, wt, vr), GAITS.gallop, wg, vr);
-    m.w = [(1 - wt) * (1 - wg), wt * (1 - wg), wg];
+  // a forced gait (from the state) takes over above this speed in leg lengths per second
+  const FORCE = { stalk: () => 1, bound: vr => smooth((vr - 1.5) / 2.5), stot: vr => smooth((vr - 0.6) / 1.2) };
+  function gaitAt(B, vr, force) {
+    const wt = smooth((vr - B.trotAt + 0.6) / 1.2);
+    const wc = B.canterAt ? smooth((vr - B.canterAt + 0.8) / 1.6) : 0;
+    const wg = B.gallop ? smooth((vr - B.gallopAt + 1) / 2) : 0;
+    let m = mixG(GAITS.walk, GAITS[B.trot === 'pace' ? 'pace' : 'trot'], wt, vr);
+    if (B.canterAt) m = mixG(m, GAITS.canter, wc, vr);
+    if (B.gallop) m = mixG(m, GAITS[B.gallop === 'transverse' ? 'transverse' : 'gallop'], wg, vr);
+    const wf = force && GAITS[force] ? FORCE[force](vr) : 0;
+    if (wf > 0) m = mixG(m, GAITS[force], wf, vr);
+    const fast = wg + (1 - wg) * wc * 0.5;
+    m.w = [(1 - wt) * (1 - wc) * (1 - wg), wt * (1 - wc) * (1 - wg) + 0.5 * wc * (1 - wg), fast].map(x => x * (1 - wf));
+    m.w[force === 'stalk' ? 0 : 2] += wf;
+    m.low = force === 'stalk' ? wf : 0; m.stot = force === 'stot' ? wf : 0; m.bound = force === 'bound' ? wf : 0;
     return m;
   }
 
-  // the move chain (moves that follow each other with no gap) that holds time t, or null
+  // the move chain (moves that follow each other with no gap) that holds time t, or null; a pounce stands alone
+  const alone = m => m.state === 'pounce';
   function chainAt(moves, t) {
     let m = null;
     for (const mm of moves || []) if (mm.t0 <= t && mm.t1 > mm.t0) m = mm;
     if (!m) return null;
     let c0 = m;
-    for (let k = 0; k < 50; k++) {
-      const pr = moves.find(o => o !== c0 && o.t1 > o.t0 && Math.abs(o.t1 - c0.t0) < 1e-6);
+    for (let k = 0; k < 50 && !alone(c0); k++) {
+      const pr = moves.find(o => o !== c0 && o.t1 > o.t0 && Math.abs(o.t1 - c0.t0) < 2e-3 && !alone(o));
       if (!pr) break;
       c0 = pr;
     }
     return { first: c0, last: m };
   }
 
+  // time in the air around phase x of a gait: [time since lift-off, time to touch-down] in cycles, or null
+  function flightAt(G, x) {
+    const air = ph => G.off.every(o => frac(ph - o) >= G.duty);
+    if (!air(x)) return null;
+    let a = 0, b = 0;
+    while (a < 1 && air(x - a - 0.005)) a += 0.005;
+    while (b < 1 && air(x + b + 0.005)) b += 0.005;
+    return [a + 0.0025, b + 0.0025];
+  }
+
   // Footfall simulation from the start of the chain to t (fixed 1/60 s steps, so any seek order gives the same
-  // frame). Returns feet in local px, stance flags, stance progress, phase, speed and gait weights.
+  // frame). Returns feet in local px, stance flags, stance progress, phase, speed, gait weights and air height.
   function locomote(B, ctx, t) {
     const L = B.leg, N = B.neutral;
-    const out = { feet: N.map((x, i) => [x, 0, i < 2 ? 100 : 105]), stance: [1, 1, 1, 1], q: [0.5, 0.5, 0.5, 0.5], phase: 0, v: 0, vr: 0, w: [1, 0, 0], fr: 0, hr: 0, g: gaitAt(B, 0), moving: false };
+    const out = { feet: N.map((x, i) => [x, 0, i < 2 ? 100 : 105]), stance: [1, 1, 1, 1], q: [0.5, 0.5, 0.5, 0.5], phase: 0, v: 0, vr: 0, w: [1, 0, 0], fr: 0, hr: 0, air: 0, g: gaitAt(B, 0), moving: false };
     const ch = ctx && ctx.path ? chainAt(ctx.moves, t) : null;
     if (!ch) return out;
     const ts = ch.first.t0, F = Math.sign(ch.first.to[0] - ch.first.from[0]) || 1;
     const x0 = ctx.path(ts).x;
     const D = tt => (ctx.path(tt).x - x0) * F;
+    const chain = (ctx.moves || []).filter(m => m.t0 >= ts - 1e-6 && m.t0 <= ch.last.t0 + 1e-6 && m.t1 > m.t0).sort((a, b) => a.t0 - b.t0);
+    const forceAt = tt => { let s = null; for (const m of chain) if (m.t0 <= tt + 1e-9) s = m.state; return (B.force || {})[s] || null; };
     const legs = N.map(nx => ({ st: 1, D: nx, lift: nx, cur: nx, y: 0, s: 0, p: null }));
     let Phi = 0, dPrev = 0, tt = ts, v = 0, G = gaitAt(B, 0), f = 0;
     const dt = 1 / 60;
@@ -4371,12 +5200,15 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       const h = Math.min(dt, t - tt); tt += h;
       const d = D(tt); v = (d - dPrev) / h; dPrev = d;
       const vr = Math.abs(v) / L;
-      G = gaitAt(B, vr);
-      f = G.f * B.fk * clamp(vr / 1.2, 0, 1);
-      if (vr < 1.2) {   // settle: near a stop, keep stepping until every paw is back under the body
+      G = gaitAt(B, vr, forceAt(tt));
+      f = G.f * B.fk * clamp(vr / (G.low ? 0.5 : 1.2), 0, 1);
+      if (vr < 1.2 && !G.low) {   // settle: near a stop, keep stepping until every paw is back under the body
         let far = 0;
         for (let i = 0; i < 4; i++) far = Math.max(far, Math.abs((legs[i].st ? legs[i].D : legs[i].cur) - d - N[i]));
         if (far > 0.1 * L || legs.some(l => !l.st)) f = Math.max(f, 1.4 * B.fk);
+      }
+      if (G.low && vr < 0.4) {   // a stalk that slows down still places the paw it has lifted
+        if (legs.some(l => !l.st)) f = Math.max(f, 0.35 * B.fk);
       }
       Phi += f * h;
       for (let i = 0; i < 4; i++) {
@@ -4385,9 +5217,11 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         const wrapped = pp - p > 0.5;
         if (wrapped) { if (!lg.st) { lg.st = 1; lg.D = lg.cur; lg.y = 0; } lg.armed = true; }
         else if (!lg.st && p < G.duty && pp >= G.duty) { lg.st = 1; lg.D = lg.cur; lg.y = 0; lg.armed = true; }   // duty grew
-        if (lg.st && lg.armed && p >= G.duty && !wrapped) { lg.st = 0; lg.armed = false; lg.lift = lg.D; }
+        if (lg.st && lg.armed && p >= G.duty && !wrapped) { lg.st = 0; lg.armed = false; lg.lift = lg.D; lg.s0 = G.duty; }
+        // a foot left far behind by a hard burst of speed lifts early rather than stretch the leg
+        if (lg.st && !wrapped && p > 0.5 * G.duty && (lg.D - d - N[i]) * Math.sign(v || 1) < -0.75 * L) { lg.st = 0; lg.armed = false; lg.lift = lg.D; lg.s0 = Math.min(p, G.duty); }
         if (!lg.st) {
-          const s = clamp((p - G.duty) / (1 - G.duty), 0, 1), fe = Math.max(f, 0.3);
+          const s0 = lg.s0 === undefined ? G.duty : Math.min(lg.s0, G.duty), s = clamp((p - s0) / (1 - s0), 0, 1), fe = Math.max(f, 0.3);
           const reach = clamp(0.5 * v * G.duty / fe, -0.85 * L, 0.85 * L);
           const tgt = d + v * (1 - s) * (1 - G.duty) / fe + N[i] + reach;
           lg.cur = lerp(lg.lift, tgt, 0.5 - 0.5 * Math.cos(Math.PI * s));
@@ -4399,6 +5233,9 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     }
     const d = dPrev, vr = Math.abs(v) / L;
     out.phase = Phi; out.v = v; out.vr = vr; out.w = G.w; out.g = G; out.moving = vr > 0.05;
+    // ballistic flight: when no foot is down the body rises and falls like a thrown stone
+    const fl = vr > 1 && f > 0 ? flightAt(G, frac(Phi)) : null;
+    if (fl) { const T = (fl[0] + fl[1]) / f, u = fl[0] / (fl[0] + fl[1]); out.air = Math.min(0.9 * L, B.gpx * T * T / 8 * 4 * u * (1 - u)); }
     let fr = 0, hr = 0, fs = 0, hs = 0;
     for (let i = 0; i < 4; i++) {
       const lg = legs[i], front = i < 2;
@@ -4406,12 +5243,14 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       out.stance[i] = lg.st; out.q[i] = q;
       let a;
       if (lg.st) a = front ? 100 - 30 * smooth((q - 0.7) / 0.3) : 105 - 22 * smooth((q - 0.65) / 0.35);
+      else if (B.hoof) a = front ? 100 - 75 * Math.pow(bell(Math.min(1, lg.s * 1.2)), 0.7) : 105 + 35 * bell(lg.s);
       else a = front ? 100 - 68 * Math.pow(bell(Math.min(1, lg.s * 1.25)), 0.7) : 105 + 28 * bell(lg.s);
-      out.feet[i] = [(lg.st ? lg.D : lg.cur) - d, lg.st ? 0 : lg.y, a];
-      if (lg.st) { const k = (G.vault - G.bounce) * bell(q); if (front) { fr += k; fs++; } else { hr += k; hs++; } }
+      if (G.stot) a = lerp(a, front ? 96 : 100, G.stot);   // stiff legs in a stot
+      out.feet[i] = [(lg.st ? lg.D : lg.cur) - d, lg.st ? 0 : lg.y - out.air, a];
+      if (lg.st) { const k = (G.vault * (B.hoof ? 0.6 : 1) - G.bounce * B.spring) * bell(q); if (front) { fr += k; fs++; } else { hr += k; hs++; } }
     }
-    if (!fs) fr += G.bounce * 0.6;
-    if (!hs) hr += G.bounce * 0.6;
+    if (!fs) fr += G.bounce * B.spring * 0.6;
+    if (!hs) hr += G.bounce * B.spring * 0.6;
     const amp = clamp(vr / 2, 0, 1);
     out.fr = fr * L * amp; out.hr = hr * L * amp;
     return out;
@@ -4439,6 +5278,12 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     const [knee, end] = twoBone(root, mid, ls[0], ls[1], front ? 1 : -1);
     return { root, knee, mid: end, paw };
   }
+  // a foot target hanging from a joint: direction (visual degrees) and reach 0..1 of the leg; for poses in the air
+  function hang(B, p, i, deg, reach, fa) {
+    const front = i < 2, ls = front ? B.fl : B.hl, root = front ? [p.sx, p.sy] : [p.hx, p.hy];
+    const d = dirv(deg), r = reach * (ls[0] + ls[1] + ls[2]) * 0.92;
+    return [root[0] + d[0] * r, root[1] + d[1] * r, fa];
+  }
 
   // ---------- drawing helpers ----------
   const P2 = p => r1(p[0]) + ' ' + r1(p[1]);
@@ -4456,29 +5301,66 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
     const ra = wa / 2, rb = wb / 2;
     return `<path d="M${P2([a[0] + nx * ra, a[1] + ny * ra])}L${P2([b[0] + nx * rb, b[1] + ny * rb])}A${r1(rb)} ${r1(rb)} 0 0 0 ${P2([b[0] - nx * rb, b[1] - ny * rb])}L${P2([a[0] - nx * ra, a[1] - ny * ra])}A${r1(ra)} ${r1(ra)} 0 0 0 ${P2([a[0] + nx * ra, a[1] + ny * ra])}Z" fill="${fill}"/>`;
   }
+  // a band across a bone from a to b, at fraction u, of width w (along the bone), across thickness th
+  function band(a, b, u, w, th, fill, slant) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1e-6, ux = dx / l, uy = dy / l, nx = -uy, ny = ux;
+    const c = [a[0] + dx * u, a[1] + dy * u], s = slant || 0, h = th / 2;
+    const P = (k, m) => [c[0] + ux * (k + s * m) + nx * m * h, c[1] + uy * (k + s * m) + ny * m * h];
+    return `<path d="M${P2(P(-w / 2, -1))}L${P2(P(w / 2, -1))}L${P2(P(w * 0.15, 1))}L${P2(P(-w * 0.15, 1))}Z" fill="${fill}"/>`;
+  }
   const ell = (c, rx, ry, rot, fill) => `<ellipse cx="${r1(c[0])}" cy="${r1(c[1])}" rx="${r1(rx)}" ry="${r1(ry)}" transform="rotate(${r1(rot)} ${r1(c[0])} ${r1(c[1])})" fill="${fill}"/>`;
   // generic ears in head space (origin at the back of the skull, muzzle +x): base point, size, angle offset
   function ear(type, at, size, ang, fill, inner) {
     const T = `translate(${P2(at)}) rotate(${r1(ang)})`;
     if (type === 'prick') return `<g transform="${T}"><path d="M${r1(-0.35 * size)} 0L${r1(-0.12 * size)} ${r1(-size)}L${r1(0.35 * size)} 0Z" fill="${fill}"/>${inner ? `<path d="M${r1(-0.18 * size)} ${r1(-0.08 * size)}L${r1(-0.1 * size)} ${r1(-0.72 * size)}L${r1(0.16 * size)} ${r1(-0.08 * size)}Z" fill="${inner}"/>` : ''}</g>`;
+    if (type === 'round') return `<g transform="${T}"><path d="M${r1(-0.45 * size)} 0C${r1(-0.55 * size)} ${r1(-0.8 * size)} ${r1(0.45 * size)} ${r1(-0.8 * size)} ${r1(0.4 * size)} 0Z" fill="${fill}"/>${inner ? `<path d="M${r1(-0.25 * size)} ${r1(-0.05 * size)}C${r1(-0.3 * size)} ${r1(-0.5 * size)} ${r1(0.25 * size)} ${r1(-0.5 * size)} ${r1(0.2 * size)} ${r1(-0.05 * size)}Z" fill="${inner}"/>` : ''}</g>`;
+    if (type === 'leaf') return `<g transform="${T}"><path d="M${r1(-0.25 * size)} 0C${r1(-0.45 * size)} ${r1(-0.5 * size)} ${r1(-0.2 * size)} ${r1(-0.95 * size)} ${r1(0.05 * size)} ${r1(-size)}C${r1(0.3 * size)} ${r1(-0.8 * size)} ${r1(0.35 * size)} ${r1(-0.3 * size)} ${r1(0.25 * size)} 0Z" fill="${fill}"/>${inner ? `<path d="M${r1(-0.1 * size)} ${r1(-0.1 * size)}C${r1(-0.22 * size)} ${r1(-0.5 * size)} ${r1(-0.08 * size)} ${r1(-0.8 * size)} ${r1(0.04 * size)} ${r1(-0.82 * size)}C${r1(0.16 * size)} ${r1(-0.6 * size)} ${r1(0.18 * size)} ${r1(-0.3 * size)} ${r1(0.12 * size)} ${r1(-0.1 * size)}Z" fill="${inner}"/>` : ''}</g>`;
     if (type === 'fold') return `<g transform="${T}"><path d="M${r1(-0.4 * size)} 0C${r1(-0.4 * size)} ${r1(-0.6 * size)} ${r1(0.3 * size)} ${r1(-0.75 * size)} ${r1(0.6 * size)} ${r1(-0.35 * size)}C${r1(0.75 * size)} ${r1(-0.15 * size)} ${r1(0.55 * size)} ${r1(0.05 * size)} ${r1(0.35 * size)} ${r1(0.05 * size)}Z" fill="${fill}"/></g>`;
     if (type === 'drop') return `<g transform="${T}"><path d="M${r1(-0.3 * size)} 0C${r1(-0.45 * size)} ${r1(0.5 * size)} ${r1(-0.3 * size)} ${r1(size)} ${r1(0.05 * size)} ${r1(1.05 * size)}C${r1(0.35 * size)} ${r1(0.95 * size)} ${r1(0.35 * size)} ${r1(0.4 * size)} ${r1(0.3 * size)} 0Z" fill="${fill}"/></g>`;
     return '';
+  }
+  // antlers in head space: a main beam that sweeps back and up, then forward, with tines rising from it
+  function antlers(A, s, fill, sway) {
+    const n = A.points || 4, z = (A.size || 1) * s, w = (A.width || 0.07) * s;
+    let ang = 115 + (sway || 0), q = [(A.at || [0.24, -0.34])[0] * s, (A.at || [0.24, -0.34])[1] * s], o = '';
+    const beam = [q];
+    for (let k = 0; k < 6; k++) { const d = dirv(ang); q = [q[0] + d[0] * 0.2 * z, q[1] + d[1] * 0.2 * z]; beam.push(q); ang -= 17; }
+    for (let k = 0; k < 6; k++) o += limb(beam[k], beam[k + 1], w * (1 - k * 0.11), w * (1 - (k + 1) * 0.11), fill);
+    o += limb(beam[0], [beam[0][0] + 0.2 * z, beam[0][1] - 0.12 * z], w * 0.8, w * 0.4, fill);   // brow tine forward
+    for (let k = 0; k < n - 1; k++) {
+      const b = beam[2 + Math.round(k * 3 / Math.max(1, n - 2))] || beam[5], d = dirv(82 - 8 * k), l = (0.34 - 0.03 * k) * z;
+      o += limb(b, [b[0] + d[0] * l, b[1] + d[1] * l], w * 0.75, w * 0.35, fill);
+    }
+    return o;
+  }
+  // horns in head space: curve (sweeps back), hook (out then up and in), straight (long, back)
+  function horns(Hn, s, fill) {
+    const z = (Hn.size || 1) * s, w = (Hn.width || 0.12) * s, shape = Hn.shape || 'curve';
+    let q = [(Hn.at || [0.3, -0.34])[0] * s, (Hn.at || [0.3, -0.34])[1] * s], ang = shape === 'hook' ? 160 : shape === 'straight' ? 125 : 100, o = '';
+    const turn = shape === 'hook' ? -38 : shape === 'straight' ? 0 : 14, steps = 5;
+    for (let k = 0; k < steps; k++) {
+      const d = dirv(ang), nq = [q[0] + d[0] * z / steps, q[1] + d[1] * z / steps];
+      o += limb(q, nq, w * (1 - k / steps), w * (1 - (k + 1) / steps) + 0.01 * s, fill);
+      q = nq; ang += turn;
+    }
+    return o;
   }
 
   // ---------- the puppet ----------
   function make(spec) {
     const B = bodyOf(spec), L = B.leg, c = B.chest, len = B.length;
-    const C = Object.assign({ coat: '#b98a5a', coatDark: '#8f663e', belly: null, paw: null, pawDark: null, eye: '#1d1512' }, spec.palette || {});
+    const C = Object.assign({ coat: '#b98a5a', coatDark: '#8f663e', belly: null, paw: null, pawDark: null, eye: '#1d1512',
+      hoof: '#3a2e28', hoofDark: '#2a211c', mane: null, maneDark: null, antler: '#d8c7a4', antlerDark: '#b4a07c', horn: '#cfc2a8', hornDark: '#a79878', stripe: '#2a201b', stripeDark: null }, spec.palette || {});
     const blink = t => { const k = Math.floor(t / 2.9), bt = k * 2.9 + 0.5 + hash(k + (spec.seed || 1)) * 1.7; return clamp(1 - Math.abs(t - bt) / 0.08, 0, 1); };
+    const seed = spec.seed || 1;
 
     // the standing pose every state starts from
     function base(t) {
       const br = Math.sin(t * 1.8);
-      const carry = B.tailCarry;
+      const carry = B.tailCarry, cv = B.tailCurve || 0;
       return { hx: -len / 2, hy: -B.HJ, sx: len / 2, sy: -B.SJ - 0.012 * c * br, flex: 0.01 * br, neck: B.neckAngle, head: B.headAngle,
-        jaw: 0, mouth: 0, ear: 0, earFar: 0, tail: [carry, -8, -6, -4, -2], blink: blink(t), eye: 0, shake: 0, tongue: 0, squint: 0, tailFront: 0,
-        f: B.neutral.map((x, i) => [x, 0, i < 2 ? 100 : 105]) };
+        jaw: 0, mouth: 0, ear: 0, earFar: 0, tail: [carry, -8 + cv, -6 + cv, -4 + cv, -2 + cv], yaw: [0, 0, 0, 0, 0], blink: blink(t), eye: 0, shake: 0, tongue: 0, squint: 0, tailFront: 0,
+        flag: 0, mane: 0, blade: 0, f: B.neutral.map((x, i) => [x, 0, i < 2 ? 100 : 105]) };
     }
     // an ear flick now and then, a slow head drift and a tail sway while standing
     function idle(p, t, amt) {
@@ -4488,27 +5370,42 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       p.neck += amt * 3 * Math.sin(t * 0.4 + 2);
       for (let i = 0; i < 5; i++) p.tail[i] += amt * 3 * Math.sin(t * 1.1 - i * 0.6);
     }
+    // a wag swings the tail side to side (yaw), with a little lift; the rump follows
     function wag(p, t, a, hz) {
-      for (let i = 0; i < 5; i++) p.tail[i] += a * (0.4 + 0.25 * i) * Math.sin(TAU * hz * t - i * 0.7);
-      p.hx += a * 0.012 * c * Math.sin(TAU * hz * t);
+      for (let i = 0; i < 5; i++) {
+        p.yaw[i] += a * 2.4 * (0.55 + 0.12 * i) * Math.sin(TAU * hz * t - i * 0.55);
+        p.tail[i] += a * 0.12 * Math.sin(TAU * 2 * hz * t - i * 0.7);
+      }
+      p.hx += a * 0.01 * c * Math.sin(TAU * hz * t);
     }
+    // the neck angle (relative to a level spine) that brings the muzzle to the ground, and how far the chest must drop
+    function toGround() {
+      const h0 = B.SJ + 0.22 * c, need = h0 - 1.05 * B.head;
+      const sink = clamp(need - 0.88 * B.neck, 0.2 * c, 0.45 * L);   // the neck stays at most ~62 degrees down; the chest drops for the rest
+      return { neck: -Math.asin(clamp((need - sink) / B.neck, 0.2, 0.88)) / D2R, sink };
+    }
+    const GROUND = toGround();
+    // sitting: the back curves, so the chord from hip to shoulder is shorter and the spine steeper
     const SIT = (() => {
       const p = base(0);
-      const th = Math.asin(clamp((B.SJ - 0.32 * c) / len, 0.2, 0.95));   // spine pitch that puts the haunch on the ground
-      p.sx = B.neutral[0] - 0.04 * L; p.sy = -B.SJ * 0.98;
-      p.hx = p.sx - len * Math.cos(th); p.hy = p.sy + len * Math.sin(th);
-      p.f[2] = [p.hx + B.hl[2] + 0.3 * L, 0, 178]; p.f[3] = [p.hx + B.hl[2] + 0.3 * L + 0.1 * c, 0, 178];
+      const chord = 0.8 * len;
+      p.sx = B.neutral[0] - 0.06 * L; p.sy = -B.SJ * 1.02;
+      const th = Math.asin(clamp((B.SJ * 1.02 - 0.36 * c) / chord, 0.3, 0.92));   // spine pitch that puts the haunch on the ground
+      p.hx = p.sx - chord * Math.cos(th); p.hy = p.sy + chord * Math.sin(th);
+      p.flex = 0.12;
+      p.f[2] = [p.hx + B.hl[2] + 0.25 * L, 0, 178]; p.f[3] = [p.hx + B.hl[2] + 0.25 * L + 0.1 * c, 0, 178];
       p.f[0] = [B.neutral[0], 0, 95]; p.f[1] = [B.neutral[1] - 0.02 * L, 0, 95];
-      p.neck = B.neckAngle - th / D2R * 0.55; p.head = B.headAngle + 4;
+      p.neck = B.neckAngle - th / D2R * 0.6; p.head = B.headAngle + 4;
       const pd = th / D2R;
       p.tail = [pd - 8, 2, -4, 6, 10];   // lying back along the ground
-
+      p.th = pd;
       return p;
     })();
     const LIE = (() => {
       const p = base(0);
       p.sy = -0.62 * c; p.hy = -0.42 * c; p.sx = len / 2 - 0.05 * L; p.hx = -len / 2 + 0.05 * L;
-      p.f[0] = [p.sx + 0.95 * L, 0, 172]; p.f[1] = [p.sx + 0.85 * L, 0, 172];
+      if (B.hoof) { p.f[0] = [p.sx - 0.1 * L, 0, 6]; p.f[1] = [p.sx - 0.02 * L, 0, 6]; p.sy = -0.75 * c; p.hy = -0.55 * c; }
+      else { p.f[0] = [p.sx + 0.95 * L, 0, 172]; p.f[1] = [p.sx + 0.85 * L, 0, 172]; }
       p.f[2] = [p.hx + 0.55 * L, 0, 178]; p.f[3] = [p.hx + 0.65 * L, 0, 178];
       p.neck = B.neckAngle - 8; p.head = B.headAngle + 2;
       p.tail = [4, 2, -2, 4, 6];   // along the ground
@@ -4522,11 +5419,21 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       p.neck = 50; p.head = 2; p.tail = [35, 12, 8, 6, 6];
       return p;
     })();
+    // a hunter's crouch: chest almost on the ground, elbows high, hind feet gathered, head low and level
+    const CROUCH = (() => {
+      const p = base(0);
+      p.sy = -(B.SJ - 0.45 * L); p.hy = -(B.HJ - 0.38 * L); p.sx = len / 2 - 0.02 * L; p.hx = -len / 2 + 0.04 * L;
+      p.f[0] = [B.neutral[0] + 0.12 * L, 0, 118]; p.f[1] = [B.neutral[1] + 0.1 * L, 0, 118];
+      p.f[2] = [B.neutral[2] + 0.12 * L, 0, 150]; p.f[3] = [B.neutral[3] + 0.1 * L, 0, 150];
+      p.neck = 4; p.head = -4; p.blade = 1;
+      p.tail = [-35, 12, 14, 10, -30];
+      return p;
+    })();
     const mixP = (A, Bp, u) => {
       const o = {};
       for (const k of Object.keys(Bp)) {
         const a = A[k], b = Bp[k];
-        if (typeof b === 'number') o[k] = lerp(a, b, u);
+        if (typeof b === 'number') o[k] = lerp(a === undefined ? b : a, b, u);
         else if (k === 'f') o[k] = b.map((ft, i) => ft.map((v, j) => lerp(a[i][j], v, u)));
         else if (Array.isArray(b)) o[k] = b.map((v, i) => lerp(a[i], v, u));
       }
@@ -4542,8 +5449,10 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       }
       return o;
     }
+    // lift the whole animal (body and every foot) by h px
+    const raise = (p, h) => { p.sy -= h; p.hy -= h; for (const f of p.f) f[1] -= h; return p; };
     // aim the head at a place: ctx.place(name|x) -> world [x, y]; up/down/front are directions
-    function aim(p, at, ctx) {
+    function aim(p, at, ctx, amt) {
       let ang = null;
       if (at === 'up') ang = 35; else if (at === 'down') ang = -55; else if (at === 'front' || at === undefined) ang = 0;
       else if (ctx && ctx.place) {
@@ -4558,30 +5467,95 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       }
       if (ang === null) ang = 0;
       ang = clamp(ang, -60, 50);
-      p.head = ang; p.neck += 0.45 * ang; p.eye = clamp(ang / 40, -1, 1) * 0.5;
+      const k = amt === undefined ? 1 : amt;
+      p.neck += 0.45 * (ang - p.head) * k; p.head = lerp(p.head, ang, k); p.eye = clamp(ang / 40, -1, 1) * 0.5;
       return p;
     }
 
     // ---- states ----
     const voice = spec.voice || 'bark';
-    const per = voice === 'meow' ? 0.8 : 0.42;
+    const per = voice === 'meow' ? 0.8 : voice === 'roar' ? 1.9 : 0.42;
+    const fastSpeed = r1((B.gallop ? 15 : B.canterAt ? 10 : 7) * L * B.fk);
+    // chase and flee: the stage asks the state where the move goes (sd.aim), from a target that may be moving
+    const chaseAim = (a, me, t0, track) => {
+      const tg = track(a.to);
+      if (!tg) return null;
+      const T = +a.for || 3, p0 = tg(t0), p1 = tg(t0 + T);
+      const dir = Math.sign(p0.x - me.x) || 1;
+      const tv = (p1.x - p0.x) * dir / T;                                // the target's speed away from the chaser
+      const v = +a.speed || (a.close !== undefined ? Math.max(0.5 * L, tv + +a.close) : fastSpeed);
+      let dist = v * Math.max(0.2, T - B.ramp);
+      const gap = a.gap !== undefined ? +a.gap : 0.7 * len, room = (p1.x - me.x) * dir - gap;
+      if (dist > room) dist = Math.max(0, room);                          // never run into or past the target
+      return { to: r1(me.x + dir * dist), for: T, speed: r1(v) };
+    };
+    const fleeAim = (a, me, t0, track) => {
+      const th = a.from !== undefined ? track(a.from) : null;
+      const tx = th ? th(t0).x : me.x - 1;
+      const dir = Math.sign(me.x - tx) || 1;
+      const v = +a.speed || fastSpeed;
+      if (a.to !== undefined) { const q = track(a.to); return q ? { to: q(t0).x } : null; }
+      const T = +a.for || 2.5;
+      return { to: r1(me.x + dir * v * Math.max(0.2, T - B.ramp)), for: T, speed: v };
+    };
+    const pounceAim = (a, me, t0, track) => {
+      const q = track(a.to);
+      if (!q) return null;
+      const w = q(t0 + 0.9), dir = Math.sign(w.x - me.x) || 1;
+      const named = typeof a.to === 'string' && !/^-?\d/.test(a.to);
+      const gap = a.gap !== undefined ? +a.gap : (named ? 0.8 * len : 0);
+      const dist = Math.max(0, Math.min(Math.abs(w.x - me.x) - gap, 3.2 * len));
+      return { to: r1(me.x + dir * dist), for: r1(+a.for || pounceT(dist)) };
+    };
+    const pounceT = dist => 0.34 + clamp(0.3 + 0.07 * dist / L, 0.35, 0.85) + 0.42;
     const states = {
       stand: { loop: true, doc: 'stand: breathing, ear flicks, a slow look around' },
       walk: { travel: 'ground', speed: r1(3 * L * B.fk), ramp: B.ramp, then: 'stand', doc: 'walk to= (four-beat lateral walk); speed= in px/s picks the gait' },
-      trot: { travel: 'ground', speed: r1(7 * L * B.fk), ramp: B.ramp, then: 'stand', doc: 'trot to= (diagonal pairs, a moment of suspension)' },
+      trot: { travel: 'ground', speed: r1(7 * L * B.fk), ramp: B.ramp, then: 'stand', doc: B.trot === 'pace' ? 'trot to= (a pace: both legs of one side together)' : 'trot to= (diagonal pairs, a moment of suspension)' },
     };
-    if (B.gallop) states.gallop = { travel: 'ground', speed: r1(15 * L * B.fk), ramp: B.ramp, then: 'stand', doc: 'gallop to= (rotary gallop: spine gathers and extends)' };
+    if (B.gallop) states.gallop = { travel: 'ground', speed: r1(15 * L * B.fk), ramp: B.ramp, then: 'stand', doc: `gallop to= (${B.gallop} gallop: spine gathers and extends)` };
+    B.force = { stalk: 'stalk', bound: 'bound', stot: 'stot', flee: B.flee || null };
+    if (B.bound) {
+      states.bound = { travel: 'ground', speed: r1(12 * L * B.fk), ramp: B.ramp, then: 'stand', doc: 'bound to= (both hinds, then both fores, long flights)' };
+      states.stot = { travel: 'ground', speed: r1(2.2 * L * B.fk), ramp: B.ramp, then: 'stand', doc: 'stot to= (stiff-legged leaps with all four feet together)' };
+    }
+    states.chase = { travel: 'ground', speed: fastSpeed, ramp: B.ramp, then: 'stand', aim: chaseAim, args: { close: 0, gap: 0 },
+      doc: 'chase(Name) runs after a moving animal for= s at speed= px/s, or close= px/s faster (+) or slower (-) than it; stops gap= px short' };
+    states.flee = { travel: 'ground', speed: fastSpeed, ramp: B.ramp, then: 'stand', aim: fleeAim, args: { from: '' }, pos: 'from',
+      doc: 'flee(from=Name) runs away from it for= s (or to=) at speed=' };
+    if (B.hunter) Object.assign(states, {
+      stalk: { travel: 'ground', speed: r1(1.1 * L * B.fk), ramp: B.ramp * 1.4, then: 'crouch', doc: 'stalk to= (low body, slow placed paws, still head)' },
+      crouch: { loop: true, blend: 0.4, args: { at: 'front' }, doc: 'crouch low and freeze, eyes fixed; the rear wiggles in the last second of for=' },
+      pounce: { travel: 'ground', speed: r1(6 * L * B.fk), ramp: 0, then: 'stand', blend: 0.1, aim: pounceAim, args: { gap: 0 }, doc: 'pounce to= (gather, leap, land front feet first)' },
+    });
     Object.assign(states, {
-      sit: { loop: true, blend: 0.75, args: { wag: 0 }, doc: spec.curl ? 'sit, then curl the tail round the paws' : 'sit; wag=1 wags the tail' },
-      lie: { loop: true, blend: 0.12, doc: 'lie down: hind end first, then the front paws walk out' },
+      sit: B.hoof ? undefined : { loop: true, blend: 0.3, args: { wag: 0 }, doc: spec.curl ? 'sit, then curl the tail round the paws' : 'sit; wag=1 wags the tail' },
+      lie: { loop: true, blend: 0.12, doc: 'lie down: hind end first, then the front legs' },
       getup: { dur: 1.0, then: 'stand', blend: 0.12, doc: 'get up from lying: front first, then the hind end' },
       sniff: { dur: 2.2, then: 'stand', blend: 0.45, doc: 'nose to the ground, sniffing (for= seconds)' },
-      look: { loop: true, blend: 0.4, args: { at: 'front' }, doc: 'look at= a name, a place, up, down or front' },
-      [voice]: { dur: a => r1(per * (+a.times || 2) + 0.25), then: 'stand', blend: 0.15, args: { times: 2 }, doc: `${voice} times= times: jaw and a body jolt` },
+      look: { loop: true, blend: 0.4, args: { at: 'front' }, doc: 'look at= a name, a place, up, down or front, in the current posture' },
+      [voice]: { dur: a => r1(per * (+a.times || (voice === 'roar' ? 1 : 2)) + (voice === 'roar' ? 0.3 : 0.25)), then: 'stand', blend: 0.15, args: { times: voice === 'roar' ? 1 : 2, at: 'front' }, doc: `${voice} times= times, in the current posture` },
       shake: { dur: 1.3, then: 'stand', blend: 0.15, doc: 'shake the whole body, ears and tail flying' },
+      startle: { dur: 0.9, then: 'stand', blend: 0.06, doc: 'startle: head and ears up, a jump on the spot, tail up' },
     });
+    if (!states.sit) delete states.sit;
+    if (B.graze) states.graze = { loop: true, blend: 0.5, doc: 'graze: muzzle to the grass, tugs and chews, now and then the head comes up' };
     if (spec.wag !== false) states.wag = { loop: true, blend: 0.3, doc: 'stand and wag the tail' };
-    if (spec.stretch !== false) states.stretch = { dur: 2.6, then: 'stand', blend: 0.12, doc: 'stretch: front down, rear up, a yawn' };
+    if (spec.stretch !== false && !B.hoof) states.stretch = { dur: 2.6, then: 'stand', blend: 0.12, doc: 'stretch: front down, rear up, a yawn' };
+
+    // look and the voice play in the current posture (sitting, lying, crouching): find it in the state history
+    const OVER = { look: 1, [voice]: 1 }, POST = { sit: 1, lie: 1, crouch: 1 };
+    function postureOf(ctx) {
+      const ch = ctx.changes, cur = ctx.change;
+      if (!ch || !cur) return null;
+      for (let k = ch.indexOf(cur) - 1; k >= 0; k--) {
+        const s = ch[k].state;
+        if (OVER[s] || (s === 'stand' && ch[k].auto)) continue;
+        return POST[s] ? ch[k] : null;
+      }
+      return null;
+    }
+    const curMove = (ctx, t) => { let m = null; for (const mm of ctx.moves || []) if (mm.t0 <= t + 1e-9) m = mm; return m; };
 
     function pose(state, since, t, ctx) {
       const p = pose0(state, since, t, ctx || {});
@@ -4592,44 +5566,71 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       const args = ctx.args || {};
       let p = base(t);
       const sd = states[state] || {};
+      // in a posture: look and the voice start from it, and the automatic return to standing keeps it
+      if (OVER[state] || (state === 'stand' && ctx.change && ctx.change.auto)) {
+        const pc = postureOf(ctx);
+        if (pc) {
+          p = pose0(pc.state, t - pc.t, t, Object.assign({}, ctx, { args: pc.args || {}, change: pc }));
+          if (state === 'stand') return p;
+          p.posture = 1;
+        }
+      }
+      if (state === 'pounce') return pounce(p, since, t, ctx);
       if (sd.travel) {
         const lo = locomote(B, ctx, t);
         p.f = lo.feet.map(f => f.slice());
-        p.sy -= lo.fr; p.hy -= lo.hr;
-        const w = lo.w, ph = lo.phase;
-        const fc = Math.cos(TAU * (ph - 0.08));   // + gathered (back arched), - extended (back long and flat, not sagging)
-        p.flex += lo.g.flex * (fc > 0 ? fc : 0.25 * fc) * clamp(lo.vr / 3, 0, 1);
-        p.hx += 0.09 * len * w[2] * Math.cos(TAU * (ph - 0.08));
-        const bob = clamp(lo.fr / (0.035 * L), -1.5, 1.5);
-        p.neck -= lo.g.head * 14 * bob + 10 * w[1] + 26 * w[2];
-        p.head -= 6 * w[1] + 12 * w[2] - lo.g.head * 5 * bob;
-        const a = lo.g.tail * clamp(lo.vr / 2, 0, 1);
+        p.sy -= lo.fr + lo.air; p.hy -= lo.hr + lo.air;
+        const w = lo.w, ph = lo.phase, g = lo.g, low = g.low;
+        const fc = Math.cos(TAU * (ph - 0.08));   // + gathered (back arched), - extended (back long and level, never sagging)
+        p.flex += g.flex * Math.max(fc, 0) * clamp(lo.vr / 3, 0, 1) + 0.03 * w[2];
+        p.hx += 0.09 * len * w[2] * fc * (B.hoof ? 0.6 : 1);
+        const bob = clamp(lo.fr / (0.035 * L), -1.5, 1.5) * (1 - low);
+        p.neck -= g.head * 14 * bob * (B.hoof ? 1.6 : 1) + 10 * w[1] + (B.hoof ? 14 : 26) * w[2];
+        p.head -= 6 * w[1] + (B.hoof ? 4 : 12) * w[2] - g.head * 5 * bob;
+        if (B.hoof) p.neck += 8 * w[2] * Math.sin(TAU * (ph - 0.2));   // the neck pumps with the stride
+        const a = g.tail * clamp(lo.vr / 2, 0, 1);
         for (let i = 0; i < 5; i++) p.tail[i] += a * Math.sin(TAU * 2 * ph - 0.9 * (i + 1)) * (0.5 + 0.2 * i);
         p.tail[0] += (spec.tailRun || -6) * w[1] + (spec.tailRun || -6) * 2 * w[2];
         p.ear += -clamp(2.5 * lo.vr, 0, 35) + 7 * Math.sin(TAU * 2 * ph - 1.6) * clamp(lo.vr / 3, 0, 1);
         p.earFar = p.ear * 0.8;
+        p.mane = clamp(lo.vr / 8, 0, 1) * Math.sin(TAU * ph - 1);
         p.tongue = spec.pant ? clamp((lo.vr - 5) / 4, 0, 1) : 0;
         p.jaw = 0.25 * p.tongue;
+        if (low > 0) {   // stalk: low, shoulder blades up, neck level, head held still, tail low with a twitching tip
+          p.sy += 0.64 * L * low; p.hy += 0.46 * L * low; p.blade = low;
+          p.neck = lerp(p.neck, -6, low); p.head = lerp(p.head, -4, low);
+          p.sy += lo.fr * low;   // no bob: the head stays still
+          const tl = [-32, 10, 14, 10, -26];
+          for (let i = 0; i < 5; i++) p.tail[i] = lerp(p.tail[i], tl[i], low);
+          p.tail[4] += low * 14 * Math.sin(t * 3.1) * Math.sin(t * 0.7);
+          p.ear = lerp(p.ear, -6, low); p.earFar = p.ear;
+        }
+        if (g.stot) { p.flag = Math.max(p.flag, g.stot); p.neck += 10 * g.stot; p.head += 8 * g.stot; }
+        if ((state === 'flee' || state === 'bound' || state === 'stot') && spec.flag) p.flag = Math.max(p.flag, smooth(lo.vr / 3));
+        if (state === 'flee') { p.ear -= 12; p.earFar -= 12; }
+        if (state === 'chase' && ctx.args && ctx.args.to !== undefined) p.eye = 0.2;
+        if (p.flag > 0) { p.tail[0] = lerp(p.tail[0], 95, p.flag); p.tail[1] = lerp(p.tail[1], -10, p.flag); }
         return p;
       }
+      const posed = !!p.posture;
       if (state === 'stand') { idle(p, t, 1); return p; }
       if (state === 'wag') { idle(p, t, 0.5); wag(p, t, 22, 3.2); p.ear -= 8; p.tongue = spec.pant ? 0.6 : 0; p.jaw = 0.18 * p.tongue; return p; }
-      if (state === 'look') { idle(p, t, 0.3); return aim(p, args.at, ctx); }
-      if (state === 'sit') {
-        const u = clamp(since / 0.75, 0, 1);
-        p = mixP(p, SIT, 1);
-        p.sy -= 0.01 * c * Math.sin(t * 1.8);
-        p.f[2][1] -= 0.18 * L * bell(u); p.f[3][1] -= 0.18 * L * bell(u);
-        idle(p, t, 0.6);
-        if (+args.wag) { wag(p, t, 10 * +args.wag, 3.4); p.tail[0] += 6; p.tongue = spec.pant ? 0.7 : 0; p.jaw = 0.2 * p.tongue; }
-        if (spec.curl) {   // the tail sweeps forward round the paws and the tip keeps twitching
-          const curl = [-62, -70, -25, 0, -30];   // down to the ground, forward along it, the tip turned up
-          const k = smooth((since - 0.35) / 0.9);
-          p.tailFront = k > 0.3 ? 1 : 0;
-          for (let i = 0; i < 5; i++) p.tail[i] = lerp(SIT.tail[i], curl[i], smooth((since - 0.3 - 0.1 * i) / 0.7));
-          p.tail[4] += 18 * k * Math.sin(t * 2.3) * Math.sin(t * 0.9 + 1);
-          p.tail[3] += 6 * k * Math.sin(t * 2.3 - 0.7);
+      if (state === 'look') { if (!posed) idle(p, t, 0.3); return aim(p, args.at, ctx); }
+      if (state === 'sit') return sit(p, since, t, args);
+      if (state === 'crouch') {
+        const k = smooth(since / 0.45);
+        p = mixP(p, CROUCH, k);
+        p.sy -= 0.008 * c * Math.sin(t * 1.4);   // slow, held breathing
+        aim(p, args.at || 'front', ctx, 0.5 * k);
+        p.head = lerp(p.head, -4, 0.5 * k);
+        p.tail[4] += k * 16 * Math.sin(t * 3.3) * Math.sin(t * 0.8 + 1); p.tail[3] += k * 6 * Math.sin(t * 3.3 - 0.8);
+        const T = +args.for || 0;
+        if (T > 1.2) {   // the rear wiggles and the hind feet tread before the spring
+          const wv = win(since, T - 1.1, T - 0.8, T - 0.15, T);
+          p.hx += wv * 0.05 * c * Math.sin(TAU * 3.2 * since); p.hy -= wv * 0.06 * c;
+          for (const i of [2, 3]) p.f[i][1] -= wv * 0.06 * L * Math.max(0, Math.sin(TAU * 3.2 * since + (i === 3 ? Math.PI : 0)));
         }
+        p.ear -= 6 * k; p.earFar -= 6 * k;
         return p;
       }
       if (state === 'lie') {
@@ -4643,23 +5644,37 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         p = halves(Object.assign({}, LIE, { blink: p.blink }), base(t), smooth(since / 0.55), smooth((since - 0.35) / 0.6));
         return p;
       }
-      if (state === 'sniff') {
+      if (state === 'sniff' || state === 'graze') {
         const u = smooth(since / 0.5);
-        const dur = +args.for || 2.2, out = 1 - smooth((since - dur + 0.5) / 0.5);
-        const k = u * out;
-        p.neck = lerp(p.neck, -62, k); p.head = lerp(p.head, -72, k);
-        p.sy += 0.2 * c * k; p.sx -= 0.05 * c * k;
-        const burst = Math.sin(since * 2.4) > -0.2 ? 1 : 0;
-        p.head += k * burst * 3.5 * Math.sin(since * TAU * 6.5);
-        p.neck += k * 4 * Math.sin(since * 1.3);
-        p.ear += 6 * k; p.earFar += 6 * k;
+        const dur = state === 'sniff' ? (+args.for || 2.2) : 1e9, out = 1 - smooth((since - dur + 0.5) / 0.5);
+        let k = u * out;
+        if (state === 'graze') {   // every few seconds the head comes half up to chew and look about
+          const cyc = 4.2, e = since - 1.6 - Math.floor((since - 1.6) / cyc) * cyc;
+          if (since > 1.6) k *= 1 - 0.7 * win(e, 0, 0.45, 1.4, 1.9);
+        }
+        p.neck = lerp(p.neck, GROUND.neck - 4, k); p.head = lerp(p.head, state === 'graze' ? -82 : -72, k);
+        p.sy += GROUND.sink * k; p.sx -= 0.05 * c * k; p.hy += 0.03 * c * k;
+        if (state === 'sniff') {
+          const burst = Math.sin(since * 2.4) > -0.2 ? 1 : 0;
+          p.head += k * burst * 3.5 * Math.sin(since * TAU * 6.5);
+          p.neck += k * 4 * Math.sin(since * 1.3);
+          p.ear += 6 * k; p.earFar += 6 * k;
+        } else {   // tug at the grass, then chew
+          const tug = Math.pow(Math.max(0, Math.sin(since * TAU * 0.8)), 6);
+          p.neck += k * 5 * tug; p.head += k * 8 * tug;
+          p.jaw = 0.25 * Math.max(0, Math.sin(since * TAU * 2.1)) * (k > 0.5 ? 1 - tug : 1);
+          idle(p, t, 0.6);
+          p.ear += 4 * Math.sin(t * 0.9);
+        }
         p.tail[0] += 8 * k; for (let i = 0; i < 5; i++) p.tail[i] += k * 6 * Math.sin(t * 2.2 - i * 0.7);
         return p;
       }
+      if (state === 'startle') return startle(p, since, t);
       if (state === voice) {
-        idle(p, t, 0.2);
-        const n = Math.max(1, Math.round(+args.times || 2));
-        aim(p, args.at || 'front', ctx);
+        if (!posed) idle(p, t, 0.2);
+        const n = Math.max(1, Math.round(+args.times || (voice === 'roar' ? 1 : 2)));
+        aim(p, args.at || 'front', ctx, posed ? 0.6 : 1);
+        if (voice === 'roar') return roar(p, since, t, n);
         p.head += 6;
         let j = 0, jolt = 0;
         for (let k = 0; k < n; k++) {
@@ -4669,7 +5684,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
           jolt = Math.max(jolt, (e > -0.06 && e < 0.4) ? Math.sin(Math.PI * clamp((e + 0.06) / 0.46, 0, 1)) * Math.exp(-Math.max(0, e) * 5) : 0);
         }
         p.jaw = j; p.mouth = voice === 'meow' ? j : 0;
-        p.sy -= 0.07 * c * jolt; p.sx -= 0.05 * c * jolt; p.hy -= 0.02 * c * jolt;
+        p.sy -= 0.07 * c * jolt; p.sx -= 0.05 * c * jolt; p.hy -= (posed ? 0 : 0.02) * c * jolt;
         p.neck += 10 * jolt; p.head += 10 * j;
         p.ear -= 10 * jolt; p.earFar -= 8 * jolt;
         p.tail[0] += 15 * jolt; p.tail[1] += 6 * jolt;
@@ -4695,6 +5710,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         p.head += 12 * env * Math.sin(w - 0.5); p.neck += 6 * env * Math.sin(w - 0.3);
         p.ear += 45 * env * Math.sin(w - 1.4); p.earFar += 45 * env * Math.sin(w - 1.1);
         for (let i = 0; i < 5; i++) p.tail[i] += 22 * env * Math.sin(w - 0.8 * (i + 1));
+        p.mane = env * Math.sin(w);
         p.shake = env * Math.sin(w * 0.5); p.squint = env;
         for (const i of [0, 1, 2, 3]) p.f[i][0] += (i % 2 ? 1 : -1) * 0.04 * L * smooth(since / 0.2);
         return p;
@@ -4703,7 +5719,140 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       return p;
     }
 
+    // sit: the hind end goes down first, the front paws shuffle once, the chest settles with a small bounce
+    function sit(p, since, t, args) {
+      const uh = smooth(since / 0.55), uf = smooth((since - 0.12) / 0.6);
+      p = halves(p, SIT, uf, uh);
+      const settle = Math.sin(clamp((since - 0.5) / 0.5, 0, 1) * Math.PI) * Math.exp(-Math.max(0, since - 0.5) * 3);
+      p.hy += 0.05 * c * settle; p.sy += 0.03 * c * settle;
+      // one front paw re-placed after the sit, as a dog does to square up
+      const step = win(since, 0.75, 0.9, 0.95, 1.1);
+      p.f[0][1] -= 0.12 * L * step; p.f[0][0] += 0.04 * L * smooth((since - 0.8) / 0.25);
+      p.sy -= 0.016 * c * Math.sin(t * 1.6);   // breathing
+      idle(p, t, 0.8);
+      p.head += 5 * win(Math.sin(t * 0.37 + seed), 0.6, 0.8, 2, 2) * (since > 1.5 ? 1 : 0);   // a head tilt now and then
+      if (+args.wag) {
+        const a = 10 * +args.wag * smooth((since - 0.5) / 0.5);
+        wag(p, t, a, 2.6); p.tail[0] += 4 * smooth(since / 0.6);
+        p.tongue = spec.pant ? 0.7 : 0; p.jaw = 0.2 * p.tongue;
+      }
+      if (spec.curl) {   // the tail drops to the ground behind, sweeps forward round the near hind paw, tip turned up
+        const dirs = [255, 345, 2, 8, 55];   // absolute directions of the five segments (0 forward, 90 up)
+        const pitch = Math.atan2(-(p.sy - p.hy), p.sx - p.hx) / D2R;
+        const curl = dirs.map((a, i) => wrap((i ? dirs[i - 1] - a : 180 + pitch - a) / 360) * 360);
+        const k = smooth((since - 0.35) / 0.9);
+        p.tailFront = k > 0.3 ? 1 : 0;
+        for (let i = 0; i < 5; i++) p.tail[i] = lerp(p.tail[i], curl[i], smooth((since - 0.3 - 0.1 * i) / 0.7));
+        p.tail[4] += 18 * k * Math.sin(t * 2.3) * Math.sin(t * 0.9 + 1);
+        p.tail[3] += 5 * k * Math.sin(t * 2.3 - 0.7);
+      }
+      return p;
+    }
+
+    // startle: a freeze, head and ears snap up, a stiff jump on the spot, the tail flags up; then alert
+    function startle(p, since, t) {
+      const up = smooth(since / 0.1);
+      p.neck += 18 * up; p.head += 22 * up; p.ear -= 22 * up; p.earFar -= 22 * up; p.eye = 0.4 * up;
+      p.tail[0] += 25 * up; p.flag = spec.flag ? up : 0;
+      if (p.flag) { p.tail[0] = lerp(p.tail[0], 95, p.flag); p.tail[1] = lerp(p.tail[1], -10, p.flag); }
+      const dip = win(since, 0.04, 0.12, 0.12, 0.18) + win(since, 0.5, 0.56, 0.6, 0.78) * 0.8;
+      p.sy += 0.08 * L * dip; p.hy += 0.1 * L * dip;
+      const T = 0.36, e = (since - 0.16) / T;
+      if (e > 0 && e < 1) {
+        const h = B.gpx * T * T / 8 * 4 * e * (1 - e);
+        raise(p, Math.min(h, 0.6 * L));
+        for (const i of [0, 1, 2, 3]) p.f[i][1] -= 0.08 * L * bell(e);   // feet tuck a little
+        p.hx -= 0.06 * L * bell(e); p.sx -= 0.06 * L * bell(e);
+      }
+      p.flex += 0.05 * bell(clamp(e, 0, 1));
+      return p;
+    }
+
+    // roar: draw back and fill the chest, then throw the head forward and down with the jaw wide, ears flat
+    function roar(p, since, t, n) {
+      let j = 0, pull = 0, push = 0;
+      for (let k = 0; k < n; k++) {
+        const e = since - k * per;
+        pull = Math.max(pull, win(e, 0, 0.3, 0.32, 0.5));
+        push = Math.max(push, win(e, 0.3, 0.45, 1.35, 1.75));
+        j = Math.max(j, win(e, 0.32, 0.45, 1.3, 1.65));
+      }
+      const quiver = j * Math.sin(since * TAU * 11) * 0.5;
+      p.neck += 14 * pull - 16 * push; p.head += 14 * pull - 4 * push + quiver * 2;
+      p.sy -= 0.08 * c * pull; p.sx -= 0.06 * c * pull; p.hx -= 0.03 * c * pull;
+      p.sx += 0.08 * c * push; p.sy += 0.05 * c * push;
+      p.jaw = j; p.mouth = j; p.squint = 0.6 * j;
+      p.ear += 30 * push; p.earFar += 30 * push;
+      p.mane = 0.4 * push * Math.sin(since * TAU * 3);
+      p.tail[0] += 12 * push; for (let i = 0; i < 5; i++) p.tail[i] += 10 * push * Math.sin(t * 4 - i);
+      return p;
+    }
+
+    // pounce: gather, spring with the hind legs, fly level with the fore legs reaching, land front feet first
+    function pounce(p, since, t, ctx) {
+      const m = curMove(ctx, t), T = m ? m.t1 - m.t0 : 1.3, tg = 0.34, tl = 0.42, tf = Math.max(0.25, T - tg - tl);
+      const dist = m ? Math.abs(m.to[0] - m.from[0]) : 0;
+      const ox = tt => dist * pounceX(tt, T);                      // how far the origin has come (local px)
+      const prev = ctx.changes && ctx.change ? ctx.changes[ctx.changes.indexOf(ctx.change) - 1] : null;
+      const cr = mixP(p, CROUCH, prev && prev.state === 'crouch' ? 1 : smooth(since / tg));
+      if (since < tg) {   // gather: down into the crouch, hind feet tread
+        const g = since / tg;
+        cr.hy -= 0.05 * c * win(g, 0.5, 0.8, 0.9, 1); cr.tail[4] += 20 * Math.sin(since * 20);
+        cr.f[2][1] -= 0.05 * L * win(g, 0.3, 0.5, 0.5, 0.7); cr.f[3][1] -= 0.05 * L * win(g, 0.55, 0.7, 0.7, 0.9);
+        return cr;
+      }
+      const e = (since - tg) / tf;
+      const H = Math.min(0.8 * L, B.gpx * tf * tf / 8);
+      if (e < 1) {   // in the air: the body follows a ballistic arc; pitch nose-up, level, nose-down
+        const q = base(t);
+        const h = H * 4 * e * (1 - e);
+        const lowStart = (1 - smooth(e / 0.3)) * 0.3 * L;
+        q.sy = -B.SJ + lowStart - h - 0.12 * L * (1 - e) + 0.12 * L * e; q.hy = -B.HJ + lowStart - h + 0.1 * L * (1 - e) - 0.06 * L * e;
+        q.sx = len / 2 + 0.05 * L * bell(e); q.hx = -len / 2 - 0.06 * L * bell(e);
+        q.f[0] = hang(B, q, 0, lerp(-12, -58, smooth(e)), 0.96, lerp(160, 110, e));
+        q.f[1] = hang(B, q, 1, lerp(-20, -64, smooth(e)), 0.93, lerp(160, 110, e));
+        q.f[2] = hang(B, q, 2, lerp(-130, -75, smooth(e)), lerp(0.98, 0.7, e), lerp(170, 140, e));
+        q.f[3] = hang(B, q, 3, lerp(-135, -80, smooth(e)), lerp(0.98, 0.7, e), lerp(170, 140, e));
+        q.neck = lerp(18, 0, e); q.head = lerp(4, -14, e); q.ear = -18; q.earFar = -18; q.blade = 0.3;
+        q.flex = -0.02 + 0.04 * e; q.jaw = 0.3 * win(e, 0.4, 0.7, 1, 1.2);
+        q.tail = [lerp(-10, 20, e), -8, -10, -8, -6];
+        for (const f of q.f) f[1] = Math.min(f[1], 0);
+        return q;
+      }
+      // landing: fore feet planted where they touched down, the hind end comes down and the body absorbs
+      const l = clamp((since - tg - tf) / tl, 0, 1);
+      const q = base(t), land = ox(tg + tf), now = ox(since);
+      const fl = [len / 2 + 0.55 * L, len / 2 + 0.45 * L].map(x => x + land - now);
+      q.f[0] = [fl[0], 0, lerp(110, 100, l)]; q.f[1] = [fl[1], 0, lerp(110, 100, l)];
+      const hl = smooth((l - 0.15) / 0.55);
+      q.f[2] = [lerp(B.neutral[2] - 0.6 * L, B.neutral[2] + 0.1 * L, hl), -0.25 * L * bell(clamp(l / 0.75, 0, 1)), lerp(150, 115, hl)];
+      q.f[3] = [lerp(B.neutral[3] - 0.65 * L, B.neutral[3] + 0.05 * L, hl), -0.25 * L * bell(clamp((l - 0.05) / 0.75, 0, 1)), lerp(150, 115, hl)];
+      const ab = bell(clamp(l / 0.8, 0, 1));
+      q.sy += 0.22 * L * ab; q.hy -= 0.1 * L * (1 - hl) - 0.12 * L * ab * hl;
+      q.sx = lerp(len / 2 + 0.05 * L, len / 2, l);
+      q.neck = lerp(0, -6, ab); q.head = lerp(-14, -6, l); q.ear = -14 * (1 - l); q.earFar = q.ear;
+      q.tail = [lerp(20, B.tailCarry, l), -8, -6, -4, -2];
+      return q;
+    }
+    // the pounce's travel: still while gathering, steady in the air, a short slide to a stop after landing
+    function pounceX(tt, T) {
+      const tg = 0.34, tl = 0.42, tf = Math.max(0.25, T - tg - tl);
+      if (tt <= tg) return 0;
+      if (tt < tg + tf) return 0.92 * (tt - tg) / tf;
+      const e = clamp((tt - tg - tf) / tl, 0, 1);
+      return 0.92 + 0.08 * (1 - (1 - e) * (1 - e));
+    }
+
     // ---- render ----
+    const pat = B.pattern ? Object.assign({ type: 'stripes', n: 10, width: 0.11, legs: true, neck: true, tail: true, full: false, size: 0.07 }, B.pattern) : null;
+    const patC = i => (i % 2 ? (C.stripeDark || C.stripe) : C.stripe);
+    const marksOf = (() => {   // fixed per animal: stripe and spot places along the body (s), and how far down they run
+      if (!pat) return [];
+      const o = [], rnd = k => hash(seed * 31 + k * 7.3);
+      if (pat.type === 'stripes') for (let k = 0; k < pat.n; k++) o.push({ s: (pat.full ? 0.03 : 0.04) + (pat.full ? 0.99 : 0.9) * (k + 0.5 + 0.35 * (rnd(k) - 0.5)) / pat.n, d: pat.full ? 1 : 0.45 + 0.45 * rnd(k + 50), w: pat.width * (0.7 + 0.6 * rnd(k + 90)), lean: 0.06 * (rnd(k + 20) - 0.5) - 0.03 });
+      else for (let k = 0; k < pat.n; k++) o.push({ s: 0.06 + 0.86 * rnd(k), h: rnd(k + 40), r: pat.size * (0.7 + 0.6 * rnd(k + 80)) });
+      return o;
+    })();
     function render(p) {
       const H = [p.hx, p.hy], S = [p.sx, p.sy];
       const dx = S[0] - H[0], dy = S[1] - H[1], Ls = Math.hypot(dx, dy) || 1;
@@ -4715,8 +5864,9 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         const ss = s * Ls + sa * c;
         return [H[0] + u[0] * ss + n[0] * hh, H[1] + u[1] * ss + n[1] * hh];
       };
-      const tk = B.tuck;
-      const torso = [[0, -0.42, 0.05], [0, -0.3, 0.32], [0.05, 0, 0.48], [0.45, 0, 0.42], [0.88, 0, 0.55], [1, 0.22, 0.46],
+      const tk = B.tuck, bl = (p.blade || 0) * 0.12;
+      const str = clamp((Ls / len - 1) * 5, 0, 1) * 0.1;   // a stretched back stays level instead of dipping in the middle
+      const torso = [[0, -0.42, 0.05], [0, -0.3, 0.32], [0.05, 0, 0.48], [0.45, 0, 0.42 + str], [0.82, 0, 0.55 + bl], [0.95, 0.05, 0.5 + 0.5 * bl], [1, 0.22, 0.46],
         [1, 0.45, 0.08], [1, 0.36, -0.3], [1, 0.08, -0.5], [0.72, 0, -0.52], [0.48, 0, -0.5 + 0.3 * tk], [0.22, 0, -0.38 + 0.15 * tk], [0, -0.05, -0.42], [0, -0.3, -0.28]].map(q => at(q[0], q[1], q[2]));
       const legs = [0, 1, 2, 3].map(i => legJoints(B, p, i));
       const th = B.thick;
@@ -4727,58 +5877,154 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         const J = legs[i], col = legC(i), front = i < 2;
         let o = '';
         const wl = L * th;
-        if (front) {
-          o += limb(J.root, J.knee, 0.34 * c * th, 0.2 * wl, col);
-          o += limb(J.knee, J.mid, 0.19 * wl, 0.13 * wl, col);
-          o += limb(J.mid, J.paw, 0.13 * wl, 0.12 * wl, col);
+        const st = pat && pat.legs && pat.type === 'stripes', full = st && pat.full;
+        if (B.hoof) {   // hoofed: muscled forearm and gaskin over a thin cannon, with knobs at knee, hock and fetlock
+          const W = Object.assign({ forearm: [0.17, 0.1], cannon: 0.07, joint: 0.095 }, B.legW || {}), wl = Math.min(L, 1.1 * c) * th, cw = W.cannon * wl;   // widths follow the barrel, not the leg length
+          if (front) {
+            o += limb(J.root, J.knee, 0.36 * c * th, W.forearm[0] * wl * 1.1, col);
+            if (st) for (let k = 0; k < 3; k++) o += band(J.root, J.knee, 0.3 + 0.22 * k, 0.08 * c, 0.3 * c * th, patC(i), 0.3);
+            o += limb(J.knee, J.mid, W.forearm[0] * wl, W.forearm[1] * wl, col);
+          } else {
+            o += limb(J.root, J.knee, 0.5 * c * th, 0.24 * wl, col);
+            const hc = [lerp(J.root[0], J.knee[0], 0.42), lerp(J.root[1], J.knee[1], 0.42)];
+            const ha = Math.atan2(J.knee[1] - J.root[1], J.knee[0] - J.root[0]) / D2R, hl = 0.5 * Math.hypot(J.knee[0] - J.root[0], J.knee[1] - J.root[1]) + 0.08 * c;
+            o += ell(hc, hl, 0.3 * c * th, ha, col);
+            if (st) for (let k = 0; k < 3; k++) o += band(J.root, J.knee, 0.2 + 0.2 * k, 0.09 * c, 0.5 * c * th, patC(i), 0.4);
+            o += limb(J.knee, J.mid, W.forearm[0] * wl * 1.05, W.forearm[1] * wl * 0.95, col);
+          }
+          o += limb(J.mid, J.paw, cw, cw * 0.95, col);
+          const fet = [lerp(J.paw[0], J.mid[0], 0.14), lerp(J.paw[1], J.mid[1], 0.14)];
+          o += `<circle cx="${r1(J.mid[0])}" cy="${r1(J.mid[1])}" r="${r1(W.joint * wl / 2)}" fill="${col}"/><circle cx="${r1(fet[0])}" cy="${r1(fet[1])}" r="${r1(0.85 * W.joint * wl / 2)}" fill="${col}"/>`;
+          if (st) {
+            o += band(J.knee, J.mid, 0.3, 0.07 * c, W.forearm[0] * wl * 1.05, patC(i), 0.3) + band(J.knee, J.mid, 0.65, 0.06 * c, W.forearm[1] * wl * 1.1, patC(i), 0.3);
+            if (full) for (const uu of [0.3, 0.55, 0.78]) o += band(J.mid, J.paw, uu, 0.045 * c, cw * 1.1, patC(i), 0);
+          }
         } else {
-          o += limb(J.root, J.knee, 0.5 * c * th, 0.24 * wl, col);
-          const hc = [lerp(J.root[0], J.knee[0], 0.42), lerp(J.root[1], J.knee[1], 0.42)];   // the haunch
-          o += ell(hc, 0.5 * Math.hypot(J.knee[0] - J.root[0], J.knee[1] - J.root[1]) + 0.08 * c, 0.3 * c * th, Math.atan2(J.knee[1] - J.root[1], J.knee[0] - J.root[0]) / D2R, col);
-          o += limb(J.knee, J.mid, 0.19 * wl, 0.11 * wl, col);
-          o += limb(J.mid, J.paw, 0.11 * wl, 0.12 * wl, col);
+          if (front) {
+            o += limb(J.root, J.knee, 0.34 * c * th, 0.2 * wl, col);
+            o += limb(J.knee, J.mid, 0.19 * wl, 0.13 * wl, col);
+            o += limb(J.mid, J.paw, 0.13 * wl, 0.12 * wl, col);
+          } else {
+            o += limb(J.root, J.knee, 0.5 * c * th, 0.24 * wl, col);
+            const hc = [lerp(J.root[0], J.knee[0], 0.42), lerp(J.root[1], J.knee[1], 0.42)];   // the haunch
+            const ha = Math.atan2(J.knee[1] - J.root[1], J.knee[0] - J.root[0]) / D2R, hl = 0.5 * Math.hypot(J.knee[0] - J.root[0], J.knee[1] - J.root[1]) + 0.08 * c;
+            o += ell(hc, hl, 0.3 * c * th, ha, col);
+            if (st) for (let k = 0; k < 3; k++) o += band(J.root, J.knee, 0.2 + 0.2 * k, 0.09 * c, 0.5 * c * th, patC(i), 0.4);
+            o += limb(J.knee, J.mid, 0.19 * wl, 0.11 * wl, col);
+            o += limb(J.mid, J.paw, 0.11 * wl, 0.12 * wl, col);
+          }
+          if (st) {
+            o += band(J.knee, J.mid, 0.3, 0.07 * c, 0.15 * wl, patC(i), 0.3) + band(J.knee, J.mid, 0.65, 0.06 * c, 0.13 * wl, patC(i), 0.3);
+            if (front) o += band(J.root, J.knee, 0.65, 0.08 * c, 0.25 * wl, patC(i), 0.3);
+          }
         }
         const pa = p.f[i][1] < -0.5 ? (p.f[i][2] - (front ? 100 : 105)) * 0.6 : 0;
-        o += ell([J.paw[0] + 0.05 * L, J.paw[1] - 0.05 * L * B.paw], 0.13 * L * B.paw, 0.065 * L * B.paw, -pa, pawC(i));
+        if (B.hoof) {   // a small hoof: flat sole, sloping front wall
+          const z = 0.11 * L * B.paw, a = -pa * D2R, ca = Math.cos(a), sa = Math.sin(a);
+          const P = q => [J.paw[0] + q[0] * ca - q[1] * sa, J.paw[1] + q[0] * sa + q[1] * ca];
+          o += `<path d="M${P2(P([-0.45 * z, 0]))}L${P2(P([0.6 * z, 0]))}L${P2(P([0.25 * z, -0.75 * z]))}L${P2(P([-0.4 * z, -0.8 * z]))}Z" fill="${i % 2 ? C.hoofDark : C.hoof}"/>`;
+        } else o += ell([J.paw[0] + 0.05 * L, J.paw[1] - 0.05 * L * B.paw], 0.13 * L * B.paw, 0.065 * L * B.paw, -pa, pawC(i));
         return o;
       };
-      // tail chain
+      // tail chain; a segment swung out of the picture (yaw) looks shorter
       const tailPts = [at(0, -0.3, 0.3)];
       let ta = 180 + pitch - p.tail[0];
-      const segL = B.tail / 5;
+      const segL = B.tail / 5, yaw = p.yaw || [0, 0, 0, 0, 0];
       for (let i = 0; i < 5; i++) {
         if (i) ta -= p.tail[i];
-        const d = dirv(ta), q = tailPts[i];
-        tailPts.push([q[0] + d[0] * segL, Math.min(q[1] + d[1] * segL, -0.12 * c)]);   // a tail lies on the ground, never under it
+        const d = dirv(ta), q = tailPts[i], sl = segL * Math.cos(clamp(yaw[i], -80, 80) * D2R);
+        tailPts.push([q[0] + d[0] * sl, Math.min(q[1] + d[1] * sl, -0.12 * c)]);   // a tail lies on the ground, never under it
       }
       let tail = '';
-      const tw = B.tailWidth;
-      for (let i = 0; i < 5; i++) tail += limb(tailPts[i], tailPts[i + 1], lerp(tw[0], tw[1], i / 5) * c, lerp(tw[0], tw[1], (i + 1) / 5) * c, i === 4 && C.tailTip ? C.tailTip : coat);
+      const tw = B.tailWidth, flag = p.flag > 0.5 && C.flag;
+      if (p.tailFront > 0.5) for (let i = 0; i < 5; i++) tail += limb(tailPts[i], tailPts[i + 1], lerp(tw[0], tw[1], i / 5) * c + 0.1 * c, lerp(tw[0], tw[1], (i + 1) / 5) * c + 0.1 * c, C.coatDark);   // a shadow edge where it lies over the haunch
+      for (let i = 0; i < 5; i++) tail += limb(tailPts[i], tailPts[i + 1], lerp(tw[0], tw[1], i / 5) * c, lerp(tw[0], tw[1], (i + 1) / 5) * c, flag ? C.flag : i === 4 && C.tailTip ? C.tailTip : coat);
+      if (pat && pat.tail && pat.type === 'stripes') for (let i = 1; i < 4; i++) tail += band(tailPts[i], tailPts[i + 1], 0.5, 0.35 * segL, lerp(tw[0], tw[1], (i + 0.5) / 5) * c * 1.05, C.stripe);
+      const ym = (yaw[1] + yaw[2] + yaw[3]) / 3;
       // neck and head
       const N0 = at(1, 0.05, 0.22);
-      const na = pitch + p.neck, nd = dirv(na);
-      const N1 = [N0[0] + nd[0] * B.neck, N0[1] + nd[1] * B.neck];
-      const neck = limb(N0, N1, 0.62 * c * th, 0.5 * B.head, coat);
-      const kit = { r1, P2, blob, blobD, limb, ell, ear, dirv, lerp, clamp, at, B, C, legs };
+      const na = pitch + p.neck, bend = B.neckBend || 0;
+      let N1, Nm = null;
+      if (bend) { const d1 = dirv(na - bend); Nm = [N0[0] + d1[0] * B.neck / 2, N0[1] + d1[1] * B.neck / 2]; const d2 = dirv(na + bend); N1 = [Nm[0] + d2[0] * B.neck / 2, Nm[1] + d2[1] * B.neck / 2]; }
+      else { const nd = dirv(na); N1 = [N0[0] + nd[0] * B.neck, N0[1] + nd[1] * B.neck]; }
+      const nw0 = 0.62 * c * th * B.neckThick, nw1 = 0.5 * B.head * Math.min(1, B.neckThick);
+      let neck = Nm ? limb(N0, Nm, nw0, lerp(nw0, nw1, 0.5), coat) + limb(Nm, N1, lerp(nw0, nw1, 0.5), nw1, coat) : limb(N0, N1, nw0, nw1, coat);
+      if (pat && pat.neck && pat.type === 'stripes') {
+        const segs = Nm ? [[N0, Nm], [Nm, N1]] : [[N0, N1]];
+        const nn = Math.max(1, Math.round((pat.neckN || 3) / segs.length)), nwid = (pat.neckWidth || 0.08) * c;
+        for (const [a, b] of segs) for (let k = 0; k < nn; k++) { const uu = (k + 0.6) / (nn + 0.2); neck += band(a, b, uu, nwid, lerp(nw0, nw1, uu) * (pat.full ? 1.02 : 0.9), C.stripe, 0.2); }
+      }
+      const kit = { r1, P2, blob, blobD, limb, band, ell, ear, dirv, lerp, clamp, at, B, C, legs, antlers, horns };
       const headSvg = spec.head ? spec.head(p, B, C, kit) : ell([0.4 * B.head, 0], 0.5 * B.head, 0.3 * B.head, 0, coat);
-      const headFar = spec.headFar ? spec.headFar(p, B, C, kit) : '';
+      let headFar = spec.headFar ? spec.headFar(p, B, C, kit) : '';
+      let headNear = '';
+      const sway = 2 * (p.mane || 0);
+      if (B.antlers) { headFar = `<g transform="translate(${r1(-0.05 * B.head)} ${r1(-0.02 * B.head)})">${antlers(B.antlers, B.head, C.antlerDark, sway)}</g>` + headFar; headNear += antlers(B.antlers, B.head, C.antler, sway); }
+      if (B.horns) { headFar = `<g transform="translate(${r1(-0.06 * B.head)} 0)">${horns(B.horns, B.head, C.hornDark)}</g>` + headFar; headNear += horns(B.horns, B.head, C.horn); }
       const HT = `translate(${P2(N1)}) rotate(${r1(-p.head)})`;
+      // mane: a ruff round the neck and the back of the head, or a crest along the top of the neck
+      let maneBack = '', maneFront = '';
+      if (B.mane) {
+        const M = Object.assign({ style: 'ruff', size: 1 }, B.mane), mc = C.mane || C.coatDark, md = C.maneDark || C.coatDark;
+        const sw = p.mane || 0;
+        if (M.style === 'ruff') {
+          const cen = [lerp(N0[0], N1[0], 0.62), lerp(N0[1], N1[1], 0.62)], R = 0.75 * B.head * M.size, ruff = (r, k0) => {
+            const pts = [];
+            for (let k = 0; k < 18; k++) { const a = k / 18 * TAU, rr = r * (k % 2 ? 0.78 : 1.06 + 0.08 * Math.sin(k * 1.7 + k0 + sw * 2)); pts.push([cen[0] + Math.cos(a) * rr * 1.08 - 0.12 * R, cen[1] + Math.sin(a) * rr]); }
+            return pts;
+          };
+          maneBack = blob(ruff(R * 1.08, 1), md);
+          maneFront = blob(ruff(R * 0.88, 2).map(q => [q[0] - 0.08 * R, q[1] + 0.06 * R]), mc);
+        } else {   // crest: short upright hair along the top edge of the neck
+          const segs = Nm ? [[N0, Nm], [Nm, N1]] : [[N0, N1]];
+          for (const [a, b] of segs) {
+            const ddx = b[0] - a[0], ddy = b[1] - a[1], l = Math.hypot(ddx, ddy) || 1, nx = ddy / l, ny = -ddx / l, pts = [];
+            const half = k => lerp(nw0, nw1, k) / 2;
+            for (let k = 0; k <= 6; k++) { const q = k / 6; pts.push([a[0] + ddx * q + nx * (half(q) - 0.02 * c), a[1] + ddy * q + ny * (half(q) - 0.02 * c)]); }
+            for (let k = 6; k >= 0; k--) { const q = k / 6, hgt = (0.18 + 0.04 * Math.sin(k * 2.1 + sw)) * c * M.size; pts.push([a[0] + ddx * q + nx * (half(q) + hgt) - ddx / l * 0.03 * c * sw, a[1] + ddy * q + ny * (half(q) + hgt)]); }
+            maneFront += blob(pts, mc);
+          }
+        }
+      }
       let o = '';
       o += `<g transform="${HT}">${headFar}</g>`;
-      const front = p.tailFront > 0.5;
+      const front = p.tailFront > 0.5 || ym > 25;
       o += drawLeg(3) + drawLeg(1) + (front ? '' : tail);
       o += blob(torso, coat);
+      if (B.hump) {   // one or two humps on the back, carried with the spine
+        const Hm = Object.assign({ n: 1, size: 0.6, at: 0.55 }, B.hump);
+        for (let k = 0; k < Hm.n; k++) {
+          const s0 = Hm.n === 1 ? Hm.at : Hm.at - 0.17 + 0.34 * k, z = Hm.size;
+          o += blob([at(s0 - 0.24, 0, 0.36), at(s0 - 0.12, 0, 0.45 + 0.55 * z), at(s0 + 0.02, 0, 0.5 + 0.8 * z), at(s0 + 0.14, 0, 0.45 + 0.5 * z), at(s0 + 0.24, 0, 0.36), at(s0, 0, 0.2)], coat);
+        }
+      }
       if (C.belly) o += blob([at(0.95, 0.1, -0.22), at(0.98, 0.3, -0.3), at(0.9, 0.05, -0.5), at(0.6, 0, -0.5), at(0.5, 0, -0.42 + 0.3 * tk)], C.belly);
+      if (pat) {   // stripes or spots that ride on the body (they follow the spine as it bends)
+        const lo = s => s < 0.22 ? lerp(-0.42, -0.38 + 0.15 * tk, s / 0.22) : s < 0.48 ? lerp(-0.38 + 0.15 * tk, -0.5 + 0.3 * tk, (s - 0.22) / 0.26) : s < 0.72 ? lerp(-0.5 + 0.3 * tk, -0.52, (s - 0.48) / 0.24) : -0.5;
+        const hi = s => s < 0.45 ? lerp(0.46, 0.4, s / 0.45) : lerp(0.4, 0.5, (s - 0.45) / 0.5);
+        for (const m of marksOf) {
+          if (pat.type === 'stripes') {
+            const top = hi(m.s) - 0.03, bot = lerp(top, lo(m.s) + 0.1, m.d), pts = [], w = m.w;
+            for (let k = 0; k <= 4; k++) { const q = k / 4, h = lerp(top, bot, q); pts.push(at(m.s + m.lean * q + 0.02 * Math.sin(q * 5 + m.s * 20), -w / 2 * (1 - 0.8 * q * q), h)); }
+            for (let k = 4; k >= 0; k--) { const q = k / 4, h = lerp(top, bot, q); pts.push(at(m.s + m.lean * q + 0.02 * Math.sin(q * 5 + m.s * 20), w / 2 * (1 - 0.8 * q * q), h)); }
+            o += blob(pts, C.stripe);
+          } else {
+            const h = lerp(lo(m.s) + 0.15, hi(m.s) - 0.12, m.h), q = at(m.s, 0, h);
+            o += ell(q, m.r * c, m.r * c * 0.8, pitch * -1 + 20 * (m.h - 0.5), C.stripe);
+            if (pat.type === 'rosettes') o += ell(q, m.r * c * 0.55, m.r * c * 0.42, -pitch, C.spotInner || C.coatDark);
+          }
+        }
+      }
       if (spec.marks) o += spec.marks(p, B, C, kit);
-      o += neck + (spec.collar ? spec.collar(p, B, C, kit, N0, N1) : '');
+      o += maneBack + neck + (spec.collar ? spec.collar(p, B, C, kit, N0, N1) : '') + maneFront;
       o += drawLeg(2) + drawLeg(0) + (front ? tail : '');
-      o += `<g transform="${HT}">${headSvg}</g>`;
+      o += `<g transform="${HT}">${headSvg}${headNear}</g>`;
       return o;
     }
 
     const def = {
       name: spec.name, height: Math.round(B.total), initial: 'stand', blend: 0.25, quad: true, body: B,
-      states, pose, render, ease: easeFor(B),
+      states, pose, render, ease: easeFor(B, pounceX),
       draw: (t, state, since) => render(pose(state, since, t, {})),
     };
     return def;
@@ -4786,13 +6032,14 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
 
   // Travel speed profile: speed ramps up over the first ~0.6 s and down over the last ~0.6 s; a move that
   // starts as the last one ends (same direction) carries its speed on, so walk -> trot never stops.
-  function easeFor(B) {
+  // A pounce has its own profile (still, then flying, then a short slide).
+  function easeFor(B, pounceX) {
     const prof = (m, moves, depth) => {
       const T = m.t1 - m.t0, dist = Math.hypot(m.to[0] - m.from[0], m.to[1] - m.from[1]);
       const dir = Math.sign(m.to[0] - m.from[0]);
-      const same = o => o !== m && o.t1 > o.t0 && Math.sign(o.to[0] - o.from[0]) === dir;
-      const prev = depth < 20 ? (moves || []).find(o => same(o) && Math.abs(o.t1 - m.t0) < 1e-6) : null;
-      const next = (moves || []).find(o => same(o) && Math.abs(o.t0 - m.t1) < 1e-6);
+      const same = o => o !== m && o.t1 > o.t0 && Math.sign(o.to[0] - o.from[0]) === dir && !alone(o);
+      const prev = depth < 20 ? (moves || []).find(o => same(o) && Math.abs(o.t1 - m.t0) < 2e-3) : null;
+      const next = (moves || []).find(o => same(o) && Math.abs(o.t0 - m.t1) < 2e-3);
       const v0 = prev ? prof(prev, moves, depth + 1).vc : 0;
       const ta = Math.min(B.ramp, 0.45 * T), td = next ? 0 : Math.min(B.ramp, 0.45 * T);
       let vc = (dist - ta * v0 / 2) / (T - ta / 2 - td / 2);
@@ -4800,6 +6047,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       return { T, dist, v0, vc, ta, td };
     };
     return function (u, m, moves) {
+      if (alone(m) && pounceX) return pounceX(clamp(u, 0, 1) * (m.t1 - m.t0), m.t1 - m.t0);
       const q = prof(m, moves, 0);
       if (q.dist < 1e-6 || q.T <= 0) return u;
       const tt = clamp(u, 0, 1) * q.T, sA = q.ta * (q.v0 + q.vc) / 2, mid = q.T - q.ta - q.td;
@@ -4812,14 +6060,1091 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
   }
 
   // the order in which paws touch down during one cycle at a steady speed vr (leg lengths per second)
-  function footfalls(B, vr, cycles) {
-    const G = gaitAt(B, vr);
+  function footfalls(B, vr, force) {
+    const G = gaitAt(B, vr, force);
     return { order: [0, 1, 2, 3].sort((a, b) => G.off[a] - G.off[b]), off: G.off, duty: G.duty, w: G.w };
   }
 
-  const CharQuad = { make, bodyOf, locomote, legJoints, gaitAt, footfalls, GAITS, easeFor, chainAt, ear, blobD, limb };
+  const CharQuad = { make, bodyOf, locomote, legJoints, gaitAt, footfalls, GAITS, easeFor, chainAt, ear, blobD, limb, band, antlers, horns };
   g.CharQuad = CharQuad;
   if (typeof module !== 'undefined' && module.exports) module.exports = CharQuad;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+}).call(G);
+
+// ---- src/serpent.js ----
+(function (module, exports, require) {
+// src/serpent.js - CharSerpent: a legless side-view body (snakes) for puppets. A snake file calls
+// CharSerpent.make({ name, body, palette, pattern }) and registers the result in CharPuppets (see
+// extras/puppets/snake.js and docs/ANIMALS-OTHER.md). The result follows the puppet contract of
+// extras/puppets/bird.js: states, pose(state, since, t, ctx) -> numbers, render(numbers) -> SVG.
+//
+// The body is a tube of `segments` points that follows the path its head took. The head lays down a track
+// on the ground: x from the stage's moves, depth z from a fixed sine (lateral undulation seen slightly from
+// above, so the far bends read as gentle arcs and the near bends sit on the ground line). A coil is more
+// track: the head spirals inward and climbs onto its own loops. Every body point sits on the track at a
+// fixed distance behind the head, so the body slides along its own path; nothing waves in place and no
+// ground point slides sideways. rear/strike/look bend only the front part (an S in the vertical plane
+// standing on the track). Everything is a pure function of the time and the state history
+// (ctx.changes from the stage), so any frame is the same in any seek order.
+(function (g) {
+  'use strict';
+  const D2R = Math.PI / 180, TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const smooth = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const bell = u => (u <= 0 || u >= 1) ? 0 : Math.sin(Math.PI * u);
+  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const r1 = v => Math.round(v * 10) / 10;
+  const P2 = p => r1(p[0]) + ' ' + r1(p[1]);
+
+  // ---------- body from numbers (px at scale 1) ----------
+  const BODY = { length: 260, thick: 16, head: 22, headWidth: 12, neck: 0.62, taper: 0.42, wave: 0.42, sway: 0.055,
+    depth: 0.32, rear: 0.42, rise: 1, coil: 0.85, turns: 1.75, speed: 0.6, segments: 60 };
+  const RAMP = 0.4;
+  function bodyOf(spec) {
+    const b = Object.assign({}, BODY, (spec && spec.body) || {});
+    // the coil: a spiral p(phi) = (R sin phi, R0 - R cos phi) in (forward, depth), R shrinking to 0.42 R0
+    const PHI = TAU * b.turns, ri = 0.42;
+    b.R0 = b.coil * b.length / (PHI * (1 + ri) / 2);
+    const tab = [[0, 0, 0, 0]];
+    let e = 0, pr = [0, 0];
+    for (let i = 1; i <= 240; i++) {
+      const ph = PHI * i / 240, R = b.R0 * (1 - (1 - ri) * ph / PHI), p = [R * Math.sin(ph), b.R0 - R * Math.cos(ph)];
+      e += Math.hypot(p[0] - pr[0], p[1] - pr[1]); tab.push([ph, e, p[0], p[1]]); pr = p;
+    }
+    b.spiral = tab; b.Lc = e;
+    b.coilTime = r1(0.9 * e / (b.speed * b.length));
+    b.height = Math.max(b.thick, b.headWidth) + 12;
+    return b;
+  }
+  function spiralAt(B, e) {   // body units -> [forward, depth, height] on the coil
+    const T = B.spiral; e = clamp(e, 0, B.Lc);
+    let lo = 0, hi = T.length - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m][1] <= e) lo = m; else hi = m; }
+    const a = T[lo], c = T[hi], u = (e - a[1]) / ((c[1] - a[1]) || 1), ph = lerp(a[0], c[0], u);
+    // inner loops ride up onto the outer ones
+    return [lerp(a[2], c[2], u), lerp(a[3], c[3], u), 0.85 * B.thick * smooth((ph - 1.55 * Math.PI) / (0.9 * Math.PI))];
+  }
+
+  // ---------- state history ----------
+  function history(ctx, state, since, t) {
+    const ch = ctx.changes && ctx.changes.length ? ctx.changes : [{ t: t - since, state, args: ctx.args || {} }];
+    const list = ch.map((c, i) => ({ c, i })).filter(o => o.c.t <= t + 1e-9).sort((a, b) => a.c.t - b.c.t || a.i - b.i).map(o => o.c);
+    // slither(rise=s): the neck lifts into the S that long before the move ends, and the S stays up after it
+    const out = [];
+    list.forEach((c, i) => {
+      out.push(c);
+      const rise = c.state === 'slither' ? +(c.args || {}).rise : 0;
+      const m = rise > 0 ? (ctx.moves || []).find(o => Math.abs(o.t0 - c.t) < 1e-6) : null;
+      if (!m) return;
+      const tr = Math.max(c.t, m.t1 - rise), nx = list[i + 1];
+      if (tr <= t + 1e-9 && (!nx || nx.t > tr)) out.push({ t: tr, state: 'rear', args: {}, rise: true });
+    });
+    return out;
+  }
+  // raise (0 lying .. 1 the S) and lift (a small head lift) follow the states, eased from wherever they were
+  const TARGET = { rest: [0, 0], slither: [0, 0.5], coil: [0, 0.3], rear: [1, 0], strike: [1, 0] };
+  function posture(list, t) {
+    let r = { from: 0, to: 0, t0: -1e9, dur: 0.6 }, l = { from: 0, to: 0, t0: -1e9, dur: 0.4 };
+    const val = (o, tt) => lerp(o.from, o.to, smooth((tt - o.t0) / o.dur));
+    let last = null;
+    for (const c of list) {
+      const keep = c.state === 'rest' && c.auto && last && last.rise;   // the S raised during a slither stays up
+      const tg = keep ? null : TARGET[c.state], a = c.args || {};
+      last = c;
+      const tr = tg ? tg[0] : r.to;
+      let tl = tg ? tg[1] : l.to;
+      if (c.state === 'look' && a.at !== undefined && a.at !== 'front' && a.at !== '') tl = 1;
+      const rv = val(r, c.t), lv = val(l, c.t);
+      r = { from: rv, to: tr, t0: c.t, dur: tr > rv ? 0.75 : 0.6 };
+      l = { from: lv, to: tl, t0: c.t, dur: 0.4 };
+    }
+    return { raise: val(r, t), lift: val(l, t) };
+  }
+  // the strike: the S straightens in 3 frames, holds, recoils
+  const STRIKE = 0.8;
+  const strikeK = tau => tau < 0 || tau > STRIKE ? 0 : tau < 0.1 ? smooth(tau / 0.1) : tau < 0.2 ? 1 : 1 - smooth((tau - 0.2) / 0.42);
+  // the tongue: flicks (out, flutter, in) in flick states and now and then at rest
+  function tongueAt(list, t, cur) {
+    let out = 0, ph = 0;
+    const flickAt = (t0, n, per) => { const u = (t - t0) / per, k = Math.floor(u); if (u >= 0 && k < n) { const f = u - k; out = Math.max(out, Math.pow(bell(f), 0.5)); ph = (t - t0); } };
+    for (const c of list) if (c.state === 'flick') flickAt(c.t + 0.05, 3, 0.28);
+    if (cur.state !== 'strike') {
+      const k = Math.floor(t / 2.6), t0 = k * 2.6 + 0.4 + hash(k + 7) * 1.4;
+      flickAt(t0, 2, 0.26);
+    }
+    return [out, 14 * Math.sin(ph * TAU * 13) * out];
+  }
+
+  // ---------- the track ----------
+  // pieces: { a, len, kind: 'line'|'coil', ... }; sigma = distance along the track (world px)
+  function track(B, ctx, list, t) {
+    const sc = ctx.scale || 1, L = B.length * sc, A = B.sway * L, lam = B.wave * L;
+    const all = (ctx.moves || []).slice().sort((p, q) => p.t0 - q.t0);
+    const first = all.find(m => Math.abs(m.to[0] - m.from[0]) > 1e-6);
+    const dir0 = first ? Math.sign(first.to[0] - first.from[0]) : (ctx.facing || 1);
+    const x0 = all.length ? all[0].from[0] : ctx.x;
+    const T = { sc, L, A, lam, x0, dir0, pieces: [] };
+    const ev = all.filter(m => m.t0 <= t).map(m => ({ t: m.t0, m }));
+    for (const c of list) if (c.state === 'coil') {
+      // a coil waits for a running move to end
+      let tc = c.t;
+      for (const m of all) if (m.t0 <= c.t + 1e-9 && m.t1 > tc) tc = m.t1;
+      if (tc <= t) ev.push({ t: tc, coil: c });
+    }
+    ev.sort((a, b) => a.t - b.t);
+    let sig = 0, E = [x0, 0, A], wz = [A, 0], dir = dir0;
+    for (let i = 0; i < ev.length; i++) {
+      const e = ev[i], tEnd = Math.min(t, i + 1 < ev.length ? ev[i + 1].t : Infinity);
+      if (e.m) {
+        const m = e.m, dx = m.to[0] - m.from[0];
+        if (Math.abs(dx) < 1e-6) continue;
+        const x = tEnd >= m.t1 ? m.to[0] : ctx.path ? ctx.path(tEnd).x : m.to[0];
+        const len = Math.abs(x - m.from[0]);
+        dir = Math.sign(dx);
+        T.pieces.push({ a: sig, len, kind: 'line', x: E[0], h: E[1], dir, wz: wz.slice() });
+      } else {
+        const u = smooth((tEnd - e.t) / B.coilTime), len = B.Lc * sc * u;
+        T.pieces.push({ a: sig, len, kind: 'coil', x: E[0], h: E[1], z: E[2], dir });
+      }
+      const p = T.pieces[T.pieces.length - 1];
+      sig += p.len; E = pointAt(B, T, sig);
+      if (p.kind === 'coil' && p.len > 0) wz = [E[2], sig];
+    }
+    T.head = sig;
+    return T;
+  }
+  function pointAt(B, T, s) {   // world [x, h, z] of the track at sigma s (h: height of the belly)
+    const P = T.pieces;
+    let k = -1;
+    for (let i = 0; i < P.length; i++) if (P[i].a <= s + 1e-9) k = i;
+    if (s < 0 || k < 0) return [T.x0 + T.dir0 * s, 0, T.A + T.A * Math.sin(TAU * s / T.lam)];
+    const p = P[k], d = Math.min(s - p.a, p.len);
+    if (p.kind === 'line') return [p.x + p.dir * d, p.h * (1 - smooth(d / (0.3 * T.L))), p.wz[0] + T.A * Math.sin(TAU * (p.a + d - p.wz[1]) / T.lam)];
+    const q = spiralAt(B, d / T.sc);
+    return [p.x + p.dir * q[0] * T.sc, p.h + q[2] * T.sc, p.z + q[1] * T.sc];
+  }
+
+  // ---------- the raised S ----------
+  // angle along the free part (u 0 at the base on the ground .. 1 at the head), degrees from forward toward up
+  const SKEY = [[0, 0], [0.16, 62], [0.36, 112], [0.56, 112], [0.76, 52], [0.9, 8], [1, 0]];
+  function sAngle(u) {
+    for (let i = 1; i < SKEY.length; i++) if (u <= SKEY[i][0]) { const a = SKEY[i - 1], b = SKEY[i]; return lerp(a[1], b[1], smooth((u - a[0]) / (b[0] - a[0]))); }
+    return 0;
+  }
+
+  function width(B, s) {   // tube diameter at s px behind the snout (body units)
+    const u = s / B.length, hu = B.head / B.length, t = B.thick;
+    if (u < 0.3) return t * lerp(B.neck, 1, smooth((u - hu) / (0.3 - hu)));
+    if (u < 1 - B.taper) return t;
+    return t * Math.max(0.05, Math.pow((1 - u) / B.taper, 0.85));
+  }
+
+  function make(spec) {
+    const B = bodyOf(spec);
+    const C = Object.assign({ body: '#b99b5a', bodyDark: '#8a7040', band: '#4f3826', belly: '#efe1bb', bellyDark: '#cdb98d',
+      eye: '#d8a227', pupil: '#16110d', tongue: '#c8343e', mouth: '#e7a3a0', mouthDark: '#b9706e' }, spec.palette || {});
+    const pat = Object.assign({ every: 0.085, width: 0.42, from: 0.13, depth: 0.62, head: true }, spec.pattern || {});
+    const N = B.segments;
+
+    function pose(state, since, t, ctx) {
+      ctx = ctx || {};
+      if (ctx.x === undefined) ctx = Object.assign({ x: 0, y: 0, facing: 1 }, ctx);
+      const list = history(ctx, state, since, t);
+      const cur = list[list.length - 1] || { state, t: t - since, args: {} };
+      const T = track(B, ctx, list, t), sc = T.sc, L = T.L, f = ctx.facing || 1, K = B.depth;
+      const pst = posture(list, t);
+      // the strike in progress (latest strike change) and its target, fixed where it was just before the strike
+      let k = 0, beta = 20;
+      const sk = list.slice().reverse().find(c => c.state === 'strike');
+      const F = B.rear * L;                                      // free length of the S (world px)
+      const base = pointAt(B, T, T.head - F);
+      if (sk) {
+        k = strikeK(t - sk.t);
+        if (k > 0) {
+          const at = (sk.args || {}).at;
+          let w = null;
+          if (at !== undefined && at !== '' && ctx.place) { try { w = ctx.place(at, sk.t - 0.1); } catch (e) { w = null; } }
+          const bh = base[1] + B.thick * sc / 2 + K * base[2];
+          if (w) beta = Math.atan2((ctx.y - w[1]) - bh, Math.max(0.3 * F, (w[0] - base[0]) * f)) / D2R;
+          beta = clamp(beta, -25, 40);
+        }
+      }
+      const raise = Math.max(pst.raise, k), W = smooth(Math.min(1, raise / 0.45));
+      // look: the head pitches toward a place (eased in and out over 0.35 s)
+      let pitch = 0;
+      const lookArgs = c => c && c.state === 'look' && c.args && c.args.at !== undefined && c.args.at !== 'front' && c.args.at !== '' ? c.args.at : null;
+      const prev = list[list.length - 2];
+      let la = lookArgs(cur), lw = smooth((t - cur.t) / 0.35);
+      if (!la && prev && lookArgs(prev) && t - cur.t < 0.35) { la = lookArgs(prev); lw = 1 - smooth((t - cur.t) / 0.35); }
+      // the S in its vertical plane: cumulative (forward, up) at M steps from the base
+      const M = 28, sp = [[0, 0]];
+      const endAng = 0;
+      for (let i = 0; i < M; i++) {
+        const u = (i + 0.5) / M, th = lerp(raise * (sAngle(u) + (u > 0.9 ? endAng : 0)), beta, k) * D2R;
+        const q = sp[i];
+        sp.push([q[0] + Math.cos(th) * F / M, q[1] + Math.sin(th) * F / M]);
+      }
+      const S = u => { const x = u * M, i = Math.min(M - 1, Math.floor(x)), v = x - i; return [lerp(sp[i][0], sp[i + 1][0], v), lerp(sp[i][1], sp[i + 1][1], v)]; };
+      const breathe = 1 + 0.025 * Math.sin(t * 2.1) * (cur.state === 'slither' ? 0 : 1);
+      // body points: local [x, y], depth key, diameter, dorsal normal
+      const pts = [], w3 = [];
+      const ibH = Math.max(1, Math.round(B.head / (B.length / N)));
+      const liftPx = 0.05 * L * pst.lift;
+      for (let i = 0; i <= N; i++) {
+        const s = i / N * L, tp = pointAt(B, T, T.head - s);
+        const rad = width(B, s / sc) * sc / 2 * (i > N * 0.25 ? breathe : 1);
+        let x = tp[0], h = tp[1] + rad, z = tp[2], nx = 0, ny = -1;
+        if (s < F && W > 0) {
+          const u = 1 - s / F, q = S(u);
+          const du = 0.5 / M, q2 = S(Math.min(1, u + du)), q1 = S(Math.max(0, u - du));
+          const th = Math.atan2(q2[1] - q1[1], q2[0] - q1[0]);
+          x = lerp(x, base[0] + f * q[0], W); h = lerp(h, base[1] + B.thick * sc / 2 + q[1], W); z = lerp(z, base[2], W);
+          const dn = [-Math.sin(th), -Math.cos(th)];
+          nx = lerp(0, dn[0], W); ny = lerp(-1, dn[1], W);
+          const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+        }
+        if (s < 0.22 * L) h += liftPx * Math.pow(1 - s / (0.22 * L), 2) * (1 - W);
+        if (i === 0 || i === ibH) w3.push([x, h, z]);
+        pts.push(r1((x - ctx.x) * f / sc), r1(-(h + K * z) / sc), r1(z - 2 * h), r1(2 * rad / sc), Math.round(nx * 100) / 100, Math.round(ny * 100) / 100);
+      }
+      if (la && ctx.place) {
+        const w = ctx.place(la);
+        if (w) {
+          const hx = pts[0] * sc * f + ctx.x, hy = ctx.y + pts[1] * sc;
+          const dx = (w[0] - hx) * f, dy = hy - w[1];
+          if (dx > 0) pitch = clamp(Math.atan2(dy, dx) / D2R, -30, 40) * lw;
+        }
+      }
+      const tg = tongueAt(list, t, cur);
+      const jaw = sk ? 0.9 * bell(clamp((t - sk.t + 0.02) / 0.32, 0, 1)) : 0;
+      // the head axis without the depth part (it only foreshortens the head): a head going away stays upright
+      const ax = (w3[0][0] - w3[1][0]) * f, ay = -(w3[0][1] - w3[1][1]), az = w3[0][2] - w3[1][2], la2 = Math.hypot(ax, ay);
+      const hd = la2 > 0.05 * B.head * sc ? [ax / la2, ay / la2] : [Math.sign(ax) || 1, 0];
+      const fore = clamp(la2 / (Math.hypot(ax, ay, az) || 1), 0.55, 1);
+      return { pts, hd: [Math.round(hd[0] * 100) / 100, Math.round(hd[1] * 100) / 100], fore: Math.round(fore * 100) / 100, pitch: r1(pitch), tongue: Math.round(tg[0] * 100) / 100, flutter: r1(tg[1]), jaw: Math.round(jaw * 100) / 100 };
+    }
+
+    // ---------- drawing ----------
+    function render(p) {
+      const P = p.pts, n = Math.floor(P.length / 6);
+      const pt = i => [P[6 * i], P[6 * i + 1]], dk = i => P[6 * i + 2], wd = i => P[6 * i + 3], dn = i => [P[6 * i + 4], P[6 * i + 5]];
+      const ds = B.length / (n - 1);
+      // edges: dorsal and ventral, from the screen tangent and the dorsal side
+      const dor = [], ven = [], mid = [];
+      for (let i = 0; i < n; i++) {
+        const a = pt(Math.max(0, i - 1)), b = pt(Math.min(n - 1, i + 1));
+        let tx = a[0] - b[0], ty = a[1] - b[1];   // toward the head
+        const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+        let nx = ty, ny = -tx;                    // perpendicular
+        const d = dn(i);
+        if (nx * d[0] + ny * d[1] < 0) { nx = -nx; ny = -ny; }
+        const c = pt(i), w = wd(i) / 2;
+        dor.push([c[0] + nx * w, c[1] + ny * w]); ven.push([c[0] - nx * w, c[1] - ny * w]);
+        mid.push([c[0] - nx * w * 0.3, c[1] - ny * w * 0.3]);
+        mid[i].n = [nx, ny];
+      }
+      const i0 = Math.max(1, Math.round(0.6 * B.head / ds));
+      // band centres (material positions along the body)
+      const bands = [];
+      for (let s = pat.from * B.length; s < 0.97 * B.length; s += pat.every * B.length) bands.push(s);
+      const chunks = [];
+      const CH = 3;
+      for (let a = i0; a < n - 1; a += CH) {
+        const b = Math.min(n - 1, a + CH);
+        let dsum = 0; for (let i = a; i <= b; i++) dsum += dk(i);
+        chunks.push({ a, b, d: dsum / (b - a + 1) });
+      }
+      const headChunk = chunks[0];
+      const order = chunks.slice().sort((x, y) => y.d - x.d);
+      const poly = arr => arr.map((q, j) => (j ? 'L' : 'M') + P2(q)).join('');
+      let o = '';
+      for (const c of order) {
+        // one sample of overlap each way, so the flank and belly strips meet without notches at the joins
+        const ea = Math.max(i0, c.a - 1), eb = Math.min(n - 1, c.b + 1);
+        const D = dor.slice(ea, eb + 1), V = ven.slice(ea, eb + 1), Mi = mid.slice(ea, eb + 1);
+        // round joints so bends show no wedge
+        for (const i of [c.a, c.b]) o += `<circle cx="${r1(pt(i)[0])}" cy="${r1(pt(i)[1])}" r="${r1(wd(i) / 2)}" fill="${C.body}"/>`;
+        o += `<path d="${poly(D)}${poly(V.slice().reverse()).replace('M', 'L')}Z" fill="${C.body}"/>`;
+        // lower flank in the shadow tone, a belly strip under it
+        const V2 = V.map((q, j) => [lerp(q[0], Mi[j][0], 0.25), lerp(q[1], Mi[j][1], 0.25)]);
+        o += `<path d="${poly(Mi)}${poly(V.slice().reverse()).replace('M', 'L')}Z" fill="${C.bodyDark}"/>`;
+        o += `<path d="${poly(V2)}${poly(V.slice().reverse()).replace('M', 'L')}Z" fill="${C.belly}"/>`;
+        // dark bands across the back, at fixed places on the body so they travel with it
+        for (const s of bands) {
+          const fi = s / ds;
+          if (fi < c.a || fi >= c.b) continue;
+          const hw = 0.5 * pat.width * pat.every * B.length / ds, ia = Math.max(c.a, fi - hw), ib = Math.min(n - 1, fi + hw);
+          const at = (arr, x) => { const j = Math.min(n - 2, Math.floor(x)), v = x - j; return [lerp(arr[j][0], arr[j + 1][0], v), lerp(arr[j][1], arr[j + 1][1], v)]; };
+          const inner = x => { const d = at(dor, x), v = at(ven, x); return [lerp(d[0], v[0], pat.depth), lerp(d[1], v[1], pat.depth)]; };
+          const tip = (1 - s / B.length) < 0.12 ? 0.6 : 1;
+          o += `<path d="M${P2(at(dor, ia))}L${P2(at(dor, ib))}L${P2(inner(ib))}L${P2(inner(ia))}Z" fill="${C.band}" opacity="${tip}"/>`;
+        }
+        o += `<path d="${poly(D)}" fill="none" stroke="${C.bodyDark}" stroke-width="1" stroke-linecap="round"/>`;
+        if (c === headChunk) o += head(p, pt, wd, dn, i0);
+      }
+      return o;
+    }
+
+    function head(p, pt, wd, dn, i0) {
+      const hl = B.head, hw = B.headWidth;
+      // the head axis runs from its back (index ib, s = head length) to the snout (index 0)
+      const n = Math.floor(p.pts.length / 6), ds = B.length / (n - 1), ib = Math.max(1, Math.round(hl / ds));
+      const a = pt(ib), hd = p.hd || [1, 0];
+      let ang = Math.atan2(hd[1], hd[0]) / D2R;
+      const flip = hd[0] < 0 ? -1 : 1;   // a head pointing left in the frame stays right side up
+      ang -= p.pitch * flip;
+      const X = x => r1(x * hl), Y = y => r1(y * hw);
+      let o = `<g transform="translate(${P2(a)}) rotate(${r1(ang)}) scale(${p.fore || 1} ${flip})">`;
+      // tongue first (behind the head), out of the snout
+      if (p.tongue > 0.03) {
+        const L = 0.95 * hl * p.tongue, fl = p.flutter;
+        const tip = [hl + L, 0.1 * hw + Math.sin(fl * D2R) * L * 0.3];
+        o += `<path d="M${X(0.9)} ${Y(0.12)}Q${r1(hl + L * 0.5)} ${r1(0.12 * hw - Math.sin(fl * D2R) * L * 0.2)} ${P2(tip)}" stroke="${C.tongue}" stroke-width="1.6" fill="none" stroke-linecap="round"/>` +
+          `<path d="M${P2(tip)}l${r1(0.22 * hl)} ${r1(-0.12 * hl)}M${P2(tip)}l${r1(0.22 * hl)} ${r1(0.12 * hl)}" stroke="${C.tongue}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+      }
+      // the lower jaw hinges at the back of the mouth
+      const ja = 34 * p.jaw;
+      if (p.jaw > 0.02) o += `<path d="M${X(0.25)} ${Y(0.1)}L${X(0.98)} ${Y(0.02)}L${X(0.9)} ${Y(0.32)}L${X(0.3)} ${Y(0.42)}Z" fill="${C.mouth}"/>`;
+      o += `<g transform="rotate(${r1(ja)} ${X(0.25)} ${Y(0.18)})"><path d="M${X(0.05)} ${Y(0.18)}C${X(0.4)} ${Y(0.2)} ${X(0.8)} ${Y(0.14)} ${X(0.96)} ${Y(0.14)}C${X(0.95)} ${Y(0.3)} ${X(0.7)} ${Y(0.48)} ${X(0.3)} ${Y(0.5)}C${X(0.15)} ${Y(0.5)} ${X(0.02)} ${Y(0.45)} ${X(-0.05)} ${Y(0.4)}Z" fill="${C.belly}"/></g>`;
+      // skull: flat crown, rounded snout
+      o += `<path d="M${X(-0.08)} ${Y(-0.42)}C${X(0.2)} ${Y(-0.56)} ${X(0.6)} ${Y(-0.56)} ${X(0.86)} ${Y(-0.42)}C${X(1.02)} ${Y(-0.32)} ${X(1.06)} ${Y(-0.08)} ${X(1)} ${Y(0.1)}C${X(0.8)} ${Y(0.18)} ${X(0.4)} ${Y(0.22)} ${X(-0.08)} ${Y(0.3)}Z" fill="${C.body}"/>`;
+      if (pat.head) o += `<path d="M${X(0.0)} ${Y(-0.46)}C${X(0.25)} ${Y(-0.56)} ${X(0.5)} ${Y(-0.55)} ${X(0.66)} ${Y(-0.5)}C${X(0.6)} ${Y(-0.3)} ${X(0.3)} ${Y(-0.28)} ${X(0.0)} ${Y(-0.2)}Z" fill="${C.band}"/>`;
+      // a dark stripe back from the eye, the mouth line
+      o += `<path d="M${X(0.7)} ${Y(-0.08)}L${X(0.2)} ${Y(0.12)}L${X(0.12)} ${Y(0.26)}L${X(0.55)} ${Y(0.06)}Z" fill="${C.bodyDark}"/>`;
+      o += `<path d="M${X(0.98)} ${Y(0.1)}C${X(0.75)} ${Y(0.18)} ${X(0.4)} ${Y(0.2)} ${X(0.2)} ${Y(0.24)}" stroke="${C.mouthDark}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+      // eye with a brow scale over it (snakes do not blink), nostril
+      o += `<circle cx="${X(0.68)}" cy="${Y(-0.14)}" r="${r1(0.2 * hw)}" fill="${C.eye}"/><circle cx="${X(0.7)}" cy="${Y(-0.14)}" r="${r1(0.11 * hw)}" fill="${C.pupil}"/>` +
+        `<circle cx="${X(0.72)}" cy="${Y(-0.22)}" r="${r1(0.045 * hw)}" fill="#fff"/>` +
+        `<path d="M${X(0.52)} ${Y(-0.3)}C${X(0.62)} ${Y(-0.44)} ${X(0.78)} ${Y(-0.44)} ${X(0.86)} ${Y(-0.32)}" stroke="${C.bodyDark}" stroke-width="1.4" fill="none" stroke-linecap="round"/>` +
+        `<circle cx="${X(0.94)}" cy="${Y(-0.14)}" r="0.8" fill="${C.pupil}"/>`;
+      return o + '</g>';
+    }
+
+    const L = B.length;
+    const states = {
+      rest: { loop: true, doc: 'lie still, breathing; now and then a tongue flick' },
+      slither: { travel: 'ground', speed: r1(B.speed * L), ramp: RAMP, then: 'rest', args: { rise: 0 }, doc: 'slide to= along its own track (speed= px/s); rise= s before arriving the neck lifts into the S' },
+      coil: { dur: B.coilTime, then: 'rest', doc: 'the head spirals inward and the body follows it into a coil' },
+      rear: { dur: 0.8, then: 'look', doc: 'raise the head and neck in an S (holds)' },
+      flick: { dur: 0.95, then: 'look', doc: 'three quick tongue flicks; keeps the posture' },
+      strike: { dur: STRIKE, then: 'look', args: { at: '' }, doc: 'the S straightens toward at= in three frames, holds, recoils into the S' },
+      look: { loop: true, args: { at: 'front' }, doc: 'pitch the head toward at= (a name or x); keeps the posture' },
+    };
+    // travel speed: ramps up and down over RAMP s; a move that starts as the last one ends keeps its speed
+    function ease(u, m, moves) {
+      u = clamp(u, 0, 1);
+      const T = m.t1 - m.t0;
+      if (!(T > 0)) return u;
+      const dir = Math.sign(m.to[0] - m.from[0]);
+      const same = o => o !== m && o.t1 > o.t0 && Math.sign(o.to[0] - o.from[0]) === dir;
+      const prev = (moves || []).some(o => same(o) && Math.abs(o.t1 - m.t0) < 1e-6), next = (moves || []).some(o => same(o) && Math.abs(o.t0 - m.t1) < 1e-6);
+      const ta = prev ? 0 : Math.min(RAMP, 0.45 * T), td = next ? 0 : Math.min(RAMP, 0.45 * T);
+      const vc = 1 / (T - ta / 2 - td / 2), tt = u * T;
+      let s;
+      if (tt < ta) s = vc * tt * tt / (2 * ta);
+      else if (tt <= T - td) s = vc * ta / 2 + vc * (tt - ta);
+      else { const e = T - tt; s = 1 - vc * e * e / (2 * td); }
+      return clamp(s, 0, 1);
+    }
+    return { name: spec.name || 'snake', height: B.height, initial: 'rest', blend: 0.001, body: B, palette: C,
+      states, pose, render, ease, draw: (t, st, since) => render(pose(st, since, t, {})) };
+  }
+
+  // world points of the body (head first) at time t, for tests: [x, h, z]
+  function bodyPoints(def, ctx, t) {
+    const B = def.body, list = history(ctx, ctx.state || 'rest', 0, t), T = track(B, ctx, list, t);
+    const out = [];
+    for (let i = 0; i <= B.segments; i++) out.push(pointAt(B, T, T.head - i / B.segments * T.L));
+    return out;
+  }
+
+  const CharSerpent = { make, bodyOf, track, pointAt, bodyPoints, posture, width };
+  g.CharSerpent = CharSerpent;
+  if (typeof module !== 'undefined' && module.exports) module.exports = CharSerpent;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+}).call(G);
+
+// ---- src/trunk.js ----
+(function (module, exports, require) {
+// src/trunk.js - CharTrunk: the elephant, built on the four-legged rig (src/quad.js) by calling it.
+// CharTrunk.make({ name, body, palette, face }) -> a puppet (contract of extras/puppets/bird.js).
+// From CharQuad it takes bodyOf (body numbers), locomote (the footfall simulation, so planted feet never
+// slide), legJoints (leg IK) and easeFor (the speed profile). It adds what an elephant needs:
+//   legs    columns: long upper bones, a short foot, the knees almost straight; walk only (no trot or
+//           gallop, so there is never a moment with all four feet off the ground; charge is a fast walk)
+//   body    barely bobs; the head nods on each front step; weight sinks onto the planted forefoot
+//   trunk   a chain of N segments with absolute angles (visual degrees, 0 = forward, 90 = up). Modes:
+//           hang (with sway), curl, lift, reach (FABRIK to a target), swing (a blow), trumpet (raised)
+//   ears    big flaps on two springs (hinge and rim), spread out when the animal threatens or charges
+//   tail    a thin rope on a spring with a dark tuft;  tusks  near and far
+// Springs are integrated over a fixed window before t, so a frame looks the same in any seek order.
+// Docs: docs/ANIMALS-MORE.md.
+(function (g) {
+  'use strict';
+  const D2R = Math.PI / 180, TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const smooth = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const bell = u => (u <= 0 || u >= 1) ? 0 : Math.sin(Math.PI * u);
+  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const r1 = v => Math.round(v * 10) / 10;
+  const win = (x, a, b, c, d) => smooth((x - a) / (b - a)) * (1 - smooth((x - c) / (d - c)));
+  const dirv = deg => [Math.cos(deg * D2R), -Math.sin(deg * D2R)];
+  const P2 = p => r1(p[0]) + ' ' + r1(p[1]);
+
+  // ---------- shared mechanics (also used by tests) ----------
+  // damped spring on a vector target drv(t) -> [..]; integrated from t - span so any seek order gives the same value
+  function spring(drv, t, hz, zeta, span) {
+    const w = TAU * hz, dt = 1 / 120, n = Math.round((span || 1.2) / dt), t0 = t - n * dt;
+    const x = drv(t0).slice(), v = x.map(() => 0);
+    for (let k = 1; k <= n; k++) {
+      const d = drv(t0 + k * dt);
+      for (let i = 0; i < x.length; i++) { v[i] += (w * w * (d[i] - x[i]) - 2 * zeta * w * v[i]) * dt; x[i] += v[i] * dt; }
+    }
+    return x;
+  }
+  // points of a chain from a root, absolute angles and lengths
+  function chain(root, ang, lens) {
+    const pts = [root.slice()];
+    for (let i = 0; i < ang.length; i++) { const d = dirv(ang[i]), q = pts[i]; pts.push([q[0] + d[0] * lens[i], q[1] + d[1] * lens[i]]); }
+    return pts;
+  }
+  // FABRIK: absolute angles that put the chain's tip on the target (or as close as the length allows),
+  // starting from init so the answer is smooth and repeatable
+  function reach(root, lens, target, init) {
+    const n = lens.length, total = lens.reduce((a, b) => a + b, 0);
+    let pts = chain(root, init, lens), tg = target.slice();
+    const dd = Math.hypot(tg[0] - root[0], tg[1] - root[1]);
+    if (dd > total * 0.995) { const k = total * 0.995 / dd; tg = [root[0] + (tg[0] - root[0]) * k, root[1] + (tg[1] - root[1]) * k]; }
+    const toward = (a, b, l) => { const dx = a[0] - b[0], dy = a[1] - b[1], m = Math.hypot(dx, dy) || 1e-6; return [b[0] + dx / m * l, b[1] + dy / m * l]; };
+    for (let it = 0; it < 40; it++) {
+      pts[n] = tg.slice();
+      for (let i = n - 1; i >= 0; i--) pts[i] = toward(pts[i], pts[i + 1], lens[i]);
+      pts[0] = root.slice();
+      for (let i = 1; i <= n; i++) pts[i] = toward(pts[i], pts[i - 1], lens[i - 1]);
+      if (Math.hypot(pts[n][0] - tg[0], pts[n][1] - tg[1]) < 0.2) break;
+    }
+    return pts.slice(1).map((q, i) => {
+      let a = Math.atan2(-(q[1] - pts[i][1]), q[0] - pts[i][0]) / D2R;
+      while (a - init[i] > 180) a -= 360;
+      while (a - init[i] < -180) a += 360;
+      return a;
+    });
+  }
+  const blobD = pts => {
+    const n = pts.length; let d = 'M' + P2(pts[0]);
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += 'C' + P2([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]) + ' ' + P2([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]) + ' ' + P2(p2);
+    }
+    return d + 'Z';
+  };
+  const blob = (pts, fill) => `<path d="${blobD(pts)}" fill="${fill}"/>`;
+  function limb(a, b, wa, wb, fill) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1e-6, nx = -dy / l, ny = dx / l, ra = wa / 2, rb = wb / 2;
+    return `<path d="M${P2([a[0] + nx * ra, a[1] + ny * ra])}L${P2([b[0] + nx * rb, b[1] + ny * rb])}A${r1(rb)} ${r1(rb)} 0 0 0 ${P2([b[0] - nx * rb, b[1] - ny * rb])}L${P2([a[0] - nx * ra, a[1] - ny * ra])}A${r1(ra)} ${r1(ra)} 0 0 0 ${P2([a[0] + nx * ra, a[1] + ny * ra])}Z" fill="${fill}"/>`;
+  }
+  const ell = (c, rx, ry, rot, fill) => `<ellipse cx="${r1(c[0])}" cy="${r1(c[1])}" rx="${r1(rx)}" ry="${r1(ry)}" transform="rotate(${r1(rot)} ${r1(c[0])} ${r1(c[1])})" fill="${fill}"/>`;
+  const line = (pts, w, col) => `<path d="M${pts.map(P2).join('L')}" stroke="${col}" stroke-width="${r1(w)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  // ---------- the elephant ----------
+  const BODY = { length: 190, chest: 125, leg: 135, head: 100, neck: 24, tail: 80, trunk: 1.8, tusk: 0.6, ear: 1.0,
+    neckAngle: 12, headAngle: -10, walk: 105, charge: 240, ramp: 1.0, stride: 0.86, segs: 10 };
+
+  function make(spec) {
+    const Q = g.CharQuad;
+    if (!Q) throw Error('CharTrunk needs src/quad.js loaded first');
+    const b = Object.assign({}, BODY, spec.body || {});
+    const B = Q.bodyOf({ body: Object.assign({}, b, { trotAt: 99, gallop: false, tuck: 0.1 }) });
+    const L = B.leg, c = B.chest, len = B.length, s = b.head;
+    // column legs: a short foot nearly upright, upper and lower bone 1.2 % longer than the straight leg needs
+    const foot = 0.12 * L;
+    const fd = B.SJ - foot, hd = B.HJ - foot;
+    B.fl = [0.506 * fd, 0.506 * fd, foot]; B.hl = [0.51 * hd, 0.502 * hd, foot];
+    B.neutral = [len / 2 + 0.02 * L, len / 2 - 0.05 * L, -len / 2 + 0.03 * L, -len / 2 + 0.11 * L];
+    B.fk = b.stride; B.trotAt = 99; B.gallop = false; B.ramp = b.ramp;
+    const N = b.segs, TL = b.trunk * s, lens = Array.from({ length: N }, (_, i) => TL / N * (1.12 - 0.24 * i / (N - 1)));
+    const C = Object.assign({ coat: '#8f8d96', coatDark: '#706e79', inner: '#c79aa0', innerDark: '#a87d84', tusk: '#efe5cc', tuskDark: '#cdbf9f',
+      nail: '#d9d2c4', eye: '#211b1a', mouth: '#9c5a62', tuft: '#3c3638' }, spec.palette || {});
+    const blink = t => { const k = Math.floor(t / 3.3), bt = k * 3.3 + 0.6 + hash(k + (spec.seed || 5)) * 2; return clamp(1 - Math.abs(t - bt) / 0.1, 0, 1); };
+
+    // ---- geometry shared by pose and render ----
+    function frame(p) {
+      const H = [p.hx, p.hy], S = [p.sx, p.sy], dx = S[0] - H[0], dy = S[1] - H[1], Ls = Math.hypot(dx, dy) || 1;
+      const u = [dx / Ls, dy / Ls], n = [u[1], -u[0]], pitch = Math.atan2(-dy, dx) / D2R;
+      const at = (q, sa, h) => { const hh = h * c, ss = q * Ls + sa * c; return [H[0] + u[0] * ss + n[0] * hh, H[1] + u[1] * ss + n[1] * hh]; };
+      const N0 = at(1, 0.22, 0.34), nd = dirv(pitch + b.neckAngle + p.neck), N1 = [N0[0] + nd[0] * b.neck, N0[1] + nd[1] * b.neck];
+      const ha = p.head * D2R, ca = Math.cos(ha), sa2 = Math.sin(ha);
+      const hp = q => [N1[0] + q[0] * ca + q[1] * sa2, N1[1] - q[0] * sa2 + q[1] * ca];   // head space (x muzzle, y down) -> local
+      return { at, pitch, N0, N1, hp, root: hp([0.8 * s, 0.3 * s]) };
+    }
+
+    // ---- trunk shapes (absolute angles) ----
+    const fr = i => i / (N - 1);
+    function hangA(root, t, sway) {
+      const a = [];
+      for (let i = 0; i < N; i++) a.push(-84 - 4 * fr(i) + 75 * Math.pow(fr(i), 3) + sway * 5 * fr(i) * Math.sin(1.2 * t - 1.4 * fr(i)) + sway * 3 * Math.sin(0.7 * t + 2));
+      // the tip curls forward along the ground rather than going through it
+      for (let k = 0; k < 8; k++) {
+        const pts = chain(root, a, lens), low = Math.max(...pts.map(q => q[1]));
+        if (low < -3) break;
+        for (let i = Math.floor(N / 2); i < N; i++) a[i] += 9 * fr(i);
+      }
+      return a;
+    }
+    const curlA = () => Array.from({ length: N }, (_, i) => -98 - 215 * Math.pow(fr(i), 1.4));
+    const liftA = t => Array.from({ length: N }, (_, i) => -40 + 130 * Math.pow(fr(i), 1.2) + 6 * Math.sin(2.2 * t - 2 * fr(i)) * fr(i));
+    const trumpA = t => Array.from({ length: N }, (_, i) => -25 + 200 * Math.pow(fr(i), 1.05) + 3 * Math.sin(9 * t - 3 * fr(i)) * fr(i));
+    const blowA = () => Array.from({ length: N }, (_, i) => 5 + 40 * fr(i));
+    // mix with a delay down the chain: the tip arrives last (overlapping action)
+    const lagMix = (A, Bv, u, lag) => A.map((v, i) => lerp(v, Bv[i], smooth((u - lag * fr(i)) / (1 - lag))));
+    // the blow: wind up under the chin, whip forward and up (the tip last, overshooting), fall back to hang
+    function blow(hang, since) {
+      const into = clamp(since / 0.45, 0, 1), hit = clamp((since - 0.42) / 0.3, 0, 1), back = clamp((since - 0.95) / 0.55, 0, 1);
+      let A = lagMix(hang, curlA(), into, 0.25);
+      if (hit > 0) { const over = blowA().map((v, i) => v + 35 * bell(clamp((since - 0.5 - 0.06 * i) / 0.5, 0, 1)) * fr(i)); A = lagMix(A, over, hit, 0.4); }
+      if (back > 0) A = lagMix(A, hang, back, 0.3);
+      return A;
+    }
+
+    // ---- states ----
+    const states = {
+      stand: { loop: true, doc: 'stand: breathing, weight shifts, the trunk sways, an ear flap now and then' },
+      walk: { travel: 'ground', speed: b.walk, ramp: b.ramp, then: 'stand', doc: 'walk to= (slow four-beat walk; speed= px/s)' },
+      charge: { travel: 'ground', speed: b.charge, ramp: 0.9, then: 'stand', args: { swing: 0 }, doc: 'charge to= (a fast walk: ears out, head high, trunk tucked; never airborne); swing=1 swings the trunk as it goes (swing=s starts it s seconds in)' },
+      look: { loop: true, blend: 0.45, args: { at: 'front' }, doc: 'look at= a name, an x, up, down or front' },
+      reach: { loop: true, blend: 0.3, args: { at: 'front' }, doc: 'reach at= a name or an x: the trunk tip goes to it and sniffs' },
+      curl: { dur: 2.0, then: 'stand', blend: 0.3, doc: 'curl the trunk up under the chin' },
+      lift: { dur: 2.4, then: 'stand', blend: 0.3, doc: 'lift the trunk forward and up to smell the air' },
+      trumpet: { dur: a => r1(1.6 * (+a.times || 1) + 0.5), then: 'stand', blend: 0.2, args: { times: 1 }, doc: 'trumpet times=: head up, trunk raised, ears out, mouth open' },
+      flap: { dur: a => r1(0.85 * (+a.times || 3) + 0.4), then: 'stand', blend: 0.2, args: { times: 3 }, doc: 'flap the ears times= times' },
+      swing: { dur: 1.5, then: 'stand', blend: 0.15, doc: 'swing the trunk as a blow: wind up under the chin, whip forward and up' },
+      threat: { dur: 2.6, then: 'stand', blend: 0.25, doc: 'threat: ears out, head high, a step forward and back, a head shake' },
+    };
+    const TRAV = { walk: 1, charge: 1 };
+    const spreadOf = (st, since, dur) => {
+      if (st === 'threat' || st === 'charge') return 1;
+      if (st === 'trumpet') return win(since, 0.1, 0.45, dur - 0.5, dur);
+      if (st === 'swing') return 0.6 * win(since, 0.1, 0.4, 1.1, 1.5);
+      if (st === 'look') return 0.3;
+      return 0;
+    };
+    // ear targets [hinge angle, spread] for state st at `since` (cheap: no locomotion)
+    function earDrv(st, since, dur, t, ctx) {
+      let a = 0, sp = 0;
+      if (since < 0) st = 'stand';
+      if (st === 'stand' || st === 'look' || st === 'reach' || st === 'curl' || st === 'lift') {   // an idle flap now and then
+        const k = Math.floor(t / 3.1), e = t - (k * 3.1 + 0.4 + 1.6 * hash(k * 7 + 3));
+        if (hash(k + 19) > 0.3) a += 26 * bell(e / 0.7);
+      }
+      if (st === 'flap') { const n = Math.round(+((ctx.args || {}).times) || 3); a += since < 0.85 * n + 0.1 ? 30 * (0.5 - 0.5 * Math.cos(TAU * since / 0.85)) : 0; sp = 0.15; }
+      if (TRAV[st] && ctx.path) { const d = ctx.path(t).x; a += 7 * Math.sin(TAU * d / (0.9 * L)); }
+      const spr = spreadOf(st, since, dur);
+      a += 34 * spr; sp = Math.max(sp, spr);
+      if (st === 'threat') a += 16 * win(since, 1.0, 1.1, 1.6, 1.8) * Math.sin(TAU * 4 * since);
+      if (st === 'trumpet') a += 5 * Math.sin(TAU * 7 * since) * win(since, 0.4, 0.5, 1.3, 1.5);
+      return [a, sp];
+    }
+    function tailDrv(st, since, t, ctx) {
+      let a = 0;
+      const k = Math.floor(t / 2.3), e = t - (k * 2.3 + 1.5 * hash(k * 5 + 1));
+      if (hash(k + 4) > 0.35) a += 25 * Math.sin(TAU * e / 0.8) * bell(e / 0.8);   // a swish at the flies
+      if (TRAV[st] && ctx.path) a += 18 * Math.sin(TAU * ctx.path(t).x / (1.8 * L));
+      if (st === 'charge' || st === 'threat' || st === 'trumpet') a += 55 * (since > 0 ? 1 : 0);   // tail up when roused
+      return [a];
+    }
+
+    function base(t) {
+      const br = Math.sin(t * 1.1), sw = Math.sin(t * 0.45);
+      return { hx: -len / 2 + 1.5 * sw, hy: -B.HJ, sx: len / 2 + 1.5 * sw, sy: -B.SJ - 0.006 * c * br, neck: 0, head: b.headAngle,
+        jaw: 0, ear: 0, rim: 0, spread: 0, tail: [0, 0, 0, 0, 0], blink: 0, squint: 0, squash: 1, trunk: null,
+        f: B.neutral.map((x, i) => [x, 0, 90]) };
+    }
+    function aimAt(p, at, ctx, k) {
+      let ang = 0;
+      if (at === 'up') ang = 25; else if (at === 'down') ang = -35;
+      else if (at !== 'front' && at !== undefined && ctx.place) {
+        const w = ctx.place(at);
+        if (w) { const sc = ctx.scale || 1, F = frame(p), lx = (w[0] - ctx.x) * (ctx.facing || 1) / sc, ly = (w[1] - ctx.y) / sc;
+          ang = Math.atan2(-(ly - F.N1[1]), Math.max(lx - F.N1[0], 0.3 * Math.abs(ly - F.N1[1]))) / D2R; }
+      }
+      ang = clamp(ang, -40, 30);
+      p.head = lerp(p.head, ang + b.headAngle * 0.3, k); p.neck += 0.3 * ang * k;
+      return p;
+    }
+    const targetOf = (p, at, ctx) => {   // a place -> local px, or a point ahead on the ground
+      const F = frame(p);
+      if (ctx.place && at !== undefined && at !== 'front') {
+        const w = ctx.place(at);
+        if (w) { const sc = ctx.scale || 1; return [(w[0] - ctx.x) * (ctx.facing || 1) / sc, (w[1] - ctx.y) / sc]; }
+      }
+      return [F.root[0] + 0.7 * TL, -0.2 * L];
+    };
+
+    function pose(state, since, t, ctx) {
+      ctx = ctx || {};
+      const args = ctx.args || {}, sd = states[state] || {};
+      const dur = +args.for || (typeof sd.dur === 'function' ? sd.dur(args) : sd.dur) || 1e9;
+      let p = base(t), trunk = null, sway = 1;
+      if (sd.travel) {
+        const lo = Q.locomote(B, ctx, t);
+        p.f = lo.feet.map((f, i) => [f[0], f[1], 90 + (f[2] - (i < 2 ? 100 : 105)) * 0.35]);
+        const amp = clamp(lo.vr / 0.8, 0, 1), ph = lo.phase;
+        // forefoot strikes at phase .25 and .75: the shoulders sink and the head nods down just after each
+        const nod = Math.cos(TAU * 2 * (ph - 0.3));
+        p.sy -= 0.5 * lo.fr - 1.6 * amp * nod; p.hy -= 0.5 * lo.hr;
+        p.head -= 3.5 * amp * nod; p.neck -= 1.5 * amp * nod;
+        sway = 1.6;
+        if (state === 'charge') { p.head += 14; p.neck += 6; p.sx += 0.03 * c; }
+      } else if (state === 'look') aimAt(p, args.at, ctx, smooth(since / 0.6));
+      else if (state === 'threat') {
+        // the near forefoot steps forward and back; the body leans onto it; the head goes high and shakes
+        const out = smooth((since - 0.25) / 0.55), back = smooth((since - dur + 0.75) / 0.55), k = out - back;
+        const lift = bell(clamp((since - 0.25) / 0.55, 0, 1)) + bell(clamp((since - dur + 0.75) / 0.55, 0, 1));
+        p.f[0][0] += 0.38 * L * k; p.f[0][1] -= 0.2 * L * lift;
+        p.sx += 0.13 * L * k; p.hx += 0.06 * L * k; p.sy -= 0.05 * c * k;
+        const hi = win(since, 0.1, 0.5, dur - 0.5, dur);
+        p.head += 24 * hi; p.neck += 8 * hi;
+        p.head += 7 * win(since, 1.0, 1.1, 1.6, 1.8) * Math.sin(TAU * 4 * since);
+      } else if (state === 'trumpet') {
+        const n = Math.max(1, Math.round(+args.times || 1)); let call = 0, pre = 0;
+        for (let k = 0; k < n; k++) { const e = since - k * 1.6; call = Math.max(call, win(e, 0.35, 0.55, 1.3, 1.6)); pre = Math.max(pre, win(e, 0, 0.2, 0.3, 0.5)); }
+        p.head += 30 * call - 8 * pre; p.neck += 10 * call; p.jaw = call; p.squint = 0.6 * call;
+        p.sy -= 0.07 * c * call; p.sx -= 0.02 * c * call;
+        p.f[0][1] -= 0.16 * L * bell(clamp((since - 0.3) / 0.7, 0, 1));   // a forefoot lifts and stamps
+        const raise = smooth((since - 0.2) / 0.45) * (1 - smooth((since - dur + 0.5) / 0.45));
+        trunk = { mix: trumpA(t), u: raise };
+      } else if (state === 'swing') {
+        const wind = win(since, 0, 0.4, 0.45, 0.6), hit = smooth((since - 0.45) / 0.22), back = smooth((since - 1.0) / 0.45);
+        p.head += -10 * wind + 16 * hit * (1 - back); p.neck += -4 * wind + 6 * hit * (1 - back);
+        p.sx += (-0.04 * wind + 0.08 * hit * (1 - back)) * c; p.sy += 0.04 * c * wind;
+        p.f[0][1] -= 0.08 * L * bell(clamp((since - 0.4) / 0.4, 0, 1));
+      } else if (state === 'reach') {
+        p.head += 6; p.neck -= 2;
+      } else if (state === 'lift') { p.head += 12 * win(since, 0, 0.5, dur - 0.5, dur); }
+      // turning round: the stage flips the facing at the turn; the body squashes through a front view
+      for (const tr of ctx.turns || []) {
+        const e = t - tr.t + 0.45;
+        if (e > 0 && e < 0.9) {
+          p.squash = Math.min(p.squash, 1 - 0.72 * bell(e / 0.9));
+          for (let i = 0; i < 4; i++) p.f[i][1] -= 0.12 * L * bell(clamp((e - 0.15 * i) / 0.45, 0, 1));
+        }
+      }
+      // ---- trunk ----
+      const F = frame(p), hang = hangA(F.root, t, sway);
+      let A = hang;
+      if (trunk) A = lagMix(hang, trunk.mix, trunk.u, 0.35);
+      else if (state === 'charge') A = lagMix(hang, curlA(), clamp(since / 0.8, 0, 1) * 0.7, 0.3);
+      else if (state === 'curl') A = lagMix(hang, curlA(), clamp(since / 0.8, 0, 1) - clamp((since - dur + 0.7) / 0.7, 0, 1), 0.35);
+      else if (state === 'lift') A = lagMix(hang, liftA(t), clamp(since / 0.9, 0, 1) - clamp((since - dur + 0.8) / 0.8, 0, 1), 0.35);
+      else if (state === 'threat') A = lagMix(hang, curlA(), 0.45 * win(since, 0, 0.6, dur - 0.6, dur), 0.3);
+      else if (state === 'reach') {
+        const tg = targetOf(p, args.at, ctx);
+        tg[1] = Math.min(tg[1], -0.03 * L);
+        const sn = 0.02 * L * Math.sin(TAU * 1.7 * since) * smooth((since - 1) / 0.5);   // sniffing twitch at the tip
+        const R = reach(F.root, lens, [tg[0], tg[1] - sn], hang);
+        A = lagMix(hang, R, clamp(since / 1.0, 0, 1), 0.3);
+      } else if (state === 'swing') A = blow(hang, since);
+      if (state === 'charge' && +args.swing) A = blow(hang, since - (+args.swing > 1 ? +args.swing : 0.2));
+      p.trunk = A;
+      // ---- ears and tail on springs ----
+      const e1 = spring(tt => earDrv(state, since - (t - tt), dur, tt, ctx), t, 1.5, 0.4, 1.0);
+      const e2 = spring(tt => earDrv(state, since - (t - tt), dur, tt, ctx), t, 0.9, 0.22, 1.4);
+      p.ear = e1[0]; p.spread = clamp(e1[1], 0, 1.2); p.rim = e2[0] - e1[0];
+      const t1 = spring(tt => tailDrv(state, since - (t - tt), tt, ctx), t, 1.2, 0.3, 1.2)[0];
+      const t2 = spring(tt => tailDrv(state, since - (t - tt), tt, ctx), t, 0.8, 0.25, 1.4)[0];
+      p.tail = [t1 * 0.6, (t2 - t1) * 0.4 + t1 * 0.1, (t2 - t1) * 0.5, (t2 - t1) * 0.4, 0];
+      p.blink = blink(t);
+      return p;
+    }
+
+    // ---- render ----
+    function render(p) {
+      const F = frame(p), at = F.at, L2 = L;
+      const coat = C.coat, dark = C.coatDark;
+      const torso = [[0, -0.55, 0.05], [0, -0.48, 0.38], [0.04, -0.2, 0.6], [0.3, 0, 0.55], [0.62, 0, 0.6], [0.95, 0, 0.66], [1, 0.25, 0.55],
+        [1, 0.46, 0.15], [1, 0.4, -0.3], [0.86, 0, -0.56], [0.5, 0, -0.64], [0.15, 0, -0.56], [0, -0.28, -0.44], [0, -0.52, -0.22]].map(q => at(q[0], q[1], q[2]));
+      const legs = [0, 1, 2, 3].map(i => Q.legJoints(B, p, i));
+      const drawLeg = i => {
+        const J = legs[i], col = i % 2 ? dark : coat, front = i < 2;
+        const w0 = (front ? 0.42 : 0.5) * c, w1 = 0.34 * c, w2 = 0.32 * c;
+        let o = limb(J.root, J.knee, w0, w1, col) + limb(J.knee, J.mid, w1, w2, col);
+        o += limb(J.mid, [J.paw[0], J.paw[1] - 0.06 * L2], w2, 0.34 * c, col);
+        o += ell([J.paw[0] + 0.01 * c, J.paw[1] - 0.06 * c], 0.19 * c, 0.07 * c, 0, col);   // the round foot pad
+        if (!(i % 2)) for (let k = 0; k < 3; k++) o += ell([J.paw[0] + (0.02 + 0.08 * k) * c, J.paw[1] - 0.035 * c], 0.035 * c, 0.03 * c, 0, C.nail);
+        // a wrinkle at the knee
+        o += line([[J.knee[0] - 0.09 * c, J.knee[1] - 0.02 * c], [J.knee[0], J.knee[1] + 0.02 * c], [J.knee[0] + 0.09 * c, J.knee[1] - 0.02 * c]], 0.025 * c, i % 2 ? C.coat : dark);
+        return o;
+      };
+      // tail: a rope from the rump with a dark tuft
+      const tp = [at(0, -0.5, 0.38)];
+      let ta = 180 + F.pitch + 62;   // hangs down along the rump
+      ta -= p.tail[0];
+      for (let i = 0; i < 5; i++) { if (i) ta -= p.tail[i]; const d = dirv(ta + 5 * i), q = tp[i]; tp.push([q[0] + d[0] * b.tail / 5, q[1] + d[1] * b.tail / 5]); }
+      let tail = '';
+      for (let i = 0; i < 5; i++) tail += limb(tp[i], tp[i + 1], 0.07 * c - 0.008 * c * i, 0.06 * c - 0.008 * c * i, coat);
+      const tq = tp[5], td = dirv(ta - 40);
+      tail += blob([[tq[0] - 0.03 * c, tq[1]], [tq[0] + td[0] * 0.14 * c - 0.03 * c, tq[1] + td[1] * 0.14 * c], [tq[0] + td[0] * 0.18 * c, tq[1] + td[1] * 0.18 * c + 0.02 * c], [tq[0] + td[0] * 0.12 * c + 0.03 * c, tq[1] + td[1] * 0.12 * c], [tq[0] + 0.03 * c, tq[1]]], C.tuft);
+      // trunk tube
+      const tpts = chain(F.root, p.trunk, lens);
+      const tw = i => lerp(0.36 * s, 0.12 * s, i / N);
+      let trunk = '';
+      for (let i = 0; i < N; i++) trunk += limb(tpts[i], tpts[i + 1], tw(i), tw(i + 1), coat);
+      for (let i = 1; i < N - 1; i++) {   // ring wrinkles across the tube
+        const q = tpts[i], d = dirv(p.trunk[i] + 90), w = 0.36 * tw(i);
+        trunk += line([[q[0] + d[0] * w, q[1] + d[1] * w], [q[0] - d[0] * w, q[1] - d[1] * w]], 0.022 * s, dark);
+      }
+      const tip = tpts[N], td2 = dirv(p.trunk[N - 1]), tn = dirv(p.trunk[N - 1] - 90);
+      trunk += ell([tip[0] + td2[0] * 0.02 * s + tn[0] * 0.03 * s, tip[1] + td2[1] * 0.02 * s + tn[1] * 0.03 * s], 0.075 * s, 0.05 * s, -p.trunk[N - 1], dark);
+      // tusks: from the upper jaw, curving forward and up
+      const tusk = (dx, col) => {
+        const T = b.tusk * s, r0 = F.hp([0.72 * s + dx, 0.42 * s]);
+        const ang = p.head - 58, pts = [r0];
+        for (let i = 1; i <= 4; i++) { const d = dirv(ang + 17 * i), q = pts[i - 1]; pts.push([q[0] + d[0] * T / 4, q[1] + d[1] * T / 4]); }
+        let o = '';
+        for (let i = 0; i < 4; i++) o += limb(pts[i], pts[i + 1], lerp(0.13, 0.03, i / 4) * s, lerp(0.13, 0.03, (i + 1) / 4) * s, col);
+        return o;
+      };
+      // ears: a flap hinged behind the eye; spread lifts it out and shows the inner side; the rim lags
+      const earPath = (sign, fill, innerFill, extra) => {
+        const e = b.ear * s, h0 = [0.2 * s, -0.36 * s], h1 = [0.1 * s, 0.4 * s];
+        const shape = [[0.02, -0.12], [-0.28, -0.2], [-0.64, -0.05], [-0.8, 0.3], [-0.74, 0.7], [-0.52, 1.0], [-0.3, 1.04], [-0.14, 0.82], [-0.02, 0.6]];
+        const sx = 1 - 0.3 * clamp(p.spread, 0, 1);
+        const ang = (p.ear + extra) * D2R;
+        const pts = [h0].concat(shape.map((q, k) => {
+          const rr = Math.hypot(q[0], q[1] - 0.4) / 1.1, a2 = ang + p.rim * D2R * rr;
+          const x = q[0] * e * sx, y = q[1] * e;
+          return [h0[0] + x * Math.cos(a2) - y * Math.sin(a2) * 0.35, h0[1] + y * Math.cos(a2 * 0.5) + x * Math.sin(a2)];
+        }), [h1]);
+        let o = blob(pts.map(q => F.hp([q[0] - 0.03 * s, q[1] + 0.04 * s])), dark) + blob(pts.map(F.hp), fill);
+        if (innerFill && p.spread > 0.05) {   // the inner side shows along the front edge as the ear turns out
+          const k = 0.78 * clamp(p.spread, 0, 1), hm = [lerp(h0[0], h1[0], 0.45) - 0.05 * s, lerp(h0[1], h1[1], 0.45)];
+          const inner = pts.slice(1, pts.length - 1).map(q => [lerp(hm[0], q[0], k), lerp(hm[1], q[1], k)]);
+          const sh = q => [lerp(hm[0], q[0], k), lerp(hm[1], q[1], k)];
+          o += blob([sh(h0)].concat(inner, [sh(h1)]).map(F.hp), innerFill);
+        }
+        return o;
+      };
+      // head
+      const hs = [[-0.05, -0.12], [0.12, -0.44], [0.46, -0.48], [0.74, -0.26], [0.86, 0.06], [0.88, 0.3], [0.74, 0.48], [0.5, 0.56], [0.26, 0.52], [0.05, 0.36], [-0.08, 0.14]].map(q => F.hp([q[0] * s, q[1] * s]));
+      let head = blob(hs, coat);
+      const mouthOpen = p.jaw;
+      head += blob([[0.42, 0.42], [0.66, 0.44], [0.62, 0.6 + 0.12 * mouthOpen], [0.46, 0.62 + 0.1 * mouthOpen], [0.36, 0.52]].map(q => F.hp([q[0] * s, q[1] * s])), dark);
+      if (mouthOpen > 0.05) head += blob([[0.5, 0.48], [0.66, 0.46], [0.62, 0.48 + 0.16 * mouthOpen], [0.5, 0.5 + 0.12 * mouthOpen]].map(q => F.hp([q[0] * s, q[1] * s])), C.mouth);
+      // eye with a heavy lid and wrinkles
+      const E = F.hp([0.56 * s, -0.04 * s]), shut = Math.max(p.blink, p.squint);
+      head += line([F.hp([0.47 * s, -0.12 * s]), F.hp([0.56 * s, -0.16 * s]), F.hp([0.66 * s, -0.1 * s])], 0.03 * s, dark);
+      head += shut > 0.5 ? line([F.hp([0.51 * s, -0.04 * s]), F.hp([0.56 * s, -0.02 * s]), F.hp([0.61 * s, -0.04 * s])], 0.028 * s, C.eye)
+        : `<circle cx="${r1(E[0])}" cy="${r1(E[1])}" r="${r1(0.042 * s)}" fill="${C.eye}"/><circle cx="${r1(E[0] + 0.012 * s)}" cy="${r1(E[1] - 0.014 * s)}" r="${r1(0.012 * s)}" fill="#fff"/>`;
+      head += line([F.hp([0.6 * s, 0.08 * s]), F.hp([0.7 * s, 0.12 * s])], 0.02 * s, dark) + line([F.hp([0.62 * s, 0.16 * s]), F.hp([0.73 * s, 0.2 * s])], 0.02 * s, dark);
+      if (spec.face) head += spec.face(p, B, C, { hp: F.hp, s, blob, limb, ell, line, r1 });
+      const farEar = p.spread > 0.05 ? earPath(-1, C.coatDark, null, 22 + 18 * p.spread) : '';
+      let o = '';
+      o += farEar;
+      o += drawLeg(3) + drawLeg(1) + tail;
+      o += tusk(-0.06 * s, C.tuskDark);
+      o += blob(torso, coat);
+      o += line([at(0.88, 0, 0.05), at(0.94, 0.05, -0.25), at(0.88, 0, -0.5)], 0.03 * c, dark);   // the elbow fold
+      o += drawLeg(2) + drawLeg(0);
+      o += head + trunk + tusk(0, C.tusk) + earPath(1, coat, C.inner, 0);
+      o += line(earRimLine(F), 0.03 * s, dark);
+      if (p.squash < 0.999) o = `<g transform="scale(${r1(p.squash * 1000) / 1000} 1)">${o}</g>`;
+      return o;
+    }
+    // a dark crease where the ear meets the head
+    const earRimLine = (F) => [F.hp([0.2 * s, -0.36 * s]), F.hp([0.14 * s, 0.0]), F.hp([0.1 * s, 0.4 * s])];
+
+    return {
+      name: spec.name || 'elephant', height: Math.round(B.SJ + 0.66 * c), initial: 'stand', blend: 0.3, quad: true, body: B, elephant: b,
+      states, pose, render, ease: Q.easeFor(B), lens, frame,
+      draw: (t, state, since) => render(pose(state, since, t, {})),
+    };
+  }
+
+  const CharTrunk = { make, spring, chain, reach };
+  g.CharTrunk = CharTrunk;
+  if (typeof module !== 'undefined' && module.exports) module.exports = CharTrunk;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+}).call(G);
+
+// ---- src/wing.js ----
+(function (module, exports, require) {
+// src/wing.js - CharWing: a large bird that really flies (side view), for puppets such as extras/puppets/eagle.js.
+// CharWing.make({ name, body, palette, head }) -> a puppet (contract of extras/puppets/bird.js).
+//
+// Wing: shoulder, humerus, forearm, hand, with primaries fanned from the hand (the feathered tips) and
+// secondaries along the forearm. The wing is posed in 3D on the body (elevation e about the body axis,
+// sweep angles of each bone toward the tail) and drawn in a slightly front-and-above view, so a wing held
+// straight out toward the camera still shows as a shape. One beat (CharWing.beat):
+//   downstroke  wing extended, swept from high to low, the body rises
+//   upstroke    wing folded at the wrist (hand swept back), raised again, the body sinks
+// Height above the ground comes from the bird's own timeline (ctx.changes and ctx.moves from the stage):
+//   takeoff  crouch, push, heavy beats up to about one body height
+//   fly      climbs toward height= (px) while beating;  glide  wings held, slow loss of height, banks
+//   land     glides down, then flares: body rears back, wings spread and cup, legs reach forward
+//   perch    standing; after land a few settling beats and the wings fold
+// Everything is a function of t and the timeline: any seek order gives the same frame. Docs: docs/ANIMALS-MORE.md.
+(function (g) {
+  'use strict';
+  const D2R = Math.PI / 180, TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const smooth = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const cosE = u => 0.5 - 0.5 * Math.cos(Math.PI * clamp(u, 0, 1));
+  const bell = u => (u <= 0 || u >= 1) ? 0 : Math.sin(Math.PI * u);
+  const frac = x => x - Math.floor(x);
+  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const r1 = v => Math.round(v * 10) / 10;
+  const win = (x, a, b, c, d) => smooth((x - a) / (b - a)) * (1 - smooth((x - c) / (d - c)));
+  const dirv = deg => [Math.cos(deg * D2R), -Math.sin(deg * D2R)];
+  const P2 = p => r1(p[0]) + ' ' + r1(p[1]);
+  const add = (a, b, k) => [a[0] + b[0] * (k === undefined ? 1 : k), a[1] + b[1] * (k === undefined ? 1 : k)];
+
+  // ---------- one wing beat ----------
+  // phase 0..1 (0 = top of the stroke). style: 'cruise', 'power' (take-off, climb), 'hover'.
+  // Returns elevation e (deg, + up), sweep of humerus/forearm/hand toward the tail (deg), spread 0..1,
+  // lift -1..1 (body height: rises through the downstroke) and down (1 while the wing goes down).
+  const STYLES = { cruise: [62, -38], power: [82, -58], hover: [70, -30], settle: [40, -20] };
+  const DOWN = 0.52;
+  function beat(phase, style) {
+    const [top, bot] = STYLES[style] || STYLES.cruise, f = frac(phase);
+    if (f < DOWN) {
+      const u = f / DOWN, k = cosE(u);
+      return { e: lerp(top, bot, k), ph: 22, pf: -8, pm: 6, spread: 1, lift: -1 + 2 * k, down: 1 };
+    }
+    const u = (f - DOWN) / (1 - DOWN), k = cosE(u), w = 0.85 * Math.pow(bell(u), 0.6);
+    return { e: lerp(bot, top, k), ph: 22 + 36 * w, pf: -8 - 42 * w, pm: 6 + 112 * w, spread: 1 - 0.75 * w, lift: 1 - 2 * k, down: 0 };
+  }
+
+  // ---------- height above the ground from the timeline ----------
+  function altAt(ctx, t, H) {
+    const chs = (ctx.changes || []).filter(c => c.t <= t + 1e-9);
+    let h = 0;
+    for (let k = 0; k < chs.length; k++) {
+      const c = chs[k], tb = k + 1 < chs.length ? chs[k + 1].t : t, tau = tb - c.t, a = c.args || {};
+      if (c.t < -1e6) continue;
+      if (c.state === 'perch') h = h * (1 - smooth(tau / 0.9));
+      else if (c.state === 'takeoff') h = h + H.lift * smooth((tau - 0.3) / 0.8);
+      else if (c.state === 'fly' || c.state === 'glide' || c.state === 'land') {
+        const m = (ctx.moves || []).find(o => Math.abs(o.t0 - c.t) < 1e-6);
+        if (!m || !ctx.path) continue;
+        const dist = Math.abs(m.to[0] - m.from[0]), s = dist > 0.5 ? clamp(Math.abs(ctx.path(tb).x - m.from[0]) / dist, 0, 1) : clamp(tau / Math.max(1e-3, m.t1 - m.t0), 0, 1);
+        if (c.state === 'fly') { const h1 = a.height !== undefined ? +a.height : H.cruise; h = h + (h1 - h) * (1 - (1 - s) * (1 - s)); }
+        else if (c.state === 'glide') { const h1 = Math.max(0, h - (a.drop !== undefined ? +a.drop : Math.min(0.2 * dist, 0.5 * h))); h = lerp(h, h1, s); }
+        else h = h * Math.pow(1 - s, 2);
+      }
+    }
+    return h;
+  }
+
+  // ---------- drawing helpers ----------
+  const blobD = pts => {
+    const n = pts.length; let d = 'M' + P2(pts[0]);
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += 'C' + P2([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]) + ' ' + P2([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]) + ' ' + P2(p2);
+    }
+    return d + 'Z';
+  };
+  const blob = (pts, fill) => `<path d="${blobD(pts)}" fill="${fill}"/>`;
+  const poly = (pts, fill) => `<path d="M${pts.map(P2).join('L')}Z" fill="${fill}" stroke="${fill}" stroke-width="1.2" stroke-linejoin="round"/>`;
+  function limb(a, b, wa, wb, fill) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1e-6, nx = -dy / l, ny = dx / l, ra = wa / 2, rb = wb / 2;
+    return `<path d="M${P2([a[0] + nx * ra, a[1] + ny * ra])}L${P2([b[0] + nx * rb, b[1] + ny * rb])}A${r1(rb)} ${r1(rb)} 0 0 0 ${P2([b[0] - nx * rb, b[1] - ny * rb])}L${P2([a[0] - nx * ra, a[1] - ny * ra])}A${r1(ra)} ${r1(ra)} 0 0 0 ${P2([a[0] + nx * ra, a[1] + ny * ra])}Z" fill="${fill}"/>`;
+  }
+  const feather = (a, b, w, fill) => {   // a pointed feather from root a to tip b
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1e-6, nx = -dy / l * w / 2, ny = dx / l * w / 2;
+    const m = [a[0] + dx * 0.55, a[1] + dy * 0.55];
+    return `<path d="M${P2([a[0] + nx * 0.6, a[1] + ny * 0.6])}Q${P2([m[0] + nx * 1.4, m[1] + ny * 1.4])} ${P2(b)}Q${P2([m[0] - nx * 1.4, m[1] - ny * 1.4])} ${P2([a[0] - nx * 0.6, a[1] - ny * 0.6])}Z" fill="${fill}"/>`;
+  };
+  function twoBone(A, C, l1, l2, bend) {
+    const dx = C[0] - A[0], dy = C[1] - A[1], dd = Math.hypot(dx, dy) || 1e-6, d = clamp(dd, Math.abs(l1 - l2) + 1e-3, l1 + l2 - 1e-3);
+    const al = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)) * bend, ux = dx / dd, uy = dy / dd;
+    const M = [A[0] + (ux * Math.cos(al) - uy * Math.sin(al)) * l1, A[1] + (ux * Math.sin(al) + uy * Math.cos(al)) * l1];
+    return [M, [M[0] + (C[0] - M[0]), M[1] + (C[1] - M[1])]];
+  }
+
+  // ---------- the bird ----------
+  const BODY = { body: 66, depth: 30, head: 24, tail: 42, leg: 34, wing: [26, 34, 26], primary: 54, secondary: 34,
+    cruise: 170, speed: 230, glide: 200, land: 170 };
+  const FOLD = { e: 6, ph: 88, pf: -86, pm: 90, spread: 0 };
+
+  function make(spec) {
+    const b = Object.assign({}, BODY, spec.body || {});
+    const C = Object.assign({ body: '#6b4a2f', bodyDark: '#4f3521', head: '#efe3c6', headDark: '#cdbd99', flight: '#3f2d21', flightDark: '#2b1f17',
+      tail: '#efe3c6', tailDark: '#cdbd99', beak: '#f0b63a', beakDark: '#c58f22', eye: '#f3c94c', pupil: '#1a1310', claw: '#2a2320' }, spec.palette || {});
+    const standH = 0.85 * b.leg + 0.35 * b.depth;
+    const H = { lift: 1.1 * (standH + b.body * 0.5), cruise: b.cruise };
+    const blink = t => { const k = Math.floor(t / 3.1), bt = k * 3.1 + 0.5 + hash(k + (spec.seed || 2)) * 2; return clamp(1 - Math.abs(t - bt) / 0.07, 0, 1); };
+    const states = {
+      perch: { loop: true, doc: 'perch: stand, wings folded, quick head turns; after land a few settling beats' },
+      takeoff: { dur: 1.1, then: 'flap', blend: 0.15, doc: 'takeoff: crouch, push off, heavy beats up to about one body height' },
+      fly: { travel: 'ground', speed: b.speed, ramp: 0.6, then: 'flap', args: { height: b.cruise }, doc: 'fly to= height= (px above the ground): beating, climbing or levelling' },
+      glide: { travel: 'ground', speed: b.glide, ramp: 0.3, then: 'flap', args: { drop: null }, doc: 'glide to=: wings held, small corrections, banking; loses drop= px (default a fifth of the distance)' },
+      land: { travel: 'ground', speed: b.land, ramp: 0.5, then: 'perch', blend: 0.3, doc: 'land at= (or to=): glide down, flare, legs forward, touch down' },
+      flap: { dur: 1.2, then: 'perch', blend: 0.2, doc: 'flap: hover beats in the air, or a wing display on the ground' },
+    };
+    const prevOf = (ctx, t0) => { let p = null; for (const ch of ctx.changes || []) if (ch.t < t0 - 1e-6) p = ch; return p; };
+    function wingSet(p, w, k) { for (const key of ['e', 'ph', 'pf', 'pm', 'spread']) p[key] = lerp(p[key], w[key], k); }
+
+    function pose(state, since, t, ctx) {
+      ctx = ctx || {};
+      const args = ctx.args || {};
+      const alt = ctx.changes ? altAt(ctx, t, H) : 0;
+      const p = Object.assign({ alt, lift: 0, pitch: 48, roll: 0, head: 0, beak: 0, cup: 0, fan: 0.2, tailP: 0, tuck: 0, reach: 0, crouch: 0, blink: blink(t), toes: 0 }, FOLD);
+      const vy = ctx.changes ? (altAt(ctx, t + 1 / 30, H) - altAt(ctx, t - 1 / 30, H)) * 15 : 0;   // px/s, + rising
+      const airK = smooth(alt / 25);
+      const fly = (style, hz, ph0) => { const bt = beat((since - (ph0 || 0)) * hz, style); wingSet(p, bt, 1); p.lift = bt.lift; return bt; };
+      if (state === 'perch') {
+        const pr = prevOf(ctx, t - since);
+        // raptor head: quick turns, then still
+        const n = Math.floor(t / 1.3), e = t - n * 1.3;
+        p.head = lerp((hash(n + 1) - 0.5) * 30, (hash(n + 2) - 0.5) * 30, smooth(e / 0.12));
+        p.lift = 0.15 * Math.sin(t * 2);
+        if (alt > 2) { fly('hover', 3.2); p.pitch = 40; p.reach = 0.8; p.cup = 0.5; p.fan = 1; }
+        else if (pr && pr.state === 'land' && since < 1.6) {
+          const amp = 1 - smooth(since / 1.0), bt = beat(since * 3.4, 'settle');
+          const k = 1 - smooth((since - 0.7) / 0.8);
+          wingSet(p, Object.assign({}, bt, { e: lerp(10, bt.e, amp) }), k);
+          p.crouch = 0.6 * win(since, 0, 0.05, 0.2, 0.6); p.pitch = 48 - 12 * win(since, 0, 0.05, 0.2, 0.7); p.fan = 0.2 + 0.6 * k; p.toes = 0;
+        }
+      } else if (state === 'takeoff') {
+        const crouch = win(since, 0, 0.28, 0.3, 0.42), push = smooth((since - 0.3) / 0.15);
+        p.crouch = crouch; p.pitch = lerp(48, 62, crouch) - 30 * push;
+        // the wings open and rise during the crouch, then heavy power strokes
+        const open = smooth(since / 0.3);
+        wingSet(p, { e: 80, ph: 30, pf: -20, pm: 30, spread: 0.6 }, open);
+        if (since > 0.3) { fly('power', 3.0, 0.3); }
+        p.tuck = smooth((since - 0.45) / 0.4); p.head = -10 * crouch; p.fan = 0.8; p.tailP = -15 * crouch;
+      } else if (state === 'fly' || state === 'flap' || state === 'glide' || state === 'land') {
+        const climb = clamp(vy / 120, -1, 1);
+        if (state === 'flap') {
+          if (alt > 2) { fly('hover', 3.2); p.pitch = 38; p.reach = 0.3; p.fan = 0.9; p.tuck = 0.5; }
+          else { fly('power', 2.6); p.pitch = 55; p.lift = 0; p.crouch = 0.2; }
+        } else if (state === 'fly') {
+          const bt = fly(climb > 0.2 ? 'power' : 'cruise', lerp(2.3, 2.9, clamp(climb, 0, 1)));
+          p.pitch = 4 + 18 * clamp(climb, -0.5, 1) + 3 * bt.lift; p.tuck = 1; p.fan = 0.3;
+          p.roll = 10 * clamp(climb, -1, 1) * Math.sin(TAU * 0.4 * since);
+        } else {
+          // glide (and the start of a landing): wings held out, small corrections, a slow bank
+          const cor = Math.sin(TAU * 0.8 * t), cor2 = Math.sin(TAU * 1.3 * t + 1);
+          wingSet(p, { e: 10 + 3 * cor, ph: 20, pf: -6 + 3 * cor2, pm: 8 + 5 * cor2, spread: 1 }, 1);
+          p.pitch = -4 + 3 * cor; p.tuck = 1; p.fan = 0.4 + 0.15 * cor2;
+          p.roll = 16 * Math.sin(TAU * 0.3 * since); p.tailP = 6 * cor;
+          if (state === 'land') {
+            const m = (ctx.moves || []).find(o => Math.abs(o.t0 - (t - since)) < 1e-6);
+            const dist = m ? Math.abs(m.to[0] - m.from[0]) : 1, s = m && ctx.path && dist > 0.5 ? clamp(Math.abs(ctx.path(t).x - m.from[0]) / dist, 0, 1) : clamp(since, 0, 1);
+            const k = smooth((s - 0.5) / 0.38);
+            // flare: rear back, wings forward and cupped with braking flutters, tail fanned down, legs forward
+            const br = beat(since * 4, 'settle');
+            wingSet(p, { e: lerp(28, br.e + 20, 0.5 * k), ph: -6, pf: -30, pm: -8, spread: 1 }, k);
+            p.pitch = lerp(p.pitch, 55, k); p.roll *= 1 - k; p.cup = k; p.fan = lerp(p.fan, 1, k); p.tailP = lerp(0, -40, k);
+            p.tuck = 1 - smooth((s - 0.45) / 0.25); p.reach = k; p.toes = k; p.head = -lerp(0, 40, k) * 0.5;
+          }
+        }
+        if (state !== 'land' && state !== 'flap') p.reach = 0;
+      }
+      p.legK = 1 - airK;
+      return p;
+    }
+
+    // ---- render ----
+    function render(p) {
+      const bl = b.body, bd = b.depth;
+      const base = p.alt + 6 * p.lift * smooth(p.alt / 30);
+      const legLen = b.leg * (1 - 0.45 * p.crouch);
+      const pitch = p.pitch, u = dirv(pitch), n = dirv(pitch + 90);
+      // body centre: above the feet when standing; the legs fold away in the air
+      const BC = [-0.06 * bl * Math.cos(pitch * D2R), -base - legLen - 0.28 * bd];
+      const at = (s, h) => add(add(BC, u, s * bl), n, h * bd);
+      // 3D wing -> screen: body frame (forward, up, toward the camera), seen a little from the front and above
+      const roll = p.roll * D2R;
+      const proj = (o, v) => { const y = v[1] * Math.cos(roll) - v[2] * Math.sin(roll), z = v[1] * Math.sin(roll) + v[2] * Math.cos(roll);
+        return add(add(add(o, u, v[0] - 0.36 * z), n, y - 0.16 * z), [0, 0]); };
+      function wing(side) {
+        const e = p.e * D2R, d = [0, Math.sin(e), side * Math.cos(e)];
+        const v = phi => { const a = phi * D2R; return [-Math.sin(a), Math.cos(a) * d[1], Math.cos(a) * d[2]]; };
+        const mul = (q, k) => q.map(x => x * k), plus = (q, r) => q.map((x, i) => x + r[i]);
+        const S3 = [0, 0, 0], E3 = plus(S3, mul(v(p.ph), b.wing[0])), W3 = plus(E3, mul(v(p.pf), b.wing[1])), T3 = plus(W3, mul(v(p.pm), b.wing[2]));
+        const S = at(0.16, 0.28), pr = q => proj(S, q);
+        const cup = [0, -0.45 * p.cup, 0];
+        const norm = q => { const l = Math.hypot(...q) || 1; return q.map(x => x / l); };
+        const prim = [], sec = [];
+        const np = 6, sp = 0.35 + 0.65 * p.spread;
+        for (let k = 0; k < np; k++) {   // primaries from the wing tip inward, fanning toward the tail
+          const root = plus(W3, mul(plus(T3, mul(W3, -1)), 1 - k / np));
+          const dir = norm(plus(v(p.pm + (6 + 15 * k) * sp), cup));
+          prim.push([pr(root), pr(plus(root, mul(dir, b.primary * (1 - 0.07 * k))))]);
+        }
+        for (let k = 0; k <= 4; k++) {   // secondaries along the forearm, then tertials by the body
+          const root = k < 4 ? plus(W3, mul(plus(E3, mul(W3, -1)), k / 4)) : plus(E3, mul(plus(S3, mul(E3, -1)), 0.6));
+          const dir = norm(plus(v(lerp(p.pf + 95, 90, 0.5)), mul(cup, 0.5)));
+          sec.push([pr(root), pr(plus(root, mul(dir, b.secondary * (k < 4 ? 1 : 0.8))))]);
+        }
+        return { S, E: pr(E3), W: pr(W3), T: pr(T3), prim, sec };
+      }
+      const drawWing = (Wg, far) => {
+        const cov = far ? C.bodyDark : C.body, fl = far ? C.flightDark : C.flight;
+        let o = '';
+        const outline = [Wg.S, Wg.E, Wg.W, Wg.T].concat(Wg.prim.map(q => q[1]), Wg.sec.map(q => q[1]), [add(Wg.S, u, -0.3 * bl)]);
+        o += poly(outline.slice(0, 4).concat(Wg.prim.slice(3).map(q => q[1]), Wg.sec.map(q => q[1]), [add(Wg.S, u, -0.3 * bl)]), fl);
+        for (const q of Wg.prim) o += feather(q[0], q[1], 0.17 * b.primary, fl);   // the separate fingers at the tip
+        for (const q of Wg.sec) o += feather(q[0], q[1], 0.3 * b.secondary, fl);
+        // coverts: the front half of the wing, body coloured
+        const mid = i => [lerp(Wg.sec[i][0][0], Wg.sec[i][1][0], 0.45), lerp(Wg.sec[i][0][1], Wg.sec[i][1][1], 0.45)];
+        o += poly([Wg.S, Wg.E, Wg.W, [lerp(Wg.W[0], Wg.T[0], 0.55), lerp(Wg.W[1], Wg.T[1], 0.55)], mid(0), mid(2), mid(4), add(Wg.S, u, -0.25 * bl)], cov);
+        return o;
+      };
+      const near = wing(1), far = wing(-1);
+      // legs: standing, tucked back under the tail, or reaching forward to land
+      const hip = at(-0.02, -0.3);
+      const tuckFoot = add(hip, u, -0.5 * bl), reachFoot = add(hip, [0.55 * b.leg, 0.75 * b.leg]);
+      let foot = [lerp(tuckFoot[0], 0, p.legK), lerp(tuckFoot[1], 0, p.legK)];
+      foot = [lerp(foot[0], reachFoot[0], p.reach), lerp(foot[1], reachFoot[1], p.reach)];
+      if (foot[1] > 0) foot[1] = 0;
+      const drawLeg = (dx, col, colD) => {
+        const f = [foot[0] + dx, foot[1]], [kn] = twoBone(hip, f, 0.5 * b.leg, 0.62 * b.leg, 1);
+        let o = limb(hip, kn, 0.42 * bd, 0.22 * bd, colD) + limb(kn, f, 0.09 * bd, 0.08 * bd, col);
+        const open = 0.4 + 0.6 * p.toes;
+        for (const a of [-12 - 30 * open, 8 + 10 * open, 180 + 10 - 20 * open]) {
+          const d = dirv(a), q = add(f, d, 0.32 * b.leg * (a > 90 ? 0.6 : 1));
+          o += limb(f, q, 0.06 * bd, 0.05 * bd, col) + limb(q, add(q, dirv(a - 70), 0.08 * b.leg), 0.05 * bd, 0.02 * bd, C.claw);
+        }
+        return o;
+      };
+      // tail fan
+      const TR = at(-0.48, 0.05), td = pitch + 180 + p.tailP;
+      let tail = '';
+      for (let k = -2; k <= 2; k++) tail += feather(TR, add(TR, dirv(td + k * (4 + 7 * p.fan)), b.tail), 0.38 * b.tail, k < 0 ? C.tailDark : C.tail);
+      // body
+      const bodyPts = [at(0.5, 0.05), at(0.42, 0.42), at(0.1, 0.5), at(-0.3, 0.32), at(-0.52, 0.08), at(-0.4, -0.2), at(-0.05, -0.48), at(0.3, -0.45), at(0.5, -0.2)];
+      // head on a short neck; a raptor keeps its head nearly level
+      const NC = at(0.5, 0.18), ha = pitch * 0.35 + p.head, s = b.head;
+      const kit = { r1, P2, blob, limb, feather, dirv, lerp, C, B: b };
+      const headSvg = spec.head ? spec.head(p, b, C, kit) : `<circle cx="${r1(0.4 * s)}" cy="0" r="${r1(0.5 * s)}" fill="${C.head}"/>`;
+      let o = '';
+      o += drawWing(far, true);
+      o += drawLeg(3, C.beakDark, C.bodyDark) + tail;
+      o += blob(bodyPts, C.body);
+      o += blob([at(0.5, 0.06), at(0.42, 0.36), at(0.3, 0.3), at(0.32, -0.1), at(0.46, -0.18)], C.head);   // pale neck ruff
+      o += `<g transform="translate(${P2(NC)}) rotate(${r1(-ha)})">${headSvg}</g>`;
+      o += drawLeg(0, C.beak, C.body);
+      o += drawWing(near, false);
+      return o;
+    }
+
+    return { name: spec.name || 'eagle', height: Math.round(standH + 0.8 * b.body), initial: 'perch', blend: 0.25, flier: true, body: b,
+      states, pose, render, ease: g.CharQuad ? g.CharQuad.easeFor({ ramp: 0.7 }) : undefined, altAt: (ctx, t) => altAt(ctx, t, H),
+      draw: (t, state, since) => render(pose(state, since, t, {})) };
+  }
+
+  const CharWing = { make, beat, altAt, STYLES };
+  g.CharWing = CharWing;
+  if (typeof module !== 'undefined' && module.exports) module.exports = CharWing;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 }).call(G);
@@ -5277,14 +7602,14 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         const okArgs = ['for'].concat(sd.travel ? ['to', 'speed'] : [], Object.keys(sd.args || {}));   // sd.args: a state's own arguments
         for (const k of Object.keys(c.given)) {
           if (k === '_pos') {
-            if (sd.travel && c.given._pos.length === 1) { c.args.to = c.given._pos[0]; continue; }
+            if (sd.travel && c.given._pos.length === 1) { c.args[sd.pos || 'to'] = c.given._pos[0]; continue; }
             if (!sd.travel && sd.args && c.given._pos.length === 1) { c.args[Object.keys(sd.args)[0]] = c.given._pos[0]; continue; }
             D('bad-arg', st.line, `write ${c.name} arguments as key=value. Valid keys: ${okArgs.join(', ')}.`); continue;
           }
           if (okArgs.indexOf(k) < 0) D('bad-arg', st.line, `${p.kind} state '${c.name}' has no argument '${k}'. Valid: ${okArgs.join(', ')}.${sd.travel ? '' : ' Only moving states (' + Object.keys(def.states).filter(n => def.states[n].travel).join(', ') + ') take to=.'}`);
         }
         delete c.args._pos;
-        if (sd.travel && (c.args.to === undefined)) D('bad-arg', st.line, `${c.name} needs to=<x or anchor>, for example ${p.name}: ${c.name}(to=${anchors[0] || 400}).`);
+        if (sd.travel && (c.args.to === undefined) && !sd.aim) D('bad-arg', st.line, `${c.name} needs to=<x or anchor>, for example ${p.name}: ${c.name}(to=${anchors[0] || 400}).`);
         place(c.args.to, st.line, `${p.name}: ${c.name} to`);
       }
     }
@@ -5753,13 +8078,16 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       return { x, y, moving: true, dir: Math.sign(m.to[0] - m.from[0]) };
     }
     function pupEnds(st) {
-      const U = pupBy[st.target], c = st.calls[0];
+      const U = pupBy[st.target];
+      let c = st.calls[0];
       if (!U || !U.def) return [st.t];
       if (U.pending && U.pending.t < st.t) U.changes.push(U.pending);   // a state that starts as the last ends replaces its 'then'
       U.pending = null;
       if (c.name === 'turn') { U.turns.push({ t: st.t }); return [st.t + 0.2]; }
       const sd = U.def.states[c.name];
       if (!sd) return [st.t];
+      // a state may pick its own goal from a moving target (src/quad.js chase, flee, pounce): sd.aim -> { to, for, speed }
+      if (sd.aim) { const r = sd.aim(c.args, pupPos(U, st.t), st.t, v => pupBy[v] ? (tt => pupPos(pupBy[v], tt)) : (q => q ? () => ({ x: q[0], y: q[1] }) : null)(placeOf(v))); if (r) c = Object.assign({}, c, { args: Object.assign({}, c.args, r) }); }
       U.changes.push({ t: st.t, state: c.name, args: c.args });
       let end = st.t;
       if (sd.travel && c.args.to !== undefined) {
@@ -5768,7 +8096,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
         for (const mm of U.moves) if (mm.t1 > st.t) { mm.to = [from.x, from.y]; mm.t1 = st.t; }
         let to = placeOf(c.args.to) || [from.x, from.y];
         const dist = Math.hypot(to[0] - from.x, to[1] - from.y);
-        const mv = { t0: st.t, from: [from.x, from.y], to, travel: sd.travel, arc: sd.travel === 'air' ? Math.min(160, 0.3 * dist + 30) : 0 };
+        const mv = { t0: st.t, state: c.name, from: [from.x, from.y], to, travel: sd.travel, arc: sd.travel === 'air' ? Math.min(160, 0.3 * dist + 30) : 0 };
         if (sd.step) { mv.n = Math.max(1, Math.round(dist / (sd.stepLength || 40))); mv.step = sd.step; mv.t1 = st.t + mv.n * sd.step; }
         else mv.t1 = st.t + (c.args.for || dist / (c.args.speed || sd.speed || 200) + (sd.ramp || 0));   // ramp: s lost speeding up and slowing down
         if (dist < 0.5) mv.t1 = st.t;
@@ -6374,10 +8702,10 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
       const cur = U.changes[ci], since = t - Math.max(0, cur.t);
       const def = U.def, BL = ((def.states || {})[cur.state] || {}).blend || def.blend || 0.25;
       // what a pose may read besides the time: its arguments, its own path and moves, where a named place is now
-      const ctx = c => Object.assign({}, pos, { facing: f, args: c.args || {}, moves: U.moves, path: tt => pupPos(U, tt), place: v => {
-        const o = pupBy[v], a = anchors[v];
-        if (o) { const q = pupPos(o, t); return [q.x, q.y - ((o.def && o.def.height) || 40) * o.scale * 0.8]; }
-        return typeof a === 'function' ? a(t) : a ? a.slice() : typeof v === 'number' ? [v, ground(v) - 60] : null; } });
+      const ctx = c => Object.assign({}, pos, { facing: f, args: c.args || {}, moves: U.moves, changes: U.changes, change: c, turns: U.turns, scale: U.scale, path: tt => pupPos(U, tt), place: (v, tt) => {   // tt: where it was at another time (a strike aims where its prey was)
+        const o = pupBy[v], a = anchors[v], at = tt === undefined ? t : tt;
+        if (o) { const q = pupPos(o, at); return [q.x, q.y - ((o.def && o.def.height) || 40) * o.scale * 0.8]; }
+        return typeof a === 'function' ? a(at) : a ? a.slice() : typeof v === 'number' ? [v, ground(v) - 60] : null; } });
       let body;
       if (def.pose && def.render) {
         let prm = def.pose(cur.state, since, t, ctx(cur));

@@ -1,0 +1,15 @@
+film "Snake and frog: the strike that misses" 5s
+stage width=1600 ground=560 scale=68
+puppet Fern = frog at 780
+puppet Sable = snake at 250
+
+0.0  cam: cut(to=620, zoom=1.7)
+0.1  Fern: croak(times=3)
+0.0  Sable: slither(to=790, speed=240, rise=0.8)
+2.3  Fern: look(at=Sable)
++0.05 Sable: look(at=Fern)
+2.72 Fern: leap(to=1010)
+3.1  Sable: strike(at=Fern)
+3.3  cam: pan(to=800, over=1.2)
++0   Sable: flick()
+4.1  Fern: hop(to=1080)

@@ -168,7 +168,7 @@ Hand shapes for `hands:` relaxed open flat cup curl fist grip point pinch thumb 
 
 ## Animals
 
-`puppet Rex = dog at 300` (also `cat`; older `bird bear lamb`). States: `walk(to)` `trot(to)` `gallop(to)` (the gait follows the speed), `stand` `sit(wag=1)` `lie` `getup` `sniff` `look(at=Kai)` `bark(times=2)` / `meow` `wag` `stretch` `shake`, e.g. `2.0 Rex: trot(to=900)`, `+0 Rex: sit()`. A new four-legged animal is body numbers plus a drawn head on `src/quad.js`: `docs/ANIMALS.md`.
+`puppet Rex = dog at 300`. Four-legged: `dog cat tiger deer lion zebra camel`; other bodies: `snake frog elephant monkey eagle`; older `bird bear lamb`. States: `walk(to)` `trot(to)` `gallop(to)` (the gait follows the speed), `stand` `sit(wag=1)` `lie` `getup` `sniff` `look(at=Kai)` `bark(times=2)` / `meow` `wag` `stretch` `shake`, e.g. `2.0 Rex: trot(to=900)`, `+0 Rex: sit()`. A new four-legged animal is body numbers plus a drawn head on `src/quad.js`. Three documents: `docs/ANIMALS.md` (four-legged states, gaits from speed, `stalk` `pounce` `chase` `flee` `graze`, how to add an animal), `docs/ANIMALS-OTHER.md` (snake, frog) and `docs/ANIMALS-MORE.md` (elephant, monkey, eagle).
 
 ## Embed or export
 
@@ -225,7 +225,7 @@ Warnings do not fail the check, but `camera wants x=5000 but stops at x=760` mea
 - `docs/CHARACTER.md`: hair, clothes, face of a skin. `docs/RIG.md`: a skin field not in it.
 - `docs/ACTIONS.md`: action keys and landmark tables.
 - `docs/SPEECH.md`: lip sync and voice tracks. `docs/VOICE-WINDOWS.md`: a voice track on Windows.
-- `docs/cases/README.md`: 17 motion cases (walks, hands, talking, animals), each a clip, a recipe and a complete script to copy. `docs/ANIMALS.md`: dogs, cats, birds.
+- `docs/cases/README.md`: 30 motion cases (walks, hands, talking, animals), each a clip, a recipe and a complete script to copy. `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`: the animals.
 - `docs/PAIRS.md`: two-character actions. `docs/PROPS.md`: pick up, sit on, knock, throw.
 - `docs/HOSTS.md`: web component, Remotion, transparent video.
 - `docs/KNOWN-ISSUES.md`: something looks wrong. `examples/README.md`: one runnable example per idea.

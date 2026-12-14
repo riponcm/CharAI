@@ -49,7 +49,7 @@
   const cat = Q.make({
     name: 'cat', seed: 7, voice: 'meow', curl: true, wag: false, tailRun: 4,
     body: { length: 72, chest: 31, leg: 33, head: 32, neck: 16, tail: 68, ear: 'prick', tuck: 0.35, thick: 1.15, paw: 1,
-      tailWidth: [0.34, 0.24], tailCarry: 40, neckAngle: 38, headAngle: -6, gallop: false, trotAt: 5.2, ramp: 0.4 },
+      tailWidth: [0.34, 0.24], tailCarry: 40, neckAngle: 38, headAngle: -6, gallop: false, trotAt: 5.2, ramp: 0.4, hunter: true },
     palette: C, head, marks,
   });
   (g.CharPuppets = g.CharPuppets || {}).cat = cat;

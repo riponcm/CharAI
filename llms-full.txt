@@ -131,7 +131,7 @@ Click a preview for the MP4, or a name for its recipe and script. All clips on o
 
 ## Motion library
 
-Seventeen five-second clips, each with a short recipe and the complete script that made it: watch one, copy it, change a skin or a number, and check it. Click a preview for the MP4.
+Thirty five-second clips, each with a short recipe and the complete script that made it: watch one, copy it, change a skin or a number, and check it. Click a preview for the MP4.
 
 **Walking**
 
@@ -151,21 +151,34 @@ Seventeen five-second clips, each with a short recipe and the complete script th
 <tr><td align="center" width="25%"><a href="media/cases/calm.mp4"><img src="media/cases/calm.webp" alt="Calm explanation" width="100%"></a><br><a href="docs/cases/calm.md"><b>Calm explanation</b></a></td><td align="center" width="25%"><a href="media/cases/excited.mp4"><img src="media/cases/excited.webp" alt="Excited announcement" width="100%"></a><br><a href="docs/cases/excited.md"><b>Excited announcement</b></a></td><td align="center" width="25%"><a href="media/cases/whisper.mp4"><img src="media/cases/whisper.webp" alt="Whisper" width="100%"></a><br><a href="docs/cases/whisper.md"><b>Whisper</b></a></td><td align="center" width="25%"><a href="media/cases/disagree.mp4"><img src="media/cases/disagree.webp" alt="Disagreeing" width="100%"></a><br><a href="docs/cases/disagree.md"><b>Disagreeing</b></a></td></tr>
 </table>
 
-**Animals**
+**Animals: four-legged**
 
 <table>
-<tr><td align="center" width="25%"><a href="media/cases/animal-dog-trot.mp4"><img src="media/cases/animal-dog-trot.webp" alt="Dog: walk, trot, sit" width="100%"></a><br><a href="docs/cases/animal-dog-trot.md"><b>Dog: walk, trot, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-dog-bark.mp4"><img src="media/cases/animal-dog-bark.webp" alt="Dog: sniff, bark, lie down" width="100%"></a><br><a href="docs/cases/animal-dog-bark.md"><b>Dog: sniff, bark, lie down</b></a></td><td align="center" width="25%"><a href="media/cases/animal-cat-stretch.mp4"><img src="media/cases/animal-cat-stretch.webp" alt="Cat: walk, stretch, sit" width="100%"></a><br><a href="docs/cases/animal-cat-stretch.md"><b>Cat: walk, stretch, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-bird-hop.mp4"><img src="media/cases/animal-bird-hop.webp" alt="Bird: hop, peck, flutter" width="100%"></a><br><a href="docs/cases/animal-bird-hop.md"><b>Bird: hop, peck, flutter</b></a></td></tr>
-<tr><td align="center" width="25%"><a href="media/cases/animal-dog-child.mp4"><img src="media/cases/animal-dog-child.webp" alt="A dog and a child" width="100%"></a><br><a href="docs/cases/animal-dog-child.md"><b>A dog and a child</b></a></td></tr>
+<tr><td align="center" width="25%"><a href="media/cases/animal-dog-trot.mp4"><img src="media/cases/animal-dog-trot.webp" alt="Dog: walk, trot, sit" width="100%"></a><br><a href="docs/cases/animal-dog-trot.md"><b>Dog: walk, trot, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-dog-bark.mp4"><img src="media/cases/animal-dog-bark.webp" alt="Dog: sniff, bark, lie down" width="100%"></a><br><a href="docs/cases/animal-dog-bark.md"><b>Dog: sniff, bark, lie down</b></a></td><td align="center" width="25%"><a href="media/cases/animal-cat-stretch.mp4"><img src="media/cases/animal-cat-stretch.webp" alt="Cat: walk, stretch, sit" width="100%"></a><br><a href="docs/cases/animal-cat-stretch.md"><b>Cat: walk, stretch, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-tiger-stalk.mp4"><img src="media/cases/animal-tiger-stalk.webp" alt="Tiger: stalk, freeze, pounce" width="100%"></a><br><a href="docs/cases/animal-tiger-stalk.md"><b>Tiger: stalk, freeze, pounce</b></a></td></tr>
+<tr><td align="center" width="25%"><a href="media/cases/animal-deer-graze.mp4"><img src="media/cases/animal-deer-graze.webp" alt="Deer: graze, startle, bound away" width="100%"></a><br><a href="docs/cases/animal-deer-graze.md"><b>Deer: graze, startle, bound away</b></a></td><td align="center" width="25%"><a href="media/cases/animal-lion-walk-roar.mp4"><img src="media/cases/animal-lion-walk-roar.webp" alt="Lion: walk in, roar, look around" width="100%"></a><br><a href="docs/cases/animal-lion-walk-roar.md"><b>Lion: walk in, roar, look around</b></a></td><td align="center" width="25%"><a href="media/cases/animal-zebra-trot.mp4"><img src="media/cases/animal-zebra-trot.webp" alt="Zebra: walk, trot, graze" width="100%"></a><br><a href="docs/cases/animal-zebra-trot.md"><b>Zebra: walk, trot, graze</b></a></td><td align="center" width="25%"><a href="media/cases/animal-camel-walk.mp4"><img src="media/cases/animal-camel-walk.webp" alt="Camel: pacing, then slow and stop" width="100%"></a><br><a href="docs/cases/animal-camel-walk.md"><b>Camel: pacing, then slow and stop</b></a></td></tr>
 </table>
 
-All seventeen are also on [`gallery/cases.html`](gallery/cases.html), with copy buttons for the script and for a ready prompt for your agent. The index with the notes, films and open faults is [`docs/cases/README.md`](docs/cases/README.md).
+**Animals: other bodies**
+
+<table>
+<tr><td align="center" width="25%"><a href="media/cases/animal-bird-hop.mp4"><img src="media/cases/animal-bird-hop.webp" alt="Bird: hop, peck, flutter" width="100%"></a><br><a href="docs/cases/animal-bird-hop.md"><b>Bird: hop, peck, flutter</b></a></td><td align="center" width="25%"><a href="media/cases/animal-bird-flight.mp4"><img src="media/cases/animal-bird-flight.webp" alt="Eagle: take off, fly, glide, land" width="100%"></a><br><a href="docs/cases/animal-bird-flight.md"><b>Eagle: take off, fly, glide, land</b></a></td><td align="center" width="25%"><a href="media/cases/animal-snake-slither.mp4"><img src="media/cases/animal-snake-slither.webp" alt="Snake: slither, coil, rear, flick" width="100%"></a><br><a href="docs/cases/animal-snake-slither.md"><b>Snake: slither, coil, rear, flick</b></a></td><td align="center" width="25%"><a href="media/cases/animal-frog-hop.mp4"><img src="media/cases/animal-frog-hop.webp" alt="Frog: croak, two hops, a long leap" width="100%"></a><br><a href="docs/cases/animal-frog-hop.md"><b>Frog: croak, two hops, a long leap</b></a></td></tr>
+<tr><td align="center" width="25%"><a href="media/cases/animal-elephant-walk.mp4"><img src="media/cases/animal-elephant-walk.webp" alt="Elephant: walk in, flap, trumpet" width="100%"></a><br><a href="docs/cases/animal-elephant-walk.md"><b>Elephant: walk in, flap, trumpet</b></a></td><td align="center" width="25%"><a href="media/cases/animal-monkey-play.mp4"><img src="media/cases/animal-monkey-play.webp" alt="Monkey: lope in, sit, scratch, pick up, stand" width="100%"></a><br><a href="docs/cases/animal-monkey-play.md"><b>Monkey: lope in, sit, scratch, pick up, stand</b></a></td></tr>
+</table>
+
+**Animals: encounters**
+
+<table>
+<tr><td align="center" width="25%"><a href="media/cases/animal-tiger-deer-chase.mp4"><img src="media/cases/animal-tiger-deer-chase.webp" alt="Tiger and deer: stalk, startle, chase" width="100%"></a><br><a href="docs/cases/animal-tiger-deer-chase.md"><b>Tiger and deer: stalk, startle, chase</b></a></td><td align="center" width="25%"><a href="media/cases/animal-snake-frog.mp4"><img src="media/cases/animal-snake-frog.webp" alt="Snake and frog: the strike that misses" width="100%"></a><br><a href="docs/cases/animal-snake-frog.md"><b>Snake and frog: the strike that misses</b></a></td><td align="center" width="25%"><a href="media/cases/animal-lion-elephant.mp4"><img src="media/cases/animal-lion-elephant.webp" alt="Lion and elephant: a standoff" width="100%"></a><br><a href="docs/cases/animal-lion-elephant.md"><b>Lion and elephant: a standoff</b></a></td><td align="center" width="25%"><a href="media/cases/animal-dog-child.mp4"><img src="media/cases/animal-dog-child.webp" alt="A dog and a child" width="100%"></a><br><a href="docs/cases/animal-dog-child.md"><b>A dog and a child</b></a></td></tr>
+</table>
+
+All thirty are also on [`gallery/cases.html`](gallery/cases.html), with copy buttons for the script and for a ready prompt for your agent. The index with the notes, films and open faults is [`docs/cases/README.md`](docs/cases/README.md).
 
 What the library added, with the exact call:
 
 - **Walk styles:** `walk(to=2200, gait=stroll)`; also `hurry`, `trudge`, `carry`; per call `cadence=0.7, lean=-6`.
 - **Finger poses:** `count(n=3)`, `pointbeckon(times=2)`, `pluck(ahead=1.3, up=-0.9)` then `examine(for=1.3)`.
 - **Speaking styles:** `say("Psst.", for=2.8, style=whisper)`; also `calm`, `excited`, `firm`.
-- **Animals:** `puppet Rex = dog at 300`, then `Rex: trot(to=900)` and `Rex: sit(wag=1)`; also `cat`.
+- **Animals:** `puppet Rex = dog at 300`, then `Rex: trot(to=900)` and `Rex: sit(wag=1)`; the same puppet line works for `cat`, `tiger` (`Tig: pounce(to=780)`), `deer` (`Doe: bound(to=1450)`), `lion` (`Leo: roar()`), `zebra` (`Zed: trot(to=300)`), `camel` (`Cam: trot(to=1800, speed=540)`, a pace), `snake` (`Sable: coil()`), `frog` (`Fern: leap(to=785)`), `elephant` (`Tembo: trumpet()`), `monkey` (`Miko: pickup(for=1.5)`) and `eagle` (`Aru: fly(to=560, height=220, speed=380)`). The states are in `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md` and `docs/ANIMALS-MORE.md`.
 
 ## FAQ
 
@@ -504,7 +517,7 @@ Hand shapes for `hands:` relaxed open flat cup curl fist grip point pinch thumb 
 
 ## Animals
 
-`puppet Rex = dog at 300` (also `cat`; older `bird bear lamb`). States: `walk(to)` `trot(to)` `gallop(to)` (the gait follows the speed), `stand` `sit(wag=1)` `lie` `getup` `sniff` `look(at=Kai)` `bark(times=2)` / `meow` `wag` `stretch` `shake`, e.g. `2.0 Rex: trot(to=900)`, `+0 Rex: sit()`. A new four-legged animal is body numbers plus a drawn head on `src/quad.js`: `docs/ANIMALS.md`.
+`puppet Rex = dog at 300`. Four-legged: `dog cat tiger deer lion zebra camel`; other bodies: `snake frog elephant monkey eagle`; older `bird bear lamb`. States: `walk(to)` `trot(to)` `gallop(to)` (the gait follows the speed), `stand` `sit(wag=1)` `lie` `getup` `sniff` `look(at=Kai)` `bark(times=2)` / `meow` `wag` `stretch` `shake`, e.g. `2.0 Rex: trot(to=900)`, `+0 Rex: sit()`. A new four-legged animal is body numbers plus a drawn head on `src/quad.js`. Three documents: `docs/ANIMALS.md` (four-legged states, gaits from speed, `stalk` `pounce` `chase` `flee` `graze`, how to add an animal), `docs/ANIMALS-OTHER.md` (snake, frog) and `docs/ANIMALS-MORE.md` (elephant, monkey, eagle).
 
 ## Embed or export
 
@@ -561,7 +574,7 @@ Warnings do not fail the check, but `camera wants x=5000 but stops at x=760` mea
 - `docs/CHARACTER.md`: hair, clothes, face of a skin. `docs/RIG.md`: a skin field not in it.
 - `docs/ACTIONS.md`: action keys and landmark tables.
 - `docs/SPEECH.md`: lip sync and voice tracks. `docs/VOICE-WINDOWS.md`: a voice track on Windows.
-- `docs/cases/README.md`: 17 motion cases (walks, hands, talking, animals), each a clip, a recipe and a complete script to copy. `docs/ANIMALS.md`: dogs, cats, birds.
+- `docs/cases/README.md`: 30 motion cases (walks, hands, talking, animals), each a clip, a recipe and a complete script to copy. `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`: the animals.
 - `docs/PAIRS.md`: two-character actions. `docs/PROPS.md`: pick up, sit on, knock, throw.
 - `docs/HOSTS.md`: web component, Remotion, transparent video.
 - `docs/KNOWN-ISSUES.md`: something looks wrong. `examples/README.md`: one runnable example per idea.
@@ -626,7 +639,7 @@ CharAI is a 2D character animation engine and agent skill. You draw a human as a
 | Add an action | `docs/ACTIONS.md` |
 | Embed or export | `docs/HOSTS.md` |
 
-Speech `docs/SPEECH.md`; pairs `docs/PAIRS.md`; props `docs/PROPS.md`.
+Speech `docs/SPEECH.md`; pairs `docs/PAIRS.md`; props `docs/PROPS.md`; animals `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`; motion cases `docs/cases/README.md`.
 
 ## Commands
 
@@ -1964,7 +1977,7 @@ URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/README.md
 
 # Motion library
 
-Seventeen motions, each a five-second, 30 fps clip with a short recipe and the complete `film.char` that made it. Twelve are human (on two different bodies each), five are animals. The page with all clips, copy buttons and a ready prompt for an AI agent is [`gallery/cases.html`](../../gallery/cases.html).
+Thirty motions, each a five-second, 30 fps clip with a short recipe and the complete `film.char` that made it. Twelve are human (on two different bodies each), eighteen are animals. The page with all clips, copy buttons and a ready prompt for an AI agent is [`gallery/cases.html`](../../gallery/cases.html).
 
 ## How to use a case
 
@@ -2004,22 +2017,49 @@ An AI agent should read [`SKILL.md`](../../SKILL.md) first, then the note for th
 
 ## Animals
 
-| Preview | Case | Main calls | Verdict | Links |
-| --- | --- | --- | --- | --- |
-| <a href="../../media/cases/animal-dog-trot.mp4"><img src="../../media/cases/animal-dog-trot.webp" alt="Dog: walk, trot, sit" width="180"></a> | **[Dog: walk, trot, sit](animal-dog-trot.md)**<br>The walk speeds up into a trot with no stop, and the paws stay planted. | `walk`, `trot`, `sit(wag=1)` | none | [note](animal-dog-trot.md) · [film](../../films/case-animal-dog-trot/film.char) · [clip](../../media/cases/animal-dog-trot.mp4) |
-| <a href="../../media/cases/animal-dog-bark.mp4"><img src="../../media/cases/animal-dog-bark.webp" alt="Dog: sniff, bark, lie down" width="180"></a> | **[Dog: sniff, bark, lie down](animal-dog-bark.md)**<br>Nose to the ground, then two sharp barks, then the hind end goes down first. | `sniff`, `look`, `bark(times=2)`, `lie` | none | [note](animal-dog-bark.md) · [film](../../films/case-animal-dog-bark/film.char) · [clip](../../media/cases/animal-dog-bark.mp4) |
-| <a href="../../media/cases/animal-dog-child.mp4"><img src="../../media/cases/animal-dog-child.webp" alt="Dog trots to a child (bonus)" width="180"></a> | **[Dog trots to a child (bonus)](animal-dog-child.md)**<br>A dog slows from trot to walk and sits wagging next to a toddler. | `trot`, `sit(wag=1)` | none | [note](animal-dog-child.md) · [film](../../films/case-animal-dog-child/film.char) · [clip](../../media/cases/animal-dog-child.mp4) |
-| <a href="../../media/cases/animal-cat-stretch.mp4"><img src="../../media/cases/animal-cat-stretch.webp" alt="Cat: walk, stretch, sit" width="180"></a> | **[Cat: walk, stretch, sit](animal-cat-stretch.md)**<br>Front paws reach forward, chest drops, rear stays high; then the tail curls round. | `walk`, `stretch`, `sit` | none | [note](animal-cat-stretch.md) · [film](../../films/case-animal-cat-stretch/film.char) · [clip](../../media/cases/animal-cat-stretch.mp4) |
-| <a href="../../media/cases/animal-bird-hop.mp4"><img src="../../media/cases/animal-bird-hop.webp" alt="Bird: hop, peck, flutter" width="180"></a> | **[Bird: hop, peck, flutter](animal-bird-hop.md)**<br>Crouch, spring and arc on each hop; fast pecks; a hover and a landing squash. | `hop`, `peck`, `flutter` | none | [note](animal-bird-hop.md) · [film](../../films/case-animal-bird-hop/film.char) · [clip](../../media/cases/animal-bird-hop.mp4) |
+Eighteen animal clips in three groups. Their notes follow the same five headings as the human ones; the tables have no verdict column, because the library has no earlier animal motion to compare with. The animal documents are [`docs/ANIMALS.md`](../ANIMALS.md) (four-legged rig: dog, cat, tiger, deer, lion, zebra, camel), [`docs/ANIMALS-OTHER.md`](../ANIMALS-OTHER.md) (snake, frog) and [`docs/ANIMALS-MORE.md`](../ANIMALS-MORE.md) (elephant, monkey, eagle).
 
-The verdict compares each human case with what `walk()`, `wave()`, `point()` and `say()` did before the library; the animal cases have none.
+### Four-legged
 
-What the library added to the engine (details in `docs/ACTIONS.md` "Gait", `docs/SPEECH.md` "Co-speech", `docs/RIG.md` "Hands", `docs/ANIMALS.md`):
+| Preview | Case | Main calls | Links |
+| --- | --- | --- | --- |
+| <a href="../../media/cases/animal-dog-trot.mp4"><img src="../../media/cases/animal-dog-trot.webp" alt="Dog: walk, trot, sit" width="180"></a> | **[Dog: walk, trot, sit](animal-dog-trot.md)**<br>The walk speeds up into a trot with no stop, and the paws stay planted. | `walk`, `trot`, `sit(wag=1)` | [note](animal-dog-trot.md) · [film](../../films/case-animal-dog-trot/film.char) · [clip](../../media/cases/animal-dog-trot.mp4) |
+| <a href="../../media/cases/animal-dog-bark.mp4"><img src="../../media/cases/animal-dog-bark.webp" alt="Dog: sniff, bark, lie down" width="180"></a> | **[Dog: sniff, bark, lie down](animal-dog-bark.md)**<br>Nose to the ground, then two sharp barks, then the hind end goes down first. | `sniff`, `look`, `bark(times=2)`, `lie` | [note](animal-dog-bark.md) · [film](../../films/case-animal-dog-bark/film.char) · [clip](../../media/cases/animal-dog-bark.mp4) |
+| <a href="../../media/cases/animal-cat-stretch.mp4"><img src="../../media/cases/animal-cat-stretch.webp" alt="Cat: walk, stretch, sit" width="180"></a> | **[Cat: walk, stretch, sit](animal-cat-stretch.md)**<br>Front paws reach forward, chest drops, rear stays high; then the tail curls round. | `walk`, `stretch`, `sit` | [note](animal-cat-stretch.md) · [film](../../films/case-animal-cat-stretch/film.char) · [clip](../../media/cases/animal-cat-stretch.mp4) |
+| <a href="../../media/cases/animal-tiger-stalk.mp4"><img src="../../media/cases/animal-tiger-stalk.webp" alt="Tiger: stalk, freeze, pounce" width="180"></a> | **[Tiger: stalk, freeze, pounce](animal-tiger-stalk.md)**<br>Low body and still head on one placed paw at a time; in the freeze only the tail tip moves, then the leap. | `stalk`, `crouch`, `pounce` | [note](animal-tiger-stalk.md) · [film](../../films/case-animal-tiger-stalk/film.char) · [clip](../../media/cases/animal-tiger-stalk.mp4) |
+| <a href="../../media/cases/animal-deer-graze.mp4"><img src="../../media/cases/animal-deer-graze.webp" alt="Deer: graze, startle, bound away" width="180"></a> | **[Deer: graze, startle, bound away](animal-deer-graze.md)**<br>Muzzle to the grass, one sharp startle snap, then a bound with both hind feet pushing together. | `graze`, `startle`, `bound` | [note](animal-deer-graze.md) · [film](../../films/case-animal-deer-graze/film.char) · [clip](../../media/cases/animal-deer-graze.mp4) |
+| <a href="../../media/cases/animal-lion-walk-roar.mp4"><img src="../../media/cases/animal-lion-walk-roar.webp" alt="Lion: walk in, roar, look around" width="180"></a> | **[Lion: walk in, roar, look around](animal-lion-walk-roar.md)**<br>The mane rides the neck, the jaw opens wide on the roar, and the paws stay planted. | `walk`, `roar`, `look(at)` | [note](animal-lion-walk-roar.md) · [film](../../films/case-animal-lion-walk-roar/film.char) · [clip](../../media/cases/animal-lion-walk-roar.mp4) |
+| <a href="../../media/cases/animal-zebra-trot.mp4"><img src="../../media/cases/animal-zebra-trot.webp" alt="Zebra: walk, trot, graze" width="180"></a> | **[Zebra: walk, trot, graze](animal-zebra-trot.md)**<br>The stripes ride the body through the trot, and the diagonal pairs of hooves land together. | `walk`, `trot`, `graze` | [note](animal-zebra-trot.md) · [film](../../films/case-animal-zebra-trot/film.char) · [clip](../../media/cases/animal-zebra-trot.mp4) |
+| <a href="../../media/cases/animal-camel-walk.mp4"><img src="../../media/cases/animal-camel-walk.webp" alt="Camel: pacing, then slow and stop" width="180"></a> | **[Camel: pacing, then slow and stop](animal-camel-walk.md)**<br>A pace: both legs of one side swing together; then the camel slows, stops and lowers its head. | `trot(speed=540)`, `graze` | [note](animal-camel-walk.md) · [film](../../films/case-animal-camel-walk/film.char) · [clip](../../media/cases/animal-camel-walk.mp4) |
+
+### Other bodies
+
+| Preview | Case | Main calls | Links |
+| --- | --- | --- | --- |
+| <a href="../../media/cases/animal-bird-hop.mp4"><img src="../../media/cases/animal-bird-hop.webp" alt="Bird: hop, peck, flutter" width="180"></a> | **[Bird: hop, peck, flutter](animal-bird-hop.md)**<br>Crouch, spring and arc on each hop; fast pecks; a hover and a landing squash. | `hop`, `peck`, `flutter` | [note](animal-bird-hop.md) · [film](../../films/case-animal-bird-hop/film.char) · [clip](../../media/cases/animal-bird-hop.mp4) |
+| <a href="../../media/cases/animal-bird-flight.mp4"><img src="../../media/cases/animal-bird-flight.webp" alt="Eagle: take off, fly, glide, land" width="180"></a> | **[Eagle: take off, fly, glide, land](animal-bird-flight.md)**<br>A real downstroke and upstroke on each beat, then a landing flare with wings cupped and legs forward. | `takeoff`, `fly`, `glide`, `land` | [note](animal-bird-flight.md) · [film](../../films/case-animal-bird-flight/film.char) · [clip](../../media/cases/animal-bird-flight.mp4) |
+| <a href="../../media/cases/animal-snake-slither.mp4"><img src="../../media/cases/animal-snake-slither.webp" alt="Snake: slither, coil, rear, flick" width="180"></a> | **[Snake: slither, coil, rear, flick](animal-snake-slither.md)**<br>The body travels through its own bends on a track that stays still on the ground. | `slither`, `coil`, `rear`, `flick` | [note](animal-snake-slither.md) · [film](../../films/case-animal-snake-slither/film.char) · [clip](../../media/cases/animal-snake-slither.mp4) |
+| <a href="../../media/cases/animal-frog-hop.mp4"><img src="../../media/cases/animal-frog-hop.webp" alt="Frog: croak, two hops, a long leap" width="180"></a> | **[Frog: croak, two hops, a long leap](animal-frog-hop.md)**<br>Crouch, legs opening all the way, then the arc; front feet land first and the hind legs fold under. | `croak`, `hop`, `leap` | [note](animal-frog-hop.md) · [film](../../films/case-animal-frog-hop/film.char) · [clip](../../media/cases/animal-frog-hop.mp4) |
+| <a href="../../media/cases/animal-elephant-walk.mp4"><img src="../../media/cases/animal-elephant-walk.webp" alt="Elephant: walk in, flap, trumpet" width="180"></a> | **[Elephant: walk in, flap, trumpet](animal-elephant-walk.md)**<br>Nearly straight legs, planted feet, a back that hardly bobs and a head that nods on each front step. | `walk(speed)`, `flap`, `trumpet` | [note](animal-elephant-walk.md) · [film](../../films/case-animal-elephant-walk/film.char) · [clip](../../media/cases/animal-elephant-walk.mp4) |
+| <a href="../../media/cases/animal-monkey-play.mp4"><img src="../../media/cases/animal-monkey-play.webp" alt="Monkey: lope in, sit, scratch, pick up, stand" width="180"></a> | **[Monkey: lope in, sit, scratch, pick up, stand](animal-monkey-play.md)**<br>A bounding lope, a tail that overshoots on each change of posture, and a fruit the monkey keeps. | `run`, `sit`, `scratch`, `pickup`, `stand` | [note](animal-monkey-play.md) · [film](../../films/case-animal-monkey-play/film.char) · [clip](../../media/cases/animal-monkey-play.mp4) |
+
+### Encounters
+
+| Preview | Case | Main calls | Links |
+| --- | --- | --- | --- |
+| <a href="../../media/cases/animal-tiger-deer-chase.mp4"><img src="../../media/cases/animal-tiger-deer-chase.webp" alt="Tiger and deer: stalk, startle, chase" width="180"></a> | **[Tiger and deer: stalk, startle, chase](animal-tiger-deer-chase.md)**<br>A rotary gallop after a bounding deer; the gap grows and both stay in frame to the end. | `stalk`, `startle`, `flee(from)`, `chase(Doe)` | [note](animal-tiger-deer-chase.md) · [film](../../films/case-animal-tiger-deer-chase/film.char) · [clip](../../media/cases/animal-tiger-deer-chase.mp4) |
+| <a href="../../media/cases/animal-snake-frog.mp4"><img src="../../media/cases/animal-snake-frog.webp" alt="Snake and frog: the strike that misses" width="180"></a> | **[Snake and frog: the strike that misses](animal-snake-frog.md)**<br>A strike that lands where the frog was; the frog's toes leave the ground as the head arrives. | `slither(rise)`, `strike(at)`, `leap` | [note](animal-snake-frog.md) · [film](../../films/case-animal-snake-frog/film.char) · [clip](../../media/cases/animal-snake-frog.mp4) |
+| <a href="../../media/cases/animal-lion-elephant.mp4"><img src="../../media/cases/animal-lion-elephant.webp" alt="Lion and elephant: a standoff" width="180"></a> | **[Lion and elephant: a standoff](animal-lion-elephant.md)**<br>The elephant stands two and a half times the lion's height: ears out, a trumpet, then a charge that is never airborne. | `threat`, `trumpet`, `charge`, `trot` | [note](animal-lion-elephant.md) · [film](../../films/case-animal-lion-elephant/film.char) · [clip](../../media/cases/animal-lion-elephant.mp4) |
+| <a href="../../media/cases/animal-dog-child.mp4"><img src="../../media/cases/animal-dog-child.webp" alt="Dog trots to a child (bonus)" width="180"></a> | **[Dog trots to a child (bonus)](animal-dog-child.md)**<br>A dog slows from trot to walk and sits wagging next to a toddler. | `trot`, `sit(wag=1)` | [note](animal-dog-child.md) · [film](../../films/case-animal-dog-child/film.char) · [clip](../../media/cases/animal-dog-child.mp4) |
+
+The verdict compares each human case with what `walk()`, `wave()`, `point()` and `say()` did before the library; the animal tables have no verdict column.
+
+What the library added to the engine (details in `docs/ACTIONS.md` "Gait", `docs/SPEECH.md` "Co-speech", `docs/RIG.md` "Hands", `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`):
 
 - **Gait characters**: `walk(gait=...)` plus `stride`, `cadence`, `swing`, `bounce`, `lean` per call; the characters are a few numbers each in `src/clips.js` (`gaits`).
 - **Hands**: five fingers of two segments each on every generated hand, 15 named poses that blend, wrists that trail and overshoot the forearm, `wristNear` / `wristFar` in action keys.
 - **Talking with the body**: `say(style=calm|excited|whisper|firm)`: beats on chosen stressed syllables, a breath before each phrase, weight shifts, gaze away and back, brows and lids.
-- **Animals**: four-legged puppets (`dog`, `cat`) with walk, trot, gallop, sit, lie, sniff, bark and stretch, plus the hand-made bird.
+- **Animals**: four-legged puppets (`dog`, `cat`, `tiger`, `deer`, `lion`, `zebra`, `camel`) with walk, trot, gallop, sit, lie, sniff, bark, stretch, stalk, pounce, chase, flee and graze; the legless `snake`, the leaping `frog`, the `elephant`, the `monkey` and the flying `eagle`, plus the hand-made `bird`.
 
 Still out of reach without motion-capture data or a new view: true pelvis rotation and lateral sway (front view), hands crossing in depth, a head shake that turns away from the camera, and the timing variety of real conversation gesture (beats are rule-based). The open points of each case are in [`docs/KNOWN-ISSUES.md`](../KNOWN-ISSUES.md).
 
@@ -2031,7 +2071,7 @@ URL: https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS.md
 
 # Animals
 
-Four-legged animals are puppets built on `src/quad.js` (`CharQuad`): body numbers, a palette and a drawn head. The engine supplies skeleton, gaits, behaviours and springs. Shipped: `dog`, `cat` (`bird`, `lamb`, `bear` are older hand-made puppets).
+Four-legged animals are puppets built on `src/quad.js` (`CharQuad`): body numbers, a palette and a drawn head. The engine supplies skeleton, gaits, behaviours, springs and the simple parts (mane, antlers, horns, hump, stripes, spots). Shipped: `dog`, `cat`, `tiger`, `deer`, `lion`, `zebra`, `camel` (`bird`, `lamb`, `bear` are older hand-made puppets). Snake and frog are in [ANIMALS-OTHER.md](ANIMALS-OTHER.md); elephant, monkey and eagle in [ANIMALS-MORE.md](ANIMALS-MORE.md).
 
 ```
 puppet Rex = dog at 300 [facing left] [scale=1]
@@ -2044,54 +2084,107 @@ puppet Rex = dog at 300 [facing left] [scale=1]
 
 Every state takes `for=` (seconds); moving states take `to=` and `speed=` (px/s).
 
-| State | Arguments | What it does |
-| --- | --- | --- |
-| `stand` | | breathing, ear flicks, a slow look around |
-| `walk` | `to`, `speed` | four-beat walk: LH, LF, RH, RF |
-| `trot` | `to`, `speed` | diagonal pairs with a moment of suspension |
-| `gallop` | `to`, `speed` | rotary gallop, spine gathers and extends (dog) |
-| `sit` | `wag=0` | haunch down, hind paws step forward; `wag=1` wags; the cat curls its tail round its paws |
-| `lie` | | hind end first, then the front paws walk out |
-| `getup` | | front first, then the hind end |
-| `sniff` | | nose to the ground, twitching |
-| `look` | `at=front` | head to a name, an x, `up`, `down` or `front` (holds) |
-| `bark` / `meow` | `times=2` | jaw, body jolt, ears and tail; the length follows `times` |
-| `wag` | | stand and wag (dog) |
-| `stretch` | | front down, rear up, a yawn |
-| `shake` | | whole-body shake |
-| `turn` | | face the other way |
+| State | Arguments | What it does | Who has it |
+| --- | --- | --- | --- |
+| `stand` | | breathing, ear flicks, a slow look around | all |
+| `walk` | `to`, `speed` | four-beat walk: LH, LF, RH, RF | all |
+| `trot` | `to`, `speed` | diagonal pairs with a moment of suspension; a pace (both legs of one side) if `trot: 'pace'` | all |
+| `gallop` | `to`, `speed` | rotary (cats, dogs) or transverse (hoofed) gallop; spine gathers and extends | `gallop` set |
+| `bound` | `to`, `speed` | both hinds, then both fores, long flights | `bound: true` |
+| `stot` | `to`, `speed` | stiff-legged leaps, all four feet together, tail up | `bound: true` |
+| `stalk` | `to`, `speed` | big-cat stalk: low body, shoulder blades up, slow placed paws, still head; then `crouch` | `hunter: true` |
+| `crouch` | `at=front` | belly low, eyes fixed; with `for=` over 1.2 s the rear wiggles in the last second | `hunter: true` |
+| `pounce` | `to`, `gap` | gather, spring, fly level with the fore legs reaching, land front feet first; `to=Name` stops `gap` short (default 0.8 body lengths) | `hunter: true` |
+| `chase` | `Name`, `for=3`, `speed`, `close`, `gap` | runs after a moving animal: `speed=` px/s, or `close=` px/s faster (+) or slower (-) than the target over the run; stops `gap` px short (default 0.7 body lengths); never passes it | all |
+| `flee` | `from=Name`, `for=2.5`, `speed`, `to` | runs away from a thing at the animal's fast gait (`body.flee` picks it: the deer bounds) | all |
+| `startle` | | freeze, head and ears snap up, a stiff jump on the spot, tail up (white flag if `flag`); 0.9 s | all |
+| `graze` | | muzzle to the grass (the neck finds the ground for any leg length), tugs and chews; every 4 s the head comes half up | `graze` (default for hoofed) |
+| `sit` | `wag=0` | hind end down first, a front paw squares up, the chest settles; `wag=1` swings the tail side to side; the cat curls its tail round its paws | paw animals |
+| `lie` | | hind end first, then the front legs (hoofed animals fold them under) | all |
+| `getup` | | front first, then the hind end | all |
+| `sniff` | | nose to the ground, twitching | all |
+| `look` | `at=front` | head to a name, an x, `up`, `down` or `front`, in the current posture | all |
+| `bark` / `meow` / `roar` | `times`, `at` | the voice, in the current posture; `roar`: draw back, then the head thrown forward with the jaw wide | `voice` |
+| `wag` | | stand and wag (side to side) | unless `wag: false` |
+| `stretch` | | front down, rear up, a yawn | paw animals |
+| `shake` | | whole-body shake | all |
+| `turn` | | face the other way | all |
 
-`look(Kai)`, `bark(3)` work too. Timed states return to `stand`.
+`look(Kai)`, `bark(3)`, `chase(Deer)`, `flee(Tiger)` work too. Timed states return to `stand`.
 
-**Gait from speed.** The gait follows the real speed in leg lengths per second, not the state name: walk below `trotAt`, trot below `gallopAt`, else gallop. So `walk(to=900, speed=500)` trots, and every move starts and ends with walking steps. A move that starts as the last ends keeps its speed. A planted paw keeps its place until its leg lifts.
+**Postures.** `look` and the voice keep the posture they start from: a sitting dog barks sitting, a lying cat looks up lying, a crouched tiger roars crouched, and when they end the animal stays in that posture. Only a moving state, `stand`, `getup` or another state stands it up.
+
+**Chase and flee.** The stage asks the state for its goal when the line starts, from where the target will be. Write the target's move first (an earlier line), then the chase: `2.6 Doe: flee(from=Tig, for=2.4)` then `2.9 Tig: chase(Doe, for=2, close=-120)`. A chase with a negative `close` falls behind; a positive one closes but stops `gap` short.
+
+**Gait from speed.** The gait follows the real speed in leg lengths per second, not the state name: walk below `trotAt`, trot (or pace) below `canterAt` (if set), canter below `gallopAt`, else the gallop. `stalk`, `bound`, `stot` (and `flee` with `body.flee`) force their own gait above a walking speed. Every move starts and ends with walking steps; a move that starts as the last ends keeps its speed; a planted foot keeps its place until its leg lifts. When all four feet are off the ground the body flies on a ballistic arc, so a bound or stot leaps as high as its flight time allows.
+
+## Gaits and footfalls
+
+Near = the animal's right side (towards the viewer when it faces right). The phases are the touchdown times in one cycle.
+
+| Gait | Order of touchdowns | Duty | Use |
+| --- | --- | --- | --- |
+| walk | LH, LF, RH, RF (four beats) | 0.64 | all |
+| stalk | as the walk, one paw at a time, three always down | 0.8 | big cats |
+| trot | LH+RF, RH+LF (two beats, suspension) | 0.4 | dog, horse, deer, zebra |
+| pace | LH+LF, RH+RF (lateral pairs) | 0.44 | camel, giraffe (`trot: 'pace'`) |
+| canter | LH, RH+LF, RF (three beats) | 0.4 | hoofed (`canterAt`) |
+| gallop rotary | LH, RH, RF, LF | 0.27 | cats, dogs (`gallop: 'rotary'`) |
+| gallop transverse | LH, RH, LF, RF | 0.27 | hoofed (`gallop: 'transverse'`) |
+| bound | LH+RH, then LF+RF, long flight after the hinds push | 0.22 | deer escape |
+| stot | all four together, stiff legs | 0.3 | deer alarm |
+
+`CharQuad.footfalls(body, speed, force)` returns the order for a body at a speed (force: `'stalk' 'bound' 'stot'`).
 
 ## Body numbers
 
 All numbers are px at scale 1; the shoulders face +x.
 
-| Number | Dog | Cat | Meaning |
-| --- | --- | --- | --- |
-| `length` | 112 | 72 | hip joint to shoulder joint |
-| `chest` | 46 | 31 | chest depth |
-| `leg` | 64 | 33 | ground to chest bottom (or `height` = leg + chest) |
-| `head`, `neck`, `tail` | 42, 44, 56 | 32, 16, 68 | lengths; the tail has five spring segments |
-| `tailWidth`, `tailCarry` | [0.26, 0.1], 18 | [0.34, 0.24], 40 | root and tip width in chests; rest angle |
-| `neckAngle`, `headAngle` | 50, -10 | 38, -6 | degrees |
-| `tuck`, `thick`, `paw` | 0.6, 1, 1 | 0.35, 1.15, 1 | belly tuck-up 0..1; limb and paw size |
-| `ear` | `drop` | `prick` | `prick fold drop none` |
-| `gallop`, `trotAt`, `gallopAt`, `ramp` | true, 4.6, 11, 0.5 | false, 5.2, -, 0.4 | `ramp` = s to reach speed |
+| Number | Dog | Cat | Tiger | Deer | Meaning |
+| --- | --- | --- | --- | --- | --- |
+| `length` | 112 | 72 | 150 | 112 | hip joint to shoulder joint |
+| `chest` | 46 | 31 | 62 | 44 | chest depth |
+| `leg` | 64 | 33 | 66 | 92 | ground to chest bottom (or `height` = leg + chest) |
+| `head`, `neck`, `tail` | 42, 44, 56 | 32, 16, 68 | 50, 34, 100 | 40, 58, 16 | lengths; the tail has five spring segments |
+| `tailWidth`, `tailCarry` | [0.26, 0.1], 18 | [0.34, 0.24], 40 | [0.2, 0.15], -30 | [0.34, 0.2], 50 | root and tip width in chests; rest angle |
+| `neckAngle`, `headAngle` | 50, -10 | 38, -6 | 24, -8 | 62, -18 | neck carriage relative to the back; head, absolute |
+| `neckThick`, `neckBend` | 1, 0 | 1, 0 | 1.1, 0 | 0.7, 0 | neck width factor; bend in degrees (camel: an S, about 25) |
+| `tuck`, `thick`, `paw` | 0.6, 1, 1 | 0.35, 1.15, 1 | 0.25, 1.2, 1.25 | 0.4, 0.9, 1 | belly tuck-up 0..1; limb and foot size |
+| `foot` | `paw` | `paw` | `paw` | `hoof` | `hoof`: long cannon bones, thin lower legs, small hooves, legs fold under when lying |
+| `mass` | - | - | 200 | 70 | kg; sets real size, so stride frequency, jump height, bounce and speed-up time scale with weight |
+| `ear` | `drop` | `prick` | `round` | `leaf` | `prick fold drop round leaf none` (shapes for `kit.ear`) |
+| `gallop`, `canterAt` | `'rotary'` | false | `'rotary'` | `'transverse'`, 8 | fast gait; canter threshold (leg lengths/s) |
+| `trot`, `trotAt`, `gallopAt`, `ramp` | `'trot'`, 4.6, 11 | 5.2, -, 0.4 | 4.2, 9.5 | 4, 12 | `'pace'` for camels; thresholds; `ramp` = s to reach speed (from `mass` if unset) |
+| `hunter`, `bound`, `graze`, `flee` | | | true | -, true, true, `'bound'` | state sets: stalk/crouch/pounce; bound/stot; graze; the gait `flee` forces |
 
-Bones come from these: upper arm, forearm, pastern (elbow back); thigh, shin, hock (stifle forward). Horse-like `{ length: 170, chest: 70, leg: 120, neck: 80, head: 70, tuck: 0.3 }`, lamb-like `{ length: 80, chest: 44, leg: 40, tail: 18, ear: 'drop', tuck: 0.1 }`.
+Bones come from these: paw legs have upper arm, forearm, pastern (elbow back) and thigh, shin, hock (stifle forward); hoof legs have a short upper arm and forearm over a long cannon (36 % of `leg` in front, 46 % behind), sized so every leg reaches the ground at any body numbers.
+
+Horse-like `{ length: 170, chest: 70, leg: 120, neck: 80, head: 70, tuck: 0.3, foot: 'hoof', mass: 450, gallop: 'transverse', canterAt: 6 }`. Camel-like `{ length: 160, chest: 66, leg: 140, neck: 110, neckBend: 25, neckAngle: 20, foot: 'hoof', trot: 'pace', mass: 500, hump: { size: 0.7 } }`. Lion-like: the tiger's numbers with `mane: { style: 'ruff', size: 1.1 }`, `voice: 'roar'` and no pattern.
+
+## Parts and patterns
+
+Parts are body fields; colours come from the palette (each with one darker tone for the far side).
+
+| Field | Example | Drawn | Palette |
+| --- | --- | --- | --- |
+| `mane` | `{ style: 'ruff', size: 1 }` / `{ style: 'crest', size: 1 }` | ruff: a jagged collar round the neck and the back of the head (lion); crest: short upright hair along the top of the neck (zebra, horse) | `mane`, `maneDark` |
+| `antlers` | `{ points: 4, size: 1.2, at: [0.24, -0.34], width: 0.07 }` | a beam that sweeps back and up then forward, a brow tine, `points - 1` tines; the far antler is drawn behind the head | `antler`, `antlerDark` |
+| `horns` | `{ shape: 'curve', size: 0.8, at: [0.3, -0.34] }` | `curve` (back, gazelle, ibex), `hook` (out, up and in: cattle, buffalo), `straight` (long, back: oryx) | `horn`, `hornDark` |
+| `hump` | `{ n: 1, size: 0.6, at: 0.55 }` | one or two humps on the back (`at`: 0 hip to 1 shoulder; `size` in chests); they ride the spine | coat |
+| `pattern` | `{ type: 'stripes', n: 11, width: 0.11, full: false, legs: true, neck: true, tail: true }` | stripes across the trunk that follow the spine as it bends (`full: true` runs them to the belly: zebra), bands on the thighs, forearms, neck and tail rings | `stripe`, `stripeDark` |
+| `pattern` | `{ type: 'spots', n: 16, size: 0.07 }` / `'rosettes'` | spots placed once per animal (from `seed`) and carried with the body | `stripe`, `spotInner` |
+
+`at` points are in head lengths in head space. Draw anything else (a face, cheek ruffs, a white rump) in `head` or `marks`.
 
 ## Make a new animal
 
-Copy `extras/puppets/cat.js` to `extras/puppets/<name>.js` (or `films/<film>/puppets/`), then:
+Copy `extras/puppets/cat.js` (paws) or `extras/puppets/deer.js` (hooves) to `extras/puppets/<name>.js`, then:
 
-1. Set body numbers and `palette` (`coat`, `coatDark` = the one shadow tone, `paw`, `pawDark`, `tailTip`).
-2. Draw `head(p, B, C, kit)`: origin at the back of the skull, muzzle +x, y down, px. Read `p.jaw` (0..1), `p.blink`, `p.squint`, `p.ear`, `p.earFar`, `p.tongue`. Kit: `blob`, `limb`, `ell`, `ear(type, at, size, angle, fill, inner)`, `r1`.
+1. Set body numbers and `palette` (`coat`, `coatDark` = the one shadow tone, `paw`, `pawDark`, `hoof`, `hoofDark`, `tailTip`, `belly`, `stripe`, `mane`, `antler`, `horn`, `flag` = tail colour while flagged up).
+2. Draw `head(p, B, C, kit)`: origin at the back of the skull, muzzle +x, y down, px. Read `p.jaw` (0..1; a roar opens it fully), `p.blink`, `p.squint`, `p.ear`, `p.earFar`, `p.tongue`, `p.eye`, `p.flag`. Kit: `blob`, `limb`, `band`, `ell`, `ear(type, at, size, angle, fill, inner)`, `r1`, `antlers`, `horns`.
 3. Optional `headFar`, `marks` (trunk patches via `kit.at(s, sAbs, h)`: s 0 hip to 1 shoulder, h in chests), `collar`.
-4. Options: `voice: 'bark'|'meow'`, `curl`, `wag: false`, `stretch: false`, `pant`.
-5. Check, then look at one stride: `node tools/sheet.cjs films/<film> s.png --n=16 --from=2 --to=2.7`.
+4. Options: `voice: 'bark'|'meow'|'roar'`, `curl`, `wag: false`, `stretch: false`, `pant`, `flag` (tail flags up on startle and flight), `tailRun` (tail angle added at speed), `seed`.
+5. Check, then look at one stride: `node tools/sheet.cjs films/<film> s.png --n=14 --from=2 --to=2.7`.
 
 A minimal complete animal:
 
@@ -2106,16 +2199,212 @@ A minimal complete animal:
       `<circle cx="${k.r1(0.5 * s)}" cy="${k.r1(-0.12 * s)}" r="${k.r1(0.05 * s)}" fill="#222"/>`;
   };
   (g.CharPuppets = g.CharPuppets || {}).fox = Q.make({ name: 'fox', head, voice: 'bark',
-    body: { length: 90, chest: 34, leg: 44, head: 36, neck: 26, tail: 70, tailWidth: [0.4, 0.3], tailCarry: 5 },
+    body: { length: 90, chest: 34, leg: 44, head: 36, neck: 26, tail: 70, tailWidth: [0.4, 0.3], tailCarry: 5, mass: 7, gallop: 'rotary', hunter: true },
     palette: { coat: '#c8642c', coatDark: '#9a4a1f', paw: '#3a2a22', pawDark: '#2a1e18', tailTip: '#f3ece0' } });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 ```
 
 Use: `puppet Red = fox at 200`.
 
-Puppet contract additions (all puppets): `pose(state, since, t, ctx)` gets `ctx = { x, y, facing, args, path(t), moves, place(name) }`; a state may set `blend`, `args` and a `dur` function; a puppet may set `ease(u, move, moves)`. Tests: `tests/quad.test.cjs`.
+Puppet contract additions (all puppets): `pose(state, since, t, ctx)` gets `ctx = { x, y, facing, args, path(t), moves, place(name), change, changes }`; a state may set `blend`, `args`, `pos` (the key a positional argument fills), a `dur` function and `aim(args, me, t0, track)` -> `{ to, for, speed }` (the stage calls it when the line starts; `track(name)` gives a target's position at any time); moves carry their `state`; a puppet may set `ease(u, move, moves)`. Tests: `tests/quad.test.cjs`.
 
-**Known gaps.** Side view only, so a wag is drawn up and down. `look` and `bark` stand a sitting animal up. No jumps or slopes. Far legs are a flat shade.
+**Known gaps.** Side view only: a wag swings out of the picture and back, drawn as a shortening tail. No slopes, no turns in the air, no contact between animals (a chase never catches). Far legs are a flat shade. A pounce at a moving target aims where it will be 0.9 s later.
+
+
+========================================
+FILE: docs/ANIMALS-OTHER.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-OTHER.md
+========================================
+
+# Snakes and frogs
+
+Beside the four-legged rig ([ANIMALS.md](ANIMALS.md)): `src/serpent.js` (`CharSerpent`) for legless bodies, `src/hopper.js` (`CharHopper`) for leapers. Shipped: `snake`, `frog`.
+
+```
+puppet Sable = snake at 250
+puppet Fern = frog at 780
+0.0  Sable: slither(to=790, rise=0.8)
+2.7  Fern: leap(to=1010)
+3.1  Sable: strike(at=Fern)
+```
+
+All states take `for=`.
+
+## Snake states
+
+| State | Arguments | What it does |
+| --- | --- | --- |
+| `rest` | | lies breathing (holds) |
+| `slither` | `to`, `speed`, `rise=0` | slides along its own track; neck lifts `rise` s before arriving |
+| `coil` | | the head spirals inward, the body follows |
+| `rear` | | head and neck rise in an S |
+| `flick` | | three tongue flicks |
+| `strike` | `at` | the S straightens toward where `at` was just before, then recoils |
+| `look` | `at=front` | head pitches toward `at` (holds) |
+
+`slither` and `coil` end in `rest`; `rear`, `flick` and `strike` end in `look`, keeping the S up. Each body point follows the head's path, so a later `slither` unwinds a coil.
+
+## Frog states
+
+| State | Arguments | What it does |
+| --- | --- | --- |
+| `sit` | | breathing, throat pulsing, blinks (holds) |
+| `hop` | `to`, `height=0` | hops of about 1.3 lengths; `height` px per hop |
+| `leap` | `to` | crouch, full extension, arc, front feet land first |
+| `crawl` | `to` | slow diagonal walk |
+| `croak` | `times=2` | the throat sac swells per croak |
+| `tongue` | `at` | tongue to a name or x and back |
+| `look` | `at=front` | eyes and a little pitch toward `at` (holds) |
+
+Timed states end in `sit`. `turn` is the stage's flip.
+
+## Body numbers
+
+Px at scale 1. Snake:
+
+| Number | snake | Meaning |
+| --- | --- | --- |
+| `length`, `thick` | 260, 16 | snout to tail; widest diameter |
+| `neck`, `taper` | 0.6, 0.42 | neck width share; tapering tail share |
+| `head`, `headWidth` | 23, 13 | head length and height |
+| `wave`, `sway`, `depth` | 0.42, 0.055, 0.32 | bend length and half-width (lengths); rise of far bends |
+| `rear`, `coil`, `turns` | 0.42, 0.85, 1.75 | share in the S; share coiled; coil turns |
+| `speed` | 0.6 | default lengths per second |
+
+Frog (shares of `length`):
+
+| Number | frog | Meaning |
+| --- | --- | --- |
+| `length` | 50 | rump to snout |
+| `thigh`, `shin`, `foot` | 0.52, 0.5, 0.64 | hind leg; foot = ankle to toe tip |
+| `arm`, `fore`, `hand` | 0.2, 0.21, 0.13 | front leg |
+| `eye`, `sitPitch`, `hipHeight` | 0.1, 24, 0.17 | eye radius; sitting tilt (degrees); hip height |
+| `legWidth` | 1 | limb thickness |
+
+## Make a new one
+
+Copy `extras/puppets/snake.js` or `frog.js`; change numbers. A grass snake:
+
+```js
+(function (g) {
+  const S = g.CharSerpent; if (!S) return;
+  (g.CharPuppets = g.CharPuppets || {}).grasssnake = S.make({ name: 'grasssnake',
+    body: { length: 320, thick: 13, speed: 0.8 },
+    palette: { body: '#5f7a3a', bodyDark: '#435a26', band: '#2f3d1c' },
+    pattern: { every: 0.04, width: 0.2, head: false } });
+})(globalThis);
+```
+
+A squat toad:
+
+```js
+(function (g) {
+  const H = g.CharHopper; if (!H) return;
+  (g.CharPuppets = g.CharPuppets || {}).toad = H.make({ name: 'toad',
+    body: { length: 56, thigh: 0.42, shin: 0.4, foot: 0.5, legWidth: 1.2 },
+    palette: { skin: '#9a7b4f', skinDark: '#735a36', spot: '#5e4a2c' },
+    spots: [[0.05, 0.15, 0.03], [0.2, 0.2, 0.025]] });
+})(globalThis);
+```
+
+Snake `pattern`: `every` (band spacing), `width` (share of it), `from`, `depth` (down the side), `head` (dark cap). Frog `spots`: `[x, y, r]` in lengths, hip at 0, snout near x 0.88. Palette keys: see the shipped files; each colour has one `...Dark` shadow tone.
+
+Then check, and look close: `node tools/sheet.cjs films/<film> s.png --n=14 --from=2 --to=3.2`.
+
+**Known gaps.** Side view only; the coil is one spiral; leaps last 1.18 s and hops 0.69 s at any distance. Tests: `tests/serpent.test.cjs`, `tests/hopper.test.cjs`.
+
+
+========================================
+FILE: docs/ANIMALS-MORE.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-MORE.md
+========================================
+
+# More animals: elephant, monkey, flying bird
+
+Each is a source file (mechanics) plus a puppet file (numbers, palette, head). Every state takes `for=`; moving states take `to=` and `speed=` (px/s); `turn()` works for all.
+
+## Elephant (`src/trunk.js`, `extras/puppets/elephant.js`)
+
+Calls the four-legged rig (`src/quad.js`) for footfalls, leg IK and speed, with column legs and the walk gait only: never airborne.
+
+```
+puppet Tembo = elephant at 300
+0.0 Tembo: walk(to=600)
++0  Tembo: flap(times=2)
++0  Tembo: trumpet()
+```
+
+| State | Arguments | What it does |
+| --- | --- | --- |
+| `stand` | | breathing, trunk sway, ear flaps |
+| `walk` | `to`, `speed` (105) | slow walk, head nods |
+| `charge` | `to`, `speed` (240), `swing=0` | fast walk, ears out; `swing=1` swings the trunk |
+| `look` | `at=front` | head to a name, an x, `up`, `down` |
+| `reach` | `at` | trunk tip to a name or x, sniffing |
+| `curl`, `lift` | | trunk up under the chin; trunk forward and up to smell the air |
+| `trumpet` | `times=1` | head up, trunk raised, ears out, a stamp |
+| `flap` | `times=3` | ears flap on springs |
+| `swing` | | a blow: wind up, whip forward, tip last |
+| `threat` | | ears out, head high, a step forward and back |
+
+Body numbers (px): `length` 190 (hip to shoulder joint), `chest` 125, `leg` 135, `head` 118, `neck` 20, `tail` 80, `trunk` 1.6 and `tusk` 0.55 (in heads), `ear` 1.15 (in heads), `walk` and `charge` speeds, `ramp` 1.0 s, `stride` 0.86 (step rate), `segs` 10 (trunk segments). Optional `face(p, B, C, kit)` draws marks in head space.
+
+Adapt: an Asian-type elephant is `{ ear: 0.7, tusk: 0, head: 125 }`; a calf is `scale=0.45` on the puppet line.
+
+## Monkey (`src/primate.js`, `extras/puppets/monkey.js`)
+
+Long arms, short legs, a spring-rooted tail. On all fours: a diagonal-sequence walk (left foot, right hand, right foot, left hand), a lope when fast; planted hands and feet never slide.
+
+```
+puppet Miko = monkey at 200
+0.0 Miko: run(to=560)
++0  Miko: sit()
+2.0 Miko: pickup()
++0  Miko: hoot()
+```
+
+| State | Arguments | What it does |
+| --- | --- | --- |
+| `rest` | | on all fours (start state) |
+| `walk` | `to`, `speed` (95), `legs=4` | knuckle walk; `legs=2` upright |
+| `run` | `to`, `speed` (300) | bounding lope |
+| `sit`, `stand` | | haunches; upright on bent legs |
+| `scratch` | `where=head` | near hand, `head` or `side` |
+| `pickup` | | picks up a fruit, looks at it, keeps it |
+| `hoot` | `times=3` | pursed lips, head up |
+| `leap` | `to`, `speed` (330) | crouch, arc, land hands first |
+| `swing` | `to`, `speed` (260) | hang from a vine overhead, swing, drop |
+
+Body numbers (px): `torso` 54, `chest` 30, `arm` [31, 31, 13], `leg` [24, 24, 17], `head` 30, `neck` 6, `tail` 115, `segs` 9, `runAt` 4.2 (leg lengths/s where the lope starts). The head reads `p.purse`, `p.jaw`, `p.blink`.
+
+Adapt: a gibbon-like ape is `{ arm: [40, 40, 14], tail: 0.01 }`; a baboon is `{ arm: [30, 30, 12], leg: [30, 30, 18], tail: 50 }`.
+
+## Flying bird (`src/wing.js`, `extras/puppets/eagle.js`)
+
+Shoulder, elbow, wrist, fingered primaries, posed in 3D. `CharWing.beat(phase)`: the extended wing sweeps down as the body rises; the upstroke folds the hand at the wrist as the body sinks. Height comes from the bird's own timeline.
+
+```
+puppet Aru = eagle at 200
+0.2 Aru: takeoff()
++0  Aru: fly(to=700, height=200)
++0  Aru: glide(to=950)
++0  Aru: land(to=1100)
+```
+
+| State | Arguments | What it does |
+| --- | --- | --- |
+| `perch` | | standing; after `land`, settling beats |
+| `takeoff` | | crouch, push, heavy beats |
+| `fly` | `to`, `height=170`, `speed` (230) | climbs to `height` px, then cruises |
+| `glide` | `to`, `drop`, `speed` (200) | wings held, corrections, banks; loses `drop` px |
+| `land` | `to`, `speed` (170) | descends, flares, legs forward, touches down |
+| `flap` | | hover, or a display on the ground |
+
+Body numbers (px): `body` 66, `depth` 30, `head` 24, `tail` 42, `leg` 34, `wing` [26, 34, 26] (humerus, forearm, hand), `primary` 54, `secondary` 34, `cruise` 170 (default height).
+
+Adapt: a gull is `{ body: 50, wing: [24, 36, 34], primary: 40 }` with grey and white; a heron `{ leg: 60, wing: [30, 40, 30] }`.
+
+Palettes: see the `C` object at the top of each puppet file (one shadow tone per colour). Known gaps: the ears spread as a flat cheat, banking is only a tilt, wings beat in unison.
 
 
 ========================================
@@ -2691,8 +2980,19 @@ code; no person has reviewed it line by line yet.
   - Pinch: for about 0.3 s after the grab, a hand dips into the belly (`hold` puts the arm in its front pose and `examine` waits for it).
   - Counting and explaining: the far hand is mostly hidden behind the near arm in side view.
   - Disagreeing: the head shake is weak in side view, because only the swing toward the camera shows.
-  - Cat: the sitting cat is too long and low, and its tail curl ends under the belly.
-  - Animals: `look` and `bark` stand a sitting animal up, so a dog cannot sit and look at a child or bark from a sit.
+- **Animals** (`docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`; the notes in `docs/cases/animal-*.md` list each one):
+  - Far legs are a flat darker copy of the near legs (four-legged animals, elephant, frog); the dog's wag is a tail that shortens and swings, not a sweep.
+  - Nothing turns in the air or on the ground: the pounce, the lion's turn and the frog's `turn` are instant flips or flat-ground only, and the tiger goes from stalk to gallop with no crouch and spring.
+  - The pace shows only from about 490 px/s for the camel; below that it is the four-beat walk.
+  - The lion cannot back away while facing the elephant, and its crouch is the lie-down state.
+  - Cat: the curled tail is thick and lies over the haunch, and the walk is not the flat-backed glide.
+  - Dog: no bark sound or chest heave, the sniff never moves the paws, and a lying dog folds its hind legs flat.
+  - Birds: the hop squashes the legs with the body, the wings are a flat fan, and the eagle's bank is only a wing tilt.
+  - Snake and frog: the coil is a flat spiral, there is no swallow bulge, the frog's leap always lasts the same time, and a frog cannot see behind it (`look` moves only the eye).
+  - Elephant: the ears are a flat 2D cheat and the trunk cannot swing sideways (side view only).
+  - Monkey: the sit hides the knees, the fruit pops into being at pickup, and sit to stand has no smooth rise.
+  - Dog and child: the dog is not asked to look at the child, and the child does not react.
+  - Tiger and deer: the camera steps are set by hand for the two speeds.
 - **Paired actions are long.** With the walk-up they take 3 to 5 seconds. The table in
   `PAIRS.md` gives each length; use `speed=` or `for=` to change it.
 
@@ -2795,6 +3095,66 @@ actor Tess = skin tess at 640
 
 
 ========================================
+FILE: docs/cases/animal-bird-flight.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-bird-flight.md
+========================================
+
+# Case: eagle takes off, flies, glides and lands
+
+![preview](../../media/cases/animal-bird-flight.webp)
+
+[Watch the clip](../../media/cases/animal-bird-flight.mp4) · [Film](../../films/case-animal-bird-flight/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+An eagle crouches and takes off, climbs with full wing beats, glides with its wings held and lands with a flare.
+
+## What to look for
+
+Each beat has a real downstroke (wing extended and sweeping down, body rising) and upstroke (wing folded at the wrist, hand swept back, body sinking). The landing flare: body rears back, wings spread forward and cup, tail fans, legs reach forward, then two settling beats and the wings fold.
+
+## Recipe
+
+- The bird is `src/wing.js`: shoulder, humerus, forearm, hand, six fingered primaries and the secondaries, posed in 3D and drawn from slightly in front and above, so a wing held out toward the camera still shows.
+- Height comes from the bird's own timeline: takeoff rises about one body height, fly climbs to `height=`, glide loses a fifth of the distance, land comes down with a flat end (a soft touchdown).
+- Climbing uses deeper, faster power strokes and a nose-up body; level flight is slower. The glide makes small wrist and tail corrections and banks (a tilt of the wings).
+- The perch after a landing plays settling beats, then folds the wings.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-bird-flight
+node tools/render.cjs films/case-animal-bird-flight out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-bird-flight/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Eagle: take off, fly, glide, land" 5s
+stage width=1280 ground=600 scale=68
+puppet Aru = eagle at 250 scale=1.3
+
+0.0  cam: cut(to=585, zoom=1.55)
+0.1  Aru: takeoff(for=0.9)
++0   Aru: fly(to=560, height=220, speed=380)
++0   Aru: glide(to=750, speed=320)
++0   Aru: land(to=920, speed=260)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-bird-flight` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Fly higher: change `height=220` to `height=300`.
+2. A longer glide: change `glide(to=750, speed=320)` to `glide(to=820, speed=320)`.
+3. No glide: delete the glide line; the bird beats on to the landing.
+
+## Not right yet
+
+The bank is shown only as a tilt of the wings, never a turn. The beat is the same on both wings. The takeoff push is quick and the legs tuck a little late. Feather detail is coarse at this size.
+
+
+========================================
 FILE: docs/cases/animal-bird-hop.md
 URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-bird-hop.md
 ========================================
@@ -2854,6 +3214,66 @@ The squash scales the legs as well. The wings are one flat fan, with no feathers
 
 
 ========================================
+FILE: docs/cases/animal-camel-walk.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-camel-walk.md
+========================================
+
+# Case: camel paces, slows, grazes
+
+![preview](../../media/cases/animal-camel-walk.webp)
+
+[Watch the clip](../../media/cases/animal-camel-walk.mp4) · [Film](../../films/case-animal-camel-walk/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A one-humped camel paces across the frame, slows, stops and lowers its head.
+
+## What to look for
+
+The two legs of one side swing together, then the other two (a pace), under a steady body with the hump staying on the back. Then the steps shorten, the camel stops and the head goes down to the ground.
+
+## Recipe
+
+- The camel is a puppet on the four-legged rig: hoofed legs, a neck with an S bend, a small head with a split lip and the rig's `hump` part.
+- The gait is set to `pace` (both legs of one side), but it only shows at speed: the gait follows the real speed in leg lengths per second, and this camel (leg 136 px) is a pure pace from about 490 px/s. The clip runs it at `speed=540`, a pace for about 2.4 s.
+- The move ends in walking steps: the speed falls through the walk and the camel stops, then `graze` follows.
+- The camera cuts in at zoom 1.8 and follows the camel.
+- The `graze` state lowers the neck until the muzzle reaches the ground.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-camel-walk
+node tools/render.cjs films/case-animal-camel-walk out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-camel-walk/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Camel: pacing, then slow and stop" 5s
+stage width=2400 ground=560 scale=68
+puppet Cam = camel at 340
+
+0.0  cam: cut(to=470, zoom=1.8)
+0.0  Cam: trot(to=1800, speed=540)
++0   Cam: graze(for=1.5)
+0.0  cam: follow(target=Cam)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-camel-walk` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. A faster pace: change `speed=540` to `speed=600`.
+2. A shorter pass: change `to=1800` to `to=1500` (the pace lasts about a second and a half).
+3. Another animal: change `camel` to `zebra` (it trots instead of pacing).
+
+## Not right yet
+
+Below about 490 px/s the gait is the four-beat walk, so the pace shows only from trot speed. The stop is the end of the move, with no separate easing-off walk. The legs look thin under the body.
+
+
+========================================
 FILE: docs/cases/animal-cat-stretch.md
 URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-cat-stretch.md
 ========================================
@@ -2908,7 +3328,66 @@ Each change below was run through `node tools/check.cjs films/case-animal-cat-st
 
 ## Not right yet
 
-The sitting cat is too long and low; a real cat sits more upright and compact. The tail curl ends under the belly instead of round the front paws. The walk does not have the cat's smooth, flat-backed glide.
+The curled tail is thick and lies over the haunch with only a shadow edge to separate it. The walk does not have the cat's smooth, flat-backed glide.
+
+
+========================================
+FILE: docs/cases/animal-deer-graze.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-deer-graze.md
+========================================
+
+# Case: deer grazes, startles, bounds away
+
+![preview](../../media/cases/animal-deer-graze.webp)
+
+[Watch the clip](../../media/cases/animal-deer-graze.mp4) · [Film](../../films/case-animal-deer-graze/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A buck crops grass, its head snaps up, it jumps on the spot with its white tail raised, then bounds away.
+
+## What to look for
+
+The muzzle reaches the grass with the chest dropped and the front legs braced; the startle is a single sharp snap of head and ears with a stiff hop; in the bound both hind feet push together and the body flies stretched out before the fore feet land.
+
+## Recipe
+
+- Graze brings the muzzle to the ground for any leg and neck length: the neck tips at most about 62 degrees and the chest drops for the rest. The head tugs at the grass and the jaw chews; every few seconds the head comes half up.
+- Startle: in 0.1 s the head and ears go up and the tail flags up white, then a stiff jump on the spot (its height from the flight time), a landing dip, and alert stillness.
+- The bound puts both hinds down together, then both fores, with the long flight after the hinds push off and a short gathered flight after the fores. Hooves sit on long cannon bones, so the lower legs are thin and long.
+- The first strides after a stand are walking steps that turn into the bound as the speed rises; a hoof left far behind by the burst lifts early instead of stretching the leg.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-deer-graze
+node tools/render.cjs films/case-animal-deer-graze out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-deer-graze/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Deer: graze, startle, bound away" 5s
+stage width=1600 ground=560 scale=68
+puppet Doe = deer at 420
+
+0.0  cam: cut(to=640, zoom=1.4)
+0.0  Doe: graze()
+2.2  Doe: startle()
++0   Doe: bound(to=1450)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-deer-graze` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Alarm leaps instead of a bound: change `bound(to=1450)` to `stot(to=900)`.
+2. A transverse gallop: change `bound(to=1450)` to `gallop(to=1450)`.
+3. Look up instead of startling: change `startle()` to `look(at=up)`.
+
+## Not right yet
+
+The bound starts with two walking steps before the speed builds. The antlers point forward while the head is down. The far legs are a flat darker copy of the near legs.
 
 
 ========================================
@@ -3028,7 +3507,7 @@ Each change below was run through `node tools/check.cjs films/case-animal-dog-ch
 
 ## Not right yet
 
-The dog does not look at the child while sitting (`look` is a standing state). The child does not react to the dog, and the two never touch.
+The film does not ask the dog to look at the child; `look(at=Tot)` now plays sitting. The child does not react to the dog, and the two never touch.
 
 
 ========================================
@@ -3087,7 +3566,629 @@ Each change below was run through `node tools/check.cjs films/case-animal-dog-tr
 
 ## Not right yet
 
-The sit looks mechanical. There is no side-to-side tail wag, only up and down. The far legs are a flat darker copy of the near legs.
+The side-to-side wag is drawn as the tail shortening and swinging in front of and behind the body, which reads at a glance but not as a true sweep. The far legs are a flat darker copy of the near legs.
+
+
+========================================
+FILE: docs/cases/animal-elephant-walk.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-elephant-walk.md
+========================================
+
+# Case: elephant walks in, flaps its ears, trumpets
+
+![preview](../../media/cases/animal-elephant-walk.webp)
+
+[Watch the clip](../../media/cases/animal-elephant-walk.mp4) · [Film](../../films/case-animal-elephant-walk/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+An elephant walks in, stops, flaps its ears, raises its trunk and trumpets.
+
+## What to look for
+
+The weight: the legs stay nearly straight, the feet lift only a little and stay planted, the back hardly bobs, and the head nods once for each front step.
+
+## Recipe
+
+- The elephant is `src/trunk.js` on the four-legged rig: the same footfall simulation as the dog, with column legs (long upper bones, a short foot, knees almost straight) and only the walk gait, so there is never a moment with all four feet off the ground.
+- The shoulders sink and the head nods just after each forefoot lands; the body bob is half the dog's.
+- The ears hang on two springs (hinge and rim): the flap overshoots and the rim lags.
+- The trumpet: a short dip, then the head goes up, the trunk curls up with the tip arriving last, the mouth opens, the ears spread and a forefoot lifts and stamps.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-elephant-walk
+node tools/render.cjs films/case-animal-elephant-walk out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-elephant-walk/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Elephant: walk in, flap, trumpet" 5s
+stage width=1280 ground=600 scale=68
+puppet Tembo = elephant at 40
+
+0.0  cam: cut(to=480, zoom=1.33)
+0.0  Tembo: walk(to=250, speed=130)
++0   Tembo: flap(times=1, for=0.85)
++0   Tembo: trumpet()
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-elephant-walk` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Slower and heavier: change `speed=130` to `speed=100`.
+2. Two calls: change `trumpet()` to `trumpet(times=2)`.
+3. Smell the air instead: change `trumpet()` to `lift()`.
+
+## Not right yet
+
+The ears are a flat 2D cheat: spreading lifts and narrows the near ear and shows its pink inside, it does not turn toward the camera. The trunk has no side-to-side swing (side view only). The far legs are a flat darker copy.
+
+
+========================================
+FILE: docs/cases/animal-frog-hop.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-frog-hop.md
+========================================
+
+# Case: frog croaks, hops twice, takes a long leap
+
+![preview](../../media/cases/animal-frog-hop.webp)
+
+[Watch the clip](../../media/cases/animal-frog-hop.mp4) · [Film](../../films/case-animal-frog-hop/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A frog croaks twice, makes two small hops, then one long leap.
+
+## What to look for
+
+On the leap, look for the crouch, then the legs opening all the way, then the arc. The front feet land first, the body squashes and the hind legs fold back under.
+
+## Recipe
+
+- Croak: the throat sac swells under the chin and the body tips up slightly. At rest the throat keeps pulsing.
+- Anticipation: the body sinks and flattens while x stays still.
+- Push: the toes stay planted. The hip lifts and drives forward while hip and knee open, then the heel rises and the foot rolls over the toes. It leaves at about the flight speed.
+- Flight: x moves at a steady speed and height follows a parabola. The body follows the path, the hind legs trail straight and the front legs tuck, then reach down.
+- Landing: the hands touch where they will rest, the body slides on over them and squashes, and the hind feet fold back to their sitting place. Small hops open the legs only part way.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-frog-hop
+node tools/render.cjs films/case-animal-frog-hop out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-frog-hop/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Frog: croak, two hops, a long leap" 5s
+stage width=1280 ground=560 scale=68
+puppet Fern = frog at 385
+
+0.0  cam: cut(to=575, zoom=2.6)
+0.1  Fern: croak(times=2)
++0.1 Fern: hop(to=505)
++0.15 Fern: leap(to=785)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-frog-hop` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Higher hops: change `hop(to=505)` to `hop(to=505, height=40)`.
+2. One more croak: change `croak(times=2)` to `croak(times=3)`.
+3. A shorter leap: change `leap(to=785)` to `leap(to=700)`.
+
+## Not right yet
+
+The far legs are a flat darker copy of the near legs. A leap always lasts the same time, so a very short one floats and a very long one rushes. A `turn` flips the frog at once instead of hopping round.
+
+
+========================================
+FILE: docs/cases/animal-lion-elephant.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-lion-elephant.md
+========================================
+
+# Case: lion and elephant: a standoff
+
+![preview](../../media/cases/animal-lion-elephant.webp)
+
+[Watch the clip](../../media/cases/animal-lion-elephant.mp4) · [Film](../../films/case-animal-lion-elephant/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A lion pads in and crouches. The elephant, browsing with its trunk, turns, spreads its ears, trumpets and takes a charging step with a swing of its trunk. The lion gets up, turns and trots away. No contact, no injury.
+
+## What to look for
+
+The size: the elephant stands about two and a half times the lion's height. The elephant turns through a squashed front view; its ears go out before the trumpet; the charge is a fast walk, never airborne, with the trunk whipping forward and up, tip last.
+
+## Recipe
+
+- The lion is `extras/puppets/lion.js` on `src/quad.js`; the elephant is `src/trunk.js`.
+- `reach(at=x)` solves the trunk to a point (FABRIK) for the browsing at the start.
+- `turn()` flips the facing; the elephant squashes through a front view and lifts its feet while it turns.
+- `threat` spreads the ears, raises the head and steps the forefoot forward and back; `charge(swing=1)` swings the trunk as a blow during the charging step.
+- The lion lies low (its crouch), then `getup`, `turn` and `trot` carry it away.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-lion-elephant
+node tools/render.cjs films/case-animal-lion-elephant out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-lion-elephant/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Lion and elephant: a standoff" 5s
+stage width=1280 ground=600 scale=68
+puppet Leo = lion at 60
+puppet Tembo = elephant at 950
+
+0.0  cam: cut(to=640, zoom=1.0)
+0.0  Tembo: reach(at=1130)
+0.0  Leo: walk(to=290, speed=185)
++0   Leo: lie()
+1.0  Tembo: turn()
+1.2  Tembo: threat(for=0.9)
++0   Tembo: trumpet(for=1.2)
++0   Tembo: charge(to=860, swing=1)
+3.0  Leo: getup()
++0   Leo: turn()
++0   Leo: trot(to=-150)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-lion-elephant` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. A bigger charge: change `charge(to=860, swing=1)` to `charge(to=760, swing=1)`.
+2. A longer threat: change `threat(for=0.9)` to `threat(for=1.3)` and `3.0  Leo: getup()` to `3.4  Leo: getup()`.
+3. A dog instead of the lion: change `puppet Leo = lion at 60` to `puppet Leo = dog at 60`.
+
+## Not right yet
+
+The lion cannot back away while facing the elephant (the four-legged rig only moves forward), so it turns at once and trots. Its crouch is the lie-down state, not a stalking crouch. The lion's turn is an instant flip. The 5 s is tight: the crouch lasts about a second.
+
+
+========================================
+FILE: docs/cases/animal-lion-walk-roar.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-lion-walk-roar.md
+========================================
+
+# Case: lion walks in, roars, looks around
+
+![preview](../../media/cases/animal-lion-walk-roar.webp)
+
+[Watch the clip](../../media/cases/animal-lion-walk-roar.mp4) · [Film](../../films/case-animal-lion-walk-roar/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A male lion walks into frame, stops, roars and turns his head to look around.
+
+## What to look for
+
+The mane rides the neck without gaps, the jaw opens wide on the roar, and the paws stay planted.
+
+## Recipe
+
+- The lion is a puppet on the four-legged rig: body numbers (short legs, deep chest, big head) plus a drawn head with the mane behind the skull.
+- The walk is a four-beat lateral sequence; the heavy paws and low belly give the slow, weighty look.
+- The roar is the rig's `roar` state: the head draws back, then is thrown forward with the jaw wide. The mane is the rig's `ruff` part, so it follows the neck.
+- The look turns the head to a point on the right, then to the left.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-lion-walk-roar
+node tools/render.cjs films/case-animal-lion-walk-roar out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-lion-walk-roar/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Lion: walk in, roar, look around" 5s
+stage width=1280 ground=560 scale=68
+puppet Leo = lion at 90
+
+0.0  cam: cut(to=400, zoom=2.4)
+0.0  Leo: walk(to=330)
++0   Leo: roar()
++0   Leo: look(at=700)
++0   Leo: look(at=100)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-lion-walk-roar` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. A shorter walk-in: change `walk(to=330)` to `walk(to=250)`.
+2. A faster walk: change `walk(to=330)` to `walk(to=330, speed=200)`.
+3. A lioness: copy `extras/puppets/lion.js`, drop the mane blobs in `head` and set `thick: 1`.
+
+## Not right yet
+
+The look-around is small next to the roar. The mane sways only a little.
+
+
+========================================
+FILE: docs/cases/animal-monkey-play.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-monkey-play.md
+========================================
+
+# Case: monkey lopes in, sits, scratches, picks up a fruit, stands
+
+![preview](../../media/cases/animal-monkey-play.webp)
+
+[Watch the clip](../../media/cases/animal-monkey-play.mp4) · [Film](../../films/case-animal-monkey-play/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A monkey lopes in on all fours, sits, scratches its head, picks up a fruit, looks at it and stands up holding it.
+
+## What to look for
+
+The lope bounds: the hind feet land close behind the hands and the back gathers and stretches. The long tail arches up and overshoots when the posture changes. The monkey keeps the fruit after picking it up.
+
+## Recipe
+
+- The monkey is `src/primate.js`: long arms, short legs, the shoulders higher than the hips on all fours, knuckles down.
+- On all fours it runs its own footfall simulation with primate gaits: a diagonal-sequence walk (left foot, right hand, right foot, left hand, the way monkeys walk) that turns into a bounding lope with speed.
+- Sit, stand, scratch and pickup are body poses the stage blends between; the tail root is a damped spring driven by the posture, with a wave down the chain.
+- Pickup: reach to the ground, grip, bring the fruit up and turn it over with the head tilting; after it the fruit stays in the near hand.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-monkey-play
+node tools/render.cjs films/case-animal-monkey-play out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-monkey-play/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Monkey: lope in, sit, scratch, pick up, stand" 5s
+stage width=1280 ground=560 scale=68
+puppet Miko = monkey at 230
+
+0.0  cam: cut(to=520, zoom=2.6)
+0.0  Miko: run(to=560, speed=320)
++0   Miko: sit()
+1.9  Miko: scratch(for=1.0)
++0   Miko: pickup(for=1.5)
++0   Miko: stand()
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-monkey-play` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Walk in instead: change `run(to=560, speed=320)` to `walk(to=480, speed=200)`.
+2. Scratch the side: change `scratch(for=1.0)` to `scratch(where=side, for=1.0)`.
+3. End with a call: change `+0   Miko: stand()` to `+0   Miko: hoot()`.
+
+## Not right yet
+
+The sit hides the knees, so it reads as a round blob with a head. The fruit pops into being at the start of pickup. Stand is upright on bent legs but there is no smooth rise: the stage blends sit into stand.
+
+
+========================================
+FILE: docs/cases/animal-snake-frog.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-snake-frog.md
+========================================
+
+# Case: snake strikes, frog leaps clear
+
+![preview](../../media/cases/animal-snake-frog.webp)
+
+[Watch the clip](../../media/cases/animal-snake-frog.mp4) · [Film](../../films/case-animal-snake-frog/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A frog sits croaking. A snake glides in and lifts its neck into an S. It strikes, the frog leaps clear at the last moment and hops away, and the snake draws back and tastes the air.
+
+## What to look for
+
+The strike opens the S into a straight line in three frames and lands where the frog was a moment before. The frog's toes leave the ground just as the head arrives.
+
+## Recipe
+
+- `slither(rise=0.8)` lifts the neck into the S during the last 0.8 s of the approach, so the snake stops already coiled to strike.
+- The strike aims at where its target was just before the strike, not where it is going. The S straightens in 0.1 s, holds, then recoils into the S with the mouth open.
+- The frog's leap starts 0.4 s before the strike: the crouch takes 0.26 s and the push 0.16 s, so it is airborne as the head arrives.
+- Both bodies are pure functions of time, so any frame looks the same in any seek order.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-snake-frog
+node tools/render.cjs films/case-animal-snake-frog out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-snake-frog/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Snake and frog: the strike that misses" 5s
+stage width=1600 ground=560 scale=68
+puppet Fern = frog at 780
+puppet Sable = snake at 250
+
+0.0  cam: cut(to=620, zoom=1.7)
+0.1  Fern: croak(times=3)
+0.0  Sable: slither(to=790, speed=240, rise=0.8)
+2.3  Fern: look(at=Sable)
++0.05 Sable: look(at=Fern)
+2.72 Fern: leap(to=1010)
+3.1  Sable: strike(at=Fern)
+3.3  cam: pan(to=800, over=1.2)
++0   Sable: flick()
+4.1  Fern: hop(to=1080)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-snake-frog` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. A faster approach: change `speed=240` to `speed=300`.
+2. Raise the neck earlier: change `rise=0.8` to `rise=1.2`.
+3. Fewer croaks: change `croak(times=3)` to `croak(times=2)`.
+
+## Not right yet
+
+The timing is set by hand: move the leap later than 2.75 and the strike appears to hit. The frog cannot see behind it, so `look(at=Sable)` only moves its eye. The straightened strike is a stiff rod with no follow-through of the body behind it.
+
+
+========================================
+FILE: docs/cases/animal-snake-slither.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-snake-slither.md
+========================================
+
+# Case: snake slithers in, coils, rears, flicks its tongue
+
+![preview](../../media/cases/animal-snake-slither.webp)
+
+[Watch the clip](../../media/cases/animal-snake-slither.mp4) · [Film](../../films/case-animal-snake-slither/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A snake slides in, gathers itself into a coil, raises its head and neck in an S and tastes the air.
+
+## What to look for
+
+The bands slide along a wavy track that stays still on the ground: the body travels through its own bends instead of waving in place.
+
+## Recipe
+
+- The head lays down a track and every body point sits on it at a fixed distance behind the head, so each point passes where the one before it passed.
+- Lateral undulation is seen slightly from above: far bends sit a little higher and are drawn behind near ones, and the near bends rest on the ground line. The track never moves, so no ground point slides sideways.
+- The coil is more track. The head spirals inward and climbs onto its own outer loop, and the body follows it round.
+- The rear lifts the front 42% into an S standing on the track. The tongue flicks three times; snakes do not blink.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-snake-slither
+node tools/render.cjs films/case-animal-snake-slither out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-snake-slither/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Snake: slither, coil, rear, flick" 5s
+stage width=1280 ground=560 scale=68
+puppet Sable = snake at 300
+
+0.0  cam: cut(to=640, zoom=1.9)
+0.0  Sable: slither(to=690, speed=250)
++0   Sable: coil()
++0   Sable: rear()
++0   Sable: flick()
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-snake-slither` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. Slower: change `speed=250` to `speed=200`.
+2. No coil: delete the line `+0   Sable: coil()`; the S rises from the outstretched body.
+3. A strike instead of the flick: change `flick()` to `strike(at=900)`.
+
+## Not right yet
+
+Seen from the side only. The coil is a flat spiral with the inner loop laid on top, not a full stacked pile. When the head turns straight away from the camera inside the coil, it is drawn shorter rather than turned. There is no swallow bulge yet.
+
+
+========================================
+FILE: docs/cases/animal-tiger-deer-chase.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-tiger-deer-chase.md
+========================================
+
+# Case: tiger stalks a deer, the deer gets away
+
+![preview](../../media/cases/animal-tiger-deer-chase.webp)
+
+[Watch the clip](../../media/cases/animal-tiger-deer-chase.mp4) · [Film](../../films/case-animal-tiger-deer-chase/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A deer grazes while a tiger creeps in; the deer startles and bounds off, the tiger bursts into a gallop after it, and the deer outruns it.
+
+## What to look for
+
+Two gaits at once that are clearly different: the tiger's rotary gallop with the spine gathering and stretching, and the deer's bound with both hind feet together and the long flight. The gap between them grows, so the escape reads without any contact, and both stay in view to the end.
+
+## Recipe
+
+- `stalk` keeps the tiger low and quiet until the deer moves.
+- `startle` then `flee(from=Tig)`: the deer runs away from the tiger, whichever side it is on, in its escape gait (`body.flee: 'bound'`), tail flagged up white.
+- `chase(Doe)` asks where the deer will be: the tiger runs at `speed=` (or `close=` px/s faster or slower than the deer), never passes it and stops short. The deer's line comes first in the script, so the chase can see its move.
+- The gait comes from each animal's speed in leg lengths per second: the tiger at 640 px/s is galloping, the deer at 800 px/s is bounding.
+- The camera is at zoom 1 (the widest) and pans in steps (`+0` chains the `pan` lines) towards the middle of the pair, so the deer's escape and the tiger falling behind both stay in frame to the end.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-tiger-deer-chase
+node tools/render.cjs films/case-animal-tiger-deer-chase out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-tiger-deer-chase/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Tiger and deer: stalk, startle, chase" 5s
+stage width=4200 ground=560 scale=68
+puppet Doe = deer at 1100
+puppet Tig = tiger at 400
+
+0.0  cam: cut(to=800, zoom=1.05)
+0.0  Doe: graze()
+1.3  Doe: startle()
++0   Doe: flee(from=Tig, speed=800, for=2.6)
+0.0  Tig: stalk(to=620, for=1.9)
++0   Tig: chase(Doe, for=2.8, speed=640)
+1.9  cam: pan(to=1050, over=0.7), zoom(1, over=0.7)
++0   cam: pan(to=1500, over=0.6)
++0   cam: pan(to=1950, over=0.6)
++0   cam: pan(to=2300, over=0.6)
++0   cam: pan(to=2370, over=0.6)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-tiger-deer-chase` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. The tiger keeps pace: change `speed=640` to `close=0` (it matches the deer's average speed and the gap holds).
+2. The old camera: delete the five `cam: pan` lines and add `1.9  cam: follow(target=Tig)`; the deer is out of frame by about 4 s and the clip ends on the tiger alone.
+3. The deer gallops instead of bounding: change `flee(from=Tig, speed=800, for=2.6)` to `gallop(to=3400)`.
+
+## Not right yet
+
+The camera steps are set by hand for these two speeds: change `speed=` and the pans may need new targets, or the pair leaves the frame. The tiger's switch from stalk to gallop happens in a few strides with no crouch and spring. Nothing turns: both run straight to the right.
+
+
+========================================
+FILE: docs/cases/animal-tiger-stalk.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-tiger-stalk.md
+========================================
+
+# Case: tiger stalks, freezes, pounces
+
+![preview](../../media/cases/animal-tiger-stalk.webp)
+
+[Watch the clip](../../media/cases/animal-tiger-stalk.mp4) · [Film](../../films/case-animal-tiger-stalk/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A tiger creeps forward low to the ground, freezes in a crouch, then springs.
+
+## What to look for
+
+The body stays low and the head stays still while one paw at a time is lifted and set down; in the freeze only the tail tip moves, then the rear wiggles and the tiger leaps with its fore legs reaching.
+
+## Recipe
+
+- The stalk is a slow four-beat walk with three feet always down: shoulders dropped below the shoulder blades, neck level with the back, no head bob.
+- The crouch holds the chest almost on the ground with the hind feet gathered; the tail tip twitches; in the last second the rear wiggles and the hind feet tread.
+- The pounce gathers, springs from the hind legs, flies on a ballistic arc whose height comes from the flight time and the animal's weight (`mass`), and lands front feet first; the planted front feet do not slide while the hind end comes down.
+- The travel of the pounce is still while gathering, steady in the air and a short slide after landing.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-tiger-stalk
+node tools/render.cjs films/case-animal-tiger-stalk out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-tiger-stalk/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Tiger: stalk, freeze, pounce" 5s
+stage width=1280 ground=560 scale=68
+puppet Tig = tiger at 240
+
+0.0  cam: cut(to=580, zoom=1.45)
+0.0  Tig: stalk(to=440, for=2.4)
++0   Tig: crouch(for=1.2)
++0   Tig: pounce(to=780)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-tiger-stalk` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. A shorter leap: change `pounce(to=780)` to `pounce(to=660)`.
+2. A roar instead of the leap: change `pounce(to=780)` to `roar()` (it roars in the crouch).
+3. A house cat: change `puppet Tig = tiger at 240` to `puppet Tig = cat at 240` (it stalks and pounces at its own size).
+
+## Not right yet
+
+The far legs are a flat darker copy of the near legs, so in the crouch the four legs read as two. The pounce lands on flat ground only and has no turn in the air. The tail is stiff in the flight.
+
+
+========================================
+FILE: docs/cases/animal-zebra-trot.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/cases/animal-zebra-trot.md
+========================================
+
+# Case: zebra walks, trots, grazes
+
+![preview](../../media/cases/animal-zebra-trot.webp)
+
+[Watch the clip](../../media/cases/animal-zebra-trot.mp4) · [Film](../../films/case-animal-zebra-trot/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
+
+A zebra walks across the frame, breaks into a trot, stops and lowers its head to the grass.
+
+## What to look for
+
+Two full walk strides in a four-beat sequence, each lifted leg folding at the knee or hock, the head nodding with the fore feet; then the diagonal pairs of the trot.
+
+## Recipe
+
+- The zebra is a stocky puppet on the four-legged rig with hoofed legs: a deep barrel, a thick neck, and legs about as long as the chest is deep.
+- Hoofed legs have a muscled forearm and gaskin over a thin cannon, with knobs at the knee, hock and fetlock; their widths follow the barrel, not the leg length.
+- The walk is the lateral four-beat sequence (left hind, left fore, right hind, right fore); the barrel stays steady and the head nods as each fore foot lands. The walk speeds up into a trot with no stop.
+- The stripes are the rig's `stripes` pattern with `full: true`: they run from rump to shoulder and down to the belly, follow the spine, and band the neck (`neckN`), legs and tail.
+- The `graze` state lowers the head to the grass, then tugs and chews.
+
+## Script
+
+Run these from the engine folder (the check needs only Node; the render needs `puppeteer-core`, Chrome or Edge, and ffmpeg):
+
+```
+node tools/check.cjs films/case-animal-zebra-trot
+node tools/render.cjs films/case-animal-zebra-trot out.mp4 --fps=30 --bg=warm
+```
+
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-zebra-trot/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+
+```
+film "Zebra: walk, trot, graze" 5s
+stage width=1280 ground=560 scale=68
+puppet Zed = zebra at 200
+
+0.0  cam: cut(to=440, zoom=1.6)
+0.0  Zed: walk(to=560, speed=170)
++0   Zed: trot(to=880, speed=420)
++0   Zed: graze()
+2.4  cam: pan(to=720, over=1.5)
+```
+
+## Adapt it
+
+Each change below was run through `node tools/check.cjs films/case-animal-zebra-trot` and printed `OK`. Copy the folder first if you want to keep the original.
+
+1. A canter: change `trot(to=880, speed=420)` to `gallop(to=880, speed=560)`.
+2. A slower walk: change `walk(to=560, speed=170)` to `walk(to=520, speed=140)`.
+3. Another animal: change `zebra at 200` to `deer at 200`.
+
+## Not right yet
+
+The graze has under a second, so the head is still going down at the end. The far legs are a flat darker copy of the near legs. The stripes do not wrap the face or fork on the rump.
 
 
 ========================================
