@@ -26,6 +26,19 @@ URL: https://github.com/riponcm/CharAI/blob/main/README.md
 
 CharAI is an open-source 2D character animation engine and agent skill (a Claude Code skill, usable by any agent that can read a skill file and run Node). It is for people and AI agents who want text to animation for human characters: the agent draws any human as a small data file (a skeletal rig skin, SVG paths), directs it with a short `.char` script, and CharAI supplies motion, physics, moods, lip sync and speech, two-character contact and props. Characters only, side view only. Every frame is a pure function of time (`seek(t)`), so any tool with a clock can drive it. No runtime dependencies: one script file, `dist/char.js`, and a `<char-stage>` web component. Export MP4, transparent WebM and ProRes, PNG sequence, or animated SVG. Scenery is not drawn; the host supplies it.
 
+## Try it live
+
+<a href="https://riponcm.github.io/CharAI/playground/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/playground-dark.webp">
+    <img src="docs/img/playground-light.webp" width="100%" alt="The CharAI playground in use: the bird is chosen, named Kiwi, and made to hop, peck and fly by clicking buttons.">
+  </picture>
+</a>
+
+**[Open the playground](https://riponcm.github.io/CharAI/playground/)**: nothing to install, it runs in your browser.
+
+<sub>**Things to try:** choose `bird`, name it Kiwi, then click hop, peck and fly · add a second character and click hug, or pair a tiger with a deer and click chase · type in the script box and the film replays · misspell `walk` to see the checker's hint · pick a ready scene from "Start from a ready script" · click "Copy share link" to send your scene to someone.</sub>
+
 ## Get started in three steps
 
 Needs Node 18 or newer. For pictures and video also Chrome or Edge, and ffmpeg for MP4.
@@ -56,10 +69,6 @@ Your own page, a video editor, making a character, and what to do when a step fa
     <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-one-line-of-script-dark.webp"><img src="docs/img/feature-one-line-of-script-light.webp" alt="One line of script: the line is typed while the character does it" width="280"></picture></td>
   </tr>
 </table>
-
-## Try it live
-
-No install: open the [playground](https://riponcm.github.io/CharAI/playground/), pick any of the 35 characters, give it a name and click what it should do. Each click writes one line of a `.char` script and the film replays. Edit the script yourself, then copy it or share a link to it.
 
 ## The .char script
 
