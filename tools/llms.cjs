@@ -54,7 +54,7 @@ if (ex.length) sections.push(['Examples', ex]);
 const caseNotes = exists('docs/cases') ? fs.readdirSync(path.join(root, 'docs/cases')).filter(f => f.endsWith('.md') && f !== 'README.md').sort() : [];
 const caseTitle = f => read('docs/cases/' + f).split('\n')[0].replace(/^#\s*Case( \(bonus\))?:\s*/, '');
 if (caseNotes.length) sections.push(['Motion cases', caseNotes.map(f => ['docs/cases/' + f, 'Motion case: ' + caseTitle(f) + '. Recipe, the complete .char script and how to adapt it.'])]);
-sections.push(['Optional', [['gallery/index.html', 'All preview clips on one page.'], ['gallery/cases.html', 'The motion library page: every case with a copy-script button.'], ['gallery/characters.html', 'The character library page: every character with a use-line button and a ready prompt to customise it.']]]);
+sections.push(['Optional', [['playground/index.html', 'Live playground: pick a character, click actions, edit the script in the browser.'], ['gallery/index.html', 'All preview clips on one page.'], ['gallery/cases.html', 'The motion library page: every case with a copy-script button.'], ['gallery/characters.html', 'The character library page: every character with a use-line button and a ready prompt to customise it.']]]);
 
 let idx = '# CharAI\n\n> ' + summary + '\n\n';
 const full = [];

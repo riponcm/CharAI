@@ -83,6 +83,7 @@
 
 ## Optional
 
+- [playground/index.html](https://github.com/riponcm/CharAI/blob/main/playground/index.html): Live playground: pick a character, click actions, edit the script in the browser.
 - [gallery/index.html](https://github.com/riponcm/CharAI/blob/main/gallery/index.html): All preview clips on one page.
 - [gallery/cases.html](https://github.com/riponcm/CharAI/blob/main/gallery/cases.html): The motion library page: every case with a copy-script button.
 - [gallery/characters.html](https://github.com/riponcm/CharAI/blob/main/gallery/characters.html): The character library page: every character with a use-line button and a ready prompt to customise it.

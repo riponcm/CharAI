@@ -57,6 +57,10 @@ Your own page, a video editor, making a character, and what to do when a step fa
   </tr>
 </table>
 
+## Try it live
+
+No install: open the [playground](https://riponcm.github.io/CharAI/playground/), pick any of the 35 characters, give it a name and click what it should do. Each click writes one line of a `.char` script and the film replays. Edit the script yourself, then copy it or share a link to it.
+
 ## The .char script
 
 A film is plain text. This one is complete:
