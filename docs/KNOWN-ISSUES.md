@@ -1,6 +1,6 @@
 # CharAI: known issues
 
-What is known to be wrong, missing or untested in version 2.0.0. Agents wrote all of the code; no person has
+What is known to be wrong, missing or untested in version 2.0.1. Agents wrote all of the code; no person has
 reviewed it line by line.
 
 ## Not built
