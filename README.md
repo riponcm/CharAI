@@ -297,6 +297,9 @@ No back view, no walking toward the camera, no scenery, no 3D. Walking hand in h
 **What licence is it under?**
 Apache License 2.0. The characters are included. It has no runtime dependencies.
 
+**Can I use it commercially, and do I have to give credit?**
+Yes, commercial use is free. If you put CharAI in an app, website or tool that you share or sell, you must credit it: keep the licence and the notice, which links to the CharAI repository. Videos you make with it need no credit, even with the ready-made characters.
+
 ## Contribute
 
 Draw a character, add an action, write an example film or fix a known issue. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
@@ -305,4 +308,15 @@ Draw a character, add an action, write an example film or fix a known issue. Sta
   <a href="CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/contribute-dark.webp"><img src="docs/img/contribute-light.webp" alt="Make CharAI better: draw a character, add an action, write an example film, fix a known issue" width="1280"></picture></a>
 </p>
 
-Licence: Apache 2.0, [`LICENSE`](LICENSE), [`NOTICE`](NOTICE).
+## Licence and credit
+
+Apache 2.0: [`LICENSE`](LICENSE), [`NOTICE`](NOTICE). Commercial use is free.
+
+| You make | Credit |
+| --- | --- |
+| An app, website or tool that includes CharAI's code or characters | **Required.** Keep `LICENSE` and `NOTICE` with it. Please also show the line below on an About page, in the footer or in your readme. |
+| A video, for any use | Not needed. |
+
+```text
+Made with CharAI by riponcm: https://github.com/riponcm/CharAI (Apache 2.0)
+```

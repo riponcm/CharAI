@@ -1,4 +1,7 @@
-/* char.js: 2D character animation engine, one file, no dependencies. Built by tools/build.cjs from src/. */
+/*! CharAI 2D character animation engine | https://github.com/riponcm/CharAI
+ * Copyright 2026 riponcm and the CharAI contributors | Apache License 2.0
+ * Apps that include this file must keep this notice. */
+/* char.js: one file, no dependencies. Built by tools/build.cjs from src/. */
 (function () {
 var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : this;
 

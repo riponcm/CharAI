@@ -254,6 +254,12 @@ Hand shapes for `hands:` relaxed open flat cup curl fist grip point pinch thumb 
 
 Transparent output needs a bare-stage film (a `set` line paints scenery). Keep the host's ground line at the script's `ground=`. Remotion, HyperFrames and GSAP snippets are untested: `docs/HOSTS.md`.
 
+**Credit.** When you put CharAI's code or characters in an app, website or tool that will be shared or sold, copy `LICENSE` and `NOTICE` into it, keep the comment at the top of `char.js`, and add this line to its About page, footer or readme. Tell the user you did. Videos need no credit.
+
+```text
+Made with CharAI by riponcm: https://github.com/riponcm/CharAI (Apache 2.0)
+```
+
 ## Check before you say it is done
 
 - [ ] `node tools/check.cjs` prints `OK: 0 errors`, and every warning was read.

@@ -22,7 +22,10 @@ function bundle() {
     const name = path.relative(ROOT, f).split(path.sep).join('/');
     body += `\n// ---- ${name} ----\n(function (module, exports, require) {\n${fs.readFileSync(f, 'utf8')}\n}).call(G);\n`;
   }
-  const head = '/* char.js: 2D character animation engine, one file, no dependencies. Built by tools/build.cjs from src/. */\n' +
+  const head = '/*! CharAI 2D character animation engine | https://github.com/riponcm/CharAI\n' +
+    ' * Copyright 2026 riponcm and the CharAI contributors | Apache License 2.0\n' +
+    ' * Apps that include this file must keep this notice. */\n' +
+    '/* char.js: one file, no dependencies. Built by tools/build.cjs from src/. */\n' +
     '(function () {\n"use strict";\nvar G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : this;\n';
   const cjs = head + body.replace(/^/gm, '') + '\n})();\n';
   // the sources use sloppy-mode idioms in places: keep the file non-strict by dropping the directive

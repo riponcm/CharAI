@@ -38,4 +38,5 @@ Sheet, cast, render and export need puppeteer-core (`npm install` only if missin
 - Run the check and the tests before saying a job is done; look at the picture.
 - No scenery, no back view; do not claim untested host support.
 - A skin is plain data (`look: 'v2'`); never copy helper code.
+- An app that includes CharAI must keep `LICENSE` and `NOTICE` and credit the repository; videos need no credit (`docs/HOSTS.md`).
 - Characters are a library: use one by name, or make a new skin that `extends` it. Add a character to `skins/` or `extras/puppets/`, then run `npm run characters`.

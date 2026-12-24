@@ -81,3 +81,16 @@ engine, shown one at a time by a CSS animation. No script, no external file, so 
 --decimals` (see the top of the tool). The motion stops under `prefers-reduced-motion`, showing the
 `--still` frame. The frame at `--to` must equal the frame at `--from`, or the loop will jump. Each
 frame stores the characters in full, so keep it short and small. `films/header` and `docs/img/src/` hold the header's film and artwork.
+
+## Credit CharAI in your app
+
+CharAI is free for commercial use under Apache 2.0. If you share or sell an app, website or tool that includes its code or characters, you must credit it:
+
+1. Keep `LICENSE` and `NOTICE` with your app, and the comment at the top of `char.js`.
+2. Please also show this line where people can find it, such as an About page, the footer or your readme:
+
+```text
+Made with CharAI by riponcm: https://github.com/riponcm/CharAI (Apache 2.0)
+```
+
+Videos you make with CharAI need no credit, even with the ready-made characters.

@@ -31,3 +31,11 @@ test('a bare-stage film mounts into a fake element and seeks', () => {
   m.seek(1);
   assert.match(el.innerHTML, /<svg/);
 });
+
+test('both engine files and NOTICE carry the credit to the repository', () => {
+  for (const f of ['dist/char.js', 'dist/char.esm.js', 'NOTICE']) {
+    const top = fs.readFileSync(path.join(ROOT, f), 'utf8').slice(0, 400);
+    assert.ok(top.includes('https://github.com/riponcm/CharAI') && /Apache License/.test(top), f);
+  }
+  assert.ok(fs.readFileSync(path.join(ROOT, 'dist', 'char.js'), 'utf8').startsWith('/*!'), 'minifiers keep /*! comments');
+});
