@@ -4,168 +4,206 @@
      hosts: the engine (../dist/char.js), the characters (../skins, ../extras/puppets), the actions (../actions) and the pictures
      (../docs/img/characters) are loaded by relative URL, so the page works from a folder on disk and from a sub-path.
      The block between the "playground:data" markers is written by tools/playground.cjs (npm run playground). -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
-<title>CharAI playground: pick a character, click an action, watch it act</title>
-<meta name="description" content="Try CharAI in your browser: pick one of 42 characters (people and animals), name it, click actions and watch it act. Edit the .char script and see it replay. Nothing to install.">
+<html lang="en"><head>
+<!-- site:head -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CharAI playground: click an action and watch it act</title>
+<meta name="description" content="Try CharAI in your browser. Pick one of 42 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/playground/">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="website"><meta property="og:title" content="CharAI playground: click an action and watch it act"><meta property="og:description" content="Try CharAI in your browser. Pick one of 42 characters, click actions or edit the .char script, and watch it replay. There is nothing to install."><meta property="og:url" content="https://riponcm.github.io/CharAI/playground/"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CharAI playground","description":"Try CharAI in your browser. Pick one of 42 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.","url":"https://riponcm.github.io/CharAI/playground/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<!-- /site:head -->
 <style>
-:root { color-scheme: light dark;
-  --page:#f7f4ee; --card:#fdfbf7; --raised:#efe9df; --ink:#1f1b16; --ink2:#5e554a; --muted:#6f665a; --ember:#c2410c;
-  --hair:rgba(31,27,22,.08); --edge:rgba(31,27,22,.5); --edge-soft:rgba(31,27,22,.28); --stage:#fdfbf7; }
-@media (prefers-color-scheme: dark) { :root {
-  --page:#12110f; --card:#1c1a18; --raised:#262421; --ink:#efe9de; --ink2:#aaa398; --muted:#8f897f; --ember:#f08a4b;
-  --hair:rgba(239,233,222,.08); --edge:rgba(239,233,222,.5); --edge-soft:rgba(239,233,222,.28); --stage:#161513; } }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.5 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--ember); }
-:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
-code, textarea, pre { font: 400 13px/1.55 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
-code { background: var(--raised); padding: 0 4px; border-radius: 4px; }
-.wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
-header { padding: 24px 0 8px; }
-.bar { display: block; width: 28px; height: 3px; background: var(--ember); margin: 0 0 10px; }
-h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); font-weight: 500; line-height: 1.15; margin: 0 0 6px; }
-.lead { max-width: 52em; color: var(--ink2); margin: 0 0 8px; }
-.links { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; margin: 0; padding: 0; list-style: none; }
-h2 { font-size: 1.05rem; font-weight: 500; margin: 0 0 10px; }
-h3 { font-size: .85rem; font-weight: 500; color: var(--ink2); margin: 14px 0 6px; }
+/* the playground is an app: a small top, the stage as large as the window allows, the cast and actions beside it */
+.pg { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.pg .s-top { padding: 14px 0 12px; }
+.pg h1 { font-size: 1.7rem; margin: 0; }
+.pg .s-lead { font-size: 1rem; max-width: none; margin: 2px 0 0; }
+.pg code, .pg textarea, .pg pre { font: 400 13px/1.55 var(--mono); }
+.pg .s-lead code, .about code { font-size: .9em; background: var(--raised); padding: 0 4px; border-radius: 4px; }
+.pg h2 { font-size: 1.05rem; line-height: 1.35; letter-spacing: 0; margin: 0 0 8px; }
+.pg h3 { font-size: .85rem; font-weight: 500; color: var(--second); margin: 12px 0 6px; }
 
-/* DOM order is the reading and tab order: stage, cast, actions, script. On a wide screen the stage and the script sit on the left, the cast and the actions on the right. */
-.layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "stage cast" "stage actions" "script actions"; gap: 20px; align-items: start; margin-top: 12px; }
-#p-stage { grid-area: stage; } #p-cast { grid-area: cast; } #p-actions { grid-area: actions; } #p-script { grid-area: script; }
-.panel { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 14px 16px 16px; min-width: 0; }
+/* DOM order is the reading and tab order: stage, share and download, cast, actions, script */
+.layout { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(340px, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "main side" "script side"; gap: 16px 20px; align-items: start; }
+.col-main { grid-area: main; } .col-side { grid-area: side; } #p-script { grid-area: script; }
+.col-main, .col-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel, .stagebox { background: var(--card); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.panel { padding: 14px 16px 16px; }
 
-/* the stage: a plain panel, the engine's characters on top, a thin ink ground line drawn through the film's own ground */
-.stagebox { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 10px; }
-.stage { position: relative; aspect-ratio: 16 / 9; width: 100%; background: var(--stage); border-radius: 8px; overflow: hidden; }
-.stage svg { display: block; width: 100%; height: 100%; color: var(--ink); }
-.stage .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .95rem; padding: 12px; text-align: center; }
-.transport { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 8px; align-items: center; margin-top: 10px; }
-.transport .sub { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; font-size: .88rem; color: var(--ink2); }
-.transport input[type=range] { width: 100%; min-width: 0; accent-color: var(--ink); height: 28px; margin: 0; }
-.time { font-variant-numeric: tabular-nums; }
-.loop { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; min-height: 32px; }
+/* the stage: a plain panel, the engine's characters on top, a thin ink ground line drawn through the film's own ground.
+   The box is a little wider than the film, so the empty sky is left out. A film that uses the top gets the class "full"
+   and is shown whole (see the last script of the page). */
+.stagebox { padding: 8px; }
+.stage { position: relative; aspect-ratio: 1280 / 620; width: 100%; border-radius: 8px; overflow: hidden; }
+.stage svg { position: absolute; left: 0; bottom: 0; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; color: var(--ink); }
+.stage.full { aspect-ratio: 16 / 9; }
+.stage.busy { opacity: .6; }
+.stage .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--second); font-size: .95rem; padding: 12px; text-align: center; }
+.transport { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.transport input[type=range] { flex: 1 1 140px; min-width: 0; accent-color: var(--ink); height: 28px; margin: 0; }
+.time { font-variant-numeric: tabular-nums; font-size: .88rem; color: var(--second); min-width: 6.4em; text-align: right; }
+.loop { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; min-height: 32px; font-size: .88rem; color: var(--second); }
 .loop input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
 
-button, select, input[type=text], textarea { font: inherit; color: var(--ink); }
-button { font-size: .92rem; min-height: 38px; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--edge-soft); background: var(--raised); cursor: pointer; }
-button:hover:not(:disabled) { border-color: var(--ink); }
-button:disabled { opacity: .45; cursor: not-allowed; }
-button.main { background: var(--ink); color: var(--page); border-color: var(--ink); min-width: 4.8em; }
-button.done { border-color: var(--ink); }
-select, input[type=text] { min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--edge); background: var(--card); width: 100%; min-width: 0; font-size: .95rem; }
-label.f { display: block; font-size: .85rem; color: var(--ink2); margin: 0 0 3px; }
+/* buttons and fields: quiet outlines, one ember button (Download video) */
+.pg button, .pg select, .pg input[type=text], .pg textarea { font-family: var(--sans); color: var(--ink); }
+.pg button:not(.s-btn):not(.s-copy) { font-size: .92rem; line-height: 1.3; min-height: 38px; padding: 6px 13px; border-radius: 10px; border: 1px solid var(--edge); background: transparent; cursor: pointer; }
+.pg button:not(.s-btn):hover:not(:disabled) { border-color: var(--ink); background: var(--raised); }
+.pg button:disabled { opacity: .45; cursor: not-allowed; }
+.pg button.s-btn { min-height: 40px; padding: 6px 14px; font-size: .95rem; }
+.pg button.done { border-color: var(--ink); }
+.pg #play { min-width: 5.2em; border-color: var(--ink); font-weight: 500; }
+.pg select, .pg input[type=text] { min-height: 38px; padding: 5px 10px; border-radius: 10px; border: 1px solid var(--edge); background: var(--card); width: 100%; min-width: 0; font-size: .95rem; }
+.pg label.f { display: block; font-size: .82rem; color: var(--second); margin: 0 0 2px; }
+
+/* share and download */
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.video { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 10px; font-size: .88rem; color: var(--second); }
+.video label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+.pg .video select { width: auto; min-height: 34px; }
+.video input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.video .to-script { margin-left: auto; }
+.alert { display: none; margin: 0 0 10px; font-size: .92rem; border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; }
+.layout:has(#problems li:not(.warn)) .alert { display: block; }
+.exporting { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; margin-top: 10px; }
+.exporting progress { width: 100%; height: 8px; accent-color: var(--accent); }
+.exporting .pct { font-size: .88rem; font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+.vstatus, .status { margin: 8px 0 0; font-size: .88rem; color: var(--second); overflow-wrap: anywhere; }
+.vstatus:empty, .status:empty { margin: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* cast */
-.slots { display: grid; grid-template-columns: 1fr; gap: 14px; }
-.slot { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 14px; align-items: start; }
-.slot + .slot { border-top: 1px solid var(--hair); padding-top: 14px; }
-.slot figure { margin: 0; grid-row: 1 / span 2; }
-.slot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: #f7f4ee; }
-.slot figcaption { font-size: .8rem; color: var(--muted); margin-top: 4px; line-height: 1.35; }
-.slot .fields { display: grid; gap: 8px; min-width: 0; }
-.slot .num { font-size: .85rem; font-weight: 500; }
-.slot .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
-.slot.empty .namebox { display: none; }
-.slot .hint { margin: 0; font-size: .82rem; color: var(--muted); }
-.slot.empty figure { display: none; }
-.classicpick { font-size: .85rem; color: var(--ink2); }
-.classicpick summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 6px; }
+.slots { display: grid; gap: 10px; }
+.slot { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 6px 12px; align-items: start; }
+.slot + .slot { border-top: 1px solid var(--line); padding-top: 10px; }
+.slot figure { display: contents; }
+.slot img { grid-column: 1; grid-row: 1; margin-top: 22px; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: #f7f4ee; }
+.slot figcaption { grid-column: 1 / -1; grid-row: 2; font-size: .8rem; color: var(--second); line-height: 1.4; }
+.slot .fields { grid-column: 2; grid-row: 1; display: grid; gap: 4px; min-width: 0; }
+.slot .num { font-size: .85rem; font-weight: 600; }
+.slot .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; }
+.slot .hint { margin: 0; font-size: .8rem; color: var(--second); }
+.slot .hint:empty, .slot figcaption:empty { display: none; }
+.slot.empty { grid-template-columns: minmax(0, 1fr); }
+.slot.empty .fields { grid-column: 1; }
+.slot.empty .namebox, .slot.empty img, .slot.empty figcaption { display: none; }
+.classicpick { font-size: .85rem; color: var(--second); }
+.classicpick summary { cursor: pointer; min-height: 28px; display: flex; align-items: center; gap: 6px; }
 .classicpick summary::before { content: "+"; width: 1em; }
 .classicpick[open] summary::before { content: "-"; }
-.classicpick select { margin-top: 2px; }
-.stage.busy { opacity: .6; }
-.slot.empty { grid-template-columns: minmax(0, 1fr); }
 
 /* actions */
-.who { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.who { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 .who label { position: relative; }
 .who input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.who span { display: block; min-height: 38px; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--edge-soft); background: var(--raised); font-size: .92rem; }
+.who span { display: block; min-height: 38px; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--edge); font-size: .92rem; line-height: 1.4; }
 .who input:checked + span { background: var(--ink); color: var(--page); border-color: var(--ink); }
-.who input:focus-visible + span { outline: 2px solid var(--ember); outline-offset: 2px; }
+.who input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btns { display: flex; flex-wrap: wrap; gap: 6px; }
-.say { display: grid; grid-template-columns: minmax(0, 1fr) 7.5em auto; gap: 6px; }
-.note { font-size: .88rem; color: var(--ink2); margin: 6px 0 0; }
-.hintline { font-size: .88rem; color: var(--ink2); margin: 0 0 6px; }
+.say { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.say input { grid-column: 1 / -1; }
+.note, .hintline { font-size: .86rem; color: var(--second); margin: 0 0 6px; line-height: 1.45; }
+.note { margin-top: 6px; }
 
 /* script editor: a textarea over a mirror that paints the lines with problems */
 .edhead { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; justify-content: space-between; margin-bottom: 8px; }
 .edhead h2 { margin: 0; }
-.edhead .starter { min-width: 0; flex: 0 1 260px; }
-.editor { position: relative; border: 1px solid var(--edge); border-radius: 10px; background: var(--card); }
+.edhead .starter { min-width: 0; flex: 0 1 300px; }
+.editor { position: relative; border: 1px solid var(--edge); border-radius: 10px; background: var(--page); }
 .editor pre, .editor textarea { margin: 0; padding: 10px 12px; border: 0; white-space: pre; tab-size: 2; letter-spacing: 0; word-spacing: 0; }
 .editor pre { position: absolute; inset: 0; overflow: hidden; color: transparent; pointer-events: none; border-radius: 10px; }
 .editor pre .l { display: block; min-width: 100%; width: max-content; min-height: 1.55em; }
-.editor pre .l.err { background: color-mix(in srgb, var(--ember) 20%, transparent); box-shadow: inset 3px 0 0 var(--ember); }
-.editor pre .l.warn { background: color-mix(in srgb, var(--ember) 8%, transparent); box-shadow: inset 3px 0 0 var(--edge-soft); }
-.editor textarea { position: relative; display: block; width: 100%; height: 340px; min-height: 160px; resize: vertical; background: transparent; overflow: auto; border-radius: 10px; }
+.editor pre .l.err { background: color-mix(in srgb, var(--accent) 20%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+.editor pre .l.warn { background: color-mix(in srgb, var(--accent) 8%, transparent); box-shadow: inset 3px 0 0 var(--edge); }
+.pg .editor textarea { position: relative; display: block; width: 100%; height: 340px; min-height: 160px; resize: vertical; background: transparent; overflow: auto; border-radius: 10px; font-family: var(--mono); }
 .problems { margin: 10px 0 0; font-size: .9rem; }
-.problems .ok { color: var(--ink2); margin: 0; }
+.problems .ok { color: var(--second); margin: 0; }
 .problems ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; max-height: 14em; overflow: auto; }
 .problems li span { overflow-wrap: anywhere; }
-.problems li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: 8px; background: var(--raised); border-left: 3px solid var(--ember); }
+.problems li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: 8px; background: var(--raised); border-left: 3px solid var(--accent); }
 .problems li.warn { border-left-color: var(--edge); }
-.problems li button { min-height: 28px; padding: 1px 8px; font-size: .82rem; border-radius: 8px; white-space: nowrap; }
-.problems .keep { color: var(--ink2); margin: 6px 0 0; }
-.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.video { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 10px; font-size: .88rem; color: var(--ink2); }
-.video label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
-.video select { width: auto; min-height: 38px; }
-.video input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
-.exporting { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; margin-top: 10px; }
-.exporting[hidden] { display: none; }
-.exporting progress { width: 100%; height: 8px; accent-color: var(--ember); }
-.exporting .pct { font-size: .88rem; font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
-.vstatus { margin: 8px 0 0; font-size: .88rem; color: var(--ink2); overflow-wrap: anywhere; }
-.vstatus:empty { margin: 0; }
-.status { min-height: 1.4em; margin: 8px 0 0; font-size: .88rem; color: var(--ink2); }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pg .problems li button { min-height: 28px; padding: 1px 8px; font-size: .82rem; border-radius: 8px; white-space: nowrap; }
+.problems .keep { color: var(--second); margin: 6px 0 0; }
 
-footer { padding: 24px 0 48px; color: var(--ink2); font-size: .92rem; max-width: 62em; }
-footer p { margin: 0 0 8px; }
+.about { padding: 40px 0 0; color: var(--second); font-size: .95rem; max-width: 62em; }
+.about h2 { color: var(--ink); }
 
 @media (max-width: 900px) {
-  .layout { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
-  #p-stage { position: sticky; top: 0; z-index: 5; padding-top: 8px; background: var(--page); }
-  #p-stage .stagebox { padding: 6px; }
-  .slot { grid-template-columns: 110px minmax(0, 1fr); }
-}
-@media (max-width: 480px) {
-  .slot { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 10px; }
-  .say { grid-template-columns: minmax(0, 1fr) auto; }
+  .pg { padding: 0 12px; }
+  .layout { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+  .col-main, .col-side { display: contents; }
+  #p-stage { position: sticky; top: var(--top); z-index: 5; padding-top: 6px; background: var(--page); }
+  .stagebox { padding: 5px; }
+  .time { min-width: 0; }
   .say input { grid-column: 1 / -1; }
   .tools button { flex: 1 1 calc(50% - 4px); }
-  .transport .sub { font-size: .82rem; }
+  .video .to-script { margin-left: 0; }
   .panel { padding: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media (max-height: 560px) { #p-stage { position: static; } }
 </style></head>
 <body>
-<div class="wrap">
-<header>
-  <span class="bar" aria-hidden="true"></span>
+<!-- site:header -->
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/" aria-current="page">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<!-- /site:header -->
+<main id="main" class="pg">
+<div class="s-top">
   <h1>CharAI playground</h1>
-  <p class="lead">Pick a character, give it a name and click what it should do. Each click writes one line of a <code>.char</code> script and the film replays. Edit the script yourself and it replays too.</p>
-  <ul class="links"><li><a href="../gallery/characters.html">Character library</a></li><li><a href="../gallery/classic-characters.html">Classic characters</a></li><li><a href="../gallery/cases.html">Motion library</a></li><li><a href="../gallery/index.html">Gallery</a></li><li><a href="../README.md">README</a></li></ul>
-</header>
-<noscript><p class="lead">The playground needs JavaScript. Nothing is sent anywhere: it runs the engine in your browser.</p></noscript>
+  <p class="s-lead">Pick a character and click what it should do. Each click writes one line of a <code>.char</code> script, and you can <a href="#p-script">edit the script</a>.</p>
+</div>
+<noscript><p class="s-lead">The playground needs JavaScript. Nothing is sent anywhere: it runs the engine in your browser.</p></noscript>
 
-<main class="layout">
+<div class="layout">
+<div class="col-main">
 <section id="p-stage" aria-label="Stage">
       <div class="stagebox">
         <div class="stage" id="stage" role="img" aria-label="Live animation of the script below"><div class="wait" id="wait">Loading...</div></div>
         <div class="transport">
-          <button type="button" class="main" id="play" disabled>Play</button>
+          <button type="button" id="play" disabled>Play</button>
           <button type="button" id="restart" disabled>Restart</button>
           <input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Scrub the film" disabled>
-          <div class="sub"><span class="time" id="time" aria-hidden="true">0.0 / 0.0 s</span><label class="loop"><input type="checkbox" id="loop"> Loop</label></div>
+          <span class="time" id="time" aria-hidden="true">0.0 / 0.0 s</span><label class="loop"><input type="checkbox" id="loop"> Loop</label>
         </div>
       </div>
     </section>
 
+<section class="panel" id="p-tools" aria-label="Share and download">
+      <p class="alert">The script has a mistake. <a href="#p-script">See the message under the script</a>.</p>
+      <div class="tools">
+        <button type="button" class="s-btn main" id="download" disabled>Download video</button>
+        <button type="button" class="s-btn" id="copy-link">Copy share link</button>
+        <button type="button" class="s-btn" id="copy-script">Copy script</button>
+        <button type="button" class="s-btn" id="copy-prompt">Copy prompt for my agent</button>
+        <button type="button" class="s-btn" id="reset">Reset</button>
+      </div>
+      <div class="video" role="group" aria-label="Video options">
+        <label for="vbg">Video background <select id="vbg"><option value="paper">Paper</option><option value="dark">Dark</option></select></label>
+        <label><input type="checkbox" id="vmark" checked> Add "made with CharAI"</label>
+        <a class="to-script" href="#p-script">Edit the script</a>
+      </div>
+      <div class="exporting" id="exporting" hidden>
+        <progress id="vprogress" max="100" value="0" aria-label="Video export progress"></progress>
+        <span class="pct" id="vpct">0%</span>
+        <button type="button" id="vcancel">Cancel</button>
+      </div>
+      <p class="vstatus" id="vstatus" role="status" aria-live="polite"></p>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+</div>
+
+<div class="col-side">
 <section class="panel" id="p-cast" aria-labelledby="h-cast">
       <h2 id="h-cast">Cast (up to two characters)</h2>
       <div class="slots" id="slots"></div>
@@ -175,6 +213,7 @@ footer p { margin: 0 0 8px; }
       <h2 id="h-actions">Actions</h2>
       <div id="actions"><p class="hintline">Loading...</p></div>
     </section>
+</div>
 
 <section class="panel" id="p-script" aria-labelledby="h-script">
       <div class="edhead">
@@ -187,32 +226,27 @@ footer p { margin: 0 0 8px; }
         <textarea id="script" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label=".char script" aria-describedby="problems"></textarea>
       </div>
       <div class="problems" id="problems" role="status" aria-live="polite"></div>
-      <div class="tools">
-        <button type="button" id="copy-script">Copy script</button>
-        <button type="button" id="copy-prompt">Copy prompt for my agent</button>
-        <button type="button" id="copy-link">Copy share link</button>
-        <button type="button" id="download" disabled>Download video</button>
-        <button type="button" id="reset">Reset</button>
-      </div>
-      <div class="video" role="group" aria-label="Video options">
-        <label for="vbg">Video background <select id="vbg"><option value="paper">Paper</option><option value="dark">Dark</option></select></label>
-        <label><input type="checkbox" id="vmark" checked> Add "made with CharAI"</label>
-      </div>
-      <div class="exporting" id="exporting" hidden>
-        <progress id="vprogress" max="100" value="0" aria-label="Video export progress"></progress>
-        <span class="pct" id="vpct">0%</span>
-        <button type="button" id="vcancel">Cancel</button>
-      </div>
-      <p class="vstatus" id="vstatus" role="status" aria-live="polite"></p>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
     </section>
-</main>
-
-<footer>
-  <p><strong>What this is, honestly.</strong> Characters are drawn on a plain stage with no scenery: people in the new look can also turn to face you, and there is no sound here: <code>say()</code> moves the mouth and the playground also writes the words as a speech bubble. The buttons offer the common actions; the script accepts all of them. Download video makes a 1280 x 720, 30 fps file in your browser, without sound: MP4 where the browser can encode it, otherwise WebM. Scenery, your own characters and actions, and transparent video need the Node tools.</p>
-  <p>Next: <a href="../SKILL.md">SKILL.md</a> (the whole language on one page), <a href="../docs/AUTHORING.md">docs/AUTHORING.md</a> (every argument), <a href="../docs/CHARACTERS.md">docs/CHARACTERS.md</a> (the 42 characters), <a href="../docs/CLASSIC.md">docs/CLASSIC.md</a> (the 35 classic ones), <a href="../docs/ANIMALS.md">docs/ANIMALS.md</a>, <a href="../docs/ANIMALS-OTHER.md">docs/ANIMALS-OTHER.md</a> and <a href="../docs/ANIMALS-MORE.md">docs/ANIMALS-MORE.md</a> (what each animal can do), <a href="../docs/PAIRS.md">docs/PAIRS.md</a> (two characters touching), <a href="../docs/HOSTS.md">docs/HOSTS.md</a> (put it on your own page). Apache License 2.0: <a href="../LICENSE">LICENSE</a>.</p>
-</footer>
 </div>
+
+<div class="about">
+  <h2>What this is, honestly</h2>
+  <p>Characters are drawn on a plain stage with no scenery: people in the new look can also turn to face you, and there is no sound here: <code>say()</code> moves the mouth and the playground also writes the words as a speech bubble. The buttons offer the common actions; the script accepts all of them. Download video makes a 1280 x 720, 30 fps file in your browser, without sound: MP4 where the browser can encode it, otherwise WebM. Scenery, your own characters and actions, and transparent video need the Node tools.</p>
+  <p>Next: <a href="https://github.com/riponcm/CharAI/blob/main/SKILL.md">SKILL.md</a> (the whole language on one page), <a href="https://github.com/riponcm/CharAI/blob/main/docs/AUTHORING.md">docs/AUTHORING.md</a> (every argument), <a href="https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md">docs/CHARACTERS.md</a> (the 42 characters), <a href="https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md">docs/CLASSIC.md</a> (the 35 classic ones), <a href="https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS.md">docs/ANIMALS.md</a>, <a href="https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-OTHER.md">docs/ANIMALS-OTHER.md</a> and <a href="https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-MORE.md">docs/ANIMALS-MORE.md</a> (what each animal can do), <a href="https://github.com/riponcm/CharAI/blob/main/docs/PAIRS.md">docs/PAIRS.md</a> (two characters touching), <a href="https://github.com/riponcm/CharAI/blob/main/docs/HOSTS.md">docs/HOSTS.md</a> (put it on your own page). Apache License 2.0: <a href="https://github.com/riponcm/CharAI/blob/main/LICENSE">LICENSE</a>.</p>
+  <p>More: <a href="../gallery/classic-characters.html">Classic characters</a>, <a href="../gallery/cases.html">Motion library (classic)</a>, <a href="../gallery/index.html">Gallery</a>, <a href="https://github.com/riponcm/CharAI">README on GitHub</a>.</p>
+</div>
+</main>
+<!-- site:footer -->
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+<!-- /site:footer -->
 
 <script>
 /* ---------- data: the characters and what each animal can do (generated) ---------- */
@@ -1437,6 +1471,19 @@ function init() {
   }
   wait.remove();
   init();
+})();
+</script>
+<script>
+// Presentation only: the stage box leaves out the empty sky above the characters. A film that draws up there (a close camera,
+// a tall jump, something flying) is shown whole instead, for as long as the script stays the same.
+(function () {
+  const stage = document.getElementById('stage'), ta = document.getElementById('script');
+  let seen = null;
+  new MutationObserver(() => {
+    const svg = stage.querySelector('svg'); if (!svg) return;
+    if (ta.value !== seen) { seen = ta.value; stage.classList.remove('full'); }
+    if (!stage.classList.contains('full') && svg.getBBox().y < 104) stage.classList.add('full');
+  }).observe(stage, { childList: true });
 })();
 </script>
 </body></html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CharAI vs hand-coded animation | CharAI guide</title>
+<meta name="description" content="CharAI compared with an AI agent that hand-codes each animation: tokens, time, code size and looks, and when you should and should not use it.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/comparison.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="CharAI vs hand-coded animation | CharAI guide"><meta property="og:description" content="CharAI compared with an AI agent that hand-codes each animation: tokens, time, code size and looks, and when you should and should not use it."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/comparison.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"With and without CharAI","description":"CharAI compared with an AI agent that hand-codes each animation: tokens, time, code size and looks, and when you should and should not use it.","url":"https://riponcm.github.io/CharAI/guide/comparison.html","inLanguage":"en","isPartOf":{"@id":"https://riponcm.github.io/CharAI/#site"},"about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"},{"@type":"ListItem","position":3,"name":"With and without CharAI","item":"https://riponcm.github.io/CharAI/guide/comparison.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">With and without CharAI</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html" aria-current="page">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html" aria-current="page">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>With and without CharAI</h1>
+<p class="s-lead">This page compares CharAI with an AI agent that hand-codes each film, using measured figures. It also says when to use CharAI and when not to.</p>
+<p>&quot;Without CharAI&quot; means an AI agent hand-codes each film (SVG, canvas or three.js), with or without a style library. The measured baseline is the style-library workflow (Lemo-Opuscar). Figures are from <a href="evidence.html"><code>EVIDENCE.md</code></a>. The token comparisons were measured with v1 and its characters; they have not been repeated with v2.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Without CharAI</th><th scope="col">With CharAI</th></tr></thead><tbody>
+<tr><td>A character</td><td>re-coded inside every film; in the baseline runs the agent rebuilt a body and its poses each time (13.9 KB of figures and 27.6 KB of poses in the silhouette film)</td><td>one file, reused unchanged in every scene: 0.9 to 1.4 KB for a new-look person, 1.3 to 2.2 KB in v1</td></tr>
+<tr><td>Cost of a new character</td><td>part of each film's cost, not separable</td><td>v1: about 41,800 Claude Sonnet tokens. v2: about 28,600 per person, including four short scenes with that person (15 people and 60 scenes in one run)</td></tr>
+<tr><td>Animation code for a 30-second episode</td><td>28.6 to 29.1 KB</td><td>5.9 to 6.3 KB (script plus new actions)</td></tr>
+<tr><td>Two 30-second episodes on Claude Sonnet</td><td>667,202 tokens, 74 minutes</td><td>425,057 tokens, 25 minutes</td></tr>
+<tr><td>Two 30-second episodes on Claude Opus</td><td>532,368 tokens, 39 minutes</td><td>477,333 tokens, 33 minutes</td></tr>
+<tr><td>A new action</td><td>key poses written into the film's own code</td><td>a 0.4 to 0.7 KB file, about 8,200 Sonnet tokens, fitted by the engine to every body</td></tr>
+<tr><td>Spring physics, moods, lip sync, hugs and handovers</td><td>written again per film, if at all</td><td>built in; one script line each</td></tr>
+<tr><td>On a smaller model</td><td>the smaller model cost more tokens and time than the larger one (667,202 against 532,368)</td><td>the smaller model was the cheapest run of all, working from the documents alone</td></tr>
+<tr><td>A one-minute film reusing library characters (v2, Sonnet)</td><td>not measured</td><td>166,394 tokens, 17 minutes with rendering, 4.1 KB of scripts</td></tr>
+<tr><td>Changing one moment afterwards</td><td>prompt again and regenerate; the rest may change too</td><td>edit one script line and render again; the same script always gives the same frames, so only what follows from your edit changes</td></tr>
+<tr><td>A scenery-rich one-off film (30-second silhouette, Opus)</td><td>318,987 tokens, 24.7 minutes, and the better-looking film</td><td>391,611 tokens, 35.7 minutes: CharAI lost</td></tr>
+<tr><td>Scenery, lighting, painted styles</td><td>whatever the agent or style library draws</td><td>none: characters only, the host supplies scenery</td></tr>
+<tr><td>Views and 3D</td><td>anything the agent can code</td><td>people turn between side, three-quarter and front; no back view, no 3D</td></tr>
+</tbody></table></div>
+<p>These are single runs. The baseline's setup is not counted. The one-time cost of building the engine is on the evidence page and is not in these rows. The 5.9 to 6.3 KB is script plus new actions for episode 2 (2,349 + 3,551 and 2,054 + 4,264 bytes); the 28.6 to 29.1 KB is the baseline's animation code for the same episode.</p>
+<h2 id="use-charai-when">Use CharAI when</h2>
+<ul>
+<li>you have recurring characters across scenes or episodes</li>
+<li>the video is long</li>
+<li>you have a token budget or a smaller model</li>
+<li>you need to change one moment without regenerating</li>
+<li>you want characters inside another tool's film</li>
+</ul>
+<h2 id="do-not-use-charai-when">Do not use CharAI when</h2>
+<ul>
+<li>you want a single showpiece shot</li>
+<li>you want painted, photographic or 3D looks</li>
+<li>characters must turn their back or walk toward the camera</li>
+</ul>
+<h2 id="why-an-engine-when-new-models-can-animate-freehand-november-2026">Why an engine, when new models can animate freehand? (November 2026)</h2>
+<p>Code-made animation by frontier models is improving fast, and one-off demos are impressive. Those films are generated from scratch each time, so the cost is paid again for every film and every change, and characters are re-drawn each time. CharAI does the repeated part once, which is what the rows above measure. It has been tried only with the Claude models named in the evidence page and has not been compared with any unreleased or newer model.</p>
+<p>Full measurements, including the test CharAI lost: <a href="evidence.html"><code>EVIDENCE.md</code></a>.</p>
+<nav class="g-next" aria-label="Previous and next">
+<a href="evidence.html"><span>Previous</span>What it costs</a>
+<a class="n" href="known-issues.html"><span>Next</span>Known issues</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/COMPARISON.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#use-charai-when">Use CharAI when</a></li>
+<li><a href="#do-not-use-charai-when">Do not use CharAI when</a></li>
+<li><a href="#why-an-engine-when-new-models-can-animate-freehand-november-2026">Why an engine, when new models can animate freehand? (November 2026)</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

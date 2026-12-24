@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D character animation guide | CharAI</title>
+<meta name="description" content="The CharAI guide: install the Claude Code skill, write animation scripts, design people and animals, embed them in a page and see measured costs.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="website"><meta property="og:title" content="2D character animation guide | CharAI"><meta property="og:description" content="The CharAI guide: install the Claude Code skill, write animation scripts, design people and animals, embed them in a page and see measured costs."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"}]}</script>
+<style>
+.h-start{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.h-start a{display:block;height:100%;color:var(--second);text-decoration:none;line-height:1.5}
+.h-start img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 60%}
+.h-start .t{display:block}.h-start strong{display:block;color:var(--ink);font-size:1.25rem;font-weight:600}
+.h-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px 32px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.s-main .h-row h2{font-size:1.35rem}
+.h-row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px 32px}
+.h-row a{display:block;font-weight:500;font-size:1.08rem}.h-row span{color:var(--second)}
+@media (max-width:760px){.h-row{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<div class="s-top"><h1>Guide</h1>
+<p class="s-lead">How to use CharAI, the open-source 2D character animation engine and agent skill: install it, direct characters with a script, draw new ones and put them in your own page.</p></div>
+<ul class="s-cards h-start">
+<li class="s-card"><a href="claude-code.html"><img src="../site/img/demo-mia-hello.webp" alt="" width="1280" height="720"><span class="t"><strong>Use it with Claude Code</strong>Install the skill, ask for a character or a film, and change it afterwards.</span></a></li>
+<li class="s-card"><a href="getting-started.html"><img src="../site/img/demo-wild-dog-child.webp" alt="" width="1280" height="720"><span class="t"><strong>Get started</strong>Three paths from nothing to something you can see: the skill, the engine, your own page.</span></a></li>
+</ul>
+<section class="h-row" aria-labelledby="direct"><h2 id="direct">Direct</h2>
+<ul>
+<li><a href="char-script.html">The .char script</a><span>Every line of a script: actors, timing, actions, camera and captions.</span></li>
+<li><a href="actions.html">Actions and moods</a><span>The action catalogue, moods, walking styles, and how to write a new action.</span></li>
+<li><a href="talking.html">Talking and lip sync</a><span>One line makes a character speak, with mouth shapes, gestures and listeners.</span></li>
+<li><a href="two-characters.html">Two characters</a><span>Hugs, handshakes, handovers and other actions that one line drives for both.</span></li>
+<li><a href="props.html">Props</a><span>Boxes, chairs, doors and balls, and how characters hold and use them.</span></li>
+<li><a href="long-films.html">Long films</a><span>Keep the same character through many short scenes and join them.</span></li>
+</ul></section>
+<section class="h-row" aria-labelledby="draw"><h2 id="draw">Draw</h2>
+<ul>
+<li><a href="make-a-person.html">Make a person</a><span>One small data file: sizes, face, hair and clothes by name.</span></li>
+<li><a href="make-an-animal.html">Make an animal</a><span>Copy the nearest animal, change its numbers and colours, then look.</span></li>
+</ul></section>
+<section class="h-row" aria-labelledby="use-it-elsewhere"><h2 id="use-it-elsewhere">Use it elsewhere</h2>
+<ul>
+<li><a href="your-own-page.html">Your own page or video</a><span>A web component, a seekable clock, and transparent video or SVG exports.</span></li>
+</ul></section>
+<section class="h-row" aria-labelledby="facts"><h2 id="facts">Facts</h2>
+<ul>
+<li><a href="evidence.html">What it costs</a><span>Token and time measurements, including the test CharAI lost.</span></li>
+<li><a href="comparison.html">With and without CharAI</a><span>CharAI beside an agent that hand-codes each film.</span></li>
+<li><a href="known-issues.html">Known issues</a><span>What is wrong, missing or untested today.</span></li>
+</ul></section>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation script syntax (.char) | CharAI guide</title>
+<meta name="description" content="How to write a .char animation script: header lines, timing, actor and animal calls, camera moves, captions, sets and the commands that check it.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/char-script.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="Animation script syntax (.char) | CharAI guide"><meta property="og:description" content="How to write a .char animation script: header lines, timing, actor and animal calls, camera moves, captions, sets and the commands that check it."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/char-script.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Write a .char script","description":"How to write a .char animation script: header lines, timing, actor and animal calls, camera moves, captions, sets and the commands that check it.","url":"https://riponcm.github.io/CharAI/guide/char-script.html","inLanguage":"en","isPartOf":{"@id":"https://riponcm.github.io/CharAI/#site"},"about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"},{"@type":"ListItem","position":3,"name":"The .char script","item":"https://riponcm.github.io/CharAI/guide/char-script.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">The .char script</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html" aria-current="page">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html" aria-current="page">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>Write a .char script</h1>
+<p class="s-lead">A .char script is a text file that says who is in a film, what they do and when. This page gives its grammar, every actor, puppet and camera call, and the commands that check and render it.</p>
+<p>A film is a folder with one script, <code>film.char</code>. CharAI draws the set, the actors, the
+camera and the text from it. You write what happens and when; you never draw frames.</p>
+<p><strong>A script is one <code>.char</code> file or a film folder.</strong> A single file is the quickest way to start:
+<code>node tools/check.cjs examples/hello.char</code> (also <code>render.cjs</code>, <code>sheet.cjs</code>, <code>export.cjs</code>). Its own
+folder plays the film folder: <code>skins/</code>, <code>actions/</code>, <code>props/</code>, <code>lines/</code> next to it win over the shared ones,
+and the page is written next to it as <code>&lt;name&gt;.html</code>. A folder with <code>film.char</code> works as before
+(page <code>index.html</code>). Eight runnable examples, one idea each, are in <code>examples/</code> (see <code>examples/README.md</code>), and 206 short scenes in <code>scenes/</code> (<a href="https://github.com/riponcm/CharAI/blob/main/docs/SCENES.md">SCENES.md</a>): copy the nearest one and change it.</p>
+<div class="s-code"><pre tabindex="0"><code>films/&lt;name&gt;/film.char        the script (required)
+films/&lt;name&gt;/skins|sets|puppets|props/*.js   your own library files (optional; they win over shared ones)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<h2 id="layout-bare-stage-and-charmount">Layout, bare stage and Char.mount</h2>
+<p>Run everything from the engine folder. Paths: engine files in <code>src/</code>, the character library in <code>skins/</code>
+(27 new-look people, listed in <code>docs/CHARACTERS.md</code>, and the classic ones as <code>classic-&lt;name&gt;</code>, listed in <code>docs/CLASSIC.md</code>; use any by name), optional scenery and
+creatures in <code>extras/sets|puppets|props/</code>, regression films in <code>films/</code>, a host page in
+<code>examples/host.html</code>. A film's own <code>skins|sets|puppets|props/</code> still win over the shared ones.
+Tests: <code>node --test tests/*.cjs</code>. <code>tools/shot.cjs</code> needs <code>puppeteer-core</code> (installed in this
+folder, or set <code>CHAR_PUPPETEER</code>, or <code>&quot;puppeteer&quot;</code> in the untracked <code>.char-local.json</code>; run <code>npm install</code> otherwise).</p>
+<p><strong>Bare stage (characters only).</strong> A film needs no <code>set</code> line. Without one the background is
+transparent, the ground is flat and there is no scenery. Optional header line, all parts optional:</p>
+<div class="s-code"><pre tabindex="0"><code>stage width=2400 ground=600 scale=68    # world width px, ground y px, px per head height (these are the defaults)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>Anchors <code>left</code>, <code>center</code>, <code>right</code> (x 200, 640, 1080) exist; plain numbers work too. With a
+<code>set</code> line nothing changes. See <code>films/bare-test/film.char</code>.
+A move <code>to=</code> (walk, run, sneak, jump), by number, anchor or name, must land between 0 and the stage
+width (the set's width when a <code>set</code> is used), or the check fails; to let an actor run off screen, make
+the stage wider than the frame, for example <code>stage width=1500</code>.</p>
+<p><strong>Char.mount (for a host page).</strong> Load <code>dist/char.js</code> (build it with <code>node tools/build.cjs</code>), then your
+skin files. Then:</p>
+<div class="s-code"><pre tabindex="0"><code>const m = Char.mount(document.getElementById('chars'), { script: text, skins: CharSkins, width: 1280, height: 720 });
+m.duration; m.seek(t); m.destroy();   // seek(t) is a pure function of t, any order</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>It draws only the characters on a transparent SVG layer, so the host paints its own scenery
+behind it (keep the host's ground line at the script's <code>ground=</code>). See <code>examples/host.html</code>.</p>
+<h2 id="commands-run-from-the-engine-folder">Commands (run from the engine folder)</h2>
+<div class="s-code"><pre tabindex="0"><code>node tools/check.cjs films/&lt;name&gt; [--timeline]   # errors + motion problems; writes index.html; exit 1 on errors
+node tools/sheet.cjs films/&lt;name&gt; sheet.png --n=12   # one PNG of 12 evenly spaced frames with timestamps
+node tools/sheet.cjs films/&lt;name&gt; jump.png --n=12 --from=5.6 --to=7.4   # a close strip of one action
+node tools/render.cjs films/&lt;name&gt; out.mp4 --fps=24  # 1280x720 MP4 (about 1.4 s per second of film)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>Work in this loop: write the script, <code>check</code> until it says <code>OK</code>, look at one <code>sheet</code>, fix, then
+<code>render</code>. <code>--timeline</code> prints when every line starts and ends, useful for <code>+</code> times. Every
+message names the line to change and what to write. Open <code>index.html</code> in a browser to play.</p>
+<h2 id="example-filmsdemo">Example (<code>films/demo</code>)</h2>
+<div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;Lantern Light&quot;</span> 10s
+set hillside dusk
+actor Tess = skin tess at 230
+actor Ren = skin ren at 1160 facing left
+puppet Pip = bird at branch facing left
+prop lantern at 532
+
+<span class="s-k">0.0</span>  <span class="s-n">Tess</span>: walk(to=490), face(happy)
+<span class="s-k">+0.1</span> <span class="s-n">Tess</span>: hold(lantern)              # 0.1 s after Tess's walk ends
+<span class="s-k">0.4</span>  <span class="s-n">caption</span>: <span class="s-s">&quot;Dusk on the hill.&quot;</span>, for=2.4
+<span class="s-k">2.0</span>  <span class="s-n">Ren</span>: look(at=down), face(sad)
+<span class="s-k">3.0</span>  <span class="s-n">cam</span>: pan(to=1040, over=3), zoom(1.2, over=3)
+<span class="s-k">+0.2</span> <span class="s-n">Tess</span>: walk(to=860, speed=1.4)
+<span class="s-k">3.4</span>  <span class="s-n">Pip</span>: fly(to=1290)
+<span class="s-k">+0.3</span> <span class="s-n">Pip</span>: hop(to=1236)
+<span class="s-k">4.8</span>  <span class="s-n">Ren</span>: look(at=Tess), face(surprised)
+<span class="s-k">+0.3</span> <span class="s-n">Ren</span>: wave()
+<span class="s-k">5.6</span>  <span class="s-n">caption</span>: <span class="s-s">&quot;There you are!&quot;</span>, by=Ren, for=2
+<span class="s-k">+0.1</span> <span class="s-n">Tess</span>: face(happy)
+<span class="s-k">7.6</span>  <span class="s-n">Ren</span>: face(happy)
+<span class="s-k">8.6</span>  <span class="s-n">card</span>: <span class="s-s">&quot;Light finds friends.&quot;</span></code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>A second example with the new motion (a hero close-up in a gust, then running, a hop, a skid):</p>
+<div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;Gust&quot;</span> 14s
+set hillside
+actor Kai = skin kai at 380
+<span class="s-k">0</span>    <span class="s-n">cam</span>: cut(to=Kai, zoom=2), frame(on=Kai, top=head, bottom=thigh, x=0.35, over=0)
+<span class="s-k">0</span>    <span class="s-n">Kai</span>: idle()
+<span class="s-k">0.4</span>  <span class="s-n">wind</span>: gust(amount=1, over=1.8)
+<span class="s-k">1.6</span>  <span class="s-n">Kai</span>: face(happy)
+<span class="s-k">2.6</span>  <span class="s-n">cam</span>: home(over=1.2)
+<span class="s-k">2.6</span>  <span class="s-n">cam</span>: follow(Kai, over=0.8)
+<span class="s-k">3.0</span>  <span class="s-n">Kai</span>: bounce(times=3)
+<span class="s-k">+0</span>   <span class="s-n">Kai</span>: run(to=700)
+<span class="s-k">+0</span>   <span class="s-n">Kai</span>: jump(to=900, height=1.2)
+<span class="s-k">+0</span>   <span class="s-n">Kai</span>: run(to=1200, end=skid)
+<span class="s-k">+0.15</span> <span class="s-n">Kai</span>: turn()
+<span class="s-k">+0.05</span> <span class="s-n">Kai</span>: wave(hand=both), face(excited)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<h2 id="grammar">Grammar</h2>
+<p>One statement per line. <code>#</code> starts a comment. Names are case-sensitive.</p>
+<p>Header lines (before or between timed lines):</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Line</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>film &quot;Title&quot; 30s</code></td><td>title and length in seconds (required, first)</td></tr>
+<tr><td><code>set &lt;name&gt; [variant]</code></td><td>one set per film, e.g. <code>set hillside dusk</code></td></tr>
+<tr><td><code>actor &lt;Name&gt; = skin &lt;skin&gt; at &lt;place&gt; [facing left] [scale=1] [listen=off]</code></td><td>a person drawn by a skin</td></tr>
+<tr><td><code>stage ... listen=off</code></td><td>switch idle listening off for the whole film</td></tr>
+<tr><td><code>puppet &lt;Name&gt; = &lt;kind&gt; at &lt;place&gt; [facing left] [scale=1]</code></td><td>an animal or creature</td></tr>
+<tr><td><code>prop &lt;kind&gt; [as &lt;Name&gt;] [at &lt;place&gt;]</code></td><td>an object; without <code>at</code> it appears when first held</td></tr>
+</tbody></table></div>
+<p>Timed lines: <code>&lt;time&gt; &lt;target&gt;: call(args)[, call(args)]</code></p>
+<ul>
+<li><code>&lt;time&gt;</code>: absolute seconds (<code>3</code>, <code>4.5</code>) or <code>+n</code>: n seconds after the <strong>same target's</strong>
+previous line has finished (a walk finishes when the actor arrives and settles). <code>+0</code> = right after.</li>
+<li>Calls on one line start together and must use different channels (see tables).</li>
+<li>Arguments: positional in the listed order, or <code>key=value</code>. Values: numbers, names, <code>&quot;text&quot;</code>.
+<code>face(scared)</code> = <code>face(mood=scared)</code>. The text of <code>say</code>, <code>caption</code> and <code>card</code> (also <code>sub=</code>) must be in
+quotes: <code>say(&quot;Hello&quot;)</code>. A mood or face name that does not exist is an error (nearest name suggested).</li>
+<li>A target's lines must go forward in time. A new line on the same channel before a move
+finishes is an error (the move would be cut): use <code>+0</code> or a later time.</li>
+</ul>
+<p><strong>Places</strong> (<code>at</code>, <code>to</code>, <code>pan</code>): an x in set pixels (0 = left edge of the set), an anchor
+of the set, or the name of an actor, puppet or prop (where it was placed at the start).
+<code>y</code> comes from the ground, or from the anchor.</p>
+<h2 id="actors">Actors</h2>
+<p>Channels: <strong>body</strong> (one at a time, holds until the next body action), <strong>arms</strong> (gesture over
+the body), <strong>face</strong>, <strong>look</strong>. Required arguments have no <code>=</code>.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Channel</th><th scope="col">Call</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><td>body</td><td><code>walk(to, speed=1, gait=)</code></td><td>speed 0.5..2; <code>gait=stroll|hurry|trudge|carry</code>. <code>walk</code> then <code>+0 ... run</code> speeds up with no stop (new-look people)</td></tr>
+<tr><td>body</td><td><code>run(to, speed=1, end=stop)</code></td><td>a pumping run (speed 0.5..2.5, see Speeds below); starts with an anticipation beat; <code>end=skid</code> arrives at full speed and skids to a stop at <code>to</code></td></tr>
+<tr><td>body</td><td><code>sneak(to, speed=1)</code></td><td>tiptoe, crouched</td></tr>
+<tr><td>body</td><td><code>enter(from=left, speed=1)</code></td><td>walk in from off screen to the <code>at</code> place</td></tr>
+<tr><td>body</td><td><code>jump(to, height=1)</code></td><td>crouch, stretch, tuck, squash on landing, recover; height 2 = big; <code>to</code> = where she lands (to hop over something, aim about 1.5 leg lengths past it)</td></tr>
+<tr><td>body</td><td><code>skid()</code></td><td>stop from a run on the spot: brace, slide, overshoot, settle (<code>run(..., end=skid)</code> is usually better)</td></tr>
+<tr><td>body</td><td><code>bounce(times=3)</code></td><td>bounce on the toes, <code>times</code> bobs</td></tr>
+<tr><td>body</td><td><code>turn()</code></td><td>face the other way: a quick dip and hop-pivot on the back foot, the feet re-planted under her (0.48 s)</td></tr>
+<tr><td>body</td><td><code>turn(to=front)</code></td><td>new-look people only: turn to face the camera (0.62 s). <code>threequarter</code> = half way, <code>side</code> = back to the usual view. Any later walk, or an action with a partner, goes back to the side view by itself. There is no back view</td></tr>
+<tr><td>body</td><td><code>stand()</code>, <code>idle()</code></td><td>idle = standing with life (weight shifts, a glance, breathing); holds until the next body line</td></tr>
+<tr><td>body</td><td><code>kneel()</code>, <code>crouch()</code>, <code>recoil()</code></td><td>recoil = flinch and step back in fear</td></tr>
+<tr><td>body</td><td><code>sit(on=0)</code></td><td>on = seat height in px</td></tr>
+<tr><td>arms</td><td><code>wave(hand=near)</code></td><td>near, far or both (both = flung up, out of step, a laughing bob)</td></tr>
+<tr><td>arms</td><td><code>point(at, for=1.5)</code>, <code>reach(at, for=1.2)</code></td><td>at = a place or name</td></tr>
+<tr><td>arms</td><td><code>cheer()</code></td><td>both arms up</td></tr>
+<tr><td>arms</td><td><code>hold(prop, how=front)</code></td><td>how = up, front, side; keeps holding</td></tr>
+<tr><td>arms</td><td><code>drop()</code></td><td>the prop falls to the ground (<code>quiet=1</code>: no gesture)</td></tr>
+<tr><td>pair</td><td><code>hug(with=B, speed=1)</code></td><td>a paired action (<code>with=</code> is required and must be another actor): A walks up, both play their role (docs/PAIRS.md): hug, handshake, highfive, pat, shove, punchblock, punchfall, give(prop=), throwto(prop=). <code>speed=</code> or <code>for=</code> (seconds) set the length; the line occupies both actors, so either one's next <code>+0</code> waits for it; afterwards they stand apart</td></tr>
+<tr><td>props</td><td><code>pickup(prop=box)</code>, <code>sit(on=chair)</code>, <code>knock(on=door)</code></td><td>walks to the prop first; grip, weight, seat, upright: docs/PROPS.md</td></tr>
+<tr><td>face</td><td><code>face(mood=neutral)</code></td><td>happy, scared, determined, surprised, sad, neutral, excited, angry, tired, proud, shy</td></tr>
+<tr><td>mood</td><td><code>mood(name=neutral, strength=1)</code></td><td>colours every motion until the next mood line: neutral, happy, sad, angry, scared, tired, proud, shy (<a href="actions.html"><code>docs/ACTIONS.md</code></a>)</td></tr>
+<tr><td>body / arms</td><td>action files</td><td><code>bow</code>, <code>shrug</code>, <code>clap</code>, <code>pickup</code>, <code>stomp</code>, <code>slump</code>, <code>lookaround</code>, <code>stumble</code> and any file in <code>actions/</code> or the film's <code>actions/</code>: see <a href="actions.html"><code>docs/ACTIONS.md</code></a></td></tr>
+<tr><td>look</td><td><code>look(at=front)</code></td><td>a place or name, or up, down, front, back. At a name the head aims at that actor's eyes and follows them; the pitch stays within about 25 degrees down and 30 up. It holds until the next <code>look</code>: <code>look(at=front)</code> releases it</td></tr>
+<tr><td>look</td><td><code>nod()</code></td><td></td></tr>
+</tbody></table></div>
+<p>Moving actors face the way they go. Walking speed depends on the body's size;
+<code>check --timeline</code> shows the real end times. New-look people who are idle near a speaker listen by themselves (<a href="talking.html"><code>docs/SPEECH.md</code></a>).</p>
+<p><strong>Chaining body lines.</strong> A body line whose time falls before the previous body move has finished
+is an error in <code>check</code> (&quot;... runs until 6.02s, but this line starts ... and cuts it short&quot;). To
+chain moves write <code>+0</code> (starts the moment the previous one ends) or <code>+0.2</code> (a small pause);
+use <code>check --timeline</code> to see when each move really ends.</p>
+<p><strong>Speeds and timing</strong> (measured with a classic child skin of about 2.7 heads at actorScale 68; new-look people are larger and faster, so read the real times with <code>--timeline</code>):</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Move</th><th scope="col">speed=1</th><th scope="col">speed=2</th></tr></thead><tbody>
+<tr><td>walk</td><td>100 px/s</td><td>200 px/s</td></tr>
+<tr><td>run (top speed)</td><td>about 285 px/s</td><td>about 515 px/s (longer stride, a flight phase, more lean)</td></tr>
+<tr><td>run 500 px, <code>end=stop</code></td><td>2.7 s</td><td>2.0 s</td></tr>
+<tr><td>run 500 px, <code>end=skid</code> (the last ~90-170 px are the skid)</td><td>3.1 s</td><td>2.2 s</td></tr>
+</tbody></table></div>
+<p>A run spends about 0.4 s getting up to speed (an anticipation beat, then the ramp) and 0.5 s
+stopping (<code>end=stop</code>) or 1.35 s skidding and settling (<code>end=skid</code>). A jump takes about
+1.1 s + 0.05 s per leg length of distance on the ground, times sqrt(height): 150 px = 1.6 s,
+300 px = 1.75 s, 450 px = 1.9 s at height 1 (a leg length is about 65 px here). <code>turn</code> takes
+0.48 s, <code>bounce(times=n)</code> 0.9 s + 0.4 s per bob, <code>wave</code> 1.75 s (both hands 1.9 s).</p>
+<p>How it moves (nothing to write, but good to know): <code>idle</code>, <code>bounce</code>, <code>jump</code>, <code>skid</code>, <code>turn</code>,
+the start of <code>run</code> and <code>wave</code> are played from motion clips (<code>clips.js</code>: pose keys on a time line,
+splines, the head and arms trailing the hips, feet planted by contact marks). Each action
+cross-fades from whatever came before, including from a running gait. On top of that the
+engine simulates springs from t = 0: hair tufts, scarf, backpack and hem swing with the body's
+real motion, gravity and wind; arms and head lag a little and settle; the torso squashes on
+landings. Every frame is still the same whatever order you seek in. Write <code>+0</code> between body
+lines: a body line that starts before the previous one has finished cuts it short.</p>
+<h2 id="wind-wind">Wind: <code>wind</code></h2>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Call</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>gust(amount=1, over=1.5, from=right)</code></td><td>a gust: rises in the first quarter of <code>over</code>, dies away by the end. amount 1 = strong (lifts hair and scarf well clear), 0.4 = a breath. <code>from=right</code> blows toward the left.</td></tr>
+<tr><td><code>blow(amount=0.3, over=1, from=right)</code></td><td>a steady wind from now on, reached over <code>over</code> s; <code>blow(amount=0)</code> calms it</td></tr>
+</tbody></table></div>
+<p>Gusts add to the steady wind. Only spring chains feel the wind (sets draw their own weather).</p>
+<h2 id="puppets">Puppets</h2>
+<p>A puppet does one state per line: <code>Pip: fly(to=branch)</code>. States that move need <code>to=</code>; the
+others take <code>for=&lt;seconds&gt;</code>. <code>turn</code> flips it. States switch smoothly.</p>
+<p><code>bird</code>: <code>perch</code> (default, holds), <code>hop(to)</code> (hops along the ground), <code>flap</code>
+(1.2 s), <code>fly(to)</code> (arcs through the air), <code>peck</code>, <code>sing</code>, <code>flutter</code>. After
+a timed or moving state it returns to <code>perch</code>. The other animals: <code>docs/ANIMALS.md</code>, <code>docs/ANIMALS-OTHER.md</code>, <code>docs/ANIMALS-MORE.md</code>.</p>
+<h2 id="camera-cam">Camera: <code>cam</code></h2>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Call</th><th scope="col">Channel</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>pan(to, over=1.5)</code></td><td>pos</td><td>centre the camera on a place or name</td></tr>
+<tr><td><code>follow(target, over=0.8)</code></td><td>pos</td><td>keep an actor or puppet centred until the next pan or cut</td></tr>
+<tr><td><code>cut(to, zoom=0)</code></td><td>pos</td><td>jump instantly (zoom=0 keeps the zoom)</td></tr>
+<tr><td><code>zoom(to, over=1)</code></td><td>zoom</td><td>1 = whole frame (minimum), 1.5 = closer</td></tr>
+<tr><td><code>shake(amount=8, over=0.6)</code></td><td>shake</td><td>px, dying away</td></tr>
+<tr><td><code>fade(dir=out, over=0.6)</code></td><td>fade</td><td><code>out</code> to black, <code>in</code> back</td></tr>
+<tr><td><code>frame(on, top=head, bottom=thigh, x=0.35, over=1.2)</code></td><td>frame</td><td>close-up on an actor (or two: <code>on=Kai+Tess</code> keeps both whole, heads, feet and hands, for any sizes; <code>pad=</code> widens it): the frame height runs from <code>top</code> to <code>bottom</code> and the actor stands at <code>x</code> of the frame width (0 = left edge, 0.5 = centre). It tracks the actor until <code>home()</code>. Levels: head, chin, chest, waist, hip, thigh, knee, feet. <code>over=0</code> = a cut.</td></tr>
+<tr><td><code>home(over=1.2)</code></td><td>frame</td><td>leave the close-up: back to the pan / zoom / follow camera, which kept running underneath</td></tr>
+</tbody></table></div>
+<p>The camera starts centred at the set's start x. It stops at the set's edges, so it can never
+show past them (check warns when a pan wants to go further). The camera's height follows the
+ground: zoom 1-2 shows whole actors, zoom 3 is a waist-up close-up.</p>
+<p>Hero close-up, then pull back to the whole body: <code>0 cam: frame(on=Baker, top=head, bottom=thigh, x=0.33, over=0)</code>, then <code>3.5 cam: home(over=1.4)</code> with a <code>cam: cut(to=..., zoom=2)</code> or <code>follow</code>
+underneath it from the start.</p>
+<p><code>frame</code> works out (k = px per head height of the actor = the set's <code>actorScale</code> times the
+actor's <code>scale</code>; levels in head heights above the ground, <code>head</code> = the actor's full height):
+<code>zoom = 720 / (k * (top - bottom) * 1.1 + 1)</code>, camera x = actor x - (x * 1280 - 640) / zoom,
+camera y = ground y under the actor - k * (top + bottom) / 2 (then kept inside the set).
+For a child skin of about 2.7 heads, head to thigh gives zoom about 4.5-4.8 at actorScale 68.</p>
+<h2 id="text-caption-and-card">Text: <code>caption</code> and <code>card</code></h2>
+<ul>
+<li><code>caption: &quot;text&quot;, for=3</code> shows a subtitle at the bottom (<code>at=top</code> for the top). A new
+caption replaces the old one; <code>caption: clear</code> removes it.</li>
+<li><code>caption: &quot;Hi!&quot;, by=Kai</code> draws a speech bubble above an actor or puppet.</li>
+<li><code>card: &quot;text&quot;</code> fades a full-frame end card in and keeps it to the end; <code>for=2</code> makes it a
+title card that fades out; <code>sub=&quot;smaller line&quot;</code> adds a second line.</li>
+</ul>
+<p>Keep captions under about 60 characters.</p>
+<h2 id="shared-library">Shared library</h2>
+<ul>
+<li>Sets: <code>hillside</code> (2400 x 720). Anchors: <code>left</code> 150, <code>path</code> 480, <code>center</code> 800, <code>hilltop</code>
+1250 (top of a gentle hill), <code>tree</code> 1640 (beside the trunk), <code>branch</code> (on the tree, above
+the ground), <code>rock</code> 2050, <code>right</code> 2260. Variants: <code>day</code> (default), <code>dawn</code>, <code>dusk</code>, <code>night</code>.
+The camera starts at x=640; at zoom 1 it shows 1280 px of the set.</li>
+<li>Skins: the library people (<code>docs/CHARACTERS.md</code>), for example <code>tess</code> and <code>ren</code>.</li>
+<li>Puppets: <code>bird</code>. Props: <code>lantern</code> (glows; shines best at dusk and night).</li>
+</ul>
+<h2 id="adding-your-own">Adding your own</h2>
+<p>Copy the example file into your film folder (or the shared folder), rename, edit. Each file
+registers itself on a global; everything must be a pure function of time (no state between
+frames). The top comment of each example lists every field.</p>
+<ul>
+<li><strong>Set</strong> (<code>sets/hillside.js</code>): <code>width</code>, <code>height</code> 720, <code>ground(x)</code> (y in px, y grows down),
+<code>anchors</code> (<code>x</code> or <code>[x, y]</code>), <code>actorScale</code> (px per head height), <code>camera</code>, <code>palette</code> +
+<code>variants</code>, and <code>layers</code> <code>[{ depth, draw(ctx), static, front }]</code> back to front. Depth 0
+never moves, 1 is the actors' ground, above 1 with <code>front: true</code> passes in front of actors.
+Draw each layer from x = -100 to <code>1280 + (width - 1280) * depth + 100</code>.
+<strong>Zoom and depth.</strong> For camera centre (cx, cy) in set px and zoom z, a point (px, py) of a
+layer of depth d lands on screen at <code>((px - Cx) * s + 640, (py - Cy) * s + 360)</code> with
+<code>Cx = 640 + (cx - 640) * d</code>, <code>Cy = 360 + (cy - 360) * d</code>. The scale s is <code>1 + (z - 1) * d</code>
+(default), or with the set field <strong><code>dolly: true</code></strong> (the camera moves closer instead of
+magnifying): <code>s = 1 / (1 - d * (1 - 1/z))</code> for d &lt; 1, and <code>1 + (z - 1) * d</code> for d &gt;= 1. So
+depth 1 and the actors always scale by z; with dolly at z = 4.8 a depth-0.5 layer grows only
+1.65x (2.9x without), depth 0.1 1.09x, the sky (depth near 0) hardly at all. A set without the
+field renders exactly as before.</li>
+<li><strong>Puppet</strong> (<code>puppets/bird.js</code>): <code>height</code>, <code>initial</code>, <code>states</code> (<code>loop</code>, <code>dur</code> + <code>then</code>,
+<code>travel: 'ground'|'air'</code> + <code>speed</code>, or <code>step</code>/<code>stepLength</code> for hopping), <code>pose(state, since, t)</code> returning numbers and <code>render(params)</code> returning SVG facing right with the feet
+at (0, 0). The stage blends the numbers between states, so return the same keys from
+every state.</li>
+<li><strong>Prop</strong> (<code>props/lantern.js</code>): SVG with the grip at (0, 0), <code>base</code> (the point that rests on
+the ground), <code>hang</code> (swings from the hand) and optional <code>glow</code>.</li>
+<li><strong>Skin</strong>: for a new-look person see <a href="make-a-person.html"><code>docs/PEOPLE.md</code></a>. For the classic format copy <code>skins/classic-kai.js</code> (it uses every feature below) or <code>skins/classic-tess.js</code> (plain, no
+outline) and read &quot;Writing a skin&quot; below. For a recolour, write only the difference:
+<div class="s-code"><pre tabindex="0"><code>(function (g) { (g.CharSkins = g.CharSkins || {}).tess2 = { name: 'tess2', extends: 'classic-tess',
+  palette: { hair: '#231a16', top: '#d0573f' } }; })(globalThis);</code></pre><button type="button" class="s-copy">Copy</button></div></li>
+</ul>
+<h2 id="writing-a-skin-classic-format">Writing a skin (classic format)</h2>
+<p>A new-look person is a short data file (<a href="make-a-person.html"><code>docs/PEOPLE.md</code></a>). The rest of this section is the classic format.</p>
+<p><strong>The full skin contract is <code>docs/RIG.md</code></strong> (every field, defaults, garments, the <code>build</code> body from
+numbers and <code>motion</code>). The quickest correct person is a skin that <code>extends: 'classic-mannequin'</code> and sets
+<code>build</code> numbers and a palette (see <code>films/lineup/skins/</code>, <code>films/rig-example/</code> and <code>films/recipes/</code>). The notes below
+cover the older hand-drawn skins (kai, tess) and spring-chain recipes.</p>
+<p>A skin is one file of plain data (<code>skins/&lt;name&gt;.js</code>, registered on <code>CharSkins</code>). The rig is a
+side view facing right; draw everything facing right. Units are head heights (head = 1), y up.</p>
+<p><strong>Fields.</strong> <code>name</code>; <code>proportions</code> (bone lengths: head 1, neck, torso, shoulderDrop, upperArm,
+foreArm, thigh, shin, ankleHeight, heel/toe pivots and <code>footGround</code> contact points in the foot
+frame, <code>radius</code>); <code>headTop</code> (top of the hair above the head origin, for height and framing);
+<code>outline</code> (ink width in head units: 0 = flat, 0.022 thin, 0.035-0.045 thick and bold); <code>farShade</code>;
+<code>palette</code> (<code>'&lt;key&gt;Shade'</code> = the darker tone of a key; <code>outline</code> = ink colour); <code>parts</code>; <code>swaps</code>
+(hand: relaxed, fist, open, point, grip; eye: open, wide, narrow, closed, happy, sad; brow;
+mouth: neutral, smile, open, o, worried, grit, sad); <code>chains</code>; <code>springs</code>; <code>grip</code>; <code>handZ</code>.</p>
+<p><strong>Frames for parts.</strong> torso and pelvis: origin = pelvis, x forward, y up (the torso runs up to
+y = proportions.torso, the neck starts there). neck: origin = neck base. head: origin = top of
+the neck. foot: origin = ankle, x along the sole. Hand swaps: origin = wrist, x along the
+fingers. Per-bone limb parts (upperArm, foreArm, thigh, shin): x 0..1 along the bone. Entries:
+<code>{ d, fill }</code>, <code>{ d, stroke, w }</code>, <code>{ cap: [r0, r1], from, to, inset, fill }</code>, <code>{ swap: 'eye' }</code>.</p>
+<p><strong>Soft limbs (no hinge).</strong> <code>parts.arm</code> and <code>parts.leg</code> draw a whole limb as one continuous tube
+through the joint, with one unbroken outline and a soft crease inside the bend:
+<code>{ tube: [rShoulder, rElbow, rWrist], fill }</code> (leg: hip, knee, ankle). <code>from</code>/<code>to</code> are fractions
+of the whole limb length (0 = shoulder or hip, 1 = wrist or ankle; above 1 runs on past the
+end), so a sleeve is <code>{ tube: [...], to: 0.3, flat: 'end', fill: 'top' }</code>, a boot
+<code>{ tube: [...], from: 0.78, to: 1.01, flat: 'start', fill: 'shoe' }</code>. <code>flat</code>: 'start' | 'end' |
+'both' cuts the end straight. <code>inset: -0.35</code> = the shade strip along the back edge (+ = front).
+Per-bone parts still draw on top (seams, laces). Use these instead of per-bone <code>cap</code>s.</p>
+<p><strong>Torso.</strong> Draw the torso part in its frame as usual: the engine bends it along a short spine
+and squashes or stretches it keeping its area (on landings, crouches, sudden stops), so draw it
+as one or a few closed paths, not many small pieces near the top and bottom edges. Points above
+y = torso follow the chest, points below 0 follow the hips. Torso-anchored chains move with it.</p>
+<p><strong>Spring chains</strong> (<code>chains: { name: {...} }</code>, drawn in the order written). Each chain is a row of
+segments hanging from a bone, simulated with the body's real motion, gravity, air drag and wind,
+and drawn as one tapered ribbon:</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>bone</code></td><td>head, neck, torso or pelvis</td></tr>
+<tr><td><code>at</code></td><td>anchor in that bone's frame</td></tr>
+<tr><td><code>rest</code></td><td>direction at rest in degrees in the bone frame (0 = forward, 90 = up, 180 = straight back, 270 = straight down)</td></tr>
+<tr><td><code>curl</code></td><td>extra bend per segment, degrees (+ curls up/counter-clockwise)</td></tr>
+<tr><td><code>seg</code></td><td>segment lengths, e.g. <code>[0.12, 0.1]</code></td></tr>
+<tr><td><code>width</code></td><td>ribbon width at each point (one more than <code>seg</code>), e.g. <code>[0.12, 0.08, 0.02]</code></td></tr>
+<tr><td><code>fill</code>, <code>shade</code>, <code>shadeSide</code></td><td>colour; shade strip width 0..1 along one side (1 = back side)</td></tr>
+<tr><td><code>layer</code></td><td>draw layer: <code>back</code> (behind everything), <code>arm.far</code>, <code>leg.far</code>, <code>pelvis</code>, <code>leg.near</code>, <code>neck</code>, <code>torso</code>, <code>head</code> (over the face), <code>arm.near</code>, <code>front</code></td></tr>
+<tr><td><code>tip</code></td><td>how far the tip pokes past the last point</td></tr>
+<tr><td><code>stiff</code></td><td>0 = loose cloth, 0.3 = a scarf tail, 0.4-0.5 = springy hair tufts, 0.6-0.7 = a stiff hem; 1 = rigid (no simulation: a sword)</td></tr>
+<tr><td><code>limit</code></td><td>most degrees it may swing from rest (default 120; 60-80 keeps a tuft off the face, 15-25 for a hem)</td></tr>
+<tr><td><code>gravity</code></td><td>1 = normal (default), 0 = weightless. The drawn rest shape is where it settles when standing still</td></tr>
+<tr><td><code>drag</code>, <code>wind</code>, <code>inertia</code></td><td>air damping (default 4 + 2 stiff), how much it catches the wind (1), how hard it swings from the body's starts and stops (0.6; 1 = full)</td></tr>
+<tr><td><code>freq</code></td><td>override the spring (Hz); default 0.8 + 4 * stiff</td></tr>
+<tr><td><code>end</code>, <code>endUpright</code></td><td>a part drawn at the tip. Without <code>endUpright</code> its x axis runs along the last segment; with <code>endUpright: true</code> it is drawn in the bone's upright frame (x forward, y up), turned only as far as the chain swings: use this for a backpack or pouch</td></tr>
+</tbody></table></div>
+<p>Recipes (see <code>skins/classic-kai.js</code>):</p>
+<ul>
+<li><em>Several hair tufts</em>: one chain per tuft on <code>bone: 'head'</code>, each its own <code>at</code>, <code>rest</code>, <code>curl</code>,
+<code>seg</code> (2 segments) and tapering <code>width</code> ending near 0, <code>stiff</code> 0.35-0.5, <code>limit</code> 60-80. Tufts
+behind the head go on layer <code>back</code>, tufts over the crown or fringe on <code>head</code>. Mix <code>hair</code> and a
+second colour (e.g. orange tips) by giving tufts different fills. Keep the main hair mass a
+head part; the tufts are what moves.</li>
+<li><em>Bunched scarf with a tail</em>: draw the bunched wrap in the torso part (a few overlapping
+rounded paths at y = torso .. torso + 0.15, with a shade path); add a tail chain on
+<code>bone: 'torso'</code> at the back of the wrap, <code>rest</code> 220-235, 3-4 segments, <code>stiff</code> 0.1-0.2,
+layer <code>back</code>; a short second chain for the knot ends if you like.</li>
+<li><em>Backpack bouncing on its strap</em>: draw the strap across the chest in the torso part; add a
+chain on <code>bone: 'torso'</code> at the shoulder blade, <code>rest</code> about 265, one short segment (the strap
+drop, 0.08-0.12) with a thin <code>width</code>, <code>stiff</code> 0.3, <code>limit</code> 40, layer <code>back</code>, and the pack
+itself as <code>end</code> with <code>endUpright: true</code> (drawn hanging below the origin: y from 0 down to
+about -0.4).</li>
+<li><em>Skirt or tunic hem that sways</em>: the dress top in the torso part ends at the hip line; the
+skirt is a wide, short chain: <code>bone: 'torso'</code>, <code>at: [0, -0.1]</code>, <code>rest: 268</code>, <code>seg</code> two of
+0.07-0.09, <code>width</code> the skirt width at each point (widening, e.g. [0.5, 0.56, 0.62]),
+<code>stiff</code> 0.6-0.7, <code>limit</code> 15-25, layer <code>torso</code>, a <code>shade</code> strip, and the darker hem band as
+<code>end</code> with <code>endUpright: true</code> (a stroke or thin path across y = 0).</li>
+<li><em>Thick ink outline</em>: <code>outline: 0.04</code> and <code>palette.outline: '#3a2418'</code> (dark brown). Every
+part, tube and chain gets it; inner seams vanish because fills are drawn over all outlines of
+the same layer.</li>
+</ul>
+<p><strong>Body springs.</strong> <code>springs: { arms: 1, head: 1, torso: 1 }</code> sets how much the arms lag and
+settle, the head nods on impacts and the torso squashes and bends against starts and stops
+(0 = off, 1 = default, 2 = rubbery). Leave it out for the default 1.</p>
+<p><strong>Check a new skin</strong> with a little film (idle, jump, <code>run(..., end=skid)</code>, turn, wave and a
+<code>wind: gust</code>): <code>check</code>, then <code>sheet --from --to</code> strips around the jump and the skid.</p>
+<h2 id="rules-of-thumb">Rules of thumb</h2>
+<ul>
+<li>Give every actor something every 4 seconds or less (check warns otherwise).</li>
+<li>An actor must be inside the frame when it acts: pan or <code>follow</code> first.</li>
+<li>Put a prop where the hand will be when <code>hold</code> starts; walk the actor next to it first.</li>
+<li>Leave 0.5 s between big actions; a 30 s film is usually 15-30 timed lines.</li>
+</ul>
+<nav class="g-next" aria-label="Previous and next">
+<a href="getting-started.html"><span>Previous</span>Get started</a>
+<a class="n" href="actions.html"><span>Next</span>Actions and moods</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/AUTHORING.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#layout-bare-stage-and-charmount">Layout, bare stage and Char.mount</a></li>
+<li><a href="#commands-run-from-the-engine-folder">Commands (run from the engine folder)</a></li>
+<li><a href="#example-filmsdemo">Example (<code>films/demo</code>)</a></li>
+<li><a href="#grammar">Grammar</a></li>
+<li><a href="#actors">Actors</a></li>
+<li><a href="#wind-wind">Wind: <code>wind</code></a></li>
+<li><a href="#puppets">Puppets</a></li>
+<li><a href="#camera-cam">Camera: <code>cam</code></a></li>
+<li><a href="#text-caption-and-card">Text: <code>caption</code> and <code>card</code></a></li>
+<li><a href="#shared-library">Shared library</a></li>
+<li><a href="#adding-your-own">Adding your own</a></li>
+<li><a href="#writing-a-skin-classic-format">Writing a skin (classic format)</a></li>
+<li><a href="#rules-of-thumb">Rules of thumb</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

@@ -1,0 +1,29 @@
+# the cast along the foot of every page: transparent still, made by tools/site/pictures.cjs
+film "People" 2s
+stage width=1280 ground=500 scale=32
+actor A1 = skin captain at 60
+actor A2 = skin gran at 150
+actor A3 = skin kai at 232
+actor A4 = skin rosa at 326
+actor A5 = skin otto at 428
+actor A6 = skin mia at 520
+actor A7 = skin zuri at 606
+actor A8 = skin bram at 708
+actor A9 = skin tess at 802
+actor B1 = skin duchess at 890
+actor B2 = skin toddler at 972
+actor B3 = skin baker at 1062
+actor B4 = skin athlete at 1180
+0 A1: salute()
+0 A2: turn(to=front), wave()
+0 A3: turn(to=front), face(happy)
+0 A4: turn(to=front), explain(for=2)
+0 A5: think()
+0 A6: turn(to=front), wave()
+0 A7: turn(to=front), handsonhips()
+0 A8: turn(to=front), laugh()
+0 A9: turn(to=front), face(happy)
+0 B1: turn(to=front), face(proud)
+0 B2: turn(to=front), clap()
+0 B3: turn(to=front), wave()
+0 B4: turn(to=front), cheer()

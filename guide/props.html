@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objects characters can hold | CharAI guide</title>
+<meta name="description" content="How props work in CharAI: draw an object once, then pick it up, carry it, sit on it, knock on it, hand it over or throw it from a script line.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/props.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="Objects characters can hold | CharAI guide"><meta property="og:description" content="How props work in CharAI: draw an object once, then pick it up, carry it, sit on it, knock on it, hand it over or throw it from a script line."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/props.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Props","description":"How props work in CharAI: draw an object once, then pick it up, carry it, sit on it, knock on it, hand it over or throw it from a script line.","url":"https://riponcm.github.io/CharAI/guide/props.html","inLanguage":"en","isPartOf":{"@id":"https://riponcm.github.io/CharAI/#site"},"about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"},{"@type":"ListItem","position":3,"name":"Props","item":"https://riponcm.github.io/CharAI/guide/props.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">Props</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html" aria-current="page">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html" aria-current="page">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>Props</h1>
+<p class="s-lead">A prop is an object in one file that characters can pick up, carry, sit on, knock on, hand over or throw. This page gives the fields of that file and the script lines that use it.</p>
+<p>A prop is one file in <code>extras/props/</code> (shared) or a film's <code>props/</code>, drawn in stage pixels at the usual
+actor scale (a new-look person is about height in metres x <code>scale</code> x 3 pixels tall). Copy <code>extras/props/box.js</code>.</p>
+<h2 id="1-the-grip-contract">1. The grip contract</h2>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>as the file</td></tr>
+<tr><td>grip</td><td>the point the hand closes on is the origin (0, 0) of the drawing; draw around it, y down</td></tr>
+<tr><td><code>base</code></td><td><code>[x, y]</code> of the point that rests on the ground</td></tr>
+<tr><td><code>size</code></td><td><code>[w, h]</code> px, for reach and layout</td></tr>
+<tr><td><code>weight</code></td><td>0 (a loaf, a ball) .. 1 (a door). Over 0 the holder leans back by <code>0.3 * weight</code> rad and the knees give</td></tr>
+<tr><td><code>grips</code></td><td>optional <code>{ near: [x, y], far: [x, y] }</code>: where two hands go on a big object (a box)</td></tr>
+<tr><td><code>seat</code></td><td>optional <code>[x, y]</code>: where a sitter's hips go (a chair; relative to the grip). The sitter faces +x, the chair back is on the left</td></tr>
+<tr><td><code>upright</code></td><td>optional <code>true</code>: it stands on the ground and is walked up to, knocked on, leaned on (a door, a wall). Its face is x = 0 of the drawing</td></tr>
+<tr><td><code>hang</code></td><td>true: hangs and swings from the hand (a lantern, a bag); false: turns with the hand</td></tr>
+<tr><td><code>glow</code></td><td>optional light, as in <code>lantern.js</code></td></tr>
+<tr><td><code>draw(t, ctx)</code></td><td>SVG string; <code>ctx = { held, swing }</code>. A pure function of <code>t</code></td></tr>
+</tbody></table></div>
+<p>The five reference props: <code>loaf</code> (one hand, 0.05), <code>ball</code> (one hand, 0.03, spins), <code>box</code> (two hands,
+0.6), <code>chair</code> (a seat, 0.35), <code>door</code> (an upright, 1).</p>
+<h3 id="a-box-carried-by-new-look-people">A box carried by new-look people</h3>
+<p>A prop with <code>carry: true</code> (the box) is held by a new-look person with <code>how=front</code> against the belly or lower chest, elbows bent,
+one hand on each side, leaning back a little. It is drawn in space, sized to the person (bigger for a big one, small for a
+child), between the body and the near arm. <code>scale=</code> on the prop line changes its size: <code>prop box as Load at 900 scale=1.2</code>.
+<code>pickup</code> lifts it from the floor; <code>putdown()</code> leaves it there by itself (a <code>drop(quiet=1)</code> after it is harmless). A walking
+stick is not drawn while both hands are on the box. Classic people hold the box as before.</p>
+<h2 id="2-in-the-script">2. In the script</h2>
+<div class="s-code"><pre tabindex="0"><code>prop box at 900
+prop chair at 1300
+prop door at 1700
+<span class="s-k">1.0</span>  <span class="s-n">Kai</span>: pickup(prop=box)        walks up, squats, takes it at the key that reaches the ground, holds it at the chest
+<span class="s-k">+0.5</span> <span class="s-n">Kai</span>: putdown()               bends down to the ground
+<span class="s-k">+0</span>   <span class="s-n">Kai</span>: drop(quiet=1)           lets go there (drop() alone lets it fall from the hand)
+<span class="s-k">+0</span>   <span class="s-n">Kai</span>: sit(on=chair)           walks to it, turns, sits with the hips over the seat at its height
+<span class="s-k">+1</span>   <span class="s-n">Kai</span>: standup()
+<span class="s-k">+0</span>   <span class="s-n">Kai</span>: knock(on=door)          stands at the action's wall distance from the door's face</code></pre><button type="button" class="s-copy">Copy</button></div>
+<ul>
+<li><code>prop=&lt;name&gt;</code> on an action whose file reaches the ground (or has a key with <code>grab: true</code>): the
+actor walks so the hand lands on the prop, and holds it from that key (<code>hold(prop, weight)</code>).</li>
+<li><code>on=&lt;seat prop&gt;</code> with <code>sit</code>: the seat height comes from the prop (<code>base</code> minus <code>seat</code>).</li>
+<li><code>on=&lt;upright prop&gt;</code> with an action that has <code>wall:</code> (knock, lean, push): the actor stands that many
+leg lengths from the prop's face.</li>
+<li><code>give(with=B, prop=loaf)</code> and <code>throwto(with=B, prop=ball)</code> are paired actions (<a href="two-characters.html"><code>docs/PAIRS.md</code></a>):
+the prop changes hands at the keys marked <code>give</code>/<code>take</code>, or flies on an arc between <code>release</code>
+and <code>catch</code>. A giver who does not hold the prop walks to it and picks it up first; the taker
+holds it from the moment of the handover (<code>hold(prop, quick=1)</code>), so it never jumps.</li>
+<li>A prop with <code>grips</code> (the box) is held with the near hand on <code>grips.near</code> and the far hand on
+<code>grips.far</code>.</li>
+<li>Pages made by <code>tools/check.cjs</code> always load <code>actions/stepback.js</code> and <code>actions/pickup.js</code>, which the
+stage adds itself; a page built by hand must load them too.</li>
+<li>A prop is found at its <code>at</code> place; a prop already moved by an earlier action is taken from where
+the script placed it, not where it was dropped (place it again with a new <code>prop</code> line if needed).</li>
+</ul>
+<h2 id="3-check-and-look">3. Check and look</h2>
+<div class="s-code"><pre tabindex="0"><code>node tools/action.cjs &quot;pickup(prop=box)&quot; out.png --skin=gramps,tot --props=box@900 --fixed
+node tools/action.cjs &quot;sit(on=chair)&quot; out.png --skin=vera,tot --props=chair@900 --fixed
+node tools/action.cjs throwto out.png --skin=vera+skye --props=ball --hold=ball --zoom=0.9 --at=900</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>Not yet: pushing or pulling a heavy object along the ground (the prop does not move with the push),
+a chair that faces left, a prop taken back from wherever it was dropped (it is taken from its <code>at</code>).</p>
+<nav class="g-next" aria-label="Previous and next">
+<a href="two-characters.html"><span>Previous</span>Two characters</a>
+<a class="n" href="long-films.html"><span>Next</span>Long films</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/PROPS.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#1-the-grip-contract">1. The grip contract</a></li>
+<li><a href="#2-in-the-script">2. In the script</a></li>
+<li><a href="#3-check-and-look">3. Check and look</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

@@ -28,6 +28,7 @@ npm run llms                            # regenerate llms.txt and llms-full.txt
 npm run characters                      # regenerate the character pages and tables
 npm run scenes                          # regenerate the scene index and pages from scenes/*.char
 node tools/readme.cjs                   # refresh the scene grids in README.md
+node tools/site.cjs                     # rebuild the website: home, guide, films (watch/films.json), sitemap
 ```
 
 Sheet, cast, render and export need puppeteer-core (`npm install` only if missing).

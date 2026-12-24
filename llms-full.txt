@@ -26,7 +26,28 @@ URL: https://github.com/riponcm/CharAI/blob/main/README.md
 
 Your AI agent describes a person or an animal in one small file. You direct it with a short text script. CharAI does the acting: walking, running, talking, hugging, carrying, moods, and hair and clothes that swing and settle. It is open source, runs in any browser, and works as a Claude Code skill.
 
-**[Watch the trailer](media/trailer.mp4)** (38 seconds) · **[Try it in your browser](https://riponcm.github.io/CharAI/playground/)** · **[Get started](#get-started-in-three-steps)**
+**[Try it in your browser](https://riponcm.github.io/CharAI/playground/)** · **[Watch the films](https://riponcm.github.io/CharAI/watch/)** · **[Read the guide](https://riponcm.github.io/CharAI/guide/)** · **[Get started](#get-started-in-three-steps)**
+
+## The films that set the look
+
+<p align="center">
+  <a href="https://riponcm.github.io/CharAI/watch/the-firefly.html"><img src="media/the-firefly.webp" width="100%" alt="The Firefly: a girl above a city at dusk reaches for a firefly, a cat springs onto her head, and the firefly lands on her nose"></a>
+</p>
+
+<table>
+<tr>
+<td width="56%"><a href="https://riponcm.github.io/CharAI/watch/natural-walk.html"><img src="media/natural-walk.webp" width="100%" alt="Natural walk: bare feet on sand, then a man walking and breaking into a run along a beach"></a></td>
+<td>
+
+Claude Opus 5.6 drew both films in code, with no image or video model.
+
+**[The Firefly](https://riponcm.github.io/CharAI/watch/the-firefly.html)** gave every character its style, and its girl became `mia`. **[Natural walk](https://riponcm.github.io/CharAI/watch/natural-walk.html)** gave every person their feet, hands and walk.
+
+The scenery and lighting were drawn for these two films only. CharAI animates the characters; the scenery is yours.
+
+</td>
+</tr>
+</table>
 
 ## One character, every scene
 
@@ -70,7 +91,7 @@ Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpe
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set src skins extras actions tools examples scenes films dist docs/cases
+   git sparse-checkout set src src-human src-extra skins extras actions tools examples scenes films dist docs/cases
    npm install
    ```
 2. Start Claude Code in that project.
@@ -331,7 +352,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
 3. Start Claude Code and ask. The agent finds the skill, reads `SKILL.md`, then the one document for the job. Try one of these:
    - "Use CharAI to draw a character: a tall grandmother with a silver bun, a green cardigan and a walking stick. Show me her cast sheet."
    - "Use CharAI to write a 15-second film with two characters: a courier and a baker meet at a door, he hands over a parcel, she is delighted. Render it to an MP4."
-   - "Use CharAI to add a new action called `shrug`."
+   - "Use CharAI to add a new action called `cartwheel`."
 
    What the agent does: it writes a file, runs the check (`skincheck`, `check` or `actioncheck`), looks at the picture it makes, fixes what it sees, and repeats. You get a skin file in `skins/` and a cast sheet PNG; a film folder with `film.char`, a contact sheet and an MP4; or an action file in `actions/` and a strip image. Costs: [EVIDENCE.md](EVIDENCE.md).
 
@@ -439,7 +460,7 @@ CharAI is a 2D character animation engine. You write a `.char` script (who, what
 ## Setup
 
 ```
-node --version                                             # v18 or higher
+node --version                                             # v22.12 or higher
 node tools/check.cjs examples/hello.char                   # last line: OK: 0 errors, ...
 node tools/sheet.cjs examples/hello.char hello.png --n=8   # last line: ... 8 frames of 8s (no page errors)
 ```
@@ -804,6 +825,7 @@ npm run llms                            # regenerate llms.txt and llms-full.txt
 npm run characters                      # regenerate the character pages and tables
 npm run scenes                          # regenerate the scene index and pages from scenes/*.char
 node tools/readme.cjs                   # refresh the scene grids in README.md
+node tools/site.cjs                     # rebuild the website: home, guide, films (watch/films.json), sitemap
 ```
 
 Sheet, cast, render and export need puppeteer-core (`npm install` only if missing).

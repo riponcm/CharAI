@@ -1,11 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://riponcm.github.io/CharAI/</loc></url>
-  <url><loc>https://riponcm.github.io/CharAI/gallery/index.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/claude-code.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/getting-started.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/char-script.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/actions.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/talking.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/two-characters.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/props.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/long-films.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/make-a-person.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/make-an-animal.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/your-own-page.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/evidence.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/comparison.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/guide/known-issues.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/mia-and-rex.html</loc><video:video><video:thumbnail_loc>https://riponcm.github.io/CharAI/site/img/film-mia-and-rex.jpg</video:thumbnail_loc><video:title>Mia and Rex</video:title><video:description>Watch Mia and Rex, a one-minute 2D animated film in 12 scenes: a girl loses her dog and finds him again. The scene scripts are included.</video:description><video:content_loc>https://riponcm.github.io/CharAI/media/mia-and-rex.mp4</video:content_loc><video:duration>61</video:duration></video:video></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/the-firefly.html</loc><video:video><video:thumbnail_loc>https://riponcm.github.io/CharAI/site/img/film-the-firefly.jpg</video:thumbnail_loc><video:title>The Firefly</video:title><video:description>The Firefly, an 11-second 2D animated film drawn in code by Claude Opus 5.6: a girl, a cat and a firefly above a city at dusk.</video:description><video:content_loc>https://riponcm.github.io/CharAI/media/the-firefly.mp4</video:content_loc><video:duration>11</video:duration></video:video></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/natural-walk.html</loc><video:video><video:thumbnail_loc>https://riponcm.github.io/CharAI/site/img/film-natural-walk.jpg</video:thumbnail_loc><video:title>Natural walk</video:title><video:description>Natural walk, a 5-second 2D animation study drawn in code by Claude Opus 5.6: bare feet on sand, a natural walk and a run.</video:description><video:content_loc>https://riponcm.github.io/CharAI/media/natural-walk.mp4</video:content_loc><video:duration>5</video:duration></video:video></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/trailer.html</loc><video:video><video:thumbnail_loc>https://riponcm.github.io/CharAI/site/img/film-trailer.jpg</video:thumbnail_loc><video:title>CharAI trailer</video:title><video:description>The CharAI trailer in 38 seconds: a character file, a short script, walking, hugging and flying, and a wall of ready 2D animation scenes.</video:description><video:content_loc>https://riponcm.github.io/CharAI/media/trailer.mp4</video:content_loc><video:duration>38</video:duration></video:video></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/kai-the-bridge.html</loc><video:video><video:thumbnail_loc>https://riponcm.github.io/CharAI/site/img/film-kai-the-bridge.jpg</video:thumbnail_loc><video:title>Kai: the bridge</video:title><video:description>Kai, episode 1: a 30-second 2D animated film about a broken bridge and a lamb on the other side. Made by an AI agent with CharAI version 1.</video:description><video:content_loc>https://riponcm.github.io/CharAI/media/kai-the-bridge.mp4</video:content_loc><video:duration>30</video:duration></video:video></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/kai-the-cave.html</loc><video:video><video:thumbnail_loc>https://riponcm.github.io/CharAI/site/img/film-kai-the-cave.jpg</video:thumbnail_loc><video:title>Kai: the cave</video:title><video:description>Kai, episode 2: a 30-second 2D animated film in which a boy finds a hurt bear in a dark cave. Made by an AI agent with CharAI version 1.</video:description><video:content_loc>https://riponcm.github.io/CharAI/media/kai-the-cave.mp4</video:content_loc><video:duration>30</video:duration></video:video></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/first-jump.html</loc><video:video><video:thumbnail_loc>https://riponcm.github.io/CharAI/site/img/film-first-jump.jpg</video:thumbnail_loc><video:title>First Jump</video:title><video:description>First Jump, a 30-second silhouette film from a measured test that CharAI lost on cost and looks. Four children and one first jump.</video:description><video:content_loc>https://riponcm.github.io/CharAI/media/first-jump.mp4</video:content_loc><video:duration>30</video:duration></video:video></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/toddler-and-captain.html</loc><video:video><video:thumbnail_loc>https://riponcm.github.io/CharAI/site/img/film-toddler-and-captain.jpg</video:thumbnail_loc><video:title>The toddler and the captain</video:title><video:description>A 20-second 2D animated scene: a toddler trips and cries, and an old captain cheers him up. Watch it and read the whole script.</video:description><video:content_loc>https://riponcm.github.io/CharAI/media/toddler-and-captain.mp4</video:content_loc><video:duration>20</video:duration></video:video></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/together.html</loc><video:video><video:thumbnail_loc>https://riponcm.github.io/CharAI/site/img/film-together.jpg</video:thumbnail_loc><video:title>Together</video:title><video:description>A 20-second 2D animated scene with characters that touch: a hug, a loaf of bread handed over, a shove and a fist bump. Script included.</video:description><video:content_loc>https://riponcm.github.io/CharAI/media/together.mp4</video:content_loc><video:duration>20</video:duration></video:video></url>
+  <url><loc>https://riponcm.github.io/CharAI/watch/talk-voice.html</loc><video:video><video:thumbnail_loc>https://riponcm.github.io/CharAI/site/img/film-talk-voice.jpg</video:thumbnail_loc><video:title>Fresh loaf</video:title><video:description>A voiced 2D animated talking scene, 21 seconds long: a baker and a customer, lip sync, speech bubbles and close-ups. Script included.</video:description><video:content_loc>https://riponcm.github.io/CharAI/media/talk-voice.mp4</video:content_loc><video:duration>21</video:duration></video:video></url>
   <url><loc>https://riponcm.github.io/CharAI/playground/</loc></url>
-  <url><loc>https://riponcm.github.io/CharAI/gallery/cases.html</loc></url>
   <url><loc>https://riponcm.github.io/CharAI/gallery/characters.html</loc></url>
   <url><loc>https://riponcm.github.io/CharAI/gallery/scenes.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/gallery/</loc></url>
   <url><loc>https://riponcm.github.io/CharAI/gallery/classic.html</loc></url>
   <url><loc>https://riponcm.github.io/CharAI/gallery/classic-characters.html</loc></url>
+  <url><loc>https://riponcm.github.io/CharAI/gallery/cases.html</loc></url>
 </urlset>

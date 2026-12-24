@@ -3,48 +3,56 @@
      skins/ or extras/puppets/, its picture in docs/img/characters/, and its line in the roster at the top of tools/characters.cjs, then run it.
      Each card embeds the character's whole file; "Copy prompt to customise" builds a prompt for an AI agent from it. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
 <title>CharAI classic characters: the 35 characters from v1</title>
-<meta name="description" content="The 35 CharAI characters from v1, kept under the names classic-<name> and free to reuse under Apache 2.0.">
+<meta name="description" content="The 35 CharAI characters from v1, kept under the names classic-&lt;name&gt; and free to reuse under Apache 2.0. Copy a use line or a prompt.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/gallery/classic-characters.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="website"><meta property="og:title" content="CharAI classic characters: the 35 characters from v1"><meta property="og:description" content="The 35 CharAI characters from v1, kept under the names classic-&lt;name&gt; and free to reuse under Apache 2.0. Copy a use line or a prompt."><meta property="og:url" content="https://riponcm.github.io/CharAI/gallery/classic-characters.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Characters","item":"https://riponcm.github.io/CharAI/gallery/characters.html"},{"@type":"ListItem","position":3,"name":"Classic characters","item":"https://riponcm.github.io/CharAI/gallery/classic-characters.html"}]}</script>
 <style>
-:root { color-scheme: light dark; --bg:#fbf7f0; --fg:#2a241c; --muted:#6b5f50; --card:#ffffff; --line:#e6dccb; --accent:#a3470f; --on-accent:#ffffff; --sky1:#f4e6d0; --ok:#2f7a3b; }
-@media (prefers-color-scheme: dark) { :root { --bg:#17130f; --fg:#f1e8da; --muted:#b5a893; --card:#221c15; --line:#3a3125; --accent:#f0a46a; --on-accent:#17130f; --sky1:#2b2318; --ok:#6fcf7f; } }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-a { color:var(--accent); }
-header, main, footer { max-width:1200px; margin:0 auto; padding-left:16px; padding-right:16px; }
-header { padding-top:40px; padding-bottom:12px; }
-h1 { font-size:clamp(1.8rem,5vw,3rem); margin:0 0 8px; line-height:1.1; }
-.lead { max-width:46em; color:var(--muted); font-size:1.05rem; margin:0 0 12px; }
-.steps { max-width:46em; margin:0 0 16px; padding-left:1.2em; color:var(--muted); }
-h2 { font-size:1.5rem; margin:36px 0 12px; }
+.s-crumbs + .s-top { padding-top:8px; }
+.steps { max-width:46em; margin:0 0 18px; padding-left:1.2em; color:var(--second); }
+.s-main h2 { margin:44px 0 16px; }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:20px; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; min-width:0; scroll-margin-top:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; min-width:0; }
+.card:target { border-color:var(--accent); }
 .pic { display:block; background:#f7f4ee; }
 .pic img { display:block; width:100%; height:auto; aspect-ratio:16/9; }
 .cap { padding:12px 16px 16px; display:flex; flex-direction:column; flex:1; min-width:0; }
-.cap h3 { margin:0 0 4px; font-size:1.15rem; }
+.cap h3 { margin:0 0 4px; }
 .cap p { margin:0 0 6px; }
-.meta { color:var(--muted); font-size:.9rem; }
-code { font:.9em ui-monospace, Consolas, monospace; background:var(--bg); padding:0 4px; border-radius:4px; }
-.use { font:13px/1.45 ui-monospace, Consolas, monospace; background:var(--bg); border:1px solid var(--line); padding:10px; border-radius:8px; overflow:auto; margin:auto 0 10px; white-space:pre; }
+.meta { color:var(--second); font-size:.9rem; }
+code { font-size:.9em; background:var(--raised); padding:0 4px; border-radius:4px; }
+.use { font:13px/1.45 var(--mono); background:var(--page); border:1px solid var(--line); padding:10px; border-radius:8px; overflow:auto; margin:auto 0 10px; white-space:pre; }
 .btns { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-button { font:inherit; font-size:.9rem; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); cursor:pointer; min-height:40px; }
-button:hover, button:focus-visible { border-color:var(--accent); }
-button.main { background:var(--accent); color:var(--on-accent); border-color:transparent; font-weight:600; }
-button.done { background:var(--ok); color:#fff; border-color:transparent; }
-.tools { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
-footer { padding-top:32px; padding-bottom:48px; color:var(--muted); font-size:.92rem; }
+.btns button { font:500 .92rem var(--sans); padding:6px 14px; border-radius:10px; border:1px solid var(--edge); background:transparent; color:var(--ink); cursor:pointer; min-height:40px; }
+.btns button:hover { border-color:var(--ink); background:var(--raised); }
+.btns button.main { background:var(--raised); }
+.btns button.done { border-color:var(--accent); box-shadow:inset 0 -3px 0 var(--accent); }
+.tools { display:flex; gap:8px 18px; align-items:center; flex-wrap:wrap; }
+.note { color:var(--second); font-size:.92rem; margin:32px 0 0; }
 @media (max-width:480px) { .btns button { flex:1 1 100%; } }
 </style></head>
 <body>
-<header>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html" aria-current="page">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../gallery/characters.html">Characters</a> / <span aria-current="page">Classic characters</span></nav>
+<div class="s-top">
   <h1>Classic characters (v1)</h1>
-  <p class="lead">The 35 characters from v1. They still work, under the names <code>classic-&lt;name&gt;</code>. For new films use the <a href="characters.html">new look</a>.</p>
+  <p class="s-lead">The 35 characters from v1. They still work, under the names <code>classic-&lt;name&gt;</code>. For new films use the <a href="characters.html">new look</a>.</p>
   <ol class="steps"><li>Pick a character.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li></ol>
-  <div class="tools"><a href="#people">People</a><a href="#four">Four-legged animals</a><a href="#other">Other animals</a><a href="characters.html">New characters</a><a href="cases.html">Motion library (classic)</a><a href="index.html">Gallery</a><a href="https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md">docs/CLASSIC.md</a><a href="https://github.com/riponcm/CharAI">CharAI on GitHub</a></div>
-</header>
-<main>
+  <div class="tools"><a href="#people">People</a><a href="#four">Four-legged animals</a><a href="#other">Other animals</a><a href="characters.html">New characters</a><a href="cases.html">Motion library (classic)</a><a href="index.html">Gallery</a><a href="https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md">docs/CLASSIC.md</a></div>
+</div>
 <section aria-labelledby="h-people"><h2 id="people"><span id="h-people">People</span> (20)</h2>
 <div class="grid">
 <article class="card" id="classic-mannequin" data-name="classic-mannequin" data-file="skins/classic-mannequin.js" data-kind="person" data-doc="docs/CHARACTER.md" data-use="actor Mannequin = skin classic-mannequin at 500" data-can="Speaking mouths: yes" data-kb="1.0">
@@ -2218,9 +2226,16 @@ footer { padding-top:32px; padding-bottom:48px; color:var(--muted); font-size:.9
 </div>
 </article>
 </div></section>
+<p class="note">People: <code>actor Kai = skin classic-kai at 200</code>. Animals: <code>puppet Rex = classic-dog at 300</code>. How to customise one, with six tested recipes: <a href="https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md">docs/CLASSIC.md</a>. Apache License 2.0; see <a href="https://github.com/riponcm/CharAI/blob/main/LICENSE">LICENSE</a>.</p>
 </main>
-<footer>
-  <p>People: <code>actor Kai = skin classic-kai at 200</code>. Animals: <code>puppet Rex = classic-dog at 300</code>. How to customise one, with six tested recipes: <a href="https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md">docs/CLASSIC.md</a>. Apache License 2.0; see <a href="https://github.com/riponcm/CharAI/blob/main/LICENSE">LICENSE</a>.</p>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
 </footer>
 <script>
 (function(){

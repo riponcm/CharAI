@@ -85,11 +85,48 @@
 - [docs/cases/trudge.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/trudge.md): Motion case: tired trudge. Recipe, the complete .char script and how to adapt it.
 - [docs/cases/whisper.md](https://github.com/riponcm/CharAI/blob/main/docs/cases/whisper.md): Motion case: whisper. Recipe, the complete .char script and how to adapt it.
 
+## Website
+
+- [CharAI: 2D character animation engine and AI agent skill](https://riponcm.github.io/CharAI/): Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. 42 characters, 206 scenes.
+- [CharAI playground: click an action and watch it act](https://riponcm.github.io/CharAI/playground/): Try CharAI in your browser. Pick one of 42 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.
+- [CharAI characters: 42 people and animals to use](https://riponcm.github.io/CharAI/gallery/characters.html): 42 ready-made CharAI characters (27 people and 15 animals), free to reuse under Apache 2.0. Copy the script line that uses one, or a prompt for your agent.
+- [CharAI scenes: 206 short films to copy and change](https://riponcm.github.io/CharAI/gallery/scenes.html): 206 CharAI scenes, each a small text script of 5 seconds or less with its clip. Copy the script, or a ready prompt for your AI agent.
+
+## Website: guide
+
+- [2D character animation guide](https://riponcm.github.io/CharAI/guide/): The CharAI guide: install the Claude Code skill, write animation scripts, design people and animals, embed them in a page and see measured costs.
+- [Character actions and moods](https://riponcm.github.io/CharAI/guide/actions.html): The list of CharAI character actions, moods and walking styles, and how to write a new action as a few key poses that fit every body shape.
+- [Animation script syntax (.char)](https://riponcm.github.io/CharAI/guide/char-script.html): How to write a .char animation script: header lines, timing, actor and animal calls, camera moves, captions, sets and the commands that check it.
+- [2D animation with Claude Code](https://riponcm.github.io/CharAI/guide/claude-code.html): Install CharAI as a Claude Code skill, ask for a character or a film, change one line, keep the character for later, and fix a step that fails.
+- [CharAI vs hand-coded animation](https://riponcm.github.io/CharAI/guide/comparison.html): CharAI compared with an AI agent that hand-codes each animation: tokens, time, code size and looks, and when you should and should not use it.
+- [AI animation token cost](https://riponcm.github.io/CharAI/guide/evidence.html): Measured token and time figures for making characters, actions and films with CharAI, how each was measured, and the test where CharAI lost.
+- [Get started with 2D animation](https://riponcm.github.io/CharAI/guide/getting-started.html): Three ways to start with CharAI: use the skill in Claude Code, run the engine yourself, or put characters in your own page, with each command.
+- [Known issues and limits](https://riponcm.github.io/CharAI/guide/known-issues.html): What is wrong, missing or untested in CharAI: views and actions not built, drawing faults in people and animals, speech limits and untested hosts.
+- [Keep one character across scenes](https://riponcm.github.io/CharAI/guide/long-films.html): Keep the same cartoon character through a long video: write short scenes and join them with ffmpeg, or use one script with camera cuts.
+- [Make a 2D cartoon character](https://riponcm.github.io/CharAI/guide/make-a-person.html): Design a 2D cartoon person in one small file: body sizes, face, hair, hats, clothes, shoes and colours, then check the file and look at the picture.
+- [Make a 2D cartoon animal](https://riponcm.github.io/CharAI/guide/make-an-animal.html): Make a new cartoon animal by copying the nearest one and changing sizes, colours and head shape, with every field and the faults you may see.
+- [Objects characters can hold](https://riponcm.github.io/CharAI/guide/props.html): How props work in CharAI: draw an object once, then pick it up, carry it, sit on it, knock on it, hand it over or throw it from a script line.
+- [Lip sync for 2D characters](https://riponcm.github.io/CharAI/guide/talking.html): Make a 2D character talk with one script line: moods on the face, gesture styles, listeners, timing from text or audio tracks, and nine mouth shapes.
+- [Animate hugs and handshakes](https://riponcm.github.io/CharAI/guide/two-characters.html): How one script line drives two characters: hug, handshake, high five, give and throw, how hands find the partner, and how long each action takes.
+- [Embed 2D animation in a page](https://riponcm.github.io/CharAI/guide/your-own-page.html): Put CharAI characters in a web page or video tool: a web component, a seekable clock, transparent WebM and ProRes, PNG frames and animated SVG.
+
+## Website: films
+
+- [2D animated short films made with CharAI](https://riponcm.github.io/CharAI/watch/): Short 2D animated films made in code by AI agents, most with the CharAI engine. Watch each one, see its cast and read the scripts that are published.
+- [First Jump, a short 2D animated film](https://riponcm.github.io/CharAI/watch/first-jump.html): First Jump, a 30-second silhouette film from a measured test that CharAI lost on cost and looks. Four children and one first jump.
+- [Kai: the bridge, a short 2D animated film](https://riponcm.github.io/CharAI/watch/kai-the-bridge.html): Kai, episode 1: a 30-second 2D animated film about a broken bridge and a lamb on the other side. Made by an AI agent with CharAI version 1.
+- [Kai: the cave, a short 2D animated film](https://riponcm.github.io/CharAI/watch/kai-the-cave.html): Kai, episode 2: a 30-second 2D animated film in which a boy finds a hurt bear in a dark cave. Made by an AI agent with CharAI version 1.
+- [Mia and Rex, a one-minute 2D animated film](https://riponcm.github.io/CharAI/watch/mia-and-rex.html): Watch Mia and Rex, a one-minute 2D animated film in 12 scenes: a girl loses her dog and finds him again. The scene scripts are included.
+- [Natural walk, a short 2D animated film](https://riponcm.github.io/CharAI/watch/natural-walk.html): Natural walk, a 5-second 2D animation study drawn in code by Claude Opus 5.6: bare feet on sand, a natural walk and a run.
+- [Fresh loaf, a short 2D animated film](https://riponcm.github.io/CharAI/watch/talk-voice.html): A voiced 2D animated talking scene, 21 seconds long: a baker and a customer, lip sync, speech bubbles and close-ups. Script included.
+- [The Firefly, a short 2D animated film](https://riponcm.github.io/CharAI/watch/the-firefly.html): The Firefly, an 11-second 2D animated film drawn in code by Claude Opus 5.6: a girl, a cat and a firefly above a city at dusk.
+- [The toddler and the captain, a 2D animated film](https://riponcm.github.io/CharAI/watch/toddler-and-captain.html): A 20-second 2D animated scene: a toddler trips and cries, and an old captain cheers him up. Watch it and read the whole script.
+- [Together, a short 2D animated film](https://riponcm.github.io/CharAI/watch/together.html): A 20-second 2D animated scene with characters that touch: a hug, a loaf of bread handed over, a shove and a fist bump. Script included.
+- [CharAI trailer, 2D animation engine](https://riponcm.github.io/CharAI/watch/trailer.html): The CharAI trailer in 38 seconds: a character file, a short script, walking, hugging and flying, and a wall of ready 2D animation scenes.
+
 ## Optional
 
-- [playground/index.html](https://github.com/riponcm/CharAI/blob/main/playground/index.html): Live playground: pick a character, click actions, edit the script in the browser.
-- [gallery/index.html](https://github.com/riponcm/CharAI/blob/main/gallery/index.html): All preview clips on one page.
-- [gallery/scenes.html](https://github.com/riponcm/CharAI/blob/main/gallery/scenes.html): The 206 ready scenes with their scripts.
-- [gallery/classic.html](https://github.com/riponcm/CharAI/blob/main/gallery/classic.html): The classic (v1) clips.
-- [gallery/cases.html](https://github.com/riponcm/CharAI/blob/main/gallery/cases.html): The motion library page: every case with a copy-script button.
-- [gallery/characters.html](https://github.com/riponcm/CharAI/blob/main/gallery/characters.html): The character library page: every character with a use-line button and a ready prompt to customise it.
+- [CharAI gallery: scenes, characters, films and classics](https://riponcm.github.io/CharAI/gallery/): The CharAI gallery in one place: ready scenes with their scripts, the character library, films, the playground and the classic v1 pages.
+- [CharAI classic gallery: films made with v1.x characters](https://riponcm.github.io/CharAI/gallery/classic.html): Little films about people made with CharAI v1.x and its classic characters: video clips, three test films and three scenes drawn live in your browser.
+- [CharAI classic characters: the 35 characters from v1](https://riponcm.github.io/CharAI/gallery/classic-characters.html): The 35 CharAI characters from v1, kept under the names classic-<name> and free to reuse under Apache 2.0. Copy a use line or a prompt.
+- [CharAI classic motion library: 30 clips and scripts](https://riponcm.github.io/CharAI/gallery/cases.html): Thirty five-second CharAI clips made with the v1.x characters, each with a short recipe and its full .char script. Copy it or a prompt for your agent.

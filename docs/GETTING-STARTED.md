@@ -25,7 +25,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
 3. Start Claude Code and ask. The agent finds the skill, reads `SKILL.md`, then the one document for the job. Try one of these:
    - "Use CharAI to draw a character: a tall grandmother with a silver bun, a green cardigan and a walking stick. Show me her cast sheet."
    - "Use CharAI to write a 15-second film with two characters: a courier and a baker meet at a door, he hands over a parcel, she is delighted. Render it to an MP4."
-   - "Use CharAI to add a new action called `shrug`."
+   - "Use CharAI to add a new action called `cartwheel`."
 
    What the agent does: it writes a file, runs the check (`skincheck`, `check` or `actioncheck`), looks at the picture it makes, fixes what it sees, and repeats. You get a skin file in `skins/` and a cast sheet PNG; a film folder with `film.char`, a contact sheet and an MP4; or an action file in `actions/` and a strip image. Costs: [EVIDENCE.md](EVIDENCE.md).
 

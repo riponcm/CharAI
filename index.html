@@ -1,77 +1,127 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CharAI: 2D character animation engine and AI agent skill</title>
-<meta name="description" content="Open-source 2D character animation engine and agent skill. An AI agent draws a person or an animal once, as one small file, and directs it with a short text script. 42 characters and 206 scenes, Apache 2.0.">
+<meta name="description" content="Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. 42 characters, 206 scenes.">
 <link rel="canonical" href="https://riponcm.github.io/CharAI/">
-<meta property="og:type" content="website"><meta property="og:title" content="CharAI: 2D character animation engine and AI agent skill"><meta property="og:description" content="Draw a character once. Direct it with a script. Open source, Apache 2.0.">
-<meta property="og:url" content="https://riponcm.github.io/CharAI/"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CharAI: 2D character animation engine and AI agent skill"><meta name="twitter:description" content="Draw a character once. Direct it with a script. Open source, Apache 2.0."><meta name="twitter:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"CharAI","description":"Open-source 2D character animation engine and agent skill. An AI agent draws a person or an animal once, as one small file, and directs it with a short text script. 42 characters and 206 scenes, Apache 2.0.","codeRepository":"https://github.com/riponcm/CharAI","url":"https://riponcm.github.io/CharAI/","license":"https://www.apache.org/licenses/LICENSE-2.0","programmingLanguage":"JavaScript","runtimePlatform":"Node.js 18 or newer; web browser","version":"2.0.0","keywords":"2D character animation, wildlife animals, agent skill, Claude Code skill, text to animation, SVG animation, lip sync, skeletal rig, .char script"}</script>
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="website"><meta property="og:title" content="CharAI: 2D character animation engine and AI agent skill"><meta property="og:description" content="Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. 42 characters, 206 scenes."><meta property="og:url" content="https://riponcm.github.io/CharAI/"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://riponcm.github.io/CharAI/#software","name":"CharAI","alternateName":"CharAI animation engine","description":"Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. 42 characters, 206 scenes.","url":"https://riponcm.github.io/CharAI/","codeRepository":"https://github.com/riponcm/CharAI","programmingLanguage":"JavaScript","runtimePlatform":["Web browser","Node.js"],"license":"https://www.apache.org/licenses/LICENSE-2.0","version":"2.0.0","image":"https://riponcm.github.io/CharAI/docs/img/social-preview.png","keywords":"2D character animation, animation engine, AI agent skill, Claude Code skill, text to animation, lip sync","author":{"@type":"Person","name":"riponcm","url":"https://github.com/riponcm"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://riponcm.github.io/CharAI/#site","name":"CharAI","url":"https://riponcm.github.io/CharAI/","about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is CharAI?","acceptedAnswer":{"@type":"Answer","text":"An open-source 2D character animation engine and agent skill. An AI agent or a person describes a character in a small data file and directs it with a short .char script; the engine supplies body, motion, physics, moods, lip sync, contact between characters and props."}},{"@type":"Question","name":"How do I animate a character with Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Put this repository in .claude/skills/charai/ and ask Claude Code for a character or a film. It reads SKILL.md, writes the files, runs the checker, looks at the picture and fixes what is wrong."}},{"@type":"Question","name":"Can I keep one character through a long video?","acceptedAnswer":{"@type":"Answer","text":"Yes, that is what it is for. Keep the character's file, write each scene as its own short script, and join the clips. The one-minute film Mia and Rex was made that way. SKILL.md has the steps."}},{"@type":"Question","name":"Why use it when new models can animate freehand?","acceptedAnswer":{"@type":"Answer","text":"Freehand animation by new models is improving fast, but each film is drawn from scratch, so you pay for the character again each time and it can come out different. CharAI does that part once. It was tested only with the Claude models named in the evidence page."}},{"@type":"Question","name":"Which models built it?","acceptedAnswer":{"@type":"Answer","text":"It was built with Claude Code. For v1, Claude Fable 5.2 was architect, Claude Opus 5.5 wrote the engine code, and Claude Sonnet wrote characters, actions, scenes and tools. For v2, Claude Opus 5.6 drew the new bodies and motion, and Claude Sonnet made most of the characters and scenes from the written guides."}},{"@type":"Question","name":"Does it need an artist or motion capture?","acceptedAnswer":{"@type":"Answer","text":"No. A person is a list of choices: age, size, face, hair, clothes, colours. Motion comes from the engine's actions, which are a few key poses each."}},{"@type":"Question","name":"What can't it do?","acceptedAnswer":{"@type":"Answer","text":"No back view, no walking toward the camera, no scenery, no 3D. Walking hand in hand and carrying a child are not built. Known faults: docs/KNOWN-ISSUES.md. Agents wrote all of the code; no person has reviewed it line by line."}},{"@type":"Question","name":"What licence is it under?","acceptedAnswer":{"@type":"Answer","text":"Apache License 2.0. The characters are included. It has no runtime dependencies."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"CharAI trailer","description":"Draw a character once, direct it with a script: 42 characters and 206 scenes in 38 seconds.","thumbnailUrl":"https://riponcm.github.io/CharAI/media/trailer.webp","contentUrl":"https://riponcm.github.io/CharAI/media/trailer.mp4","uploadDate":"2026-12-24","duration":"PT38S"}</script>
 <style>
-:root{color-scheme:light dark;--bg:#f7f4ee;--fg:#1f1b16;--mut:#5e554a;--card:#fdfbf7;--line:rgba(31,27,22,.12);--acc:#c2410c;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#12110f;--fg:#efe9de;--mut:#aaa398;--card:#1c1a18;--line:rgba(239,233,222,.12);--acc:#f08a4b;--on:#12110f}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1040px;margin:0 auto;padding:16px 16px 56px}a{color:var(--acc)}img,video{max-width:100%;height:auto;display:block;border-radius:12px}
-h1{font-size:1.15rem;font-weight:500;color:var(--mut);margin:1.2em 0 .2em}h2{font-size:1.7rem;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:2.4em 0 .5em}
-.lead{font-size:1.35rem;line-height:1.45;max-width:40em;margin:.2em 0 1em}p,li{max-width:46em}li:has(pre){max-width:none}
-.go{display:flex;flex-wrap:wrap;gap:10px;margin:1.2em 0 2em}.go a{padding:.6em 1.1em;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-weight:500}.go a.p{background:var(--acc);color:var(--on);border-color:var(--acc)}.go a:hover{border-color:var(--acc)}a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.clips img{width:100%}.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:24px}.feat img{width:100%}
-code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.9em}pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9em 1.1em;overflow-x:auto;line-height:1.5}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border-bottom:1px solid var(--line);padding:.6em .8em .6em 0;text-align:left;vertical-align:top}thead th{color:var(--mut);font-weight:500}tbody th{font-weight:500}
-details{border-bottom:1px solid var(--line);padding:.7em 0}summary{cursor:pointer;font-weight:500}details p{margin:.5em 0 .3em}footer{color:var(--mut);margin-top:3em}
-</style></head><body><main>
-<header><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/header-dark.webp"><img src="docs/img/header-light.webp" alt="CharAI: draw a character once, direct it with a script. A girl in a yellow raincoat runs in with her dog, turns to the camera and waves." width="1280" height="360"></picture>
-<h1>CharAI: 2D character animation engine and AI agent skill</h1></header>
-<p class="lead">Your AI agent describes a person or an animal in one small file. You direct it with a short text script. CharAI does the acting: walking, running, talking, hugging, carrying, moods, and hair and clothes that swing and settle. It is open source, runs in any browser, and works as a Claude Code skill.</p>
-<nav class="go"><a class="p" href="playground/">Try it in your browser</a><a href="https://github.com/riponcm/CharAI">Star it on GitHub</a><a href="gallery/scenes.html">All 206 scenes</a><a href="gallery/characters.html">42 characters</a><a href="#start">Get started</a></nav>
-<video controls muted playsinline preload="none" poster="media/trailer.webp" width="1920" height="1080" src="media/trailer.mp4"></video>
-<h2>One character, every scene</h2>
-<a href="gallery/scenes.html#mia"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/one-character-dark.webp"><img src="docs/img/one-character-light.webp" alt="Ten short clips of the same girl playing at once, each made by a script of about 240 bytes" width="1280" height="548" loading="lazy"></picture></a>
-<p>Most AI animation draws the character again for every clip, and you pay for it again each time. Here you make a character <strong>once</strong> and keep it:</p>
-<ul>
-<li><strong>The same face in every shot.</strong> The look lives in one file, so shot 40 matches shot 1.</li>
-<li><strong>Long videos stay cheap.</strong> A new scene is a few lines of script. The 206 ready scenes average 200 bytes each.</li>
-<li><strong>The physics is included.</strong> Feet stay planted, weight shifts, and hair, coats and capes follow. Nobody has to describe that to an agent.</li>
-<li><strong>Change one line, not the film.</strong> Edit the script and render again.</li>
-</ul>
-<a href="media/mia-and-rex.mp4"><img src="media/mia-and-rex.webp" width="1280" height="544" alt="The twelve scenes of the one-minute film Mia and Rex, playing at once" loading="lazy"></a>
-<p><strong><a href="media/mia-and-rex.mp4">Mia and Rex</a></strong> is a one-minute film: 12 scenes, six characters. Claude Sonnet made it with this skill for <strong>166,394 tokens</strong>, in one run. It drew nothing new: the characters came from the library, and its <a href="https://github.com/riponcm/CharAI/tree/main/films/mia-and-rex">scene scripts</a> are 4.1 KB of text.</p>
-<div class="feat">
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-any-body-from-numbers-dark.webp"><img src="docs/img/feature-any-body-from-numbers-light.webp" alt="Any body from numbers: six very different bodies jump for joy" width="420" height="260" loading="lazy"></picture>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;padding:64px 0 24px}
+.hero h1{font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.04;letter-spacing:-.032em}
+.hero .s-lead{margin-bottom:1.6em}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f5e4cf}
+.tabs{display:flex;overflow-x:auto;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs button{flex:1 0 auto;min-height:48px;padding:0 14px;border:0;background:none;color:var(--second);font:500 .97rem var(--sans);white-space:nowrap;cursor:pointer}
+.tabs button:hover{color:var(--ink)}.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
+.tabs button:focus-visible{outline-offset:-4px}
+.panels{display:grid}.panels>*{grid-area:1/1;min-width:0}.panels>[hidden]{display:block!important;visibility:hidden}
+.demo pre{margin:0;padding:16px 18px 18px;font-size:.88rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.demo .l{display:block;padding-left:6ch;text-indent:-6ch}
+.show .screen{position:relative;border-radius:18px;overflow:hidden;background:#2b2547}.show video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.hold{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:rgba(20,16,30,.72);color:#fff;font:500 .95rem var(--sans);cursor:pointer}
+.show .cap{display:grid;grid-template-columns:minmax(0,1.6fr) auto;gap:20px 48px;align-items:end;margin-top:24px}.show .cap p{color:var(--second);margin:0}
+.once dl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:28px 0 0}.once dt{font-weight:600;margin-bottom:4px}.once dd{margin:0;color:var(--second)}
+.film{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center}
+.film p{color:var(--second)}
+.row{margin-top:40px;border-bottom:2px solid var(--ink)}.row img{display:block;width:100%;height:auto;margin-bottom:-2px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}.feat img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:48px}
+.start ol{margin:0;padding-left:1.4em}.start li p{margin:0 0 10px}.start li::marker{font-weight:600}.start pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-right:84px}
+.share{text-align:center}.share .s-btns{justify-content:center}.share p{margin:0 auto 1.4em!important}
+@media (max-width:960px){.hero,.film,.start{grid-template-columns:minmax(0,1fr);gap:32px}.hero{padding-top:36px}.once dl{grid-template-columns:1fr;gap:16px}.film>a{order:2}}
+@media (max-width:960px){.show .cap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.row{overflow:hidden}.row img{width:200%;max-width:none}}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="./"><img src="site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="playground/">Playground</a><a href="gallery/characters.html">Characters</a><a href="gallery/scenes.html">Scenes</a><a href="watch/">Films</a><a href="guide/">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main">
+<div class="s-main">
+<section class="hero">
+<div class="say">
+<h1>Draw a character once. Direct it with a script.</h1>
+<p class="s-lead">CharAI is an open-source 2D character animation engine, and a skill for AI agents. Your agent describes a person or an animal in one small file. The engine makes them walk, talk, hug and carry things.</p>
+<div class="s-btns"><a class="s-btn main" href="playground/">Try it in your browser</a><a class="s-btn" href="guide/claude-code.html">Use it with Claude Code</a></div>
+</div>
+<div class="demo">
+<video muted loop playsinline preload="metadata" width="1280" height="720" poster="site/img/demo-mia-hello.webp" src="media/scenes/mia-hello.mp4" aria-label="Mia says hello"></video>
+<div class="tabs" role="tablist" aria-label="Scenes"><button type="button" role="tab" id="t-mia-hello" aria-controls="p-mia-hello" aria-selected="true" tabindex="0" data-src="media/scenes/mia-hello.mp4" data-poster="site/img/demo-mia-hello.webp" data-alt="Mia says hello">Say hello</button><button type="button" role="tab" id="t-zuri-walk-run" aria-controls="p-zuri-walk-run" aria-selected="false" tabindex="-1" data-src="media/scenes/zuri-walk-run.mp4" data-poster="site/img/demo-zuri-walk-run.webp" data-alt="Zuri walks, then runs">Walk, then run</button><button type="button" role="tab" id="t-pair-hug" aria-controls="p-pair-hug" aria-selected="false" tabindex="-1" data-src="media/scenes/pair-hug.mp4" data-poster="site/img/demo-pair-hug.webp" data-alt="Two friends hug">Hug</button><button type="button" role="tab" id="t-wild-dog-child" aria-controls="p-wild-dog-child" aria-selected="false" tabindex="-1" data-src="media/scenes/wild-dog-child.mp4" data-poster="site/img/demo-wild-dog-child.webp" data-alt="Dog and child: nice to meet you">Meet a dog</button><button type="button" role="tab" id="t-tiger-spring" aria-controls="p-tiger-spring" aria-selected="false" tabindex="-1" data-src="media/scenes/tiger-spring.mp4" data-poster="site/img/demo-tiger-spring.webp" data-alt="Tara the tiger: springs from a crouch into a run">Spring</button></div>
+<div class="panels"><div role="tabpanel" id="p-mia-hello" aria-labelledby="t-mia-hello"><pre><code><span class="l">actor Mia = skin mia at 640</span><span class="l"><span class="s-k">0</span>    <span class="s-n">Mia</span>: turn(to=front), mood(happy)</span><span class="l"><span class="s-k">0.8</span>  <span class="s-n">Mia</span>: hi()</span><span class="l"><span class="s-k">1.0</span>  <span class="s-n">Mia</span>: say(<span class="s-s">&quot;Hi! I am Mia!&quot;</span>, for=1.5, style=excited)</span><span class="l"><span class="s-k">2.9</span>  <span class="s-n">Mia</span>: jumpjoy()</span></code></pre></div>
+<div role="tabpanel" id="p-zuri-walk-run" aria-labelledby="t-zuri-walk-run" hidden><pre><code><span class="l">actor Zuri = skin zuri at 700</span><span class="l"><span class="s-k">0</span>    <span class="s-n">Zuri</span>: walk(to=1450), face(happy)</span><span class="l"><span class="s-k">+0</span>   <span class="s-n">Zuri</span>: run(to=3100)</span></code></pre></div>
+<div role="tabpanel" id="p-pair-hug" aria-labelledby="t-pair-hug" hidden><pre><code><span class="l">actor Vera = skin vera at 470</span><span class="l">actor Zuri = skin zuri at 760</span><span class="l"><span class="s-k">0</span>    <span class="s-n">Vera</span>: face(happy)</span><span class="l"><span class="s-k">0</span>    <span class="s-n">Zuri</span>: face(happy)</span><span class="l"><span class="s-k">0.2</span>  <span class="s-n">Vera</span>: hug(with=Zuri)</span></code></pre></div>
+<div role="tabpanel" id="p-wild-dog-child" aria-labelledby="t-wild-dog-child" hidden><pre><code><span class="l">puppet Rex = dog at 420 scale=0.8</span><span class="l">actor Mia = skin mia at 790 facing left</span><span class="l"><span class="s-k">0.0</span>  <span class="s-n">Mia</span>: face(happy), look(at=Rex)</span><span class="l"><span class="s-k">0.0</span>  <span class="s-n">Rex</span>: trot(to=636)</span><span class="l"><span class="s-k">+0</span>   <span class="s-n">Rex</span>: sit(wag=1)</span><span class="l"><span class="s-k">0.0</span>  <span class="s-n">Mia</span>: wave(hand=far)</span><span class="l"><span class="s-k">1.55</span> <span class="s-n">Mia</span>: crouch()</span></code></pre></div>
+<div role="tabpanel" id="p-tiger-spring" aria-labelledby="t-tiger-spring" hidden><pre><code><span class="l">puppet Tara = tiger at 900</span><span class="l"><span class="s-k">0</span>    <span class="s-n">Tara</span>: crouch(for=1.4)</span><span class="l"><span class="s-k">+0</span>   <span class="s-n">Tara</span>: chase(to=2743)</span></code></pre></div></div>
+</div>
+</section>
+
+<section class="s-sec show" aria-labelledby="h-show">
+<div class="screen"><video muted loop playsinline preload="none" width="1280" height="720" poster="site/img/film-the-firefly.jpg" src="media/the-firefly-720.mp4" aria-label="The Firefly: a firefly lands on a girl's nose while a cat sits on her head"></video><button type="button" class="hold" hidden>Pause</button></div>
+<div class="cap"><div><h2 id="h-show">The film that set the look</h2>
+<p>Claude Opus 5.6 drew The Firefly in code, with no image or video model. Its style became the look of every CharAI character, and the girl became Mia, who is in the library. The city and the lighting were drawn for this film only: CharAI animates the characters, and the scenery is yours.</p></div>
+<div class="s-btns"><a class="s-btn" href="watch/the-firefly.html">Watch in full HD</a><a class="s-btn" href="gallery/characters.html#mia">Meet Mia</a></div></div>
+</section>
+
+<section class="s-sec once" aria-labelledby="h-once">
+<div><h2 id="h-once">One character, every scene</h2>
+<p class="s-lead">Most AI animation draws the character again for every clip, and you pay for it again each time. Here you make a character once and keep it.</p></div>
+<a href="gallery/scenes.html#mia"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/one-character-dark.webp"><img class="s-media" src="docs/img/one-character-light.webp" alt="Ten short clips of the same girl playing at once, each made by its own short script" width="1280" height="548" loading="lazy"></picture></a>
+<dl><div><dt>The same face in every shot</dt><dd>The look lives in one file, so shot 40 matches shot 1.</dd></div>
+<div><dt>Long videos stay cheap</dt><dd>A new scene is a few lines of script. The 206 ready scenes average 200 bytes each.</dd></div>
+<div><dt>The physics is included</dt><dd>Feet stay planted, weight shifts, hair and coats follow. Nobody has to describe that.</dd></div></dl>
+</section>
+
+<section class="s-sec film" aria-labelledby="h-film">
+<a href="watch/mia-and-rex.html"><img class="s-media" src="media/mia-and-rex.webp" width="1280" height="544" alt="The twelve scenes of the short film Mia and Rex, playing at once" loading="lazy"></a>
+<div><h2 id="h-film">A one-minute film, no new drawing</h2>
+<p>Mia and Rex has 12 scenes and six characters. Claude Sonnet made it with this skill for 166,394 tokens, in one run. Every character came from the library.</p>
+<div class="s-btns"><a class="s-btn" href="watch/mia-and-rex.html">Watch Mia and Rex</a><a class="s-btn" href="watch/trailer.html">Watch the trailer</a><a class="s-btn" href="watch/">All films</a></div></div>
+</section>
+
+<section class="s-sec" aria-labelledby="h-cast">
+<h2 id="h-cast">42 characters, free to use</h2>
+<p class="s-lead">27 people and 15 animals. Use one by name, or give its file to your agent and ask for changes. There are 206 short scenes to copy too.</p>
+<div class="s-btns"><a class="s-btn" href="gallery/characters.html">Meet the characters</a><a class="s-btn" href="gallery/scenes.html">Browse the scenes</a></div>
+<div class="row"><img src="site/img/cast-animals.webp" width="2400" height="326" alt="An elephant, a monkey, a camel, a dog, a lion, a lamb, a zebra, a cat and a tiger in a row" loading="lazy"></div>
+</section>
+
+<section class="s-sec" aria-labelledby="h-does">
+<h2 id="h-does">What the engine does for you</h2>
+<div class="feat"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-any-body-from-numbers-dark.webp"><img src="docs/img/feature-any-body-from-numbers-light.webp" alt="Any body from numbers: six very different bodies jump for joy" width="420" height="260" loading="lazy"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-physics-that-settles-dark.webp"><img src="docs/img/feature-physics-that-settles-light.webp" alt="Physics that settles: hair and clothes swing and settle after a stop" width="420" height="260" loading="lazy"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-moods-change-the-walk-dark.webp"><img src="docs/img/feature-moods-change-the-walk-light.webp" alt="Moods change the walk: happy, sad and angry" width="420" height="260" loading="lazy"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-speech-and-lip-sync-dark.webp"><img src="docs/img/feature-speech-and-lip-sync-light.webp" alt="Speech and lip sync: a close-up of a baker talking" width="420" height="260" loading="lazy"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-characters-that-touch-dark.webp"><img src="docs/img/feature-characters-that-touch-light.webp" alt="Characters that touch: a hug" width="420" height="260" loading="lazy"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-one-line-of-script-dark.webp"><img src="docs/img/feature-one-line-of-script-light.webp" alt="One line of script: the line is typed while the character does it" width="420" height="260" loading="lazy"></picture>
-</div>
-<h2>Scenes to start from</h2>
-<div class="clips">
-<a href="media/scenes/mia-skip.mp4"><img src="media/scenes/mia-skip.webp" alt="Mia skips along" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/zuri-walk-run.mp4"><img src="media/scenes/zuri-walk-run.webp" alt="Zuri walks, then runs" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/pair-hug.mp4"><img src="media/scenes/pair-hug.webp" alt="Two friends hug" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/tiger-spring.mp4"><img src="media/scenes/tiger-spring.webp" alt="Tara the tiger: springs from a crouch into a run" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/bram-laugh.mp4"><img src="media/scenes/bram-laugh.webp" alt="Bram laughs" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/carry-kai.mp4"><img src="media/scenes/carry-kai.webp" alt="Kai carries a heavy box" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/eagle-flight.mp4"><img src="media/scenes/eagle-flight.webp" alt="Aru the eagle: takes off, flies and lands" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/rosa-sing.mp4"><img src="media/scenes/rosa-sing.webp" alt="Rosa sings" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/wild-lion-elephant.mp4"><img src="media/scenes/wild-lion-elephant.webp" alt="Lion and elephant: a standoff" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/pia-goal.mp4"><img src="media/scenes/pia-goal.webp" alt="Pia celebrates" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/gran-dance.mp4"><img src="media/scenes/gran-dance.webp" alt="Gran dances a little" width="256" height="144" loading="lazy"></a>
-<a href="media/scenes/wild-dog-child.mp4"><img src="media/scenes/wild-dog-child.webp" alt="Dog and child: nice to meet you" width="256" height="144" loading="lazy"></a>
-</div>
-<p><a href="gallery/scenes.html">See all 206</a>, with copy buttons for the script and for a ready prompt for your agent. The first characters and clips are in the <a href="gallery/classic.html">classic gallery</a>.</p>
-<h2 id="start">Get started in three steps</h2>
-<p>Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpeg for MP4. Only Claude models have been tried.</p>
-<ol><li>In your project folder, run:<pre><code>git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-one-line-of-script-dark.webp"><img src="docs/img/feature-one-line-of-script-light.webp" alt="One line of script: the line is typed while the character does it" width="420" height="260" loading="lazy"></picture></div>
+</section>
+
+<section class="s-sec start" id="start" aria-labelledby="h-start">
+<div><h2 id="h-start">Start in three steps</h2>
+<p>You need Node 22.12 or newer. For pictures and video, also Chrome or Edge, and ffmpeg.</p>
+<div class="s-btns"><a class="s-btn" href="guide/claude-code.html">The full guide</a></div></div>
+<ol><li><p>In your project folder, run:</p><div class="s-code"><pre tabindex="0"><code>git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
 cd .claude/skills/charai
-git sparse-checkout set src skins extras actions tools examples scenes films dist docs/cases
-npm install</code></pre></li><li>Start Claude Code in that project.</li><li>Ask: "Use CharAI to make a character, a tall grandmother with a silver bun and a green cardigan, and show her walking in and waving."</li></ol>
-<p>Without an agent, on your own page or in a video editor: <a href="https://github.com/riponcm/CharAI/blob/main/docs/GETTING-STARTED.md">Getting started</a>. The skill itself: <a href="https://github.com/riponcm/CharAI/blob/main/SKILL.md">SKILL.md</a>.</p>
-<h2>What it saves</h2>
-<p>"Without" means an agent hand-codes each film; the measured baseline is the Lemo-Opuscar style-library workflow. These tests were made with v1; each was run once.</p>
-<div class="tw"><table><thead><tr><th></th><th>Without CharAI</th><th>With CharAI</th></tr></thead><tbody>
+git sparse-checkout set src src-human src-extra skins extras actions tools examples scenes films dist docs/cases
+npm install</code></pre><button type="button" class="s-copy">Copy</button></div></li>
+<li><p>Start Claude Code in that project.</p></li>
+<li><p>Ask for what you want:</p><div class="s-code"><pre tabindex="0"><code>Use CharAI to make a character, a tall grandmother with a silver bun and a green cardigan, and show her walking in and waving.</code></pre><button type="button" class="s-copy">Copy</button></div></li></ol>
+</section>
+
+<section class="s-sec" aria-labelledby="h-saves">
+<h2 id="h-saves">What it saves, and when it does not</h2>
+<p>"Without" means an agent hand-codes each film. These tests were made with version 1, and each was run once.</p>
+<div class="s-table"><table><thead><tr><th scope="col"></th><th scope="col">Without CharAI</th><th scope="col">With CharAI</th></tr></thead><tbody>
 <tr><th scope="row">A character</th><td>re-coded inside every film</td><td>one file, reused unchanged</td></tr>
 <tr><th scope="row">Two 30-second episodes, Claude Sonnet</th><td>667,202 tokens, 74 minutes</td><td><strong>425,057 tokens, 25 minutes</strong></td></tr>
 <tr><th scope="row">Two 30-second episodes, Claude Opus</th><td>532,368 tokens, 39 minutes</td><td><strong>477,333 tokens, 33 minutes</strong></td></tr>
@@ -79,18 +129,35 @@ npm install</code></pre></li><li>Start Claude Code in that project.</li><li>Ask:
 <tr><th scope="row">A scenery-rich one-off film (silhouette, Opus)</th><td><strong>318,987 tokens, better-looking</strong></td><td>391,611 tokens: CharAI lost</td></tr>
 <tr><th scope="row">Views and 3D</th><td>anything the agent can code</td><td>side, three-quarter and front; no back view, no 3D</td></tr>
 </tbody></table></div>
-<p>So use it when characters come back: series, explainers, stories, games. For a single film that is mostly scenery, it is not the cheaper way. The baseline's setup and the engine's own build cost are not counted. More: <a href="https://github.com/riponcm/CharAI/blob/main/docs/COMPARISON.md"><code>docs/COMPARISON.md</code></a> and <a href="https://github.com/riponcm/CharAI/blob/main/docs/EVIDENCE.md"><code>docs/EVIDENCE.md</code></a>.</p>
-<h2>Questions</h2>
+<p style="margin-top:1.2em">Use it when characters come back: series, explainers, stories, games. For one film that is mostly scenery, it is not the cheaper way. <a href="guide/evidence.html">See how it was measured</a>.</p>
+</section>
+
+<section class="s-sec s-faq" aria-labelledby="h-faq">
+<h2 id="h-faq">Questions</h2>
 <details><summary>What is CharAI?</summary><p>An open-source 2D character animation engine and agent skill. An AI agent or a person describes a character in a small data file and directs it with a short <code>.char</code> script; the engine supplies body, motion, physics, moods, lip sync, contact between characters and props.</p></details>
 <details><summary>How do I animate a character with Claude Code?</summary><p>Put this repository in <code>.claude/skills/charai/</code> and ask Claude Code for a character or a film. It reads <code>SKILL.md</code>, writes the files, runs the checker, looks at the picture and fixes what is wrong.</p></details>
 <details><summary>Can I keep one character through a long video?</summary><p>Yes, that is what it is for. Keep the character's file, write each scene as its own short script, and join the clips. The one-minute film Mia and Rex was made that way. <code>SKILL.md</code> has the steps.</p></details>
 <details><summary>Why use it when new models can animate freehand?</summary><p>Freehand animation by new models is improving fast, but each film is drawn from scratch, so you pay for the character again each time and it can come out different. CharAI does that part once. It was tested only with the Claude models named in the evidence page.</p></details>
 <details><summary>Which models built it?</summary><p>It was built with Claude Code. For v1, Claude Fable 5.2 was architect, Claude Opus 5.5 wrote the engine code, and Claude Sonnet wrote characters, actions, scenes and tools. For v2, Claude Opus 5.6 drew the new bodies and motion, and Claude Sonnet made most of the characters and scenes from the written guides.</p></details>
 <details><summary>Does it need an artist or motion capture?</summary><p>No. A person is a list of choices: age, size, face, hair, clothes, colours. Motion comes from the engine's actions, which are a few key poses each.</p></details>
-<details><summary>What can't it do?</summary><p>No back view, no walking toward the camera, no scenery, no 3D. Walking hand in hand and carrying a child are not built. Known faults: <a href="https://github.com/riponcm/CharAI/blob/main/docs/KNOWN-ISSUES.md"><code>docs/KNOWN-ISSUES.md</code></a>. Agents wrote all of the code; no person has reviewed it line by line.</p></details>
+<details><summary>What can't it do?</summary><p>No back view, no walking toward the camera, no scenery, no 3D. Walking hand in hand and carrying a child are not built. Known faults: <a href="guide/known-issues.html"><code>docs/KNOWN-ISSUES.md</code></a>. Agents wrote all of the code; no person has reviewed it line by line.</p></details>
 <details><summary>What licence is it under?</summary><p>Apache License 2.0. The characters are included. It has no runtime dependencies.</p></details>
-<h2>Star it, share it</h2>
-<a href="https://github.com/riponcm/CharAI"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/star-dark.webp"><img src="docs/img/star-light.webp" alt="Star it. Share it. Seven characters jump for joy as a star fills in." width="1280" height="300" loading="lazy"></picture></a>
-<p><a href="https://x.com/intent/post?text=CharAI%3A%20draw%20a%20character%20once%2C%20then%20direct%20it%20with%20a%20script.%20Open-source%202D%20animation%20engine%20for%20AI%20agents.&amp;url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI">Post on X</a> · <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI&amp;title=CharAI%3A%20draw%20a%20character%20once%2C%20then%20direct%20it%20with%20a%20script.%20Open-source%202D%20animation%20engine%20for%20AI%20agents.">Reddit</a> · <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI">LinkedIn</a> · <a href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI&amp;t=CharAI%3A%202D%20character%20animation%20engine%20for%20AI%20agents">Hacker News</a> · <a href="https://github.com/riponcm/CharAI/discussions">Show your film in Discussions</a></p>
-<footer>Apache License 2.0. <a href="https://github.com/riponcm/CharAI">Source on GitHub</a> · <a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/riponcm/CharAI/blob/main/docs/KNOWN-ISSUES.md">Known issues</a></footer>
-</main></body></html>
+</section>
+
+<section class="s-sec share" aria-labelledby="h-share">
+<h2 id="h-share">Help it grow</h2>
+<p>A star helps other people find CharAI. If you make something with it, <a href="https://github.com/riponcm/CharAI/discussions">show it in the discussions</a>.</p>
+<div class="s-btns"><a class="s-btn main" href="https://github.com/riponcm/CharAI">Star it on GitHub</a><a class="s-btn" href="https://x.com/intent/post?text=CharAI%3A%20draw%20a%20character%20once%2C%20then%20direct%20it%20with%20a%20script.%20Open-source%202D%20animation%20engine%20for%20AI%20agents.&amp;url=https%3A%2F%2Friponcm.github.io%2FCharAI%2F">Share on X</a><a class="s-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Friponcm.github.io%2FCharAI%2F&amp;title=CharAI%3A%20draw%20a%20character%20once%2C%20then%20direct%20it%20with%20a%20script">Share on Reddit</a><a class="s-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Friponcm.github.io%2FCharAI%2F">Share on LinkedIn</a><a class="s-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI&amp;t=CharAI%3A%202D%20character%20animation%20engine%20for%20AI%20agents">Share on Hacker News</a></div>
+</section>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="./"><img src="site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="playground/">Playground</a></li><li><a href="gallery/characters.html">Characters</a></li><li><a href="gallery/scenes.html">Scenes</a></li><li><a href="watch/">Films</a></li><li><a href="gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="guide/">Guide</a></li><li><a href="guide/claude-code.html">Use it with Claude Code</a></li><li><a href="guide/getting-started.html">Get started</a></li><li><a href="guide/make-a-person.html">Make a person</a></li><li><a href="guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

@@ -14,10 +14,20 @@ const FILES = evalBlock('/* playground:data:begin', '/* playground:data:end */',
 const STARTERS = evalBlock('/* playground:starters:begin */', '/* playground:starters:end */', 'STARTERS');
 
 test('the page exists and asks for nothing from another host', () => {
-  const attrs = [...html.matchAll(/\b(?:src|href|action|poster|srcset|data|formaction)\s*=\s*["']?([^"'\s>]+)/gi)].map(m => m[1]);
+  // Two kinds of absolute address load nothing and are allowed: the canonical address of this page, and links a visitor
+  // follows to the project on GitHub. Every other attribute must be relative.
+  const loads = html.replace('<link rel="canonical" href="https://riponcm.github.io/CharAI/playground/">', '')
+    .replace(/(<a\b[^>]*?)\shref="https:\/\/github\.com\/riponcm\/CharAI(?:\/[^"]*)?"/g, '$1');
+  // the only <link>s are the site's own icon and style sheet, and the only script files are its own
+  const linked = [...loads.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]);
+  for (const l of linked) assert.match(l, /^<link rel="(?:icon|stylesheet)" href="\.\.\/site\/[^":]+"[^>]*>$/);
+  for (const m of loads.matchAll(/<script\b[^>]*\ssrc="([^"]*)"/g)) assert.match(m[1], /^\.\.\/site\//);
+  // the shared script and style sheet ask for nothing either
+  for (const shared of ['site/site.js', 'site/site.css']) assert.ok(!/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource|@import|@font-face|url\(\s*["']?(?:https?:)?\/\//.test(fs.readFileSync(path.join(ROOT, shared), 'utf8')), shared);
+  const attrs = [...loads.matchAll(/\b(?:src|href|action|poster|srcset|data|formaction)\s*=\s*["']?([^"'\s>]+)/gi)].map(m => m[1]);
   assert.ok(attrs.length > 5);
   for (const a of attrs) assert.ok(!/^(?:[a-z]+:)?\/\//i.test(a) && !/^(?:https?|ftp|wss?):/i.test(a), 'absolute URL in an attribute: ' + a);
-  for (const bad of [/@import/, /url\(\s*["']?(?:https?:)?\/\//i, /@font-face/, /<link\b(?![^>]*rel="icon" href="data:,")/i, /\bfetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /sendBeacon/, /EventSource/, /\bimport\s*\(/, /<iframe/i, /<img[^>]+src=["']https?:/i])
+  for (const bad of [/@import/, /url\(\s*["']?(?:https?:)?\/\//i, /@font-face/, /\bfetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /sendBeacon/, /EventSource/, /\bimport\s*\(/, /<iframe/i, /<img[^>]+src=["']https?:/i])
     assert.ok(!bad.test(html), 'forbidden: ' + bad);
   // every dynamic script load is a relative path up to the repository root
   for (const m of html.matchAll(/loadScript\(\s*'([^']+)'/g)) assert.ok(/^\.\.\//.test(m[1]), m[1]);
@@ -35,7 +45,9 @@ test('every file the page loads exists, from the folder the page sits in', () =>
   assert.ok(FILES[3].includes('loaf') && FILES[3].includes('ball'), 'the give and throw buttons need the loaf and ball props');
   CHARS.forEach(c => need.push('../docs/img/characters/' + c.id + '.png'));
   for (const a of html.matchAll(/\bhref="(\.\.\/[^"#]+)/g)) need.push(a[1]);
-  for (const f of need) assert.ok(fs.existsSync(path.join(ROOT, 'playground', f)), 'missing ' + f);
+  // the project's own files linked on GitHub are files that are here
+  for (const a of html.matchAll(/\bhref="https:\/\/github\.com\/riponcm\/CharAI\/blob\/main\/([^"#?]+)/g)) need.push('../' + a[1]);
+  for (const f of need) assert.ok(fs.existsSync(path.join(ROOT, 'playground', f.split('?')[0])), 'missing ' + f);
   assert.ok(fs.existsSync(path.join(ROOT, 'dist', 'char.js')));
 });
 

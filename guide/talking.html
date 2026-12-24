@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lip sync for 2D characters | CharAI guide</title>
+<meta name="description" content="Make a 2D character talk with one script line: moods on the face, gesture styles, listeners, timing from text or audio tracks, and nine mouth shapes.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/talking.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="Lip sync for 2D characters | CharAI guide"><meta property="og:description" content="Make a 2D character talk with one script line: moods on the face, gesture styles, listeners, timing from text or audio tracks, and nine mouth shapes."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/talking.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Talking and lip sync","description":"Make a 2D character talk with one script line: moods on the face, gesture styles, listeners, timing from text or audio tracks, and nine mouth shapes.","url":"https://riponcm.github.io/CharAI/guide/talking.html","inLanguage":"en","isPartOf":{"@id":"https://riponcm.github.io/CharAI/#site"},"about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"},{"@type":"ListItem","position":3,"name":"Talking and lip sync","item":"https://riponcm.github.io/CharAI/guide/talking.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">Talking and lip sync</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html" aria-current="page">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html" aria-current="page">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>Talking and lip sync</h1>
+<p class="s-lead">A character speaks from one script line, say(&quot;text&quot;), with mouth shapes worked out from the text or from timings you give. CharAI draws pictures only, and sound is added when you render.</p>
+<p>Any actor can show feeling and speak a line from one script line. CharAI draws pictures
+only; sound is added at render time (section 5).</p>
+<h2 id="1-script-calls">1. Script calls</h2>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Call</th><th scope="col">Channel</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>face(mood, strength=1)</code></td><td>face</td><td>brows, lids, smile and the face swaps of a mood, blended over 0.35 s. Moods: neutral, happy, excited, sad, angry, scared, surprised, determined, tired, proud, shy. strength 0..2</td></tr>
+<tr><td><code>mood(name, strength=1)</code></td><td>mood</td><td>the body's mood (<a href="actions.html"><code>docs/ACTIONS.md</code></a>); it also sets the face, unless a later <code>face</code> line changes it</td></tr>
+<tr><td><code>say(&quot;text&quot;, for=0, track=&quot;&quot;, words=&quot;&quot;, beats=0, style=&quot;&quot;)</code></td><td>say</td><td>speak a line. <code>for</code> = seconds (0 = estimated, about 4.5 syllables a second plus pauses). <code>beats=1</code> adds beat gestures of the near hand; <code>style=calm|excited|whisper|firm</code> makes the body talk in that manner (section 1b)</td></tr>
+</tbody></table></div>
+<p>Speech runs beside everything else: an actor can walk, wave or sit while talking. A new <code>say</code>
+cuts the previous one. Automatic life is always on: blinks (also on every face change), small
+eye darts, a nod on each stressed syllable, a brow lift on emphasis (the last strong word before
+<code>!</code>, or a word in CAPITALS).</p>
+<div class="s-code"><pre tabindex="0"><code><span class="s-k">0</span>    <span class="s-n">cam</span>: frame(on=Mia, top=head, bottom=chest, x=0.4, over=0)
+<span class="s-k">0.2</span>  <span class="s-n">Mia</span>: face(happy)
+<span class="s-k">0.4</span>  <span class="s-n">Mia</span>: say(<span class="s-s">&quot;Good morning, little one!&quot;</span>, for=1.8)
+<span class="s-k">+0.3</span> <span class="s-n">Mia</span>: face(sad, strength=0.7)
+<span class="s-k">+0</span>   <span class="s-n">Mia</span>: say(<span class="s-s">&quot;I lost my hat.&quot;</span>)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<h2 id="1b-co-speech-the-body-talks-too">1b. Co-speech: the body talks too</h2>
+<p>Every <code>say</code> drives the body from the line itself: phrases are split at pauses of 0.18 s or more
+(commas, full stops); an in-breath comes 0.4 s before each phrase (chest swells, shoulders and chin
+lift; bigger before the first); the weight settles to the other side at each phrase; the eyes leave
+the listener while a phrase forms and come back for its stressed words; head nods and brow lifts
+mark stressed syllables. <code>style=</code> sets the manner (<code>style</code> wins over <code>beats</code>):</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">style</th><th scope="col">hands</th><th scope="col">face and body</th></tr></thead><tbody>
+<tr><td>(none)</td><td>none (<code>beats=1</code>: near hand, small)</td><td>breath, gaze, weight shift, nods</td></tr>
+<tr><td><code>calm</code></td><td>near hand low at the belly, cupped palm up; small down-strokes on stressed syllables at least 0.55 s apart</td><td>gaze leaves and returns, soft brows</td></tr>
+<tr><td><code>excited</code></td><td>both hands up at the chest, open; big strokes at least 0.34 s apart; rises on each stroke</td><td>brows high on stress, lids wide, mouth opens wider, deep breath, leans back</td></tr>
+<tr><td><code>whisper</code></td><td>near hand beside the mouth, flat, on the listener's side</td><td>leans in, neck forward, mouth half open, eyes dart</td></tr>
+<tr><td><code>firm</code></td><td>near hand flat, chopping strokes at least 0.42 s apart</td><td>brows knit and lids narrow on stress, slight lean in, sharp nods</td></tr>
+</tbody></table></div>
+<p>A beat is a small lift 0.17 s before the stressed syllable, the down-stroke landing on it and a
+little rebound. Beats go to stressed syllables chosen at least <code>gap</code> apart: emphasised words (before
+<code>!</code>, in CAPITALS) and the first stress of each phrase first. Hands rise into gesture space 0.3 s
+before the line, sink half way in long pauses, and drop 0.6 s after it. A running arms gesture
+(<code>wave</code>, <code>dismiss</code>...), a held prop or a hand on a landmark keeps that hand out of the beats. A sad
+or tired mood shrinks the gestures, a happy or angry one grows them; low <code>energy</code> shrinks them too.
+The listener is whoever the speaker <code>look(at=...)</code>s. The numbers per style are the <code>TALK</code> table in
+<code>src/perform.js</code>; <code>CharSpeech.phrases(cues)</code> and <code>CharSpeech.beatTimes(cues, gap)</code> give the timing.</p>
+<h2 id="1c-listeners">1c. Listeners</h2>
+<p>New-look people who have nothing scripted, face a speaker and stand within about 4 m listen by themselves: they
+look over, nod now and then on a stressed word or a phrase end, answer each phrase with a small smile or surprise, tilt the head, blink and once shift their weight over
+planted feet. Any line of their own (walk, gesture, <code>say</code>, <code>nod</code>) takes over smoothly, and after a <code>look(at=...)</code> their eyes
+and head stay where you sent them. The same film gives the same picture every time. Switch it off for one actor with
+<code>actor Mia = skin mia at 700 listen=off</code>, or for the whole film with <code>stage ... listen=off</code>.</p>
+<h2 id="2-timing-sources-best-first">2. Timing sources, best first</h2>
+<ol>
+<li><strong>A track</strong>: <code>say(&quot;text&quot;, track=&quot;lines/hello.json&quot;)</code>, a file in the film folder. Either
+Rhubarb Lip Sync JSON (<code>{&quot;mouthCues&quot;:[{&quot;start&quot;:0,&quot;end&quot;:0.1,&quot;value&quot;:&quot;X&quot;}, ...]}</code>; values A-H
+and X) or a plain list <code>[{&quot;t&quot;: 0.0, &quot;v&quot;: &quot;rest&quot;}, {&quot;t&quot;: 0.12, &quot;v&quot;: &quot;mbp&quot;}, ...]</code> with the
+nine names below. Give <code>for</code> the length of the clip.</li>
+<li><strong>Word timings</strong>: <code>words=&quot;0:Good 0.32:morning 0.9:little 1.15:one&quot;</code>, start time and word,
+separated by spaces. Each word's mouth shapes are spelled out inside its slot.</li>
+<li><strong>Text only</strong>: the engine spells out the mouth shapes (English rules: m, b, p close the
+lips; f, v show the teeth on the lip; o, oo, w round the lips; ee, i, s, t show the teeth;
+l lifts the tongue; vowels open; the stressed syllable of each word opens wider and longer;
+commas and full stops rest the mouth). Text in other scripts (no Latin letters) gets a
+language-neutral open-close rhythm, one opening per character. The mouth rests at the end.</li>
+</ol>
+<p><strong>Getting timings from voice tools</strong> (nothing is downloaded by the engine): Rhubarb Lip Sync
+(<code>rhubarb -f json -o hello.json hello.wav</code>) gives a track directly; forced aligners (Montreal
+Forced Aligner, Gentle, aeneas) and most text-to-speech services that return word or phoneme
+times give word timings: write them as <code>words=&quot;t:word ...&quot;</code>. Without audio, text only is fine.</p>
+<h2 id="3-mouth-shapes-visemes">3. Mouth shapes (visemes)</h2>
+<p>Nine shapes, by name: <code>rest</code> (closed, relaxed), <code>mbp</code> (lips pressed), <code>ah</code> (wide open), <code>ee</code>
+(wide, teeth), <code>oh</code> (round, open), <code>oo</code> (small, pursed), <code>fv</code> (upper teeth on the lower lip),
+<code>l</code> (open, tongue up), <code>wq</code> (rounded, small). A mouth blends into the next over 70 ms, and a
+closed <code>mbp</code> is always reached.</p>
+<h2 id="4-what-a-skin-needs">4. What a skin needs</h2>
+<p>A new-look person needs nothing: the mouth, brows and lids come with the engine. The notes below are for classic skins.</p>
+<ul>
+<li><strong>The mannequin's head</strong> (a skin with <code>build</code> and no <code>swaps.mouth</code>) draws all nine shapes from
+numbers, and draws brows, lids and a smile-to-frown blend from the face parameters. Nothing
+to add.</li>
+<li><strong>A drawn head</strong> gives <code>swaps.mouth</code> (see <code>docs/RIG.md</code>, &quot;Face swaps&quot;). Any of the nine names
+it lacks falls back to the nearest shape it has, scaled: <code>ah</code> -&gt; <code>open</code>; <code>ee</code> -&gt; <code>grit</code>, else
+<code>open</code> squashed; <code>oh</code> -&gt; <code>o</code>, else <code>open</code> narrowed; <code>oo</code> and <code>wq</code> -&gt; each other, <code>o</code> or a
+small <code>open</code>; <code>fv</code> -&gt; <code>grit</code> squashed, else closed; <code>l</code> -&gt; <code>open</code> squashed; <code>rest</code> and <code>mbp</code>
+-&gt; <code>neutral</code> or <code>closed</code>. So a skin with just <code>open</code> and <code>closed</code> talks acceptably, and one
+with the seven mood mouths (neutral, smile, open, o, worried, grit, sad) talks well.</li>
+<li><strong>A beard or a mask</strong>: any <code>parts.head</code> or <code>parts.hair</code> piece whose point box has bottom below
+0.12, top below 0.62, height at least 0.12 and centre below 0.32 drops with the jaw while
+speaking, so a bearded face talks through its beard even with its mouth hidden.</li>
+<li><strong>Brows and eyes of a drawn head</strong>: the face picks <code>brow</code> and <code>eye</code> swaps by mood (up, down,
+worried; wide, narrow, sad, happy, closed) and lifts the brows on emphasis.</li>
+</ul>
+<h2 id="5-check-and-render">5. Check and render</h2>
+<div class="s-code"><pre tabindex="0"><code>node tools/say.cjs shapes.png --skin=classic-baker --shapes       # the nine mouths of a classic skin
+node tools/say.cjs line.png --skin=mia --text=&quot;Good morning!&quot; --for=1.5 --mood=happy,sad
+node tools/say.cjs line.png --skin=mia --film=myfilm --track=lines/hello.json --text=&quot;Hello&quot;
+node tools/render.cjs films/&lt;film&gt; out.mp4 --fps=30 --audio=films/&lt;film&gt;/lines/all.wav</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p><code>--audio</code> muxes a sound file under the picture (ffmpeg); its time 0 is the film's time 0, so
+place each line's <code>say</code> at the time the line starts in the sound file.</p>
+<h2 id="6-rules-of-thumb">6. Rules of thumb</h2>
+<ul>
+<li>Frame talking close-ups with <code>cam: frame(on=X, top=head, bottom=chest)</code>; the camera follows
+the head, so a stoop or a nod stays in frame.</li>
+<li>Give <code>for</code> from the real line when there is audio; without audio, leave it out.</li>
+<li>Put <code>face(...)</code> just before <code>say</code>, and change it between lines, not inside one.</li>
+<li>Keep lines under about 4 seconds; split long speeches into several <code>say</code> lines with <code>+0.2</code>.</li>
+</ul>
+<nav class="g-next" aria-label="Previous and next">
+<a href="actions.html"><span>Previous</span>Actions and moods</a>
+<a class="n" href="two-characters.html"><span>Next</span>Two characters</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/SPEECH.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#1-script-calls">1. Script calls</a></li>
+<li><a href="#1b-co-speech-the-body-talks-too">1b. Co-speech: the body talks too</a></li>
+<li><a href="#1c-listeners">1c. Listeners</a></li>
+<li><a href="#2-timing-sources-best-first">2. Timing sources, best first</a></li>
+<li><a href="#3-mouth-shapes-visemes">3. Mouth shapes (visemes)</a></li>
+<li><a href="#4-what-a-skin-needs">4. What a skin needs</a></li>
+<li><a href="#5-check-and-render">5. Check and render</a></li>
+<li><a href="#6-rules-of-thumb">6. Rules of thumb</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

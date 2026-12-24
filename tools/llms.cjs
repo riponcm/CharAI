@@ -58,13 +58,20 @@ if (ex.length) sections.push(['Examples', ex]);
 const caseNotes = exists('docs/cases') ? fs.readdirSync(path.join(root, 'docs/cases')).filter(f => f.endsWith('.md') && f !== 'README.md').sort() : [];
 const caseTitle = f => read('docs/cases/' + f).split('\n')[0].replace(/^#\s*Case( \(bonus\))?:\s*/, '');
 if (caseNotes.length) sections.push(['Motion cases', caseNotes.map(f => ['docs/cases/' + f, 'Motion case: ' + caseTitle(f) + '. Recipe, the complete .char script and how to adapt it.'])]);
-sections.push(['Optional', [['playground/index.html', 'Live playground: pick a character, click actions, edit the script in the browser.'], ['gallery/index.html', 'All preview clips on one page.'], ['gallery/scenes.html', 'The 206 ready scenes with their scripts.'], ['gallery/classic.html', 'The classic (v1) clips.'], ['gallery/cases.html', 'The motion library page: every case with a copy-script button.'], ['gallery/characters.html', 'The character library page: every character with a use-line button and a ready prompt to customise it.']]]);
+// web pages: the title and description each page gives itself
+const WEB = 'https://riponcm.github.io/CharAI/', un = t => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const web = f => { const h = read(f), t = un(h.match(/<title>([^<]*)/)[1]).replace(/ \| CharAI( guide)?$/, ''), d = un(h.match(/name="description" content="([^"]*)/)[1]); return [f, d, t, WEB + f.replace(/(^|\/)index\.html$/, '$1')]; };
+const pagesIn = d => exists(d) ? fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')).sort((x, y) => (y === 'index.html') - (x === 'index.html') || x.localeCompare(y)).map(f => web(d + '/' + f)) : [];
+sections.push(['Website', ['index.html', 'playground/index.html', 'gallery/characters.html', 'gallery/scenes.html'].map(web)]);
+sections.push(['Website: guide', pagesIn('guide')]);
+sections.push(['Website: films', pagesIn('watch')]);
+sections.push(['Optional', ['gallery/index.html', 'gallery/classic.html', 'gallery/classic-characters.html', 'gallery/cases.html'].map(web)]);
 
 let idx = '# CharAI\n\n> ' + summary + '\n\n';
 const full = [];
 for (const [title, items] of sections) {
   idx += '## ' + title + '\n\n';
-  for (const [p, d] of items) if (exists(p)) idx += '- [' + p + '](' + B + p + '): ' + d + '\n';
+  for (const [p, d, name, link] of items) if (exists(p)) idx += '- [' + (name || p) + '](' + (link || B + p) + '): ' + d + '\n';
   idx += '\n';
 }
 fs.writeFileSync(path.join(root, 'llms.txt'), idx.trim() + '\n');

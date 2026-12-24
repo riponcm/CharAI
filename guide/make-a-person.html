@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a 2D cartoon character | CharAI guide</title>
+<meta name="description" content="Design a 2D cartoon person in one small file: body sizes, face, hair, hats, clothes, shoes and colours, then check the file and look at the picture.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/make-a-person.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="Make a 2D cartoon character | CharAI guide"><meta property="og:description" content="Design a 2D cartoon person in one small file: body sizes, face, hair, hats, clothes, shoes and colours, then check the file and look at the picture."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/make-a-person.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Make a new person","description":"Design a 2D cartoon person in one small file: body sizes, face, hair, hats, clothes, shoes and colours, then check the file and look at the picture.","url":"https://riponcm.github.io/CharAI/guide/make-a-person.html","inLanguage":"en","isPartOf":{"@id":"https://riponcm.github.io/CharAI/#site"},"about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"},{"@type":"ListItem","position":3,"name":"Make a person","item":"https://riponcm.github.io/CharAI/guide/make-a-person.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">Make a person</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html" aria-current="page">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html" aria-current="page">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>Make a new person</h1>
+<p class="s-lead">A person in CharAI is one small data file that names sizes, colours, face, hair and clothes. This page shows every field and how to check the result; the engine draws and moves the body.</p>
+<p>One small data file is one person. You choose sizes, colours, face, hair and clothes by name; the engine draws the
+body, the hands and the feet, and moves them. The same file works in every film. The line <code>look: 'v2'</code> in the file
+is what selects the new look; the classic format (hand-drawn SVG paths) is in <a href="https://github.com/riponcm/CharAI/blob/main/docs/CHARACTER.md">CHARACTER.md</a>.</p>
+<div class="s-code"><pre tabindex="0"><code>node tools/skincheck.cjs skins/ada.js                                   # errors tell you what to write
+node tools/look.cjs ada.png ada stand:0,walk:1.45,run:1.6 --px=400       # a picture: look at it, then fix</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>In the picture command, <code>walk:1.45</code> means &quot;walking, seen at second 1.45&quot;, and <code>--px</code> is the size in pixels per metre.</p>
+<p>Copy the code below into a new file <code>skins/ada.js</code>, change <code>name</code> to match the file name, and edit the values. Leave out anything you do not need.</p>
+<div class="s-code"><pre tabindex="0"><code>(function (root, factory) {
+  const skin = factory();
+  if (typeof module === 'object' &amp;&amp; module.exports) module.exports = skin;
+  else { root.CharSkins = root.CharSkins || {}; root.CharSkins[skin.name] = skin; }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  return {
+    name: 'ada', look: 'v2',
+    body: { height: 1.68, weight: 0.2 },
+    motion: { weight: 0.3, energy: 0.5, age: 'adult' },
+    skin: '#d99a72',
+    face: { eyes: { color: 'green' } },
+    hair: { style: 'ponytail', color: '#5a2f1c' },
+    wear: { top: { color: '#d8433f', sleeves: 1.8 }, legs: { color: '#46558a' } },
+    shoes: { style: 'sneaker', color: '#f2b63c' },
+  };
+});</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>To vary someone who exists, write only the differences: <code>{ name: 'ada2', extends: 'ada', hair: { color: '#222038' } }</code>.</p>
+<h2 id="body-real-sizes">body: real sizes</h2>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Range</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>height</code></td><td>0.7 to 2.2</td><td>metres. Below about 1.45 the head grows and the legs shorten, as in a child: 1.0 is about 4 years, 1.2 about 7, 1.4 about 11</td></tr>
+<tr><td><code>weight</code></td><td>0 to 1</td><td>0 slim, 0.2 average, 0.5 stout, 1 very heavy with a big belly. For stout without a paunch add <code>belly: 0</code></td></tr>
+<tr><td><code>head</code> <code>legs</code> <code>arms</code> <code>neck</code> <code>shoulders</code> <code>hips</code> <code>hands</code> <code>feet</code></td><td>about 0.85 to 1.15</td><td>multipliers, 1 = normal. Change one or two, not all: <code>legs</code>, <code>neck</code> and <code>head</code> share the same height</td></tr>
+<tr><td><code>muscle</code> <code>belly</code> <code>bust</code> <code>hunch</code></td><td>0 to 1</td><td>extra on top; <code>belly</code> follows <code>weight</code> if you leave it out; <code>hunch</code> rounds the back and pushes the head forward: 0.4 old, 1 very bent</td></tr>
+</tbody></table></div>
+<p><code>motion</code> changes how they move: <code>weight</code> 0 to 1 (light or heavy steps), <code>energy</code> 0 to 1, <code>age</code> <code>child</code>, <code>adult</code> or <code>elder</code> (for a teenager write <code>adult</code> with <code>energy: 0.8</code>).</p>
+<h2 id="face-hair-hat">face, hair, hat</h2>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Write</th></tr></thead><tbody>
+<tr><td><code>skin</code></td><td>one colour; shade, light and nails follow from it</td></tr>
+<tr><td><code>face.eyes</code></td><td><code>{ color, w, h }</code>: <code>brown blue green grey amber violet black</code>; <code>w</code> 0.215, <code>h</code> 0.265 normal; 0.235 and 0.285 for a child; 0.175 and 0.215 for small eyes</td></tr>
+<tr><td><code>face.nose</code></td><td>0 = a small shadow, 12 to 28 = a round nose of that size, or <code>{ bridge: true }</code></td></tr>
+<tr><td><code>face.jaw</code> <code>chin</code> <code>cheek</code></td><td><code>jaw</code> 0.46 pointed, 0.54 normal, 0.70 square. <code>chin</code> 0.90 short, 0.985 normal, 1.08 long. <code>cheek</code> 0.84 hollow, 0.92 normal, 1.03 round</td></tr>
+<tr><td><code>face.smile</code></td><td>the resting mouth: -1 sour, 0 calm, 0.8 cheerful. <code>face(happy)</code> and other moods in a script still work on top</td></tr>
+<tr><td><code>face.brow</code></td><td><code>{ t, c }</code>: thickness 5 thin to 13 bushy, and colour</td></tr>
+<tr><td><code>face</code> extras</td><td><code>lips: '#b8433f'</code>, <code>glasses: '#2fb3a4'</code>, <code>earrings: '#f2b63c'</code>, <code>beardColor: '#e4e2dc'</code>; <code>beard: 'full'</code>, <code>'goatee'</code> or <code>'stubble'</code>; <code>blush</code> (0 none, 1 normal); write <code>true</code> for <code>lashes</code>, <code>freckles</code>, <code>cheekLines</code> (small blush strokes), <code>wrinkles</code>, <code>moustache</code></td></tr>
+<tr><td><code>hair.style</code></td><td><code>bald</code>, <code>balding</code> (bare on top, hair round the sides), <code>short</code> (tousled), <code>spiky</code> (stiff points), <code>curly</code> (a big cloud), <code>bob</code> (chin length), <code>long</code>, <code>ponytail</code>, <code>bun</code>, <code>afro</code>, <code>pigtails</code>, <code>highpony</code> (a bunch high on the crown), <code>braid</code> (one plait over the shoulder), <code>wavy</code> (long loose waves), <code>locs</code>, <code>buzz</code>, <code>wisp</code> (a baby's curl), <code>quiff</code>, <code>chignon</code> (swept up, low knot); with <code>color</code>, <code>fringe</code> (<code>full side short none</code>), <code>cowlick</code> (<code>true</code>: one unruly tuft; on <code>short</code> the whole head is tousled), <code>length</code> (<code>long</code>, <code>wavy</code>, <code>braid</code>, <code>locs</code>: 1.1 to 2.6), <code>tie</code> (colour of the bands and beads)</td></tr>
+<tr><td><code>hat</code></td><td><code>{ type, color, band }</code>: <code>beanie cap sunhat headband chef peaked</code> (captain's cap; <code>peak</code> is the colour of its shade) <code>beret flatcap widehat</code> (a lady's wide hat; add <code>feather: '#f2c14e'</code>) <code>headphones bow</code>. One per person</td></tr>
+</tbody></table></div>
+<h2 id="wear-and-shoes">wear and shoes</h2>
+<p>Lengths run down the limb, for tops as well: 0 is the hip (or shoulder), 1 the knee (or elbow), 2 the ankle (or wrist).
+Where only a name is given below (<code>belt</code>, <code>scarf</code>, <code>apron</code>...), write a colour: <code>belt: '#6b3b2c'</code>.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Garment</th><th scope="col">Fields</th></tr></thead><tbody>
+<tr><td><code>top</code></td><td><code>color</code>, <code>sleeves</code> (0 none, 0.6 T-shirt, 1.35 rolled up, 1.8 long), <code>length</code> (0.1 tucked in, for slim people only; 0.35 jumper or T-shirt worn loose, 0.6 coat, 1.2 long coat or dress), <code>loose</code> (0 to 3), <code>flare</code> (0 to 4, widens the hem), <code>collar</code> (<code>round flat turtle hood none</code>), <code>trim</code> (collar and cuff colour), <code>cuff</code> (<code>true</code> or a colour: a folded sleeve end), <code>buttons</code> (2 to 4), <code>pockets</code>, <code>stripes: '#264270'</code>, <code>pattern</code> (<code>dots check flowers</code>, drawn in <code>trim</code>), <code>hem</code> (a coloured band round the bottom of a coat or dress), <code>number: '7'</code> (on the chest). A coat: <code>length: 0.6</code> or more with <code>lapel: true</code>, <code>under: '#f4f0e4'</code> (the shirt showing at the neck) and <code>double: true</code> (two rows of brass buttons) or <code>buttons</code></td></tr>
+<tr><td><code>legs</code></td><td><code>type</code> (<code>trousers</code>, the default, or <code>skirt</code>), <code>color</code>, <code>length</code> (0.6 shorts, 1.2 breeches, 1.85 full, 1.95 the longest), <code>wide</code> (0 slim to 2 baggy), <code>cuff</code> (<code>true</code> or a colour: turned-up ends), <code>pattern</code> (<code>check flowers</code>, drawn in <code>trim</code>)</td></tr>
+<tr><td>over the top</td><td><code>vest</code> (a waistcoat over the <code>top</code>, which becomes the shirt), <code>shawl</code>, <code>apron</code>, <code>cape</code>, <code>scarf</code>, <code>tie</code>, <code>bowtie</code>, <code>necklace</code>, <code>gloves</code>, <code>backpack</code>: a colour each. A scarf can be <code>{ color, length, stripe }</code>: <code>length</code> 1 to the chest, 1.7 to the belt; <code>stripe</code> is the colour of its end bands</td></tr>
+<tr><td>carried</td><td><code>cane: true</code> or a wood colour (walks with the opposite foot by itself), <code>sword: true</code> (a wooden toy sword on the back)</td></tr>
+<tr><td>more</td><td><code>socks: '#f4f1e6'</code> or <code>{ color, length }</code> (0.62 up to the calf, 0.9 to the knee), <code>bib</code> (dungarees; same colour as <code>legs</code>), <code>belt</code>, <code>braces</code>, <code>cape: { color, length }</code> (0.5 to the waist, 0.9 to the calf), <code>strap: { color, bag: '#c98a4b' }</code> (a shoulder bag; <code>bag</code> is its colour)</td></tr>
+<tr><td><code>shoes</code></td><td><code>'bare'</code> or <code>{ style, color, sole, cuff }</code>: <code>sneaker shoe slipper boot sandal</code></td></tr>
+</tbody></table></div>
+<p>A dress is one long <code>top</code>, not a top and a skirt: <code>length</code> 1.1 to the knee or 1.75 for a gown to the floor, <code>flare</code> 1 to 2, with
+<code>legs: { color, length: 0.4 }</code> in the same colour underneath. A <code>belt</code> marks the waist.</p>
+<h2 id="in-a-script">In a script</h2>
+<p>Size on screen: a person is about <code>height</code> x <code>scale</code> x 3 pixels tall (hat extra), so someone 1.7 m tall at <code>stage ... scale=80</code> is about 410 px. <code>stage width=1280 ground=610 scale=80</code> suits most adults, <code>scale=95</code> a child.</p>
+<p>These people understand the whole script language, and three things the classic characters do not:</p>
+<ul>
+<li><code>turn(to=front)</code> faces the camera, <code>turn(to=threequarter)</code> goes half way, <code>turn(to=side)</code> comes back. Clapping, folded arms, hands on hips, singing and waving read best from the front. Bowing, pointing and looking around read best from the side.</li>
+<li>There is no back view, and nobody walks toward the camera.</li>
+<li><code>walk(to=1300)</code> followed by <code>+0 ... run(to=3000)</code> speeds up in mid-stride.</li>
+<li>Hair, capes, aprons and skirts swing by themselves.</li>
+</ul>
+<p>An action file in <code>actions/</code> can say where its hands go in depth with <code>depth: { ... }</code>, each 0 to 1: <code>cross</code> (folded arms), <code>hips</code>, <code>in</code> (hands meet in the middle), <code>out</code> (spread), <code>face</code> (hands on the cheeks), <code>top</code> (the crown of the head), <code>off</code> (a raised hand stays beside the face instead of covering it).</p>
+<h2 id="make-someone-people-remember">Make someone people remember</h2>
+<ul>
+<li><strong>A clear silhouette.</strong> Decide one strong shape first: round, tall and thin, tiny with a huge hat.</li>
+<li><strong>Three or four colours</strong>, one of them bright and used twice (shoes and strap, scarf and hat). Keep the skin, the top
+and the legs clearly different from each other in lightness.</li>
+<li><strong>One signature item</strong>: a yellow coat, a headband, a striped jersey.</li>
+<li><strong>Look at the picture you made</strong> before you say it is done: can you see both eyes, both hands and both feet, does anything
+poke through, do neighbouring colours separate?</li>
+</ul>
+<p>Hands and feet are the same for everybody on purpose; only their size changes. Do not try to draw them.</p>
+<nav class="g-next" aria-label="Previous and next">
+<a href="long-films.html"><span>Previous</span>Long films</a>
+<a class="n" href="make-an-animal.html"><span>Next</span>Make an animal</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/PEOPLE.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#body-real-sizes">body: real sizes</a></li>
+<li><a href="#face-hair-hat">face, hair, hat</a></li>
+<li><a href="#wear-and-shoes">wear and shoes</a></li>
+<li><a href="#in-a-script">In a script</a></li>
+<li><a href="#make-someone-people-remember">Make someone people remember</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

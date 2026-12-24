@@ -25,3 +25,13 @@ Original films from the measured tests in `docs/EVIDENCE.md`, made with an earli
 | `kai-the-bridge.mp4` | Kai, episode 1 ("the bridge"): Claude Sonnet, 203,205 tokens, 10.9 min | 30 s | 3.17 MB | `kai-the-bridge.webp`, from 10 s | 1.00 MB |
 | `kai-the-cave.mp4` | Kai, episode 2 ("the cave"): Claude Sonnet, 221,852 tokens, 13.9 min | 30 s | 3.24 MB | `kai-the-cave.webp`, from 10 s | 0.89 MB |
 | `first-jump.mp4` | "First Jump" silhouette film: Claude Opus, 391,611 tokens, 35.7 min; CharAI lost this comparison on cost and looks | 30 s | 2.89 MB | `first-jump.webp`, from 12 s | 0.93 MB |
+
+## The films that set the look
+
+Drawn directly in code by Claude Opus 5.6, not with a `.char` script. 1920x1080, H.264, 30 fps, no sound.
+
+| Clip | Shows | Duration | Preview |
+| --- | --- | --- | --- |
+| `the-firefly.mp4` | A girl, a cat and a firefly above a city at dusk | 11 s | `the-firefly.webp`, whole film |
+| `the-firefly-720.mp4` | The same film at 1280x720, for the website's home page | 11 s | |
+| `natural-walk.mp4` | Bare feet on sand, a walk and a run | 5 s | `natural-walk.webp`, whole film |

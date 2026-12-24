@@ -10,7 +10,7 @@ CharAI is a 2D character animation engine. You write a `.char` script (who, what
 ## Setup
 
 ```
-node --version                                             # v18 or higher
+node --version                                             # v22.12 or higher
 node tools/check.cjs examples/hello.char                   # last line: OK: 0 errors, ...
 node tools/sheet.cjs examples/hello.char hello.png --n=8   # last line: ... 8 frames of 8s (no page errors)
 ```

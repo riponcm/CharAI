@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known issues and limits | CharAI guide</title>
+<meta name="description" content="What is wrong, missing or untested in CharAI: views and actions not built, drawing faults in people and animals, speech limits and untested hosts.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/known-issues.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="Known issues and limits | CharAI guide"><meta property="og:description" content="What is wrong, missing or untested in CharAI: views and actions not built, drawing faults in people and animals, speech limits and untested hosts."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/known-issues.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Known issues","description":"What is wrong, missing or untested in CharAI: views and actions not built, drawing faults in people and animals, speech limits and untested hosts.","url":"https://riponcm.github.io/CharAI/guide/known-issues.html","inLanguage":"en","isPartOf":{"@id":"https://riponcm.github.io/CharAI/#site"},"about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"},{"@type":"ListItem","position":3,"name":"Known issues","item":"https://riponcm.github.io/CharAI/guide/known-issues.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">Known issues</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html" aria-current="page">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html" aria-current="page">Known issues</a></li></ul>
+</nav></details>
+<h1>Known issues</h1>
+<p class="s-lead">This page lists what is known to be wrong, missing or untested in CharAI. Read it before you plan a film around something unusual.</p>
+<p>What is known to be wrong, missing or untested in version 2.0.0. Agents wrote all of the code; no person has
+reviewed it line by line.</p>
+<h2 id="not-built">Not built</h2>
+<ul>
+<li><strong>Views.</strong> People turn between side, three-quarter and front. There is no back view and no walking toward the
+camera. Animals are side view apart from short turns.</li>
+<li><strong>Actions between characters:</strong> walking hand in hand, lifting and carrying a child, pushing or pulling a heavy
+object, three or more people in one action, contact between animals (a chase never catches).</li>
+<li><strong>One airborne phase per action.</strong> A double hop needs two actions.</li>
+</ul>
+<h2 id="new-look-people-and-animals">New-look people and animals</h2>
+<ul>
+<li>Mia's and Tess's skip and Ren's dash slip a few pixels in single frames.</li>
+<li>The arms of very small children stretch a little to reach an adult.</li>
+<li>Faces come close in shoves.</li>
+<li>The back bends deeply when picking up a box.</li>
+<li>A cane disappears while a box is carried.</li>
+<li>Camel, deer and zebra can land the first steps slightly late.</li>
+<li>New-look and classic characters can share a film, but they were not judged side by side.</li>
+<li>They draw more slowly than classic ones. Measured live on a test machine with an RTX 4060 laptop-class GPU:
+about 65 frames a second with one, 29 with two, 22 with three. Rendered video is not affected.</li>
+</ul>
+<h2 id="faults-in-classic-characters">Faults in classic characters</h2>
+<ul>
+<li><strong>Hug with a small child.</strong> A grown-up's arm is drawn behind the child but still passes the back of its head. A
+toddler's arms are too short to go round a large belly, so its hands rest on the front.</li>
+<li><strong>Very different sizes.</strong> A toddler's punch can fall short of a grown-up's knee. A very fat, short-armed character
+reaches a toddler only by kneeling on the heels.</li>
+<li><strong>Handover.</strong> The two hands meet slightly off the object.</li>
+<li><strong>Long garments.</strong> A standing ankle-length skirt follows the legs too closely. A large belly overlaps raised thighs.</li>
+<li><strong>A beard</strong> hides most mouth movement.</li>
+<li><strong>Motion cases</strong> (<code>docs/cases/</code>; each note has its own &quot;Not right yet&quot;): a heavy box rides high in the carry walk
+and looks light; after a pinch a hand dips into the belly for about 0.3 s; when counting and explaining the far
+hand is mostly hidden behind the near arm; the head shake is weak in side view.</li>
+<li><strong>Animals</strong> (the notes in <code>docs/cases/animal-*.md</code> list each one): far legs are a flat darker copy of the near
+legs; the dog's wag is a shortening tail, not a sweep; the pounce and the frog's <code>turn</code> are instant flips or
+flat-ground only; birds' wings are a flat fan; the elephant's ears are a flat cheat.</li>
+</ul>
+<h2 id="faults-in-both">Faults in both</h2>
+<ul>
+<li><strong>An object</strong> is taken from where the script placed it, not from where it was last dropped.</li>
+<li><strong>Speech.</strong> Lip sync matches the words but is not polished: mouths are small in side view, head nods are guessed
+from the text and not taken from the audio, and the mouth rests for about half a second at commas.</li>
+<li><strong>Foot slides.</strong> The film checker warns of planted feet sliding a few px for a single frame in some films, mostly
+while giving, dancing and running.</li>
+<li><strong>Animal motion.</strong> The pace shows only from about 490 px/s for the camel. The frog's leap always lasts the same
+time, and a frog cannot see behind it. Monkey: the fruit pops into being at pickup.</li>
+<li><strong>Paired actions are long.</strong> With the walk-up they take 3 to 5 seconds or more. <a href="two-characters.html"><code>docs/PAIRS.md</code></a> gives each length;
+use <code>speed=</code> or <code>for=</code> to change it.</li>
+</ul>
+<h2 id="untested">Untested</h2>
+<ul>
+<li>The Remotion, HyperFrames and GSAP snippets in <code>HOSTS.md</code>.</li>
+<li><code>&lt;char-stage&gt;</code> inside a real host application, and its <code>src</code> attribute over http.</li>
+<li>Any system other than Windows, and Node versions other than the one used to build it (Node 22.12 or newer is
+assumed).</li>
+<li><code>tools/winvoice.cjs</code> works on Windows only, because it uses Windows speech.</li>
+<li>Films longer than about one minute. One of 61 seconds was made as 12 separate scenes and joined (<code>films/mia-and-rex/</code>).</li>
+</ul>
+<nav class="g-next" aria-label="Previous and next">
+<a href="comparison.html"><span>Previous</span>With and without CharAI</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/KNOWN-ISSUES.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#not-built">Not built</a></li>
+<li><a href="#new-look-people-and-animals">New-look people and animals</a></li>
+<li><a href="#faults-in-classic-characters">Faults in classic characters</a></li>
+<li><a href="#faults-in-both">Faults in both</a></li>
+<li><a href="#untested">Untested</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

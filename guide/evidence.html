@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI animation token cost | CharAI guide</title>
+<meta name="description" content="Measured token and time figures for making characters, actions and films with CharAI, how each was measured, and the test where CharAI lost.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/evidence.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="AI animation token cost | CharAI guide"><meta property="og:description" content="Measured token and time figures for making characters, actions and films with CharAI, how each was measured, and the test where CharAI lost."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/evidence.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"What it costs, measured","description":"Measured token and time figures for making characters, actions and films with CharAI, how each was measured, and the test where CharAI lost.","url":"https://riponcm.github.io/CharAI/guide/evidence.html","inLanguage":"en","isPartOf":{"@id":"https://riponcm.github.io/CharAI/#site"},"about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"},{"@type":"ListItem","position":3,"name":"What it costs","item":"https://riponcm.github.io/CharAI/guide/evidence.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">What it costs</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html" aria-current="page">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html" aria-current="page">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>What it costs, measured</h1>
+<p class="s-lead">This page reports what it cost, in tokens and time, to make characters, actions and films with CharAI, including where CharAI lost. Each case was run once.</p>
+<p>This page reports what we measured, including where CharAI lost.</p>
+<p>Sections 1 to 5 were measured with v1 and its characters. Section 6 has the v2 figures. The comparison with the style-library workflow has not been repeated with v2.</p>
+<h2 id="how-this-was-measured-and-the-limits">How this was measured, and the limits</h2>
+<ul>
+<li>Each case was run <strong>once</strong>. There are no repeats and no error bars.</li>
+<li>Token figures are the totals each AI agent run reported: all tokens, input and output together. They are not dollars.</li>
+<li>&quot;Price-weighted&quot; counts Claude Sonnet at half of Claude Opus, the ratio of their list prices. Figures are thousands of tokens.</li>
+<li>Times are agent working time.</li>
+<li>The engine agent's token counter reset once. Its per-round figures are therefore approximate, and one round is unmeasured.</li>
+<li>Picture quality was judged from still frames by the supervising model. Motion was judged from strips, not by watching. Lip sync was judged by the project owner by ear: it matches, but is not polished.</li>
+<li>&quot;Lemo&quot; below means the style-library workflow (Lemo-Opuscar, with crayon picture-book and silhouette styles). Its setup was not counted.</li>
+</ul>
+<h2 id="1-what-a-character-costs">1. What a character costs</h2>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Skin file</th><th scope="col">Tokens</th><th scope="col">Time</th></tr></thead><tbody>
+<tr><td>Before the mannequin: Kai, Opus</td><td>16 KB</td><td>not separable from the episode</td><td>not separable</td></tr>
+<tr><td>Before: Kai, Sonnet</td><td>14 KB</td><td>not separable</td><td>not separable</td></tr>
+<tr><td>Before: snow girl, Sonnet</td><td>16.9 KB</td><td>not separable</td><td>not separable</td></tr>
+<tr><td>After: 6 characters, Sonnet</td><td>1.3 to 2.2 KB</td><td>about 41,800 each</td><td>about 40 s each</td></tr>
+<tr><td>After: all 8 including the re-test pair</td><td>1.3 to 2.2 KB</td><td>about 41,000 each</td><td></td></tr>
+</tbody></table></div>
+<p>The agents worked from the documents without reading engine code. All eight pass the skin checker and run, jump and wave. Before the mannequin, character drawing was bundled with other work, so no per-character token figure exists.</p>
+<p><img src="../docs/img/evidence-skin-size.svg" alt="Skin file sizes" loading="lazy"></p>
+<h2 id="2-what-an-action-costs">2. What an action costs</h2>
+<p>36 actions were written by Claude Sonnet from <a href="actions.html"><code>docs/ACTIONS.md</code></a> alone: about 8,200 tokens and 9 seconds each, 0.4 to 0.7 KB per action. All passed the action checker.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Rating of the 36</th><th scope="col">Good</th><th scope="col">Acceptable</th><th scope="col">Poor</th><th scope="col">Not viewed</th></tr></thead><tbody>
+<tr><td>First pass (agents' own verdicts)</td><td>6</td><td>about 14</td><td>7</td><td>9</td></tr>
+</tbody></table></div>
+<p>Poor ones traced to engine gaps, such as no start state other than standing and no air time. One Claude Opus fix round (93,000 tokens, 12.2 minutes) followed. A Claude Sonnet review then repaired 28 actions (217,112 tokens, 4.8 minutes), rewriting 19. Verdicts after: 14 good, 14 acceptable, from the same agents. The log does not say how the other 8 were rated after the fix.</p>
+<h2 id="3-what-a-scene-costs">3. What a scene costs</h2>
+<p>All written by Claude Sonnet from the documents.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Scene</th><th scope="col">Length</th><th scope="col">Script</th><th scope="col">Tokens</th><th scope="col">Minutes</th></tr></thead><tbody>
+<tr><td>Two characters, moods, 3 own actions</td><td>20 s</td><td>31 lines</td><td>98,844</td><td>2.4</td></tr>
+<tr><td>Talking scene (includes face swaps for two characters)</td><td>15 s</td><td>35 lines</td><td>105,351</td><td>3.1</td></tr>
+<tr><td>Talking scene with voice and sound</td><td>21 s</td><td>not stated</td><td>84,578</td><td>3.6</td></tr>
+<tr><td>Hug, handover, scuffle, 3 own paired actions</td><td>20 s</td><td>29 lines</td><td>123,413</td><td>4.2</td></tr>
+<tr><td>Snow Day, scenery, character and acting</td><td>14 s</td><td>0.8 KB acting script</td><td>320,890</td><td>15.4</td></tr>
+</tbody></table></div>
+<p>The paired-action scene was judged weak as a whole, though hug and handover were readable. An Opus fix round followed (98,174 tokens, 11.5 minutes). Snow Day was a film made to match a reference picture, not shipped.</p>
+<h2 id="4-against-the-style-library-workflow">4. Against the style-library workflow</h2>
+<h3 id="two-30-second-episodes-kai">Two 30-second episodes (&quot;Kai&quot;)</h3>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">Model</th><th scope="col">Ep 1 tokens</th><th scope="col">Ep 2 tokens</th><th scope="col">Both</th><th scope="col">Minutes</th><th scope="col">Price-weighted</th></tr></thead><tbody>
+<tr><td>Lemo</td><td>Opus</td><td>240,515</td><td>291,853</td><td>532,368</td><td>39</td><td>532</td></tr>
+<tr><td>Lemo</td><td>Sonnet</td><td>340,175</td><td>327,027</td><td>667,202</td><td>74</td><td>334</td></tr>
+<tr><td>Engine</td><td>Opus</td><td>255,604</td><td>221,729</td><td>477,333</td><td>33</td><td>477</td></tr>
+<tr><td>Engine</td><td>Sonnet</td><td>203,205</td><td>221,852</td><td>425,057</td><td>25</td><td>213</td></tr>
+</tbody></table></div>
+<p>On Opus, episode 1 cost the engine more tokens (255,604 against 240,515) and one more minute. It won on episode 2 and in total. Episode 2 reused Kai and the lamb in both methods.</p>
+<p>New code written for episode 2:</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Run</th><th scope="col">Creature</th><th scope="col">Set</th><th scope="col">Animation</th><th scope="col">Total</th></tr></thead><tbody>
+<tr><td>Lemo, Opus</td><td>12,221</td><td>9,467</td><td>28,628</td><td>50,316</td></tr>
+<tr><td>Lemo, Sonnet</td><td>12,281</td><td>9,698</td><td>29,109</td><td>51,088</td></tr>
+<tr><td>Engine, Opus</td><td>16,955</td><td>16,277</td><td>2,349 script + 3,551 actions</td><td>39,132</td></tr>
+<tr><td>Engine, Sonnet</td><td>13,830</td><td>11,693</td><td>2,054 script + 4,264 actions</td><td>31,841</td></tr>
+</tbody></table></div>
+<p>The engine's creatures and sets were larger; its animation was much smaller.</p>
+<p><img src="../docs/img/evidence-animation-size.svg" alt="Animation code size" loading="lazy"></p>
+<h3 id="silhouette-film-first-jump-30-s-both-on-opus">Silhouette film (&quot;First Jump&quot;, 30 s, both on Opus)</h3>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Measure</th><th scope="col">Lemo</th><th scope="col">Engine</th><th scope="col">Engine against Lemo</th></tr></thead><tbody>
+<tr><td>Tokens</td><td>318,987</td><td>391,611</td><td>+23%</td></tr>
+<tr><td>Minutes</td><td>24.7</td><td>35.7</td><td>+44%</td></tr>
+<tr><td>Tool calls</td><td>65</td><td>100</td><td>+54%</td></tr>
+<tr><td>Code, total</td><td>45.2 KB</td><td>35.6 KB</td><td>-21%</td></tr>
+<tr><td>Figures</td><td>13.9 KB</td><td>4.0 KB</td><td>-71%</td></tr>
+<tr><td>Animation</td><td>27.6 KB</td><td>7.8 KB</td><td>-72%</td></tr>
+<tr><td>Sky, water, set</td><td>2.4 KB (9 KB shader reused)</td><td>11.0 KB</td><td>+358%</td></tr>
+<tr><td>Engine changes</td><td>0</td><td>12.8 KB</td><td></td></tr>
+<tr><td>Fix rounds</td><td>6</td><td>5</td><td></td></tr>
+<tr><td>Video file</td><td>32.0 MB</td><td>7.9 MB</td><td>-75%</td></tr>
+</tbody></table></div>
+<p><strong>CharAI lost this test on cost and on looks.</strong> The other workflow's film looked better (richer sky, more varied shots, more natural child proportions) and cost less. The engine's film was clean and on the beat but flatter, with big-headed figures that merge. The project owner also judged the other workflow's motion better at that time.</p>
+<p>Afterwards the engine gained motion clips, spring physics for hair, scarf and pack, soft limbs, moods, speech and two-character contact. <strong>The silhouette comparison was not re-run.</strong> We do not claim the gap has closed.</p>
+<h2 id="5-what-the-engine-cost-to-build">5. What the engine cost to build</h2>
+<p>This is a one-time cost, paid once and shared by every later film.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Stage</th><th scope="col">Opus</th><th scope="col">Sonnet</th></tr></thead><tbody>
+<tr><td>Early engine (skeleton, skins, script language)</td><td>875,467</td><td></td></tr>
+<tr><td>Snow Day engine upgrade (motion clips, springs)</td><td>446,931</td><td></td></tr>
+<tr><td>Stages 0 to 1 (rig rules, mannequin, tools, proofs)</td><td>176,755</td><td>662,235</td></tr>
+<tr><td>Stage 2 (pose language, moods, 44 actions)</td><td>215,883</td><td>621,937</td></tr>
+<tr><td>Stage 3 (faces, speech, proof scene)</td><td>108,591</td><td>118,018</td></tr>
+<tr><td>Windows voice tool and talking scene</td><td></td><td>84,578</td></tr>
+<tr><td>Packaging</td><td></td><td>90,929</td></tr>
+<tr><td>Stage 4 contact (round unmeasured, 44.5 min)</td><td>not measurable</td><td>123,413</td></tr>
+<tr><td>Release preparation, stage 4 fix</td><td>98,174</td><td>120,289</td></tr>
+</tbody></table></div>
+<p>Final totals for the first-release build: Sonnet 1,821,399 tokens; Claude Opus at least 599,403 plus the unmeasured round. The first two rows are not in those totals. The Opus figures are differences of a counter that reset once.</p>
+<p><strong>Break-even.</strong> The log works it out only for the early engine (875,467 Opus tokens) against the two Kai episodes:</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Engine instead of Lemo</th><th scope="col">Saving per episode</th><th scope="col">Break-even</th></tr></thead><tbody>
+<tr><td>Opus instead of Opus</td><td>about 27,500 tokens</td><td>about 32 episodes</td></tr>
+<tr><td>Sonnet instead of Opus</td><td>about 160 price-weighted thousand</td><td>about 6 episodes</td></tr>
+<tr><td>Sonnet instead of Sonnet</td><td>about 60 price-weighted thousand</td><td>about 15 episodes</td></tr>
+</tbody></table></div>
+<p>These break-evens cover the early engine only. The later stages added far more build cost and the log gives no break-even for them. The silhouette test saved nothing.</p>
+<h2 id="6-the-new-look-v2">6. The new look (v2)</h2>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">What was made</th><th scope="col">By</th><th scope="col">Tokens</th></tr></thead><tbody>
+<tr><td>2 people, from the written guide alone</td><td>Sonnet</td><td>78,634, 2 failed checks</td></tr>
+<tr><td>2 more people, after the guide was improved</td><td>Sonnet</td><td>75,822, no failed checks</td></tr>
+<tr><td>5 people and 20 scenes</td><td>Sonnet, two agents</td><td>281,045</td></tr>
+<tr><td>15 people and 60 scenes</td><td>Sonnet, two agents</td><td>428,686 (about 28,600 per person with four scenes)</td></tr>
+</tbody></table></div>
+<ul>
+<li>After the guide tests, three of the four people were adjusted by hand. After the last run, six people, two scenes and the timing of three scripts were adjusted by hand.</li>
+<li>A person is a file of 0.9 to 1.4 KB. The 206 scene scripts average 200 bytes.</li>
+<li>The 15 animals and the two-character actions needed new engine code and were made by Claude Opus. The animals were not counted separately; the two-character and animal-encounter work was at least 939,000 Opus tokens and 447,000 Sonnet tokens.</li>
+<li>Live speed at 1280x720 on an RTX 4060: one person about 65 frames a second, two 29, three 22. Slower computers will do worse. Rendered videos are not affected.</li>
+</ul>
+<p><strong>A one-minute film that reuses characters.</strong> &quot;Mia and Rex&quot; (<code>media/mia-and-rex.mp4</code>, scripts in <code>films/mia-and-rex/</code>): 61 seconds, 12 scenes, six library characters, nothing new drawn. Claude Sonnet, one agent, one run, given the skill and a short description of the story.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Tokens</td><td>166,394</td></tr>
+<tr><td>Time, with rendering</td><td>17 minutes</td></tr>
+<tr><td>Scene scripts</td><td>4,181 bytes</td></tr>
+<tr><td>Character files changed</td><td>none</td></tr>
+</tbody></table></div>
+<p>The same film was not made without CharAI, so there is no figure to compare it with.</p>
+<h2 id="7-what-has-not-been-measured">7. What has not been measured</h2>
+<ul>
+<li>The one-minute film above made without CharAI, for comparison.</li>
+<li>Anything longer than about one minute.</li>
+<li>Whether v2 costs more or less than v1 for the same film.</li>
+<li>Quality rated by humans.</li>
+<li>The host snippets for Remotion, HyperFrames and GSAP, and the <code>src</code> attribute over http.</li>
+<li>Dollar cost: input and output tokens were not reported separately.</li>
+</ul>
+<nav class="g-next" aria-label="Previous and next">
+<a href="your-own-page.html"><span>Previous</span>Your own page or video</a>
+<a class="n" href="comparison.html"><span>Next</span>With and without CharAI</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/EVIDENCE.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#how-this-was-measured-and-the-limits">How this was measured, and the limits</a></li>
+<li><a href="#1-what-a-character-costs">1. What a character costs</a></li>
+<li><a href="#2-what-an-action-costs">2. What an action costs</a></li>
+<li><a href="#3-what-a-scene-costs">3. What a scene costs</a></li>
+<li><a href="#4-against-the-style-library-workflow">4. Against the style-library workflow</a></li>
+<li><a href="#5-what-the-engine-cost-to-build">5. What the engine cost to build</a></li>
+<li><a href="#6-the-new-look-v2">6. The new look (v2)</a></li>
+<li><a href="#7-what-has-not-been-measured">7. What has not been measured</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

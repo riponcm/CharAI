@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animate hugs and handshakes | CharAI guide</title>
+<meta name="description" content="How one script line drives two characters: hug, handshake, high five, give and throw, how hands find the partner, and how long each action takes.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/two-characters.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="Animate hugs and handshakes | CharAI guide"><meta property="og:description" content="How one script line drives two characters: hug, handshake, high five, give and throw, how hands find the partner, and how long each action takes."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/two-characters.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Two characters acting together","description":"How one script line drives two characters: hug, handshake, high five, give and throw, how hands find the partner, and how long each action takes.","url":"https://riponcm.github.io/CharAI/guide/two-characters.html","inLanguage":"en","isPartOf":{"@id":"https://riponcm.github.io/CharAI/#site"},"about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"},{"@type":"ListItem","position":3,"name":"Two characters","item":"https://riponcm.github.io/CharAI/guide/two-characters.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">Two characters</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html" aria-current="page">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html" aria-current="page">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>Two characters acting together</h1>
+<p class="s-lead">One script line can drive two characters, such as Kai: hug(with=Tot). This page explains how they walk up, touch and adjust to different sizes, and how to write a new paired action.</p>
+<p>One script line drives two actors:</p>
+<div class="s-code"><pre tabindex="0"><code><span class="s-k">2.0</span>  <span class="s-n">Kai</span>: hug(with=Tot)
+<span class="s-k">+0</span>   <span class="s-n">Vera</span>: give(with=Skye, prop=loaf)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>Kai walks (or turns) to the right distance, Tot turns to face Kai, then both play their role from the
+same moment on one clock. The line ends when both roles end and occupies both actors: a later <code>+0</code>
+line of either one waits for it (<code>check --timeline</code> lists the line under both names), and an absolute
+time inside it warns that it cuts the pair short.</p>
+<h2 id="1-the-file">1. The file</h2>
+<p>A paired action is one file in <code>actions/</code> (or a film's <code>actions/</code>), like a single action with two roles:</p>
+<div class="s-code"><pre tabindex="0"><code>(function (g) { (g.CharActions = g.CharActions || {}).hug = {
+  pair: true, doc: 'arms round each other, a squeeze, let go', gap: 0,
+  a: {                                     // the one the line names (Kai)
+    low: { pose: 'heels', lean: 20 },      // when the partner is a child
+    keys: [
+      { t: 0.45, handNear: ['front', -0.15, 0.05], hands: 'open' },
+      { t: 0.9, lean: 9, handNear: 'partner.around', handFar: ['partner.around', 0, 0.1] },
+      { t: 1.25, lean: 14, chest: 0.96, handNear: 'partner.around', handFar: ['partner.around', 0, 0.1] },
+      { t: 1.95, lean: 9, handNear: 'partner.around', handFar: ['partner.around', 0, 0.1] },
+      { t: 2.45, pose: 'stand', hands: 'relaxed' },
+    ] },
+  b: { keys: [ ... ] },                    // the partner (Tot), same clock
+}; })(typeof self !== 'undefined' ? self : this);</code></pre><button type="button" class="s-copy">Copy</button></div>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>pair: true</code></td><td>this file is a pair</td></tr>
+<tr><td><code>doc</code></td><td>one line</td></tr>
+<tr><td><code>gap</code></td><td>the closest the two torsos come while a hand is on the partner, in arm lengths of the shorter arm: 0 a hug, 0.3 a shove, 0.5 a handshake or a hand-over, 0.7 a punch, 4 a throw</td></tr>
+<tr><td><code>args</code></td><td>extra arguments both roles get, for example <code>{ prop: '' }</code></td></tr>
+<tr><td><code>a</code>, <code>b</code></td><td>the two roles. Each is an action as in <a href="actions.html"><code>docs/ACTIONS.md</code></a>: <code>keys</code>, <code>planted</code>, <code>end</code>, <code>face</code>, <code>anticipation</code> and so on</td></tr>
+</tbody></table></div>
+<p>Everything in <a href="actions.html"><code>docs/ACTIONS.md</code></a> works in a role. Write each role as if the partner stood in front,
+facing you. Both roles share one clock: a key at 0.6 in <code>a</code> and a key at 0.6 in <code>b</code> happen together,
+whatever the two bodies weigh or feel (moods still colour posture, not timing).</p>
+<h2 id="2-hands-on-the-partner">2. Hands on the partner</h2>
+<p>A hand target can be a place on the partner: <code>handNear: 'partner.back'</code>, or with an offset
+<code>['partner.shoulder', 0, -0.4]</code> (forward, up, in your own head heights).</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Target</th><th scope="col">Where</th></tr></thead><tbody>
+<tr><td><code>partner.head</code>, <code>partner.top</code>, <code>partner.face</code></td><td>the head; the top of it (a pat on a child's head); the face</td></tr>
+<tr><td><code>partner.shoulder</code></td><td>on top of the shoulder (offset down for the upper arm)</td></tr>
+<tr><td><code>partner.chest</code>, <code>partner.belly</code></td><td>the front of the body</td></tr>
+<tr><td><code>partner.back</code>, <code>partner.waist</code></td><td>the back at chest height; the lower back</td></tr>
+<tr><td><code>partner.side</code></td><td>the flank, halfway through the body</td></tr>
+<tr><td><code>partner.around</code></td><td>round the body at your own chest height, as far as your arm goes: the hug target</td></tr>
+<tr><td><code>partner.front</code></td><td>the nearest point of the partner's front, body or knee: what a child can reach on a grown-up</td></tr>
+<tr><td><code>partner.hip</code>, <code>partner.knee</code></td><td></td></tr>
+<tr><td><code>partner.hand</code></td><td>if the partner's key also says <code>partner.hand</code>, both hands meet halfway, at the shorter one's chest (a handshake; offsets raise it: a high five uses <code>['partner.hand', 0, 1.2]</code>). Otherwise the partner's hand as drawn (a block meets the fist)</td></tr>
+<tr><td><code>partner.arm</code></td><td>the partner's forearm</td></tr>
+</tbody></table></div>
+<p>How it works: a key aims the arm at where the partner is expected; then, every frame, after both
+bodies have breathed, swayed and taken their mood, the stage puts the hand exactly on the partner's
+point as drawn. A hand stays on the partner from a key that names a place until the next key on that
+hand that names something else, so two keys with the same target hold the contact between them.</p>
+<h2 id="3-different-sizes">3. Different sizes</h2>
+<p>The engine tells each role how the two compare:</p>
+<ul>
+<li><code>low: { ... }</code> on a role: fields that replace those of every key (except <code>pose</code> and <code>stand</code> keys)
+when the partner is under 0.6 of your height (a grown-up with a child). Typical:
+<code>low: { pose: 'heels', lean: 20 }</code> (both knees down) or <code>low: { crouch: 0.4, lean: 20 }</code>.</li>
+<li><code>high: { ... }</code> the same when the partner is over 1.65 of your height (a child with a grown-up),
+typically <code>high: { handNear: 'partner.front' }</code>.</li>
+<li><code>low</code> and <code>high</code> inside one key replace that key's fields only and win over the role's.
+Put hand targets in key-level <code>low</code>/<code>high</code> (on the keys that touch), and posture in the role's.</li>
+<li>Keys may be functions of the arguments: <code>x: a =&gt; -0.3 * a.push</code>. A role gets <code>a.size</code> (partner
+height / yours), <code>a.push</code> (partner weight / yours, 0.2..5), <code>a.apart</code> (distance at the start, your
+head heights) and the line's own arguments.</li>
+<li>A taller body also leans down by itself when a key's target on the partner is out of reach.</li>
+</ul>
+<p>Scale reactions with <code>push</code>: a shove moves the partner <code>-0.55 * s(a)</code> leg lengths where
+<code>s = a =&gt; Math.max(0.35, Math.min(2.2, a.push))</code>. Keep the receiver still (<code>x: 0</code>) until the hit
+lands, so the hit lands.</p>
+<h2 id="4-placement-layering-contact">4. Placement, layering, contact</h2>
+<ul>
+<li>A walks to the distance where the torsos come <code>gap</code> apart while touching, measured on the drawn
+bodies (a belly or an apron counts), then corrected: torsos never overlap, and a hand that falls
+short brings the two closer while there is room.</li>
+<li>While a hand is on the partner the two are drawn together: both far arms, then both bodies, then
+both near arms. An arm round a back goes behind the partner; the near arm lies over them.</li>
+<li>A gap of less than a leg length is closed with a quick step (<code>stepback</code>, forward or back) instead of
+a walk. After the release, if the two would stand closer than a third of an arm (or <code>gap</code>), A
+steps back, so two actors never rest inside each other.</li>
+<li>After a hit lets go, the partner may stagger or fall anywhere; their feet follow their own keys
+(<code>planted: 'none'</code> on a staggering role).</li>
+<li>A role that touches a partner under 0.6 of its height and has no <code>low</code> kneels on the heels; a
+role's lean is kept within 50 degrees forward, so reaching down never topples.</li>
+<li>A grown-up's arm round a child's back is drawn behind the child (it shows on the child's back,
+not across its face). A walking stick in a hand that touches the partner is tucked along the forearm.</li>
+<li><code>cam: frame(on=A+B)</code> keeps both whole, heads, feet and hands, for any two sizes (<code>pad=</code> widens it).</li>
+</ul>
+<h2 id="5-props-in-pairs">5. Props in pairs</h2>
+<p>A key with <code>give: true</code> in role <code>a</code> and <code>take: true</code> in role <code>b</code> hands the line's <code>prop</code> over at those
+moments. <code>release: true</code> and <code>catch: true</code> throw it: it flies on an arc from the hand to the catching
+hands. See <a href="props.html"><code>docs/PROPS.md</code></a>.</p>
+<h2 id="6-the-reference-pairs-and-how-long-they-take">6. The reference pairs and how long they take</h2>
+<p>Every pair takes <code>speed=</code> (2 = twice as fast) or <code>for=</code> (seconds for the action itself). A line lasts:
+the walk-up (about 0.6 s for a step, a walk at the actor's pace, often 1-2 s, for more than a leg
+length), plus the action below at speed 1, plus about 0.45 s to stand, plus 0.6 s if A steps back.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Gap</th><th scope="col">Action</th><th scope="col">What</th></tr></thead><tbody>
+<tr><td><code>hug</code></td><td>0</td><td>2.5 s</td><td>arms round each other, a squeeze, let go; a grown-up kneels on the heels for a child</td></tr>
+<tr><td><code>handshake</code></td><td>0.55</td><td>2.0 s</td><td>hands meet halfway, three pumps</td></tr>
+<tr><td><code>highfive</code></td><td>0.6</td><td>1.3 s</td><td>hands raised, slapped above the shorter one's head</td></tr>
+<tr><td><code>pat</code></td><td>0.45</td><td>1.6 s</td><td>three pats on the shoulder; a child's head; a grown-up's knee from a child</td></tr>
+<tr><td><code>shove</code></td><td>0.3</td><td>1.6 s</td><td>two hands to the chest, the partner staggers back by weight</td></tr>
+<tr><td><code>punchblock</code></td><td>0.7</td><td>1.2 s</td><td>a play punch at the face, met by the forearm</td></tr>
+<tr><td><code>punchfall</code></td><td>0.65</td><td>1.3 s</td><td>a cartoon punch, the partner falls on the back and stays down</td></tr>
+<tr><td><code>give</code></td><td>0.5</td><td>1.3 s</td><td>hand over a prop: <code>give(with=B, prop=loaf)</code>; a giver not holding it picks it up first (+2-4 s)</td></tr>
+<tr><td><code>throwto</code></td><td>4</td><td>1.8 s</td><td>throw a prop, the partner catches it: <code>throwto(with=B, prop=ball)</code></td></tr>
+</tbody></table></div>
+<p>A film that writes its own pairs (as <code>films/together/</code> does) times them the same way.</p>
+<p>Not expressible yet: walking hand in hand, lifting and carrying a person (one body would have to move
+the other's root), a chain of more than two.</p>
+<h2 id="7-two-new-look-people">7. Two new-look people</h2>
+<p>When both are new-look people (<a href="make-a-person.html"><code>docs/PEOPLE.md</code></a>, <code>look: 'v2'</code>) the pair file's <code>v2: { ... }</code> block is played instead of its <code>a</code> and
+<code>b</code>. A pair without that block, or with one classic partner, plays as described above (the gaps and times in section 6 are for that case). The scripts do not change.</p>
+<ul>
+<li><strong>Distance</strong> is measured on the drawn bodies: heads, hair and hats, bellies, legs. Outside a hug the faces keep
+clear air; in a hug the heads lie cheek to cheek, the one with less hair or hat in front (a child is always in front
+of a grown-up). When the arms are too short for all of that, they stretch, then the air shrinks.</li>
+<li><strong>Afterwards</strong> they end at a natural distance: a step back, by one or both (<code>part</code>).</li>
+<li><strong>Drawing order</strong> while they touch: far arms, the body behind, the body in front, near arms, then the finger tips that
+close a handshake.</li>
+<li><strong>Hands</strong> are placed on the drawing, right hand in right hand, palm to palm. A target out of reach slides to the
+nearest place the arm gets to: the chest, the arm or the knee of a grown-up for a small child.</li>
+<li><strong>Sizes</strong>: a grown-up kneels down to a small child, whichever of the two starts, and gets extra time for it.</li>
+<li><strong>Faces</strong>: both look at each other and react (<code>face</code>).</li>
+</ul>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field of <code>v2</code></th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>face</code></td><td>air between the faces while they act, in half the two head widths together; negative = overlap (a hug)</td></tr>
+<tr><td><code>hats</code></td><td>how much of wide hair and hats counts as well (0.6)</td></tr>
+<tr><td><code>body</code></td><td>air between the bodies, in arm lengths</td></tr>
+<tr><td><code>arms</code></td><td>how straight the arms are while they touch (1 = straight)</td></tr>
+<tr><td><code>apart</code></td><td>a fixed distance in arm lengths (a throw)</td></tr>
+<tr><td><code>right</code></td><td>the right hand acts, whichever way the actor faces</td></tr>
+<tr><td><code>hit</code></td><td>the partner flies off, so only the moment of the hit sets the distance</td></tr>
+<tr><td><code>release</code>, <code>part</code></td><td>when the step back starts (seconds), and whose it is: 0 = A, 1 = B, between = shared</td></tr>
+<tr><td><code>kneel</code>, <code>kneelAt</code>, <code>kneelB</code></td><td>extra seconds to kneel; from how large a height difference (leg lengths); <code>0</code> = B never kneels</td></tr>
+<tr><td><code>a</code>, <code>b</code></td><td>the roles, as in section 1, plus <code>split: [low, high]</code> (0.8 and 1.25 by default), <code>upright</code> (a stooped person straightens by this many degrees) and <code>face: [{ from, to, smile, browH, browA, lid, blink, mouth, eye }]</code></td></tr>
+</tbody></table></div>
+<p>Keys may also use <code>a.drop</code> (how far your head is above the partner's, in your leg lengths) and <code>pose: 'heels:0.3'</code> (on
+the knees, the pelvis at 0.3 leg lengths). Targets made for these people: <code>partner.shake</code>, <code>five</code>, <code>pass</code> (both hands
+meet), <code>hug</code>, <code>neck</code>, <code>crown</code>, <code>pat</code>, <code>push</code>, <code>ribs</code>, <code>guard</code>.</p>
+<h2 id="8-check-and-look">8. Check and look</h2>
+<div class="s-code"><pre tabindex="0"><code>node tools/actioncheck.cjs actions/hug.js                 fields, partner targets, a toddler and an adult both ways
+node tools/action.cjs hug out.png --skin=captain+tot,vera+skye     a strip per pair (with= is added)
+node tools/action.cjs give out.png --skin=vera+skye --props=loaf --hold=loaf</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>Look at the strips: hands on the partner, no body through another, the smaller one not lost behind
+the bigger, the reaction size fitting the weights.</p>
+<nav class="g-next" aria-label="Previous and next">
+<a href="talking.html"><span>Previous</span>Talking and lip sync</a>
+<a class="n" href="props.html"><span>Next</span>Props</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/PAIRS.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#1-the-file">1. The file</a></li>
+<li><a href="#2-hands-on-the-partner">2. Hands on the partner</a></li>
+<li><a href="#3-different-sizes">3. Different sizes</a></li>
+<li><a href="#4-placement-layering-contact">4. Placement, layering, contact</a></li>
+<li><a href="#5-props-in-pairs">5. Props in pairs</a></li>
+<li><a href="#6-the-reference-pairs-and-how-long-they-take">6. The reference pairs and how long they take</a></li>
+<li><a href="#7-two-new-look-people">7. Two new-look people</a></li>
+<li><a href="#8-check-and-look">8. Check and look</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character actions and moods | CharAI guide</title>
+<meta name="description" content="The list of CharAI character actions, moods and walking styles, and how to write a new action as a few key poses that fit every body shape.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/actions.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="Character actions and moods | CharAI guide"><meta property="og:description" content="The list of CharAI character actions, moods and walking styles, and how to write a new action as a few key poses that fit every body shape."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/actions.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Actions and moods","description":"The list of CharAI character actions, moods and walking styles, and how to write a new action as a few key poses that fit every body shape.","url":"https://riponcm.github.io/CharAI/guide/actions.html","inLanguage":"en","isPartOf":{"@id":"https://riponcm.github.io/CharAI/#site"},"about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"},{"@type":"ListItem","position":3,"name":"Actions and moods","item":"https://riponcm.github.io/CharAI/guide/actions.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">Actions and moods</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html" aria-current="page">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html" aria-current="page">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>Actions and moods</h1>
+<p class="s-lead">An action is a small file of key poses that works on every body, so one bow fits a toddler and a tall man. This page lists the actions and moods and shows how to write a new one.</p>
+<p>An <strong>action</strong> (<code>2.0 Mia: bow()</code>) is a small file of key poses in body terms, so one file works on
+a toddler, a fat man and a tall thin woman, classic or new-look. New-look people can turn to the camera
+(<code>turn(to=front)</code>) and an action file may say where its hands go in depth with <code>depth: { ... }</code> (<a href="make-a-person.html">PEOPLE.md</a>):
+clapping, folded arms and waving read best from the front, bowing and pointing from the side. CharAI adds smooth curves, trailing head and
+arms, anticipation and settle, weight, mood, hand keep-out, planted feet and blending.</p>
+<h2 id="1-catalogue">1. Catalogue</h2>
+<p>Built in (see <a href="char-script.html"><code>docs/AUTHORING.md</code></a> for arguments): body <code>walk</code>, <code>run</code>, <code>sneak</code>, <code>enter</code>, <code>jump</code>,
+<code>turn</code>, <code>stand</code>, <code>idle</code>, <code>kneel</code>, <code>crouch</code>, <code>recoil</code>, <code>sit</code>, <code>peer</code>, <code>breathe</code>, <code>wobble</code>,
+<code>fallsit</code>, <code>backstep</code>, <code>bounce</code>, <code>skid</code>; arms <code>wave</code>, <code>point</code>, <code>reach</code>, <code>cheer</code>, <code>hold</code>, <code>drop</code>,
+<code>clench</code>, <code>pet</code>, <code>hesitate</code>, <code>tug</code>, <code>shield</code>, <code>laugh</code>; face <code>face</code>; look <code>look</code>, <code>nod</code>.</p>
+<p>Action files in <code>actions/</code> (shared) and <code>films/&lt;film&gt;/actions/</code> (that film only, wins); a file
+with a built-in name replaces the built-in. The reference files show each feature: <code>bow</code> (angles,
+an argument), <code>clap</code> (landmarks, a loop), <code>stumble</code> (travel, feet), <code>getup</code> and <code>standup</code> (start
+in a pose), <code>stepup</code> (a step, <code>y</code>), <code>lean</code> (a wall), <code>jumpjoy</code> (<code>air</code>), <code>skip</code>, <code>hi</code> (raw arm
+angles, <code>turn</code>), <code>scratchhead</code> (<code>contact</code>). Start a new action by copying the closest one.</p>
+<p>Hand and talk actions from the case library (<code>docs/cases/</code>): <code>count(n=3)</code> (fingers one per beat,
+the other index taps them), <code>pluck(ahead=1.1, up=0.1, lean=1)</code> (body: pinch a small thing off a
+table at <code>['hip', ahead, up]</code>; its grab key is at 0.65 s times the body's tempo; follow with
+<code>hold(prop=X, quick=1)</code> there), <code>examine(for=0)</code> (the pinched thing to the eyes, the wrist turns
+it), <code>explain(for=0)</code> (both hands: offer palms up, size, set down, turn over), <code>pointbeckon(times=2)</code>
+(point, then beckon with the same raised hand), <code>beckon(times=3)</code> (palm up, fingers curl),
+<code>dismiss()</code> (a backhand flick), <code>shakehead(times=3)</code>.</p>
+<p><code>stumble()</code> catches a toe, takes two quick steps and wobbles; one foot is always on the ground.</p>
+<h2 id="2-moods">2. Moods</h2>
+<p><code>Mia: mood(sad)</code> or <code>mood(name=angry, strength=1.5)</code> colours everything she does until the next
+<code>mood</code> line: posture, head, arms, step length and tempo, arm swing, action speed, face. It
+blends over 0.6 s; <code>strength</code> 0..2. Moods: <code>neutral</code>, <code>happy</code>, <code>sad</code>, <code>angry</code>, <code>scared</code>,
+<code>tired</code>, <code>proud</code>, <code>shy</code>. <code>face(...)</code> still changes just the face. Set the mood before a walk:
+its step length and tempo are fixed when it starts (the posture still changes).</p>
+<h3 id="gait-walk-characters">Gait: walk characters</h3>
+<p><code>walk(to, gait=stroll|hurry|trudge|carry)</code> (also on <code>enter</code>) gives a walk its own character; the
+mood still applies on top. Per-call numbers ride on top of either: <code>stride=</code>, <code>cadence=</code>, <code>swing=</code>
+(arm swing), <code>bounce=</code> are multipliers (1 = this body's own walk), <code>lean=</code> adds degrees.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">gait</th><th scope="col">what changes</th></tr></thead><tbody>
+<tr><td><code>stroll</code></td><td>slower steps, loose arms that trail the legs (<code>lag</code>), more shoulder counter-twist, head up, a light bounce</td></tr>
+<tr><td><code>hurry</code></td><td>longer, much quicker steps, forward lean and neck, bent pumping elbows, strong heel strike</td></tr>
+<tr><td><code>trudge</code></td><td>short slow steps, flat feet that barely clear the ground, hanging arms, head down, knees give on each step</td></tr>
+<tr><td><code>carry</code></td><td>short careful steps, knees bent and giving, leaning back, head held level; pair with <code>hold(prop=box, weight=1)</code></td></tr>
+</tbody></table></div>
+<p>Each is a few numbers in <code>src/clips.js</code> (<code>gaits</code>); add a new one there with no code. Fields:
+multipliers <code>stride</code>, <code>cadence</code>, <code>swing</code>, <code>bounce</code>, <code>heel</code> (toe-up at heel strike), <code>toe</code> (toe-off
+push), <code>lift</code> (knee lift), <code>kick</code> (heel kick), <code>twist</code> (shoulders counter to the hips), <code>clear</code>
+(swing-foot clearance; low = shuffle); added <code>elbow</code>, <code>lean</code>, <code>neck</code>, <code>head</code> (degrees), <code>duty</code>
+(share of the cycle a foot is down), <code>dip</code> (stance knee give after heel strike, leg lengths),
+<code>crouch</code> (leg lengths), <code>lag</code> (arm swing delay, cycles), <code>stab</code> (0..1 head held level). Gait.js
+takes the same as <code>twist</code>, <code>armLag</code>, <code>headStab</code>, <code>dip</code>, <code>clear</code>, <code>drop</code> (pelvis rock).</p>
+<h2 id="3-writing-an-action">3. Writing an action</h2>
+<p>One file per action, <code>actions/&lt;name&gt;.js</code> (or in a film's <code>actions/</code> folder). The name in the
+file must match the file name.</p>
+<div class="s-code"><pre tabindex="0"><code>(function (g) { (g.CharActions = g.CharActions || {}).NAME = {
+  channel: 'body', doc: 'one line for authors', args: { deep: 1 },
+  keys: [
+    { t: 0.4, lean: 30, head: 10 },
+    { t: 1.0, hold: true },
+  ] }; })(typeof self !== 'undefined' ? self : this);</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p><strong>Options</strong> (all optional except <code>keys</code>):</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>channel</code></td><td>'body'</td><td>'body' moves the whole body; 'arms' is a gesture over whatever the body does</td></tr>
+<tr><td><code>doc</code>, <code>args</code></td><td></td><td>one line for authors; arguments with defaults (<code>{ deep: 1 }</code>; a key value may be <code>a =&gt; 30 * a.deep</code>)</td></tr>
+<tr><td><code>planted</code></td><td>'both'</td><td>body: feet that stay exactly where they are: 'both', 'near', 'far', 'none' ('none' when <code>travel</code>, <code>air</code> or <code>step</code> is set)</td></tr>
+<tr><td><code>end</code></td><td>'stand'</td><td>body only: after the last key, ease back to standing (in <code>back</code> s, 0.45), or finish in a pose that holds: 'sit', 'kneel', 'squat', 'lie'; 'hold' keeps the last key</td></tr>
+<tr><td><code>loop</code></td><td>none</td><td><code>true</code>: repeat all keys until the next body line (<code>end</code> is then ignored); <code>[from, to]</code>: repeat that stretch (args <code>times</code>, or <code>for</code> = seconds), then go on to <code>end</code></td></tr>
+<tr><td><code>travel</code></td><td>0</td><td>body: leg lengths moved over the action (negative = backwards), spread evenly if no key sets <code>x</code>. The camera follows only if the script says <code>cam: follow(...)</code></td></tr>
+<tr><td><code>air</code>, <code>height</code></td><td>none, 0.4</td><td>body: airborne from <code>air[0]</code> to <code>air[1]</code> s on a parabola <code>height</code> leg lengths high, landing with a squash (unless a key just after sets <code>squash</code>)</td></tr>
+<tr><td><code>step</code></td><td>none</td><td>body: a step <code>{ ahead, height }</code> in leg lengths in front; feet go onto it with <code>footNear: 'step'</code></td></tr>
+<tr><td><code>wall</code></td><td>none</td><td>a wall this many leg lengths ahead (negative = behind) for the <code>wall</code> landmarks</td></tr>
+<tr><td><code>contact</code></td><td>false</td><td><code>true</code>: the hands touch the head or body on purpose; the keep-out leaves them alone all through</td></tr>
+<tr><td><code>from</code></td><td></td><td>'any': start from whatever pose the actor is in (else a sitting or lying actor stands first, unless the first key has a <code>pose</code>)</td></tr>
+<tr><td><code>anticipation</code>, <code>settle</code>, <code>overlap</code></td><td>1</td><td>0..2: the counter-move before the first key, the overshoot after the last, how much head and arms trail</td></tr>
+<tr><td><code>face</code></td><td>none</td><td>a mood face while it plays (<code>happy</code>, <code>sad</code>, ...)</td></tr>
+<tr><td><code>hold</code>, <code>release</code></td><td>0, 0.35</td><td>arms: seconds to hold the last key, seconds to ease back out (arms actions never use <code>end</code>)</td></tr>
+</tbody></table></div>
+<p><strong>Key fields.</strong> <code>t</code> (seconds after the action starts, above 0, increasing) is required. Each
+other field is its own smooth curve through the keys that set it; a field never set stays at
+standing (or at the first key's <code>pose</code>). A key with only <code>t</code> and <code>hold: true</code> is a pause.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Channel</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>pose</code></td><td>body</td><td>'stand', 'sit' (on the ground), 'kneel', 'squat', 'heels' (both knees down), 'lie' (on the back): a whole pose for this body; other fields in the key adjust it</td></tr>
+<tr><td><code>lean</code>, <code>bend</code></td><td>both</td><td>upper body forward (+) or back (-); round (+) or arch (-) the back, degrees</td></tr>
+<tr><td><code>twist</code>, <code>tilt</code></td><td>both / body</td><td>turn the chest; tip the hips, degrees</td></tr>
+<tr><td><code>head</code>, <code>neck</code></td><td>both</td><td>chin down (+) / up (-); neck forward (+), degrees</td></tr>
+<tr><td><code>turn</code></td><td>both</td><td>-1..1: the face turns toward (+) or away from (-) the camera (features squeeze and slide); a &quot;no&quot; = 0.5, -0.5, 0.5</td></tr>
+<tr><td><code>crouch</code></td><td>body</td><td>0 standing .. 1 deep squat (knees bend, feet stay)</td></tr>
+<tr><td><code>y</code></td><td>body</td><td>raise the pelvis by this many leg lengths (onto a step, a ledge; 0.25 = a stair)</td></tr>
+<tr><td><code>rise</code></td><td>body</td><td>0..1: up on the toes</td></tr>
+<tr><td><code>bob</code></td><td>arms</td><td>lift (+) or drop (-) the whole body, head heights</td></tr>
+<tr><td><code>x</code></td><td>body</td><td>pelvis forward from where THIS action started, leg lengths (not cumulative across actions)</td></tr>
+<tr><td><code>chest</code>, <code>squash</code></td><td>body</td><td>torso stretch (1 normal, 0.9 squashed, 1.1 tall); whole body <code>[width, height]</code></td></tr>
+<tr><td><code>handNear</code>, <code>handFar</code></td><td>both</td><td>put that wrist at a <strong>landmark</strong> (below), solved for this body</td></tr>
+<tr><td><code>armNear</code>, <code>armFar</code></td><td>both</td><td>raw angles <code>[shoulder, elbow, wrist]</code>: shoulder 0 hanging down, 90 forward, 180 up; elbow 0 straight .. 140 folded, bending the forearm forward and up; <code>[90, 90, 0]</code> puts the hand in front of the face on any body</td></tr>
+<tr><td><code>footNear</code>, <code>footFar</code></td><td>body</td><td><code>[ahead, lift, toe angle]</code> in leg lengths from where the pelvis started (standing: <code>[0.12, 0, 0]</code>, <code>[-0.08, 0, 0]</code>), or <code>'step'</code> / <code>['step', dx]</code>. A foot down in the same place at two keys is planted between them</td></tr>
+<tr><td><code>hands</code></td><td>both</td><td><code>'open'</code> or <code>{ near: 'open', far: 'fist' }</code>: relaxed, open, flat, cup (palm up), curl (palm up, fingers curled), fist, grip, point, pinch, thumb (thumb up), count1 .. count5. Poses blend over about 0.2 s (<code>docs/RIG.md</code> &quot;Hands&quot;)</td></tr>
+<tr><td><code>wristNear</code>, <code>wristFar</code></td><td>both</td><td>wrist flex in degrees on a key that also places that arm (<code>handNear</code>/<code>armNear</code>); + bends the hand toward the back of the hand (up when the arm points forward)</td></tr>
+<tr><td><code>grab</code></td><td>body</td><td><code>true</code>: the key at which a <code>prop=</code> action takes the prop (<a href="props.html"><code>docs/PROPS.md</code></a>)</td></tr>
+<tr><td><code>mouth</code></td><td>both</td><td>a mouth swap while this key plays (<code>'o'</code>, <code>'open'</code>, <code>'grit'</code>), <code>null</code> back to the mood</td></tr>
+<tr><td><code>hold</code>, <code>stand</code></td><td>both / body</td><td><code>true</code>: arrive and leave with zero speed; <code>true</code>: this key is the standing pose</td></tr>
+</tbody></table></div>
+<p>&quot;Near&quot; = the arm or foot on the camera side.</p>
+<p><strong>Landmarks</strong> for <code>handNear</code> / <code>handFar</code>: <code>'chin'</code>, <code>['chest', dx, dy]</code> or
+<code>{ at: 'chest', dx: 0.3, dy: 0 }</code>, dx forward and dy up in head heights, measured on the actor
+at that moment (after lean, crouch, posture and mood). A head is 1 head height tall, so
+dy 0.1-0.3 is a small shift.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Landmark</th><th scope="col">Where</th></tr></thead><tbody>
+<tr><td><code>top</code>, <code>forehead</code>, <code>eye</code>, <code>mouth</code>, <code>chin</code>, <code>ear</code>, <code>backhead</code></td><td>on the surface of the head (<code>ear</code> is over the ear, <code>backhead</code> behind the head)</td></tr>
+<tr><td><code>neck</code>, <code>chest</code>, <code>belly</code>, <code>hip</code>, <code>back</code>, <code>seat</code></td><td>on the body (<code>hip</code> = hand on the hip, <code>seat</code> = behind the bottom)</td></tr>
+<tr><td><code>knee</code>, <code>ground</code></td><td>in front of the near knee; on the ground half a leg length ahead</td></tr>
+<tr><td><code>front</code>, <code>up</code>, <code>out</code>, <code>down</code></td><td>at full arm's length from that shoulder: straight ahead, straight up, up and forward, down. Use them for reaching; for a hand near the head use a head landmark with dx, dy</td></tr>
+<tr><td><code>wall</code>, <code>wallHigh</code>, <code>wallLow</code></td><td>on the <code>wall</code> (option) at shoulder, head and hip height</td></tr>
+</tbody></table></div>
+<p>A hand sent to a landmark lands on it at that key on every body. If it is out of reach, the
+body helps (the head nods toward a hand going to the head; the body leans and crouches toward
+the ground), and what is still too far is reached as far as the arm goes. The keep-out (hands
+out of the head, chest and belly) moves only hands that are not on a landmark and not in a
+<code>contact: true</code> action.</p>
+<p><strong>Details.</strong></p>
+<ul>
+<li>Raw arm angles are relative to the torso (a <code>lean</code> tips the arms with it); hand targets are not.
+Arms are also moved by the mood, belly clearance and keep-out (free hands only), small springs
+and a walking stick.</li>
+<li>Body-only: <code>chest</code>, <code>squash</code>, <code>crouch</code>, <code>rise</code>, <code>y</code>, <code>x</code>, <code>pose</code>, feet. Arms actions add <code>lean</code>,
+<code>bend</code>, <code>head</code>, <code>neck</code>, <code>twist</code>, <code>turn</code>, <code>bob</code> to the body.</li>
+<li>A wall landmark is reached only within arm's length: wall 0.5-0.9 leg lengths ahead.</li>
+<li><code>loop: [a, b]</code> plays to b, repeats a..b, then plays on to the last key and <code>end</code>; <code>loop: true</code>
+does the same with <code>times=</code>/<code>for=</code>, else repeats until the next body line.</li>
+<li>Started while sitting or lying, an action without a starting <code>pose</code> plays only its upper body.</li>
+<li>Moods slow or speed actions and steps: sad 30%/22% slower, tired 35%/28%, shy 15%/10%;
+happy and angry about 10% quicker.</li>
+<li><code>+0.2</code> in a script = 0.2 s after the same actor's previous line ends.</li>
+<li><code>check</code> calls a foot more than 6 px up outside a <code>jump</code> or <code>air</code> time &quot;floats&quot;.</li>
+</ul>
+<h2 id="4-worked-examples">4. Worked examples</h2>
+<p><strong>Clap</strong> (arms, landmarks, a repeating stretch):</p>
+<div class="s-code"><pre tabindex="0"><code>(function (g) { (g.CharActions = g.CharActions || {}).clap = {
+  channel: 'arms', doc: 'clap (times = claps)', args: { times: 4, for: 0 }, loop: [0.3, 0.56], face: 'happy',
+  keys: [
+    { t: 0.3, handNear: ['chest', 0.35, 0.12], handFar: ['chest', 0.3, -0.08], hands: 'open' },
+    { t: 0.43, handNear: ['chest', 0.32, 0.02], handFar: ['chest', 0.32, 0.0] },
+    { t: 0.56, handNear: ['chest', 0.35, 0.12], handFar: ['chest', 0.3, -0.08] },
+  ] }; })(typeof self !== 'undefined' ? self : this);</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p><strong>Stand up from sitting</strong> (start in a pose, pass through another, hand on the ground):</p>
+<div class="s-code"><pre tabindex="0"><code>(function (g) { (g.CharActions = g.CharActions || {}).standup = {
+  channel: 'body', doc: 'stand up from sitting on the ground', planted: 'none', anticipation: 0,
+  keys: [
+    { t: 0.25, pose: 'sit', hold: true },
+    { t: 0.7, pose: 'squat', lean: 34, handNear: 'ground', hands: 'open' },
+    { t: 1.3, stand: true },
+  ] }; })(typeof self !== 'undefined' ? self : this);</code></pre><button type="button" class="s-copy">Copy</button></div>
+<h2 id="5-rules-of-thumb">5. Rules of thumb</h2>
+<p>2-4 keys; 0.3 s between keys for a big move, 0.12 s for a hit; <code>hold: true</code> on the pose to read.</p>
+<h2 id="6-check-and-look">6. Check and look</h2>
+<p><code>node tools/actioncheck.cjs actions/&lt;name&gt;.js</code> names each error and what to write.
+<code>node tools/action.cjs &lt;name&gt; out.png --skin=tot,baker,vera</code> draws a strip; add <code>--mood=sad,angry</code>,
+<code>--fixed</code> (a still camera, so travel shows), <code>--film=&lt;film&gt;</code> (that film's own actions), or a
+sequence <code>&quot;sit(); &lt;name&gt;()&quot;</code>. A declared wall or step is drawn in grey. Test bodies: <code>tot</code>, <code>baker</code>,
+<code>vera</code>, <code>gramps</code>, <code>titan</code>, <code>skye</code>, <code>captain</code> (walking stick), <code>duchess</code>.</p>
+<nav class="g-next" aria-label="Previous and next">
+<a href="char-script.html"><span>Previous</span>The .char script</a>
+<a class="n" href="talking.html"><span>Next</span>Talking and lip sync</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/ACTIONS.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#1-catalogue">1. Catalogue</a></li>
+<li><a href="#2-moods">2. Moods</a></li>
+<li><a href="#3-writing-an-action">3. Writing an action</a></li>
+<li><a href="#4-worked-examples">4. Worked examples</a></li>
+<li><a href="#5-rules-of-thumb">5. Rules of thumb</a></li>
+<li><a href="#6-check-and-look">6. Check and look</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

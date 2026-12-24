@@ -35,7 +35,8 @@
     "llms": "node tools/llms.cjs",
     "characters": "node tools/characters.cjs",
     "scenes": "node tools/scenes.cjs",
-    "playground": "node tools/playground.cjs"
+    "playground": "node tools/playground.cjs",
+    "site": "node tools/site.cjs"
   },
   "devDependencies": {
     "puppeteer-core": "^26.3.0"

@@ -14,7 +14,28 @@
 
 Your AI agent describes a person or an animal in one small file. You direct it with a short text script. CharAI does the acting: walking, running, talking, hugging, carrying, moods, and hair and clothes that swing and settle. It is open source, runs in any browser, and works as a Claude Code skill.
 
-**[Watch the trailer](media/trailer.mp4)** (38 seconds) · **[Try it in your browser](https://riponcm.github.io/CharAI/playground/)** · **[Get started](#get-started-in-three-steps)**
+**[Try it in your browser](https://riponcm.github.io/CharAI/playground/)** · **[Watch the films](https://riponcm.github.io/CharAI/watch/)** · **[Read the guide](https://riponcm.github.io/CharAI/guide/)** · **[Get started](#get-started-in-three-steps)**
+
+## The films that set the look
+
+<p align="center">
+  <a href="https://riponcm.github.io/CharAI/watch/the-firefly.html"><img src="media/the-firefly.webp" width="100%" alt="The Firefly: a girl above a city at dusk reaches for a firefly, a cat springs onto her head, and the firefly lands on her nose"></a>
+</p>
+
+<table>
+<tr>
+<td width="56%"><a href="https://riponcm.github.io/CharAI/watch/natural-walk.html"><img src="media/natural-walk.webp" width="100%" alt="Natural walk: bare feet on sand, then a man walking and breaking into a run along a beach"></a></td>
+<td>
+
+Claude Opus 5.6 drew both films in code, with no image or video model.
+
+**[The Firefly](https://riponcm.github.io/CharAI/watch/the-firefly.html)** gave every character its style, and its girl became `mia`. **[Natural walk](https://riponcm.github.io/CharAI/watch/natural-walk.html)** gave every person their feet, hands and walk.
+
+The scenery and lighting were drawn for these two films only. CharAI animates the characters; the scenery is yours.
+
+</td>
+</tr>
+</table>
 
 ## One character, every scene
 
@@ -58,7 +79,7 @@ Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpe
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set src skins extras actions tools examples scenes films dist docs/cases
+   git sparse-checkout set src src-human src-extra skins extras actions tools examples scenes films dist docs/cases
    npm install
    ```
 2. Start Claude Code in that project.

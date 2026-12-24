@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a 2D cartoon animal | CharAI guide</title>
+<meta name="description" content="Make a new cartoon animal by copying the nearest one and changing sizes, colours and head shape, with every field and the faults you may see.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/guide/make-an-animal.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="Make a 2D cartoon animal | CharAI guide"><meta property="og:description" content="Make a new cartoon animal by copying the nearest one and changing sizes, colours and head shape, with every field and the faults you may see."><meta property="og:url" content="https://riponcm.github.io/CharAI/guide/make-an-animal.html"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Make a new animal","description":"Make a new cartoon animal by copying the nearest one and changing sizes, colours and head shape, with every field and the faults you may see.","url":"https://riponcm.github.io/CharAI/guide/make-an-animal.html","inLanguage":"en","isPartOf":{"@id":"https://riponcm.github.io/CharAI/#site"},"about":{"@id":"https://riponcm.github.io/CharAI/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://riponcm.github.io/CharAI/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://riponcm.github.io/CharAI/guide/"},{"@type":"ListItem","position":3,"name":"Make an animal","item":"https://riponcm.github.io/CharAI/guide/make-an-animal.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">Make an animal</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html" aria-current="page">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="char-script.html">The .char script</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="make-a-person.html">Make a person</a></li><li><a href="make-an-animal.html" aria-current="page">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>Make a new animal</h1>
+<p class="s-lead">An animal in CharAI is one small data file that sets sizes, colours and a face, while the engine already knows how it moves. This page shows which animal to copy, what each field does and how to check it.</p>
+<p>One small data file is one animal. The engine already knows how it moves; you choose its sizes, colours and face.</p>
+<div class="s-code"><pre tabindex="0"><code>node tools/beast.cjs fox.png fox &quot;stand:0.6,walk(to=900):1.2&quot; --zoom=-5,55,260 --cols=2 --w=520 --h=420
+node --test tests/animals-v2.test.cjs</code></pre><button type="button" class="s-copy">Copy</button></div>
+<h2 id="the-look">The look</h2>
+<ul>
+<li>Big eyes in three colours (dark at the top, bright at the bottom), with a white glint.</li>
+<li>A dark outline, one soft shade, a warm rim of light.</li>
+<li>A few bold colours, flat.</li>
+<li>One signature detail: a neckerchief, a bell, a blanket, a mane, spots.</li>
+<li>Real paws with toes, or real hooves.</li>
+</ul>
+<h2 id="how-it-fits-together">How it fits together</h2>
+<p><code>body</code> numbers say how the animal <strong>moves</strong> (<code>src/quad.js</code> and the other motion files). <code>v2</code> says how it <strong>looks</strong> (<code>src-human/8-beast.js</code> for four legs, <code>src-human/9-wild.js</code> for the rest). A new animal is one file in <code>extras/puppets/</code>. Do not edit the engine for it.</p>
+<p>Body numbers, states and gaits are not repeated here: <a href="https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS.md">ANIMALS.md</a> (four legs), <a href="https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-OTHER.md">ANIMALS-OTHER.md</a> (snake, frog), <a href="https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-MORE.md">ANIMALS-MORE.md</a> (elephant, monkey, eagle). Their &quot;draw the head yourself&quot; steps are for the classic look (<code>classic-&lt;name&gt;</code>); <code>v2</code> replaces them.</p>
+<p>Shortest path: copy the closest finished animal to <code>extras/puppets/&lt;name&gt;.js</code> (or <code>films/&lt;film&gt;/puppets/&lt;name&gt;.js</code>), change the name in both places (<code>name:</code> and the last line), then numbers and colours, then check and look:</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Your animal</th><th scope="col">Copy</th><th scope="col">Drawn by</th></tr></thead><tbody>
+<tr><td>dog, fox, wolf</td><td><code>dog.js</code></td><td><code>8-beast.js</code></td></tr>
+<tr><td>cat, small hunter</td><td><code>cat.js</code></td><td><code>8-beast.js</code></td></tr>
+<tr><td>big cat: striped, or maned</td><td><code>tiger.js</code>, <code>lion.js</code></td><td><code>8-beast.js</code></td></tr>
+<tr><td>heavy: bear, badger, pig</td><td><code>bear.js</code></td><td><code>8-beast.js</code></td></tr>
+<tr><td>hoofed with antlers</td><td><code>deer.js</code></td><td><code>8-beast.js</code></td></tr>
+<tr><td>horse, donkey, striped or with a brush mane</td><td><code>zebra.js</code></td><td><code>8-beast.js</code></td></tr>
+<tr><td>long neck, pacing gait, hump</td><td><code>camel.js</code></td><td><code>8-beast.js</code></td></tr>
+<tr><td>small and woolly</td><td><code>lamb.js</code></td><td><code>8-beast.js</code></td></tr>
+<tr><td>elephant</td><td><code>elephant.js</code> (<code>src/trunk.js</code>)</td><td><code>9-wild.js</code></td></tr>
+<tr><td>ape or monkey</td><td><code>monkey.js</code> (<code>src/primate.js</code>)</td><td><code>9-wild.js</code></td></tr>
+<tr><td>large flying bird</td><td><code>eagle.js</code> (<code>src/wing.js</code>)</td><td><code>9-wild.js</code></td></tr>
+<tr><td>songbird</td><td><code>bird.js</code> (complete: its motion is inside)</td><td><code>9-wild.js</code></td></tr>
+<tr><td>frog, toad</td><td><code>frog.js</code> (<code>src/hopper.js</code>)</td><td><code>9-wild.js</code></td></tr>
+<tr><td>snake</td><td><code>snake.js</code> (<code>src/serpent.js</code>)</td><td><code>9-wild.js</code></td></tr>
+</tbody></table></div>
+<h2 id="a-complete-four-legged-animal">A complete four-legged animal</h2>
+<p>Save as <code>extras/puppets/fox.js</code>.</p>
+<div class="s-code"><pre tabindex="0"><code>// puppets/fox.js - a small red fox: white socks, a white-tipped brush and green-gold eyes.
+(function (g) {
+  'use strict';
+  const Q = g.CharQuad; if (!Q) return;
+  (g.CharPuppets = g.CharPuppets || {}).fox = Q.make({
+    name: 'fox', seed: 3, voice: 'bark',
+    body: { length: 90, chest: 36, leg: 48, head: 36, neck: 26, tail: 72, tailCarry: 8, neckAngle: 46, headAngle: -6, mass: 7, gallop: 'rotary', hunter: true },
+    look: 'v2',
+    v2: {
+      palette: { coat: '#e2702f', cream: '#fff2e0', mark: '#4a2430', inner: '#f3b8a0' },
+      R: 0.30,
+      socks: { front: 0.30, hind: 0.26, color: '#4a2430' }, bib: { w: 0.62 }, under: { w: 0.28 },
+      tail: { r: [0.14, 0.19, 0.22, 0.21, 0.17, 0.09], tip: '#fff2e0' },
+      head: {
+        yaw: 34, seat: [0.22, 0.20],
+        ears: { type: 'prick', lon: 58, lat: 52, len: 0.86, w: 0.40, fur: '#fff2e0', tip: 0.35 },
+        muzzle: { len: 1.6, w0: 0.44, w1: 0.22, color: '#fff2e0' },
+        nose: { w: 0.15, h: 0.13 },
+        eyes: { lon: 30, lat: 7, w: 21, h: 24, c: ['#3a2410', '#b8761c', '#f6e06a'] },
+        cheek: { n: 3, from: 6, to: -60, color: 'cream' },
+      },
+    },
+  });
+})(typeof globalThis !== 'undefined' ? globalThis : this);</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>In a script: <code>puppet Red = fox at 250</code>.</p>
+<p>Three things must be there or the drawing stops with an error: <code>v2.palette</code> (with <code>coat</code>), <code>v2.head</code>, and <code>v2.head.eyes.c</code> (the three eye colours). There is no default for any of them.</p>
+<h2 id="fields-of-v2-four-legs">Fields of <code>v2</code> (four legs)</h2>
+<p>Units: <strong>chests</strong> = times <code>body.chest</code>; <strong>height</strong> = <code>body.leg + body.chest</code>; <strong>R</strong> = the radius of the skull. A colour is a CSS colour unless the table says &quot;name or colour&quot;, where a palette key also works.</p>
+<p><code>palette</code> keys: <code>coat</code> (needed), <code>cream</code> (belly, bib, socks, muzzle), <code>mark</code> (stripes, spots, face lines), <code>inner</code> (inside the ears), <code>ear</code>, <code>paw</code>, <code>hoof</code>, <code>claw</code>, <code>horn</code>, <code>muzzle</code>, <code>mane</code>, <code>brush</code> (tail brush). Add your own keys for <code>patches</code>. The classic <code>spec.palette</code> and <code>spec.head</code> are not used.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Unit</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead><tbody>
+<tr><td><code>R</code></td><td>height</td><td>0.25</td><td>head size</td></tr>
+<tr><td><code>line</code></td><td>factor</td><td>from height, 0.62 to 1.15</td><td>outline thickness</td></tr>
+<tr><td><code>lineC</code></td><td>colour</td><td>dark coat</td><td>thin inner lines on paws and creases</td></tr>
+<tr><td><code>tint</code>, <code>tintFar</code></td><td><code>{ shade, shade2, rim }</code></td><td>from <code>coat</code></td><td>shade and light colours of the coat; of the far legs</td></tr>
+<tr><td><code>shadeOver</code>, <code>shadeOver2</code></td><td>colour</td><td><code>#bf8fb0</code>, <code>#dcb2c0</code></td><td>soft shade laid over the body (set them for white or very dark coats)</td></tr>
+<tr><td><code>fat</code></td><td>factor</td><td>1</td><td>trunk thickness</td></tr>
+<tr><td><code>width</code></td><td>factor</td><td>1</td><td>how far apart the legs stand in depth</td></tr>
+<tr><td><code>stance</code></td><td>factor</td><td>1</td><td>the same, for the feet only</td></tr>
+<tr><td><code>legs</code></td><td>factor</td><td>1</td><td>leg thickness (<code>body.thick</code> counts too)</td></tr>
+<tr><td><code>neck0</code>, <code>neck1</code></td><td>factor; R</td><td>1; 0.62</td><td>neck thickness at the body; at the head</td></tr>
+<tr><td><code>paw</code>, <code>toe</code>, <code>ankle</code></td><td>height; factor; paw radii</td><td>0.074; 1; 0.86</td><td>paw size (times <code>body.paw</code>), toe length, ankle thickness</td></tr>
+<tr><td><code>claw</code></td><td>factor</td><td>none</td><td><code>1</code> shows claws; above 1 makes them longer</td></tr>
+<tr><td><code>hoof</code></td><td>height</td><td>0.044</td><td>hoof size, with <code>body.foot: 'hoof'</code></td></tr>
+<tr><td><code>cloven</code>, <code>hoofHigh</code>, <code>hoofWide</code></td><td>flag; factor</td><td>off; 1.25; 1</td><td>split hoof, its height and width</td></tr>
+<tr><td><code>socks</code></td><td><code>{ front, hind, color }</code>, part of the leg from the foot, 0 to 1</td><td>none; colour <code>cream</code></td><td>coloured lower legs. All paws take this colour</td></tr>
+<tr><td><code>legColor</code></td><td>colour</td><td>coat</td><td>lower legs in another colour</td></tr>
+<tr><td><code>under</code></td><td><code>{ w, up, color, legs }</code>, chests</td><td>w 0.36, up 0, <code>cream</code></td><td>pale belly; <code>legs: true</code> runs it down the legs</td></tr>
+<tr><td><code>bib</code></td><td><code>{ w, color }</code>, chests</td><td>w 0.50, <code>cream</code></td><td>pale throat and chest</td></tr>
+<tr><td><code>saddle</code></td><td><code>{ from, to, deg, color }</code></td><td>all needed</td><td>a patch on the back: <code>from</code>, <code>to</code> 0 hip to 1 shoulder, <code>deg</code> how far down the side</td></tr>
+<tr><td><code>crescent</code></td><td>colour</td><td>none</td><td>a curved band low on the neck</td></tr>
+<tr><td><code>pattern</code></td><td><code>{ type: 'stripes', n, w, from, to, lean, full, fork, neck, neckFrom, wn, legs, tail }</code></td><td>n 9, w 0.09 chests, 0.05 to 0.92, lean 0.03, neckFrom 0.34, wn 0.075</td><td>stripes in <code>mark</code>; <code>neck</code> is a count; <code>full</code> runs them to the belly</td></tr>
+<tr><td><code>pattern</code></td><td><code>{ type: 'spots', size, rows: [[degrees down, count]] }</code></td><td>size 0.055, <code>[[22,7],[48,6],[74,5]]</code></td><td>spots in <code>mark</code></td></tr>
+<tr><td><code>tail</code></td><td><code>{ r: [six radii], tip, under, brush, fluff }</code>, chests</td><td>r <code>[0.10, 0.085, 0.075, 0.07, 0.065, 0.05]</code></td><td>tail shape, tip colour, colour under it, a tuft (<code>brush</code>), a feathery edge (<code>fluff</code>). Length is <code>body.tail</code></td></tr>
+<tr><td><code>wool</code></td><td><code>{ n, r, neck: [places], line }</code></td><td>15, 0.20 chests, <code>[0.35, 0.5]</code></td><td>scalloped outline with curls</td></tr>
+<tr><td><code>shaggy</code></td><td>flag</td><td>off</td><td>no crease line at the thigh</td></tr>
+<tr><td><code>crest</code></td><td><code>{ n, h, from, color, bars, barC }</code></td><td>9, 0.26 chests, 0.22, <code>mane</code> or <code>mark</code></td><td>upright mane on the neck; <code>bars</code> stripes it</td></tr>
+<tr><td><code>maneRings</code></td><td>list of <code>{ u, r, n, spike, long, wide, seed, color }</code></td><td>n 13, spike 0.26, long 0, wide 0.92</td><td>rings of locks round the neck: <code>u</code> 0 to 1 along it, <code>r</code> in R</td></tr>
+<tr><td><code>collar</code></td><td><code>{ color, at, w, fit, bell, bellC }</code></td><td>at 0.62, w 0.16 R, bell 0.26 R, gold</td><td>collar and bell; <code>bell: 0</code> for none</td></tr>
+<tr><td><code>scarf</code></td><td><code>{ color, at, dots }</code></td><td>at 0.50</td><td>neckerchief</td></tr>
+<tr><td><code>blanket</code></td><td><code>{ color, trim, dot, tassel, from, to, deg }</code></td><td>from 0.26, to 0.74, deg 96</td><td>a woven cloth over the back</td></tr>
+</tbody></table></div>
+<p>For a one-off shape there are functions: <code>behind(X)</code>, <code>fur(X)</code> (returns extra outline paths), <code>paint(X)</code> (clipped to the body), <code>collarUnder(X)</code>, <code>mane(X, inHead, state)</code>. Read <code>drawQuad</code> in <code>src-human/8-beast.js</code> before using them.</p>
+<p><strong>Body numbers that change the drawing:</strong> sizes, angles, <code>thick</code>, <code>neckThick</code>, <code>neckBend</code>, <code>tuck</code>, <code>paw</code>, <code>foot</code>, <code>hump</code>. <strong>Ignored in <code>v2</code>:</strong> <code>ear</code>, <code>mane</code>, <code>antlers</code>, <code>horns</code>, <code>pattern</code>, <code>tailWidth</code>. Use the <code>v2</code> fields instead.</p>
+<h2 id="the-head-v2head">The head: <code>v2.head</code></h2>
+<p>The head has its own axes: <strong>f</strong> forward, <strong>u</strong> up, <strong>s</strong> to the far side, with 1 = R. A point on the skull is <code>[lon, lat]</code> in degrees: <code>lon</code> 0 is straight ahead, positive goes to the far side, negative to the near side; <code>lat</code> is up.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Unit</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead><tbody>
+<tr><td><code>yaw</code></td><td>degrees</td><td>44</td><td>turn of the head: 90 is profile, 0 faces us. It stays between -20 and 80</td></tr>
+<tr><td><code>seat</code></td><td><code>[f, u]</code>, R</td><td><code>[0.30, 0.22]</code></td><td>where the skull sits, measured from the end of the neck</td></tr>
+<tr><td><code>pitch</code>, <code>pitchK</code></td><td>degrees; factor</td><td>0; 1</td><td>tilt added; how much the motion's head angle counts</td></tr>
+<tr><td><code>down</code></td><td>degrees</td><td>34</td><td>below this the head tips down only partly (grazing)</td></tr>
+<tr><td><code>lookX</code></td><td>-1 to 1</td><td>0.22</td><td>where the pupils rest</td></tr>
+<tr><td><code>smile</code></td><td>0 to 1</td><td>0.5</td><td>corners of the mouth</td></tr>
+<tr><td><code>lid</code></td><td>0 to 1</td><td>0</td><td>eyes always partly closed</td></tr>
+<tr><td><code>coat</code></td><td>colour</td><td>palette <code>coat</code></td><td>a head in another colour</td></tr>
+<tr><td><code>skull</code></td><td>list of balls <code>[f, u, s, r]</code></td><td><code>[[0, 0, 0, 1]]</code></td><td>head shape; add two balls low and wide for cheeks</td></tr>
+<tr><td><code>ears</code></td><td>see below</td><td>prick</td><td></td></tr>
+<tr><td><code>muzzle</code></td><td>see below</td><td></td><td></td></tr>
+<tr><td><code>nose</code></td><td><code>{ type, w, h, color, rim, f, up }</code></td><td><code>pad</code>, 0.24, 0.20, <code>#33202e</code>, f -0.03, up 0.62</td><td>any other <code>type</code> (the files use <code>'hoof'</code>) draws two nostrils</td></tr>
+<tr><td><code>eyes</code></td><td>see below</td><td><code>c</code> needed</td><td></td></tr>
+<tr><td><code>patches</code></td><td>list of <code>{ color, pts: [[lon, lat, r, corner]] }</code></td><td>none</td><td>face markings (name or colour), clipped to the head. Not mirrored: write both sides. <code>r</code> above 1 pushes a point outwards; <code>corner</code> 1 is sharp</td></tr>
+<tr><td><code>lines</code></td><td>list of <code>{ pts: [[lon, lat, r]], w, color, one }</code></td><td>w 0.09 R, <code>mark</code></td><td>face stripes, mirrored unless <code>one: 1</code></td></tr>
+<tr><td><code>cheek</code></td><td><code>{ n, r, spike, from, to, f, u, wide, color }</code></td><td>4, 1.02, 0.16, 24, -68, 0.05, 0, 1, coat</td><td>pointed fur down the jaw; <code>from</code>, <code>to</code> in degrees (name or colour)</td></tr>
+<tr><td><code>ruff</code></td><td>one or a list of <code>{ r, f, u, n, spike, long, wide, seed, color, front }</code></td><td><code>r</code> needed; n 13, spike 0.26</td><td>locks all round the head, in R; <code>front</code> draws over the skull</td></tr>
+<tr><td><code>tuft</code></td><td><code>{ n, len, w, f, color }</code></td><td>3, 0.25, 0.62, 0.12, coat</td><td>hair on the crown</td></tr>
+<tr><td><code>horns</code></td><td><code>{ size, points, lon, lat }</code></td><td>1, 3, 58, 58</td><td>antlers (<code>points</code> 1 to 3 side tines), colour <code>palette.horn</code>. Curved or straight horns are not drawn</td></tr>
+<tr><td><code>crownWool</code></td><td>colour</td><td>none</td><td>a woolly top-knot</td></tr>
+<tr><td><code>chin</code></td><td><code>true</code> or colour</td><td></td><td>lower jaw colour (<code>true</code> = <code>cream</code>)</td></tr>
+<tr><td><code>end</code></td><td><code>{ color, size, back, drop }</code></td><td>1, 0, 0.55</td><td>coloured tip of a long muzzle (name or colour)</td></tr>
+<tr><td><code>whiskers</code></td><td><code>1</code> or colour</td><td>none</td><td></td></tr>
+<tr><td><code>teeth</code></td><td>size</td><td>none</td><td>fangs, seen when the mouth opens</td></tr>
+<tr><td><code>freckles</code></td><td>colour</td><td>none</td><td>whisker dots</td></tr>
+<tr><td><code>lip</code></td><td><code>{ w }</code></td><td>4</td><td>mouth line thickness</td></tr>
+<tr><td><code>back</code>, <code>paint</code>, <code>front</code></td><td>functions <code>(H, state, C)</code></td><td></td><td>your own drawing behind, on, or in front of the head</td></tr>
+</tbody></table></div>
+<p><code>ears</code>: <code>{ type, lon, lat, out, len, w, dir: [f, u, s], face, color, inner, fur, tip, tipC, fold, shut }</code>. <code>type</code> is <code>prick</code> (default), <code>round</code>, <code>leaf</code>, <code>flop</code> or <code>none</code>. Defaults: <code>lon</code> 50, <code>lat</code> 48, <code>out</code> 0.92 (R from the centre), <code>len</code> 0.7 R, <code>w</code> 0.32 R, <code>dir</code> <code>[-0.1, 0.9, 0.42]</code> (where the ear points). <code>fur</code> draws three strokes inside, <code>tip</code> colours that part of the end (0 to 1), <code>fold</code> bends it over at that point, <code>shut</code> hides the inside. For two different ears write <code>{ near: {...}, far: {...} }</code>, and give both.</p>
+<p><code>muzzle</code>: <code>len</code> 1.2 (tip, in f), <code>w0</code> 0.46 and <code>w1</code> 0.34 (radius at root and tip), <code>u0</code> -0.28 and <code>u1</code> -0.30 (height at root and tip), <code>wide</code> 0.10 (half the gap between its two sides), <code>gape</code> 30 (degrees the jaw opens), <code>short</code> 0.75 (jaw length).</p>
+<ul>
+<li>Short muzzle (dog, cat, bear), the default: <code>color</code>, <code>bridge</code> (a band of colour up the nose), <code>pads</code> (<code>0</code> for no whisker pads).</li>
+<li>Long muzzle (<code>long: 1</code>, grazers): one form with the skull. Colour its tip with <code>head.end</code>; <code>color</code> and <code>bridge</code> have no effect.</li>
+</ul>
+<p><code>eyes</code>: <code>{ c: [dark, mid, bright], lon, lat, w, h, r, min, iris, pupil, slit, patch, mark, liner, brow }</code>. Defaults: <code>lon</code> 31, <code>lat</code> 8, <code>w</code> 21, <code>h</code> 24 (100 = R), <code>iris</code> 1.15, <code>pupil</code> 0.55, <code>min</code> 0.10 (an eye turned further away than this is hidden). <code>slit</code> below 1 makes a narrow pupil. <code>patch</code>, <code>mark</code> (a pale stroke under the eye) and <code>liner</code> take a name or colour. <code>brow</code>: <code>{ up, tilt, w, color }</code> (24, 0, 8) or <code>{ fur: colour, up }</code>; leave it out for none.</p>
+<h2 id="the-six-other-bodies">The six other bodies</h2>
+<p>These read only the fields below. <code>palette</code>, <code>tint</code> and <code>line</code> work in all of them. Colours in <code>palette</code> are all needed unless marked optional.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Body</th><th scope="col"><code>palette</code></th><th scope="col"><code>v2</code> fields (default)</th></tr></thead><tbody>
+<tr><td>elephant</td><td><code>coat inner tusk nail tuft mouth</code>, <code>eye: [3]</code></td><td><code>line</code> (1.15), <code>ear</code> size in head sizes (1.5), <code>tusk</code> size (1; <code>0</code> also gives 1), <code>freckle</code> colour, <code>blanket</code>, <code>head: { R: 0.50, yaw: 50, pitch: 10 }</code> (here <code>R</code> is times <code>body.head</code>)</td></tr>
+<tr><td>monkey</td><td><code>coat belly skin fruit vine</code>, optional <code>tip</code>, plus names your head uses</td><td><code>line</code> (0.78), <code>head</code>: all the head fields above, with <code>R</code> 0.62 times <code>body.head</code>, <code>yaw</code> 38, <code>seat</code> <code>[0.34, 0.62]</code></td></tr>
+<tr><td>eagle</td><td><code>coat flight second band head tail beak</code>, optional <code>browC</code></td><td><code>line</code> (0.80), bird head: <code>R</code> 0.62 times <code>body.head</code>, <code>yaw</code> 40</td></tr>
+<tr><td>songbird</td><td><code>coat wing flight bar breast belly head beak leg</code></td><td><code>line</code> (0.60), bird head: <code>R</code> 12.6 px, <code>yaw</code> 36</td></tr>
+<tr><td>frog</td><td><code>coat mark belly web tongue</code>, <code>eye: [3]</code>, optional <code>stripe</code></td><td><code>line</code> (0.62), <code>spots: [[x, y, r]]</code> in body lengths. No head object; sizes come from <code>body</code></td></tr>
+<tr><td>snake</td><td><code>coat mark edge belly tongue</code></td><td><code>line</code> (0.72), <code>fat</code> (1.25), <code>headLen</code> (1.35 times <code>body.head</code>), <code>pattern: { every, width, from }</code> (<strong>needed</strong>: gap between saddles and first one as parts of the length; width as a part of the gap), <code>head</code>: the head fields above, <code>yaw</code> 52 (<code>pitch</code> is ignored)</td></tr>
+</tbody></table></div>
+<p><strong>Bird head</strong> (eagle, songbird) is its own, smaller set: <code>R</code>, <code>yaw</code>, <code>pitch</code>, <code>coat</code> (default <code>palette.head</code>), <code>skull</code> (extra balls added to the round skull), <code>beak: { len: 0.9, w: 0.36, h: 0.34, u: -0.12, hook }</code>, <code>crest: { n: 3, len: 0.5, a0: 66, a1: 138, color }</code>, <code>ruff</code>, <code>patches</code>, <code>lines</code>, <code>blush</code> (a colour), <code>eyes: { c, lon: 38, lat: 8, w: 19, h: 22, min: 0.12, iris: 1.2, pupil: 0.6, brow }</code> where <code>brow</code> is a line thickness.</p>
+<p><code>bird.js</code> is built differently: the motion is in the same file. In your copy, change the name everywhere it is <code>'bird'</code> (the spec <code>name</code>, the <code>name</code> in the object and the key on the last line).</p>
+<h2 id="check-it">Check it</h2>
+<p><strong>1. Draw it</strong> and look.</p>
+<div class="s-code"><pre tabindex="0"><code>node tools/beast.cjs out.png fox &quot;stand:0.6,walk(to=900):1.2&quot; --zoom=-5,55,260 --cols=2 --w=520 --h=420</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p><code>beast.cjs</code> loads <code>extras/puppets/</code> only; for a puppet in a film's folder use <code>check</code> and <code>sheet</code> (step 3). <code>state:seconds</code> is one picture. <code>--zoom=dx,dy,size</code> crops a window <code>size</code> stage px wide, centred <code>dx</code> right of the animal and <code>dy</code> above the ground; it follows a moving animal. Raise <code>dy</code> and <code>size</code> for big animals. <code>--left</code> faces it the other way. Several lines for one picture: <code>&quot;sit;+0.5 bark:2.2&quot;</code>.</p>
+<p>Then draw the fast gaits and the postures: <code>&quot;trot(to=900):1.0,gallop(to=2000):0.9,sit:2,lie:2,bark:0.5&quot;</code> (only states this animal has; a bird flies, a snake slithers).</p>
+<p>Look for:</p>
+<ul>
+<li>Paws or hooves: all there, toes forward, the right colour.</li>
+<li>Both eyes: visible, not cut by the muzzle or an ear.</li>
+<li>Muzzle: long enough, nose on its tip, mouth line under it.</li>
+<li>Feet on the ground line, not sunk or floating; the planted ones stay put from frame to frame.</li>
+<li>Walk and run: no gap where a leg or the neck joins, no coat colour poking through.</li>
+</ul>
+<p><strong>2. Test it.</strong></p>
+<div class="s-code"><pre tabindex="0"><code>node --test tests/animals-v2.test.cjs</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>It draws every state of each animal it selects, at four moments, and fails on broken numbers or a nearly empty picture. It selects every puppet that reports <code>look: 'v2'</code>; any animal with a <code>v2</code> block does that by itself.</p>
+<p><strong>3. Film it.</strong></p>
+<div class="s-code"><pre tabindex="0"><code>node tools/check.cjs films/&lt;folder&gt;        # or a single file.char
+node tools/sheet.cjs films/&lt;folder&gt; s.png --n=14 --from=2 --to=2.7</code></pre><button type="button" class="s-copy">Copy</button></div>
+<div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;fox check&quot;</span> 6s
+stage width=1280 ground=610 scale=80
+puppet Red = fox at 250
+<span class="s-k">0.2</span> <span class="s-n">Red</span>: walk(to=600)
+<span class="s-k">+0</span>  <span class="s-n">Red</span>: trot(to=950)
+<span class="s-k">+0</span>  <span class="s-n">Red</span>: sit()</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>After adding an animal to the library, add its line to the roster in <code>tools/characters.cjs</code> and run <code>npm run characters</code>.</p>
+<h2 id="common-faults">Common faults</h2>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">You see</th><th scope="col">Change</th></tr></thead><tbody>
+<tr><td>Error about <code>eyes</code>, <code>c</code>, <code>palette</code> or <code>pitchK</code></td><td>add <code>v2.head.eyes.c</code>, <code>v2.palette</code>, <code>v2.head</code></td></tr>
+<tr><td>Head too big or small</td><td><code>v2.R</code></td></tr>
+<tr><td>Head floats off the neck, or is buried in it</td><td><code>head.seat</code></td></tr>
+<tr><td>Neck too thick or too thin at the head</td><td><code>neck1</code>; at the body <code>neck0</code> or <code>body.neckThick</code></td></tr>
+<tr><td>Face too side-on, far eye missing</td><td>lower <code>head.yaw</code>, or raise <code>eyes.lon</code> a little and check again</td></tr>
+<tr><td>Face too frontal, muzzle looks short</td><td>raise <code>head.yaw</code> or <code>muzzle.len</code></td></tr>
+<tr><td>Muzzle covers an eye</td><td>raise <code>eyes.lat</code>, or lower <code>muzzle.u0</code></td></tr>
+<tr><td>Ears sit wrong, or lie inside the head</td><td><code>ears.lon</code>, <code>ears.lat</code>, <code>ears.out</code>, <code>ears.dir</code></td></tr>
+<tr><td>Antlers or ears set in <code>body</code> do not appear</td><td>use <code>head.horns</code> and <code>head.ears</code></td></tr>
+<tr><td>Paws too big or small</td><td><code>v2.paw</code> (hooves: <code>v2.hoof</code>)</td></tr>
+<tr><td>Legs like sticks, or like logs</td><td><code>v2.legs</code> or <code>body.thick</code></td></tr>
+<tr><td>Legs hidden behind each other</td><td><code>width</code> or <code>stance</code></td></tr>
+<tr><td>Outline too heavy or faint</td><td><code>line</code></td></tr>
+<tr><td>Coat looks grey or muddy in shade</td><td><code>tint.shade</code>, <code>shadeOver</code>, <code>shadeOver2</code></td></tr>
+<tr><td>White or dark animal loses its form</td><td><code>tint</code>, <code>tintFar</code>, <code>lineC</code></td></tr>
+<tr><td>Paws are cream when only the front has socks</td><td>set <code>socks.color</code>, or leave <code>socks</code> out and use <code>palette.paw</code></td></tr>
+<tr><td>A marking is missing</td><td><code>color</code> names a key that is not in <code>palette</code>, or the points are on the far side (positive <code>lon</code>)</td></tr>
+<tr><td>Test does not list your animal</td><td>it needs <code>look: 'v2'</code> and a <code>v2</code> block, and its file in <code>extras/puppets/</code></td></tr>
+<tr><td>A field does nothing</td><td>check the spelling against the tables: unknown fields are ignored in silence. Some files carry <code>muzzle.chin</code>, <code>head.blush</code> (four legs) and <code>lip.color</code>, which also do nothing</td></tr>
+</tbody></table></div>
+<h2 id="make-it-memorable">Make it memorable</h2>
+<p>One strong silhouette, three or four colours, one signature detail. Then look at the picture before you say it is done.</p>
+<nav class="g-next" aria-label="Previous and next">
+<a href="make-a-person.html"><span>Previous</span>Make a person</a>
+<a class="n" href="your-own-page.html"><span>Next</span>Your own page or video</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/ANIMALS-V2.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#the-look">The look</a></li>
+<li><a href="#how-it-fits-together">How it fits together</a></li>
+<li><a href="#a-complete-four-legged-animal">A complete four-legged animal</a></li>
+<li><a href="#fields-of-v2-four-legs">Fields of <code>v2</code> (four legs)</a></li>
+<li><a href="#the-head-v2head">The head: <code>v2.head</code></a></li>
+<li><a href="#the-six-other-bodies">The six other bodies</a></li>
+<li><a href="#check-it">Check it</a></li>
+<li><a href="#common-faults">Common faults</a></li>
+<li><a href="#make-it-memorable">Make it memorable</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

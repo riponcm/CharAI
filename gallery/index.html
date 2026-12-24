@@ -1,27 +1,24 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CharAI gallery: 2D character animation from a text script</title>
-<meta name="description" content="CharAI draws 2D characters from data and moves them from a short text script. Watch scenes, copy a script, meet the characters.">
-<link rel="icon" href="data:,">
+<html lang="en"><head>
+<!-- site:head -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CharAI gallery: scenes, characters, films and classics</title>
+<meta name="description" content="The CharAI gallery in one place: ready scenes with their scripts, the character library, films, the playground and the classic v1 pages.">
+<link rel="canonical" href="https://riponcm.github.io/CharAI/gallery/">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="website"><meta property="og:title" content="CharAI gallery: scenes, characters, films and classics"><meta property="og:description" content="The CharAI gallery in one place: ready scenes with their scripts, the character library, films, the playground and the classic v1 pages."><meta property="og:url" content="https://riponcm.github.io/CharAI/gallery/"><meta property="og:image" content="https://riponcm.github.io/CharAI/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<!-- /site:head -->
 <style>
-:root { color-scheme: light dark; --page:#f7f4ee; --card:#fdfbf7; --raised:#efe9df; --ink:#1f1b16; --second:#5e554a; --line:rgba(31,27,22,.12); --accent:#c2410c; --link:#a83808; }
-@media (prefers-color-scheme: dark) { :root { --page:#12110f; --card:#1c1a18; --raised:#262421; --ink:#efe9de; --second:#aaa398; --line:rgba(239,233,222,.12); --accent:#f08a4b; --link:#f08a4b; } }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--page); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-a { color:var(--link); }
-:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-header, main, footer { max-width:1100px; margin:0 auto; padding-left:16px; padding-right:16px; }
-header { padding-top:48px; padding-bottom:8px; }
-h1 { font-size:clamp(2rem,6vw,3rem); font-weight:500; margin:0 0 8px; line-height:1.15; }
-h1::before { content:""; display:block; width:40px; height:3px; background:var(--accent); margin-bottom:14px; }
-.lead { max-width:40em; color:var(--second); font-size:1.08rem; margin:0; }
-h2 { font-size:1.35rem; font-weight:500; margin:44px 0 12px; }
-.doors { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:12px; margin-top:28px; }
-.door { display:block; padding:14px 16px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--second); text-decoration:none; font-size:.92rem; line-height:1.45; }
-.door b { display:block; color:var(--ink); font-weight:500; font-size:1.1rem; margin-bottom:2px; }
-.door:hover { border-color:var(--second); }
-.trailer { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:14px; border:1px solid var(--line); background:var(--raised); }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:16px; }
+.doors { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:16px; margin:0; }
+.doors .s-card { padding:18px 20px 20px; }
+.doors b { font-size:1.2rem; font-weight:600; margin-bottom:6px; }
+.doors span { color:var(--second); font-size:.95rem; line-height:1.5; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); gap:20px; margin-bottom:24px; }
 .card { margin:0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; min-width:0; }
 .play, .card video { display:block; width:100%; aspect-ratio:16/9; border:0; padding:0; background:var(--raised); cursor:pointer; }
 .play { position:relative; font:inherit; color:var(--ink); }
@@ -29,29 +26,34 @@ h2 { font-size:1.35rem; font-weight:500; margin:44px 0 12px; }
 .play picture img, .play video { display:block; width:100%; height:100%; object-fit:cover; }
 .play video { position:absolute; inset:0; pointer-events:none; }
 .tag { position:absolute; right:8px; bottom:8px; z-index:1; font-size:.75rem; line-height:1; padding:5px 8px; border-radius:8px; background:var(--card); border:1px solid var(--line); }
-figcaption { padding:10px 12px 12px; font-size:.92rem; }
-figcaption a { font-size:.85rem; }
-footer { padding-top:40px; padding-bottom:48px; color:var(--second); font-size:.9rem; }
+figcaption { padding:10px 14px 14px; font-size:.95rem; }
+figcaption a { font-size:.88rem; }
 </style></head>
 <body>
-<header>
+<!-- site:header -->
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<!-- /site:header -->
+<main id="main" class="s-main">
+<div class="s-top">
   <h1>CharAI gallery</h1>
-  <p class="lead">CharAI is a 2D character animation engine. A character is a data file, a film is a short text script, and no frames are drawn by hand. Watch a clip here, copy its script and change it.</p>
-  <nav class="doors" aria-label="Gallery pages">
-    <a class="door" href="scenes.html"><b>Scenes (206)</b>Short clips, each with the script that makes it.</a>
-    <a class="door" href="characters.html"><b>Characters</b>Every character, with a line to use it and a prompt to change it.</a>
-    <a class="door" href="../playground/"><b>Playground</b>Pick a character and try actions in your browser.</a>
-    <a class="door" href="classic.html"><b>Classic</b>The films made with v1.x and its characters.</a>
-  </nav>
-</header>
-<main>
-  <section aria-labelledby="h-trailer">
-    <h2 id="h-trailer">Trailer</h2>
-    <video class="trailer" controls playsinline preload="none" poster="../media/trailer.webp" width="1280" height="720" aria-label="CharAI trailer"><source src="../media/trailer.mp4" type="video/mp4"></video>
-  </section>
-  <section aria-labelledby="h-featured">
-    <h2 id="h-featured">A few scenes</h2>
-    <div class="grid">
+  <p class="s-lead">A character is a data file, a film is a short text script, and no frames are drawn by hand. Choose where to start.</p>
+</div>
+<nav class="doors" aria-label="Gallery pages">
+  <a class="s-card" href="scenes.html"><b>Scenes (206)</b><span>Short clips, each with the script that makes it.</span></a>
+  <a class="s-card" href="characters.html"><b>Characters</b><span>Every character, with a line to use it and a prompt to change it.</span></a>
+  <a class="s-card" href="../watch/"><b>Films</b><span>Whole films made with CharAI. Watch them in your browser.</span></a>
+  <a class="s-card" href="../playground/"><b>Playground</b><span>Pick a character and try actions in your browser.</span></a>
+  <a class="s-card" href="classic.html"><b>Classic</b><span>The films made with v1.x and its characters.</span></a>
+</nav>
+<p><a href="../watch/trailer.html">Watch the trailer</a></p>
+<section class="s-sec" aria-labelledby="h-featured">
+  <h2 id="h-featured">A few scenes</h2>
+  <div class="grid">
     <figure class="card">
       <button type="button" class="play" data-src="../media/scenes/kai-hello.mp4" aria-label="Play the clip: Kai waves hello"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="><img src="../media/scenes/kai-hello.webp" width="256" height="144" loading="lazy" decoding="async" alt="Kai waves hello"></picture><span class="tag" aria-hidden="true">Play</span></button>
       <figcaption>Kai waves hello<br><a href="scenes.html#kai">More with kai</a></figcaption>
@@ -65,10 +67,6 @@ footer { padding-top:40px; padding-bottom:48px; color:var(--second); font-size:.
       <figcaption>Tara the tiger: stalks, crouches and pounces<br><a href="scenes.html#tiger">More with tiger</a></figcaption>
     </figure>
     <figure class="card">
-      <button type="button" class="play" data-src="../media/scenes/listen-three.mp4" aria-label="Play the clip: Two friends listen to Rosa"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="><img src="../media/scenes/listen-three.webp" width="256" height="144" loading="lazy" decoding="async" alt="Two friends listen to Rosa"></picture><span class="tag" aria-hidden="true">Play</span></button>
-      <figcaption>Two friends listen to Rosa<br><a href="scenes.html#together">More together</a></figcaption>
-    </figure>
-    <figure class="card">
       <button type="button" class="play" data-src="../media/scenes/elephant-trumpet.mp4" aria-label="Play the clip: Tembo the elephant: lifts the trunk and trumpets"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="><img src="../media/scenes/elephant-trumpet.webp" width="256" height="144" loading="lazy" decoding="async" alt="Tembo the elephant: lifts the trunk and trumpets"></picture><span class="tag" aria-hidden="true">Play</span></button>
       <figcaption>Tembo the elephant: lifts the trunk and trumpets<br><a href="scenes.html#elephant">More with elephant</a></figcaption>
     </figure>
@@ -77,36 +75,24 @@ footer { padding-top:40px; padding-bottom:48px; color:var(--second); font-size:.
       <figcaption>Gran dances a little<br><a href="scenes.html#gran">More with gran</a></figcaption>
     </figure>
     <figure class="card">
-      <button type="button" class="play" data-src="../media/scenes/carry-pickup.mp4" aria-label="Play the clip: Tess picks up a heavy box"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="><img src="../media/scenes/carry-pickup.webp" width="256" height="144" loading="lazy" decoding="async" alt="Tess picks up a heavy box"></picture><span class="tag" aria-hidden="true">Play</span></button>
-      <figcaption>Tess picks up a heavy box<br><a href="scenes.html#together">More together</a></figcaption>
-    </figure>
-    <figure class="card">
-      <button type="button" class="play" data-src="../media/scenes/wild-cat-bird.mp4" aria-label="Play the clip: Cat and bird: the pounce that comes too late"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="><img src="../media/scenes/wild-cat-bird.webp" width="256" height="144" loading="lazy" decoding="async" alt="Cat and bird: the pounce that comes too late"></picture><span class="tag" aria-hidden="true">Play</span></button>
-      <figcaption>Cat and bird: the pounce that comes too late<br><a href="scenes.html#animals">More animals</a></figcaption>
-    </figure>
-    <figure class="card">
-      <button type="button" class="play" data-src="../media/scenes/titan-throw.mp4" aria-label="Play the clip: The long pass"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="><img src="../media/scenes/titan-throw.webp" width="256" height="144" loading="lazy" decoding="async" alt="The long pass"></picture><span class="tag" aria-hidden="true">Play</span></button>
-      <figcaption>The long pass<br><a href="scenes.html#titan">More with titan</a></figcaption>
-    </figure>
-    <figure class="card">
       <button type="button" class="play" data-src="../media/scenes/eagle-fly.mp4" aria-label="Play the clip: Aru the eagle: beats its wings in flight"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="><img src="../media/scenes/eagle-fly.webp" width="256" height="144" loading="lazy" decoding="async" alt="Aru the eagle: beats its wings in flight"></picture><span class="tag" aria-hidden="true">Play</span></button>
       <figcaption>Aru the eagle: beats its wings in flight<br><a href="scenes.html#eagle">More with eagle</a></figcaption>
     </figure>
-    <figure class="card">
-      <button type="button" class="play" data-src="../media/scenes/rosa-sing.mp4" aria-label="Play the clip: Rosa sings"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="><img src="../media/scenes/rosa-sing.webp" width="256" height="144" loading="lazy" decoding="async" alt="Rosa sings"></picture><span class="tag" aria-hidden="true">Play</span></button>
-      <figcaption>Rosa sings<br><a href="scenes.html#rosa">More with rosa</a></figcaption>
-    </figure>
-    <figure class="card">
-      <button type="button" class="play" data-src="../media/scenes/monkey-swing.mp4" aria-label="Play the clip: Miko the monkey: swings on a vine"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="><img src="../media/scenes/monkey-swing.webp" width="256" height="144" loading="lazy" decoding="async" alt="Miko the monkey: swings on a vine"></picture><span class="tag" aria-hidden="true">Play</span></button>
-      <figcaption>Miko the monkey: swings on a vine<br><a href="scenes.html#monkey">More with monkey</a></figcaption>
-    </figure>
-    </div>
-    <p><a href="scenes.html">See all 206 scenes</a></p>
-  </section>
+  </div>
+  <div class="s-btns"><a class="s-btn" href="scenes.html">See all 206 scenes</a></div>
+</section>
 </main>
-<footer>
-  <p>CharAI is open source (Apache 2.0). Code and documents are on <a href="https://github.com/riponcm/CharAI">GitHub</a>.</p>
+<!-- site:footer -->
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
 </footer>
+<!-- /site:footer -->
 <script>
 (function(){
 function clip(button){
