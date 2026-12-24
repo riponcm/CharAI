@@ -1,6 +1,6 @@
 film "Physics Test" 13s
 set hillside day
-actor Kai = skin kai at 380
+actor Kai = skin classic-kai at 380
 
 # 0-1.8 s: close-up (head to thigh, Kai at 35% of the frame) while a gust streams his hair
 # tufts, scarf, pouch and hem back; they settle as it dies away

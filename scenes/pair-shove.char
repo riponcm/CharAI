@@ -1,0 +1,6 @@
+film "Hey, stop that" 3.8s
+stage width=1280 ground=610 scale=108
+actor Pia = skin pia at 460
+actor Kai = skin kai at 770
+0 cam: cut(to=640, zoom=1)
+0.2 Pia: shove(with=Kai)

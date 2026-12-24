@@ -1,0 +1,5 @@
+film "Bram yawns and stretches" 4.5s
+stage width=1280 ground=610 scale=72
+actor Bram = skin bram at 640
+0 Bram: turn(to=front), mood(tired)
+0.8 Bram: yawn()

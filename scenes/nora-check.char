@@ -1,0 +1,7 @@
+film "Nora checks the track" 5s
+stage width=1280 ground=610 scale=82
+actor Nora = skin nora at 420
+0 Nora: walk(to=660), look(at=down), face(determined)
++0.1 Nora: kneel()
++1.4 Nora: look(at=front), face(happy)
++0.1 Nora: stand()

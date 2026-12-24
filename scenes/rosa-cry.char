@@ -1,0 +1,5 @@
+film "Rosa cries" 4.5s
+stage width=1280 ground=610 scale=90
+actor Rosa = skin rosa at 640
+0 Rosa: turn(to=front), mood(sad)
+0.8 Rosa: cry()

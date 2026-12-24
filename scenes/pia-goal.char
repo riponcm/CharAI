@@ -1,0 +1,6 @@
+film "Pia celebrates" 4.5s
+stage width=1280 ground=610 scale=83
+actor Pia = skin pia at 640
+0 Pia: turn(to=front), mood(happy)
+0.7 Pia: jumpjoy()
+2.6 Pia: fistpump(), face(excited)

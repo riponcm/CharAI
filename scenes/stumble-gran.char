@@ -1,0 +1,7 @@
+film "Gran trips and catches herself" 4.5s
+stage width=3000 ground=670 scale=130
+actor T = skin gran at 700
+0 cam: follow(T)
+0 T: walk(to=800)
++0 T: stumble(), face(surprised)
+3.6 T: face(happy)

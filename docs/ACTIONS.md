@@ -1,7 +1,9 @@
 # ACTIONS.md: the CharAI action catalogue, moods, and writing a new action
 
 An **action** (`2.0 Mia: bow()`) is a small file of key poses in body terms, so one file works on
-a toddler, a fat man and a tall thin woman. CharAI adds smooth curves, trailing head and
+a toddler, a fat man and a tall thin woman, classic or new-look. New-look people can turn to the camera
+(`turn(to=front)`) and an action file may say where its hands go in depth with `depth: { ... }` ([PEOPLE.md](PEOPLE.md)):
+clapping, folded arms and waving read best from the front, bowing and pointing from the side. CharAI adds smooth curves, trailing head and
 arms, anticipation and settle, weight, mood, hand keep-out, planted feet and blending.
 
 ## 1. Catalogue
@@ -24,6 +26,8 @@ table at `['hip', ahead, up]`; its grab key is at 0.65 s times the body's tempo;
 it), `explain(for=0)` (both hands: offer palms up, size, set down, turn over), `pointbeckon(times=2)`
 (point, then beckon with the same raised hand), `beckon(times=3)` (palm up, fingers curl),
 `dismiss()` (a backhand flick), `shakehead(times=3)`.
+
+`stumble()` catches a toe, takes two quick steps and wobbles; one foot is always on the ground.
 
 ## 2. Moods
 

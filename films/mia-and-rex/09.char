@@ -1,0 +1,8 @@
+film "Low point" 6s
+stage width=1600 ground=610 scale=68
+actor Mia = skin mia at 640
+0 cam: cut(to=640, zoom=1.6)
+0 cam: zoom(2.2, over=4.5)
+0 Mia: mood(sad), slump()
+1.6 Mia: cry()
+2.2 caption: "Rex is gone...", by=Mia, for=3

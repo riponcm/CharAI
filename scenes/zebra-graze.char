@@ -1,0 +1,7 @@
+film "Zee the zebra: grazes and shakes" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Zee = zebra at 610
+
+0 cam: cut(to=640, zoom=2.1)
+0 Zee: graze(for=2.8)
++0 Zee: shake()

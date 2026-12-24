@@ -1,6 +1,6 @@
 # More animals: elephant, monkey, flying bird
 
-Each is a source file (mechanics) plus a puppet file (numbers, palette, head). Every state takes `for=`; moving states take `to=` and `speed=` (px/s); `turn()` works for all.
+Each is a source file (mechanics) plus a puppet file (numbers, palette, head). The files named below are the new look; `classic-elephant`, `classic-monkey`, `classic-eagle` are the drawings from before v2.0.0, and the palette and head notes here describe those (new look: [ANIMALS-V2.md](ANIMALS-V2.md)). Every state takes `for=`; moving states take `to=` and `speed=` (px/s); `turn()` works for all.
 
 ## Elephant (`src/trunk.js`, `extras/puppets/elephant.js`)
 
@@ -83,4 +83,4 @@ Body numbers (px): `body` 66, `depth` 30, `head` 24, `tail` 42, `leg` 34, `wing`
 
 Adapt: a gull is `{ body: 50, wing: [24, 36, 34], primary: 40 }` with grey and white; a heron `{ leg: 60, wing: [30, 40, 30] }`.
 
-Palettes: see the `C` object at the top of each puppet file (one shadow tone per colour). Known gaps: the ears spread as a flat cheat, banking is only a tilt, wings beat in unison.
+Classic palettes: see the `C` object at the top of each `classic-` puppet file (one shadow tone per colour). Known gaps: the ears spread as a flat cheat, banking is only a tilt, wings beat in unison.

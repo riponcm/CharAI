@@ -1,0 +1,6 @@
+film "Pia sprints and jumps" 4.5s
+stage width=6000 ground=610 scale=83
+actor Pia = skin pia at 700
+0 cam: follow(Pia)
+0 Pia: run(to=1900), face(determined)
++0 Pia: jump(to=2300, height=1.2)

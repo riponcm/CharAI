@@ -1,6 +1,6 @@
 film "Dog: sniff, bark, lie down" 5s
 stage width=1280 ground=560 scale=68
-puppet Rex = dog at 600
+puppet Rex = classic-dog at 600
 
 0.0  cam: cut(to=640, zoom=2.2)
 0.2  Rex: sniff(for=1.8)

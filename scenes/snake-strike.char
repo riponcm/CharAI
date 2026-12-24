@@ -1,0 +1,8 @@
+film "Sasi the snake: rears and strikes" 4s
+stage width=1280 ground=600 scale=68
+puppet Sasi = snake at 720
+
+0 cam: cut(to=640, zoom=2.99)
+0 Sasi: rear(for=1.8)
++0 Sasi: strike()
++0 Sasi: look(at=front)

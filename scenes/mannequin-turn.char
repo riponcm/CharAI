@@ -1,0 +1,7 @@
+film "Mannequin turns to camera" 4.5s
+stage width=1280 ground=610 scale=81
+actor Mannequin = skin mannequin at 440
+0 Mannequin: walk(to=640)
++0.1 Mannequin: turn(to=threequarter)
++0.2 Mannequin: turn(to=front)
++0.5 Mannequin: turn(to=side)

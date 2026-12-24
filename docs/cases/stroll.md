@@ -1,5 +1,7 @@
 # Case: relaxed stroll
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/stroll.webp)
 
 [Watch the clip](../../media/cases/stroll.mp4) · [Film](../../films/case-stroll/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -31,8 +33,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "A relaxed stroll" 5s
 stage width=2900 ground=600 scale=60
-actor Tess = skin tess at 500
-actor Skye = skin skye at 800
+actor Tess = skin classic-tess at 500
+actor Skye = skin classic-skye at 800
 0 Skye: walk(to=2200, gait=stroll), face(happy)
 0 Tess: walk(to=2200, gait=stroll), face(happy)
 0 cam: frame(on=Skye+Tess, top=head, bottom=feet, over=0)
@@ -42,7 +44,7 @@ actor Skye = skin skye at 800
 
 Each change below was run through `node tools/check.cjs films/case-stroll` and printed `OK`. Copy the folder first if you want to keep the original.
 
-1. Another skin: on the Skye line change `skin skye` to `skin kai` (a shared skin in `skins/`).
+1. Another skin: on the Skye line change `skin classic-skye` to `skin classic-kai` (a shared skin in `skins/`).
 2. Another gait: change `gait=stroll` to `gait=hurry` on both walk lines.
 3. Another gait number: write `walk(to=2200, gait=stroll, cadence=0.7, lean=-6)` on both walk lines (per-call `stride`, `cadence`, `swing`, `bounce` multiply, `lean` adds degrees).
 

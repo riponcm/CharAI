@@ -1,6 +1,6 @@
 film "Camel: pacing, then slow and stop" 5s
 stage width=2400 ground=560 scale=68
-puppet Cam = camel at 340
+puppet Cam = classic-camel at 340
 
 0.0  cam: cut(to=470, zoom=1.8)
 0.0  Cam: trot(to=1800, speed=540)

@@ -1,0 +1,11 @@
+film "Zebras: a family on the run" 4s
+stage width=6000 ground=600 scale=68
+puppet Zuri = zebra at 1270 scale=0.88
+puppet Zee = zebra at 820
+puppet Zola = zebra at 1042 scale=0.6
+
+0.0  cam: cut(to=1030, zoom=1.4)
+0.0  Zuri: gallop(to=4290, for=4.6)
+0.10 Zee: gallop(to=3800, for=4.47)
+0.06 Zola: gallop(to=4030, for=4.5)
+0.0  cam: follow(Zola, over=0.5)

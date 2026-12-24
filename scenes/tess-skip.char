@@ -1,0 +1,6 @@
+film "Tess goes skipping" 4.5s
+stage width=1280 ground=610 scale=90
+actor Tess = skin tess at 260
+0.2 Tess: skip()
++0 Tess: skip()
++0 Tess: turn(to=front), face(happy)

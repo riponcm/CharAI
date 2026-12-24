@@ -1,0 +1,8 @@
+film "Woolly the lamb: bleats and wags" 4s
+stage width=1280 ground=600 scale=68
+puppet Woolly = lamb at 630
+
+0 cam: cut(to=640, zoom=4.06)
+0 Woolly: look(at=up, for=0.8)
++0 Woolly: bark(times=2)
++0 Woolly: wag()

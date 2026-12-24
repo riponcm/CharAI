@@ -1,18 +1,12 @@
-// puppets/frog.js - Fern, a leaf-green pond frog with olive blotches, a dark eye mask, a cream throat and gold eyes.
-// Built on src/hopper.js (CharHopper): body numbers + a palette + spots. See docs/ANIMALS-OTHER.md.
-//   puppet Fern = frog at 400
-//   0.2 Fern: croak(times=2)    +0 Fern: hop(to=500)    +0 Fern: leap(to=800)    Fern: tongue(at=Fly)
-// States: sit hop leap crawl croak tongue look (and turn).
+// puppets/frog.js - the frog in the new look: leaf green, gold eyes, round toe pads. The motion is src/hopper.js.
+// The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
 (function (g) {
   'use strict';
-  const H = g.CharHopper;
-  if (!H) return;   // needs src/hopper.js loaded first
+  const H = g.CharHopper; if (!H) return;
   (g.CharPuppets = g.CharPuppets || {}).frog = H.make({
     name: 'frog',
     body: { length: 50, thigh: 0.52, shin: 0.5, foot: 0.64, arm: 0.2, fore: 0.21, hand: 0.13, eye: 0.1, sitPitch: 24 },
-    palette: { skin: '#79b34a', skinDark: '#548a31', spot: '#3c6527', belly: '#f1ead0', bellyDark: '#d2c79f',
-      eye: '#e8b53a', pupil: '#1a1613', mask: '#3f5a26', tongue: '#ea7482', mouth: '#7a2e36' },
-    // blotches on the back: [x, y, r] in body lengths (hip joint at 0, snout near x 0.88, back near y 0.24)
-    spots: [[0.06, 0.15, 0.05], [0.24, 0.19, 0.05], [0.16, 0.06, 0.035], [0.4, 0.17, 0.032], [-0.06, 0.06, 0.03]],
+    look: 'v2',
+    v2: { palette: { coat: '#7cc243', mark: '#3f8f3c', belly: '#fff2cf', web: '#f79a4a', stripe: '#d8ee6a', tongue: '#f27a88', eye: ['#a8641c', '#f7b52c', '#fff08a'] } },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

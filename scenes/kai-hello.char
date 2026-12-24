@@ -1,0 +1,7 @@
+film "Kai waves hello" 5s
+stage width=1280 ground=610 scale=76
+actor Kai = skin kai at 360
+0 Kai: walk(to=520), face(happy)
++0 Kai: turn(to=front)
++0 Kai: wave()
++0.1 Kai: bounce(times=2), face(excited)

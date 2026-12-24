@@ -13,18 +13,17 @@ films/**/*.png
 # internal working notes, not published
 ROADMAP.md
 RELEASE-CHECKLIST.md
-# media/, gallery/ and docs/img/ are tracked on purpose (nothing above matches them)
+# scenes/, media/, gallery/ and docs/img/ are tracked on purpose (nothing above matches them)
 # the gallery clips are the exception to the *.mp4 rule above
 !media/*.mp4
 !media/cases/*.mp4
-# pages generated next to single-file .char examples (rebuilt by tools/check.cjs)
-examples/conversation.html
-examples/hello.html
-examples/hug-and-handover.html
-examples/local-action.html
-examples/montage.html
-examples/moods.html
-examples/skill-demo.html
-examples/walk-run-jump.html
+!media/scenes/*.mp4
+# pages generated next to single-file .char scripts (rebuilt by tools/check.cjs)
+films/mia-and-rex/*.html
+examples/*.html
+!examples/host.html
+!examples/page.html
+!examples/timeline.html
+scenes/*.html
 # owner's notes
 docs/SEO-NOTES.md

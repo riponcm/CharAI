@@ -1,0 +1,4 @@
+film "Mannequin walks" 4.6s
+stage width=1280 ground=610 scale=81
+actor Mannequin = skin mannequin at 190
+0.2 Mannequin: walk(to=1090)

@@ -1,0 +1,6 @@
+film "A slow greeting" 5s
+stage width=1280 ground=610 scale=82
+actor Sage = skin oldman at 480
+0 Sage: walk(to=620, gait=stroll), mood(happy)
++0 Sage: turn(to=front)
++0 Sage: wave()

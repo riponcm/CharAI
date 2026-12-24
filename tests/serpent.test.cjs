@@ -5,7 +5,7 @@ const path = require('node:path');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
 const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'demo'));
 const S = globalThis.CharSerpent;
-const snake = () => lib.puppets.snake;
+const snake = () => lib.puppets['classic-snake'];
 
 // a move as the stage builds it, and the ctx the stage hands to pose (flat ground at y=560)
 function ctxFor(def, moves, changes, t) {
@@ -81,7 +81,7 @@ test('rear raises the head in an S; strike straightens toward the target and com
 });
 
 test('snake: same frame for any seek order, and the cases check clean', () => {
-  const src = 'film "t" 5s\nstage width=1600 ground=560\npuppet Fern = frog at 780\npuppet Sable = snake at 250\n' +
+  const src = 'film "t" 5s\nstage width=1600 ground=560\npuppet Fern = classic-frog at 780\npuppet Sable = classic-snake at 250\n' +
     '0 Sable: slither(to=600, rise=0.8)\n+0 Sable: coil()\n+0 Sable: rear()\n+0 Sable: strike(at=Fern)\n0.5 Fern: leap(to=1000)\n';
   const P = CharScript.parse(src);
   assert.deepStrictEqual(CharScript.validate(P, lib).filter(d => d.severity === 'error'), []);

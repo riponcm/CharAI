@@ -3,5 +3,5 @@
 <rect x="64" y="40" width="40" height="4" rx="2" fill="@ACCENT@"/>
 <g font-family='@FONT@'>
 <text x="60" y="136" font-size="96" font-weight="600" letter-spacing="-2" fill="@INK@">CharAI</text>
-<text x="64" y="184" font-size="28" font-weight="400" fill="@SEC@">Draw any person as data. Direct them with a script.</text>
+<text x="64" y="184" font-size="28" font-weight="400" fill="@SEC@">Draw a character once. Direct it with a script.</text>
 </g>

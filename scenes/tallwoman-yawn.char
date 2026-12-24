@@ -1,0 +1,6 @@
+film "A very long stretch" 5s
+stage width=1280 ground=610 scale=72
+actor Iris = skin tallwoman at 520
+0 Iris: walk(to=620)
++0 Iris: turn(to=front)
++0 Iris: yawn()

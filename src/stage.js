@@ -259,6 +259,14 @@
   const SERIF = `Georgia, 'Palatino Linotype', 'Times New Roman', serif`;
 
   // ======================================================================================
+  // The skin a skin extends. Before v2.0.0 every person was drawn in the classic format; those people are now
+  // called classic-<name>, so a classic skin that extends a plain name still gets the body it was written for.
+  const CLASSIC_KEYS = ['build', 'proportions', 'parts', 'swaps', 'palette', 'outline', 'headTop', 'farShade', 'grip', 'handZ'];
+  function baseName(skin, skins) {
+    const n = skin.extends, b = skins[n];
+    return !skin.look && CLASSIC_KEYS.some(k => skin[k] !== undefined) && b && b.look === 'v2' && skins['classic-' + n] ? 'classic-' + n : n;
+  }
+
   function compile(parsed, libIn, opts) {
     opts = opts || {};
     if (typeof parsed === 'string') parsed = CharScript.parse(parsed);
@@ -353,12 +361,16 @@
     // ----- actors -----
     // a skin may say extends: '<other skin>' and change only some keys (usually the palette);
     // a key set to null in parts, swaps or chains removes that item of the base skin
+    // a skin written in the classic format (build, parts, palette ...) on a name that is now a new-look person
+    // is built on the classic one: extends: 'mannequin' from before v2.0.0 means 'classic-mannequin'
     const skinOf = name => {
       const s = lib.skins[name];
-      if (!s || !s.extends || !lib.skins[s.extends] || s.extends === name) return s || null;
-      const base = skinOf(s.extends);
+      if (!s || !s.extends) return s || null;
+      const from = baseName(s, lib.skins);
+      if (!lib.skins[from] || from === name) return s;
+      const base = skinOf(from);
       const m = Object.assign({}, base, s);
-      for (const k of ['palette', 'proportions', 'swaps', 'parts', 'chains', 'build', 'motion', 'springs']) if (base[k] && s[k]) m[k] = Object.assign({}, base[k], s[k]);
+      for (const k of ['palette', 'proportions', 'swaps', 'parts', 'chains', 'build', 'motion', 'springs', 'body', 'face', 'hair', 'wear']) if (base[k] && s[k]) m[k] = Object.assign({}, base[k], s[k]);
       for (const k of ['parts', 'swaps', 'chains']) if (m[k]) { m[k] = Object.assign({}, m[k]); for (const q of Object.keys(m[k])) if (m[k][q] === null) delete m[k][q]; }
       delete m.extends;
       return m;
@@ -369,9 +381,27 @@
       const start = placeOf(a.at) || [200, ground(200)];
       const env = { ground, anchors, scale: actorScale * a.scale, x: start[0], facing: a.facing, width: W, height: H,
         grid: w => { const G = gridAt(a.name, toReal(w)); return G ? G.g : 0; },
-        wind: w => windAt(toReal(w)) };   // beat grid step (s) at world time w, 0 = none
+        wind: w => windAt(toReal(w)), carry: {} };   // beat grid step (s) at world time w, 0 = none
+      // two-handed props a v2 person holds against the belly (docs/PROPS.md), with their scale=
+      for (const p of P.props) if (((lib.props || {})[p.kind] || {}).carry) env.carry[p.name] = p.scale || 1;
       return { name: a.name, decl: a, skin, env, events: [], perf: null, P: Perf };
     });
+    // who says what, for idle listeners (listen=off on the actor or the stage switches it off)
+    for (const A of actors) {
+      A.env.name = A.name;
+      A.env.listen = A.decl.listen !== false && !(P.stage && P.stage.listen === false);
+      const cache = new Map();
+      A.env.hear = () => {
+        const out = [];
+        for (const B of actors) {
+          if (B === A || !B.perf || !B.perf.lines) continue;
+          let c = cache.get(B);
+          if (!c || c.perf !== B.perf) cache.set(B, c = { perf: B.perf, lines: B.perf.lines().map(q => Object.assign(q, { at: w => B.perf.place(w) })) });
+          out.push(...c.lines);
+        }
+        return out;
+      };
+    }
     const actorBy = {};
     actors.forEach(A => { actorBy[A.name] = A; });
     // an actor as a place is where it is at that moment, at the height of its eyes (look, point, reach at it)
@@ -407,6 +437,17 @@
     });
     const pupBy = {};
     puppets.forEach(p => { pupBy[p.name] = p; });
+    // an animal of the new look as a place is where it is at that moment, at the top of its head (a person looks, points, reaches at it)
+    for (const U of puppets) if (U.def && U.def.crown && anchors[U.name] && typeof anchors[U.name] !== 'function') {
+      const start = anchors[U.name], POST = { sit: 1, lie: 1, crouch: 1 };
+      anchors[U.name] = t => {
+        if (!(t > 0)) return start;
+        let a = 'stand', b = 'stand', t0 = -9;
+        for (const c of U.changes) if (c.t <= t && c.state !== 'look' && c.state !== 'nuzzle' && !(c.auto && c.state === 'stand')) { const n = POST[c.state] ? c.state : 'stand'; if (n !== b) { a = b; b = n; t0 = c.t; } }
+        const q = pupPos(U, t), A = U.def.crown(a, t), B = U.def.crown(b, t), k = smooth((t - t0) / 0.6), f = flipsOf(U).reduce((s, e) => e.t <= t ? e.f : s, U.facing0);
+        return [q.x + f * U.scale * lerp(A[0], B[0], k), q.y + U.scale * lerp(A[1], B[1], k)];
+      };
+    }
     function pupPos(U, t) {
       let m = null;
       for (const mm of U.moves) if (mm.t0 <= t) m = mm;
@@ -442,8 +483,9 @@
         // cut short any move still running
         for (const mm of U.moves) if (mm.t1 > st.t) { mm.to = [from.x, from.y]; mm.t1 = st.t; }
         let to = placeOf(c.args.to) || [from.x, from.y];
+        if (sd.travel === 'air' && c.args.up) to = [to[0], to[1] - c.args.up];   // up= px above the place: a branch, another animal's back
         const dist = Math.hypot(to[0] - from.x, to[1] - from.y);
-        const mv = { t0: st.t, state: c.name, from: [from.x, from.y], to, travel: sd.travel, arc: sd.travel === 'air' ? Math.min(160, 0.3 * dist + 30) : 0 };
+        const mv = { t0: st.t, state: c.name, from: [from.x, from.y], to, travel: sd.travel, arc: sd.travel === 'air' ? (c.args.arc || Math.min(160, 0.3 * dist + 30)) : 0 };
         if (sd.step) { mv.n = Math.max(1, Math.round(dist / (sd.stepLength || 40))); mv.step = sd.step; mv.t1 = st.t + mv.n * sd.step; }
         else mv.t1 = st.t + (c.args.for || dist / (c.args.speed || sd.speed || 200) + (sd.ramp || 0));   // ramp: s lost speeding up and slowing down
         if (dist < 0.5) mv.t1 = st.t;
@@ -511,6 +553,7 @@
     }
     function playPair(A, B, c, wt, line) {
       if (!A.perf) A.perf = compileActor(A);
+      if (isV2(A) && isV2(B)) return playPairV2(A, B, c, wt, line);
       const nA = A.events.length, nB = B.events.length;
       const sA = A.perf.sample(wt), sB = B.perf.sample(wt), bA = bodyOf(A, sA), bB = bodyOf(B, sB);
       const pd = pairDef(c.name), want = (pd.gap === undefined ? 0.5 : +pd.gap) * Math.min(bA.arm, bB.arm);
@@ -556,25 +599,171 @@
       if (Math.abs(d) > (hasStep ? 1.0 : 0.1) * Lpx) { A.events.push({ t, action: 'walk', args: { to: tx }, line }); A.perf = compileActor(A); t = lastEnd(A); }
       if ((A.perf.sample(t).facing || 1) !== side) { A.events.push({ t, action: 'turn', args: {}, line }); A.perf = compileActor(A); t = lastEnd(A); }
       const d2 = tx - A.perf.sample(t).x;
-      if (hasStep && Math.abs(d2) > 0.06 * Lpx && Math.abs(d2) <= 1.05 * Lpx) { A.events.push({ t, action: 'stepback', args: { dist: -(d2 * side) / Lpx }, line }); A.perf = compileActor(A); t = lastEnd(A); }
+      if (hasStep && Math.abs(d2) > 0.06 * Lpx && Math.abs(d2) <= 1.05 * Lpx) { A.events.push({ t, action: 'stepback', args: { dist: -(d2 * side) / Lpx, v2: isV2(A) ? 1 : 0 }, line }); A.perf = compileActor(A); t = lastEnd(A); }
       return t;
     }
-    function placePair(A, B, c, wt, line, dist, bA, bB) {
+    function placePair(A, B, c, wt, line, dist, bA, bB, more) {
       const sA = A.perf.sample(wt), sB = B.perf.sample(wt);
       const side = Math.sign(sB.x - sA.x) || sA.facing || 1;
       const tx = sB.x - side * dist;
       let t = approach(A, sA, tx, side, wt, line);
-      if ((B.perf.sample(t).facing || 1) !== -side) { B.events.push({ t: Math.max(wt, t - 0.35), action: 'turn', args: {}, line }); B.perf = compileActor(B); t = Math.max(t, lastEnd(B)); }
+      if ((B.perf.sample(t).facing || 1) !== -side) { B.events.push({ t: more ? wt : Math.max(wt, t - 0.35), action: 'turn', args: {}, line }); B.perf = compileActor(B); t = Math.max(t, lastEnd(B)); }
       const xA = A.perf.sample(t).x, xB = B.perf.sample(t).x, apart = Math.abs(xB - xA);
       const extra = Object.assign({}, c.args); delete extra.with;
       extra.speed = pairSpeed(c); delete extra.for;
-      const clampR = v => Math.max(0.2, Math.min(5, v));
-      A.events.push({ t, action: c.name + '.a', args: Object.assign({}, extra, { with: B.name, apart: apart / bA.k, size: bB.height / bA.height, push: clampR(bB.mass / bA.mass) }), line });
-      B.events.push({ t, action: c.name + '.b', args: Object.assign({}, extra, { with: A.name, apart: apart / bB.k, size: bA.height / bB.height, push: clampR(bA.mass / bB.mass) }), line });
+      const clampR = v => Math.max(0.2, Math.min(5, v)), xt = more ? more(side) : {}, legs = X => { const pr = charOf(X.skin).proportions; return pr.thigh + pr.shin; };
+      if (more) { xt.a.legs = apart / bA.k / legs(A); xt.b.legs = apart / bB.k / legs(B); }
+      A.events.push({ t, action: c.name + '.a', args: Object.assign({}, extra, { with: B.name, apart: apart / bA.k, size: bB.height / bA.height, push: clampR(bB.mass / bA.mass) }, xt.a), line });
+      B.events.push({ t, action: c.name + '.b', args: Object.assign({}, extra, { with: A.name, apart: apart / bB.k, size: bA.height / bB.height, push: clampR(bA.mass / bB.mass) }, xt.b), line });
       A.perf = compileActor(A); B.perf = compileActor(B);
       const end = Math.max(lastEnd(A), lastEnd(B));
-      pairProps(A, B, Object.assign({ line }, c), t);
+      pairProps(A, B, Object.assign({ line }, c), t + (xt.a && xt.a.late || 0) / pairSpeed(c));
       return { t, side, end };
+    }
+
+    // ----- two v2 people (docs/PAIRS.md, "v2 people") -----
+    // The body is drawn turned a little toward the viewer, so its hands are not where the flat rig has them. Everything
+    // here is measured on the drawing: drawn(A, smp, fn) gives fn the drawn points of A in stage px.
+    const isV2 = A => !!charOf(A.skin).human && A.P !== Standin && !!A.P.draw;
+    const drawn = (A, smp, fn) => A.P.draw(charOf(A.skin), Object.assign({}, smp, { _marks: fn }));
+    const HATH = { chef: 1.95, peaked: 1.35, beret: 1.3, flatcap: 1.2, widehat: 1.45, sunhat: 1.5, beanie: 1.6, cap: 1.42, headband: 1.2, headphones: 1.25, bow: 1.2 }, HAIRH = { bald: 1.03, balding: 1.05, afro: 1.62, curly: 1.42, bun: 1.25, chignon: 1.3, highpony: 1.3, spiky: 1.45, short: 1.24, buzz: 1.08, wisp: 1.1 };
+    const HEADW = { afro: 1.5, curly: 1.35, long: 1.2, wavy: 1.2, locs: 1.2, pigtails: 1.25, bob: 1.12, widehat: 1.85, sunhat: 1.9, headphones: 1.18, beret: 1.15, chef: 1.15, beanie: 1.12 };   // how wide the head is with its hair or hat, in head radii
+    const headW = A => { const h = charOf(A.skin).human; return Math.max(1.06, HEADW[h.hair && h.hair.style] || 0, HEADW[h.hat && h.hat.type] || 0); };
+    // cheek to cheek, the one with the wider hair or hat is behind, so both faces show; beside a child the grown-up is behind
+    const inFront = (A, B, hA, hB) => hA < 0.8 * hB ? A : hB < 0.8 * hA ? B : headW(A) <= headW(B) ? A : B;
+    // where a hand goes on the partner: a drawn point (stage px), z (metres toward the viewer), the direction of the
+    // hand (radians, 0 = toward the partner, up positive), turn (0 = thumb up, 90 = palm forward or down), off and palm
+    // (metres from the wrist to the part of the hand that touches, along the hand and out of the palm)
+    function graspOf(A, s, B, sB, c, mutual) {
+      const near = c.side === 'near', i = near ? 0 : 1, sg = near ? 1 : -1, dy = c.dy, R = Math.PI / 180, at = { around: 'hug', top: 'crown', hand: 'meet' }[c.at] || c.at;
+      if (mutual) {
+        const a = drawn(A, s, m => ({ sh: m.P(m.arms[i].sh), L: (m.S.up + m.S.fo) * m.px, hd: m.P(m.headC), r: m.S.R * m.px })), b = drawn(B, sB, m => ({ sh: m.P(m.arms[mutual.side === 'near' ? 0 : 1].sh), L: (m.S.up + m.S.fo) * m.px, hd: m.P(m.headC), r: m.S.R * m.px }));
+        const u = a.L / (a.L + b.L), sh = Math.max(a.sh[1], b.sh[1]), L = Math.min(a.L, b.L), off = (dy * s.scale + mutual.dy * sB.scale) / 2, x = lerp(a.sh[0], b.sh[0], u);
+        let y = at === 'five' ? Math.max(a.hd[1] - (0.35 + 0.9 * clamp((a.hd[1] - b.hd[1]) / (2 * a.r), 0, 1)) * a.r, b.hd[1] - (0.35 + 0.9 * clamp((b.hd[1] - a.hd[1]) / (2 * b.r), 0, 1)) * b.r) : at === 'pass' ? sh + 0.52 * L : sh + 0.46 * L; y -= off;
+        let p = [x, y];
+        for (let n = 0; n < 6; n++) for (const o of [a, b]) { const d = Math.hypot(p[0] - o.sh[0], p[1] - o.sh[1]), r = 1.02 * o.L; if (d > r) p = [o.sh[0] + (p[0] - o.sh[0]) * r / d, o.sh[1] + (p[1] - o.sh[1]) * r / d]; }
+        const z = near === (mutual.side === 'near') ? 0.05 : 0;
+        if (at === 'five') return { p, z, ang: 88 * R, turn: near ? 52 : 124, off: 0.085, palm: 0.013, hand: 'flat', pole: [-0.5, -1, sg * 0.5] };
+        if (at === 'pass') return { p, z: near ? 0.05 : -0.02, ang: 8 * R, turn: near ? -58 : -58, off: 0.10, palm: 0.02, pole: [-0.2, -1, sg * 0.45] };
+        return { p, z, ang: -20 * R, turn: near ? 6 : 0, off: 0.068, palm: 0.014, hand: near === (mutual.side === 'near') ? undefined : 'clasp', pole: [-0.2, -1, sg * 0.4] };
+      }
+      const drawnArm = drawn(A, s, m => (m.S.up + m.S.fo) * m.px), myY = drawn(A, s, m => m.P(m.arms[i].sh)[1]) + 0.20 * drawnArm;
+      return drawn(B, sB, m => {
+        const { P, T, S } = m, on = (q, o) => { const v = P(q); return Object.assign({ p: [v[0], v[1] - dy * s.scale], z: v[2] }, o); };
+        const y0 = P(T(0, 0, 0))[1], y1 = P(T(1, 0, 0))[1], u = clamp((myY - y0) / (y1 - y0 || 1), 0.34, 0.90);
+        // a point on the front of the body at height u, but not above what a small person reaches level: then the belly or the thigh
+        const me = drawn(A, s, n => n), far3 = q => { const e = P(q); return me.reach(i, e, q[2]); }, ok = q => far3(q) < (at === 'neck' ? 1.3 : 1.08);
+        // the first point along a line of points that the arm reaches (the nearest one when none is)
+        const slide = pts => { for (let j = 0; j + 1 < pts.length; j++) for (let n = 0; n < 6; n++) { const q = at3(pts[j], pts[j + 1], n / 6); if (ok(q)) return q; } return pts.reduce((p, q) => far3(q) < far3(p) ? q : p); }, fronts = (us, x) => us.map(v => m.front(v, x, 0.012)).filter(Boolean), thigh = j => [0.5, 1].map(v => add3(at3(m.legs[j].hip, m.legs[j].knee, v), [0, 0.9 * S.rH, 0]));
+        const low = (v, x, out) => { const mine = (myY - y0) / (y1 - y0 || 1) + 0.12; if (v <= mine) return m.front(v, x, out); if (mine > 0.05) return m.front(mine, x, out); const l = m.legs[0], a = P(l.hip)[1], b = P(l.knee)[1]; return add3(at3(l.hip, l.knee, clamp((myY - a) / (b - a || 1), 0.25, 1)), [0.9 * S.rH, 0, 0]); };
+        if (at === 'hug' || at === 'back' || at === 'waist' || at === 'side') { const h = m.headC, chin = P(h)[1] + (1.15 * S.R + 0.05) * m.px, v = (y0 - chin) / (y0 - y1 || 1), uu = at === 'waist' ? 0.25 : clamp(Math.min(u, v), 0.3, 0.9), w = m.ring(uu, sg * 90 * R, 0) || T(uu, 0, sg * S.rib.r), sh = me.P(me.arms[i].sh);
+          let th = 150, q = null; for (; th >= (near ? 60 : 20); th -= 10) { q = m.ring(uu, th * R, 0) || w; const e = P(q); if (Math.hypot(e[0] - sh[0], e[1] - dy * s.scale - sh[1]) < 1.12 * drawnArm && (ok(q) || near)) break; } return on([q[0] + (near ? 0.01 : 0.05), q[1], q[2]], { z: w[2] * 0.8, ang: (near ? 20 : 8) * R, turn: near ? 8 : 0, off: 0.16, palm: 0.012, pole: [-0.25, -0.8, sg * 1.1] }); }   // the finger tips end at the edge of the back
+        if (at === 'neck') { const q = near ? slide([add3(T(0.93, 0.0, 1.0 * S.shW), [0, S.rS * 0.5, 0]), ...[[0.88, 0.75], [0.75, 0.6], [0.6, 0.45], [0.5, 0.2]].map(q => m.front(q[0], q[1] * S.shW, 0.012)).filter(Boolean), ...thigh(0)]) : slide([T(1.04, -0.08, -0.35 * S.shW), ...fronts([0.93, 0.8, 0.65, 0.5], -0.35 * S.shW), ...thigh(1)]); return on(q, { z: q[2], ang: (near ? 4 : 10) * R, turn: near ? 24 : 30, off: 0.085, palm: 0.012, pole: [-0.2, -1, sg * 0.9] }); }
+        if (at === 'crown') { const f = Math.max((HATH[m.hat && m.hat.type] || 0), (HAIRH[m.hair && m.hair.style] || 1.2)); return on(add3(m.headC, [0.02 * S.R, S.R * f * 0.97, 0.15 * S.R]), { z: 0.1, ang: -14 * R, turn: 74, off: 0.095, palm: 0.012, pole: [-0.3, -1, sg * 0.5] }); }
+        if (at === 'pat' || at === 'shoulder') { const far = add3(T(0.97, 0.0, sg * 0.8 * S.shW), [0, S.rS * 0.98, 0]), fr = add3(m.front(0.9, sg * 0.25 * S.shW, 0.0) || far, [0, 0.03, 0]), q = slide([far, fr, ...fronts([0.75, 0.6, 0.45, 0.3, 0.15], sg * 0.4 * S.shW), ...[0.35, 0.7, 1].map(v => { const q = at3(m.arms[1].sh, m.arms[1].el, v); return [q[0] + S.rS * 0.5, q[1], q[2] * 0.3]; }), ...thigh(i)]);   // as far onto the shoulder as the arm goes; from a small child the chest, the arm or the knee
+          return on(q, { ang: -16 * R, turn: 66, off: 0.095, palm: 0.012, pole: [-0.2, -1, sg * 0.5] }); }
+        if (at === 'push' || at === 'chest') return on(low((near ? 0.80 : 0.72) - (S.H < 0.72 * drawn(A, s, q => q.S.H) ? 0.36 : 0), (near ? 0.3 : -0.5) * Math.min(S.shW, me.S.shW * 1.1), 0.012), { ang: 66 * R, turn: near ? 48 : 118, off: 0.075, palm: 0.015, pole: [-0.2, -1, sg * 0.6] });
+        if (at === 'guard') { const a = m.arms[1], q = at3(a.el, a.wr, 0.55); return on(q, { z: 0.02, turn: 10, off: 0.098, palm: 0, pole: [-0.3, -1, sg * 0.5] }); }
+        if (at === 'jaw' || at === 'face') return on(add3(m.headC, [S.R * 0.98, -S.R * 0.30, 0]), { z: 0.02, turn: 10, off: 0.098, palm: 0, pole: [-0.3, -1, sg * 0.5] });
+        if (at === 'ribs' || at === 'belly' || at === 'front') return on(low(0.60, 0, 0), { z: 0.03, turn: 10, off: 0.098, palm: 0, pole: [-0.3, -1, sg * 0.5] });
+        return null;
+      });
+    }
+    const add3 = (a, b) => a.map((v, i) => v + b[i]), at3 = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
+    // hand the contact to the drawing (src-human/7-body.js, pose.grab) and say how far the drawn hand ends from it
+    function grabV2(A, out, B, sB, c, mutual) {
+      const q = graspOf(A, out, B, sB, c, mutual);
+      if (!q) return false;
+      const i = c.side === 'near' ? 0 : 1, pm = drawn(A, out, m => m.px), f = out.facing || 1;
+      const g = { x: (q.p[0] + f * c.dx * out.scale - out.x) * f / pm, y: (out.y - q.p[1]) / pm, z: q.z, ang: q.ang, turn: q.turn, off: q.off, palm: q.palm, pole: q.pole, hand: q.hand, w: c.w };
+      A.perf.reach(out, c.side, q.p, c.w);
+      out.pose.grab = Object.assign({}, out.pose.grab, { [c.side]: g });
+      const miss = drawn(A, out, () => g.miss || 0) * pm;
+      (out.contactErr = out.contactErr || []).push({ side: c.side, at: c.at, w: c.w, reachable: miss < 0.05 * out.scale, err: miss / out.scale, v2: 1 });
+      if (out.held && out.held.hand === c.side && Array.isArray(out.held.joint)) out.held = Object.assign({}, out.held, { joint: [lerp(out.held.joint[0], q.p[0], c.w), lerp(out.held.joint[1], q.p[1], c.w)] });
+      return true;
+    }
+    // how much further apart two samples would have to stand (px; negative = room to spare): faces, then each face
+    // against the other body, then the two bodies. want: { face, body } in px, face may be negative (cheek to cheek)
+    function roomV2(A, sA, B, sB, side, want) {
+      const G = (X, s) => drawn(X, s, m => ({ hd: m.P(m.headC), r: m.S.R * m.px, balls: m.balls.concat(want.face > 0 ? m.legs.flatMap(l => [m.R4(at3(l.hip, l.knee, 0.5), m.S.rH * 0.8), m.R4(l.knee, m.S.rH * 0.7), m.R4(at3(l.knee, l.ank, 0.6), m.S.rH * 0.5), m.R4(add3(l.ank, [0.07 * m.S.leg, 0, 0]), 0.03)]) : []).map(b => { const p = m.P(b); return [p[0], p[1], b[3] * m.px]; }) })), a = G(A, sA), b = G(B, sB);
+      const need = (p, q, r) => { const d = q[1] - p[1]; return Math.abs(d) >= r ? -Infinity : Math.sqrt(r * r - d * d) - side * (q[0] - p[0]); };
+      const fr = inFront(A, B, sA.height, sB.height) === A, close = want.face < 0 ? (fr ? headW(A) * a.r + 0.64 * b.r : headW(B) * b.r + 0.64 * a.r) : a.r + b.r + want.face;
+      // soft: the same when a head may lie a little over the other's body (a small child close to a grown-up)
+      let face = need(a.hd, b.hd, Math.max(1, close)), body = -Infinity, soft = -Infinity;
+      for (const p of a.balls) for (const q of b.balls) body = Math.max(body, need(p, q, p[2] + q[2] + want.body));
+      const balls = body;
+      if (want.face > 0) for (const [h, r, Q, m] of [[a.hd, a.r, b.balls, 1], [b.hd, b.r, a.balls, -1]]) for (const q of Q) { const f = e => m > 0 ? need(h, q, r + q[2] + e) : need(q, h, r + q[2] + e), n = f(want.air || 0); body = Math.max(body, n); soft = Math.max(soft, f(-0.75 * r)); }
+      return { face, body, soft: Math.max(soft, balls), max: Math.max(face, body), heads: Math.min(a.r, b.r) };
+    }
+    const pairsV2 = [];   // { A, B, t0, t, end, name, speed }: who looks at whom, and when each face reacts
+    function playPairV2(A, B, c, wt, line) {
+      const pd = pairDef(c.name), v = pd.v2 || {}, nA = A.events.length, nB = B.events.length, sA = A.perf.sample(wt), sB = B.perf.sample(wt), bA = bodyOf(A, sA), bB = bodyOf(B, sB);
+      const G = (X, s) => drawn(X, s, m => ({ L: (m.S.up + m.S.fo) * m.px, r: m.S.R * m.px, y: m.P(m.headC)[1], leg: m.S.leg * m.px })), a = G(A, sA), b = G(B, sB), r2 = a.r + b.r;
+      const want = { face: (v.face === undefined ? 0.35 : +v.face) * r2, body: (v.body === undefined ? 0.06 : +v.body) * Math.min(a.L, b.L) };
+      const hats = 0.8 * ((headW(A) - 1.06) * a.r + (headW(B) - 1.06) * b.r);   // wide hair and hats need room too
+      if (want.face > 0) want.face += (v.hats === undefined ? 0.6 : +v.hats) * hats;
+      const lvl = (p, q) => Math.max(0, (q.y - p.y) / p.leg);   // leg lengths the taller one's head has to come down to be level
+      const late = v.kneel && Math.max(lvl(a, b), v.kneelB === 0 ? 0 : lvl(b, a)) > (v.kneelAt || 0.75) ? v.kneel : 0;   // more time when one of them kneels
+      const extra = side => ({ a: { v2: 1, flip: v.right && side < 0 ? 1 : 0, drop: lvl(a, b), late }, b: { v2: 1, flip: v.right && side > 0 ? 1 : 0, drop: lvl(b, a), late } });
+      const replay = dd => { A.events.length = nA; B.events.length = nB; A.perf = compileActor(A); B.perf = compileActor(B); return placePair(A, B, c, wt, line, dd, bA, bB, extra); };
+      const held = s => (s.contacts || []).filter(q => q.w > 0.6);
+      let dist = 1.2 * r2 + 0.3 * (a.L + b.L) * (v.arms || 0), r = null;
+      if (v.apart) dist = v.apart * Math.min(a.L, b.L);
+      for (let n = 0; n < 5; n++) {
+        r = replay(dist);
+        let need = -Infinity, least = -Infinity, last = r.t, arms = -Infinity, most = Infinity, hit = Infinity;
+        for (let t = r.t; t <= r.end + 1e-6; t += 0.06) if (held(A.perf.sample(t)).length || held(B.perf.sample(t)).length) last = t;
+        for (let t = r.t; t <= Math.max(last, r.t + 0.12) + 1e-6; t += 0.06) {
+          const x = contactSolve(A, t), y = contactSolve(B, t), k = roomV2(A, x, B, y, r.side, want);
+          need = Math.max(need, k.max); least = Math.max(least, want.face > 0 ? Math.max(k.soft, k.face - (want.face - (v.hit ? 0.09 : 0.12) * r2 - 0.35 * hats)) : k.max);
+          for (const [X, s, Y, o] of [[A, x, B, y], [B, y, A, x]]) for (const q of held(s)) {
+            const m2 = (o.contacts || []).find(e => e.side && e.w > 0.6), sh = drawn(X, s, m => { const p = m.P(m.arms[q.side === 'near' ? 0 : 1].sh); return [p[0], (m.S.up + m.S.fo) * m.px, p[1]]; });
+            if (v.arms && !m2) { const g = graspOf(X, s, Y, o, q, null); if (g) { const i = q.side === 'near' ? 0 : 1, f = u => -drawn(X, s, m => m.far(i, g.p, g.z, u)); arms = Math.max(arms, f(v.arms)); if (q.w > 0.95) { hit = Math.min(hit, t); if (!v.hit || t < hit + 0.05) most = Math.min(most, f(1.0)); } } }
+            if (v.arms && m2) { const s2 = drawn(Y, o, m => [m.P(m.arms[m2.side === 'near' ? 0 : 1].sh)[0], (m.S.up + m.S.fo) * m.px]); arms = Math.max(arms, v.arms * (sh[1] + s2[1]) - r.side * (X === A ? 1 : -1) * (s2[0] - sh[0])); }
+          }
+        }
+        // hands come first: when the faces want more air than the arms can bridge, the arms stretch, then the air shrinks
+        const d = v.apart ? Math.max(0, need) : Math.max(least, Math.min(Math.max(need, arms), most));
+        if (!isFinite(d) || Math.abs(d) < 1.5) break;
+        dist += d;
+      }
+      r = replay(dist);
+      let end = r.end;
+      const P = { A, B, t0: wt, t: r.t, end: r.end, name: c.name, speed: pairSpeed(c), late };
+      pairsV2.push(P);
+      // they end at a natural distance: a small step back, shared when both were close
+      const tr = v.release ? r.t + (v.release + late) / P.speed : end;
+      const rest = roomV2(A, A.perf.sample(end + 0.3), B, B.perf.sample(end + 0.3), r.side, { face: 0.5 * r2 + hats, body: 0.2 * (a.L + b.L), air: 0.3 * r2 });
+      if (rest.max > 0.04 * r2) {
+        const part = v.part === undefined ? 0 : Math.max(lvl(a, b), lvl(b, a)) > 0.12 ? (a.y < b.y ? 1 : 0) : v.part, step = (X, d, at) => { const pr = charOf(X.skin).proportions, Lpx = (pr.thigh + pr.shin) * bodyOf(X, sA).k; X.events.push({ t: at || tr, action: 'stepback', args: { dist: Math.max(0.12, Math.min(X.y !== undefined && pr.heads < 5 ? 2.4 : 1.5, d / Lpx)), v2: 1 }, line }); X.perf = compileActor(X); return lastEnd(X); };
+        let e0 = part < 1 ? step(A, rest.max * (1 - part)) : 0, e1 = part ? step(B, rest.max * part) : 0;
+        if (v.part !== undefined && part % 1 === 0) { const X = part ? A : B, k = Math.max(e0, e1), more = roomV2(A, A.perf.sample(k + 0.3), B, B.perf.sample(k + 0.3), r.side, { face: 0.5 * r2 + hats, body: 0.2 * (a.L + b.L), air: 0.3 * r2 }).max; if (more > 0.12 * r2) e0 = step(X, more, r.end); }   // a small child cannot step that far: the grown-up steps back too
+        end = Math.max(end, e0, e1); P.end = end;
+      }
+      return end;
+    }
+    // both look at each other through a pair action, and each face reacts at the times the pair file gives (v2 face: [...])
+    const FACE0 = { smile: 0, browH: 0, browA: 0, lid: 1, blink: 0 };
+    function pairFaceV2(A, s, w) {
+      if (!s || !s.pose || !s.pose.face) return s;
+      let P = null; for (const p of pairsV2) if ((p.A === A || p.B === A) && w > p.t0 - 0.2 && w < p.end + 0.6) P = p;
+      if (!P) return s;
+      const B = P.A === A ? P.B : P.A, u = Math.min(smooth((w - P.t0 + 0.2) / 0.35), smooth((P.end + 0.6 - w) / 0.5)), hd = m => m.P(m.headC), a = drawn(A, s, hd), b = drawn(B, B.perf.sample(w), hd);
+      const th = Math.atan2(a[1] - b[1], Math.abs(b[0] - a[0]) + 1), dir = Math.sign(b[0] - a[0]) * (s.facing || 1), f = Object.assign({}, s.pose.face), pd = pairDef(P.name), role = pd && pd.v2 && pd.v2[P.A === A ? 'a' : 'b'], mouth = {};
+      f.eye = [lerp(f.eye[0], dir * 1.15 * Math.max(0.35, Math.cos(th)), u), lerp(f.eye[1], clamp(1.5 * th, -1.2, 1.2), u)];
+      const tw = (w - P.t) * P.speed, tau = tw < 0.3 + P.late ? tw * 0.3 / (0.3 + P.late) : tw - P.late; let hush = 0;
+      for (const k of (role && role.face) || []) {
+        const q = Math.min(smooth((tau - k.from + 0.07) / 0.14), smooth((k.to - tau + 0.1) / 0.2));
+        if (q <= 0) continue;
+        for (const n of Object.keys(FACE0)) if (k[n] !== undefined) f[n] = lerp(f[n] === undefined ? FACE0[n] : f[n], k[n], q);
+        if (k.look) f.eye = f.eye.map((e, i) => lerp(e, k.look[i], q));
+        if (k.mouth && q > 0.5 && !f.speaking) f.mouth = k.mouth;
+        if (k.eye && q > 0.5) mouth.eye = k.eye;
+        hush = Math.max(hush, k.still ? q : 0);
+      }
+      const nod = clamp(-0.45 * th, -0.24, 0.24) * u * (1 - hush);
+      return Object.assign({}, s, { pose: Object.assign({}, s.pose, { face: f, headTilt: s.pose.headTilt + nod, swaps: Object.assign({}, s.pose.swaps, mouth) }) });
     }
 
     // ----- props in actions (docs/PROPS.md) -----
@@ -604,8 +793,10 @@
       const tg = keyTime(pdf.a, k => k.give || k.release), tk = keyTime(pdf.b, k => k.take || k.catch);
       if (tg === null || tk === null) return;
       const def = propDefOf(pd), weight = def && def.weight || 0;
+      const cA = A.perf.carryBox && A.perf.carryBox(pr), cB = B.perf.carryBox && B.perf.carryBox(pr);
+      if (cA && cB && cB.size[1] > 0) B.env.carry[pr] *= cA.size[1] * cA.m / (cB.size[1] * cB.m);   // a box keeps its size when it changes hands
       A.events.push({ t: t + tg * tsA, action: 'drop', args: { quiet: 1 }, line: c.line });
-      B.events.push({ t: t + tk * tsB, action: 'hold', args: { prop: pr, how: 'front', weight, quick: 1 }, line: c.line });   // taken from the hand: no reach, no jump
+      B.events.push({ t: t + tk * tsB, action: 'hold', args: { prop: pr, how: 'front', weight, quick: 1, one: isV2(B) && !(def && def.grips) ? 1 : 0 }, line: c.line });   // taken from the hand: no reach, no jump
       if (keyTime(pdf.a, k => k.release) !== null) flights.push({ prop: pr, t0: t + tg * tsA, t1: t + tk * tsB, A, B });
       A.perf = compileActor(A); B.perf = compileActor(B);
     }
@@ -627,7 +818,7 @@
         tx = place[0] + 0.12 * Lpx; face = 1;
         args.on = Math.max(1, (def.base ? def.base[1] : 0) - def.seat[1]);
       } else if (def.upright && adef && adef.wall !== undefined) tx = place[0] - side * (+adef.wall) * Lpx;
-      else if (adef && c.args.prop) tx = place[0] - side * (b.front + 0.3 * b.arm);
+      else if (adef && c.args.prop) tx = place[0] - side * ((A.perf.carryBox && (A.perf.carryBox(pd.name) || {}).floor) || (b.front + 0.3 * b.arm));
       else return null;
       const n0 = A.events.length;
       let t, end;
@@ -692,6 +883,7 @@
         const B = actorBy[c.who];
         if (!B || !B.perf || !B.perf.pointOf) continue;
         const sB = B.perf.sample(w);
+        if (isV2(A) && isV2(B) && grabV2(A, out, B, sB, c, /^(hand|shake|five|pass)$/.test(c.at) && sB.contacts ? sB.contacts.find(q => q.who === A.name && q.at === c.at) : null)) { if (c.side === 'near') out.pose = Object.assign({}, out.pose, { caneTuck: Math.max(out.pose.caneTuck || 0, c.w) }); continue; }
         let P, own = false;   // own: the point already carries this hand's offsets
         if (c.at === 'hand' || c.at === 'arm') {   // a hand meeting a hand: both go to the middle; else to the partner's hand as drawn
           const mutual = sB.contacts && sB.contacts.find(q => q.who === A.name && (q.at === 'hand' || q.at === 'arm'));
@@ -737,15 +929,16 @@
     function gripSolve(A, s) {
       if (!s || !s.held || !s.held.prop || !A.perf.reach || !Array.isArray(s.held.joint)) return s;
       const pd = P.props.find(p => p.name === s.held.prop), def = pd && (lib.props || {})[pd.kind];
-      if (!def || !def.grips || !def.grips.far || !def.grips.near) return s;
-      const f = s.facing || 1, hp = s.held.joint, g0 = def.grips.near, g1 = def.grips.far;
+      if (s.held.carry || !def || !def.grips || !def.grips.far || !def.grips.near) return s;   // a carried box: the performer has placed both hands
+      const sz = pd.scale || 1, f = s.facing || 1, hp = s.held.joint, g0 = def.grips.near.map(v => v * sz), g1 = def.grips.far.map(v => v * sz);
       const out = Object.assign({}, s, { pose: Object.assign({}, s.pose, { arms: { near: Object.assign({}, s.pose.arms.near), far: Object.assign({}, s.pose.arms.far) } }) });
       A.perf.reach(out, 'far', [hp[0] + f * (g1[0] - g0[0]), hp[1] + (g1[1] - g0[1])], 1);
       return out;
     }
-    const sampleActor = (A, t) => gripSolve(A, contactSolve(A, toWorld(quant(A.name, t))));   // real time -> what is drawn
+    const sampleActor = (A, t) => { const w = toWorld(quant(A.name, t)), s = gripSolve(A, contactSolve(A, w)); return pairsV2.length && isV2(A) ? pairFaceV2(A, s, w) : s; };   // real time -> what is drawn
     const drawActor = (A, smp) => (A.P.draw || Standin.draw)(A.skin, smp);
     const handOf = (A, smp) => {
+      if (isV2(A) && smp.held && smp.pose) { const d = propDefOf(propDecl(smp.held.prop)); if (d && !d.grips) return drawn(A, smp, m => { const gr = (smp.pose.grab || {})[smp.held.hand === 'far' ? 'far' : 'near'], gw = gr && Array.isArray(smp.held.joint) ? gr.w : 0, a = m.arms[smp.held.hand === 'far' ? 1 : 0], v = a.wr.map((q, i) => q - a.el[i]), l = Math.hypot(...v) || 1; return m.P(a.wr.map((q, i) => q + 0.085 * v[i] / l)).slice(0, 2).map((q, i) => gw ? lerp(q, smp.held.joint[i], gw) : q); }); }   // a small thing lies in the hand as it is drawn
       if (A.P.hand) { const h = A.P.hand(A.skin, smp); if (h) return h; }
       if (smp.held && Array.isArray(smp.held.joint)) return smp.held.joint;   // CharPerform gives the grip point in stage px
       const j = jointsOf(A.skin, smp, A.env.scale, A.P.standin);
@@ -766,6 +959,11 @@
         }
       }
       holds.sort((a, b) => a.t0 - b.t0);
+      // a carried box is left on the ground by putdown() itself (src/perform.js does the same with the arms)
+      if (def && def.carry) for (const h of holds) {
+        const put = h.A.perf.carryBox && h.A.perf.carryBox(pd.name) && h.A.events.find(e => e.action === 'putdown' && e.t > h.t0 && e.t < h.t1);
+        if (put) h.t1 = Math.min(h.t1, put.t + 1.25 * (h.A.perf.timeScale || 1));
+      }
       // the moment the performer's hand actually closes on it (after its reach), found once here
       for (const h of holds) {
         h.attach = Infinity;
@@ -787,16 +985,55 @@
       let last = null;
       for (const hh of R.holds) if (hh.t1 <= t && hh.attach < hh.t1) last = hh;
       if (last) {   // dropped: falls from the hand to the ground under it
-        const hp = handOf(last.A, last.A.perf.sample(last.t1 - 1e-3));
+        const hp = handOf(last.A, isV2(last.A) ? sampleActor(last.A, toReal(last.t1 - 1e-3)) : last.A.perf.sample(last.t1 - 1e-3));
         const gy = ground(hp[0]) - base[1], u = clamp((t - last.t1) / 0.35, 0, 1);
         return [hp[0], lerp(hp[1], gy, u * u)];
       }
       return R.rest ? [R.rest[0], R.rest[1] - base[1]] : null;
     }
+    // a box carried by a v2 person is drawn in space: centre (stage px), px per metre, facing, size, view
+    function boxAt(A, smp, c) {
+      const m = A.perf.carryBox(c.name).m, f = smp.facing || 1, sq = (smp.pose && smp.pose.squash) || [1, 1];
+      const a0 = Math.asin(0.58), kF = Math.cos(lerp(a0, Math.PI / 2, clamp(c.view, 0, 1))) / Math.cos(a0);   // turned to the camera, forward is depth
+      return { at: [smp.x + f * c.c[0] * kF * m * sq[0], smp.y - c.c[1] * m * sq[1]], m, facing: f, size: c.size, tilt: c.tilt, view: c.view };
+    }
+    function carryState(R, t, w, h) {
+      const own = h || R.holds.filter(q => q.t1 <= w && q.attach < q.t1).pop(), A = (own || R.holds[0] || {}).A;
+      const info = A && A.perf.carryBox && A.perf.carryBox(R.name);
+      if (!info) return null;
+      const lift = info.size[1] / 2 * info.m;
+      const rest = () => {
+        let x, y, facing;
+        const last = R.holds.filter(q => q.t1 <= w && q.attach < q.t1).pop();
+        if (last) {   // set down or dropped: falls from where it was to the ground under it
+          const s = last.A.perf.sample(last.t1 - 1e-3), from = s.held && s.held.carry ? boxAt(last.A, s, Object.assign({ name: R.name }, s.held.carry)) : null;
+          if (!from) return null;
+          const u = clamp((w - last.t1) / 0.3, 0, 1);
+          x = from.at[0]; y = lerp(from.at[1], ground(x) - lift, u * u); facing = from.facing;
+        } else {
+          if (!R.rest) return null;
+          x = R.rest[0]; y = R.rest[1] - lift; facing = R.holds[0] ? (R.holds[0].A.perf.sample(R.holds[0].attach).facing || 1) : 1;
+        }
+        return { at: [x, y], m: info.m, facing, size: info.size, tilt: 0, view: 0 };
+      };
+      if (h && w >= h.attach) {
+        const smp = sampleActor(h.A, t);
+        if (!smp.held || !smp.held.carry) return null;
+        const b = boxAt(h.A, smp, Object.assign({ name: R.name }, smp.held.carry)), u = (w - h.attach) / 0.2;
+        if (u < 1) {
+          const from = R.rest && !R.holds.some(q => q !== h && q.t1 <= h.t0) ? [R.rest[0], R.rest[1] - lift] : null;
+          if (from && Math.hypot(from[0] - b.at[0], from[1] - b.at[1]) < 3 * lift) { const e = smooth(u); b.at = [lerp(from[0], b.at[0], e), lerp(from[1], b.at[1], e)]; }
+        }
+        return { held: true, at: b.at, swing: 0, box: b };
+      }
+      const b = rest();
+      return b ? { held: false, at: b.at, swing: 0, box: b } : null;
+    }
     function propState(R, t) {   // t: real time; holds are in world time
       const w = toWorld(t);
       let h = null;
       for (const hh of R.holds) if (hh.t0 <= w && w < hh.t1) h = hh;
+      if (R.def && R.def.carry) { const st = carryState(R, t, w, h); if (st) return st; }
       if (h && w >= h.attach) {
         const smp = sampleActor(h.A, t);
         let hp = handOf(h.A, smp), swing = 0;
@@ -806,7 +1043,7 @@
         } else swing = (smp.held && smp.held.angle) || 0;   // degrees in stage space
         const u = (w - h.attach) / 0.2, from = u < 1 ? looseAt(R, h.attach) : null;
         if (from) { const e = smooth(u); hp = [lerp(from[0], hp[0], e), lerp(from[1], hp[1], e)]; swing *= e; }   // picked up, not teleported
-        if (R.def && R.def.grips && R.def.grips.near) { const f = smp.facing || 1, g = R.def.grips.near; hp = [hp[0] - f * g[0], hp[1] - g[1]]; swing = 0; }   // two-handed: the near hand on its grip
+        if (R.def && R.def.grips && R.def.grips.near) { const f = smp.facing || 1, sz = R.decl.scale || 1, g = R.def.grips.near; hp = [hp[0] - f * g[0] * sz, hp[1] - g[1] * sz]; swing = 0; }   // two-handed: the near hand on its grip
         return { held: true, at: hp, swing };
       }
       const p = looseAt(R, w);
@@ -818,6 +1055,7 @@
     const sc = actorScale / 68;
     const home = { x: camSet.x !== undefined ? camSet.x : FW / 2, focusY: camSet.focusY !== undefined ? camSet.focusY : null,
       lift: camSet.lift || [54 * sc, 192 * sc] };   // centre = ground - lift[0] - lift[1] / zoom
+    const petsOnly = !P.actors.length && P.puppets.length > 0 && P.puppets.every(p => (lib.puppets[p.kind] || {}).look === 'v2');
     const posMoves = [], zoomMoves = [], shakes = [], fades = [], frames = [];
     for (const st of P.tracks.cam || []) for (const c of st.calls) {
       if (c.name === 'pan') posMoves.push({ t: st.t, kind: 'pan', to: c.args.to, over: c.args.over });
@@ -885,7 +1123,10 @@
     }
     const thingX = (name, t) => {
       if (actorBy[name]) return actorBy[name].perf.sample(toWorld(t)).x;   // smooth: the camera does not snap to the beat
-      if (pupBy[name]) return pupPos(pupBy[name], toWorld(t)).x;
+      if (pupBy[name]) {   // chase(Prey, lead=0.5): a camera that follows the hunter looks that share of the way on to its prey, so both stay in the frame
+        const w = toWorld(t), x = pupPos(pupBy[name], w).x, c = pupBy[name].changes.filter(q => q.t <= w && q.args && q.args.lead && pupBy[q.args.prey]).pop();
+        return c ? lerp(x, pupPos(pupBy[c.args.prey], w).x, clamp(+c.args.lead, 0, 1) * smooth((w - c.t) / 0.6)) : x;
+      }
       const p = placeOf(name);
       return p ? p[0] : null;
     };
@@ -910,6 +1151,7 @@
       // the ground near the bottom; above that it frames the upper body (a close-up).
       let x = clamp(want, hw, W - hw);
       let y = clamp(home.focusY !== null ? home.focusY : ground(x) - home.lift[0] - home.lift[1] / z, hh, H - hh);
+      if (petsOnly && home.focusY === null) y = clamp(Math.max(y, ground(x) + 70 / z - hh), hh, H - hh);   // small animals: a strong zoom keeps their feet in the frame
       let zz = z;
       if (frames.length) {
         let i = -1;
@@ -1031,26 +1273,35 @@
       return o;
     }
 
+    // the moments an animal changes the way it faces: a move sets it (a state with back: true moves tail first), a turn flips it
+    function flipsOf(U) {
+      if (U.flips) return U.flips;
+      const evs = [], isBack = m => ((U.def && U.def.states && U.def.states[m.state]) || {}).back;
+      for (const m of U.moves) if (m.to[0] !== m.from[0]) evs.push({ t: m.t0, f: Math.sign(m.to[0] - m.from[0]) * (isBack(m) ? -1 : 1) });
+      for (const tr of U.turns) evs.push({ t: tr.t, flip: true });
+      evs.sort((a, b) => a.t - b.t);
+      let f = U.facing0;
+      U.flips = evs.map(e => { const n = e.flip ? -f : e.f, o = { t: e.t, f: n, turned: n !== f, own: !!e.flip }; f = n; return o; });
+      return U.flips;
+    }
     function drawPuppet(U, t) {
       if (!U.def) return '';
       t = toWorld(t);
       const pos = pupPos(U, t);
-      let f = U.facing0;
-      let last = null;
-      for (const m of U.moves) if (m.t0 <= t && m.to[0] !== m.from[0]) last = m;
-      // facing: the direction of the latest move, flipped by any later turn
-      const evs = [];
-      for (const m of U.moves) if (m.to[0] !== m.from[0]) evs.push({ t: m.t0, f: Math.sign(m.to[0] - m.from[0]) });
-      for (const tr of U.turns) evs.push({ t: tr.t, flip: true });
-      evs.sort((a, b) => a.t - b.t);
-      for (const e of evs) if (e.t <= t) f = e.flip ? -f : e.f;
+      let f = U.facing0, turning = null, own = false;
+      // turning round takes time: turning runs -1..1 over def.turnTime s with the change of side at 0. The body comes
+      // round toward the viewer (view 0..1), so it is shortest at the change; the head leads (docs/ANIMALS.md)
+      const half = ((U.def && U.def.turnTime) || 0.4) / 2;
+      for (const e of flipsOf(U)) { if (e.t <= t) f = e.f; const u = (t - e.t) / half; if (e.t > 0.05 && e.turned && Math.abs(u) < 1 && !(e.own && U.def.ownTurn)) { turning = u; own = e.own; } }
+      const view = turning === null ? 0 : 0.97 * smooth(1 - Math.abs(turning)), viewHead = turning === null ? 0 : smooth(Math.pow(1 - Math.abs(turning), turning < 0 ? 0.6 : 1.5));
       let ci = 0;
       for (let i = 0; i < U.changes.length; i++) if (U.changes[i].t <= t) ci = i;
       const cur = U.changes[ci], since = t - Math.max(0, cur.t);
       const def = U.def, BL = ((def.states || {})[cur.state] || {}).blend || def.blend || 0.25;
       // what a pose may read besides the time: its arguments, its own path and moves, where a named place is now
-      const ctx = c => Object.assign({}, pos, { facing: f, args: c.args || {}, moves: U.moves, changes: U.changes, change: c, turns: U.turns, scale: U.scale, path: tt => pupPos(U, tt), place: (v, tt) => {   // tt: where it was at another time (a strike aims where its prey was)
+      const ctx = c => Object.assign({}, pos, { facing: f, args: c.args || {}, moves: U.moves, changes: U.changes, change: c, turns: U.turns, turning, facing0: U.facing0, scale: U.scale, path: tt => pupPos(U, tt), place: (v, tt) => {   // tt: where it was at another time (a strike aims where its prey was)
         const o = pupBy[v], a = anchors[v], at = tt === undefined ? t : tt;
+        if (typeof v === 'string' && v.endsWith('.hand')) { const A = actorBy[v.slice(0, -5)], j = A && A.perf && jointsOf(A.skin, sampleActor(A, toReal(at)), A.env.scale, A.P.standin); return j ? j.hands.near : null; }   // where a person's near hand is now (a dog's nuzzle)
         if (o) { const q = pupPos(o, at); return [q.x, q.y - ((o.def && o.def.height) || 40) * o.scale * 0.8]; }
         return typeof a === 'function' ? a(at) : a ? a.slice() : typeof v === 'number' ? [v, ground(v) - 60] : null; } });
       let body;
@@ -1061,8 +1312,9 @@
           const pp = def.pose(prev.state, t - Math.max(0, prev.t), t, ctx(prev));
           prm = lerpObj(pp, prm, smooth(since / BL));
         }
-        body = def.render(prm, t);
+        body = def.render(prm, t, view && def.turnView ? { facing: f, scale: U.scale, name: U.name, view, viewHead } : { facing: f, scale: U.scale, name: U.name });
       } else body = def.draw(t, cur.state, since);
+      if (view && !def.turnView && (own || !def.trackBody)) body = `<g transform="scale(${fx(1 - 0.74 * view)} 1)">${body}</g>`;   // a flat drawing only gets narrow
       const sc = U.scale;
       return `<g transform="translate(${fx(pos.x)} ${fx(pos.y)}) scale(${fx(f * sc)} ${fx(sc)})">${body}</g>`;
     }
@@ -1071,6 +1323,12 @@
       const st = propState(R, t);
       if (!st) return '';
       const tr = st.at, ang = st.swing;
+      if (st.box) {   // in space, seen by the same camera as the person (src/body.js: 35 degrees round, 6 down)
+        const b = st.box, v = clamp(b.view, 0, 1), a0 = Math.asin(0.58), a = lerp(a0, Math.PI / 2, v), sP = Math.sin(a), cP = Math.cos(a), kF = cP / Math.cos(a0), sT = Math.sin(Math.PI / 30), cT = Math.cos(Math.PI / 30);
+        const iso = (x, y, z) => [b.facing * (x * kF - z * sP) * b.m, (-y * cT + z * cP * sT) * b.m];
+        return `<g transform="translate(${fx(tr[0])} ${fx(tr[1])}) rotate(${fx(b.facing * b.tilt)})">${R.def.draw(t, { held: !!st.held, swing: 0, iso, size: b.size })}</g>`;
+      }
+      const sz = R.decl.scale || 1;
       const body = R.def.draw(t, { held: !!st.held, swing: ang });
       if (R.def.glow) {
         const g = R.def.glow, a = ang * Math.PI / 180, gx = g.at[0] * Math.cos(a) - g.at[1] * Math.sin(a), gy = g.at[0] * Math.sin(a) + g.at[1] * Math.cos(a);
@@ -1078,7 +1336,19 @@
         const k = pal.glow === undefined ? 1 : pal.glow;   // sets dim lights in daylight
         glows.push({ p: [tr[0] + gx, tr[1] + gy], r: g.r * fl * (0.6 + 0.4 * Math.min(1, k)), color: g.color, strength: (g.strength || 0.8) * k });
       }
-      return `<g transform="translate(${fx(tr[0])} ${fx(tr[1])}) rotate(${fx(ang)})">${body}</g>`;
+      return `<g transform="translate(${fx(tr[0])} ${fx(tr[1])}) rotate(${fx(ang)})${sz !== 1 ? ` scale(${fx(sz)})` : ''}">${body}</g>`;
+    }
+    // a v2 person cut in two where the arms start (after the face), so a box goes between body and near arm
+    function splitArms(svg) {
+      const head = /<g transform="translate\([^"]*\)"><g transform="rotate\([^"]*\)"><g transform="scale\([^"]*\)">/.exec(svg);
+      const at = head ? svg.indexOf(head[0], head.index + 1) : -1;
+      if (at < 0) return null;
+      const tag = /<g[\s>]|<\/g>/g;
+      tag.lastIndex = at;
+      let depth = 0, m, end = -1;
+      while ((m = tag.exec(svg))) { depth += m[0] === '</g>' ? -1 : 1; if (!depth) { end = tag.lastIndex; break; } if (m[0] === '</g>' && depth < 0) break; }
+      const open = svg.slice(0, svg.indexOf('>') + 1);
+      return end < 0 ? null : [svg.slice(0, end) + '</g>', open + svg.slice(end)];
     }
 
     const CharRig0 = () => dep('CharRig', './rig.js');
@@ -1116,11 +1386,21 @@
       const world = [];
       const items = actors.map(A => ({ line: A.decl.line, A })).concat(puppets.map(U => ({ line: U.decl.line, U }))).sort((a, b) => a.line - b.line);
       const heldNow = {};
-      for (const R of props) { const st = propState(R, t); if (st && st.held) heldNow[R.name] = 1; else world.push(drawProp(R, t, glows)); }
+      const boxOf = new Map();   // actor -> a box in (or just under) their hands, drawn between body and near arm
+      for (const R of props) {
+        const st = propState(R, t);
+        if (st && st.box && !st.held) {
+          const A = actors.find(q => { const s = smps.get(q), i = q.perf.carryBox && q.perf.carryBox(R.name); return i && !s.contacts && Math.abs(st.at[1] - s.y) < 2 * i.m && (st.at[0] - s.x) * s.facing > 0 && Math.abs(st.at[0] - s.x) < 1.25 * i.floor; });
+          if (A) { boxOf.set(A, R); continue; }
+        }
+        if (st && st.held) heldNow[R.name] = 1; else world.push(drawProp(R, t, glows));
+        if (st && st.held && st.box) for (const A of actors) { const s = smps.get(A); if (s.held && s.held.prop === R.name) boxOf.set(A, R); }
+      }
       // actors in contact are drawn together in three passes: their far arms, their bodies, their near
       // arms, so an arm round a partner's back goes behind the partner and the near arm over them
       const groupOf = new Map();
       for (const A of actors) { const s = smps.get(A); if (s.contacts) for (const c of s.contacts) { const B = actorBy[c.who]; if (B && c.w > 0.02) { const g = groupOf.get(A) || groupOf.get(B) || new Set(); g.add(A); g.add(B); groupOf.set(A, g); groupOf.set(B, g); } } }
+      const w2 = toWorld(t); for (const p of pairsV2) if (w2 > p.t0 && w2 < p.end && !groupOf.has(p.A) && !groupOf.has(p.B)) { const g = new Set([p.A, p.B]); groupOf.set(p.A, g); groupOf.set(p.B, g); }   // the same order from the first reach to the last
       const drawnG = new Set();
       const LBODY = CharRig0().LAYERS ? CharRig0().LAYERS.filter(l => l !== 'arm.far' && l !== 'arm.near') : null;
       for (const it of items) {
@@ -1130,19 +1410,25 @@
           if (drawnG.has(g)) continue;
           drawnG.add(g);
           const mem = items.filter(q => q.A && g.has(q.A)).map(q => q.A);
-          const put = (M, pass) => { const s = smps.get(M); world.push(`<g transform="translate(${fx(s.x)} ${fx(s.y)})">${drawActor(M, Object.assign({}, s, { _layers: pass }))}</g>`); };
+          const put = (M, pass) => { const s = smps.get(M); world.push(`<g transform="translate(${fx(s.x)} ${fx(s.y)})">${drawActor(M, pass ? Object.assign({}, s, { _layers: pass }) : s)}</g>`); };
+          if (mem.length === 2 && mem.every(isV2)) { const p = pairsV2.find(q => w2 > q.t0 && w2 < q.t && g.has(q.A) && g.has(q.B)); if (p) { const fr = inFront(mem[0], mem[1], smps.get(mem[0]).height, smps.get(mem[1]).height); mem.sort((x, y) => (x === fr) - (y === fr)); for (const M of mem) { const s = smps.get(M), bx = boxOf.get(M), ct = bx && splitArms(drawActor(M, s)), mv = v => `<g transform="translate(${fx(s.x)} ${fx(s.y)})">${v}</g>`; if (ct) world.push(mv(ct[0]), drawProp(bx, t, glows), mv(ct[1])); else put(M); for (const R of props) if (heldNow[R.name] && s.held && s.held.prop === R.name && !(ct && R === bx)) world.push(drawProp(R, t, glows)); } continue; } }   // walking up: whole people, the front one last
           const byH = mem.slice().sort((p, q) => (smps.get(q).height || 0) - (smps.get(p).height || 0));
           for (const M of mem) put(M, ['arm.far']);
+          if (mem.every(isV2)) { const fr = mem.length === 2 ? inFront(mem[0], mem[1], smps.get(mem[0]).height, smps.get(mem[1]).height) : byH[byH.length - 1]; for (const M of mem) if (M !== fr) put(M, LBODY); put(fr, LBODY); for (const M of mem) if (boxOf.has(M)) world.push(drawProp(boxOf.get(M), t, glows)); for (const M of byH) put(M, ['arm.near']); for (const M of byH) { const gb = smps.get(M).pose.grab, q = gb && gb.far; if (q && q.hand === 'clasp' && q.w > 0.75) put(M, ['clasp']); } }   // one a little in front, then the near arms round both
+          else {
           const wraps = (smps.get(byH[0]).contacts || []).some(q => q.side === 'near' && /around|back|waist|side/.test(q.at));
           if (byH.length === 2 && wraps && (smps.get(byH[1]).height || 0) < 0.6 * (smps.get(byH[0]).height || 1)) {
             // a grown-up with a child: the grown-up's near arm goes behind the child's head and shows on its back
             put(byH[0], LBODY); put(byH[0], ['arm.near']); put(byH[1], LBODY); put(byH[1], ['arm.near']);
           } else { for (const M of mem) put(M, LBODY); for (const M of mem) put(M, ['arm.near']); }
-          for (const M of mem) { const s = smps.get(M); for (const R of props) if (heldNow[R.name] && s.held && s.held.prop === R.name) world.push(drawProp(R, t, glows)); }
+          }
+          for (const M of mem) { const s = smps.get(M); for (const R of props) if (heldNow[R.name] && s.held && s.held.prop === R.name && !(mem.every(isV2) && boxOf.get(M) === R)) world.push(drawProp(R, t, glows)); }
           continue;
         }
-        world.push(`<g transform="translate(${fx(smp.x)} ${fx(smp.y)})">${drawActor(A, smp)}</g>`);
-        for (const R of props) if (heldNow[R.name] && smp.held && smp.held.prop === R.name) world.push(drawProp(R, t, glows));
+        const at = v => `<g transform="translate(${fx(smp.x)} ${fx(smp.y)})">${v}</g>`, box = boxOf.get(A), cut = box && splitArms(drawActor(A, smp));
+        if (cut) world.push(at(cut[0]), drawProp(box, t, glows), at(cut[1]));
+        else world.push(at(drawActor(A, smp)));
+        for (const R of props) if ((heldNow[R.name] && smp.held && smp.held.prop === R.name && !(cut && R === box)) || (!cut && R === box && !heldNow[R.name])) world.push(drawProp(R, t, glows));
       }
       parts.push(`<g transform="${layerTransform(cam, 1)}">${world.join('')}</g>`);
       for (const L of layers) if (L.front) parts.push(`<g transform="${layerTransform(cam, L.depth)}">${layerSvg(L)}</g>`);
@@ -1196,5 +1482,5 @@
     },
   };
 
-  return { compile, mount, Standin, jointsOf, charOf, lerpObj, blinkAt };
+  return { compile, baseName, mount, Standin, jointsOf, charOf, lerpObj, blinkAt };
 });

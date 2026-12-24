@@ -83,6 +83,9 @@
     gallop: { off: [0.48, 0.6, 0.1, 0], duty: 0.27, f: vr => 2.3 + 0.025 * vr, liftF: 0.42, liftH: 0.32, vault: 0, bounce: 0.06, flex: 0.38, head: 0.8, tail: 14 },
     transverse: { off: [0.6, 0.48, 0.1, 0], duty: 0.27, f: vr => 2.2 + 0.025 * vr, liftF: 0.42, liftH: 0.32, vault: 0, bounce: 0.06, flex: 0.3, head: 1, tail: 12 },
     bound: { off: [0.6, 0.57, 0.03, 0], duty: 0.22, f: vr => 1.45 + 0.03 * vr, liftF: 0.45, liftH: 0.4, vault: 0, bounce: 0.04, flex: 0.5, head: 0.6, tail: 6 },
+    // backing up: the walk run backwards. A forefoot leads and the hind foot of the other side follows close behind it
+    // (RF, LH, LF, RH: nearly diagonal pairs, as a horse reins back); each foot reaches back, lands toe first, rolls to the heel
+    back: { off: [0, 0.5, 0.62, 0.12], duty: 0.68, f: vr => 0.85 + 0.3 * vr, liftF: 0.15, liftH: 0.13, vault: 0.02, bounce: 0, flex: 0, head: 0.4, tail: 3 },
     stot: { off: [0.01, 0, 0.02, 0.01], duty: 0.3, f: () => 1.15, liftF: 0.07, liftH: 0.07, vault: 0, bounce: 0.03, flex: 0, head: 0.3, tail: 3 },
   };
   const NUM = ['duty', 'liftF', 'liftH', 'vault', 'bounce', 'flex', 'head', 'tail'];
@@ -93,7 +96,7 @@
     return o;
   }
   // a forced gait (from the state) takes over above this speed in leg lengths per second
-  const FORCE = { stalk: () => 1, bound: vr => smooth((vr - 1.5) / 2.5), stot: vr => smooth((vr - 0.6) / 1.2) };
+  const FORCE = { stalk: () => 1, back: () => 1, bound: vr => smooth((vr - 1.5) / 2.5), stot: vr => smooth((vr - 0.6) / 1.2) };
   function gaitAt(B, vr, force) {
     const wt = smooth((vr - B.trotAt + 0.6) / 1.2);
     const wc = B.canterAt ? smooth((vr - B.canterAt + 0.8) / 1.6) : 0;
@@ -105,20 +108,22 @@
     if (wf > 0) m = mixG(m, GAITS[force], wf, vr);
     const fast = wg + (1 - wg) * wc * 0.5;
     m.w = [(1 - wt) * (1 - wc) * (1 - wg), wt * (1 - wc) * (1 - wg) + 0.5 * wc * (1 - wg), fast].map(x => x * (1 - wf));
-    m.w[force === 'stalk' ? 0 : 2] += wf;
-    m.low = force === 'stalk' ? wf : 0; m.stot = force === 'stot' ? wf : 0; m.bound = force === 'bound' ? wf : 0;
+    m.w[force === 'stalk' || force === 'back' ? 0 : 2] += wf;
+    m.low = force === 'stalk' ? wf : 0; m.stot = force === 'stot' ? wf : 0; m.bound = force === 'bound' ? wf : 0; m.back = force === 'back' ? wf : 0;
     return m;
   }
 
   // the move chain (moves that follow each other with no gap) that holds time t, or null; a pounce stands alone
   const alone = m => m.state === 'pounce';
+  // which way the animal faces during a move: where it goes, or the other way when it backs up
+  const faceOf = m => Math.sign(m.to[0] - m.from[0]) * (m.state === 'back' ? -1 : 1);
   function chainAt(moves, t) {
     let m = null;
     for (const mm of moves || []) if (mm.t0 <= t && mm.t1 > mm.t0) m = mm;
     if (!m) return null;
     let c0 = m;
     for (let k = 0; k < 50 && !alone(c0); k++) {
-      const pr = moves.find(o => o !== c0 && o.t1 > o.t0 && Math.abs(o.t1 - c0.t0) < 2e-3 && !alone(o));
+      const pr = moves.find(o => o !== c0 && o.t1 > o.t0 && Math.abs(o.t1 - c0.t0) < 2e-3 && !alone(o) && faceOf(o) * faceOf(c0) >= 0);   // a turn starts a new chain
       if (!pr) break;
       c0 = pr;
     }
@@ -142,7 +147,7 @@
     const out = { feet: N.map((x, i) => [x, 0, i < 2 ? 100 : 105]), stance: [1, 1, 1, 1], q: [0.5, 0.5, 0.5, 0.5], phase: 0, v: 0, vr: 0, w: [1, 0, 0], fr: 0, hr: 0, air: 0, g: gaitAt(B, 0), moving: false };
     const ch = ctx && ctx.path ? chainAt(ctx.moves, t) : null;
     if (!ch) return out;
-    const ts = ch.first.t0, F = Math.sign(ch.first.to[0] - ch.first.from[0]) || 1;
+    const ts = ch.first.t0, F = faceOf(ch.first) || 1;
     const x0 = ctx.path(ts).x;
     const D = tt => (ctx.path(tt).x - x0) * F;
     const chain = (ctx.moves || []).filter(m => m.t0 >= ts - 1e-6 && m.t0 <= ch.last.t0 + 1e-6 && m.t1 > m.t0).sort((a, b) => a.t0 - b.t0);
@@ -173,15 +178,19 @@
         else if (!lg.st && p < G.duty && pp >= G.duty) { lg.st = 1; lg.D = lg.cur; lg.y = 0; lg.armed = true; }   // duty grew
         if (lg.st && lg.armed && p >= G.duty && !wrapped) { lg.st = 0; lg.armed = false; lg.lift = lg.D; lg.s0 = G.duty; }
         // a foot left far behind by a hard burst of speed lifts early rather than stretch the leg
-        if (lg.st && !wrapped && p > 0.5 * G.duty && (lg.D - d - N[i]) * Math.sign(v || 1) < -0.75 * L) { lg.st = 0; lg.armed = false; lg.lift = lg.D; lg.s0 = Math.min(p, G.duty); }
+        const back = (lg.D - d - N[i]) * Math.sign(v || 1);
+        if (lg.st && !wrapped && ((p > 0.5 * G.duty && back < -0.75 * L) || (back < -0.95 * L && p > 0.05))) { lg.st = 0; lg.armed = false; lg.lift = lg.D; lg.s0 = Math.min(p, G.duty); }
         if (!lg.st) {
-          const s0 = lg.s0 === undefined ? G.duty : Math.min(lg.s0, G.duty), s = clamp((p - s0) / (1 - s0), 0, 1), fe = Math.max(f, 0.3);
+          const s0 = lg.s0 === undefined ? G.duty : Math.min(lg.s0, G.duty), fe = Math.max(f, 0.3), s1 = clamp((p - s0) / (1 - s0), 0, 1);
+          // a gait change can hold the phase back: a lifted foot still comes forward, never hangs behind
+          const s = lg.up ? Math.max(s1, Math.min(0.8, lg.s + 0.6 * h * fe / (1 - s0))) : s1; lg.up = true;
           const reach = clamp(0.5 * v * G.duty / fe, -0.85 * L, 0.85 * L);
           const tgt = d + v * (1 - s) * (1 - G.duty) / fe + N[i] + reach;
           lg.cur = lerp(lg.lift, tgt, 0.5 - 0.5 * Math.cos(Math.PI * s));
           const lift = (i < 2 ? G.liftF : G.liftH) * L * (0.45 + 0.55 * clamp(vr / 3, 0, 1));
           lg.y = -lift * Math.pow(bell(s), 0.8); lg.s = s;
         }
+        else lg.up = false;
         lg.p = p;
       }
     }
@@ -193,13 +202,15 @@
     let fr = 0, hr = 0, fs = 0, hs = 0;
     for (let i = 0; i < 4; i++) {
       const lg = legs[i], front = i < 2;
-      const q = lg.st ? clamp((lg.p === null ? 0.5 : lg.p) / G.duty, 0, 1) : 0;
+      let q = lg.st ? clamp((lg.p === null ? 0.5 : lg.p) / G.duty, 0, 1) : 0;
       out.stance[i] = lg.st; out.q[i] = q;
+      if (G.back && lg.p !== null) q = 1 - q;   // backwards the heel is up at the start of the stance, not at its end
       let a;
       if (lg.st) a = front ? 100 - 30 * smooth((q - 0.7) / 0.3) : 105 - 22 * smooth((q - 0.65) / 0.35);
       else if (B.hoof) a = front ? 100 - 75 * Math.pow(bell(Math.min(1, lg.s * 1.2)), 0.7) : 105 + 35 * bell(lg.s);
       else a = front ? 100 - 68 * Math.pow(bell(Math.min(1, lg.s * 1.25)), 0.7) : 105 + 28 * bell(lg.s);
       if (G.stot) a = lerp(a, front ? 96 : 100, G.stot);   // stiff legs in a stot
+      if (G.back && !lg.st) a = front ? lerp(100, 70, lg.s) - 22 * bell(lg.s) : lerp(105, 83, lg.s) + 10 * bell(lg.s);   // the paw is barely lifted and reaches back
       out.feet[i] = [(lg.st ? lg.D : lg.cur) - d, lg.st ? 0 : lg.y - out.air, a];
       if (lg.st) { const k = (G.vault * (B.hoof ? 0.6 : 1) - G.bounce * B.spring) * bell(q); if (front) { fr += k; fs++; } else { hr += k; hs++; } }
     }
@@ -227,10 +238,34 @@
   function legJoints(B, p, i) {
     const front = i < 2, [fx, fy, fa] = p.f[i];
     const root = front ? [p.sx + (i === 1 ? 0.04 * B.chest : 0), p.sy] : [p.hx + (i === 3 ? 0.06 * B.chest : 0), p.hy];
+    if (p.glide) root[0] += p.glide[i];   // the shoulder blade or the hip carries the leg a little further (fitLegs)
     const ls = front ? B.fl : B.hl, u = dirv(fa);
     const paw = [fx, fy], mid = [fx + u[0] * ls[2], fy + u[1] * ls[2]];   // wrist / hock
     const [knee, end] = twoBone(root, mid, ls[0], ls[1], front ? 1 : -1);
     return { root, knee, mid: end, paw };
+  }
+  // legs keep their length: when a foot is further from its joint than the leg is long (a hard spring, a blend between
+  // two poses) the heel comes up first, then the shoulder blade or the hip swings toward the
+  // foot (up to a quarter of the leg), and only then the whole foot leaves the ground and trails
+  function fitLegs(B, p) {
+    let f = null, glide = null;
+    for (let i = 0; i < 4; i++) {
+      const front = i < 2, ls = front ? B.fl : B.hl, max = 0.985 * (ls[0] + ls[1]), root = front ? [p.sx + (i === 1 ? 0.04 * B.chest : 0), p.sy] : [p.hx + (i === 3 ? 0.06 * B.chest : 0), p.hy];
+      let [x, y, a] = p.f[i];
+      const far = aa => { const u = dirv(aa); return Math.hypot(x + u[0] * ls[2] - root[0], y + u[1] * ls[2] - root[1]); };
+      if (far(a) <= max) continue;
+      const to = Math.atan2(-(root[1] - y), root[0] - x) / D2R, a0 = a;
+      for (let k = 1; k <= 14 && far(a) > max; k++) a = a0 + clamp(to - a0, -52, 52) * k / 14;
+      if (far(a) > max) {
+        const u = dirv(a), mx = x + u[0] * ls[2], my = y + u[1] * ls[2] - root[1], dx = mx - root[0], w = Math.sqrt(Math.max(0, max * max - my * my));
+        const g = Math.sign(dx) * clamp(Math.abs(dx) - w, 0, 0.24 * B.leg);
+        glide = glide || [0, 0, 0, 0]; glide[i] = g; root[0] += g;
+      }
+      const over = far(a) - max;
+      if (over > 0) { const u = dirv(a), m = [x + u[0] * ls[2], y + u[1] * ls[2]], d = Math.hypot(m[0] - root[0], m[1] - root[1]) || 1; x += (root[0] - m[0]) / d * over; y += (root[1] - m[1]) / d * over; }
+      f = f || p.f.slice(); f[i] = [x, y, a];
+    }
+    return f ? Object.assign({}, p, glide ? { f, glide } : { f }) : p;
   }
   // a foot target hanging from a joint: direction (visual degrees) and reach 0..1 of the leg; for poses in the air
   function hang(B, p, i, deg, reach, fa) {
@@ -313,7 +348,7 @@
       const br = Math.sin(t * 1.8);
       const carry = B.tailCarry, cv = B.tailCurve || 0;
       return { hx: -len / 2, hy: -B.HJ, sx: len / 2, sy: -B.SJ - 0.012 * c * br, flex: 0.01 * br, neck: B.neckAngle, head: B.headAngle,
-        jaw: 0, mouth: 0, ear: 0, earFar: 0, tail: [carry, -8 + cv, -6 + cv, -4 + cv, -2 + cv], yaw: [0, 0, 0, 0, 0], blink: blink(t), eye: 0, shake: 0, tongue: 0, squint: 0, tailFront: 0,
+        jaw: 0, mouth: 0, ear: 0, earFar: 0, tail: [carry, -8 + cv, -6 + cv, -4 + cv, -2 + cv], yaw: [0, 0, 0, 0, 0], blink: blink(t), eye: 0, lay: 0, glance: 0, shake: 0, tongue: 0, squint: 0, tailFront: 0,
         flag: 0, mane: 0, blade: 0, f: B.neutral.map((x, i) => [x, 0, i < 2 ? 100 : 105]) };
     }
     // an ear flick now and then, a slow head drift and a tail sway while standing
@@ -322,6 +357,7 @@
       if (e > 0 && e < 0.35 && hash(k + 11) > 0.35) { const a = 28 * Math.sin(Math.PI * e / 0.35) * Math.exp(-e * 4); p.ear -= a * amt; p.earFar -= 0.6 * a * amt; }
       p.head += amt * 4 * Math.sin(t * 0.55) * Math.sin(t * 0.21 + 1);
       p.neck += amt * 3 * Math.sin(t * 0.4 + 2);
+      p.glance += amt * (5 * Math.sin(t * 0.7 + seed) + 30 * win((t + seed * 1.3) % 6.5, 2.2, 2.6, 3.9, 4.4));   // now and then it looks at us
       for (let i = 0; i < 5; i++) p.tail[i] += amt * 3 * Math.sin(t * 1.1 - i * 0.6);
     }
     // a wag swings the tail side to side (yaw), with a little lift; the rump follows
@@ -342,7 +378,7 @@
     // sitting: the back curves, so the chord from hip to shoulder is shorter and the spine steeper
     const SIT = (() => {
       const p = base(0);
-      const chord = 0.8 * len;
+      const chord = (B.sitChord || 0.8) * len;
       p.sx = B.neutral[0] - 0.06 * L; p.sy = -B.SJ * 1.02;
       const th = Math.asin(clamp((B.SJ * 1.02 - 0.36 * c) / chord, 0.3, 0.92));   // spine pitch that puts the haunch on the ground
       p.hx = p.sx - chord * Math.cos(th); p.hy = p.sy + chord * Math.sin(th);
@@ -416,7 +452,10 @@
           const nk = dirv(pitch + p.neck), hx = p.sx + 0.2 * c + nk[0] * B.neck, hy = p.sy - 0.3 * c + nk[1] * B.neck;
           const lx = (w[0] - ctx.x) * (ctx.facing || 1), ly = w[1] - ctx.y;
           ang = Math.atan2(-(ly - hy), Math.max(lx - hx, 0.25 * Math.abs(ly - hy))) / D2R;
-          if (lx < hx) ang = Math.max(ang, 20);
+          if (spec.v2 && lx < hx - 0.6 * c) {   // behind: the head comes round over the shoulder (the drawing turns it)
+            ang = clamp(Math.atan2(-(ly - hy), Math.abs(lx - hx)) / D2R, -14, 24);
+            p.glance += 104 * (amt === undefined ? 1 : amt); p.neck += 14 * (amt === undefined ? 1 : amt);
+          } else if (lx < hx) ang = Math.max(ang, 20);
         }
       }
       if (ang === null) ang = 0;
@@ -441,7 +480,7 @@
       let dist = v * Math.max(0.2, T - B.ramp);
       const gap = a.gap !== undefined ? +a.gap : 0.7 * len, room = (p1.x - me.x) * dir - gap;
       if (dist > room) dist = Math.max(0, room);                          // never run into or past the target
-      return { to: r1(me.x + dir * dist), for: T, speed: r1(v) };
+      return { to: r1(me.x + dir * dist), for: T, speed: r1(v), prey: a.to };
     };
     const fleeAim = (a, me, t0, track) => {
       const th = a.from !== undefined ? track(a.from) : null;
@@ -468,13 +507,15 @@
       trot: { travel: 'ground', speed: r1(7 * L * B.fk), ramp: B.ramp, then: 'stand', doc: B.trot === 'pace' ? 'trot to= (a pace: both legs of one side together)' : 'trot to= (diagonal pairs, a moment of suspension)' },
     };
     if (B.gallop) states.gallop = { travel: 'ground', speed: r1(15 * L * B.fk), ramp: B.ramp, then: 'stand', doc: `gallop to= (${B.gallop} gallop: spine gathers and extends)` };
-    B.force = { stalk: 'stalk', bound: 'bound', stot: 'stot', flee: B.flee || null };
+    B.force = { stalk: 'stalk', back: 'back', bound: 'bound', stot: 'stot', flee: B.flee || null };
     if (B.bound) {
       states.bound = { travel: 'ground', speed: r1(12 * L * B.fk), ramp: B.ramp, then: 'stand', doc: 'bound to= (both hinds, then both fores, long flights)' };
       states.stot = { travel: 'ground', speed: r1(2.2 * L * B.fk), ramp: B.ramp, then: 'stand', doc: 'stot to= (stiff-legged leaps with all four feet together)' };
     }
-    states.chase = { travel: 'ground', speed: fastSpeed, ramp: B.ramp, then: 'stand', aim: chaseAim, args: { close: 0, gap: 0 },
-      doc: 'chase(Name) runs after a moving animal for= s at speed= px/s, or close= px/s faster (+) or slower (-) than it; stops gap= px short' };
+    states.back = { travel: 'ground', back: true, speed: r1(1.7 * L * B.fk), ramp: B.ramp, then: 'stand', args: { at: 'front' },
+      doc: 'back to= walk backwards, still facing the same way (at= a name to keep its eyes on)' };
+    states.chase = { travel: 'ground', speed: fastSpeed, ramp: B.ramp, then: 'stand', aim: chaseAim, args: { close: 0, gap: 0, lead: 0 },
+      doc: 'chase(Name) runs after a moving animal for= s at speed= px/s, or close= px/s faster (+) or slower (-) than it; stops gap= px short; lead= 0..1: cam: follow(hunter) looks that share of the way to the prey (0.5 = the middle)' };
     states.flee = { travel: 'ground', speed: fastSpeed, ramp: B.ramp, then: 'stand', aim: fleeAim, args: { from: '' }, pos: 'from',
       doc: 'flee(from=Name) runs away from it for= s (or to=) at speed=' };
     if (B.hunter) Object.assign(states, {
@@ -488,6 +529,7 @@
       getup: { dur: 1.0, then: 'stand', blend: 0.12, doc: 'get up from lying: front first, then the hind end' },
       sniff: { dur: 2.2, then: 'stand', blend: 0.45, doc: 'nose to the ground, sniffing (for= seconds)' },
       look: { loop: true, blend: 0.4, args: { at: 'front' }, doc: 'look at= a name, a place, up, down or front, in the current posture' },
+      nuzzle: { loop: true, blend: 0.5, args: { at: 'front' }, doc: 'nuzzle at=Name: push the top of the head up under that person\'s near hand (or toward an animal), in the current posture' },
       [voice]: { dur: a => r1(per * (+a.times || (voice === 'roar' ? 1 : 2)) + (voice === 'roar' ? 0.3 : 0.25)), then: 'stand', blend: 0.15, args: { times: voice === 'roar' ? 1 : 2, at: 'front' }, doc: `${voice} times= times, in the current posture` },
       shake: { dur: 1.3, then: 'stand', blend: 0.15, doc: 'shake the whole body, ears and tail flying' },
       startle: { dur: 0.9, then: 'stand', blend: 0.06, doc: 'startle: head and ears up, a jump on the spot, tail up' },
@@ -498,7 +540,7 @@
     if (spec.stretch !== false && !B.hoof) states.stretch = { dur: 2.6, then: 'stand', blend: 0.12, doc: 'stretch: front down, rear up, a yawn' };
 
     // look and the voice play in the current posture (sitting, lying, crouching): find it in the state history
-    const OVER = { look: 1, [voice]: 1 }, POST = { sit: 1, lie: 1, crouch: 1 };
+    const OVER = { look: 1, nuzzle: 1, [voice]: 1 }, POST = { sit: 1, lie: 1, crouch: 1 };
     function postureOf(ctx) {
       const ch = ctx.changes, cur = ctx.change;
       if (!ch || !cur) return null;
@@ -513,7 +555,14 @@
 
     function pose(state, since, t, ctx) {
       const p = pose0(state, since, t, ctx || {});
-      p.blink = blink(t);
+      p.blink = blink(spec.v2 && ctx && ctx.path ? t + 2.9 * hash(ctx.path(0).x * 0.137) : t);   // each animal of a herd blinks in its own time (seeded by where it starts)
+      if (state === 'nuzzle' && spec.v2) p.blink = Math.max(p.blink, smooth(since / 0.5) * (0.5 + 0.12 * Math.sin(TAU * t / 1.7)));   // half closed with pleasure
+      const tw = ctx && ctx.turning;   // turning round: one diagonal pair of feet steps, then the other
+      if (typeof tw === 'number') {
+        const h = 0.13 * L * bell(1 - Math.abs(tw));
+        for (const i of [0, 3]) p.f[i][1] = Math.min(p.f[i][1], -h);
+        p.sy += 0.04 * L * (1 - Math.abs(tw)); p.neck += 5 * (1 - Math.abs(tw));
+      }
       return p;
     }
     function pose0(state, since, t, ctx) {
@@ -547,6 +596,7 @@
         p.tail[0] += (spec.tailRun || -6) * w[1] + (spec.tailRun || -6) * 2 * w[2];
         p.ear += -clamp(2.5 * lo.vr, 0, 35) + 7 * Math.sin(TAU * 2 * ph - 1.6) * clamp(lo.vr / 3, 0, 1);
         p.earFar = p.ear * 0.8;
+        p.lay = clamp(2.5 * lo.vr, 0, 35) + (state === 'flee' ? 12 : 0);   // how far speed lays the ears back (the new look)
         p.mane = clamp(lo.vr / 8, 0, 1) * Math.sin(TAU * ph - 1);
         p.tongue = spec.pant ? clamp((lo.vr - 5) / 4, 0, 1) : 0;
         p.jaw = 0.25 * p.tongue;
@@ -564,12 +614,27 @@
         if (state === 'flee') { p.ear -= 12; p.earFar -= 12; }
         if (state === 'chase' && ctx.args && ctx.args.to !== undefined) p.eye = 0.2;
         if (p.flag > 0) { p.tail[0] = lerp(p.tail[0], 95, p.flag); p.tail[1] = lerp(p.tail[1], -10, p.flag); }
+        // out of a crouch or a stalk it gathers and springs: down and back on the haunches, then the hind legs throw the chest up and forward
+        if (state === 'back') {   // wary: weight on the haunches, head low, ears flat, eyes on what is in front
+          const k = smooth(since / 0.35);
+          p.sx -= 0.05 * c * k; p.hx -= 0.03 * c * k; p.sy += 0.09 * L * k; p.hy += 0.12 * L * k;
+          aim(p, args.at || 'front', ctx, 0.7 * k);
+          p.neck -= (B.hoof ? 6 : 14) * k; p.ear = lerp(p.ear, 34, k); p.earFar = lerp(p.earFar, 34, k); p.tail[0] -= 16 * k; p.tail[4] += 14 * k * Math.sin(t * 6);
+          return p;
+        }
+        const ch = ctx.changes, was = ch && ctx.change ? ch[ch.indexOf(ctx.change) - 1] : null;
+        if (was && /^(crouch|stalk)$/.test(was.state) && /^(chase|gallop|trot)$/.test(state) && since < 0.8) {
+          const dn = win(since, -0.05, 0.12, 0.18, 0.30), up = win(since, 0.18, 0.32, 0.42, 0.75);
+          p.sx -= 0.10 * c * dn - 0.10 * c * up; p.hx -= 0.13 * c * dn; p.sy += 0.26 * L * dn - 0.24 * L * up; p.hy += 0.20 * L * dn + 0.10 * L * up;
+          p.neck += 6 * up - 10 * dn; p.head += 4 * dn - 5 * up; p.flex += 0.10 * dn - 0.04 * up; p.ear -= 14 * dn; p.earFar -= 14 * dn; p.tail[0] -= 14 * dn - 22 * up; p.eye = Math.max(p.eye, 0.4 * dn);
+        }
         return p;
       }
       const posed = !!p.posture;
       if (state === 'stand') { idle(p, t, 1); return p; }
       if (state === 'wag') { idle(p, t, 0.5); wag(p, t, 22, 3.2); p.ear -= 8; p.tongue = spec.pant ? 0.6 : 0; p.jaw = 0.18 * p.tongue; return p; }
       if (state === 'look') { if (!posed) idle(p, t, 0.3); return aim(p, args.at, ctx); }
+      if (state === 'nuzzle') { if (!posed) idle(p, t, 0.3); return nuzzle(p, since, t, args, ctx); }
       if (state === 'sit') return sit(p, since, t, args);
       if (state === 'crouch') {
         const k = smooth(since / 0.45);
@@ -673,6 +738,30 @@
       return p;
     }
 
+    // nuzzle: the neck turns and the chest shifts until the crown of the head is under the hand; it rubs a little, eyes half shut
+    const CROWN = (() => {   // from the end of the neck to the top of the skull, px (y down), as src-human/8-beast.js seats the head
+      const V = spec.v2, R = V ? (V.R || 0.25) * B.height : 0, h = V && V.head || {}, st = h.seat || [0.30, 0.22];
+      return V ? [R * (st[0] * Math.sin((h.yaw === undefined ? 44 : h.yaw) * D2R) - 0.05), -R * (st[1] + 0.95)] : [0.3 * B.head, -0.42 * B.head];
+    })();
+    // where the crown is while the animal just stands, sits, lies or crouches: a person reaches for it there (px from its feet)
+    function crownAt(posture, t) {
+      const p = pose0(posture, 9, t, {}), dx = p.sx - p.hx, dy = p.sy - p.hy, l = Math.hypot(dx, dy) || 1, u = [dx / l, dy / l], d = dirv(Math.atan2(-dy, dx) / D2R + p.neck);
+      return [p.sx + 0.05 * c * u[0] + 0.22 * c * u[1] + d[0] * B.neck + CROWN[0], p.sy + 0.05 * c * u[1] - 0.22 * c * u[0] + d[1] * B.neck + CROWN[1]];
+    }
+    function nuzzle(p, since, t, args, ctx) {
+      const k = smooth(since / 0.55), at = args.at, near = tt => ctx.place(at + '.hand', tt) || ctx.place(at, tt); let w = ctx.place && at !== undefined && at !== 'front' ? near(t) : null;
+      if (w && spec.v2) { let x = 0, y = 0; const n = 6; for (let i = 0; i < n; i++) { const q = near(Math.max(0, t + 0.86 * ((i + 0.5) / n - 0.5))); x += q[0] / n; y += q[1] / n; } w = [lerp(x, w[0], 0.3), lerp(y, w[1], 0.3)]; }   // a stroking hand moves over the head: the head stays under the middle of the strokes and only leans along
+      p.head = lerp(p.head, 7, k);
+      if (w) {
+        const sc = ctx.scale || 1, T = [(w[0] - ctx.x) * (ctx.facing || 1) / sc - CROWN[0], (w[1] - ctx.y) / sc - CROWN[1]];   // where the neck has to end
+        const dx = p.sx - p.hx, dy = p.sy - p.hy, l = Math.hypot(dx, dy) || 1, u = [dx / l, dy / l], N0 = [p.sx + 0.05 * c * u[0] + 0.22 * c * u[1], p.sy + 0.05 * c * u[1] - 0.22 * c * u[0]];
+        const a = clamp(Math.atan2(-(T[1] - N0[1]), T[0] - N0[0]) / D2R, -15, 105), d = dirv(a);
+        p.neck = lerp(p.neck, a - Math.atan2(-dy, dx) / D2R, k);
+        p.sx += k * clamp(T[0] - N0[0] - d[0] * B.neck, -0.3 * L, 0.3 * L); p.sy += k * clamp(T[1] - N0[1] - d[1] * B.neck, -0.1 * L, 0.35 * L);
+      }
+      p.head += k * 3 * Math.sin(t * 4.6); p.squint = (spec.v2 ? 0.78 : 0.62) * k; if (spec.v2 && spec.wag !== false) wag(p, t, 14 * k, 2.4); p.ear += 12 * k; p.earFar += 12 * k;
+      return p;
+    }
     // sit: the hind end goes down first, the front paws shuffle once, the chest settles with a small bounce
     function sit(p, since, t, args) {
       const uh = smooth(since / 0.55), uf = smooth((since - 0.12) / 0.6);
@@ -807,7 +896,9 @@
       else for (let k = 0; k < pat.n; k++) o.push({ s: 0.06 + 0.86 * rnd(k), h: rnd(k + 40), r: pat.size * (0.7 + 0.6 * rnd(k + 80)) });
       return o;
     })();
-    function render(p) {
+    const bodyLib = () => typeof module === 'object' && module.exports ? require('./body.js') : g.CharBody;
+    function render(p, t, env) {
+      if (spec.v2) p = fitLegs(B, p);
       const H = [p.hx, p.hy], S = [p.sx, p.sy];
       const dx = S[0] - H[0], dy = S[1] - H[1], Ls = Math.hypot(dx, dy) || 1;
       const u = [dx / Ls, dy / Ls], n = [u[1], -u[0]];
@@ -901,6 +992,7 @@
       let N1, Nm = null;
       if (bend) { const d1 = dirv(na - bend); Nm = [N0[0] + d1[0] * B.neck / 2, N0[1] + d1[1] * B.neck / 2]; const d2 = dirv(na + bend); N1 = [Nm[0] + d2[0] * B.neck / 2, Nm[1] + d2[1] * B.neck / 2]; }
       else { const nd = dirv(na); N1 = [N0[0] + nd[0] * B.neck, N0[1] + nd[1] * B.neck]; }
+      if (spec.v2 && bodyLib()) return bodyLib().quad(spec, B, p, { at, legs, tail: tailPts, yaw, N0, N1, Nm, pitch }, Object.assign({ t: t || 0 }, env));   // the new look: src-human/8-beast.js
       const nw0 = 0.62 * c * th * B.neckThick, nw1 = 0.5 * B.head * Math.min(1, B.neckThick);
       let neck = Nm ? limb(N0, Nm, nw0, lerp(nw0, nw1, 0.5), coat) + limb(Nm, N1, lerp(nw0, nw1, 0.5), nw1, coat) : limb(N0, N1, nw0, nw1, coat);
       if (pat && pat.neck && pat.type === 'stripes') {
@@ -977,8 +1069,8 @@
     }
 
     const def = {
-      name: spec.name, height: Math.round(B.total), initial: 'stand', blend: 0.25, quad: true, body: B,
-      states, pose, render, ease: easeFor(B, pounceX),
+      name: spec.name, look: spec.v2 ? 'v2' : 'classic', height: Math.round(B.total), initial: 'stand', blend: 0.25, quad: true, body: B, turnView: !!spec.v2, turnTime: r1(clamp(0.4 * B.ramp / 0.5, 0.36, 0.5)),
+      states, pose, render, ease: easeFor(B, pounceX), crown: spec.v2 ? crownAt : undefined,
       draw: (t, state, since) => render(pose(state, since, t, {})),
     };
     return def;
@@ -991,7 +1083,7 @@
     const prof = (m, moves, depth) => {
       const T = m.t1 - m.t0, dist = Math.hypot(m.to[0] - m.from[0], m.to[1] - m.from[1]);
       const dir = Math.sign(m.to[0] - m.from[0]);
-      const same = o => o !== m && o.t1 > o.t0 && Math.sign(o.to[0] - o.from[0]) === dir && !alone(o);
+      const same = o => o !== m && o.t1 > o.t0 && Math.sign(o.to[0] - o.from[0]) === dir && !alone(o) && (o.state === 'back') === (m.state === 'back');
       const prev = depth < 20 ? (moves || []).find(o => same(o) && Math.abs(o.t1 - m.t0) < 2e-3) : null;
       const next = (moves || []).find(o => same(o) && Math.abs(o.t0 - m.t1) < 2e-3);
       const v0 = prev ? prof(prev, moves, depth + 1).vc : 0;
@@ -1019,7 +1111,7 @@
     return { order: [0, 1, 2, 3].sort((a, b) => G.off[a] - G.off[b]), off: G.off, duty: G.duty, w: G.w };
   }
 
-  const CharQuad = { make, bodyOf, locomote, legJoints, gaitAt, footfalls, GAITS, easeFor, chainAt, ear, blobD, limb, band, antlers, horns };
+  const CharQuad = { make, bodyOf, locomote, legJoints, fitLegs, faceOf, gaitAt, footfalls, GAITS, easeFor, chainAt, ear, blobD, limb, band, antlers, horns };
   g.CharQuad = CharQuad;
   if (typeof module !== 'undefined' && module.exports) module.exports = CharQuad;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

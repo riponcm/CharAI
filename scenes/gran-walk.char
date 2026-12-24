@@ -1,0 +1,6 @@
+film "Gran takes a stroll" 4.5s
+stage width=1280 ground=610 scale=83
+actor Gran = skin gran at 420
+0 Gran: walk(to=700, gait=stroll), mood(happy)
++0 Gran: turn(to=front)
++0.1 Gran: nod()

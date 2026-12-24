@@ -1,0 +1,8 @@
+film "Hop the frog: croaks" 3.5s
+stage width=1280 ground=600 scale=68
+puppet Hop = frog at 640
+
+0 cam: cut(to=640, zoom=7)
+0 Hop: sit(for=0.7)
++0 Hop: croak(times=3)
++0 Hop: sit()

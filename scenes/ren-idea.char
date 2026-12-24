@@ -1,0 +1,7 @@
+film "Ren has an idea" 5s
+stage width=1280 ground=610 scale=102
+actor Ren = skin ren at 380
+0 Ren: walk(to=600), look(at=down)
++0 Ren: turn(to=front)
++0 Ren: think()
++0 Ren: jumpjoy()

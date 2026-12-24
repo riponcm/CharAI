@@ -1,0 +1,14 @@
+film "The bird" 5s
+stage width=1600 ground=610 scale=68
+puppet Rex = dog at 640 scale=0.8
+puppet Pip = bird at 800 facing left
+actor Mia = skin mia at 500 facing left
+0 cam: cut(to=680, zoom=1.7)
+0 Mia: mood(happy), turn(to=front)
+0 Rex: sit(wag=1)
+2.2 Mia: yawn()
+0.8 Pip: hop(to=750)
+1.6 Rex: look(at=Pip)
+2.1 Rex: bark(times=1)
+2.4 Pip: fly(to=1300, up=180)
+2.8 Rex: gallop(to=1300)

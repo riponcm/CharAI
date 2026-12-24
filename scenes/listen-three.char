@@ -1,0 +1,9 @@
+film "Two friends listen to Rosa" 5s
+stage width=1280 ground=665 scale=108
+actor Rosa = skin rosa at 290
+actor Bram = skin bram at 700 facing left
+actor Mia = skin mia at 1010 facing left
+0 cam: home()
+0.2 Rosa: say("Now, you two! Tonight we bake a cake, a BIG one, and nobody peeks.", for=4.5, style=excited)
+1.5 Bram: face(happy, strength=0.4)
+2.0 Mia: face(surprised, strength=0.6)

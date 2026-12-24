@@ -19,20 +19,26 @@ function loadSkinFile(file) {
   const keys = Object.keys(sb.CharSkins || {}).filter(k => !before.has(k) || k === path.basename(file, '.js'));
   return { skins: sb.CharSkins || {}, keys };
 }
+const CLASSIC_KEYS = ['build', 'proportions', 'parts', 'swaps', 'palette', 'outline', 'headTop', 'farShade', 'grip', 'handZ'];
 // the same merge as src/stage.js skinOf
 function resolveSkin(skin, dirs, errs, seen) {
   seen = seen || [];
   if (!skin.extends) return skin;
   if (seen.includes(skin.extends)) { errs.push(['extends', `'${skin.extends}' extends itself in a loop. Remove one \`extends\`.`]); return skin; }
-  let base = null;
-  for (const d of dirs) {
-    const f = path.join(d, skin.extends + '.js');
-    if (fs.existsSync(f)) { try { const L = loadSkinFile(f); base = L.skins[skin.extends] || L.skins[L.keys[0]]; } catch (e) { errs.push(['extends', `cannot load '${skin.extends}' (${f}): ${e.message}`]); } break; }
-  }
-  if (!base) { errs.push(['extends', `no skin file '${skin.extends}.js' found in ${dirs.map(d => path.relative(process.cwd(), d) || '.').join(' or ')}. Write extends: 'mannequin'.`]); return skin; }
+  const find = n => {
+    for (const d of dirs) {
+      const f = path.join(d, n + '.js');
+      if (fs.existsSync(f)) { try { const L = loadSkinFile(f); return L.skins[n] || L.skins[L.keys[0]]; } catch (e) { errs.push(['extends', `cannot load '${n}' (${f}): ${e.message}`]); } return null; }
+    }
+    return null;
+  };
+  let base = find(skin.extends);
+  // a classic skin (build, parts, palette ...) on a plain name from before v2.0.0 gets the classic person (src/stage.js baseName)
+  if (base && base.look === 'v2' && !skin.look && CLASSIC_KEYS.some(k => skin[k] !== undefined)) base = find('classic-' + skin.extends) || base;
+  if (!base) { errs.push(['extends', `no skin file '${skin.extends}.js' found in ${dirs.map(d => path.relative(process.cwd(), d) || '.').join(' or ')}. Write extends: 'classic-mannequin'.`]); return skin; }
   base = resolveSkin(base, dirs, errs, seen.concat(skin.extends));
   const m = Object.assign({}, base, skin);
-  for (const k of ['palette', 'proportions', 'swaps', 'parts', 'chains', 'build', 'motion', 'springs']) if (base[k] && skin[k]) m[k] = Object.assign({}, base[k], skin[k]);
+  for (const k of ['palette', 'proportions', 'swaps', 'parts', 'chains', 'build', 'motion', 'springs', 'body', 'face', 'hair', 'wear']) if (base[k] && skin[k]) m[k] = Object.assign({}, base[k], skin[k]);
   for (const k of ['parts', 'swaps', 'chains']) if (m[k]) { m[k] = Object.assign({}, m[k]); for (const q of Object.keys(m[k])) if (m[k][q] === null) delete m[k][q]; }
   delete m.extends;
   return m;
@@ -194,10 +200,10 @@ function checkSkin(raw, o) {
     }
     if (!hasBuild) {
       const miss = PROP_NUM.concat(PROP_PAIR, 'footGround').filter(k => P[k] === undefined);
-      if (miss.length) err('proportions', `a skin without \`build\` must give every bone length; missing: ${miss.join(', ')}. Easier: add extends: 'mannequin' and build: { heads: 5 }.`);
+      if (miss.length) err('proportions', `a skin without \`build\` must give every bone length; missing: ${miss.join(', ')}. Easier: add extends: 'classic-mannequin' and build: { heads: 5 }.`);
       if (P.radius === undefined) warn('proportions.radius', `missing: limb joints will use defaults. Add radius: { hip, knee, shoulder, elbow, wrist, neck, hem } or use \`build\`.`);
     }
-  } else if (!hasBuild) err('build', `the skin has neither \`build\` nor \`proportions\`. Add extends: 'mannequin' and build: { heads: 5 }.`);
+  } else if (!hasBuild) err('build', `the skin has neither \`build\` nor \`proportions\`. Add extends: 'classic-mannequin' and build: { heads: 5 }.`);
   // scalars
   if (raw.headTop !== undefined) num('headTop', raw.headTop, 0.8, 3, 'Top of the hair above the head origin (default 1.04).');
   if (raw.outline !== undefined) { if (num('outline', raw.outline, 0, 0.2) && raw.outline > 0.06) warn('outline', `${raw.outline} is very bold; 0.03 is normal, 0.04 bold.`); }
@@ -257,7 +263,7 @@ function checkSkin(raw, o) {
     if (kind === 'path' && e.length !== undefined && !(HOLD.includes(key) && e.use !== undefined)) err(field + '.length', `only goes with use: 'cane' in parts.holdNear. Remove it, or add use: 'cane'.`);
     else if (kind === 'path' && e.length !== undefined) num(field + '.length', e.length, 0.2, 8, 'Cane length in head heights, about 0.45 x heads.');
     if (e.upright !== undefined && HOLD.includes(key) && e.upright !== true) err(field + '.upright', `must be true (or leave it out).`);
-    const needBuild = () => { if (!hasBuild) err(field, `a ${kind} needs a generated body. Add extends: 'mannequin' and build: { heads: ... } to the skin.`); };
+    const needBuild = () => { if (!hasBuild) err(field, `a ${kind} needs a generated body. Add extends: 'classic-mannequin' and build: { heads: ... } to the skin.`); };
     if (kind === 'path') {
       pathCheck(field, e.d, key);
       if (e.fill === undefined && e.stroke === undefined) err(field, `has a path but no colour. Add fill: '<palette name>' (a shape) or stroke: '<palette name>', w: 0.03 (a line).`);
@@ -382,6 +388,30 @@ function loadMessage(abs, e) {
   return `${path.relative(process.cwd(), abs)} line ${line || '?'}: ${e.message}` + (text ? `\n  the line reads: ${text.slice(0, 160)}` : '') + `\n  Fix the JavaScript (missing comma, quote or bracket on or just before that line).`;
 }
 
+// ---------- people of the second generation (look: 'v2', docs/PEOPLE.md): sizes, colours and clothes by name
+const HEXC = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+function checkPerson(raw, o) {
+  const errors = [], warnings = [], err = (field, msg) => errors.push({ field, msg }), warn = (field, msg) => warnings.push({ field, msg }), B = require('../src/body.js'), ex = [];
+  const s = resolveSkin(raw, o.dirs, ex); for (const [f, m] of ex) err(f, m);
+  const num = (lo, hi) => (f, v) => { if (typeof v !== 'number' || !isFinite(v)) err(f, `must be a number from ${lo} to ${hi}, got ${JSON.stringify(v)}.`); else if (v < lo || v > hi) err(f, `${v} is outside ${lo} to ${hi}. Write ${v < lo ? lo : hi} or a value between.`); };
+  const color = (f, v) => { if (typeof v !== 'string' || !HEXC.test(v)) err(f, `must be a colour like '#e9a62c', got ${JSON.stringify(v)}.`); }, bool = (f, v) => { if (typeof v !== 'boolean') err(f, `must be true or false, got ${JSON.stringify(v)}.`); }, any = fns => (f, v) => fns[typeof v] ? fns[typeof v](f, v) : err(f, `got ${JSON.stringify(v)}; write ${Object.keys(fns).join(' or ')}.`);
+  const one = list => (f, v) => { if (!list.includes(v)) { const n = nearest(String(v), list); err(f, `'${v}' is not known.${n ? ` Did you mean '${n}'?` : ''} Write one of: ${list.join(', ')}.`); } };
+  const obj = (shape, need = []) => (f, v) => { if (!v || typeof v !== 'object' || Array.isArray(v)) return err(f, `must be { ${Object.keys(shape).join(', ')} }, got ${JSON.stringify(v)}.`); const p = f ? f + '.' : ''; for (const k of need) if (v[k] === undefined) err(p + k, 'is required.'); for (const k of Object.keys(v)) { if (v[k] === undefined || v[k] === null) continue; if (!shape[k]) { const n = nearest(k, Object.keys(shape)); err(p + k, `unknown field '${k}'.${n ? ` Did you mean '${n}'?` : ''} Valid fields: ${Object.keys(shape).join(', ')}.`); } else shape[k](p + k, v[k]); } };
+  const colorOr = shape => any({ string: color, object: obj(shape) }), eyes = obj({ color: one(B.eyes), w: num(0.12, 0.28), h: num(0.14, 0.34), gap: num(18, 32), y: num(-14, 8) });
+  obj({ name: () => {}, look: one(['v2']), extends: () => {}, motion: () => {}, chains: () => {}, springs: () => {},
+    body: obj({ height: num(0.7, 2.2), weight: num(0, 1), head: num(0.7, 1.4), legs: num(0.8, 1.15), arms: num(0.8, 1.2), neck: num(0.6, 1.5), shoulders: num(0.7, 1.4), hips: num(0.7, 1.5), hands: num(0.8, 1.25), feet: num(0.8, 1.25), muscle: num(0, 1), belly: num(0, 1), bust: num(0, 1), hunch: num(0, 1) }),
+    skin: color, face: obj({ eyes: any({ string: one(B.eyes), object: eyes }), nose: any({ number: num(0, 32), object: obj({ size: num(0, 32), y: num(-24, -6), color, bridge: bool }) }), brow: obj({ t: num(3, 16), c: color, w: num(8, 18), y: num(12, 30) }), jaw: num(0.4, 0.8), chin: num(0.85, 1.12), cheek: num(0.8, 1.05), mouth: num(0.6, 1.4), smile: num(-1, 1), lips: color, lashes: bool, blush: num(0, 1), blushColor: color, freckles: bool, cheekLines: bool, wrinkles: bool, glasses: any({ string: color, boolean: bool }), earrings: any({ string: color, boolean: bool }), beard: one(['full', 'goatee', 'stubble']), moustache: bool, beardColor: color }),
+    hair: obj({ style: one(B.hair), color, fringe: one(['full', 'side', 'short', 'none']), cowlick: bool, length: num(1.1, 2.6), tie: color }), hat: any({ string: one(B.hats), object: obj({ type: one(B.hats), color, band: color, peak: color, feather: color, bow: bool }, ['type']) }),
+    shoes: any({ string: one(['bare', ...B.shoes]), object: obj({ style: one(B.shoes), color, sole: color, toe: color, cuff: color, laceColor: color, high: num(0, 0.24), wide: num(0.9, 1.3) }) }),
+    wear: obj({ top: obj({ color, sleeves: num(0, 1.92), length: num(0, 1.8), loose: num(0, 3), flare: num(0, 4), collar: one(['round', 'flat', 'turtle', 'hood', 'none']), trim: color, cuff: any({ string: color, boolean: bool }), buttons: any({ number: num(0, 4), boolean: bool }), buttonColor: color, pockets: bool, open: bool, stripes: any({ string: color, boolean: bool }), pattern: one(['dots', 'check', 'flowers']), hem: color, number: any({ number: num(0, 99), string: (f, v) => { if (!/^\d{1,2}$/.test(v)) err(f, `must be a number from 0 to 99, got '${v}'.`); } }), lapel: any({ string: color, boolean: bool }), under: color, double: bool }),
+      legs: obj({ type: one(['trousers', 'skirt']), color, length: num(0.2, 1.95), wide: num(0, 3), cuff: any({ string: color, boolean: bool }), pattern: one(['check', 'flowers']), trim: color }), vest: colorOr({ color, buttons: color }), shawl: colorOr({ color }), backpack: colorOr({ color }), sword: any({ string: color, boolean: bool, object: obj({ color }) }), cane: any({ string: color, boolean: bool, object: obj({ color }) }), gloves: colorOr({ color }), tie: color, bowtie: color, necklace: color, bib: colorOr({ color }), belt: colorOr({ color }), braces: colorOr({ color }), scarf: colorOr({ color, length: num(0.6, 2), stripe: color }), apron: colorOr({ color }), cape: colorOr({ color, length: num(0.2, 1.6) }), socks: colorOr({ color, length: num(0.1, 0.9) }), strap: obj({ color, bag: any({ string: color, boolean: bool }) }) }) })('', s);
+  if (raw.name !== o.fileBase) err('name', `is '${raw.name}' but the file is ${o.fileBase}.js. Write name: '${o.fileBase}'.`);
+  for (const k of ['body', 'skin', 'hair', 'wear']) if (s[k] === undefined) warn(k, 'is missing, so the plain default is used.');
+  if (s.wear && !s.wear.legs) warn('wear.legs', 'is missing: this person wears nothing below the waist unless wear.top.length covers it. Add legs: { color, length }.');
+  if (s.motion && s.motion.age === 'baby') warn('motion.age', "'baby' is not drawn well by this body yet. Use 'child'.");
+  if (!errors.length) { const S = B.specOf(s).S; if (!(S.leg > 0.1 && S.sh - S.hip > 0.12 && S.headY - S.R > S.sh - 0.03)) err('body', `these numbers do not fit together (legs ${S.leg.toFixed(2)} m, trunk ${(S.sh - S.hip).toFixed(2)} m). Bring body.head, body.legs and body.neck closer to 1.`); }
+  return { errors, warnings };
+}
 function checkSkinFile(file) {
   const abs = path.resolve(file), base = path.basename(abs, '.js');
   let L;
@@ -389,6 +419,7 @@ function checkSkinFile(file) {
   if (!L.keys.length) return { errors: [{ field: 'file', msg: `registers no skin. Start from: (function (g) { (g.CharSkins = g.CharSkins || {}).${base} = { name: '${base}', ... }; })(typeof self !== 'undefined' ? self : this);` }], warnings: [] };
   const raw = L.skins[base] || L.skins[L.keys[0]];
   const dirs = [path.dirname(abs), path.join(ROOT, 'skins')];
+  if (raw && (raw.look !== undefined || (raw.extends && (() => { try { return resolveSkin(raw, dirs, []).look; } catch (e) { return 0; } })()))) return checkPerson(raw, { fileBase: base, dirs });
   try { return checkSkin(raw, { fileBase: base, registeredKeys: L.keys, dirs }); }
   catch (e) { return { errors: [{ field: 'file', msg: `cannot evaluate the skin: ${e.message}. The skin file must be plain data (no helpers from other files).` }], warnings: [] }; }
 }

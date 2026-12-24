@@ -1,0 +1,7 @@
+film "Skye strolls with music on" 4.8s
+stage width=1280 ground=610 scale=84
+actor Skye = skin skye at 360
+0 Skye: walk(to=700, gait=stroll), mood(happy)
++0.1 Skye: nod()
++0 Skye: nod()
++0 Skye: turn(to=front)

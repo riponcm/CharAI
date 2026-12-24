@@ -1,0 +1,6 @@
+film "Bram sits down" 4.5s
+stage width=1280 ground=610 scale=87
+actor Bram = skin bram at 330
+0 Bram: walk(to=560), mood(tired)
++0 Bram: sit()
+3.6 Bram: face(happy)

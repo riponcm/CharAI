@@ -1,5 +1,7 @@
 # Case: monkey lopes in, sits, scratches, picks up a fruit, stands
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-monkey-play.webp)
 
 [Watch the clip](../../media/cases/animal-monkey-play.mp4) · [Film](../../films/case-animal-monkey-play/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -26,12 +28,12 @@ node tools/check.cjs films/case-animal-monkey-play
 node tools/render.cjs films/case-animal-monkey-play out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-monkey-play/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-monkey-play/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Monkey: lope in, sit, scratch, pick up, stand" 5s
 stage width=1280 ground=560 scale=68
-puppet Miko = monkey at 230
+puppet Miko = classic-monkey at 230
 
 0.0  cam: cut(to=520, zoom=2.6)
 0.0  Miko: run(to=560, speed=320)

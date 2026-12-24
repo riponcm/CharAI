@@ -1,45 +1,28 @@
-// puppets/zebra.js - a plains zebra: cream coat, black stripes, upright striped mane, black muzzle, tufted tail.
-// Built on src/quad.js (CharQuad): body numbers + a drawn head + stripes drawn as paths on the trunk.
-//   puppet Zed = zebra at 300
-//   1.0 Zed: walk(to=500)     +0 Zed: trot(to=900)     +0 Zed: stand()     Zed: look(at=down)
+// puppets/zebra.js - a sturdy zebra with bold wrapped stripes, a brush mane and a dark muzzle.
+// The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
 (function (g) {
   'use strict';
-  const Q = g.CharQuad;
-  if (!Q) return;   // needs src/quad.js loaded first
-  const C = { coat: '#f1ece0', coatDark: '#c9c2b2', stripe: '#26262c', stripeDark: '#18181c', muzzle: '#3a3236', nose: '#1c1618',
-    eye: '#1a1414', inner: '#d9b8b0', mouth: '#6a3a3a', tongue: '#d9707a', paw: '#26262c', pawDark: '#18181c', hoof: '#26262c', hoofDark: '#18181c', mane: '#26262c', maneDark: '#18181c', tailTip: '#26262c' };
-
-  function head(p, B, C, k) {
-    const s = B.head, r = k.r1;
-    let o = '';
-    // far ear behind
-    o += k.ear('prick', [0.0, -0.22 * s], 0.34 * s, -30 - p.earFar * 0.8, C.stripeDark);
-    const ja = 26 * p.jaw, hinge = [0.4 * s, 0.1 * s];
-    o += `<g transform="rotate(${r(ja)} ${r(hinge[0])} ${r(hinge[1])})">` +
-      (p.jaw > 0.05 ? `<path d="M${r(0.4 * s)} ${r(0.0)}L${r(1.0 * s)} ${r(0.0)}L${r(0.96 * s)} ${r(0.14 * s)}L${r(0.44 * s)} ${r(0.16 * s)}Z" fill="${C.mouth}"/>` : '') +
-      `<path d="M${r(0.36 * s)} ${r(0.0)}C${r(0.6 * s)} ${r(0.05 * s)} ${r(0.86 * s)} ${r(0.04 * s)} ${r(1.04 * s)} ${r(0.04 * s)}C${r(1.06 * s)} ${r(0.14 * s)} ${r(0.7 * s)} ${r(0.2 * s)} ${r(0.42 * s)} ${r(0.17 * s)}Z" fill="${C.muzzle}"/></g>`;
-    // long skull, deepening at the cheek, narrow at the nose
-    o += k.blob([[-0.14 * s, -0.04 * s], [0.0, -0.22 * s], [0.3 * s, -0.24 * s], [0.7 * s, -0.17 * s], [1.0 * s, -0.12 * s],
-      [1.08 * s, 0.0], [1.02 * s, 0.1 * s], [0.5 * s, 0.1 * s], [0.3 * s, 0.22 * s], [0.04 * s, 0.2 * s]], C.coat);
-    // black muzzle
-    o += k.blob([[0.76 * s, -0.16 * s], [1.0 * s, -0.12 * s], [1.09 * s, 0.0], [1.03 * s, 0.1 * s], [0.74 * s, 0.1 * s]], C.muzzle);
-    o += k.ell([1.0 * s, -0.04 * s], 0.035 * s, 0.025 * s, -20, C.nose);
-    // face stripes: slanted bars across the skull
-    o += `<path d="M${r(0.12 * s)} ${r(-0.22 * s)}L${r(0.2 * s)} ${r(0.18 * s)}M${r(0.34 * s)} ${r(-0.23 * s)}L${r(0.4 * s)} ${r(0.1 * s)}M${r(0.56 * s)} ${r(-0.2 * s)}L${r(0.6 * s)} ${r(0.09 * s)}" stroke="${C.stripe}" stroke-width="${r(0.07 * s)}" stroke-linecap="round" fill="none"/>`;
-    // eye
-    const ex = 0.46 * s, ey = -0.1 * s, shut = Math.max(p.blink, p.squint || 0);
-    if (shut > 0.5) o += `<path d="M${r(ex - 0.05 * s)} ${r(ey)}Q${r(ex)} ${r(ey + 0.04 * s)} ${r(ex + 0.05 * s)} ${r(ey)}" stroke="#fff" stroke-width="${r(0.025 * s)}" fill="none" stroke-linecap="round"/>`;
-    else o += `<circle cx="${r(ex)}" cy="${r(ey)}" r="${r(0.045 * s)}" fill="#f6f1e6"/><circle cx="${r(ex + 0.005 * s)}" cy="${r(ey + (p.eye || 0) * -0.02 * s)}" r="${r(0.032 * s)}" fill="${C.eye}"/>`;
-    // near ear: long, striped feel, cream with black rim
-    o += k.ear('prick', [0.1 * s, -0.22 * s], 0.36 * s, -12 - p.ear * 0.8, C.coat, C.stripe);
-    return o;
-  }
-  const zebra = Q.make({
-    name: 'zebra', seed: 19, voice: 'bark',
-    body: { length: 136, chest: 68, leg: 76, head: 62, neck: 58, tail: 56, ear: 'none', tuck: 0.15, thick: 1.15, paw: 1, foot: 'hoof', mass: 330,
-      tailWidth: [0.1, 0.16], tailCarry: 12, neckAngle: 46, headAngle: -30, neckThick: 1.45, gallop: 'transverse', canterAt: 6.5, trotAt: 3.6, gallopAt: 10,
-      mane: { style: 'crest', size: 1 }, pattern: { type: 'stripes', n: 15, width: 0.075, neckN: 7, neckWidth: 0.11, full: true, legs: true, neck: true, tail: true } },
-    palette: C, head,
+  const Q = g.CharQuad; if (!Q) return;
+  (g.CharPuppets = g.CharPuppets || {}).zebra = Q.make({
+    name: 'zebra', seed: 7,
+    body: { length: 128, chest: 66, leg: 78, head: 62, neck: 54, tail: 58, ear: 'none', tuck: 0.12, thick: 1.12, paw: 1, foot: 'hoof', mass: 330,
+      tailWidth: [0.1, 0.16], tailCarry: 12, neckAngle: 48, headAngle: -20, neckThick: 1.28, gallop: 'transverse', canterAt: 6.5, trotAt: 3.6, gallopAt: 10 },
+    look: 'v2',
+    v2: {
+      palette: { coat: '#fdf3e6', cream: '#fffaf2', mark: '#2c2338', muzzle: '#4a3a4c', inner: '#e9b8b0', hoof: '#3a2c40', brush: '#2c2338' },
+      tint: { shade: '#c3a0ba', shade2: '#e3c8d0', rim: '#ffffff' }, tintFar: { shade: '#a88aa8', rim: '#fff3e0' }, lineC: 'rgba(90,60,90,.7)', shadeOver: '#c5a5c4', shadeOver2: '#e6d0dc',
+      R: 0.150, hoof: 0.050, neck1: 0.80,
+      pattern: { type: 'stripes', full: 1, n: 8, to: 0.79, w: 0.115, lean: 0.03, legs: 1, neck: 4, wn: 0.105, neckFrom: 0.42, tail: 1 },
+      crest: { h: 0.30, n: 8, from: 0.24, color: '#fdf3e6', bars: 7 }, tail: { r: [0.09, 0.075, 0.065, 0.06, 0.055, 0.05], brush: 0.46 },
+      head: {
+        yaw: 46, seat: [0.36, 0.26], skull: [[0, 0, 0, 0.94], [0.30, -0.26, -0.22, 0.74], [0.30, -0.26, 0.22, 0.74]],
+        ears: { type: 'leaf', lon: 54, lat: 58, len: 0.78, w: 0.27, dir: [-0.05, 0.92, 0.30], face: [0.9, 0.1, 0.3], tip: 0.26 },
+        tuft: { n: 3, len: 0.44, w: 0.42, color: '#2c2338', f: 0.2 },
+        muzzle: { long: 1, len: 2.30, w0: 0.62, w1: 0.44, u0: -0.34, u1: -0.62, wide: 0.10, gape: 18, short: 0.5 }, end: { color: 'muzzle', size: 1.12, back: 0.16, drop: 0.1 }, chin: '#4a3a4c',
+        nose: { type: 'hoof' }, lip: { w: 4 },
+        eyes: { lon: 44, lat: 14, w: 22, h: 25, c: ['#170c12', '#3c1c1a', '#9a5a30'], iris: 1.3, pupil: 0.62, brow: { up: 24, w: 9 } },
+        lines: [{ w: 0.13, pts: [[14, 82, 1.0], [16, 50, 1.02], [10, 20, 1.25], [6, 2, 1.6]] }, { w: 0.13, pts: [[34, 72], [36, 50], [26, 26, 1.15], [16, 0, 1.6]] }, { w: 0.12, pts: [[90, 34], [72, 8], [58, -10, 1.1], [44, -20, 1.35]] }, { w: 0.13, pts: [[100, 8], [82, -14], [64, -28, 1.1], [48, -34, 1.4]] }, { w: 0.13, pts: [[104, -20], [84, -40], [64, -50, 1.1]] }],
+      },
+    },
   });
-  (g.CharPuppets = g.CharPuppets || {}).zebra = zebra;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

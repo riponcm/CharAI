@@ -1,7 +1,7 @@
 film "Lion and elephant: a standoff" 5s
 stage width=1280 ground=600 scale=68
-puppet Leo = lion at 60
-puppet Tembo = elephant at 950
+puppet Leo = classic-lion at 60
+puppet Tembo = classic-elephant at 950
 
 0.0  cam: cut(to=640, zoom=1.0)
 0.0  Tembo: reach(at=1130)

@@ -1,0 +1,6 @@
+film "Head in the clouds" 5s
+stage width=1280 ground=610 scale=76
+actor Iris = skin tallwoman at 400
+0 Iris: walk(to=590, gait=stroll)
++0 Iris: look(at=up)
++0.1 Iris: sigh()

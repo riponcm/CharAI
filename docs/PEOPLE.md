@@ -1,0 +1,102 @@
+# Make a new-look person
+
+One small data file is one person. You choose sizes, colours, face, hair and clothes by name; the engine draws the
+body, the hands and the feet, and moves them. The same file works in every film. The line `look: 'v2'` in the file
+is what selects the new look; the classic format (hand-drawn SVG paths) is in [CHARACTER.md](CHARACTER.md).
+
+```bash
+node tools/skincheck.cjs skins/ada.js                                   # errors tell you what to write
+node tools/look.cjs ada.png ada stand:0,walk:1.45,run:1.6 --px=400       # a picture: look at it, then fix
+```
+
+In the picture command, `walk:1.45` means "walking, seen at second 1.45", and `--px` is the size in pixels per metre.
+
+Copy the code below into a new file `skins/ada.js`, change `name` to match the file name, and edit the values. Leave out anything you do not need.
+
+```js
+(function (root, factory) {
+  const skin = factory();
+  if (typeof module === 'object' && module.exports) module.exports = skin;
+  else { root.CharSkins = root.CharSkins || {}; root.CharSkins[skin.name] = skin; }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  return {
+    name: 'ada', look: 'v2',
+    body: { height: 1.68, weight: 0.2 },
+    motion: { weight: 0.3, energy: 0.5, age: 'adult' },
+    skin: '#d99a72',
+    face: { eyes: { color: 'green' } },
+    hair: { style: 'ponytail', color: '#5a2f1c' },
+    wear: { top: { color: '#d8433f', sleeves: 1.8 }, legs: { color: '#46558a' } },
+    shoes: { style: 'sneaker', color: '#f2b63c' },
+  };
+});
+```
+
+To vary someone who exists, write only the differences: `{ name: 'ada2', extends: 'ada', hair: { color: '#222038' } }`.
+
+## body: real sizes
+
+| Field | Range | Meaning |
+| --- | --- | --- |
+| `height` | 0.7 to 2.2 | metres. Below about 1.45 the head grows and the legs shorten, as in a child: 1.0 is about 4 years, 1.2 about 7, 1.4 about 11 |
+| `weight` | 0 to 1 | 0 slim, 0.2 average, 0.5 stout, 1 very heavy with a big belly. For stout without a paunch add `belly: 0` |
+| `head` `legs` `arms` `neck` `shoulders` `hips` `hands` `feet` | about 0.85 to 1.15 | multipliers, 1 = normal. Change one or two, not all: `legs`, `neck` and `head` share the same height |
+| `muscle` `belly` `bust` `hunch` | 0 to 1 | extra on top; `belly` follows `weight` if you leave it out; `hunch` rounds the back and pushes the head forward: 0.4 old, 1 very bent |
+
+`motion` changes how they move: `weight` 0 to 1 (light or heavy steps), `energy` 0 to 1, `age` `child`, `adult` or `elder` (for a teenager write `adult` with `energy: 0.8`).
+
+## face, hair, hat
+
+| Field | Write |
+| --- | --- |
+| `skin` | one colour; shade, light and nails follow from it |
+| `face.eyes` | `{ color, w, h }`: `brown blue green grey amber violet black`; `w` 0.215, `h` 0.265 normal; 0.235 and 0.285 for a child; 0.175 and 0.215 for small eyes |
+| `face.nose` | 0 = a small shadow, 12 to 28 = a round nose of that size, or `{ bridge: true }` |
+| `face.jaw` `chin` `cheek` | `jaw` 0.46 pointed, 0.54 normal, 0.70 square. `chin` 0.90 short, 0.985 normal, 1.08 long. `cheek` 0.84 hollow, 0.92 normal, 1.03 round |
+| `face.smile` | the resting mouth: -1 sour, 0 calm, 0.8 cheerful. `face(happy)` and other moods in a script still work on top |
+| `face.brow` | `{ t, c }`: thickness 5 thin to 13 bushy, and colour |
+| `face` extras | `lips: '#b8433f'`, `glasses: '#2fb3a4'`, `earrings: '#f2b63c'`, `beardColor: '#e4e2dc'`; `beard: 'full'`, `'goatee'` or `'stubble'`; `blush` (0 none, 1 normal); write `true` for `lashes`, `freckles`, `cheekLines` (small blush strokes), `wrinkles`, `moustache` |
+| `hair.style` | `bald`, `balding` (bare on top, hair round the sides), `short` (tousled), `spiky` (stiff points), `curly` (a big cloud), `bob` (chin length), `long`, `ponytail`, `bun`, `afro`, `pigtails`, `highpony` (a bunch high on the crown), `braid` (one plait over the shoulder), `wavy` (long loose waves), `locs`, `buzz`, `wisp` (a baby's curl), `quiff`, `chignon` (swept up, low knot); with `color`, `fringe` (`full side short none`), `cowlick` (`true`: one unruly tuft; on `short` the whole head is tousled), `length` (`long`, `wavy`, `braid`, `locs`: 1.1 to 2.6), `tie` (colour of the bands and beads) |
+| `hat` | `{ type, color, band }`: `beanie cap sunhat headband chef peaked` (captain's cap; `peak` is the colour of its shade) `beret flatcap widehat` (a lady's wide hat; add `feather: '#f2c14e'`) `headphones bow`. One per person |
+
+## wear and shoes
+
+Lengths run down the limb, for tops as well: 0 is the hip (or shoulder), 1 the knee (or elbow), 2 the ankle (or wrist).
+Where only a name is given below (`belt`, `scarf`, `apron`...), write a colour: `belt: '#6b3b2c'`.
+
+| Garment | Fields |
+| --- | --- |
+| `top` | `color`, `sleeves` (0 none, 0.6 T-shirt, 1.35 rolled up, 1.8 long), `length` (0.1 tucked in, for slim people only; 0.35 jumper or T-shirt worn loose, 0.6 coat, 1.2 long coat or dress), `loose` (0 to 3), `flare` (0 to 4, widens the hem), `collar` (`round flat turtle hood none`), `trim` (collar and cuff colour), `cuff` (`true` or a colour: a folded sleeve end), `buttons` (2 to 4), `pockets`, `stripes: '#264270'`, `pattern` (`dots check flowers`, drawn in `trim`), `hem` (a coloured band round the bottom of a coat or dress), `number: '7'` (on the chest). A coat: `length: 0.6` or more with `lapel: true`, `under: '#f4f0e4'` (the shirt showing at the neck) and `double: true` (two rows of brass buttons) or `buttons` |
+| `legs` | `type` (`trousers`, the default, or `skirt`), `color`, `length` (0.6 shorts, 1.2 breeches, 1.85 full, 1.95 the longest), `wide` (0 slim to 2 baggy), `cuff` (`true` or a colour: turned-up ends), `pattern` (`check flowers`, drawn in `trim`) |
+| over the top | `vest` (a waistcoat over the `top`, which becomes the shirt), `shawl`, `apron`, `cape`, `scarf`, `tie`, `bowtie`, `necklace`, `gloves`, `backpack`: a colour each. A scarf can be `{ color, length, stripe }`: `length` 1 to the chest, 1.7 to the belt; `stripe` is the colour of its end bands |
+| carried | `cane: true` or a wood colour (walks with the opposite foot by itself), `sword: true` (a wooden toy sword on the back) |
+| more | `socks: '#f4f1e6'` or `{ color, length }` (0.62 up to the calf, 0.9 to the knee), `bib` (dungarees; same colour as `legs`), `belt`, `braces`, `cape: { color, length }` (0.5 to the waist, 0.9 to the calf), `strap: { color, bag: '#c98a4b' }` (a shoulder bag; `bag` is its colour) |
+| `shoes` | `'bare'` or `{ style, color, sole, cuff }`: `sneaker shoe slipper boot sandal` |
+
+A dress is one long `top`, not a top and a skirt: `length` 1.1 to the knee or 1.75 for a gown to the floor, `flare` 1 to 2, with
+`legs: { color, length: 0.4 }` in the same colour underneath. A `belt` marks the waist.
+
+## In a script
+
+Size on screen: a person is about `height` x `scale` x 3 pixels tall (hat extra), so someone 1.7 m tall at `stage ... scale=80` is about 410 px. `stage width=1280 ground=610 scale=80` suits most adults, `scale=95` a child.
+
+These people understand the whole script language, and three things the classic characters do not:
+
+- `turn(to=front)` faces the camera, `turn(to=threequarter)` goes half way, `turn(to=side)` comes back. Clapping, folded arms, hands on hips, singing and waving read best from the front. Bowing, pointing and looking around read best from the side.
+- There is no back view, and nobody walks toward the camera.
+- `walk(to=1300)` followed by `+0 ... run(to=3000)` speeds up in mid-stride.
+- Hair, capes, aprons and skirts swing by themselves.
+
+An action file in `actions/` can say where its hands go in depth with `depth: { ... }`, each 0 to 1: `cross` (folded arms), `hips`, `in` (hands meet in the middle), `out` (spread), `face` (hands on the cheeks), `top` (the crown of the head), `off` (a raised hand stays beside the face instead of covering it).
+
+## Make someone people remember
+
+- **A clear silhouette.** Decide one strong shape first: round, tall and thin, tiny with a huge hat.
+- **Three or four colours**, one of them bright and used twice (shoes and strap, scarf and hat). Keep the skin, the top
+  and the legs clearly different from each other in lightness.
+- **One signature item**: a yellow coat, a headband, a striped jersey.
+- **Look at the picture you made** before you say it is done: can you see both eyes, both hands and both feet, does anything
+  poke through, do neighbouring colours separate?
+
+Hands and feet are the same for everybody on purpose; only their size changes. Do not try to draw them.

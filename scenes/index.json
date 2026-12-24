@@ -1,0 +1,2091 @@
+[
+ {
+  "slug": "pair-block",
+  "title": "Nice try, Captain",
+  "seconds": 3.6,
+  "group": "Together",
+  "characters": [
+   "captain",
+   "teen"
+  ],
+  "script": "film \"Nice try, Captain\" 3.6s\nstage width=1280 ground=610 scale=94\nactor Captain = skin captain at 460\nactor Tim = skin teen at 800\n0 cam: cut(to=640, zoom=1)\n0.2 Captain: punchblock(with=Tim)\n"
+ },
+ {
+  "slug": "pair-box",
+  "title": "Hand over the box",
+  "seconds": 4.6,
+  "group": "Together",
+  "characters": [
+   "kai",
+   "nora"
+  ],
+  "script": "film \"Hand over the box\" 4.6s\nstage width=1280 ground=610 scale=94\nprop box as Parcel\nactor Kai = skin kai at 440\nactor Nora = skin nora at 800 facing left\n0 cam: cut(to=640, zoom=1)\n0 Kai: hold(prop=Parcel, how=front, weight=1, quick=1), face(happy)\n0 Nora: face(happy)\n0.3 Kai: give(with=Nora, prop=Parcel)\n"
+ },
+ {
+  "slug": "pair-catch",
+  "title": "Catch!",
+  "seconds": 4.2,
+  "group": "Together",
+  "characters": [
+   "kai",
+   "skye"
+  ],
+  "script": "film \"Catch!\" 4.2s\nstage width=1280 ground=610 scale=100\nprop ball\nactor Kai = skin kai at 300\nactor Skye = skin skye at 980\n0 cam: cut(to=640, zoom=1)\n0 Kai: hold(prop=ball, how=side, quick=1), face(happy)\n0 Skye: face(happy)\n0.2 Kai: throwto(with=Skye, prop=ball)\n"
+ },
+ {
+  "slug": "pair-comfort",
+  "title": "Mia cheers up Gigi",
+  "seconds": 5,
+  "group": "Together",
+  "characters": [
+   "mia",
+   "duchess"
+  ],
+  "script": "film \"Mia cheers up Gigi\" 5s\nstage width=1280 ground=610 scale=94\nactor Mia = skin mia at 480\nactor Gigi = skin duchess at 760\n0 cam: cut(to=640, zoom=1)\n0 Gigi: face(sad)\n0.3 Mia: pat(with=Gigi)\n+0 Gigi: face(happy)\n"
+ },
+ {
+  "slug": "pair-elders",
+  "title": "Gramps hugs Gran",
+  "seconds": 5,
+  "group": "Together",
+  "characters": [
+   "gramps",
+   "gran"
+  ],
+  "script": "film \"Gramps hugs Gran\" 5s\nstage width=1280 ground=610 scale=100\nactor Gramps = skin gramps at 470\nactor Gran = skin gran at 760\n0 cam: cut(to=640, zoom=1)\n0 Gramps: face(happy)\n0 Gran: face(happy)\n0.2 Gramps: hug(with=Gran)\n"
+ },
+ {
+  "slug": "pair-fall",
+  "title": "Play boxing: the big tumble",
+  "seconds": 4.4,
+  "group": "Together",
+  "characters": [
+   "bram",
+   "titan"
+  ],
+  "script": "film \"Play boxing: the big tumble\" 4.4s\nstage width=1280 ground=610 scale=84\nactor Bram = skin bram at 400\nactor Titan = skin titan at 690\n0 cam: cut(to=640, zoom=1)\n0 Bram: face(determined)\n0 Titan: face(happy)\n0.2 Bram: punchfall(with=Titan)\n+0 Titan: face(happy, strength=1)\n"
+ },
+ {
+  "slug": "pair-handshake",
+  "title": "Otto and Rosa shake hands",
+  "seconds": 4.4,
+  "group": "Together",
+  "characters": [
+   "otto",
+   "rosa"
+  ],
+  "script": "film \"Otto and Rosa shake hands\" 4.4s\nstage width=1280 ground=610 scale=100\nactor Otto = skin otto at 440\nactor Rosa = skin rosa at 780\n0 cam: cut(to=640, zoom=1)\n0 Rosa: face(happy)\n0.2 Otto: handshake(with=Rosa)\n"
+ },
+ {
+  "slug": "pair-highfive",
+  "title": "High five!",
+  "seconds": 3.8,
+  "group": "Together",
+  "characters": [
+   "athlete",
+   "finn"
+  ],
+  "script": "film \"High five!\" 3.8s\nstage width=1280 ground=610 scale=94\nactor Ada = skin athlete at 480\nactor Finn = skin finn at 780\n0 cam: cut(to=640, zoom=1)\n0 Ada: face(happy)\n0 Finn: face(excited)\n0.2 Ada: highfive(with=Finn)\n"
+ },
+ {
+  "slug": "pair-hug",
+  "title": "Two friends hug",
+  "seconds": 4.8,
+  "group": "Together",
+  "characters": [
+   "vera",
+   "zuri"
+  ],
+  "script": "film \"Two friends hug\" 4.8s\nstage width=1280 ground=610 scale=94\nactor Vera = skin vera at 470\nactor Zuri = skin zuri at 760\n0 cam: cut(to=640, zoom=1)\n0 Vera: face(happy)\n0 Zuri: face(happy)\n0.2 Vera: hug(with=Zuri)\n"
+ },
+ {
+  "slug": "pair-kneel",
+  "title": "Bram kneels to hug Mia",
+  "seconds": 5,
+  "group": "Together",
+  "characters": [
+   "bram",
+   "mia"
+  ],
+  "script": "film \"Bram kneels to hug Mia\" 5s\nstage width=1280 ground=610 scale=94\nactor Bram = skin bram at 480\nactor Mia = skin mia at 770\n0 cam: cut(to=640, zoom=1)\n0 Bram: face(happy)\n0 Mia: face(happy)\n0.2 Bram: hug(with=Mia)\n"
+ },
+ {
+  "slug": "pair-loaf",
+  "title": "A loaf for the neighbour",
+  "seconds": 4.6,
+  "group": "Together",
+  "characters": [
+   "baker",
+   "oldman"
+  ],
+  "script": "film \"A loaf for the neighbour\" 4.6s\nstage width=1280 ground=610 scale=84\nprop loaf\nactor Baker = skin baker at 440\nactor Neighbour = skin oldman at 790\n0 cam: cut(to=640, zoom=1)\n0 Baker: hold(prop=loaf, how=side, quick=1), face(happy)\n0.3 Baker: give(with=Neighbour, prop=loaf)\n"
+ },
+ {
+  "slug": "pair-pat",
+  "title": "Well done, Ren",
+  "seconds": 4.4,
+  "group": "Together",
+  "characters": [
+   "tallwoman",
+   "ren"
+  ],
+  "script": "film \"Well done, Ren\" 4.4s\nstage width=1280 ground=610 scale=88\nactor Iris = skin tallwoman at 480\nactor Ren = skin ren at 760\n0 cam: cut(to=640, zoom=1)\n0 Iris: face(happy)\n0.2 Iris: pat(with=Ren)\n"
+ },
+ {
+  "slug": "pair-shove",
+  "title": "Hey, stop that",
+  "seconds": 3.8,
+  "group": "Together",
+  "characters": [
+   "pia",
+   "kai"
+  ],
+  "script": "film \"Hey, stop that\" 3.8s\nstage width=1280 ground=610 scale=108\nactor Pia = skin pia at 460\nactor Kai = skin kai at 770\n0 cam: cut(to=640, zoom=1)\n0.2 Pia: shove(with=Kai)\n"
+ },
+ {
+  "slug": "carry-bigman",
+  "title": "Bram carries a heavy box",
+  "seconds": 4,
+  "group": "Carrying, stumbling, listening",
+  "characters": [
+   "bram"
+  ],
+  "script": "film \"Bram carries a heavy box\" 4s\nstage width=3000 ground=665 scale=108\nprop box as Load\nactor A = skin bram at 700\n0 cam: follow(A)\n0 A: hold(prop=Load, how=front, weight=1, quick=1), face(determined)\n0.2 A: walk(to=1900, gait=carry)\n"
+ },
+ {
+  "slug": "carry-kai",
+  "title": "Kai carries a heavy box",
+  "seconds": 4,
+  "group": "Carrying, stumbling, listening",
+  "characters": [
+   "kai"
+  ],
+  "script": "film \"Kai carries a heavy box\" 4s\nstage width=3000 ground=665 scale=135\nprop box as Load\nactor A = skin kai at 700\n0 cam: follow(A)\n0 A: hold(prop=Load, how=front, weight=1, quick=1), face(determined)\n0.2 A: walk(to=1800, gait=carry)\n"
+ },
+ {
+  "slug": "carry-mia",
+  "title": "Mia carries a heavy box",
+  "seconds": 4,
+  "group": "Carrying, stumbling, listening",
+  "characters": [
+   "mia"
+  ],
+  "script": "film \"Mia carries a heavy box\" 4s\nstage width=3000 ground=665 scale=155\nprop box as Load\nactor A = skin mia at 700\n0 cam: follow(A)\n0 A: hold(prop=Load, how=front, weight=1, quick=1), face(determined)\n0.2 A: walk(to=1800, gait=carry)\n"
+ },
+ {
+  "slug": "carry-pickup",
+  "title": "Tess picks up a heavy box",
+  "seconds": 4,
+  "group": "Carrying, stumbling, listening",
+  "characters": [
+   "tess"
+  ],
+  "script": "film \"Tess picks up a heavy box\" 4s\nstage width=1280 ground=665 scale=165\nprop box as Load at 710\nactor Tess = skin tess at 560\n0.3 Tess: pickup(prop=Load), face(determined)\n"
+ },
+ {
+  "slug": "carry-putdown",
+  "title": "Zuri sets a box down",
+  "seconds": 4.5,
+  "group": "Carrying, stumbling, listening",
+  "characters": [
+   "zuri"
+  ],
+  "script": "film \"Zuri sets a box down\" 4.5s\nstage width=1280 ground=665 scale=108\nprop box as Load\nactor Zuri = skin zuri at 560\n0 Zuri: hold(prop=Load, how=front, weight=1, quick=1), face(determined)\n0.6 Zuri: putdown()\n+0 Zuri: drop(quiet=1)\n+0.2 Zuri: face(happy)\n"
+ },
+ {
+  "slug": "listen-three",
+  "title": "Two friends listen to Rosa",
+  "seconds": 5,
+  "group": "Carrying, stumbling, listening",
+  "characters": [
+   "rosa",
+   "bram",
+   "mia"
+  ],
+  "script": "film \"Two friends listen to Rosa\" 5s\nstage width=1280 ground=665 scale=108\nactor Rosa = skin rosa at 290\nactor Bram = skin bram at 700 facing left\nactor Mia = skin mia at 1010 facing left\n0 cam: home()\n0.2 Rosa: say(\"Now, you two! Tonight we bake a cake, a BIG one, and nobody peeks.\", for=4.5, style=excited)\n1.5 Bram: face(happy, strength=0.4)\n2.0 Mia: face(surprised, strength=0.6)\n"
+ },
+ {
+  "slug": "listen-two",
+  "title": "Nora listens to Otto",
+  "seconds": 5,
+  "group": "Carrying, stumbling, listening",
+  "characters": [
+   "otto",
+   "nora"
+  ],
+  "actions": [
+   "tell"
+  ],
+  "script": "film \"Nora listens to Otto\" 5s\nstage width=1280 ground=665 scale=104\nactor Otto = skin otto at 440\nactor Nora = skin nora at 840 facing left\n0 cam: home()\n0.2 Otto: say(\"Listen, I found the old map! It was under the stairs, right by the door.\", for=4.5)\n0.2 Otto: tell()\n2.5 Nora: face(surprised, strength=0.5)\n3.7 Nora: face(happy, strength=0.8)\n"
+ },
+ {
+  "slug": "stumble-gran",
+  "title": "Gran trips and catches herself",
+  "seconds": 4.5,
+  "group": "Carrying, stumbling, listening",
+  "characters": [
+   "gran"
+  ],
+  "script": "film \"Gran trips and catches herself\" 4.5s\nstage width=3000 ground=670 scale=130\nactor T = skin gran at 700\n0 cam: follow(T)\n0 T: walk(to=800)\n+0 T: stumble(), face(surprised)\n3.6 T: face(happy)\n"
+ },
+ {
+  "slug": "stumble-tallwoman",
+  "title": "A tall woman catches her toe",
+  "seconds": 4.5,
+  "group": "Carrying, stumbling, listening",
+  "characters": [
+   "tallwoman"
+  ],
+  "script": "film \"A tall woman catches her toe\" 4.5s\nstage width=3000 ground=670 scale=100\nactor T = skin tallwoman at 700\n0 cam: follow(T)\n0 T: walk(to=900)\n+0 T: stumble(), face(surprised)\n+0.2 T: face(happy)\n"
+ },
+ {
+  "slug": "wild-bear-monkey",
+  "title": "Bear and monkey: whose fruit is it",
+  "seconds": 5,
+  "group": "Animals together",
+  "characters": [
+   "monkey",
+   "bear"
+  ],
+  "script": "film \"Bear and monkey: whose fruit is it\" 5s\nstage width=1280 ground=600 scale=68\npuppet Miko = monkey at 690\npuppet Bruno = bear at 400\n\n0.0  cam: cut(to=531, zoom=2.4)\n0.0  Miko: pickup(for=2.3)\n0.0  Bruno: walk(to=490)\n+0   Bruno: sniff(for=1.1)\n2.3  Miko: turn()\n+0   Miko: hoot(times=3)\n2.7  Bruno: startle(for=0.6)\n+0   Bruno: back(to=410, at=Miko, for=1.45)\n+0   Bruno: look(at=Miko)\n"
+ },
+ {
+  "slug": "wild-cat-bird",
+  "title": "Cat and bird: the pounce that comes too late",
+  "seconds": 5,
+  "group": "Animals together",
+  "characters": [
+   "cat",
+   "bird"
+  ],
+  "script": "film \"Cat and bird: the pounce that comes too late\" 5s\nstage width=1280 ground=600 scale=68\npuppet Moss = cat at 510\npuppet Pip = bird at 690 facing left\n\n0.0  cam: cut(to=575, zoom=3.0)\n0.0  Pip: peck()\n0.0  Moss: crouch(for=1.9)\n+0   Moss: pounce(to=655)\n2.18 Pip: fly(to=485, arc=135)\n3.5  Moss: look(at=Pip)\n3.65 Pip: sing(for=1.2)\n"
+ },
+ {
+  "slug": "wild-dog-child",
+  "title": "Dog and child: nice to meet you",
+  "seconds": 5,
+  "group": "Animals together",
+  "characters": [
+   "mia",
+   "dog"
+  ],
+  "actions": [
+   "stroke"
+  ],
+  "script": "film \"Dog and child: nice to meet you\" 5s\nstage width=1280 ground=600 scale=68\npuppet Rex = dog at 420 scale=0.8\nactor Mia = skin mia at 790 facing left\n\n0.0  cam: cut(to=585, zoom=2.2)\n0.0  Mia: face(happy), look(at=Rex)\n0.0  Rex: trot(to=636)\n+0   Rex: sit(wag=1)\n0.0  Mia: wave(hand=far)\n1.55 Mia: crouch()\n1.6  Mia: look(at=Rex)\n1.95 Mia: stroke()\n2.35 Rex: nuzzle(at=Mia)\n1.4  cam: pan(to=705, over=1.4), zoom(2.85, over=1.4)\n"
+ },
+ {
+  "slug": "wild-elephant-bird",
+  "title": "Elephant and bird: a small visitor",
+  "seconds": 5,
+  "group": "Animals together",
+  "characters": [
+   "elephant",
+   "bird"
+  ],
+  "script": "film \"Elephant and bird: a small visitor\" 5s\nstage width=1280 ground=600 scale=68\npuppet Tembo = elephant at 560\npuppet Pip = bird at 985 facing left\n\n0.0  cam: cut(to=665, zoom=1.6)\n0.1  Pip: fly(to=888)\n0.6  Tembo: look(at=Pip)\n1.1  Pip: sing(for=1.1)\n1.6  Tembo: reach(at=846)\n2.45 Pip: fly(to=520, up=262, arc=175)\n2.75 Tembo: look(at=up)\n+0.5 Tembo: look(at=Pip)\n+0.4 Pip: sing(for=1.0)\n"
+ },
+ {
+  "slug": "wild-lion-elephant",
+  "title": "Lion and elephant: a standoff",
+  "seconds": 5,
+  "group": "Animals together",
+  "characters": [
+   "elephant",
+   "lion"
+  ],
+  "script": "film \"Lion and elephant: a standoff\" 5s\nstage width=1280 ground=600 scale=68\npuppet Tembo = elephant at 905 facing left\npuppet Leo = lion at 370\n\n0.0  cam: cut(to=650, zoom=1.13)\n0.0  Leo: roar(at=Tembo, for=1.4)\n0.3  Tembo: threat(for=1.25)\n+0   Tembo: trumpet(for=1.5)\n+0   Tembo: charge(to=805, for=1.95)\n1.4  Leo: back(to=265, at=Tembo, for=2.8)\n1.6  cam: pan(to=590, over=2.6)\n+0   Leo: look(at=Tembo)\n"
+ },
+ {
+  "slug": "wild-snake-frog",
+  "title": "Snake and frog: a miss",
+  "seconds": 5,
+  "group": "Animals together",
+  "characters": [
+   "frog",
+   "snake"
+  ],
+  "script": "film \"Snake and frog: a miss\" 5s\nstage width=1280 ground=600 scale=68\npuppet Fern = frog at 600\npuppet Sable = snake at 462\n\n0.0  cam: cut(to=418, zoom=2.4)\n0.1  Fern: croak(times=2)\n0.0  Sable: slither(to=552, speed=110, rise=0.75)\n0.35 cam: pan(to=463, over=1.1), zoom(2.95, over=1.1)\n1.65 Fern: look(at=Sable)\n1.95 Sable: strike(at=Fern)\n1.73 Fern: leap(to=728)\n1.95 cam: pan(to=524, over=0.6), zoom(2.24, over=0.6)\n3.2  Sable: look(at=Fern)\n+0.2 Sable: flick()\n3.35 Fern: turn()\n+0.25 Fern: tongue(at=660)\n+0.1 Fern: croak()\n"
+ },
+ {
+  "slug": "wild-tiger-deer",
+  "title": "Tiger and deer: stalk, startle, chase",
+  "seconds": 5,
+  "group": "Animals together",
+  "characters": [
+   "deer",
+   "tiger"
+  ],
+  "script": "film \"Tiger and deer: stalk, startle, chase\" 5s\nstage width=6000 ground=600 scale=68\npuppet Doe = deer at 1277\npuppet Tig = tiger at 880\n\n0.0  cam: cut(to=1076, zoom=1.52)\n0.0  Doe: graze(for=1.0)\n+0   Doe: look(at=Tig)\n1.65 Doe: startle(for=0.45)\n+0   Doe: flee(from=Tig, speed=735, for=3.6)\n0.0  Tig: stalk(to=940, for=1.4)\n+0   Tig: crouch(for=0.55)\n+0   Tig: chase(Doe, for=3.7, speed=695, lead=0.45)\n1.95 cam: follow(Tig, over=0.7), zoom(1.66, over=0.9)\n"
+ },
+ {
+  "slug": "wild-zebra-herd",
+  "title": "Zebras: a family on the run",
+  "seconds": 4,
+  "group": "Animals together",
+  "characters": [
+   "zebra"
+  ],
+  "script": "film \"Zebras: a family on the run\" 4s\nstage width=6000 ground=600 scale=68\npuppet Zuri = zebra at 1270 scale=0.88\npuppet Zee = zebra at 820\npuppet Zola = zebra at 1042 scale=0.6\n\n0.0  cam: cut(to=1030, zoom=1.4)\n0.0  Zuri: gallop(to=4290, for=4.6)\n0.10 Zee: gallop(to=3800, for=4.47)\n0.06 Zola: gallop(to=4030, for=4.5)\n0.0  cam: follow(Zola, over=0.5)\n"
+ },
+ {
+  "slug": "athlete-hurdle",
+  "title": "Clear the hurdle",
+  "seconds": 4.8,
+  "group": "Athlete",
+  "characters": [
+   "athlete"
+  ],
+  "script": "film \"Clear the hurdle\" 4.8s\nstage width=1280 ground=610 scale=72\nactor Ace = skin athlete at 220\n0 Ace: run(to=500)\n+0 Ace: jump(to=760, height=1.1)\n+0 Ace: run(to=900)\n"
+ },
+ {
+  "slug": "athlete-ready",
+  "title": "Easy",
+  "seconds": 4.2,
+  "group": "Athlete",
+  "characters": [
+   "athlete"
+  ],
+  "script": "film \"Easy\" 4.2s\nstage width=1280 ground=610 scale=74\nactor Ace = skin athlete at 440\n0 Ace: walk(to=620), mood(proud)\n+0 Ace: thumbsup()\n"
+ },
+ {
+  "slug": "athlete-sprint",
+  "title": "Personal best",
+  "seconds": 4.3,
+  "group": "Athlete",
+  "characters": [
+   "athlete"
+  ],
+  "script": "film \"Personal best\" 4.3s\nstage width=1280 ground=610 scale=74\nactor Ace = skin athlete at 260\n0 Ace: run(to=820, speed=1.6), mood(happy)\n+0 Ace: turn(to=front)\n+0 Ace: fistpump()\n"
+ },
+ {
+  "slug": "athlete-winner",
+  "title": "First place",
+  "seconds": 3.7,
+  "group": "Athlete",
+  "characters": [
+   "athlete"
+  ],
+  "script": "film \"First place\" 3.7s\nstage width=1280 ground=610 scale=72\nactor Ace = skin athlete at 400\n0 Ace: run(to=640, speed=1.2)\n+0.1 Ace: jumpjoy()\n"
+ },
+ {
+  "slug": "baker-clap",
+  "title": "The bread is ready",
+  "seconds": 4.8,
+  "group": "Baker",
+  "characters": [
+   "baker"
+  ],
+  "script": "film \"The bread is ready\" 4.8s\nstage width=1280 ground=610 scale=66\nactor Baker = skin baker at 640\n0 Baker: turn(to=front), face(surprised)\n0.7 Baker: clap(times=3), face(excited)\n+0 Baker: jumpjoy()\n"
+ },
+ {
+  "slug": "baker-laugh",
+  "title": "The Baker has a belly laugh",
+  "seconds": 4,
+  "group": "Baker",
+  "characters": [
+   "baker"
+  ],
+  "script": "film \"The Baker has a belly laugh\" 4s\nstage width=1280 ground=610 scale=66\nactor Baker = skin baker at 640\n0 Baker: turn(to=front), mood(happy)\n0.7 Baker: laugh(for=2.4)\n"
+ },
+ {
+  "slug": "baker-proud",
+  "title": "The Baker shows off",
+  "seconds": 4.5,
+  "group": "Baker",
+  "characters": [
+   "baker"
+  ],
+  "script": "film \"The Baker shows off\" 4.5s\nstage width=1280 ground=610 scale=66\nactor Baker = skin baker at 330\n0 Baker: walk(to=640), mood(proud)\n+0 Baker: turn(to=front)\n+0 Baker: handsonhips()\n"
+ },
+ {
+  "slug": "baker-yawn",
+  "title": "The Baker is up before the sun",
+  "seconds": 5,
+  "group": "Baker",
+  "characters": [
+   "baker"
+  ],
+  "script": "film \"The Baker is up before the sun\" 5s\nstage width=1280 ground=610 scale=66\nactor Baker = skin baker at 520\n0 Baker: walk(to=640, gait=trudge), face(tired)\n+0 Baker: turn(to=front)\n+0 Baker: yawn(), face(tired)\n"
+ },
+ {
+  "slug": "bigman-hurry",
+  "title": "Bigman hurries",
+  "seconds": 5,
+  "group": "Bigman",
+  "characters": [
+   "bigman"
+  ],
+  "script": "film \"Bigman hurries\" 5s\nstage width=1280 ground=610 scale=74\nactor Bigman = skin bigman at 300\n0 Bigman: run(to=640), mood(tired)\n+0 Bigman: turn(to=front)\n+0 Bigman: wave(hand=both), face(happy)\n"
+ },
+ {
+  "slug": "bigman-laugh",
+  "title": "Bigman gets the joke",
+  "seconds": 4.6,
+  "group": "Bigman",
+  "characters": [
+   "bigman"
+  ],
+  "script": "film \"Bigman gets the joke\" 4.6s\nstage width=1280 ground=610 scale=76\nactor Bigman = skin bigman at 440\n0 Bigman: walk(to=600, gait=stroll)\n+0.1 Bigman: laugh()\n"
+ },
+ {
+  "slug": "bigman-shrug",
+  "title": "Bigman does not mind",
+  "seconds": 4.8,
+  "group": "Bigman",
+  "characters": [
+   "bigman"
+  ],
+  "script": "film \"Bigman does not mind\" 4.8s\nstage width=1280 ground=610 scale=76\nactor Bigman = skin bigman at 480\n0 Bigman: walk(to=620)\n+0 Bigman: turn(to=front)\n+0 Bigman: shrug(), face(happy)\n"
+ },
+ {
+  "slug": "bigman-shy",
+  "title": "Bigman says hello, shyly",
+  "seconds": 5,
+  "group": "Bigman",
+  "characters": [
+   "bigman"
+  ],
+  "script": "film \"Bigman says hello, shyly\" 5s\nstage width=1280 ground=610 scale=74\nactor Bigman = skin bigman at 480\n0 Bigman: walk(to=600), mood(shy)\n+0 Bigman: turn(to=front)\n+0.1 Bigman: wave(), face(shy)\n"
+ },
+ {
+  "slug": "bram-angry",
+  "title": "Bram is angry",
+  "seconds": 4.5,
+  "group": "Bram",
+  "characters": [
+   "bram"
+  ],
+  "script": "film \"Bram is angry\" 4.5s\nstage width=1280 ground=610 scale=87\nactor Bram = skin bram at 640\n0 Bram: mood(angry), stomp()\n2 Bram: say(\"Who took my boots?\", for=1.6, style=firm)\n"
+ },
+ {
+  "slug": "bram-forgot",
+  "title": "Bram forgot his bait",
+  "seconds": 4,
+  "group": "Bram",
+  "characters": [
+   "bram"
+  ],
+  "script": "film \"Bram forgot his bait\" 4s\nstage width=1280 ground=610 scale=87\nactor Bram = skin bram at 640\n0 Bram: turn(to=front)\n0.7 Bram: gasp(), face(surprised)\n+0 Bram: facepalm()\n"
+ },
+ {
+  "slug": "bram-laugh",
+  "title": "Bram laughs",
+  "seconds": 4.5,
+  "group": "Bram",
+  "characters": [
+   "bram"
+  ],
+  "script": "film \"Bram laughs\" 4.5s\nstage width=1280 ground=610 scale=87\nactor Bram = skin bram at 640\n0 Bram: turn(to=front), mood(happy)\n0.7 Bram: say(\"What a catch!\", for=1, style=excited)\n1.9 Bram: laugh(for=2)\n"
+ },
+ {
+  "slug": "bram-sit",
+  "title": "Bram sits down",
+  "seconds": 4.5,
+  "group": "Bram",
+  "characters": [
+   "bram"
+  ],
+  "script": "film \"Bram sits down\" 4.5s\nstage width=1280 ground=610 scale=87\nactor Bram = skin bram at 330\n0 Bram: walk(to=560), mood(tired)\n+0 Bram: sit()\n3.6 Bram: face(happy)\n"
+ },
+ {
+  "slug": "bram-yawn",
+  "title": "Bram yawns and stretches",
+  "seconds": 4.5,
+  "group": "Bram",
+  "characters": [
+   "bram"
+  ],
+  "script": "film \"Bram yawns and stretches\" 4.5s\nstage width=1280 ground=610 scale=72\nactor Bram = skin bram at 640\n0 Bram: turn(to=front), mood(tired)\n0.8 Bram: yawn()\n"
+ },
+ {
+  "slug": "captain-angry",
+  "title": "The Captain has had enough",
+  "seconds": 4.5,
+  "group": "Captain",
+  "characters": [
+   "captain"
+  ],
+  "script": "film \"The Captain has had enough\" 4.5s\nstage width=1280 ground=610 scale=75\nactor Captain = skin captain at 640\n0 Captain: turn(to=threequarter), mood(angry)\n0.8 Captain: say(\"Off my deck!\", for=1.4, style=firm)\n2.4 Captain: stomp()\n"
+ },
+ {
+  "slug": "captain-lookout",
+  "title": "The Captain looks out to sea",
+  "seconds": 5,
+  "group": "Captain",
+  "characters": [
+   "captain"
+  ],
+  "script": "film \"The Captain looks out to sea\" 5s\nstage width=1280 ground=610 scale=75\nactor Captain = skin captain at 420\n0 Captain: walk(to=600)\n+0 Captain: point(at=1200, for=1.6), look(at=up)\n+0.1 Captain: nod()\n"
+ },
+ {
+  "slug": "captain-salute",
+  "title": "The Captain salutes",
+  "seconds": 4,
+  "group": "Captain",
+  "characters": [
+   "captain"
+  ],
+  "script": "film \"The Captain salutes\" 4s\nstage width=1280 ground=610 scale=75\nactor Captain = skin captain at 640\n0 Captain: turn(to=threequarter), mood(proud)\n0.9 Captain: salute()\n"
+ },
+ {
+  "slug": "captain-stroll",
+  "title": "The Captain takes his walk",
+  "seconds": 5,
+  "group": "Captain",
+  "characters": [
+   "captain"
+  ],
+  "script": "film \"The Captain takes his walk\" 5s\nstage width=1280 ground=610 scale=75\nactor Captain = skin captain at 340\n0 Captain: walk(to=720, gait=stroll)\n+0 Captain: turn(to=threequarter)\n+0 Captain: nod()\n"
+ },
+ {
+  "slug": "duchess-dismiss",
+  "title": "Her Grace is not amused",
+  "seconds": 4.5,
+  "group": "Duchess",
+  "characters": [
+   "duchess"
+  ],
+  "script": "film \"Her Grace is not amused\" 4.5s\nstage width=1280 ground=610 scale=68\nactor Duchess = skin duchess at 460\n0 Duchess: walk(to=640), mood(proud)\n+0.1 Duchess: dismiss()\n"
+ },
+ {
+  "slug": "duchess-entrance",
+  "title": "Her Grace arrives",
+  "seconds": 4.4,
+  "group": "Duchess",
+  "characters": [
+   "duchess"
+  ],
+  "script": "film \"Her Grace arrives\" 4.4s\nstage width=1280 ground=610 scale=68\nactor Duchess = skin duchess at 420\n0 Duchess: walk(to=640, gait=stroll), mood(proud)\n+0 Duchess: turn(to=threequarter)\n+0 Duchess: nod()\n"
+ },
+ {
+  "slug": "duchess-shock",
+  "title": "Well, I never",
+  "seconds": 5,
+  "group": "Duchess",
+  "characters": [
+   "duchess"
+  ],
+  "script": "film \"Well, I never\" 5s\nstage width=1280 ground=610 scale=68\nactor Duchess = skin duchess at 440\n0 Duchess: walk(to=610)\n+0.2 Duchess: gasp()\n"
+ },
+ {
+  "slug": "duchess-wait",
+  "title": "Her Grace waits",
+  "seconds": 5,
+  "group": "Duchess",
+  "characters": [
+   "duchess"
+  ],
+  "script": "film \"Her Grace waits\" 5s\nstage width=1280 ground=610 scale=68\nactor Duchess = skin duchess at 520\n0 Duchess: walk(to=590)\n+0 Duchess: turn(to=front)\n+0 Duchess: armscrossed(), face(angry)\n"
+ },
+ {
+  "slug": "finn-cold",
+  "title": "Finn is cold",
+  "seconds": 4,
+  "group": "Finn",
+  "characters": [
+   "finn"
+  ],
+  "script": "film \"Finn is cold\" 4s\nstage width=1280 ground=610 scale=122\nactor Finn = skin finn at 640\n0 Finn: mood(scared), shiver()\n"
+ },
+ {
+  "slug": "finn-scared",
+  "title": "Finn is scared",
+  "seconds": 4.5,
+  "group": "Finn",
+  "characters": [
+   "finn"
+  ],
+  "script": "film \"Finn is scared\" 4.5s\nstage width=1280 ground=610 scale=122\nactor Finn = skin finn at 640\n0 Finn: gasp(), mood(scared)\n+0 Finn: cower()\n"
+ },
+ {
+  "slug": "finn-sneak",
+  "title": "Finn sneaks",
+  "seconds": 5,
+  "group": "Finn",
+  "characters": [
+   "finn"
+  ],
+  "script": "film \"Finn sneaks\" 5s\nstage width=6000 ground=610 scale=122\nactor Finn = skin finn at 700\n0 cam: follow(Finn)\n0 Finn: sneak(to=1300), face(scared)\n"
+ },
+ {
+  "slug": "finn-trip",
+  "title": "Finn trips",
+  "seconds": 4.5,
+  "group": "Finn",
+  "characters": [
+   "finn"
+  ],
+  "script": "film \"Finn trips\" 4.5s\nstage width=1280 ground=610 scale=122\nactor Finn = skin finn at 330\n0 Finn: walk(to=560), face(happy)\n+0 Finn: tripfall()\n4.0 Finn: look(at=front)\n"
+ },
+ {
+  "slug": "finn-whisper",
+  "title": "Finn whispers a secret",
+  "seconds": 4.5,
+  "group": "Finn",
+  "characters": [
+   "finn"
+  ],
+  "script": "film \"Finn whispers a secret\" 4.5s\nstage width=1280 ground=610 scale=122\nactor Finn = skin finn at 640\n0 cam: frame(on=Finn, top=head, bottom=waist, x=0.5, pad=0.22, over=0)\n0 Finn: look(at=front)\n0.4 Finn: say(\"Psst! I found a map.\", for=2.2, style=whisper)\n3.0 Finn: face(happy), nod()\n"
+ },
+ {
+  "slug": "gramps-bus",
+  "title": "Gramps runs for the bus",
+  "seconds": 5,
+  "group": "Gramps",
+  "characters": [
+   "gramps"
+  ],
+  "script": "film \"Gramps runs for the bus\" 5s\nstage width=1280 ground=610 scale=84\nactor Gramps = skin gramps at 340\n0 Gramps: run(to=700), mood(happy)\n+0.1 Gramps: lookaround(), face(sad)\n"
+ },
+ {
+  "slug": "gramps-clap",
+  "title": "Gramps is delighted",
+  "seconds": 5,
+  "group": "Gramps",
+  "characters": [
+   "gramps"
+  ],
+  "script": "film \"Gramps is delighted\" 5s\nstage width=1280 ground=610 scale=84\nactor Gramps = skin gramps at 500\n0 Gramps: walk(to=620, gait=stroll), mood(happy)\n+0 Gramps: turn(to=front)\n+0 Gramps: clap(times=4)\n"
+ },
+ {
+  "slug": "gramps-forgot",
+  "title": "Where was I going",
+  "seconds": 5,
+  "group": "Gramps",
+  "characters": [
+   "gramps"
+  ],
+  "script": "film \"Where was I going\" 5s\nstage width=1280 ground=610 scale=84\nactor Gramps = skin gramps at 450\n0 Gramps: walk(to=600)\n+0 Gramps: turn(to=front)\n+0 Gramps: scratchhead(), face(surprised)\n"
+ },
+ {
+  "slug": "gramps-watch",
+  "title": "Is that the time",
+  "seconds": 5,
+  "group": "Gramps",
+  "characters": [
+   "gramps"
+  ],
+  "script": "film \"Is that the time\" 5s\nstage width=1280 ground=610 scale=84\nactor Gramps = skin gramps at 460\n0 Gramps: walk(to=610)\n+0.1 Gramps: checkwatch()\n3.5 Gramps: face(surprised)\n"
+ },
+ {
+  "slug": "gran-dance",
+  "title": "Gran dances a little",
+  "seconds": 5,
+  "group": "Gran",
+  "characters": [
+   "gran"
+  ],
+  "script": "film \"Gran dances a little\" 5s\nstage width=1280 ground=610 scale=83\nactor Gran = skin gran at 560\n0 Gran: walk(to=640), face(happy)\n+0 Gran: turn(to=front)\n+0 Gran: dance(for=1.8), face(happy)\n"
+ },
+ {
+  "slug": "gran-laugh",
+  "title": "Gran has a good laugh",
+  "seconds": 4.5,
+  "group": "Gran",
+  "characters": [
+   "gran"
+  ],
+  "script": "film \"Gran has a good laugh\" 4.5s\nstage width=1280 ground=610 scale=83\nactor Gran = skin gran at 520\n0 Gran: walk(to=640)\n+0 Gran: turn(to=threequarter)\n+0 Gran: laugh(), face(happy)\n"
+ },
+ {
+  "slug": "gran-scold",
+  "title": "Gran tells someone off",
+  "seconds": 5,
+  "group": "Gran",
+  "characters": [
+   "gran"
+  ],
+  "script": "film \"Gran tells someone off\" 5s\nstage width=1280 ground=610 scale=83\nactor Gran = skin gran at 440\n0 Gran: walk(to=540), mood(angry)\n+0 Gran: point(at=1100, for=1.0), face(angry)\n+0.2 Gran: point(at=1100, for=0.4)\n"
+ },
+ {
+  "slug": "gran-walk",
+  "title": "Gran takes a stroll",
+  "seconds": 4.5,
+  "group": "Gran",
+  "characters": [
+   "gran"
+  ],
+  "script": "film \"Gran takes a stroll\" 4.5s\nstage width=1280 ground=610 scale=83\nactor Gran = skin gran at 420\n0 Gran: walk(to=700, gait=stroll), mood(happy)\n+0 Gran: turn(to=front)\n+0.1 Gran: nod()\n"
+ },
+ {
+  "slug": "kai-hello",
+  "title": "Kai waves hello",
+  "seconds": 5,
+  "group": "Kai",
+  "characters": [
+   "kai"
+  ],
+  "script": "film \"Kai waves hello\" 5s\nstage width=1280 ground=610 scale=76\nactor Kai = skin kai at 360\n0 Kai: walk(to=520), face(happy)\n+0 Kai: turn(to=front)\n+0 Kai: wave()\n+0.1 Kai: bounce(times=2), face(excited)\n"
+ },
+ {
+  "slug": "kai-joy",
+  "title": "Kai runs in and jumps for joy",
+  "seconds": 5,
+  "group": "Kai",
+  "characters": [
+   "kai"
+  ],
+  "script": "film \"Kai runs in and jumps for joy\" 5s\nstage width=1280 ground=610 scale=76\nactor Kai = skin kai at 260\n0 Kai: run(to=640), face(excited)\n+0 Kai: jumpjoy()\n+0.1 Kai: jumpjoy()\n"
+ },
+ {
+  "slug": "kai-proud",
+  "title": "Kai draws himself up",
+  "seconds": 4.5,
+  "group": "Kai",
+  "characters": [
+   "kai"
+  ],
+  "script": "film \"Kai draws himself up\" 4.5s\nstage width=1280 ground=610 scale=76\nactor Kai = skin kai at 340\n0 Kai: walk(to=640), mood(proud)\n+0 Kai: turn(to=front)\n+0 Kai: handsonhips()\n"
+ },
+ {
+  "slug": "kai-sneak",
+  "title": "Kai sneaks",
+  "seconds": 5,
+  "group": "Kai",
+  "characters": [
+   "kai"
+  ],
+  "script": "film \"Kai sneaks\" 5s\nstage width=1280 ground=610 scale=76\nactor Kai = skin kai at 300\n0 Kai: sneak(to=450), face(determined)\n+0 Kai: idle(), look(at=back), face(surprised)\n+0.5 Kai: look(at=front), face(happy)\n+0.1 Kai: sneak(to=530)\n"
+ },
+ {
+  "slug": "mannequin-jump",
+  "title": "Mannequin jumps",
+  "seconds": 3.8,
+  "group": "Mannequin",
+  "characters": [
+   "mannequin"
+  ],
+  "script": "film \"Mannequin jumps\" 3.8s\nstage width=1280 ground=610 scale=81\nactor Mannequin = skin mannequin at 460\n0.2 Mannequin: walk(to=560)\n+0.1 Mannequin: jump(to=800)\n"
+ },
+ {
+  "slug": "mannequin-run",
+  "title": "Mannequin runs",
+  "seconds": 3,
+  "group": "Mannequin",
+  "characters": [
+   "mannequin"
+  ],
+  "script": "film \"Mannequin runs\" 3s\nstage width=1280 ground=610 scale=81\nactor Mannequin = skin mannequin at 190\n0.2 Mannequin: run(to=1090)\n"
+ },
+ {
+  "slug": "mannequin-turn",
+  "title": "Mannequin turns to camera",
+  "seconds": 4.5,
+  "group": "Mannequin",
+  "characters": [
+   "mannequin"
+  ],
+  "script": "film \"Mannequin turns to camera\" 4.5s\nstage width=1280 ground=610 scale=81\nactor Mannequin = skin mannequin at 440\n0 Mannequin: walk(to=640)\n+0.1 Mannequin: turn(to=threequarter)\n+0.2 Mannequin: turn(to=front)\n+0.5 Mannequin: turn(to=side)\n"
+ },
+ {
+  "slug": "mannequin-walk",
+  "title": "Mannequin walks",
+  "seconds": 4.6,
+  "group": "Mannequin",
+  "characters": [
+   "mannequin"
+  ],
+  "script": "film \"Mannequin walks\" 4.6s\nstage width=1280 ground=610 scale=81\nactor Mannequin = skin mannequin at 190\n0.2 Mannequin: walk(to=1090)\n"
+ },
+ {
+  "slug": "mia-fall",
+  "title": "Mia falls on her bottom",
+  "seconds": 4.5,
+  "group": "Mia",
+  "characters": [
+   "mia"
+  ],
+  "script": "film \"Mia falls on her bottom\" 4.5s\nstage width=1280 ground=610 scale=129\nactor Mia = skin mia at 330\n0 Mia: walk(to=560), face(happy)\n+0 Mia: fallsit(), face(surprised)\n3.4 Mia: face(sad), look(at=front)\n"
+ },
+ {
+  "slug": "mia-hello",
+  "title": "Mia says hello",
+  "seconds": 4.5,
+  "group": "Mia",
+  "characters": [
+   "mia"
+  ],
+  "script": "film \"Mia says hello\" 4.5s\nstage width=1280 ground=610 scale=107\nactor Mia = skin mia at 640\n0 Mia: turn(to=front), mood(happy)\n0.8 Mia: hi()\n1.0 Mia: say(\"Hi! I am Mia!\", for=1.5, style=excited)\n2.9 Mia: jumpjoy()\n"
+ },
+ {
+  "slug": "mia-shy",
+  "title": "Mia is shy",
+  "seconds": 4.5,
+  "group": "Mia",
+  "characters": [
+   "mia"
+  ],
+  "script": "film \"Mia is shy\" 4.5s\nstage width=1280 ground=610 scale=129\nactor Mia = skin mia at 640\n0 Mia: turn(to=threequarter), mood(shy)\n1.0 Mia: look(at=down)\n2.2 Mia: look(at=front), face(happy)\n2.5 Mia: wave()\n"
+ },
+ {
+  "slug": "mia-skip",
+  "title": "Mia skips along",
+  "seconds": 5,
+  "group": "Mia",
+  "characters": [
+   "mia"
+  ],
+  "script": "film \"Mia skips along\" 5s\nstage width=6000 ground=610 scale=129\nactor Mia = skin mia at 700\n0 cam: follow(Mia)\n0 Mia: skip(), mood(happy)\n+0 Mia: skip()\n+0 Mia: skip()\n"
+ },
+ {
+  "slug": "mia-tantrum",
+  "title": "Mia has a tantrum",
+  "seconds": 4,
+  "group": "Mia",
+  "characters": [
+   "mia"
+  ],
+  "script": "film \"Mia has a tantrum\" 4s\nstage width=1280 ground=610 scale=129\nactor Mia = skin mia at 640\n0 Mia: mood(angry), tantrum()\n+0 Mia: stomp()\n"
+ },
+ {
+  "slug": "nora-check",
+  "title": "Nora checks the track",
+  "seconds": 5,
+  "group": "Nora",
+  "characters": [
+   "nora"
+  ],
+  "script": "film \"Nora checks the track\" 5s\nstage width=1280 ground=610 scale=82\nactor Nora = skin nora at 420\n0 Nora: walk(to=660), look(at=down), face(determined)\n+0.1 Nora: kneel()\n+1.4 Nora: look(at=front), face(happy)\n+0.1 Nora: stand()\n"
+ },
+ {
+  "slug": "nora-comeon",
+  "title": "Nora calls them over",
+  "seconds": 5,
+  "group": "Nora",
+  "characters": [
+   "nora"
+  ],
+  "script": "film \"Nora calls them over\" 5s\nstage width=1280 ground=610 scale=82\nactor Nora = skin nora at 760\n0 Nora: walk(to=640)\n+0.1 Nora: turn(), face(happy)\n+0.1 Nora: beckon(times=2)\n"
+ },
+ {
+  "slug": "nora-hurry",
+  "title": "Nora has places to be",
+  "seconds": 4.8,
+  "group": "Nora",
+  "characters": [
+   "nora"
+  ],
+  "script": "film \"Nora has places to be\" 4.8s\nstage width=1280 ground=610 scale=82\nactor Nora = skin nora at 300\n0 Nora: walk(to=720, gait=hurry), mood(proud)\n+0 Nora: checkwatch()\n"
+ },
+ {
+  "slug": "nora-leap",
+  "title": "Nora clears the gap",
+  "seconds": 4.5,
+  "group": "Nora",
+  "characters": [
+   "nora"
+  ],
+  "script": "film \"Nora clears the gap\" 4.5s\nstage width=1280 ground=610 scale=82\nactor Nora = skin nora at 240\n0.2 Nora: run(to=560), face(determined)\n+0 Nora: jump(to=860)\n+0.1 Nora: turn(to=front), mood(proud)\n"
+ },
+ {
+  "slug": "oldman-greet",
+  "title": "A slow greeting",
+  "seconds": 5,
+  "group": "Oldman",
+  "characters": [
+   "oldman"
+  ],
+  "script": "film \"A slow greeting\" 5s\nstage width=1280 ground=610 scale=82\nactor Sage = skin oldman at 480\n0 Sage: walk(to=620, gait=stroll), mood(happy)\n+0 Sage: turn(to=front)\n+0 Sage: wave()\n"
+ },
+ {
+  "slug": "oldman-no",
+  "title": "Not so fast",
+  "seconds": 4.1,
+  "group": "Oldman",
+  "characters": [
+   "oldman"
+  ],
+  "script": "film \"Not so fast\" 4.1s\nstage width=1280 ground=610 scale=82\nactor Sage = skin oldman at 760 facing left\n0 Sage: walk(to=620)\n+0.2 Sage: shakehead()\n"
+ },
+ {
+  "slug": "oldman-sky",
+  "title": "The Old Man reads the sky",
+  "seconds": 4.3,
+  "group": "Oldman",
+  "characters": [
+   "oldman"
+  ],
+  "script": "film \"The Old Man reads the sky\" 4.3s\nstage width=1280 ground=610 scale=82\nactor Sage = skin oldman at 460\n0 Sage: walk(to=600, gait=stroll)\n+0.1 Sage: look(at=up)\n+0.9 Sage: nod()\n"
+ },
+ {
+  "slug": "oldman-think",
+  "title": "The Old Man considers",
+  "seconds": 4,
+  "group": "Oldman",
+  "characters": [
+   "oldman"
+  ],
+  "script": "film \"The Old Man considers\" 4s\nstage width=1280 ground=610 scale=82\nactor Sage = skin oldman at 480\n0 Sage: walk(to=600)\n+0.2 Sage: think()\n"
+ },
+ {
+  "slug": "otto-bow",
+  "title": "Otto bows",
+  "seconds": 4,
+  "group": "Otto",
+  "characters": [
+   "otto"
+  ],
+  "script": "film \"Otto bows\" 4s\nstage width=1280 ground=610 scale=76\nactor Otto = skin otto at 640\n0 Otto: turn(to=threequarter), mood(happy)\n0.9 Otto: bow()\n"
+ },
+ {
+  "slug": "otto-explain",
+  "title": "Otto explains",
+  "seconds": 5,
+  "group": "Otto",
+  "characters": [
+   "otto"
+  ],
+  "script": "film \"Otto explains\" 5s\nstage width=1280 ground=610 scale=76\nactor Otto = skin otto at 640\n0 cam: frame(on=Otto, top=head, bottom=waist, x=0.5, pad=0.22, over=0)\n0 Otto: look(at=front)\n0.2 Otto: explain(for=3.6), say(\"A good clock is never in a hurry.\", for=3, style=calm)\n"
+ },
+ {
+  "slug": "otto-late",
+  "title": "Otto checks the time",
+  "seconds": 4.5,
+  "group": "Otto",
+  "characters": [
+   "otto"
+  ],
+  "script": "film \"Otto checks the time\" 4.5s\nstage width=1280 ground=610 scale=76\nactor Otto = skin otto at 640\n0.2 Otto: checkwatch()\n1.9 Otto: gasp(), face(surprised)\n3.2 Otto: scratchhead()\n"
+ },
+ {
+  "slug": "otto-think",
+  "title": "Otto has an idea",
+  "seconds": 5,
+  "group": "Otto",
+  "characters": [
+   "otto"
+  ],
+  "script": "film \"Otto has an idea\" 5s\nstage width=1280 ground=610 scale=76\nactor Otto = skin otto at 640\n0 Otto: turn(to=threequarter)\n0.7 Otto: think()\n3.1 Otto: face(excited), nod()\n"
+ },
+ {
+  "slug": "otto-trudge",
+  "title": "Otto walks slowly",
+  "seconds": 5,
+  "group": "Otto",
+  "characters": [
+   "otto"
+  ],
+  "script": "film \"Otto walks slowly\" 5s\nstage width=6000 ground=610 scale=76\nactor Otto = skin otto at 700\n0 cam: follow(Otto)\n0 Otto: walk(to=1500, gait=trudge), face(sad)\n"
+ },
+ {
+  "slug": "pia-clap",
+  "title": "Pia claps",
+  "seconds": 4,
+  "group": "Pia",
+  "characters": [
+   "pia"
+  ],
+  "script": "film \"Pia claps\" 4s\nstage width=1280 ground=610 scale=100\nactor Pia = skin pia at 640\n0 Pia: turn(to=front), mood(happy)\n0.7 Pia: clap(times=6)\n"
+ },
+ {
+  "slug": "pia-dance",
+  "title": "Pia dances",
+  "seconds": 5,
+  "group": "Pia",
+  "characters": [
+   "pia"
+  ],
+  "script": "film \"Pia dances\" 5s\nstage width=1280 ground=610 scale=100\nactor Pia = skin pia at 640\n0 Pia: turn(to=threequarter), mood(happy)\n+0 Pia: dance(for=4.2)\n"
+ },
+ {
+  "slug": "pia-goal",
+  "title": "Pia celebrates",
+  "seconds": 4.5,
+  "group": "Pia",
+  "characters": [
+   "pia"
+  ],
+  "script": "film \"Pia celebrates\" 4.5s\nstage width=1280 ground=610 scale=83\nactor Pia = skin pia at 640\n0 Pia: turn(to=front), mood(happy)\n0.7 Pia: jumpjoy()\n2.6 Pia: fistpump(), face(excited)\n"
+ },
+ {
+  "slug": "pia-shrug",
+  "title": "Pia does not know",
+  "seconds": 4,
+  "group": "Pia",
+  "characters": [
+   "pia"
+  ],
+  "script": "film \"Pia does not know\" 4s\nstage width=1280 ground=610 scale=100\nactor Pia = skin pia at 640\n0 Pia: turn(to=front)\n0.7 Pia: shrug(), say(\"No idea!\", for=0.9)\n2.4 Pia: shakehead()\n"
+ },
+ {
+  "slug": "pia-sprint",
+  "title": "Pia sprints and jumps",
+  "seconds": 4.5,
+  "group": "Pia",
+  "characters": [
+   "pia"
+  ],
+  "script": "film \"Pia sprints and jumps\" 4.5s\nstage width=6000 ground=610 scale=83\nactor Pia = skin pia at 700\n0 cam: follow(Pia)\n0 Pia: run(to=1900), face(determined)\n+0 Pia: jump(to=2300, height=1.2)\n"
+ },
+ {
+  "slug": "ren-count",
+  "title": "Ren counts it out",
+  "seconds": 5,
+  "group": "Ren",
+  "characters": [
+   "ren"
+  ],
+  "script": "film \"Ren counts it out\" 5s\nstage width=1280 ground=610 scale=102\nactor Ren = skin ren at 520\n0 Ren: walk(to=640)\n+0 Ren: turn(to=front)\n+0.1 Ren: count(n=3)\n"
+ },
+ {
+  "slug": "ren-dash",
+  "title": "Ren dashes",
+  "seconds": 4.2,
+  "group": "Ren",
+  "characters": [
+   "ren"
+  ],
+  "script": "film \"Ren dashes\" 4.2s\nstage width=1280 ground=610 scale=102\nactor Ren = skin ren at 250\n0 Ren: run(to=880, speed=1.6), face(excited)\n+0.1 Ren: turn(to=front), face(happy)\n+0.1 Ren: bounce(times=1)\n"
+ },
+ {
+  "slug": "ren-idea",
+  "title": "Ren has an idea",
+  "seconds": 5,
+  "group": "Ren",
+  "characters": [
+   "ren"
+  ],
+  "script": "film \"Ren has an idea\" 5s\nstage width=1280 ground=610 scale=102\nactor Ren = skin ren at 380\n0 Ren: walk(to=600), look(at=down)\n+0 Ren: turn(to=front)\n+0 Ren: think()\n+0 Ren: jumpjoy()\n"
+ },
+ {
+  "slug": "ren-sneak",
+  "title": "Ren sneaks up and peeps",
+  "seconds": 5,
+  "group": "Ren",
+  "characters": [
+   "ren"
+  ],
+  "script": "film \"Ren sneaks up and peeps\" 5s\nstage width=1280 ground=610 scale=102\nactor Ren = skin ren at 380\n0 Ren: sneak(to=580), face(determined)\n+0.1 Ren: peer()\n+0 Ren: turn(to=front), face(happy)\n"
+ },
+ {
+  "slug": "rosa-cry",
+  "title": "Rosa cries",
+  "seconds": 4.5,
+  "group": "Rosa",
+  "characters": [
+   "rosa"
+  ],
+  "script": "film \"Rosa cries\" 4.5s\nstage width=1280 ground=610 scale=90\nactor Rosa = skin rosa at 640\n0 Rosa: turn(to=front), mood(sad)\n0.8 Rosa: cry()\n"
+ },
+ {
+  "slug": "rosa-curtsy",
+  "title": "Rosa takes her bow",
+  "seconds": 4.5,
+  "group": "Rosa",
+  "characters": [
+   "rosa"
+  ],
+  "script": "film \"Rosa takes her bow\" 4.5s\nstage width=1280 ground=610 scale=90\nactor Rosa = skin rosa at 640\n0 Rosa: turn(to=front), mood(happy)\n0.8 Rosa: bow()\n2.8 Rosa: hi()\n"
+ },
+ {
+  "slug": "rosa-gasp",
+  "title": "Rosa is shocked",
+  "seconds": 4,
+  "group": "Rosa",
+  "characters": [
+   "rosa"
+  ],
+  "script": "film \"Rosa is shocked\" 4s\nstage width=1280 ground=610 scale=90\nactor Rosa = skin rosa at 640\n0 cam: frame(on=Rosa, top=head, bottom=waist, x=0.5, pad=0.22, over=0)\n0.2 Rosa: gasp(), face(surprised)\n1.8 Rosa: say(\"Oh! My song sheet!\", for=1.4, style=excited)\n"
+ },
+ {
+  "slug": "rosa-proud",
+  "title": "Rosa is proud",
+  "seconds": 4.5,
+  "group": "Rosa",
+  "characters": [
+   "rosa"
+  ],
+  "script": "film \"Rosa is proud\" 4.5s\nstage width=1280 ground=610 scale=90\nactor Rosa = skin rosa at 330\n0 Rosa: walk(to=640), mood(proud)\n+0 Rosa: turn(to=front)\n+0 Rosa: handsonhips()\n"
+ },
+ {
+  "slug": "rosa-sing",
+  "title": "Rosa sings",
+  "seconds": 5,
+  "group": "Rosa",
+  "characters": [
+   "rosa"
+  ],
+  "script": "film \"Rosa sings\" 5s\nstage width=1280 ground=610 scale=90\nactor Rosa = skin rosa at 640\n0 Rosa: turn(to=front), mood(proud)\n0.7 Rosa: explain(for=3.4), say(\"La la laaa, la la laaa!\", for=3.4, style=excited)\n"
+ },
+ {
+  "slug": "skye-bus",
+  "title": "Skye flags down the bus",
+  "seconds": 4.3,
+  "group": "Skye",
+  "characters": [
+   "skye"
+  ],
+  "script": "film \"Skye flags down the bus\" 4.3s\nstage width=1280 ground=610 scale=84\nactor Skye = skin skye at 260\n0.2 Skye: run(to=800, speed=1.2), face(scared)\n+0 Skye: wave(hand=both), face(excited)\n"
+ },
+ {
+  "slug": "skye-dance",
+  "title": "Skye dances to her song",
+  "seconds": 4.7,
+  "group": "Skye",
+  "characters": [
+   "skye"
+  ],
+  "script": "film \"Skye dances to her song\" 4.7s\nstage width=1280 ground=610 scale=84\nactor Skye = skin skye at 640\n0.2 Skye: turn(to=front), mood(happy)\n+0 Skye: dance(for=3.6)\n"
+ },
+ {
+  "slug": "skye-look",
+  "title": "Skye takes in the city",
+  "seconds": 4.6,
+  "group": "Skye",
+  "characters": [
+   "skye"
+  ],
+  "script": "film \"Skye takes in the city\" 4.6s\nstage width=1280 ground=610 scale=84\nactor Skye = skin skye at 380\n0 Skye: walk(to=640), mood(happy)\n+0 Skye: lookaround()\n+0 Skye: turn(to=front), face(happy)\n"
+ },
+ {
+  "slug": "skye-stroll",
+  "title": "Skye strolls with music on",
+  "seconds": 4.8,
+  "group": "Skye",
+  "characters": [
+   "skye"
+  ],
+  "script": "film \"Skye strolls with music on\" 4.8s\nstage width=1280 ground=610 scale=84\nactor Skye = skin skye at 360\n0 Skye: walk(to=700, gait=stroll), mood(happy)\n+0.1 Skye: nod()\n+0 Skye: nod()\n+0 Skye: turn(to=front)\n"
+ },
+ {
+  "slug": "tallwoman-daydream",
+  "title": "Head in the clouds",
+  "seconds": 5,
+  "group": "Tallwoman",
+  "characters": [
+   "tallwoman"
+  ],
+  "script": "film \"Head in the clouds\" 5s\nstage width=1280 ground=610 scale=76\nactor Iris = skin tallwoman at 400\n0 Iris: walk(to=590, gait=stroll)\n+0 Iris: look(at=up)\n+0.1 Iris: sigh()\n"
+ },
+ {
+  "slug": "tallwoman-late",
+  "title": "Iris remembers the time",
+  "seconds": 4.8,
+  "group": "Tallwoman",
+  "characters": [
+   "tallwoman"
+  ],
+  "script": "film \"Iris remembers the time\" 4.8s\nstage width=1280 ground=610 scale=76\nactor Iris = skin tallwoman at 280\n0 Iris: run(to=760)\n+0.1 Iris: checkwatch(), face(surprised)\n"
+ },
+ {
+  "slug": "tallwoman-trip",
+  "title": "Mind your feet",
+  "seconds": 4,
+  "group": "Tallwoman",
+  "characters": [
+   "tallwoman"
+  ],
+  "script": "film \"Mind your feet\" 4s\nstage width=1280 ground=610 scale=76\nactor Iris = skin tallwoman at 360\n0 Iris: walk(to=560), mood(happy)\n+0 Iris: wobble()\n+0.2 Iris: face(surprised)\n"
+ },
+ {
+  "slug": "tallwoman-yawn",
+  "title": "A very long stretch",
+  "seconds": 5,
+  "group": "Tallwoman",
+  "characters": [
+   "tallwoman"
+  ],
+  "script": "film \"A very long stretch\" 5s\nstage width=1280 ground=610 scale=72\nactor Iris = skin tallwoman at 520\n0 Iris: walk(to=620)\n+0 Iris: turn(to=front)\n+0 Iris: yawn()\n"
+ },
+ {
+  "slug": "teen-late",
+  "title": "Too late",
+  "seconds": 5,
+  "group": "Teen",
+  "characters": [
+   "teen"
+  ],
+  "script": "film \"Too late\" 5s\nstage width=1280 ground=610 scale=80\nactor Jay = skin teen at 240\n0.2 Jay: run(to=720), face(scared)\n+0 Jay: facepalm()\n"
+ },
+ {
+  "slug": "teen-shrug",
+  "title": "Dunno",
+  "seconds": 4.7,
+  "group": "Teen",
+  "characters": [
+   "teen"
+  ],
+  "script": "film \"Dunno\" 4.7s\nstage width=1280 ground=610 scale=80\nactor Jay = skin teen at 460\n0 Jay: walk(to=640, gait=stroll)\n+0 Jay: turn(to=front)\n+0.1 Jay: shrug()\n+0.1 Jay: look(at=down), face(shy)\n"
+ },
+ {
+  "slug": "teen-slouch",
+  "title": "Waiting, again",
+  "seconds": 4.7,
+  "group": "Teen",
+  "characters": [
+   "teen"
+  ],
+  "script": "film \"Waiting, again\" 4.7s\nstage width=1280 ground=610 scale=80\nactor Jay = skin teen at 520\n0 Jay: walk(to=640, gait=trudge), mood(tired)\n+0.1 Jay: sit()\n+1 Jay: look(at=up)\n"
+ },
+ {
+  "slug": "teen-time",
+  "title": "Monday morning",
+  "seconds": 5,
+  "group": "Teen",
+  "characters": [
+   "teen"
+  ],
+  "script": "film \"Monday morning\" 5s\nstage width=1280 ground=610 scale=80\nactor Jay = skin teen at 520\n0 Jay: walk(to=640)\n+0.1 Jay: yawn()\n"
+ },
+ {
+  "slug": "tess-brave",
+  "title": "Tess is scared, then brave",
+  "seconds": 5,
+  "group": "Tess",
+  "characters": [
+   "tess"
+  ],
+  "script": "film \"Tess is scared, then brave\" 5s\nstage width=1280 ground=610 scale=90\nactor Tess = skin tess at 620\n0.3 Tess: recoil(), face(scared)\n+0.3 Tess: shiver()\n+0 Tess: turn(to=front), mood(proud), face(determined)\n+0 Tess: handsonhips()\n"
+ },
+ {
+  "slug": "tess-clap",
+  "title": "Tess runs up and claps",
+  "seconds": 4.5,
+  "group": "Tess",
+  "characters": [
+   "tess"
+  ],
+  "script": "film \"Tess runs up and claps\" 4.5s\nstage width=1280 ground=610 scale=90\nactor Tess = skin tess at 220\n0 Tess: run(to=640), face(happy)\n+0 Tess: turn(to=front)\n+0 Tess: clap(times=4)\n"
+ },
+ {
+  "slug": "tess-look",
+  "title": "Tess looks around",
+  "seconds": 5,
+  "group": "Tess",
+  "characters": [
+   "tess"
+  ],
+  "script": "film \"Tess looks around\" 5s\nstage width=1280 ground=610 scale=90\nactor Tess = skin tess at 380\n0 Tess: walk(to=640)\n+0 Tess: turn()\n+0 Tess: lookaround()\n+0 Tess: turn(), face(surprised)\n"
+ },
+ {
+  "slug": "tess-skip",
+  "title": "Tess goes skipping",
+  "seconds": 4.5,
+  "group": "Tess",
+  "characters": [
+   "tess"
+  ],
+  "script": "film \"Tess goes skipping\" 4.5s\nstage width=1280 ground=610 scale=90\nactor Tess = skin tess at 260\n0.2 Tess: skip()\n+0 Tess: skip()\n+0 Tess: turn(to=front), face(happy)\n"
+ },
+ {
+  "slug": "titan-score",
+  "title": "Number seven scores",
+  "seconds": 4.8,
+  "group": "Titan",
+  "characters": [
+   "titan"
+  ],
+  "script": "film \"Number seven scores\" 4.8s\nstage width=1280 ground=610 scale=70\nactor Titan = skin titan at 260\n0 Titan: run(to=680), mood(happy)\n+0 Titan: turn(to=front)\n+0 Titan: cheer()\n"
+ },
+ {
+  "slug": "titan-stomp",
+  "title": "Titan wants the ball",
+  "seconds": 4.5,
+  "group": "Titan",
+  "characters": [
+   "titan"
+  ],
+  "script": "film \"Titan wants the ball\" 4.5s\nstage width=1280 ground=610 scale=70\nactor Titan = skin titan at 400\n0 Titan: walk(to=640), mood(angry)\n+0.1 Titan: stomp()\n"
+ },
+ {
+  "slug": "titan-throw",
+  "title": "The long pass",
+  "seconds": 3.6,
+  "group": "Titan",
+  "characters": [
+   "titan"
+  ],
+  "script": "film \"The long pass\" 3.6s\nstage width=1280 ground=610 scale=72\nactor Titan = skin titan at 500\n0 Titan: face(determined)\n0.1 Titan: throw()\n+0 Titan: face(happy)\n"
+ },
+ {
+  "slug": "titan-wall",
+  "title": "Nobody gets past",
+  "seconds": 5,
+  "group": "Titan",
+  "characters": [
+   "titan"
+  ],
+  "script": "film \"Nobody gets past\" 5s\nstage width=1280 ground=610 scale=72\nactor Titan = skin titan at 460\n0 Titan: walk(to=620, gait=stroll), mood(proud)\n+0 Titan: turn(to=front)\n+0 Titan: armscrossed()\n"
+ },
+ {
+  "slug": "toddler-charge",
+  "title": "Full steam ahead",
+  "seconds": 4.2,
+  "group": "Toddler",
+  "characters": [
+   "toddler"
+  ],
+  "script": "film \"Full steam ahead\" 4.2s\nstage width=1280 ground=610 scale=105\nactor Kid = skin toddler at 300\n0 Kid: run(to=750), face(determined)\n+0.1 Kid: jump(to=900, height=0.8), face(excited)\n"
+ },
+ {
+  "slug": "toddler-curious",
+  "title": "What is that",
+  "seconds": 5,
+  "group": "Toddler",
+  "characters": [
+   "toddler"
+  ],
+  "script": "film \"What is that\" 5s\nstage width=1280 ground=610 scale=105\nactor Kid = skin toddler at 340\n0 Kid: walk(to=600), look(at=down), face(surprised)\n+0.1 Kid: crouch()\n+1.3 Kid: stand(), face(happy)\n+0 Kid: turn(to=front)\n"
+ },
+ {
+  "slug": "toddler-no",
+  "title": "Stubborn",
+  "seconds": 5,
+  "group": "Toddler",
+  "characters": [
+   "toddler"
+  ],
+  "script": "film \"Stubborn\" 5s\nstage width=1280 ground=610 scale=105\nactor Kid = skin toddler at 590\n0 Kid: walk(to=640, gait=trudge), mood(angry)\n+0 Kid: turn(to=front)\n+0 Kid: armscrossed()\n"
+ },
+ {
+  "slug": "toddler-tantrum",
+  "title": "No, and stamping",
+  "seconds": 5,
+  "group": "Toddler",
+  "characters": [
+   "toddler"
+  ],
+  "script": "film \"No, and stamping\" 5s\nstage width=1280 ground=610 scale=105\nactor Kid = skin toddler at 360\n0 Kid: walk(to=600), mood(angry)\n+0 Kid: turn(to=front)\n+0 Kid: tantrum(times=3)\n"
+ },
+ {
+  "slug": "tot-clap",
+  "title": "Tot claps for everything",
+  "seconds": 4.5,
+  "group": "Tot",
+  "characters": [
+   "tot"
+  ],
+  "script": "film \"Tot claps for everything\" 4.5s\nstage width=1280 ground=610 scale=125\nactor Tot = skin tot at 460\n0 Tot: walk(to=620), face(happy)\n+0 Tot: turn(to=front), face(excited)\n+0 Tot: clap(times=4)\n"
+ },
+ {
+  "slug": "tot-run",
+  "title": "Tot runs for joy",
+  "seconds": 4.9,
+  "group": "Tot",
+  "characters": [
+   "tot"
+  ],
+  "script": "film \"Tot runs for joy\" 4.9s\nstage width=1280 ground=610 scale=125\nactor Tot = skin tot at 280\n0.2 Tot: run(to=780), face(excited)\n+0.1 Tot: turn(to=front)\n+0 Tot: bounce(times=2)\n"
+ },
+ {
+  "slug": "tot-wobble",
+  "title": "Tot wobbles and sits down",
+  "seconds": 5,
+  "group": "Tot",
+  "characters": [
+   "tot"
+  ],
+  "script": "film \"Tot wobbles and sits down\" 5s\nstage width=1280 ground=610 scale=125\nactor Tot = skin tot at 420\n0 Tot: walk(to=620, speed=0.8), mood(happy)\n+0 Tot: wobble()\n+0 Tot: fallsit()\n"
+ },
+ {
+  "slug": "tot-wow",
+  "title": "Tot sees something wonderful",
+  "seconds": 5,
+  "group": "Tot",
+  "characters": [
+   "tot"
+  ],
+  "script": "film \"Tot sees something wonderful\" 5s\nstage width=1280 ground=610 scale=125\nactor Tot = skin tot at 380\n0 Tot: walk(to=600)\n+0 Tot: look(at=up), face(surprised)\n+0.4 Tot: point(at=900, for=1.1), face(excited)\n+0 Tot: turn(to=front), face(happy)\n"
+ },
+ {
+  "slug": "vera-bow",
+  "title": "Vera takes her bow",
+  "seconds": 4,
+  "group": "Vera",
+  "characters": [
+   "vera"
+  ],
+  "script": "film \"Vera takes her bow\" 4s\nstage width=1280 ground=610 scale=76\nactor Vera = skin vera at 440\n0 Vera: walk(to=610, gait=stroll), mood(proud)\n+0.1 Vera: bow(deep=0.8)\n"
+ },
+ {
+  "slug": "vera-horizon",
+  "title": "Vera watches the horizon",
+  "seconds": 5,
+  "group": "Vera",
+  "characters": [
+   "vera"
+  ],
+  "script": "film \"Vera watches the horizon\" 5s\nstage width=1280 ground=610 scale=76\nactor Vera = skin vera at 760 facing left\n0 Vera: walk(to=620, gait=stroll)\n+0.2 Vera: point(at=120, for=1.6)\n+0.4 Vera: nod()\n"
+ },
+ {
+  "slug": "vera-story",
+  "title": "Vera explains",
+  "seconds": 5,
+  "group": "Vera",
+  "characters": [
+   "vera"
+  ],
+  "script": "film \"Vera explains\" 5s\nstage width=1280 ground=610 scale=76\nactor Vera = skin vera at 500\n0 Vera: walk(to=555)\n+0 Vera: turn(to=front)\n1.5 Vera: explain()\n"
+ },
+ {
+  "slug": "vera-stroll",
+  "title": "Vera takes the evening air",
+  "seconds": 4.3,
+  "group": "Vera",
+  "characters": [
+   "vera"
+  ],
+  "script": "film \"Vera takes the evening air\" 4.3s\nstage width=1280 ground=610 scale=76\nactor Vera = skin vera at 420\n0 Vera: walk(to=720, gait=stroll), mood(happy)\n+0 Vera: turn(to=threequarter)\n+0.2 Vera: nod()\n"
+ },
+ {
+  "slug": "zuri-arms-crossed",
+  "title": "Zuri is not impressed",
+  "seconds": 4.5,
+  "group": "Zuri",
+  "characters": [
+   "zuri"
+  ],
+  "script": "film \"Zuri is not impressed\" 4.5s\nstage width=1280 ground=610 scale=88\nactor Zuri = skin zuri at 640\n0 Zuri: turn(to=front)\n0.7 Zuri: armscrossed(), face(determined)\n2.6 Zuri: shakehead()\n"
+ },
+ {
+  "slug": "zuri-lookout",
+  "title": "Zuri spots something",
+  "seconds": 4.5,
+  "group": "Zuri",
+  "characters": [
+   "zuri"
+  ],
+  "script": "film \"Zuri spots something\" 4.5s\nstage width=6000 ground=610 scale=88\nactor Zuri = skin zuri at 700\n0 cam: follow(Zuri)\n0 Zuri: turn(to=front)\n0.7 Zuri: look(at=left)\n1.4 Zuri: look(at=right), face(surprised)\n2.0 Zuri: turn(to=side)\n+0 Zuri: point(at=5600, for=1.5)\n"
+ },
+ {
+  "slug": "zuri-turn",
+  "title": "Zuri turns to the camera",
+  "seconds": 4.5,
+  "group": "Zuri",
+  "characters": [
+   "zuri"
+  ],
+  "script": "film \"Zuri turns to the camera\" 4.5s\nstage width=1280 ground=610 scale=88\nactor Zuri = skin zuri at 330\n0 Zuri: walk(to=640), face(happy)\n+0 Zuri: turn(to=front)\n+0.1 Zuri: wave(), say(\"Ready to go?\", for=1.2)\n"
+ },
+ {
+  "slug": "zuri-turn-round",
+  "title": "Zuri turns right round",
+  "seconds": 4,
+  "group": "Zuri",
+  "characters": [
+   "zuri"
+  ],
+  "script": "film \"Zuri turns right round\" 4s\nstage width=1280 ground=610 scale=88\nactor Zuri = skin zuri at 330\n0 Zuri: walk(to=760)\n+0 Zuri: turn()\n+0 Zuri: walk(to=520), face(happy)\n"
+ },
+ {
+  "slug": "zuri-walk-run",
+  "title": "Zuri walks, then runs",
+  "seconds": 5,
+  "group": "Zuri",
+  "characters": [
+   "zuri"
+  ],
+  "script": "film \"Zuri walks, then runs\" 5s\nstage width=6000 ground=610 scale=88\nactor Zuri = skin zuri at 700\n0 cam: follow(Zuri)\n0 Zuri: walk(to=1450), face(happy)\n+0 Zuri: run(to=3100)\n"
+ },
+ {
+  "slug": "bear-run",
+  "title": "Bruno the bear: runs",
+  "seconds": 4,
+  "group": "Bear",
+  "characters": [
+   "bear"
+  ],
+  "script": "film \"Bruno the bear: runs\" 4s\nstage width=6000 ground=600 scale=68\npuppet Bruno = bear at 900\n\n0 cam: cut(to=900, zoom=2.24)\n0 cam: follow(Bruno)\n0 Bruno: gallop(to=3067)\n"
+ },
+ {
+  "slug": "bear-sit",
+  "title": "Bruno the bear: sits down and looks round",
+  "seconds": 4.5,
+  "group": "Bear",
+  "characters": [
+   "bear"
+  ],
+  "script": "film \"Bruno the bear: sits down and looks round\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Bruno = bear at 620\n\n0 cam: cut(to=640, zoom=2.24)\n0 Bruno: sit(for=2.2)\n+0 Bruno: look(at=up, for=1.1)\n+0 Bruno: look(at=front)\n"
+ },
+ {
+  "slug": "bear-sniff",
+  "title": "Bruno the bear: sniffs the ground",
+  "seconds": 4.5,
+  "group": "Bear",
+  "characters": [
+   "bear"
+  ],
+  "script": "film \"Bruno the bear: sniffs the ground\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Bruno = bear at 610\n\n0 cam: cut(to=640, zoom=2.24)\n0 Bruno: sniff(for=2.4)\n+0 Bruno: look(at=up)\n"
+ },
+ {
+  "slug": "bear-walk",
+  "title": "Bruno the bear: a heavy walk",
+  "seconds": 5,
+  "group": "Bear",
+  "characters": [
+   "bear"
+  ],
+  "script": "film \"Bruno the bear: a heavy walk\" 5s\nstage width=6000 ground=600 scale=68\npuppet Bruno = bear at 900\n\n0 cam: cut(to=900, zoom=2.24)\n0 cam: follow(Bruno)\n0 Bruno: walk(to=1502)\n"
+ },
+ {
+  "slug": "bird-flutter",
+  "title": "Kiwi the bird: flutters up and down",
+  "seconds": 4,
+  "group": "Bird",
+  "characters": [
+   "bird"
+  ],
+  "script": "film \"Kiwi the bird: flutters up and down\" 4s\nstage width=1280 ground=600 scale=68\npuppet Kiwi = bird at 640\n\n0 cam: cut(to=640, zoom=4)\n0 Kiwi: perch(for=0.7)\n+0 Kiwi: flutter()\n+0 Kiwi: perch()\n"
+ },
+ {
+  "slug": "bird-fly",
+  "title": "Kiwi the bird: flies across",
+  "seconds": 4,
+  "group": "Bird",
+  "characters": [
+   "bird"
+  ],
+  "script": "film \"Kiwi the bird: flies across\" 4s\nstage width=1280 ground=600 scale=68\npuppet Kiwi = bird at 410\n\n0 cam: cut(to=640, zoom=2)\n0 Kiwi: perch(for=0.6)\n+0 Kiwi: fly(to=880, for=1.7)\n+0 Kiwi: perch()\n"
+ },
+ {
+  "slug": "bird-hop",
+  "title": "Kiwi the bird: hops and pecks",
+  "seconds": 4.5,
+  "group": "Bird",
+  "characters": [
+   "bird"
+  ],
+  "script": "film \"Kiwi the bird: hops and pecks\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Kiwi = bird at 590\n\n0 cam: cut(to=640, zoom=5.06)\n0 Kiwi: hop(to=690)\n+0 Kiwi: peck()\n+0 Kiwi: perch()\n"
+ },
+ {
+  "slug": "bird-sing",
+  "title": "Kiwi the bird: sings",
+  "seconds": 4,
+  "group": "Bird",
+  "characters": [
+   "bird"
+  ],
+  "script": "film \"Kiwi the bird: sings\" 4s\nstage width=1280 ground=600 scale=68\npuppet Kiwi = bird at 640\n\n0 cam: cut(to=640, zoom=5.75)\n0 Kiwi: perch(for=0.5)\n+0 Kiwi: sing(for=2.6)\n+0 Kiwi: perch()\n"
+ },
+ {
+  "slug": "camel-lie",
+  "title": "Kamal the camel: kneels down to rest",
+  "seconds": 4.5,
+  "group": "Camel",
+  "characters": [
+   "camel"
+  ],
+  "script": "film \"Kamal the camel: kneels down to rest\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Kamal = camel at 600\n\n0 cam: cut(to=640, zoom=1.68)\n0 Kamal: lie(for=2.6)\n+0 Kamal: look(at=up)\n"
+ },
+ {
+  "slug": "camel-look",
+  "title": "Kamal the camel: looks around",
+  "seconds": 4,
+  "group": "Camel",
+  "characters": [
+   "camel"
+  ],
+  "script": "film \"Kamal the camel: looks around\" 4s\nstage width=1280 ground=600 scale=68\npuppet Kamal = camel at 600\n\n0 cam: cut(to=640, zoom=1.68)\n0 Kamal: look(at=up, for=1.5)\n+0 Kamal: shake()\n+0 Kamal: stand()\n"
+ },
+ {
+  "slug": "camel-pace",
+  "title": "Kamal the camel: paces, both legs of one side together",
+  "seconds": 4,
+  "group": "Camel",
+  "characters": [
+   "camel"
+  ],
+  "script": "film \"Kamal the camel: paces, both legs of one side together\" 4s\nstage width=6000 ground=600 scale=68\npuppet Kamal = camel at 900\n\n0 cam: cut(to=900, zoom=1.68)\n0 cam: follow(Kamal)\n0 Kamal: trot(to=3124)\n"
+ },
+ {
+  "slug": "camel-walk",
+  "title": "Kamal the camel: a rocking walk",
+  "seconds": 5,
+  "group": "Camel",
+  "characters": [
+   "camel"
+  ],
+  "script": "film \"Kamal the camel: a rocking walk\" 5s\nstage width=6000 ground=600 scale=68\npuppet Kamal = camel at 900\n\n0 cam: cut(to=900, zoom=1.68)\n0 cam: follow(Kamal)\n0 Kamal: walk(to=2092)\n"
+ },
+ {
+  "slug": "cat-meow",
+  "title": "Mimi the cat: sits and meows",
+  "seconds": 4,
+  "group": "Cat",
+  "characters": [
+   "cat"
+  ],
+  "script": "film \"Mimi the cat: sits and meows\" 4s\nstage width=1280 ground=600 scale=68\npuppet Mimi = cat at 620\n\n0 cam: cut(to=640, zoom=3.78)\n0 Mimi: sit(for=1.3)\n+0 Mimi: meow()\n+0 Mimi: sit()\n"
+ },
+ {
+  "slug": "cat-pounce",
+  "title": "Mimi the cat: wiggles and pounces",
+  "seconds": 4.5,
+  "group": "Cat",
+  "characters": [
+   "cat"
+  ],
+  "script": "film \"Mimi the cat: wiggles and pounces\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Mimi = cat at 560\n\n0 cam: cut(to=640, zoom=2.97)\n0 Mimi: crouch(for=2)\n+0 Mimi: pounce(to=720)\n+0 Mimi: sit()\n"
+ },
+ {
+  "slug": "cat-stretch",
+  "title": "Mimi the cat: stretches and sits",
+  "seconds": 5,
+  "group": "Cat",
+  "characters": [
+   "cat"
+  ],
+  "script": "film \"Mimi the cat: stretches and sits\" 5s\nstage width=1280 ground=600 scale=68\npuppet Mimi = cat at 620\n\n0 cam: cut(to=640, zoom=3.78)\n0 Mimi: stretch()\n+0 Mimi: sit()\n"
+ },
+ {
+  "slug": "cat-walk",
+  "title": "Mimi the cat: a neat walk",
+  "seconds": 5,
+  "group": "Cat",
+  "characters": [
+   "cat"
+  ],
+  "script": "film \"Mimi the cat: a neat walk\" 5s\nstage width=6000 ground=600 scale=68\npuppet Mimi = cat at 900\n\n0 cam: cut(to=900, zoom=3.78)\n0 cam: follow(Mimi)\n0 Mimi: walk(to=1620)\n"
+ },
+ {
+  "slug": "deer-bound",
+  "title": "Dara the deer: bounds away",
+  "seconds": 4,
+  "group": "Deer",
+  "characters": [
+   "deer"
+  ],
+  "script": "film \"Dara the deer: bounds away\" 4s\nstage width=6000 ground=600 scale=68\npuppet Dara = deer at 900\n\n0 cam: cut(to=900, zoom=2.1)\n0 cam: follow(Dara)\n0 Dara: bound(to=4173)\n"
+ },
+ {
+  "slug": "deer-graze",
+  "title": "Dara the deer: grazes, then looks up",
+  "seconds": 5,
+  "group": "Deer",
+  "characters": [
+   "deer"
+  ],
+  "script": "film \"Dara the deer: grazes, then looks up\" 5s\nstage width=1280 ground=600 scale=68\npuppet Dara = deer at 600\n\n0 cam: cut(to=640, zoom=1.88)\n0 Dara: graze(for=2.8)\n+0 Dara: startle()\n+0 Dara: look(at=front)\n"
+ },
+ {
+  "slug": "deer-trot",
+  "title": "Dara the deer: trots",
+  "seconds": 4,
+  "group": "Deer",
+  "characters": [
+   "deer"
+  ],
+  "script": "film \"Dara the deer: trots\" 4s\nstage width=6000 ground=600 scale=68\npuppet Dara = deer at 900\n\n0 cam: cut(to=900, zoom=2.1)\n0 cam: follow(Dara)\n0 Dara: trot(to=3022)\n"
+ },
+ {
+  "slug": "deer-walk",
+  "title": "Dara the deer: a light walk",
+  "seconds": 4.5,
+  "group": "Deer",
+  "characters": [
+   "deer"
+  ],
+  "script": "film \"Dara the deer: a light walk\" 4.5s\nstage width=6000 ground=600 scale=68\npuppet Dara = deer at 900\n\n0 cam: cut(to=900, zoom=2.1)\n0 cam: follow(Dara)\n0 Dara: walk(to=1923)\n"
+ },
+ {
+  "slug": "dog-bark",
+  "title": "Rex the dog: hears something and barks",
+  "seconds": 4.5,
+  "group": "Dog",
+  "characters": [
+   "dog"
+  ],
+  "script": "film \"Rex the dog: hears something and barks\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Rex = dog at 640\n\n0 cam: cut(to=640, zoom=2.38)\n0 Rex: look(at=up, for=1.1)\n+0 Rex: startle()\n+0 Rex: bark(times=3)\n+0 Rex: wag()\n"
+ },
+ {
+  "slug": "dog-run",
+  "title": "Rex the dog: runs flat out",
+  "seconds": 4,
+  "group": "Dog",
+  "characters": [
+   "dog"
+  ],
+  "script": "film \"Rex the dog: runs flat out\" 4s\nstage width=6000 ground=600 scale=68\npuppet Rex = dog at 900\n\n0 cam: cut(to=900, zoom=2.66)\n0 cam: follow(Rex)\n0 Rex: gallop(to=4133)\n"
+ },
+ {
+  "slug": "dog-sniff",
+  "title": "Rex the dog: sniffs, then shakes",
+  "seconds": 4.5,
+  "group": "Dog",
+  "characters": [
+   "dog"
+  ],
+  "script": "film \"Rex the dog: sniffs, then shakes\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Rex = dog at 640\n\n0 cam: cut(to=640, zoom=2.66)\n0 Rex: sniff(for=2.2)\n+0 Rex: shake()\n+0 Rex: wag()\n"
+ },
+ {
+  "slug": "dog-trot",
+  "title": "Rex the dog: trots in and sits",
+  "seconds": 4.5,
+  "group": "Dog",
+  "characters": [
+   "dog"
+  ],
+  "script": "film \"Rex the dog: trots in and sits\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Rex = dog at 420\n\n0 cam: cut(to=640, zoom=2.09)\n0 Rex: trot(to=700)\n+0 Rex: sit(wag=1)\n"
+ },
+ {
+  "slug": "dog-walk",
+  "title": "Rex the dog: an easy walk",
+  "seconds": 4.5,
+  "group": "Dog",
+  "characters": [
+   "dog"
+  ],
+  "script": "film \"Rex the dog: an easy walk\" 4.5s\nstage width=6000 ground=600 scale=68\npuppet Rex = dog at 900\n\n0 cam: cut(to=900, zoom=2.66)\n0 cam: follow(Rex)\n0 Rex: walk(to=1439)\n+0 Rex: wag()\n"
+ },
+ {
+  "slug": "eagle-flight",
+  "title": "Aru the eagle: takes off, flies and lands",
+  "seconds": 5,
+  "group": "Eagle",
+  "characters": [
+   "eagle"
+  ],
+  "script": "film \"Aru the eagle: takes off, flies and lands\" 5s\nstage width=1280 ground=600 scale=68\npuppet Aru = eagle at 330\n\n0 cam: cut(to=640, zoom=1.3)\n0 Aru: takeoff(for=0.9)\n+0 Aru: fly(to=560, height=190, speed=390)\n+0 Aru: glide(to=760, speed=340)\n+0 Aru: land(to=930, speed=270)\n+0 Aru: perch()\n"
+ },
+ {
+  "slug": "eagle-fly",
+  "title": "Aru the eagle: beats its wings in flight",
+  "seconds": 5,
+  "group": "Eagle",
+  "characters": [
+   "eagle"
+  ],
+  "script": "film \"Aru the eagle: beats its wings in flight\" 5s\nstage width=6000 ground=600 scale=68\npuppet Aru = eagle at 900\n\n0 cam: cut(to=900, zoom=1.95)\n0 cam: follow(Aru)\n0 Aru: takeoff(for=0.9)\n+0 Aru: fly(to=1900, height=170, speed=260)\n"
+ },
+ {
+  "slug": "eagle-perch",
+  "title": "Aru the eagle: opens its wings",
+  "seconds": 4,
+  "group": "Eagle",
+  "characters": [
+   "eagle"
+  ],
+  "script": "film \"Aru the eagle: opens its wings\" 4s\nstage width=1280 ground=600 scale=68\npuppet Aru = eagle at 640\n\n0 cam: cut(to=640, zoom=2.6)\n0 Aru: perch(for=1.3)\n+0 Aru: flap(for=1.3)\n+0 Aru: perch()\n"
+ },
+ {
+  "slug": "elephant-charge",
+  "title": "Tembo the elephant: charges with ears wide",
+  "seconds": 4.5,
+  "group": "Elephant",
+  "characters": [
+   "elephant"
+  ],
+  "script": "film \"Tembo the elephant: charges with ears wide\" 4.5s\nstage width=6000 ground=600 scale=68\npuppet Tembo = elephant at 900\n\n0 cam: cut(to=900, zoom=1.68)\n0 cam: follow(Tembo)\n0 Tembo: threat(for=1.8)\n+0 Tembo: charge(to=1524)\n"
+ },
+ {
+  "slug": "elephant-curl",
+  "title": "Tembo the elephant: curls the trunk",
+  "seconds": 4.5,
+  "group": "Elephant",
+  "characters": [
+   "elephant"
+  ],
+  "script": "film \"Tembo the elephant: curls the trunk\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Tembo = elephant at 580\n\n0 cam: cut(to=640, zoom=1.68)\n0 Tembo: curl()\n+0 Tembo: lift()\n"
+ },
+ {
+  "slug": "elephant-trumpet",
+  "title": "Tembo the elephant: lifts the trunk and trumpets",
+  "seconds": 4.5,
+  "group": "Elephant",
+  "characters": [
+   "elephant"
+  ],
+  "script": "film \"Tembo the elephant: lifts the trunk and trumpets\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Tembo = elephant at 580\n\n0 cam: cut(to=640, zoom=1.68)\n0 Tembo: flap(times=2)\n+0 Tembo: trumpet()\n"
+ },
+ {
+  "slug": "elephant-walk",
+  "title": "Tembo the elephant: walks",
+  "seconds": 5,
+  "group": "Elephant",
+  "characters": [
+   "elephant"
+  ],
+  "script": "film \"Tembo the elephant: walks\" 5s\nstage width=6000 ground=600 scale=68\npuppet Tembo = elephant at 900\n\n0 cam: cut(to=900, zoom=1.68)\n0 cam: follow(Tembo)\n0 Tembo: walk(to=1425)\n"
+ },
+ {
+  "slug": "frog-croak",
+  "title": "Hop the frog: croaks",
+  "seconds": 3.5,
+  "group": "Frog",
+  "characters": [
+   "frog"
+  ],
+  "script": "film \"Hop the frog: croaks\" 3.5s\nstage width=1280 ground=600 scale=68\npuppet Hop = frog at 640\n\n0 cam: cut(to=640, zoom=7)\n0 Hop: sit(for=0.7)\n+0 Hop: croak(times=3)\n+0 Hop: sit()\n"
+ },
+ {
+  "slug": "frog-hop",
+  "title": "Hop the frog: hops along",
+  "seconds": 4,
+  "group": "Frog",
+  "characters": [
+   "frog"
+  ],
+  "script": "film \"Hop the frog: hops along\" 4s\nstage width=1280 ground=600 scale=68\npuppet Hop = frog at 570\n\n0 cam: cut(to=640, zoom=5)\n0 Hop: sit(for=0.6)\n+0 Hop: hop(to=700)\n+0 Hop: sit()\n"
+ },
+ {
+  "slug": "frog-leap",
+  "title": "Hop the frog: one long leap",
+  "seconds": 3.5,
+  "group": "Frog",
+  "characters": [
+   "frog"
+  ],
+  "script": "film \"Hop the frog: one long leap\" 3.5s\nstage width=1280 ground=600 scale=68\npuppet Hop = frog at 550\n\n0 cam: cut(to=640, zoom=4)\n0 Hop: sit(for=1)\n+0 Hop: leap(to=760)\n+0 Hop: sit()\n"
+ },
+ {
+  "slug": "frog-tongue",
+  "title": "Hop the frog: shoots its tongue",
+  "seconds": 3,
+  "group": "Frog",
+  "characters": [
+   "frog"
+  ],
+  "script": "film \"Hop the frog: shoots its tongue\" 3s\nstage width=1280 ground=600 scale=68\npuppet Hop = frog at 610\n\n0 cam: cut(to=640, zoom=6)\n0 Hop: sit(for=1)\n+0 Hop: tongue()\n+0 Hop: sit()\n"
+ },
+ {
+  "slug": "lamb-bleat",
+  "title": "Woolly the lamb: bleats and wags",
+  "seconds": 4,
+  "group": "Lamb",
+  "characters": [
+   "lamb"
+  ],
+  "script": "film \"Woolly the lamb: bleats and wags\" 4s\nstage width=1280 ground=600 scale=68\npuppet Woolly = lamb at 630\n\n0 cam: cut(to=640, zoom=4.06)\n0 Woolly: look(at=up, for=0.8)\n+0 Woolly: bark(times=2)\n+0 Woolly: wag()\n"
+ },
+ {
+  "slug": "lamb-hop",
+  "title": "Woolly the lamb: hops on stiff legs",
+  "seconds": 4,
+  "group": "Lamb",
+  "characters": [
+   "lamb"
+  ],
+  "script": "film \"Woolly the lamb: hops on stiff legs\" 4s\nstage width=6000 ground=600 scale=68\npuppet Woolly = lamb at 900\n\n0 cam: cut(to=900, zoom=4.06)\n0 cam: follow(Woolly)\n0 Woolly: stot(to=1191)\n"
+ },
+ {
+  "slug": "lamb-run",
+  "title": "Woolly the lamb: runs",
+  "seconds": 4,
+  "group": "Lamb",
+  "characters": [
+   "lamb"
+  ],
+  "script": "film \"Woolly the lamb: runs\" 4s\nstage width=6000 ground=600 scale=68\npuppet Woolly = lamb at 900\n\n0 cam: cut(to=900, zoom=4.06)\n0 cam: follow(Woolly)\n0 Woolly: bound(to=2398)\n"
+ },
+ {
+  "slug": "lamb-walk",
+  "title": "Woolly the lamb: a small walk",
+  "seconds": 4.5,
+  "group": "Lamb",
+  "characters": [
+   "lamb"
+  ],
+  "script": "film \"Woolly the lamb: a small walk\" 4.5s\nstage width=6000 ground=600 scale=68\npuppet Woolly = lamb at 900\n\n0 cam: cut(to=900, zoom=4.06)\n0 cam: follow(Woolly)\n0 Woolly: walk(to=1395)\n"
+ },
+ {
+  "slug": "lion-rest",
+  "title": "Leo the lion: lies down to rest",
+  "seconds": 4.5,
+  "group": "Lion",
+  "characters": [
+   "lion"
+  ],
+  "script": "film \"Leo the lion: lies down to rest\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Leo = lion at 620\n\n0 cam: cut(to=640, zoom=2.24)\n0 Leo: lie(for=2.4)\n+0 Leo: look(at=up)\n"
+ },
+ {
+  "slug": "lion-roar",
+  "title": "Leo the lion: sits and roars",
+  "seconds": 4.5,
+  "group": "Lion",
+  "characters": [
+   "lion"
+  ],
+  "script": "film \"Leo the lion: sits and roars\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Leo = lion at 620\n\n0 cam: cut(to=640, zoom=2.24)\n0 Leo: sit(for=1.6)\n+0 Leo: roar()\n+0 Leo: sit()\n"
+ },
+ {
+  "slug": "lion-run",
+  "title": "Leo the lion: runs",
+  "seconds": 4,
+  "group": "Lion",
+  "characters": [
+   "lion"
+  ],
+  "script": "film \"Leo the lion: runs\" 4s\nstage width=6000 ground=600 scale=68\npuppet Leo = lion at 900\n\n0 cam: cut(to=900, zoom=2.24)\n0 cam: follow(Leo)\n0 Leo: gallop(to=3498)\n"
+ },
+ {
+  "slug": "lion-walk",
+  "title": "Leo the lion: walks across the plain",
+  "seconds": 5,
+  "group": "Lion",
+  "characters": [
+   "lion"
+  ],
+  "script": "film \"Leo the lion: walks across the plain\" 5s\nstage width=6000 ground=600 scale=68\npuppet Leo = lion at 900\n\n0 cam: cut(to=900, zoom=2.24)\n0 cam: follow(Leo)\n0 Leo: walk(to=1622)\n"
+ },
+ {
+  "slug": "monkey-fruit",
+  "title": "Miko the monkey: sits and picks up a fruit",
+  "seconds": 5,
+  "group": "Monkey",
+  "characters": [
+   "monkey"
+  ],
+  "script": "film \"Miko the monkey: sits and picks up a fruit\" 5s\nstage width=1280 ground=600 scale=68\npuppet Miko = monkey at 620\n\n0 cam: cut(to=640, zoom=2.66)\n0 Miko: sit(for=1.4)\n+0 Miko: pickup()\n+0 Miko: sit()\n"
+ },
+ {
+  "slug": "monkey-run",
+  "title": "Miko the monkey: runs",
+  "seconds": 4,
+  "group": "Monkey",
+  "characters": [
+   "monkey"
+  ],
+  "script": "film \"Miko the monkey: runs\" 4s\nstage width=6000 ground=600 scale=68\npuppet Miko = monkey at 900\n\n0 cam: cut(to=900, zoom=2.66)\n0 cam: follow(Miko)\n0 Miko: run(to=1980)\n"
+ },
+ {
+  "slug": "monkey-scratch",
+  "title": "Miko the monkey: sits and scratches",
+  "seconds": 4.5,
+  "group": "Monkey",
+  "characters": [
+   "monkey"
+  ],
+  "script": "film \"Miko the monkey: sits and scratches\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Miko = monkey at 620\n\n0 cam: cut(to=640, zoom=2.66)\n0 Miko: sit(for=1.2)\n+0 Miko: scratch()\n+0 Miko: hoot(times=2)\n"
+ },
+ {
+  "slug": "monkey-swing",
+  "title": "Miko the monkey: swings on a vine",
+  "seconds": 4,
+  "group": "Monkey",
+  "characters": [
+   "monkey"
+  ],
+  "script": "film \"Miko the monkey: swings on a vine\" 4s\nstage width=1280 ground=600 scale=68\npuppet Miko = monkey at 440\n\n0 cam: cut(to=640, zoom=1.6)\n0 Miko: rest(for=0.5)\n+0 Miko: swing(to=860)\n+0 Miko: stand()\n"
+ },
+ {
+  "slug": "monkey-walk",
+  "title": "Miko the monkey: walks on all fours",
+  "seconds": 4.5,
+  "group": "Monkey",
+  "characters": [
+   "monkey"
+  ],
+  "script": "film \"Miko the monkey: walks on all fours\" 4.5s\nstage width=6000 ground=600 scale=68\npuppet Miko = monkey at 900\n\n0 cam: cut(to=900, zoom=2.66)\n0 cam: follow(Miko)\n0 Miko: walk(to=1328)\n"
+ },
+ {
+  "slug": "snake-coil",
+  "title": "Sasi the snake: coils up",
+  "seconds": 4,
+  "group": "Snake",
+  "characters": [
+   "snake"
+  ],
+  "script": "film \"Sasi the snake: coils up\" 4s\nstage width=1280 ground=600 scale=68\npuppet Sasi = snake at 740\n\n0 cam: cut(to=640, zoom=2.99)\n0 Sasi: rest(for=0.7)\n+0 Sasi: coil()\n+0 Sasi: look(at=up)\n"
+ },
+ {
+  "slug": "snake-rear",
+  "title": "Sasi the snake: rears and flicks its tongue",
+  "seconds": 4,
+  "group": "Snake",
+  "characters": [
+   "snake"
+  ],
+  "script": "film \"Sasi the snake: rears and flicks its tongue\" 4s\nstage width=1280 ground=600 scale=68\npuppet Sasi = snake at 740\n\n0 cam: cut(to=640, zoom=2.99)\n0 Sasi: rear(for=1.4)\n+0 Sasi: flick()\n+0 Sasi: look(at=front)\n"
+ },
+ {
+  "slug": "snake-slither",
+  "title": "Sasi the snake: slides along",
+  "seconds": 5,
+  "group": "Snake",
+  "characters": [
+   "snake"
+  ],
+  "script": "film \"Sasi the snake: slides along\" 5s\nstage width=6000 ground=600 scale=68\npuppet Sasi = snake at 900\n\n0 cam: cut(to=900, zoom=2.2)\n0 cam: follow(Sasi)\n0 Sasi: slither(to=1680)\n"
+ },
+ {
+  "slug": "snake-strike",
+  "title": "Sasi the snake: rears and strikes",
+  "seconds": 4,
+  "group": "Snake",
+  "characters": [
+   "snake"
+  ],
+  "script": "film \"Sasi the snake: rears and strikes\" 4s\nstage width=1280 ground=600 scale=68\npuppet Sasi = snake at 720\n\n0 cam: cut(to=640, zoom=2.99)\n0 Sasi: rear(for=1.8)\n+0 Sasi: strike()\n+0 Sasi: look(at=front)\n"
+ },
+ {
+  "slug": "tiger-pounce",
+  "title": "Tara the tiger: stalks, crouches and pounces",
+  "seconds": 5,
+  "group": "Tiger",
+  "characters": [
+   "tiger"
+  ],
+  "script": "film \"Tara the tiger: stalks, crouches and pounces\" 5s\nstage width=1280 ground=600 scale=68\npuppet Tara = tiger at 430\n\n0 cam: cut(to=640, zoom=1.3)\n0 Tara: stalk(to=520, for=2)\n+0 Tara: crouch(for=1.3)\n+0 Tara: pounce(to=820)\n"
+ },
+ {
+  "slug": "tiger-roar",
+  "title": "Tara the tiger: roars",
+  "seconds": 4,
+  "group": "Tiger",
+  "characters": [
+   "tiger"
+  ],
+  "script": "film \"Tara the tiger: roars\" 4s\nstage width=1280 ground=600 scale=68\npuppet Tara = tiger at 600\n\n0 cam: cut(to=640, zoom=2.17)\n0 Tara: look(at=front, for=0.9)\n+0 Tara: roar()\n+0 Tara: stand()\n"
+ },
+ {
+  "slug": "tiger-spring",
+  "title": "Tara the tiger: springs from a crouch into a run",
+  "seconds": 4,
+  "group": "Tiger",
+  "characters": [
+   "tiger"
+  ],
+  "script": "film \"Tara the tiger: springs from a crouch into a run\" 4s\nstage width=6000 ground=600 scale=68\npuppet Tara = tiger at 900\n\n0 cam: cut(to=900, zoom=2.17)\n0 cam: follow(Tara)\n0 Tara: crouch(for=1.4)\n+0 Tara: chase(to=2743)\n"
+ },
+ {
+  "slug": "tiger-walk",
+  "title": "Tara the tiger: a slow walk",
+  "seconds": 5,
+  "group": "Tiger",
+  "characters": [
+   "tiger"
+  ],
+  "script": "film \"Tara the tiger: a slow walk\" 5s\nstage width=6000 ground=600 scale=68\npuppet Tara = tiger at 900\n\n0 cam: cut(to=900, zoom=2.17)\n0 cam: follow(Tara)\n0 Tara: walk(to=1638)\n"
+ },
+ {
+  "slug": "zebra-gallop",
+  "title": "Zee the zebra: gallops",
+  "seconds": 4,
+  "group": "Zebra",
+  "characters": [
+   "zebra"
+  ],
+  "script": "film \"Zee the zebra: gallops\" 4s\nstage width=6000 ground=600 scale=68\npuppet Zee = zebra at 900\n\n0 cam: cut(to=900, zoom=2.1)\n0 cam: follow(Zee)\n0 Zee: gallop(to=3701)\n"
+ },
+ {
+  "slug": "zebra-graze",
+  "title": "Zee the zebra: grazes and shakes",
+  "seconds": 4.5,
+  "group": "Zebra",
+  "characters": [
+   "zebra"
+  ],
+  "script": "film \"Zee the zebra: grazes and shakes\" 4.5s\nstage width=1280 ground=600 scale=68\npuppet Zee = zebra at 610\n\n0 cam: cut(to=640, zoom=2.1)\n0 Zee: graze(for=2.8)\n+0 Zee: shake()\n"
+ },
+ {
+  "slug": "zebra-trot",
+  "title": "Zee the zebra: trots",
+  "seconds": 4,
+  "group": "Zebra",
+  "characters": [
+   "zebra"
+  ],
+  "script": "film \"Zee the zebra: trots\" 4s\nstage width=6000 ground=600 scale=68\npuppet Zee = zebra at 900\n\n0 cam: cut(to=900, zoom=2.1)\n0 cam: follow(Zee)\n0 Zee: trot(to=2352)\n"
+ },
+ {
+  "slug": "zebra-walk",
+  "title": "Zee the zebra: walks",
+  "seconds": 5,
+  "group": "Zebra",
+  "characters": [
+   "zebra"
+  ],
+  "script": "film \"Zee the zebra: walks\" 5s\nstage width=6000 ground=600 scale=68\npuppet Zee = zebra at 900\n\n0 cam: cut(to=900, zoom=2.1)\n0 cam: follow(Zee)\n0 Zee: walk(to=1678)\n"
+ }
+]

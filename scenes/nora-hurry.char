@@ -1,0 +1,5 @@
+film "Nora has places to be" 4.8s
+stage width=1280 ground=610 scale=82
+actor Nora = skin nora at 300
+0 Nora: walk(to=720, gait=hurry), mood(proud)
++0 Nora: checkwatch()

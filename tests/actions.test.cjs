@@ -7,7 +7,7 @@ const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'cast
 // the re-test bodies live in another film: register them too
 for (const f of fs.readdirSync(path.join(ROOT, 'films', 'retest', 'skins'))) vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(path.join(ROOT, 'films', 'retest', 'skins', f), 'utf8') + '\n})').call(globalThis);
 const CharRig = globalThis.CharRig;
-const BODIES = ['tot', 'gramps', 'baker', 'vera', 'titan', 'skye', 'captain', 'duchess'];
+const BODIES = ['classic-tot', 'classic-gramps', 'classic-baker', 'classic-vera', 'classic-titan', 'classic-skye', 'classic-captain', 'classic-duchess'];
 const ACTS = Object.keys(globalThis.CharActions || {}).filter(n => !globalThis.CharActions[n].pair).sort();   // pairs: tests/pairs.test.cjs
 const film = (body, lines) => {
   const P = CharScript.parse(`film "t" 30s\nstage width=5000 ground=600 scale=60\nactor A = skin ${body} at 800\n${lines}\n`);
@@ -61,7 +61,7 @@ for (const act of ACTS) {
 }
 
 test('actions: the same frame for any seek order', () => {
-  const { F } = film('baker', '0.2 A: mood(angry)\n0.4 A: stomp()\n+0.1 A: clap()\n+0.1 A: pickup()');
+  const { F } = film('classic-baker', '0.2 A: mood(angry)\n0.4 A: stomp()\n+0.1 A: clap()\n+0.1 A: pickup()');
   const A = F.actors[0], times = [3.1, 0.5, 2.2, 4.4, 1.3];
   const first = times.map(t => JSON.stringify(A.sample(t)));
   for (let i = 0; i < 40; i++) A.sample((i * 1.37) % 5);
@@ -69,7 +69,7 @@ test('actions: the same frame for any seek order', () => {
 });
 
 test('moods change the walk: sad is slower and bent, angry and proud differ, on every body', () => {
-  for (const body of ['tot', 'baker', 'vera']) {
+  for (const body of ['classic-tot', 'classic-baker', 'classic-vera']) {
     const get = m => {
       const { F } = film(body, `0 A: mood(${m})\n0.8 A: walk(to=1600)`), A = F.actors[0], ch = CharRig.skinCharacter(A.skin);
       let lean = 0, n = 0;
@@ -84,7 +84,7 @@ test('moods change the walk: sad is slower and bent, angry and proud differ, on 
 });
 
 test('chained actions: the actor is drawn and sane at every moment of a hand-over', () => {
-  for (const body of ['baker', 'vera', 'tot']) {
+  for (const body of ['classic-baker', 'classic-vera', 'classic-tot']) {
     const { P, F } = film(body, '0.4 A: liedown()\n+0.1 A: getup()\n+0.1 A: jumpjoy()\n+0.1 A: sit()\n+0.1 A: cry()\n+0.1 A: standup()\n+0.1 A: thumbsup()');
     assert.deepStrictEqual(P.diagnostics.filter(d => d.severity === 'error').map(d => d.message), []);
     const A = F.actors[0], ch = CharRig.skinCharacter(A.skin), end = Math.max(...P.statements.map(s => s.end || 0));
@@ -97,7 +97,7 @@ test('chained actions: the actor is drawn and sane at every moment of a hand-ove
 });
 
 test('an action started while sitting keeps the sit and plays its upper body', () => {
-  const { F } = film('tot', '0.4 A: sit()\n+0.1 A: cry()');
+  const { F } = film('classic-tot', '0.4 A: sit()\n+0.1 A: cry()');
   const A = F.actors[0], ch = CharRig.skinCharacter(A.skin), L = ch.proportions.thigh + ch.proportions.shin;
   const sat = A.sample(2.0).pose.root[1];
   for (let t = 2.2; t < 4; t += 0.1) assert.ok(A.sample(t).pose.root[1] < sat + 0.15 * L, `stays seated at ${t.toFixed(1)}`);

@@ -1,0 +1,5 @@
+film "Rosa sings" 5s
+stage width=1280 ground=610 scale=90
+actor Rosa = skin rosa at 640
+0 Rosa: turn(to=front), mood(proud)
+0.7 Rosa: explain(for=3.4), say("La la laaa, la la laaa!", for=3.4, style=excited)

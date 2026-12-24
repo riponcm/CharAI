@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const CharRig = require('../src/rig.js');
 const CharPerform = require('../src/perform.js');
-const tess = require('../skins/tess.js');
+const tess = require('../skins/classic-tess.js');
 
 const ch = CharRig.skinCharacter(tess);
 const pr = ch.proportions;

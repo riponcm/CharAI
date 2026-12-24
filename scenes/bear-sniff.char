@@ -1,0 +1,7 @@
+film "Bruno the bear: sniffs the ground" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Bruno = bear at 610
+
+0 cam: cut(to=640, zoom=2.24)
+0 Bruno: sniff(for=2.4)
++0 Bruno: look(at=up)

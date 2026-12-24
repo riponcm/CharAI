@@ -1,0 +1,6 @@
+film "Otto checks the time" 4.5s
+stage width=1280 ground=610 scale=76
+actor Otto = skin otto at 640
+0.2 Otto: checkwatch()
+1.9 Otto: gasp(), face(surprised)
+3.2 Otto: scratchhead()

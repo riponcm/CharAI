@@ -1,0 +1,7 @@
+film "Woolly the lamb: a small walk" 4.5s
+stage width=6000 ground=600 scale=68
+puppet Woolly = lamb at 900
+
+0 cam: cut(to=900, zoom=4.06)
+0 cam: follow(Woolly)
+0 Woolly: walk(to=1395)

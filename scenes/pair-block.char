@@ -1,0 +1,6 @@
+film "Nice try, Captain" 3.6s
+stage width=1280 ground=610 scale=94
+actor Captain = skin captain at 460
+actor Tim = skin teen at 800
+0 cam: cut(to=640, zoom=1)
+0.2 Captain: punchblock(with=Tim)

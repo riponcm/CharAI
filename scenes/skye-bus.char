@@ -1,0 +1,5 @@
+film "Skye flags down the bus" 4.3s
+stage width=1280 ground=610 scale=84
+actor Skye = skin skye at 260
+0.2 Skye: run(to=800, speed=1.2), face(scared)
++0 Skye: wave(hand=both), face(excited)

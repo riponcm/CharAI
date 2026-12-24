@@ -1,0 +1,6 @@
+film "Her Grace arrives" 4.4s
+stage width=1280 ground=610 scale=68
+actor Duchess = skin duchess at 420
+0 Duchess: walk(to=640, gait=stroll), mood(proud)
++0 Duchess: turn(to=threequarter)
++0 Duchess: nod()

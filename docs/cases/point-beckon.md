@@ -1,5 +1,7 @@
 # Case: point, then beckon
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/point-beckon.webp)
 
 [Watch the clip](../../media/cases/point-beckon.mp4) · [Film](../../films/case-point-beckon/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -31,8 +33,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "Point, then come here" 5s
 stage width=1280 ground=600 scale=60
-actor Gramps = skin gramps at 420
-actor Skye = skin skye at 860 facing left
+actor Gramps = skin classic-gramps at 420
+actor Skye = skin classic-skye at 860 facing left
 0 cam: frame(on=Gramps, top=head, bottom=waist, x=0.35, over=0)
 0 Gramps: look(at=Skye)
 0.1 Gramps: pointbeckon(times=2)
@@ -45,7 +47,7 @@ actor Skye = skin skye at 860 facing left
 Each change below was run through `node tools/check.cjs films/case-point-beckon` and printed `OK`. Copy the folder first if you want to keep the original.
 
 1. More beckons: change `pointbeckon(times=2)` to `pointbeckon(times=3)` on both lines.
-2. Another skin: change `actor Skye = skin skye at 860 facing left` to `skin tess` (a shared skin in `skins/`).
+2. Another skin: change `actor Skye = skin classic-skye at 860 facing left` to `skin classic-tess` (a shared skin in `skins/`).
 
 ## Not right yet
 

@@ -1,26 +1,28 @@
-(function (g) {
-  (g.CharSkins = g.CharSkins || {}).titan = { name: 'titan', extends: 'mannequin',
-    build:   { heads: 7.5, muscle: 1, shoulders: 1.1, chest: 1.05, waist: 0.7, neck: 0.14 },
-    motion:  { weight: 0.45, energy: 1 },
-    palette: { skin: '#c98a5e', suit: '#c98a5e', hair: '#1f1612', shoe: '#f2f2f2', vest: '#d62a2a', shorts: '#1c1c22', sock: '#ffffff', band: '#f5f5f5', num: '#ffffff', suitShade: '#a8694a' },
-    parts:   {
-      head: [
-        { d: 'M-0.38 0.55C-0.4 0.85 -0.25 1 0.05 1C0.35 1 0.5 0.85 0.5 0.6L0.5 0.3C0.5 0.12 0.42 0 0.3 0L-0.15 0C-0.3 0 -0.36 0.2 -0.38 0.55Z', fill: 'skin' },
-        { d: 'M0.5 0.5C0.55 0.45 0.55 0.4 0.5 0.36Z', fill: 'skin' },
-        { d: 'M-0.1 0.5C-0.12 0.58 -0.15 0.6 -0.2 0.6C-0.25 0.5 -0.2 0.4 -0.1 0.42Z', fill: 'skinShade' },
-        { swap: 'brow' }, { swap: 'eye' }, { swap: 'mouth' } ],
-      hair: [
-        { d: 'M-0.42 0.5L-0.4 0.92L-0.3 1.04L0.3 1.04L0.46 0.9L0.5 0.78C0.4 0.82 0.25 0.8 0.1 0.76C-0.1 0.7 -0.25 0.6 -0.3 0.45Z', fill: 'hair' },
-        { d: 'M-0.43 0.6L0.5 0.78L0.5 0.66L-0.42 0.5Z', fill: 'band' },
-        { d: 'M-0.43 0.55L-0.2 0.5L-0.28 0.4Z', fill: 'band' }
-      ],
-      torso: [
-        { cover: [0, 0.12], loose: 0.04, fill: 'shorts' },
-        { cover: [0.1, 0.98], loose: 0.03, fill: 'vest' },
-        { d: 'M-0.12 1.15L0.14 1.15L0.14 1.1L0.0 0.75L-0.06 0.75L0.06 1.1L-0.12 1.1Z', fill: 'num' }
-      ],
-      leg: [ { cover: [0, 0.38], loose: 0.03, fill: 'shorts' },
-             { cover: [0.8, 1.02], loose: 0.02, flat: 'start', fill: 'sock' } ]
+// skins/titan.js - Titan, a huge broad giant: fair flat-top, square jaw, red number 7 vest, black shorts, long white socks.
+(function (root, factory) {
+  const skin = factory();
+  if (typeof module === 'object' && module.exports) module.exports = skin;
+  else { root.CharSkins = root.CharSkins || {}; root.CharSkins[skin.name] = skin; }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  return {
+    name: 'titan', look: 'v2',
+    body: { height: 2.12, weight: 0.55, belly: 0, muscle: 1, shoulders: 1.15, arms: 1.1, hands: 1.14, feet: 1.14, head: 0.9, neck: 0.87 },
+    motion: { weight: 0.95, energy: 0.6, age: 'adult' },
+    skin: '#e6a77c',
+    face: {
+      eyes: { color: 'blue', w: 0.17, h: 0.205 },
+      nose: 17, jaw: 0.70, chin: 1.08, cheek: 0.97, smile: 0.3,
+      brow: { t: 13, c: '#8a5a20' },
+      beard: 'stubble', beardColor: '#a8763a',
     },
-    chains:  { } };
-})(typeof self !== 'undefined' ? self : this);
+    hair: { style: 'buzz', color: '#b9822f' },
+    hat: { type: 'headband', color: '#fbfaf6' },
+    wear: {
+      top: { color: '#d62f2a', sleeves: 0, length: 0.15, collar: 'round', trim: '#fbfaf6', number: '7' },
+      legs: { color: '#1d1c24', length: 0.8, wide: 0.7 },
+      socks: { color: '#fbfaf6', length: 0.9 },
+    },
+    shoes: { style: 'sneaker', color: '#d62f2a', sole: '#fbfaf6' },
+  };
+});

@@ -1,0 +1,8 @@
+film "Dara the deer: grazes, then looks up" 5s
+stage width=1280 ground=600 scale=68
+puppet Dara = deer at 600
+
+0 cam: cut(to=640, zoom=1.88)
+0 Dara: graze(for=2.8)
++0 Dara: startle()
++0 Dara: look(at=front)

@@ -1,0 +1,8 @@
+film "Mimi the cat: wiggles and pounces" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Mimi = cat at 560
+
+0 cam: cut(to=640, zoom=2.97)
+0 Mimi: crouch(for=2)
++0 Mimi: pounce(to=720)
++0 Mimi: sit()

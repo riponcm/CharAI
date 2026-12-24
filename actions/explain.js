@@ -6,7 +6,7 @@
   const R = b => Math.max(0.45, Math.min(1, (((b && b.heads) || 7) - 2) / 5));
   const C = (dx, dy) => (a, b) => ['chest', dx * R(b), dy * R(b)];
   (g.CharActions = g.CharActions || {}).explain = {
-  channel: 'arms', doc: 'explain an idea with both hands (offer, size, set down, turn over; for = seconds)', args: { times: 1, for: 0 }, loop: [0.4, 2.3], hold: 0.2, release: 0.55,
+  channel: 'arms', depth: { out: 0.6 }, doc: 'explain an idea with both hands (offer, size, set down, turn over; for = seconds)', args: { times: 1, for: 0 }, loop: [0.4, 2.3], hold: 0.2, release: 0.55,
   keys: [
     { t: 0.4, handNear: C(0.72, -0.12), handFar: C(0.6, -0.1), hands: 'cup', head: 3, lean: 1 },
     { t: 0.9, handNear: C(0.68, 0.28), handFar: C(0.64, -0.32), hands: { near: 'flat', far: 'cup' }, wristNear: 6, head: -4, lean: -1 },

@@ -1,5 +1,7 @@
 # Case: hurrying, late
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/hurry.webp)
 
 [Watch the clip](../../media/cases/hurry.mp4) · [Film](../../films/case-hurry/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -31,8 +33,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "Hurrying, late" 5s
 stage width=3900 ground=600 scale=60
-actor Skye = skin skye at 500
-actor Baker = skin baker at 1020
+actor Skye = skin classic-skye at 500
+actor Baker = skin classic-baker at 1020
 0 Skye: walk(to=3500, gait=hurry), face(determined)
 0 Baker: walk(to=3500, gait=hurry), face(scared)
 0 cam: frame(on=Skye+Baker, top=head, bottom=feet, over=0)
@@ -42,7 +44,7 @@ actor Baker = skin baker at 1020
 
 Each change below was run through `node tools/check.cjs films/case-hurry` and printed `OK`. Copy the folder first if you want to keep the original.
 
-1. Another skin: change `actor Baker = skin baker at 1020` to `skin mannequin` (a shared skin in `skins/`).
+1. Another skin: change `actor Baker = skin classic-baker at 1020` to `skin classic-mannequin` (a shared skin in `skins/`).
 2. Another gait number: write `walk(to=3500, gait=hurry, cadence=1.5)` on both walk lines.
 3. Another face: change Baker's `face(scared)` to `face(happy)`.
 

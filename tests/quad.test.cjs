@@ -69,7 +69,7 @@ test('a planted paw does not slide (walk, trot, gallop, cat)', () => {
 });
 
 test('a move that follows another keeps its speed (walk -> trot does not stop)', () => {
-  const P = CharScript.parse('film "x" 6s\npuppet Rex = dog at 100\n0 Rex: walk(to=400)\n+0 Rex: trot(to=1000)\n');
+  const P = CharScript.parse('film "x" 6s\npuppet Rex = classic-dog at 100\n0 Rex: walk(to=400)\n+0 Rex: trot(to=1000)\n');
   const f = CharStage.compile(P, lib), U = f.puppets[0];
   const m = P.statements.length && f.puppets[0];
   const times = []; for (let t = 0.3; t < 3; t += 0.05) times.push(t);
@@ -117,7 +117,7 @@ test('body numbers sweep: legs reach the ground, bones keep their length, nothin
 });
 
 test('script: state arguments, positional argument, unknown argument, look at a name', () => {
-  const head = 'film "x" 6s\nactor Kai = skin tess at 900\npuppet Rex = dog at 300\n';
+  const head = 'film "x" 6s\nactor Kai = skin classic-tess at 900\npuppet Rex = classic-dog at 300\n';
   const ok = CharScript.parse(head + '0 Rex: look(at=Kai)\n1 Rex: bark(times=3)\n3 Rex: sit(wag=1)\n4 Rex: look(Kai)\n');
   const v = CharScript.validate(ok, lib);
   assert.deepStrictEqual(ok.diagnostics.concat(v).filter(d => d.severity === 'error'), []);
@@ -228,7 +228,7 @@ test('hoof and paw legs over a sweep of body numbers: every state draws, bones k
   }
 });
 
-const chaseFilm = close => `film "x" 6s\nstage width=5000 ground=560 scale=68\npuppet Doe = deer at 900\npuppet Tig = tiger at 300\n` +
+const chaseFilm = close => `film "x" 6s\nstage width=5000 ground=560 scale=68\npuppet Doe = classic-deer at 900\npuppet Tig = classic-tiger at 300\n` +
   `0 Doe: graze()\n1 Doe: flee(from=Tig, speed=800, for=3)\n1.2 Tig: chase(Doe, for=3, close=${close})\n`;
 test('chase and flee: deterministic, flee runs away, chase never passes, close sets the gap', () => {
   const run = close => { const P = CharScript.parse(chaseFilm(close)); assert.deepStrictEqual(CharScript.validate(P, lib).filter(d => d.severity === 'error'), []); return CharStage.compile(P, lib); };
@@ -242,14 +242,14 @@ test('chase and flee: deterministic, flee runs away, chase never passes, close s
   const gap = f => pos(f, 'Doe', 4.2) - pos(f, 'Tig', 4.2);
   assert.ok(gap(fast) < gap(a) && gap(a) < gap(slow), `gaps ${gap(fast)} ${gap(a)} ${gap(slow)}`);
   // flee from the other side runs the other way
-  const P = CharScript.parse('film "x" 4s\nstage width=3000 ground=560 scale=68\npuppet Doe = deer at 1500\npuppet Tig = tiger at 2000\n0 Doe: flee(Tig, for=2)\n');
+  const P = CharScript.parse('film "x" 4s\nstage width=3000 ground=560 scale=68\npuppet Doe = classic-deer at 1500\npuppet Tig = classic-tiger at 2000\n0 Doe: flee(Tig, for=2)\n');
   CharScript.validate(P, lib);
   const f = CharStage.compile(P, lib);
   assert.ok(pos(f, 'Doe', 3) < 1000);
 });
 
 test('look and the voice keep the posture: a sitting dog barks sitting and stays seated', () => {
-  const head = 'film "x" 8s\nactor Kai = skin tess at 900\npuppet Rex = dog at 300\n';
+  const head = 'film "x" 8s\nactor Kai = skin classic-tess at 900\npuppet Rex = classic-dog at 300\n';
   const f = CharStage.compile(CharScript.parse(head + '0 Rex: sit()\n2 Rex: look(at=Kai)\n+0.5 Rex: bark(times=2)\n'), lib);
   const s = CharStage.compile(CharScript.parse(head + '0 Rex: sit()\n'), lib);
   assert.ok(f.frame(3.0) !== s.frame(3.0), 'look changes the head');

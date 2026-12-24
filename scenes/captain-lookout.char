@@ -1,0 +1,6 @@
+film "The Captain looks out to sea" 5s
+stage width=1280 ground=610 scale=75
+actor Captain = skin captain at 420
+0 Captain: walk(to=600)
++0 Captain: point(at=1200, for=1.6), look(at=up)
++0.1 Captain: nod()

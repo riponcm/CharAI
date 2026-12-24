@@ -1,0 +1,5 @@
+film "First place" 3.7s
+stage width=1280 ground=610 scale=72
+actor Ace = skin athlete at 400
+0 Ace: run(to=640, speed=1.2)
++0.1 Ace: jumpjoy()

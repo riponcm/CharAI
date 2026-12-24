@@ -1,0 +1,6 @@
+film "Vera explains" 5s
+stage width=1280 ground=610 scale=76
+actor Vera = skin vera at 500
+0 Vera: walk(to=555)
++0 Vera: turn(to=front)
+1.5 Vera: explain()

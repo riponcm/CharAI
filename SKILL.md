@@ -1,60 +1,76 @@
 ---
 name: charai
-description: Animate 2D cartoon people (side view) from a text script. Use when the user wants to animate a character, make a short film or cartoon of people walking, talking, hugging or waving, lip sync a line, write or fix a .char file, design a character (a fat chef, a child, an elder), add a new action such as a cartwheel, render to MP4, transparent WebM, ProRes, PNG frames or animated SVG, or put characters over Remotion, HyperFrames or a web page. Deterministic engine, Node only. Draws characters only; no scenery, no 3D, no front or three-quarter view.
+description: Animate 2D cartoon people and animals from a text script. Use when the user wants to animate a character or animal (dog, cat, bird, tiger, elephant, snake), make a short film or cartoon of people walking, running, talking, turning to the camera, hugging, waving or carrying a box, two characters acting together, lip sync a line, write or fix a .char file, design a character (a fat chef, a child, an elder, an animal), add an action such as a cartwheel, render to MP4, transparent WebM, ProRes, PNG frames or animated SVG, or put characters over Remotion, HyperFrames or a web page. Deterministic engine, Node only. Draws characters only; no scenery, no 3D, no back view.
 ---
 
 # CharAI
 
-CharAI is a 2D character animation engine. You write a `.char` script (who, what, when) and a skin file (what a person looks like); the engine supplies skeleton, motion, hair and cloth physics, lip sync and contact. It draws people only: no scenery, no 3D, side view only. Run every command from the engine folder (the one holding this file).
+CharAI is a 2D character animation engine. You write a `.char` script (who, what, when) and, only for a new person or animal, one small data file; the engine supplies skeleton, motion, hair and cloth, lip sync and contact. Characters only: no scenery, no 3D. Run every command from the engine folder (the one holding this file).
 
-## Setup (three commands)
+## Setup
 
 ```
-node --version                                          # v18 or higher
-node tools/check.cjs examples/hello.char                # last line: OK: 0 errors, N warning(s). Wrote examples\hello.html
+node --version                                             # v18 or higher
+node tools/check.cjs examples/hello.char                   # last line: OK: 0 errors, ...
 node tools/sheet.cjs examples/hello.char hello.png --n=8   # last line: ... 8 frames of 8s (no page errors)
 ```
 
-It worked if the second prints `OK:` and the third writes the PNG. Sheet, render, export and cast need `puppeteer-core` plus Chrome or Edge (MP4 also needs ffmpeg); only if the third fails on puppeteer, run `npm install` once. The check tools need nothing.
+It works if the second prints `OK:` and the third writes the PNG. Sheet, look, cast, render and export need `puppeteer-core` plus Chrome or Edge (MP4 also needs ffmpeg); if the third fails on puppeteer, run `npm install` once. The check tools need nothing.
 
 ## Pick your job
 
 | The user says | Do this |
 | --- | --- |
-| "make a 10-second film of a girl waving" | Write a film |
-| "a fat chef with a moustache", "an old man with a cane" | Draw a character |
-| "make him do a cartwheel", "she should facepalm" | Add an action (`ls actions/` first) |
-| "they hug", "hand over a loaf" | Write a film (pair and prop calls) |
-| "make it move like a tired walk", "a whisper", "a dog trotting" | Start from a motion case: `docs/cases/README.md` (watch, copy the script, adapt, check) |
-| "use the baker", "make the dog a dalmatian", "that girl but in red" | Use or customise an existing character: `docs/CHARACTERS.md` (copy a use line, or a recipe) |
-| "put the character on my page", "MP4", "transparent video" | Embed or export |
+| "a film of a girl waving", "two friends hug", "a dog trots in" | Start from a scene, then Write a film |
+| "a longer story", "keep the same character" | One character, a long film |
+| "a fat chef", "a grandmother with a cane" | Draw a character (or use one from the cast) |
+| "a fox", "a grey cat" | A new animal |
+| "make him do a cartwheel" | Add an action (`ls actions/` first) |
+| "put it on my page", "MP4", "transparent video" | Embed or export |
+
+## Cast
+
+Use any by name, no copying. People (`actor Mia = skin mia at 500`): mia child in a yellow raincoat, tess schoolgirl with pigtails, ren small girl in dungarees, finn red-haired boy, kai boy with a red scarf, toddler three-year-old, tot baby toddler, pia sporty girl, teen lanky boy, skye girl with headphones, zuri woman in dungarees, nora practical woman, vera tall elegant woman, tallwoman dreamy giantess, duchess haughty lady, rosa big woman in a gown, athlete sprinter, titan huge strongman, bigman shy big man, baker chef, bram bearded sailor, captain old sea captain, otto tall stooped man, gramps cheerful grandpa, gran small old lady, oldman old man with a cane, mannequin plain base.
+
+Animals (`puppet Rex = dog at 300`): dog terrier, cat black cat, tiger striped, lion maned, bear brown, deer stag, zebra striped, camel blanketed, lamb woolly, elephant grey-blue, monkey chestnut, eagle flying, bird songbird, frog green, snake honey-coloured.
+
+The older drawings are `classic-<name>` (`skin classic-kai`, `puppet Rex = classic-dog at 300`). Props: `ball box chair door lantern loaf thorn`. Pictures: `docs/CHARACTERS.md`.
+
+## Start from a scene
+
+`scenes/` holds 206 ready scripts, 5 seconds or less each (list: `docs/SCENES.md`). For most film jobs, copy the nearest one and change it. Names start with the character (`mia-skip`, `tiger-roar`), or `pair-`, `carry-`, `stumble-`, `listen-`, `wild-` for several characters or props. Each also has a clip in `media/scenes/` if the folder has it.
+
+```
+ls scenes | grep -i hug                      # find one (pair-hug.char)
+node tools/check.cjs scenes/pair-hug.char    # it runs as it is
+```
+
+Copy it to `films/<name>/film.char`, change cast, places and times, then check and look. If it uses an action from `scenes/actions/` (the check says it has no such action), copy that file into `films/<name>/actions/`.
 
 ## Write a film
 
-1. Pick the cast from the character library (`docs/CHARACTERS.md`; free to reuse and customise). People, in `skins/`, use any by name (`actor Baker = skin baker at 500`): mannequin, tess, kai, ren, tot, toddler, teen, nora, skye, vera, tallwoman, athlete, titan, baker, bigman, captain, duchess, gramps, gran, oldman. Animals, in `extras/puppets/`: dog, cat, tiger, lion, deer, zebra, camel, elephant, bear, lamb, bird, snake, frog, monkey, eagle (`puppet Rex = dog at 300`). Props: `ball box chair door lantern loaf thorn`.
-2. Make `films/<name>/film.char`. Shared skins need no copying; only a skin you draw yourself goes in `films/<name>/skins/`.
-3. Write the header, then timed lines (below). Start from `examples/skill-demo.char`.
-4. Check: `node tools/check.cjs films/<name> --timeline`. Success: last line `OK: 0 errors`. Fix every ERROR; read every WARNING. `--timeline` prints real end times for `+n`.
-5. Look: `node tools/sheet.cjs films/<name> sheet.png --n=12`, then open `sheet.png`. Success: every actor visible, nobody inside another, the end card shows.
-6. Render: `node tools/render.cjs films/<name> out.mp4 --fps=24`. Success: `wrote out.mp4: N frames` .
+1. Make `films/<name>/film.char`: header, then timed lines. Start from a scene or `examples/skill-demo.char`. Only a character you draw yourself goes in `films/<name>/skins/` or `puppets/`.
+2. Check: `node tools/check.cjs films/<name> --timeline`. Success: `OK: 0 errors`. Fix every ERROR, read every WARNING. `--timeline` prints real end times.
+3. Look: `node tools/sheet.cjs films/<name> sheet.png --n=12`, open it. Every actor visible, nobody inside another.
+4. Render: `node tools/render.cjs films/<name> out.mp4 --fps=24 --bg=warm` (`--bg` paints a plain backdrop; without it the background of the MP4 is dark; `--scale=1.5` gives 1920x1080).
 
 `examples/skill-demo.char`:
 
 ```
 film "Fresh loaf" 14s        # title, length
-stage width=1400 ground=600 scale=60    # bare stage: no scenery
+stage width=1400 ground=610 scale=80    # bare stage: no scenery
 actor Baker = skin baker at 700 facing left
 actor Tot = skin tot at 150
 prop loaf at 850     # a prop lying at x=850
 
-0.0  cam: cut(to=500, zoom=1.4) # absolute time
+0.0  cam: cut(to=520, zoom=1.3) # absolute time
 0.0  Baker: mood(happy), idle() # two channels, one line
 0.0  Tot: face(happy)
 0.5  Tot: run(to=420)
 0.5  Baker: say("Hello, little one!", for=1.8)  # lip sync from the text
 0.5  caption: "Hello, little one!", by=Baker, for=1.8   # a speech bubble
 +0   Baker: give(with=Tot, prop=loaf, speed=2.5)  # pair action: one line drives both
-+0   Tot: face(proud)
++0   Tot: turn(to=front), face(proud) # faces the camera
 2.0  cam: frame(on=Tot+Baker, over=1.2)  # close-up on both
 +0.5 Tot: wave() # 0.5 s after Tot's last line ends
 9.5  cam: home(over=1.0) # leave the close-up
@@ -69,93 +85,150 @@ One statement per line; `#` starts a comment; names are case-sensitive.
 | Header line | Meaning |
 | --- | --- |
 | `film "Title" 12s` | first line: title, length |
-| `stage width=2400 ground=600 scale=68` | bare stage (defaults shown); `scale` = px per head height |
+| `stage width=2400 ground=600 scale=68` | bare stage (defaults shown); `scale` = px per head unit; `listen=off` stops idle listening |
 | `set hillside [dusk]` | scenery; variants `day dawn dusk night` |
-| `actor N = skin S at X [facing left] [scale=1]` | a person. `X` = pixels, an anchor, or a name |
-| `puppet N = bird at X` | animal: `bird bear lamb` |
-| `prop K [as N] [at X]` | object; without `at` it appears when first held |
+| `actor N = skin S at X [facing left] [scale=1] [listen=off]` | a person. `X` = pixels, an anchor, or a name |
+| `puppet N = dog at X [facing left] [scale=1]` | an animal |
+| `prop K [as N] [at X] [scale=1]` | object; without `at` it appears when first held |
 
-Timed line: `<time> <target>: call(args), call(args)`. Time is absolute seconds (`4.5`) or `+n` = n seconds after the same target's previous line finishes. A target's lines must go forward in time. Targets: an actor or puppet name, `cam`, `caption`, `card`, `wind`, `clock`. Arguments: positional (`wave(both)`) or `key=value`; text in `"quotes"`.
+Timed line: `<time> <target>: call(args), call(args)`. Time is seconds (`4.5`) or `+n` = n seconds after the same target's previous line finishes. A target's lines go forward in time. Targets: an actor or puppet, `cam`, `caption`, `card`, `wind`, `clock`. Arguments: positional (`wave(both)`) or `key=value`; text in `"quotes"`.
 
-Channels: calls on one line start together and must use different channels. Actor channels: `body` (one at a time; start the next body line with `+0`), `arms`, `face`, `mood`, `look`, `say`; all but `body` run beside a walk. Camera channels: pos (`pan follow cut`), `zoom`, `shake`, `fade`, frame (`frame home`).
+Calls on one line start together and use different channels. Actor channels: `body` (one at a time; start the next body line with `+0`), `arms`, `face`, `mood`, `look`, `say`; all but `body` run beside a walk. Camera channels: pos (`pan follow cut`), `zoom`, `shake`, `fade`, frame (`frame home`).
 
 | Group | Calls (required arguments first) |
 | --- | --- |
-| moving | `walk(to, speed=1, gait=stroll\|hurry\|trudge\|carry, stride=1, cadence=1, swing=1, bounce=1, lean=0)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` `bounce(times=3)` |
+| moving | `walk(to, speed=1, gait=stroll\|hurry\|trudge\|carry)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` (other way) `turn(to=front\|threequarter\|side)` `bounce(times=3)` |
 | poses | `idle()` `stand()` `kneel()` `crouch()` `sit(on=0)` `recoil()` |
-| gestures | `wave(hand=near\|far\|both)` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `bow()` `shrug()` `clap(times=4)` `dance()` `count(n=3)` `explain(for)` `dismiss()` `beckon()` `pointbeckon()` `shakehead()` |
+| gestures | `wave(hand=near\|far\|both)` `hi()` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `jumpjoy()` `bow()` `shrug()` `clap(times=4)` `dance()` `skip()` `thumbsup()` `salute()` `think()` `yawn()` `cry()` `gasp()` `laugh()` `facepalm()` `armscrossed()` `handsonhips()` `count(n=3)` `explain(for)` `beckon()` `dismiss()` `shakehead()` `tantrum()` `stumble()` `tripfall()` (all files in `actions/`) |
 | feelings | `mood(name, strength=1)` neutral happy sad angry scared tired proud shy; `face(mood, strength=1)` adds excited surprised determined |
-| face, speech | `look(at=front)` a name or up down front back; `nod()`; `say("text", for=0, beats=0, style=calm\|excited\|whisper\|firm)`: the body talks too |
-| pairs | `hug(with)` `handshake(with)` `highfive(with)` `pat(with)` `shove(with)` `give(with, prop)` `throwto(with, prop)`; `speed=` or `for=` sets length |
-| props | `pickup(prop)` `putdown()` `pluck(ahead, up)` `examine()` `hold(prop, how=front\|up\|side\|pinch, weight=0, quick=0)` `drop()` `sit(on=chair)` `knock(on=door)` |
-| camera | `cam: pan(to, over=1.5)` `follow(target)` `cut(to, zoom=0)` `zoom(to, over=1)` `shake(amount=8)` `fade(dir=out\|in)` `frame(on, top=head, bottom=thigh, x=0.35)` `home()` |
-| text | `caption: "text", for=3, by=Name, at=top` `caption: clear` `card: "text", for=0, sub="..."` |
-| world | `wind: gust(amount=1, over=1.5)` `wind: blow(amount=0.3)` |
+| face, speech | `look(at=front)` a name or up down front back; `nod()`; `say("text", for=0, beats=0, style=calm\|excited\|whisper\|firm)` |
+| pairs | `hug(with)` `handshake(with)` `highfive(with)` `pat(with)` `shove(with)` `punchblock(with)` `punchfall(with)` `give(with, prop)` `throwto(with, prop)`; `speed=` or `for=` sets length |
+| props | `pickup(prop)` `putdown()` `hold(prop, how=front\|up\|side\|pinch, weight=0, quick=0)` `drop()` `sit(on=chair)` `knock(on=door)` |
+| camera | `cam: pan(to, over=1.5)` `follow(target)` `cut(to, zoom=0)` `zoom(to, over=1)` `shake()` `fade(dir=out\|in)` `frame(on, top=head, bottom=thigh, x=0.35)` `home()` |
+| text, world | `caption: "text", for=3, by=Name` `caption: clear` `card: "text", sub="..."` `wind: gust(amount=1, over=1.5)` |
 
-Levels for `frame`: head chin chest waist hip thigh knee feet. Full tables: `docs/AUTHORING.md`.
+`speed` multiplies the normal pace for people (`speed=1.2`), but is pixels per second for animals (`speed=200`). `zoom` above about 1.5 can cut off feet: look at the picture. For a close-up of a face, `top=head` can clip the hair; zoom out a little if it does. `card` darkens the whole picture; use `caption` for a light "The End".
 
-Real-looking motion (`docs/cases/`): pick a walk character with `gait=` (`docs/ACTIONS.md` "Gait"),
-a speaking manner with `say(style=)` (`docs/SPEECH.md` "Co-speech"); generated hands have fingers
-(`docs/RIG.md` "Hands"). Frame close (`frame(on=X, top=head, bottom=waist)`) when hands or faces matter.
+`frame` levels: head chin chest waist hip thigh knee feet. Full tables: `docs/AUTHORING.md`.
+
+People turn: clapping, folded arms, hands on hips, singing and waving read best after `turn(to=front)`; bowing, pointing and looking around read best from the side. A walk goes back to the side by itself. `walk(to=1300)` then `+0 ... run(to=3000)` speeds up with no stop. Someone idle near a speaker looks over, nods and blinks by itself. A box (`hold(prop=box, how=front, weight=1, quick=1)`, then `walk(to=..., gait=carry)`) is held at the belly.
+
+On screen a person is about `height` x `scale` x 3 px tall: 1.7 m at `scale=80` is about 410 px. Use `scale=80` for adults, about 110 for a child alone.
+
+## One character, a long film
+
+Keep one character file (or one library name) and write the film as many short scenes. Same file, same `scale`, `ground` and `--bg` give the same look everywhere. Two ways, both tried:
+
+**A. Separate clips, joined with ffmpeg** (simplest). One `.char` per scene with the same `stage` line, rendered with the same `--fps` and `--bg`:
+
+```
+node tools/render.cjs films/story/1.char films/story/1.mp4 --fps=24 --bg=warm    # and 2, 3
+printf "file '1.mp4'\nfile '2.mp4'\nfile '3.mp4'\n" > films/story/list.txt
+ffmpeg -y -f concat -safe 0 -i films/story/list.txt -c copy films/story/story.mp4
+```
+
+(PowerShell: `Set-Content films/story/list.txt "file '1.mp4'","file '2.mp4'","file '3.mp4'"`.) Each scene starts fresh: put the actor where the last one ended, with the same `facing`. A finished example, one minute in 12 scenes: `films/mia-and-rex/`. For a story with an adult and a child, `scale=68` leaves room to zoom in.
+
+**B. One `.char`, camera cuts.** One actor line per scene with the same skin, placed far apart on a wide stage, and a `cam: cut` at each scene start:
+
+```
+film "Mia and the key" 12s
+stage width=4000 ground=610 scale=107
+actor MiaA = skin mia at 640
+actor MiaB = skin mia at 1700
+actor MiaC = skin mia at 3200
+
+0.0  cam: cut(to=640, zoom=1)
+0.0  MiaA: turn(to=front), mood(happy)
+0.8  MiaA: wave()
+1.0  MiaA: say("Today I find the key!", for=1.6)
+4.0  cam: cut(to=2140, zoom=1)
+4.0  MiaB: walk(to=2200), mood(happy)
++0   MiaB: lookaround()
+8.0  cam: cut(to=3200, zoom=1)
+8.0  MiaC: turn(to=front), mood(happy)
+8.8  MiaC: jumpjoy()
+9.0  MiaC: say("Here it is!", for=1.2, style=excited)
+```
+
+`check` warns `has nothing to do` for the copies that are off camera; that is expected here.
 
 ## Draw a character
 
-A character is a skin file: numbers plus a few SVG paths on top of the `mannequin` body.
+A person is one data file: sizes, colours and names of clothes. The engine draws the body, hands and feet. Full tables: `docs/PEOPLE.md`.
 
-1. Copy the template to `films/<film>/skins/mia.js`. File name, `name` and key are the same word.
-2. Set `build` and `motion` from the table. Do not draw anything yet.
-3. Check: `node tools/skincheck.cjs films/<film>/skins/mia.js`. Success: `OK: 0 errors, 0 warnings`.
-4. Look: `node tools/cast.cjs films/<film>/skins/mia.js mia.png`, open `mia.png`: six poses (standing, walk, run, jump, wave, sit) of one whole person.
-5. Add one thing at a time in this order, repeating steps 3 and 4 after each: palette (`suit` = main garment colour, else grey shows at neck, shoulders, hips), head only if the generated one is wrong, hair (`hide: ['hair']`, your own path or a chain), clothes, accessories.
-6. If you draw your own head, also give `swaps.mouth` (minimum `open`, `closed`). A beard is its own path in `parts.head` below y 0.32. Test: `node tools/say.cjs shapes.png --skin=mia --shapes`.
-
-| Person | `build` | `motion` |
-| --- | --- | --- |
-| toddler | `{ heads: 2.3 }` | `{ age: 'baby', energy: 0.8, weight: 0.2 }` |
-| child | `{ heads: 3.5 }` | `{ age: 'child', energy: 0.8 }` |
-| adult | `{ heads: 7 }` | `{ weight: 0.4, energy: 0.6 }` |
-| heavy adult | `{ heads: 5.6, belly: 0.55, chest: 1.05, waist: 1.0, hips: 0.98, seat: 0.1, arm: 0.17, leg: 0.3 }` | `{ weight: 0.9, energy: 0.35 }` |
-| tall thin adult | `{ heads: 8, chest: 0.72, waist: 0.52, hips: 0.78, arm: 0.1, leg: 0.16 }` | `{ weight: 0.1, energy: 0.5 }` |
-| elder | `{ heads: 6.6, belly: 0.14, arm: 0.11, leg: 0.19 }` | `{ age: 'elder', posture: 0.7, energy: 0.3 }` |
-
-Ranges: `heads` 2.2 to 8; `arm` 0.05 to 0.3; `leg` 0.1 to 0.45; chest, waist, hips 0.35 to 1.3; `belly` 0 to 0.7. Path units: one head height, facing right, +y up. Fix body problems with numbers, not clothes. This skin passes `skincheck`:
+1. Copy the template to `films/<film>/skins/ada.js`. File name and `name` are the same word.
+2. Set `body` and `motion` from the table, then colours, hair and clothes.
+3. Check: `node tools/skincheck.cjs films/<film>/skins/ada.js`. Success: `OK: 0 errors, 0 warnings`.
+4. Look: `node tools/look.cjs ada.png films/<film>/skins/ada.js stand:0,walk:1.45,run:1.6 --px=200` (add `--front` for the face), and `node tools/cast.cjs films/<film>/skins/ada.js cast.png` for six poses. Open both.
 
 ```js
-// mia.js: a tall woman in a teal dress with a ponytail
-(function (g) {
-  (g.CharSkins = g.CharSkins || {}).mia = { name: 'mia', extends: 'mannequin',   // a full person
-    build:  { heads: 6.5 },                          // height in heads
-    motion: { weight: 0.3, energy: 0.6 },            // 0 light..1 heavy; 0 tired..1 lively
-    palette: { skin: '#d9a07a', hair: '#2b1d16', shoe: '#3a2a2a', suit: '#2f6f6a', dress: '#2f6f6a' },
-    parts: {
-      torso: { cover: [0.3, 1.1], fill: 'dress' },                      // bodice; stops at the hip line
-      skirt: { skirt: true, length: 0.5, flare: 0.2, fill: 'dress' },   // below the hip: a skirt
-      arm:   { cover: [0, 0.3], flat: 'end', fill: 'dress' }            // first 30% of the arm
-    },
-    chains: {                                                           // swings
-      pony: { bone: 'head', at: [-0.45, 0.8], rest: 190, seg: [0.25, 0.22],
-              width: [0.15, 0.13, 0.04], fill: 'hair', layer: 'back', stiff: 0.35 }   // width: seg + 1 numbers
-    } };
-})(typeof self !== 'undefined' ? self : this);
+(function (root, factory) {
+  const skin = factory();
+  if (typeof module === 'object' && module.exports) module.exports = skin;
+  else { root.CharSkins = root.CharSkins || {}; root.CharSkins[skin.name] = skin; }
+})(typeof self !== 'undefined' ? self : this, function () {
+  return {
+    name: 'ada', look: 'v2',
+    body: { height: 1.68, weight: 0.2 },
+    motion: { weight: 0.3, energy: 0.5, age: 'adult' },
+    skin: '#d99a72',
+    face: { eyes: { color: 'green' } },
+    hair: { style: 'ponytail', color: '#5a2f1c' },
+    wear: { top: { color: '#d8433f', sleeves: 1.8 }, legs: { color: '#46558a' } },
+    shoes: { style: 'sneaker', color: '#f2b63c' },
+  };
+});
 ```
 
-Every `fill` is a palette name or `'#rrggbb'`. `swap` only in `parts.head`; garments use `cover` or `skirt`; leave `outline`, `springs`, `grip`, `handZ` alone.
+To vary someone who exists, write only the differences: `{ name: 'ada2', extends: 'ada', hair: { color: '#222038' } }`.
+
+| Person | `body` | `motion` |
+| --- | --- | --- |
+| toddler | `{ height: 0.95, weight: 0.15 }` | `{ weight: 0.2, energy: 0.85, age: 'child' }` |
+| child | `{ height: 1.2, weight: 0.15 }` | `{ energy: 0.8, age: 'child' }` |
+| adult | `{ height: 1.72, weight: 0.2 }` | `{ weight: 0.4, energy: 0.6, age: 'adult' }` |
+| heavy adult | `{ height: 1.8, weight: 0.9 }` | `{ weight: 0.9, energy: 0.35, age: 'adult' }` |
+| tall thin | `{ height: 1.95, weight: 0.02 }` | `{ weight: 0.1, energy: 0.5, age: 'adult' }` |
+| elder | `{ height: 1.64, weight: 0.3, hunch: 0.45 }` | `{ weight: 0.5, energy: 0.3, age: 'elder' }` |
+
+`height` is metres (0.7 to 2.2); `weight` 0 to 1. Other `body` fields: `head legs arms neck shoulders hips hands feet` (about 0.85 to 1.15, 1 = normal), `muscle belly bust hunch` (0 to 1).
+
+Wardrobe (all of `skin`, `face`, `hair`, `hat`, `wear`, `shoes` in `docs/PEOPLE.md`):
+
+- `hair.style`: bald balding short spiky curly bob long ponytail bun afro pigtails highpony braid wavy locs buzz wisp quiff chignon.
+- `hat.type`: beanie cap sunhat headband chef peaked beret flatcap widehat headphones bow.
+- `wear`: `top` (color, sleeves 0 to 1.8, length 0.35 jumper .. 1.75 gown, collar round flat turtle hood none), `legs` (trousers or skirt, length 0.6 shorts .. 1.85 full), `vest shawl apron cape scarf tie bowtie necklace gloves backpack belt braces bib socks strap`, `cane`, `sword`.
+- `shoes`: sneaker shoe slipper boot sandal, or `'bare'`.
+- `face`: eyes, nose, jaw, smile, `beard` full goatee stubble, `moustache`, `glasses`, `earrings`, `lashes`, `freckles`.
+
+Pick three or four colours, one of them bright, and one signature item. Do not draw hands or feet. The older hand-drawn format (SVG paths, `extends: 'classic-mannequin'`): `docs/CHARACTER.md`.
+
+## A new animal
+
+One data file per animal; the engine already moves it. Shortest path (`docs/ANIMALS-V2.md`, "Which to copy"):
+
+1. Copy the nearest file, for example `extras/puppets/dog.js` to `films/<film>/puppets/pepper.js`.
+2. Change the name in both places (`name: 'dog'` and the last line `.dog = dog`) to `pepper`, then numbers and colours in `v2.palette` (`coat`, `cream`, `mark`...), `v2.head` and `body`.
+3. `node tools/check.cjs films/<film>`, then `node tools/sheet.cjs films/<film> s.png --n=12` and look: feet on the ground, both eyes, nose on the muzzle.
+
+States: four-legged `walk(to)` `trot(to)` `gallop(to)` `back(to=)` `stand` `sit(wag=1)` `lie` `getup` `sniff` `look(at=Name)` `nuzzle(at=Name)` `bark(times=2)`/`meow`/`roar` `chase(Name, lead=0.5)` `flee(from=Name)`; which animal has which: `docs/ANIMALS.md`. Snake, frog: `docs/ANIMALS-OTHER.md`; elephant, monkey, eagle: `docs/ANIMALS-MORE.md`.
 
 ## Add an action
 
-1. Run `ls actions/`; copy the closest file to `films/<film>/actions/<name>.js` (or `actions/<name>.js`).
-2. Write 2 to 4 keys; `t` is seconds and must increase. Use landmarks (`['chin', 0.05, 0.05]` = forward, up in head heights), not raw angles, so one file fits a toddler and a tall man.
+1. `ls actions/`; copy the closest file to `films/<film>/actions/<name>.js` (or `actions/<name>.js`).
+2. Write 2 to 4 keys; `t` is seconds and increases. Use landmarks (`['chin', 0.05, 0.05]` = forward, up in head heights), not raw angles, so one file fits a toddler and a tall man.
 3. Check: `node tools/actioncheck.cjs actions/<name>.js`. Success: `OK: 0 errors, 0 warning(s)`.
-4. Look: `node tools/action.cjs <name> out.png --skin=tot,baker,vera` (add `--film=<film>` for a film's own action). Success: a sensible pose on all three.
-5. Use it: `2.0 Mia: <name>()` in a film.
+4. Look: `node tools/action.cjs <name> out.png --skin=toddler,baker,vera` (add `--film=<film>` for a film's own action).
+5. Use it: `2.0 Mia: <name>()`.
 
 `actions/ponder.js` (passes `actioncheck`):
 
 ```js
 (function (g) { (g.CharActions = g.CharActions || {}).ponder = {   // key = file name
   channel: 'arms',                    // 'arms' = gesture over the body; 'body' = whole body
-  doc: 'hand to the chin and a slow nod (hold = seconds at the chin)',
-  args: { hold: 1 },                  // script: Mia: ponder(hold=2)
+  doc: 'hand to the chin and a slow nod',
+  args: { hold: 1 },
   face: 'determined',                 // mood face while it plays
   contact: true,                      // the hand touches the head on purpose
   keys: [
@@ -165,31 +238,26 @@ Every `fill` is a palette name or `'#rrggbb'`. `swap` only in `parts.head`; garm
   ] }; })(typeof self !== 'undefined' ? self : this);
 ```
 
-Hand shapes for `hands:` relaxed open flat cup curl fist grip point pinch thumb count1..count5; `wristNear: 20` flexes the wrist on a key that places that arm. Landmarks: top forehead eye mouth chin ear backhead neck chest belly hip back seat knee ground front up out down wall wallHigh wallLow. Pair files (`pair: true`, roles `a` and `b`): `docs/PAIRS.md`. All key fields: `docs/ACTIONS.md`.
-
-## Animals
-
-`puppet Rex = dog at 300`. Four-legged: `dog cat tiger deer lion zebra camel`; other bodies: `snake frog elephant monkey eagle`; older `bird bear lamb`. States: `walk(to)` `trot(to)` `gallop(to)` (the gait follows the speed), `stand` `sit(wag=1)` `lie` `getup` `sniff` `look(at=Kai)` `bark(times=2)` / `meow` `wag` `stretch` `shake`, e.g. `2.0 Rex: trot(to=900)`, `+0 Rex: sit()`. A new four-legged animal is body numbers plus a drawn head on `src/quad.js`. Three documents: `docs/ANIMALS.md` (four-legged states, gaits from speed, `stalk` `pounce` `chase` `flee` `graze`, how to add an animal), `docs/ANIMALS-OTHER.md` (snake, frog) and `docs/ANIMALS-MORE.md` (elephant, monkey, eagle).
+Hand shapes for `hands:` relaxed open flat cup curl fist grip point pinch thumb count1..count5. Landmarks: top forehead eye mouth chin ear backhead neck chest belly hip back seat knee ground front up out down wall wallHigh wallLow. Pair files (`pair: true`, roles `a` and `b`): `docs/PAIRS.md`. All key fields: `docs/ACTIONS.md`.
 
 ## Embed or export
 
 | Goal | Command or snippet |
 | --- | --- |
 | Web page | `node tools/build.cjs`, then `<script src="dist/char.js"></script><char-stage width="1280" height="720" skins="skins/kai.js" autoplay loop><script type="text/plain">film "x" 4s ...</script></char-stage>` |
-| Page-owned clock | `const m = Char.mount(el, { script, skins: CharSkins, width: 1280, height: 720 }); m.seek(t);` (load skin files first) |
-| MP4 | `node tools/render.cjs films/<name> out.mp4 --fps=24` |
+| Page-owned clock | `const m = Char.mount(el, { script, skins: CharSkins, width: 1280, height: 720 }); m.seek(t);` (load `dist/char.js` and the skin files first) |
+| MP4 | `node tools/render.cjs films/<name> out.mp4 --fps=24` (`--audio=voice.wav` adds sound) |
 | Transparent WebM | `node tools/export.cjs films/<name> out.webm --format=webm --fps=30` |
 | ProRes 4444 | `node tools/export.cjs films/<name> out.mov --format=mov` |
 | PNG sequence | `node tools/export.cjs films/<name> frames --format=png` |
 | Animated SVG | `node tools/svgloop.cjs films/<name> out.svg --fps=10 --crop=0,360,1280,360` |
-| Voice track | `node tools/render.cjs films/<name> out.mp4 --audio=voice.wav` |
 
 Transparent output needs a bare-stage film (a `set` line paints scenery). Keep the host's ground line at the script's `ground=`. Remotion, HyperFrames and GSAP snippets are untested: `docs/HOSTS.md`.
 
 ## Check before you say it is done
 
 - [ ] `node tools/check.cjs` prints `OK: 0 errors`, and every warning was read.
-- [ ] You opened the sheet PNG (films) or cast PNG (skins) and looked at it.
+- [ ] You opened the sheet (films) or the look/cast picture (characters) and looked at it.
 - [ ] No actor is outside the frame while it acts.
 - [ ] After pair actions nobody stands inside the other.
 - [ ] The last line ends before the film length (`--timeline`) and the length fits the request.
@@ -202,31 +270,28 @@ Transparent output needs a bare-stage film (a `set` line paints scenery). Keep t
 | `Tot has no action 'wallk'. Did you mean 'walk'?` | Use the suggested name; the message lists all valid ones. |
 | `this starts at 7.00s but the film is 6s long` | Raise the length in the `film` line or move the line earlier. |
 | `Tot's walk from line 5 runs until 6.79s, but this line starts run at 2.00s and cuts it short` | Start the line with `+0` (or at 6.8). |
-| `unknown skin 'zed'. Available skins: ...` | Copy the skin file into `films/<name>/skins/` or fix the name. |
+| `unknown skin 'zed'. Available skins: ...` | Use a cast name, or put the skin file in `films/<name>/skins/`. |
 | `unknown target 'Bob'. Did you mean 'Tot'?` | Declare `actor Bob = skin ... at ...` or fix the name. |
 | `Tot is outside the frame ... Pan the camera to Tot first` | Add `cam: follow(Tot)` or `cam: pan(to=Tot)` before the line. |
-| `Kai: walk(to=5000) is off the stage; the stage is 1400 wide. Write a place from 0 to 1400, for example walk(to=1400).` | Move `to=` inside the stage (or widen `stage width=`). |
-| `Kai: hug needs a partner. Write hug(with=Tess). Actors it could be: Tess.` | Add `with=<actor>` to every pair action (hug, handshake, give, ...). |
-| `say: the text must be in quotes, got hello. Write: 1 Kai: say("hello")` | Put the text of say, caption and card in "quotes". |
-| `Tess: face: 'happyy' is not a face name. Nearest valid name is 'happy', so write face(happy). Valid: neutral, happy, ...` | Use a listed name; `mood(...)` is the same. |
-| `colour 'teal' is not in the palette` | Add `teal: '#rrggbb'` to the skin's `palette`. |
+| `walk(to=5000) is off the stage; the stage is 1400 wide` | Move `to=` inside the stage, or widen `stage width=`. |
+| `Kai: hug needs a partner. Write hug(with=Tess).` | Add `with=<actor>` to every pair action. |
+| `say: the text must be in quotes` | Put the text of say, caption and card in "quotes". |
+| `'happyy' is not a face name` | Use the listed name it suggests. |
 | `'pinky' is not a landmark` (actioncheck) | Use a landmark from the list above. |
 
-Warnings do not fail the check, but `camera wants x=5000 but stops at x=760` means the script is wrong; `planted foot slides` of 3 to 13 px is known.
+Warnings do not fail the check. `camera wants x=5000 but stops at x=760` means the script is wrong; `planted foot slides` of a few px for a moment is known.
 
-## Limits and known issues
+## Limits
 
-- Side view only; flat cartoon styles; believable, not simulated, physics; fingers in profile only (no crossing in depth).
-- Not built: hand in hand, carrying a child, pushing a heavy object, three or more people in one action.
-- Speech is text-driven, not polished; films over 30 s are untested. Details: `docs/KNOWN-ISSUES.md`.
+- People turn between side, three-quarter and front; there is no back view and no walking toward the camera. Animals are side view except short turns.
+- Flat cartoon characters; believable, not simulated, physics. No scenery beyond the one `hillside` set.
+- Not built: walking hand in hand, carrying a child, three or more people in one action, contact between animals.
+- Speech is text-driven, not polished. Details: `docs/KNOWN-ISSUES.md`.
 
 ## Where to read more
 
-- `docs/AUTHORING.md`: an exact argument, speed, camera or set rule.
-- `docs/CHARACTER.md`: hair, clothes, face of a skin. `docs/RIG.md`: a skin field not in it.
-- `docs/ACTIONS.md`: action keys and landmark tables.
-- `docs/SPEECH.md`: lip sync and voice tracks. `docs/VOICE-WINDOWS.md`: a voice track on Windows.
-- `docs/cases/README.md`: 30 motion cases (walks, hands, talking, animals), each a clip, a recipe and a complete script to copy. `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`: the animals.
-- `docs/PAIRS.md`: two-character actions. `docs/PROPS.md`: pick up, sit on, knock, throw.
-- `docs/HOSTS.md`: web component, Remotion, transparent video.
-- `docs/KNOWN-ISSUES.md`: something looks wrong. `examples/README.md`: one runnable example per idea.
+- `docs/SCENES.md`: the ready scenes. `docs/AUTHORING.md`: exact argument, camera and set rules.
+- `docs/PEOPLE.md`, `docs/ANIMALS-V2.md`: new characters. `docs/CHARACTERS.md`: pictures of the cast; `docs/CLASSIC.md`: the classic ones.
+- `docs/ACTIONS.md`, `docs/PAIRS.md`, `docs/PROPS.md`, `docs/SPEECH.md` (`docs/VOICE-WINDOWS.md` for a voice track on Windows).
+- `docs/cases/README.md`: 30 classic motion cases (walks, hands, talking, animals).
+- `docs/HOSTS.md`: web pages and video. `docs/KNOWN-ISSUES.md`: something looks wrong. `examples/README.md`: one runnable file per idea.

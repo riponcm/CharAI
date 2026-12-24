@@ -1,0 +1,5 @@
+film "Well, I never" 5s
+stage width=1280 ground=610 scale=68
+actor Duchess = skin duchess at 440
+0 Duchess: walk(to=610)
++0.2 Duchess: gasp()

@@ -1,0 +1,9 @@
+film "Rex the dog: hears something and barks" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Rex = dog at 640
+
+0 cam: cut(to=640, zoom=2.38)
+0 Rex: look(at=up, for=1.1)
++0 Rex: startle()
++0 Rex: bark(times=3)
++0 Rex: wag()

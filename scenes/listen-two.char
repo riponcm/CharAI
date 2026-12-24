@@ -1,0 +1,9 @@
+film "Nora listens to Otto" 5s
+stage width=1280 ground=665 scale=104
+actor Otto = skin otto at 440
+actor Nora = skin nora at 840 facing left
+0 cam: home()
+0.2 Otto: say("Listen, I found the old map! It was under the stairs, right by the door.", for=4.5)
+0.2 Otto: tell()
+2.5 Nora: face(surprised, strength=0.5)
+3.7 Nora: face(happy, strength=0.8)

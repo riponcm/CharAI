@@ -1,0 +1,8 @@
+film "Kiwi the bird: hops and pecks" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Kiwi = bird at 590
+
+0 cam: cut(to=640, zoom=5.06)
+0 Kiwi: hop(to=690)
++0 Kiwi: peck()
++0 Kiwi: perch()

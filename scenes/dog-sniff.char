@@ -1,0 +1,8 @@
+film "Rex the dog: sniffs, then shakes" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Rex = dog at 640
+
+0 cam: cut(to=640, zoom=2.66)
+0 Rex: sniff(for=2.2)
++0 Rex: shake()
++0 Rex: wag()

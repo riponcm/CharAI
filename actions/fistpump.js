@@ -1,6 +1,6 @@
 // actions/fistpump.js - crouch, spring up with the fist driven overhead and a shout, then yank it down to the hip twice.
 (function (g) { (g.CharActions = g.CharActions || {}).fistpump = {
-  channel: 'body', doc: 'yes! a fist pump', face: 'happy', anticipation: 0.8,
+  channel: 'body', depth: { off: 1 }, doc: 'yes! a fist pump', face: 'happy', anticipation: 0.8,
   keys: [
     { t: 0.22, lean: 10, crouch: 0.2, armNear: [-15, 70, 0], armFar: [-10, 50, 0], hands: 'fist' },
     { t: 0.4, lean: -8, crouch: 0, rise: 0.5, armNear: [165, 15, 0], armFar: [15, 50, 0], head: -10, mouth: 'open' },

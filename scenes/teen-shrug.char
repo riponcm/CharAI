@@ -1,0 +1,7 @@
+film "Dunno" 4.7s
+stage width=1280 ground=610 scale=80
+actor Jay = skin teen at 460
+0 Jay: walk(to=640, gait=stroll)
++0 Jay: turn(to=front)
++0.1 Jay: shrug()
++0.1 Jay: look(at=down), face(shy)

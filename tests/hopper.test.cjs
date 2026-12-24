@@ -85,7 +85,7 @@ test('croak inflates the throat; tongue reaches a target and comes back', () => 
 });
 
 test('frog: same frame for any seek order; every state checks', () => {
-  const src = 'film "t" 5s\nstage width=1600 ground=560\npuppet Fern = frog at 300\n' +
+  const src = 'film "t" 5s\nstage width=1600 ground=560\npuppet Fern = classic-frog at 300\n' +
     '0 Fern: croak(times=2)\n+0 Fern: hop(to=430, height=20)\n+0 Fern: leap(to=700)\n+0 Fern: crawl(to=740)\n+0 Fern: tongue(at=900)\n+0 Fern: look(at=200)\n';
   const P = CharScript.parse(src);
   assert.deepStrictEqual(CharScript.validate(P, lib).filter(d => d.severity === 'error'), []);

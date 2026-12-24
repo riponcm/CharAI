@@ -1,0 +1,6 @@
+film "Kai runs in and jumps for joy" 5s
+stage width=1280 ground=610 scale=76
+actor Kai = skin kai at 260
+0 Kai: run(to=640), face(excited)
++0 Kai: jumpjoy()
++0.1 Kai: jumpjoy()

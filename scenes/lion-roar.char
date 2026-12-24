@@ -1,0 +1,8 @@
+film "Leo the lion: sits and roars" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Leo = lion at 620
+
+0 cam: cut(to=640, zoom=2.24)
+0 Leo: sit(for=1.6)
++0 Leo: roar()
++0 Leo: sit()

@@ -44,15 +44,26 @@
   const userSpecs = new Map();
   // a paired action file (docs/PAIRS.md) holds one role per actor: { pair: true, gap, a: {keys}, b: {keys} }.
   // The stage turns 'A: hug(with=B)' into the events 'hug.a' for A and 'hug.b' for B; 'hug' alone plays role a.
-  const PAIR_ARGS = { with: '', apart: 1, size: 1, push: 1, speed: 1, for: 0 };
+  const PAIR_ARGS = { with: '', apart: 1, size: 1, push: 1, speed: 1, for: 0, v2: 0, flip: 0, drop: 0, legs: 1, late: 0 };
   const roleCache = new Map();
   function roleOf(name) {
     const m = String(name).match(/^(\w+)(?:\.(a|b))?$/), p = m && globalActs()[m[1]];
     if (!p || !p.pair || typeof p !== 'object') return null;
     const r = p[m[2] || 'a'];
     if (!r || !Array.isArray(r.keys)) return null;
-    if (!roleCache.has(r)) roleCache.set(r, Object.assign({}, r, { name: m[1] + '.' + (m[2] || 'a'), doc: p.doc, args: Object.assign({}, PAIR_ARGS, p.args || {}, r.args || {}) }));
+    if (!roleCache.has(r)) roleCache.set(r, Object.assign({}, r, p.v2 && p.v2[m[2] || 'a'] ? { v2: p.v2[m[2] || 'a'] } : {}, { name: m[1] + '.' + (m[2] || 'a'), doc: p.doc, args: Object.assign({}, PAIR_ARGS, p.args || {}, r.args || {}) }));
     return roleCache.get(r);
+  }
+  // two v2 people play the role's v2 keys (docs/PAIRS.md); flip: the one facing left swaps near and far, so it uses its right hand too
+  const v2Roles = new WeakMap();
+  function v2Role(def, flip) {
+    if (!v2Roles.has(def)) v2Roles.set(def, []);
+    const c = v2Roles.get(def), i = flip ? 1 : 0;
+    if (c[i]) return c[i];
+    const sw = q => { if (!q || typeof q !== 'object') return q; const o = {}; for (const k of Object.keys(q)) o[/^(hand|arm|wrist)Near$/.test(k) ? k.slice(0, -4) + 'Far' : /^(hand|arm|wrist)Far$/.test(k) ? k.slice(0, -3) + 'Near' : k] = k === 'low' || k === 'high' ? sw(q[k]) : k === 'hands' && q.hands && typeof q.hands === 'object' ? { near: q.hands.far, far: q.hands.near } : q[k]; return o; };
+    const r = Object.assign({}, def, { low: undefined, high: undefined }, def.v2, { name: def.name, v2: undefined, split: (def.v2 && def.v2.split) || [0.8, 1.25] });
+    if (flip) { r.keys = r.keys.map(sw); for (const v of ['low', 'high']) if (r[v]) r[v] = sw(r[v]); }
+    return (c[i] = r);
   }
   function specOf(name) {
     const u = roleOf(name) || globalActs()[name];
@@ -206,10 +217,15 @@
         const both = steps[0] && steps[1];
         const w0 = !both ? 0 : (i === first ? 0 : 0.38), w1 = !both ? 1 : (i === first ? 0.62 : 1);
         const uf = smooth((u - w0) / (w1 - w0));
-        const grounded = f0.y < 0.25 * L && f1.y < 0.25 * L;
+        // near the ground is judged by the sole: a raised heel lifts the ankle, a lot on short legs
+        const grounded = f0.y - footY(0, f0.a) < 0.2 * L && f1.y - footY(0, f1.a) < 0.2 * L;
         const arc = grounded ? Math.min(0.12 * L, 0.25 * mv[i] + 0.04 * L) * Math.sin(Math.PI * uf) : 0;
         const ux = smooth((uf - 0.12) / 0.72);          // lift before travelling, stop before landing
-        S.feet[side] = { x: lerp(f0.x, f1.x, ux), y: lerp(f0.y, f1.y, uf) + arc, a: lerp(f0.a, f1.a, uf) - 0.25 * Math.sin(Math.PI * uf) * (grounded ? 1 : 0) };
+        const fa = lerp(f0.a, f1.a, uf) - 0.25 * Math.sin(Math.PI * uf) * (grounded ? 1 : 0);
+        let fy = lerp(f0.y, f1.y, uf) + arc;
+        // the arc lifts the ankle, but a foot that points down can still drag its toe: keep the sole itself clear
+        if (grounded) fy = Math.max(fy, footY(Math.min(0.07 * L, 0.35 * mv[i]) * Math.pow(Math.sin(Math.PI * clamp(uf, 0, 1)), 0.7), fa));
+        S.feet[side] = { x: lerp(f0.x, f1.x, ux), y: fy, a: fa };
       });
       S.hands = u < 0.4 ? Object.assign({}, S0.hands) : Object.assign({}, S1.hands);
       S.squash = [lerp(S0.squash[0], S1.squash[0], eu), lerp(S0.squash[1], S1.squash[1], eu)];
@@ -265,6 +281,8 @@
       }
       if (!ok) return;
       // enumerations and places
+      if (name === 'turn' && ['back', 'front', 'threequarter', 'side'].indexOf(args.to) < 0) { D('bad-arg', t, line, `turn: to=${args.to} is not a direction. Use one of: front (face the camera), threequarter, side, back (turn round). To walk somewhere write walk(to=${args.to}).`); args.to = 'back'; }
+      else if (name === 'turn' && args.to !== 'back' && !ch.human) D('bad-arg', t, line, `turn(to=${args.to}) only works for people with look: 'v2'; ${skin.name || 'this character'} is drawn from the side.`, 'warning');
       const enumOf = { name: Object.keys(CharPoses.moodMotion || {}), mood: Object.keys(MOODS), how: ['up', 'front', 'side', 'pinch'], hand: ['near', 'far', 'both'], from: ['left', 'right'], end: ['stop', 'skid'] };
       for (const a of Object.keys(enumOf)) if (a in args && enumOf[a].indexOf(args[a]) < 0) {
         // a misspelt mood or face name is an error: the film would show the wrong feeling (or none)
@@ -276,7 +294,7 @@
         args[a] = spec.args[a] !== null ? spec.args[a] : enumOf[a][0];
       }
       for (const a of ['to', 'at']) if (a in args) {
-        if (name === 'look' && LOOK_WORDS[args[a]]) continue;
+        if (name === 'turn' || (name === 'look' && LOOK_WORDS[args[a]])) continue;
         if (!resolvePlace(args[a], t)) {
           const an = env.anchors ? Object.keys(env.anchors) : [];
           D('unknown-place', t, line, `${name}: ${a}=${args[a]} is not a number, [x, y] or an anchor.${near(args[a], an)} Anchors: ${an.join(', ') || '(none)'}.`);
@@ -515,6 +533,10 @@
         // a hand on a partner stays there until the next key that does not name the same place
         const nx = spec.who !== undefined && tc >= q.t ? ks.slice(i + 1).find(k2 => k2['_tg' + sd] || k2[sd === 'near' ? 'armN' : 'armF']) : null;
         if (nx && nx['_tg' + sd] && nx['_tg' + sd].at === spec.at && tc <= nx.t) (out = out || []).push({ side: sd, spec, w: 1 });
+        else if (c.v2) {   // two v2 people: the hand comes from the key before and leaves to the key after, so a wind-up is not cut short
+          const o = tc < q.t ? ks[i - 1] : ks[i + 1], span = clamp(o ? Math.abs(o.t - q.t) : 0.35, 0.12, 0.35);
+          if (d < span) (out = out || []).push({ side: sd, spec, w: 1 - smooth((d - 0.12 * span) / (0.88 * span)) });
+        }
         else if (d < 0.35) (out = out || []).push({ side: sd, spec, w: 1 - smooth((d - 0.1) / 0.25) });
       }
       return out;
@@ -542,11 +564,13 @@
     const LANDMARKS = ['top', 'forehead', 'eye', 'mouth', 'chin', 'ear', 'backhead', 'neck', 'chest', 'belly', 'hip', 'back', 'seat', 'knee', 'ground', 'front', 'up', 'out', 'down', 'wall', 'wallHigh', 'wallLow', 'face', 'shoulder', 'waist', 'side', 'torso'];
     // where a partner's landmark is expected before the stage puts the hand on the real one (docs/PAIRS.md):
     // the partner stands 'apart' head heights ahead, facing this body, 'size' times as tall
-    const PGUESS = { front: [-0.08, 0.3], knee: [-0.05, 0.27], around: [0, 0.7], side: [0, 0.6], head: [0, 0.93], top: [0, 0.98], face: [-0.06, 0.88], shoulder: [0, 0.8], chest: [-0.07, 0.7], belly: [-0.08, 0.55], back: [0.07, 0.68], waist: [0.06, 0.55], hip: [0, 0.5], hand: [-0.5, 0.48], arm: [-0.3, 0.62] };
+    const PGUESS = { front: [-0.08, 0.3], knee: [-0.05, 0.27], around: [0, 0.7], side: [0, 0.6], head: [0, 0.93], top: [0, 0.98], face: [-0.06, 0.88], shoulder: [0, 0.8], chest: [-0.07, 0.7], belly: [-0.08, 0.55], back: [0.07, 0.68], waist: [0.06, 0.55], hip: [0, 0.5], hand: [-0.5, 0.48], arm: [-0.3, 0.62],
+      hug: [0, 0.68], neck: [0, 0.7], crown: [0, 0.98], pat: [0, 0.8], push: [-0.07, 0.7], shake: [-0.5, 0.5], five: [-0.5, 0.85], pass: [-0.5, 0.52], guard: [-0.15, 0.85], jaw: [-0.08, 0.85], ribs: [-0.08, 0.62] };
     function partnerGuess(S, spec) {
       const g = PGUESS[spec.at.slice(8)] || PGUESS.chest, Hp = (spec.size || 1) * H, d = (spec.apart || 1);
-      const x = spec.at === 'partner.hand' || spec.at === 'partner.arm' ? d * (1 + g[0]) : d + g[0] * Hp;
+      const x = spec.at === 'partner.hand' || spec.at === 'partner.arm' || g[0] === -0.5 ? d * (1 + g[0]) : d + g[0] * Hp;
       if (spec.at === 'partner.hand') return [x - S.rx, Math.min(H, Hp) * 0.8 - 0.4];   // as the stage meets hands: the shorter one's chest
+      if (/\.(neck|pat|push|ribs|hug)$/.test(spec.at)) return [x - S.rx, clamp(g[1] * Hp, 0.4 * H, 0.72 * H)];   // v2 people meet at a height both reach (one of them kneels)
       return [x - S.rx, g[1] * Hp];
     }
     function landmark(S, side, name, wallD, spec) {
@@ -653,11 +677,11 @@
       else if (name === 'sit') S = run(ACTIONS.sit.keys);
       else if (name === 'kneel') S = run(ACTIONS.kneel.keys);
       else if (name === 'squat') S = run(ACTIONS.crouch.keys);
-      else if (name === 'heels') {   // both knees down, sitting back on the heels: an adult at a child's height
+      else if (/^heels/.test(name)) {   // 'heels:0.3' = the pelvis at 0.3 leg lengths, sitting further back   // both knees down, sitting back on the heels: an adult at a child's height
         S = resolveKey(STAND, baseS(), {});
-        const ry = 0.5 * L, a = 1.35;
+        const dp = +(name.split(':')[1] || 0.5), ry = dp * L, a = 1.35, fx = (Math.sqrt(Math.max(0, 0.25 - dp * dp)) - 0.5) * L;
         S.ry = ry; S.lean = 0.08; S.bend = 0; S.head = 0.1; S.neck = 0.05; S.twist = 0; S.tilt = 0; S.rx = 0;
-        S.feet.near = { x: -0.5 * L, y: -minRotY(a) + 0.01, a }; S.feet.far = { x: -0.44 * L, y: -minRotY(a) + 0.01, a };
+        S.feet.near = { x: fx, y: -minRotY(a) + 0.01, a }; S.feet.far = { x: fx + 0.06 * L, y: -minRotY(a) + 0.01, a };
         S.arms.near = [0.2, 0.5, 0]; S.arms.far = [0.25, 0.5, 0];
       }
       else if (name === 'lie') {
@@ -676,17 +700,21 @@
     }
     const BODYF = ['lean', 'bend', 'twist', 'head', 'neck', 'tilt', 'chest', 'squash', 'x', 'h'];
     function actionClip(def, args) {
+      if (args && +args.v2 && def.v2) def = v2Role(def, +args.flip && !(ch.human && ch.human.wear.cane));
       const key = def.name + JSON.stringify(args || {});
       if (actCache.has(def) && actCache.get(def).has(key)) return actCache.get(def).get(key);
-      const body = def.channel !== 'arms', val = v => typeof v === 'function' ? v(args || {}, { L, heads: H }) : v;
+      const body = def.channel !== 'arms', val = v => typeof v === 'function' ? v(args || {}, { L, heads: H, human: !!ch.human }) : v;
       // a key's low: {...} replaces its fields when the partner is under 0.6 of this body's height (a child), high: {...} over 1.65
       const sz = args && isFinite(+args.size) ? +args.size : 1;
       // the role's own low / high replace those fields in every key that names no pose and is not 'stand'
       // a role with no low of its own that puts a hand on a much smaller partner kneels on the heels by default
       const isRole = /^w+.(a|b)$/.test(def.name || ''), touchesPartner = (def.keys || []).some(q => /partner./.test(JSON.stringify([q.handNear, q.handFar])));
-      const roleV = v => def[v] || (v === 'low' && isRole && touchesPartner ? { pose: 'heels' } : null);
-      const variant = k0 => { const v = sz < 0.6 ? 'low' : sz > 1.65 ? 'high' : null; if (!v) return k0; const all = roleV(v) && !k0.pose && !k0.stand ? roleV(v) : null; return all || k0[v] ? Object.assign({}, k0, all || {}, k0[v] || {}) : k0; };
-      const keys = (def.keys || []).map(variant).map(k0 => { const q = {}; for (const f of Object.keys(k0)) if (f !== 'low' && f !== 'high') q[f] = val(k0[f]); return q; }).filter(q => isFinite(+q.t)).sort((a, b) => a.t - b.t);
+      const roleV = v => def[v] || (v === 'low' && !def.split && isRole && touchesPartner ? { pose: 'heels' } : null);
+      const variant = k0 => { const v = sz < (def.split ? def.split[0] : 0.6) ? 'low' : sz > (def.split ? def.split[1] : 1.65) ? 'high' : null; if (!v) return k0; const all = roleV(v) && !k0.pose && !k0.stand ? roleV(v) : null; return all || k0[v] ? Object.assign({}, k0, all || {}, k0[v] || {}) : k0; };
+      const keys = (def.keys || []).map(variant).map(k0 => { const q = {}; for (const f of Object.keys(k0)) if (f !== 'low' && f !== 'high' && !(def.split && /^(arm|hand)Far$/.test(f) && ch.human && ch.human.wear.cane)) q[f] = val(k0[f]); return q; })   // (a hand that holds a walking stick keeps it on the ground)
+       .filter(q => isFinite(+q.t)).sort((a, b) => a.t - b.t);
+      // time to kneel down first and to get up at the end (v2 pairs, late: seconds)
+      if (args && +args.late && def.split && keys.length) { const l = +args.late, z = keys[keys.length - 1]; for (const q of keys) q.t = +q.t + l * Math.min(1, q.t / 0.3); z.t += l; }
       const standK = body ? { lean: STAND.lean, bend: 0, twist: STAND.twist, head: STAND.head, neck: STAND.neck, tilt: STAND.tilt, chest: 1, squash: [1, 1], x: 0, h: STAND.h, armN: STAND.armN.slice(), armF: STAND.armF.slice() }
         : { lean: 0, head: 0, twist: 0, neck: 0, h: 0, armN: STAND.armN.slice(), armF: STAND.armF.slice() };
       const out = [Object.assign({ t: 0 }, JSON.parse(JSON.stringify(standK)))];
@@ -706,6 +734,7 @@
         if (body && k.pose) { const p = presetOf(k.pose); if (p) { const bx = (k.x !== undefined ? +k.x : curX) + p.dx; Object.assign(c, JSON.parse(JSON.stringify(p.f))); c.x = bx; if (!k.footNear) c._fN = [p.near[0] + bx, p.near[1], p.near[2]]; if (!k.footFar) c._fF = [p.far[0] + bx, p.far[1], p.far[2]]; lastCrouch = 0; lastY = 0; } }
         if (k.turn !== undefined) c.turn = clamp(+k.turn, -1, 1);
         for (const f of ['lean', 'bend', 'twist', 'head', 'neck', 'tilt']) if (k[f] !== undefined) c[f] = +k[f];
+        if (def.upright && c.lean !== undefined) c.lean -= def.upright * (skin.body && +skin.body.hunch || 0);   // a stooped person straightens a little
         if (isRole && c.lean !== undefined && !(k.pose === 'lie')) c.lean = clamp(c.lean, -60, 50);   // a paired role bends, it never topples
         if (k.chest !== undefined) c.chest = +k.chest;
         if (k.squash !== undefined) c.squash = k.squash;
@@ -777,7 +806,7 @@
         const HEADL = { top: 1, forehead: 1, eye: 1, mouth: 1, chin: 1, ear: 1, backhead: 1 };
         if (c._assisted) { S.lean += c._assisted.lean; S.ry += c._assisted.ry; S.neck += c._assisted.neck; S.head += c._assisted.head; tg = targetOf(S, side, c[hk]); }
         const as0 = { lean: 0, ry: 0, neck: 0, head: 0 };
-        for (let i = 0; tg && !c._assisted && i < 4 && !reachOK(); i++) {
+        for (let i = 0; tg && !c._assisted && !def.split && i < 4 && !reachOK(); i++) {
           if (HEADL[lmName]) { S.neck += 0.07; S.head += 0.06; as0.neck += 0.07; as0.head += 0.06; }
           else if (lmName === 'ground' || lmName === 'knee') { S.lean += 0.08; S.ry -= 0.04 * L; as0.lean += 0.08; as0.ry -= 0.04 * L; }
           else if (/^partner./.test(lmName) && tg[1] < S.ry + 0.6 * pr.torso) { S.lean += 0.1; S.ry -= 0.05 * L; as0.lean += 0.1; as0.ry -= 0.05 * L; }   // a smaller partner: bend down to them
@@ -848,6 +877,7 @@
       const bIn = def.blendIn !== undefined ? def.blendIn : (body ? clamp(keys.length ? +keys[0].t : 0.15, 0.15, 0.6) : 0.15);
       const clip = { dur, keys: out, lag, contacts, blendIn: bIn, loop, life: loopAll ? 0.2 : 0,
         aim: { near: ct || win(aim.near), far: ct || win(aim.far) }, name: def.name };
+      if (def.split) clip.v2 = 1;
       if (body && Array.isArray(def.air)) { clip.flight = def.air.slice(); clip.height = def.height === undefined ? 0.4 : +def.height; }
       if (!actCache.has(def)) actCache.set(def, new Map());
       actCache.get(def).set(key, clip);
@@ -868,6 +898,7 @@
     function turnSeg(t0, entry, prev) {
       blinkAt.push(t0 + 0.12);
       const TP = ACTIONS.turn.clip && prepClip(ACTIONS.turn.clip);
+      if (ch.human) return stepRound(t0, entry, 1);
       if (TP) return clipSeg(t0, entry, prev || null, TP, { ts: TS });
       const E = rebase(entry), dur = ACTIONS.turn.dur || 0.34, end = t0 + dur;
       const tuck = [10 * D2R, 50 * D2R, 0];
@@ -881,6 +912,24 @@
         return mkState(S, E.x, su < 0.5 ? E.facing : -E.facing, { life: u >= 1 ? smooth((t - end) / 0.6) : 0 });
       } };
     }
+    // a person of the new look really turns: through the front view, one foot after the other
+    const TURN = 0.62;
+    function stepRound(t0, entry, flip) {
+      const E = rebase(entry), end = t0 + TURN, v0 = viewAt(t0);
+      return { t0, end, at(t) {
+        const u = clamp((t - t0) / TURN, 0, 1), b = Math.sin(Math.PI * u), S = cloneS(E.S), up = S.ry > A + 0.7 * L;
+        if (up) { S.ry -= 0.012 * L * b; SIDES.forEach((s, i) => { const w = clamp((u - (i ? 0.42 : 0.08)) / 0.46, 0, 1), h = Math.sin(Math.PI * w); S.feet[s].y += 0.075 * L * h; S.feet[s].a -= 10 * D2R * h; }); }
+        S.lean += 0.03 * b;
+        const view = !flip || u >= 1 ? 0 : u < 0.5 ? lerp(v0, 1, smooth(2 * u)) : 1 - smooth(2 * u - 1);
+        return mkState(S, E.x, flip && u >= 0.5 ? -E.facing : E.facing, { view, life: u >= 1 ? smooth((t - end) / 0.6) : 0 });
+      } };
+    }
+    // how far the person is turned to the camera: 0 = the usual view, 1 = facing it. turn(to=front) holds until they move off.
+    const VIEWS = { front: 1, threequarter: 0.45, side: 0 };
+    const viewEvs = !ch.human ? [] : evs.filter(e => e.name === 'turn' ? 1 : e.args && (e.args.with || (e.channel === 'body' && e.args.to !== undefined && e.args.to !== null))).map(e => ({ t: e.name === 'turn' && !VIEWS.hasOwnProperty(e.args.to) ? e.t + TURN / 2 : e.t, d: e.name === 'turn' ? (VIEWS.hasOwnProperty(e.args.to) ? TURN : TURN / 2) : 0.4, v: e.name === 'turn' ? VIEWS[e.args.to] || 0 : 0 }));
+    function viewAt(t) { let v = 0; for (const e of viewEvs) { if (e.t > t) break; v = lerp(v, e.v, smooth((t - e.t) / e.d)); } return v; }
+    // gestures that say where the arms go in depth: cross (folded), hips, out (open wide), in (at the face)
+    function gestAt(t) { let o = null; for (const e of evs) { const g = e.spec.user ? e.spec.user.depth : e.name === 'wave' ? { off: 1 } : null; if (!g || e.t > t) continue; const end = e.spec.user && e.spec.user.end === 'hold' ? Math.min(...evs.filter(q => q.t > e.t && q.channel === e.channel).map(q => q.t + 0.2), Infinity) : endOf[e.i], w = smooth((t - e.t) / 0.4) * (isFinite(end) ? 1 - smooth((t - end + 0.45) / 0.45) : 1); if (w > 0.002) { o = o || {}; for (const k of Object.keys(g)) o[k] = Math.max(o[k] || 0, g[k] * w); } } return o; }
     // stand back up first when coming from a low pose (kneel, sit, crouch)
     function maybeGetUp(list, t, cur) {
       if (cur.S.ry > A + 0.82 * L) return { t, cur };
@@ -902,15 +951,20 @@
       const g = gridAt(t);
       if (g && list.length) t = onGrid(t, g);
       // a start clip (anticipation) plays first; the gait cross-fades in from its last pose
-      const startP = !g && spec.start ? prepClip(spec.start) : null;
+      // a walk that is followed at once by a run (or a run by a walk) changes over in mid-stride instead of stopping
+      const cv = ch.human && !g && endMode !== 'skid' && !list.length && prev && prev.carry && Math.abs(t - prev.end) < 0.06 && prev.carry.cut > prev.t0 + 0.3 ? prev.carry : null;
+      const startP = !g && !cv && spec.start ? prepClip(spec.start) : null;
       if (startP) { const s = clipSeg(t, cur, prev, startP, { ts: TS }); list.push(s); t = s.end; cur = s.at(t); prev = s; }
       // end=skid: arrive at full speed, then the skid clip slides the rest of the way
       const skidP = !g && endMode === 'skid' ? prepClip('skid') : null;
+      if (cv) { t = cv.cut; cur = prev.at(t); prev.end = t; }
       const E = rebase(cur);
       const Dist = Math.abs(targetX - E.x) / k;
-      const p = CharGait.resolve(Object.assign({}, CharGait.presets[spec.gait], spec.params || {}, { speed: clamp(speed || 1, 0.3, 2.5) }));
+      const GP = ch.human ? bodyLib().gait : CharGait;   // the second-generation people have their own walk and run
+      const p = CharGait.resolve(Object.assign({}, CharGait.presets[spec.gait], ch.human ? Object.assign({ kind: spec.gait }, GP.presets[spec.gait]) : null, spec.params || {}, { speed: clamp(speed || 1, 0.3, 2.5) }));
       // a faster run takes longer strides with a longer flight, and leans in more (not just faster legs)
       const vSpeed = p.speed;
+      if (ch.human) { p._base = { toeUp: p.toeUp, toeOff: p.toeOff, bounce: p.bounce, kneeLift: p.kneeLift, armSwing: p.armSwing, elbowBend: p.elbowBend, lean: p.lean }; p.cadence *= Math.pow(2.31 / Math.max(0.5, L), 0.5); }
       if (ch.body) p.cadence *= Math.pow(1 / Math.max(0.3, L), 0.35);   // longer legs step slower (built bodies)
       if (AGE === 1) { p.stride *= 0.72; p.cadence *= 1.25; p.bounce *= 1.4; p.duty = Math.min(0.75, p.duty + 0.06); p.lean -= 0.06; }
       if (AGE === 4) { p.stride *= 0.78; p.cadence *= 0.85; p.bounce *= 0.6; p.armSwing *= 0.6; p.duty = Math.max(p.duty, 0.52); p.kneeLift *= 0.6; p.heelKick *= 0.5; }
@@ -929,14 +983,14 @@
         p.elbowBend += m('elbow', 0) * D2R; p.lean += m('lean', 0) * D2R; p.duty = clamp(p.duty + m('duty', 0), 0.5, 0.75);
         p.dip += m('dip', 0); p.crouch += m('crouch', 0); p.headStab = clamp(m('stab', p.headStab), 0, 1);
         if (GS.lag !== undefined) p.armLag = +GS.lag;
-        p._neck = m('neck', 0) * D2R; p._head = m('head', 0) * D2R;
+        { const hu = ch.human ? 1 - 0.75 * clamp((skin.body && skin.body.hunch) || 0, 0, 1) : 1; p._neck = m('neck', 0) * D2R * hu; p._head = m('head', 0) * D2R * hu; }
       }
       if (spec.gait === 'run') {
         p.stride *= Math.pow(vSpeed, 0.5); p.cadence *= Math.pow(vSpeed, 0.35);
         p.duty = clamp(p.duty - 0.06 * (vSpeed - 1), AGE === 4 ? 0.52 : 0.2, 0.6); p.lean += 0.07 * (vSpeed - 1);
         p.kneeLift *= 0.85 + 0.15 * vSpeed; p.heelKick *= 0.85 + 0.15 * vSpeed; p.speed = 1;
       }
-      const cycP = spec.cycle && !gridAt(t) ? prepClip(spec.cycle) : null;
+      const cycP = !ch.human && spec.cycle && !gridAt(t) ? prepClip(spec.cycle) : null;
       const sq = Math.sqrt(p.speed), rate = p.cadence * sq, d = p.duty;
       const s0 = (p.heelFrac + p.flatFrac) / 2 * d;
       const stance = E.S.feet.near.x >= E.S.feet.far.x ? 'near' : 'far';
@@ -954,23 +1008,23 @@
         n = steps > 0 ? Math.round(steps) : Math.max(1, Math.round(want / (p.stride * L * sq / 2)));
         S = 2 * want / n;
         params = Object.assign({}, p, { stride: S / (L * sq) });
-        offset = E.S.feet[stance].x - CharGait.pose(params, phS, ch).legs[stance].foot[0];
+        offset = E.S.feet[stance].x - GP.pose(params, phS, ch).legs[stance].foot[0];
       }
       for (let pass = 0; pass < (skidP ? 0 : 3); pass++) {
         n = steps > 0 ? Math.round(steps) : Math.max(1, Math.round(want / (p.stride * L * sq / 2)));
         S = 2 * want / n;
         params = Object.assign({}, p, { stride: S / (L * sq) });
-        const g0 = CharGait.pose(params, phS, ch);
+        const g0 = GP.pose(params, phS, ch);
         offset = E.S.feet[stance].x - g0.legs[stance].foot[0];
-        const gE = CharGait.pose(params, phS + n / 2, ch);
+        const gE = GP.pose(params, phS + n / 2, ch);
         const stE = n % 2 === 0 ? stance : other;
         const footE = offset + Math.floor(phS + n / 2) * S + gE.legs[stE].foot[0];
         const finalRoot = footE - STD[stE];
         want = Math.max(0.05, want + (Dist - finalRoot));
       }
-      const phE = phS + n / 2;
+      let phE = phS + n / 2;
       const gaitS = ph => {
-        const g = CharGait.pose(params, ph, ch), X = offset + Math.floor(ph) * S;
+        const g = GP.pose(params, ph, ch), X = offset + Math.floor(ph) * params.stride * L * sq;
         const St = cloneS(E.S);
         St.rx = X + g.root[0]; St.ry = g.root[1];
         St.lean = g.spineLean; St.tilt = g.pelvisTilt; St.twist = g.chestTwist; St.neck = g.neck + (params._neck || 0); St.head = g.headTilt + (params._head || 0);
@@ -1004,7 +1058,26 @@
       const Pc = u => u < al ? u * u / (2 * al * (1 - al / 2)) : (u - al / 2) / (1 - al / 2);
       const rEnd = (n / 2) / (T * (1 - al / 2));
       let phase = skidP ? (tau => tau <= T ? phS + (n / 2) * Pc(Math.max(0, tau) / T) : phE + (tau - T) * rEnd) : (tau => phS + (n / 2) * P(clamp(tau / T, 0, 1)));
-      let settle = (spec.settle || 0.4) * TS;
+      let settle = (spec.settle || 0.4) * TS, stE = n % 2 === 0 ? stance : other, mix = null, cut = t + T * (1 - al) - 0.04;
+      if (cv) {
+        const TR = 0.7, N = Math.round(TR * 240), ph0 = cv.phase(t), j0 = Math.ceil((ph0 - s0) * 2), flat = St => { const o = cloneS(St), x = St.rx; o.rx = 0; for (const s of SIDES) o.feet[s].x -= x; return o; };
+        const blend = (ph, w) => { const a = flat(cv.gaitS(ph)), b = flat(gaitS(ph)); for (const q of ['ry', 'lean', 'tilt', 'twist', 'neck', 'head', 'bend']) b[q] = lerp(a[q] || 0, b[q] || 0, w); for (const s of SIDES) { for (const q of ['x', 'y', 'a']) b.feet[s][q] = lerp(a.feet[s][q], b.feet[s][q], w); for (let j = 0; j < 3; j++) b.arms[s][j] = lerp(a.arms[s][j], b.arms[s][j], w); } if (w < 0.5) b.hands = a.hands; return b; };
+        const PH = [ph0]; for (let i = 1; i <= N; i++) PH.push(PH[i - 1] + lerp(cv.rate, rate, smooth((i - 0.5) / N)) / 240);
+        const ph1 = PH[N], frac = v => v - Math.floor(v); let XS = [], j = 0, Sr = p.stride * L * sq;
+        for (let pass = 0; pass < 7; pass++) {
+          params = Object.assign({}, p, { stride: Sr / (L * sq) }); XS = [0]; let last = blend(ph0, 0), hold = null;
+          for (let i = 1; i <= N; i++) { const w = smooth(i / N), now = blend(PH[i], w), sole = (St, s, pv) => { const q = St.feet[s], c = Math.cos(q.a), n = Math.sin(q.a); return [q.x + pv[0] * c - pv[1] * n, q.y + pv[0] * n + pv[1] * c]; }; let best = null; for (const s of SIDES) for (const pv of [pr.heel, pr.toe]) { const q = sole(now, s, pv), o = sole(last, s, pv), h = Math.max(q[1], o[1]) + (s === hold ? -0.012 : 0); if (!best || h < best.h) best = { h, s, d: o[0] - q[0] }; } hold = best.s; XS.push(XS[i - 1] + (best.h < 0.03 ? best.d : (PH[i] - PH[i - 1]) * lerp(cv.S, Sr, w))); last = now; }
+          if (pass === 0) j = Math.max(Math.ceil((ph1 + 0.55 - s0) * 2), Math.round((ph1 + (Dist - XS[N]) / Sr - s0) * 2));
+          phE = s0 + j / 2; stE = j % 2 === 0 ? 'near' : 'far';
+          offset = XS[N] - Math.floor(ph1) * Sr - GP.pose(params, ph1, ch).root[0];
+          const fin = offset + Math.floor(phE) * Sr + GP.pose(params, phE, ch).legs[stE].foot[0] - STD[stE];
+          if (pass < 6) Sr = Math.max(0.2 * L, Sr + 0.9 * (Dist - fin) / (phE - ph0));
+        }
+        const T2 = (phE - ph1) / rate + accel / 2; T = TR + T2; cut = t + T - accel - 0.04;
+        phase = tau => { const v = tau - TR; if (v < 0) { const q = Math.max(0, tau) * 240, i = Math.min(N - 1, Math.floor(q)); return lerp(PH[i], PH[i + 1], q - i); } return v < T2 - accel ? ph1 + rate * v : phE - rate * Math.pow(Math.max(0, T2 - v), 2) / (2 * accel); };
+        mix = tau => { const q = Math.max(0, tau) * 240, i = Math.min(N - 1, Math.floor(q)), St = blend(phase(tau), smooth(tau / TR)), x = lerp(XS[i], XS[i + 1], q - i); St.rx = x; for (const s of SIDES) St.feet[s].x += x; return St; };
+        mix.T = TR;
+      }
       if (g) {
         // strikes at tau = g, 2g, .. n g (phase phS - s0 + j/2); the first step starts slower
         T = n * g + 2 * s0 * g;
@@ -1012,7 +1085,7 @@
         settle = Math.ceil((2 * s0 * g + 0.2) / g - 1e-6) * g - 2 * s0 * g;   // stand still on a grid step
       }
       // settle target: plant the swing foot beside the last stance foot in the stand pose
-      const stE = n % 2 === 0 ? stance : other, otE = stE === 'near' ? 'far' : 'near';
+      const otE = stE === 'near' ? 'far' : 'near';
       const gEnd = gaitS(phE);
       const rootF = gEnd.feet[stE].x - STD[stE];
       const key = Object.assign({}, STAND, { x: rootF / L });
@@ -1023,12 +1096,14 @@
         const px = g.x + pv[0] * Math.cos(g.a) - pv[1] * Math.sin(g.a);
         standS.feet[stE] = { x: px - pv[0], a: 0, y: footY(0, 0) };
       }
-      const bi = spec.blendIn || 0, tg0 = t, tEnd = t + T + settle;
+      const bi = cv ? 0 : spec.blendIn || 0, tg0 = t, tEnd = t + T + settle;
       const Sentry = E.S;
-      list.push({ t0: tg0, end: tEnd, gait: true, at(tt) {
+      const S1 = params.stride * L * sq;
+      list.push({ t0: tg0, end: tEnd, gait: true, early: !!cv, carry: skidP || g ? null : { cut, phase: tt => phase(tt - tg0), gaitS, rate, duty: d, S: S1 }, at(tt) {
         const tau = tt - tg0;
         let St;
-        if (tau <= T || skidP) {
+        if (mix && tau < mix.T) St = mix(tau);
+        else if (tau <= T || skidP) {
           St = gaitS(phase(tau));
           if (bi > 0 && tau < bi) {
             const w = smooth(tau / bi);
@@ -1144,7 +1219,7 @@
 
     let prevEnd = -Infinity, prevName = null;
     for (const ev of bodyEvs) {
-      if (ev.t < prevEnd - 1e-4) D('overlap', ev.t, ev.line, `${ev.name} starts at ${ev.t.toFixed(2)}s but ${prevName} is still moving until ${prevEnd.toFixed(2)}s; it cuts that short. Start it at "+0" after the previous line to wait.`, 'warning');
+      if (ev.t < prevEnd - 1e-4 && !(ev.name === 'stepback' && +ev.args.v2)) D('overlap', ev.t, ev.line, `${ev.name} starts at ${ev.t.toFixed(2)}s but ${prevName} is still moving until ${prevEnd.toFixed(2)}s; it cuts that short. Start it at "+0" after the previous line to wait.`, 'warning');
       const cur = bodyAt(ev.t), prevSeg = segAt(ev.t);
       const spec = ev.spec;
       let list = [];
@@ -1161,7 +1236,7 @@
         list = useClip ? jumpClipSegs(spec, ev.t, cur, resolvePlace(ev.args.to, ev.t)[0], ev.args.height, prevSeg)
           : jumpSegs(spec, ev.t, cur, resolvePlace(ev.args.to, ev.t)[0], ev.args.height, ev.args.pose);
       } else if (ev.name === 'turn') {
-        list = [turnSeg(ev.t, cur, prevSeg)];
+        list = [ch.human && VIEWS.hasOwnProperty(ev.args.to) ? stepRound(ev.t, cur, 0) : turnSeg(ev.t, cur, prevSeg)];
       } else if (spec.user) {
         let t = ev.t, c = cur, pv = prevSeg;
         // an action that starts in a named pose (or says from: 'any') takes over from sitting or lying as it is;
@@ -1188,7 +1263,7 @@
       }
       if (!list.length) list = [keyedSeg(ev.t, cur, [Object.assign({}, STAND, { x: null, near: null, far: null, dur: 0.3 })], {})];
       // the first sub-segment starts at the event time
-      list[0].t0 = ev.t;
+      if (!list[0].early) list[0].t0 = ev.t;
       for (const s of list) segs.push(s);
       prevEnd = list[list.length - 1].end; prevName = ev.name;
       endOf[ev.i] = prevEnd;
@@ -1197,14 +1272,82 @@
     segs.sort((a, b) => a.t0 - b.t0);
 
     // ---------------------------------------------------------------- arms track
+    // ---------------------------------------------------------------- carrying a box (people with look 'v2')
+    // env.carry = { propName: scale }: two-handed props the stage draws in space. The box is held against the
+    // belly or lower chest, a hand low on each side, and follows the hands down to the floor and up again.
+    const MET = 0.3286;   // metres per head unit, as in src/body.js
+    function carryGeom(name) {
+      const size = env.carry && env.carry[name];
+      if (!ch.human || !size) return null;
+      const Q = ch.human.S, H = Q.H, z = Q.shW + Q.up * (0.16 + 0.3 * Q.w) - Q.fo * 0.37;   // where the drawn wrist sits sideways
+      const w = clamp(2 * z - 0.03, 0.17 * H, 0.33 * H) * size, h = 0.155 * H * size, d = 0.17 * H * size;
+      const belly = Q.belly > 0.05 ? Q.waist.f + 0.05 * Q.belly + Q.waist.r * (1 + 0.16 * Q.belly) : 0;
+      return { w, h, d, u: 0.36 + 0.16 * clamp(Q.belly, 0, 1), front: Math.max(belly, (Q.waist.f + Q.waist.r + Q.rib.f + Q.rib.r) / 2) + 0.012,
+        off: [d / 2 - 0.035, 0.27 * h],   // box centre from the drawn wrist
+        floor: 0.15 * H + d / 2 + 0.2 * w };        // box centre ahead of the pelvis when it stands on the floor
+    }
+    // put both drawn wrists on the box and say where the box is (metres, origin at the feet, x forward)
+    function carryPose(pose, st, C) {
+      const G = C.g, Q = ch.human.S, sol = CharRig.solve(ch, pose), J = sol.joints, ta = sol.angles.torso;
+      const root = [J.root[0] * MET, J.root[1] * MET], top = [J.neckBase[0] * MET, J.neckBase[1] * MET];
+      const TL = Math.hypot(top[0] - root[0], top[1] - root[1]) || 1, up = [(top[0] - root[0]) / TL, (top[1] - root[1]) / TL], fwd = [up[1], -up[0]];
+      const T = (u, f) => { const x = f + Q.hunch * (0.06 * u - 0.17 * Math.sin(Math.PI * Math.pow(u, 1.25))); return [root[0] + up[0] * u * TL + fwd[0] * x, root[1] + up[1] * u * TL + fwd[1] * x]; };
+      const q = smooth(clamp(((J.root[1] - A) / L - 0.55) / 0.3, 0, 1));   // 1 standing, 0 down in a squat
+      const front = T(G.u, G.front), shT = T(0.97, 0);
+      // never more than a bent arm away, so the elbows stay bent and close
+      const held = [front[0] + 0.035, front[1] - G.off[1]], far = 0.9 * (Q.up + Q.fo), dx = held[0] - shT[0], dy = held[1] - shT[1], dd = Math.hypot(dx, dy);
+      if (dd > far) { held[0] = shT[0] + dx * far / dd; held[1] = shT[1] + dy * far / dd; }
+      const want = [lerp(G.floor - G.off[0], held[0], q), lerp(Math.max(0.04, G.h / 2 - G.off[1]), held[1], q)];
+      let near = null;
+      for (const side of SIDES) {
+        const sg = side === 'near' ? 1 : -1, s0 = J['shoulder.' + side];
+        const fit = (v, z, l) => { const c = Math.sqrt(Math.max(0.05, 1 - (z / l) ** 2)); return [v[0] * c, v[1] * c]; };
+        const drawn = (e0, w0) => {   // the same spatial arm as src/body.js draws from the flat one
+          const d1 = [(e0[0] - s0[0]) * MET, (e0[1] - s0[1]) * MET], d2 = [(w0[0] - e0[0]) * MET, (w0[1] - e0[1]) * MET], l1 = Math.hypot(d1[0], d1[1]) || 1, l2 = Math.hypot(d2[0], d2[1]) || 1;
+          const bend = Math.acos(clamp((d1[0] * d2[0] + d1[1] * d2[1]) / (l1 * l2), -1, 1)), lift = clamp(d1[1] / l1 + 0.2, 0, 1);
+          const a1 = fit(d1, l1 * (0.16 + 0.3 * Q.w + 0.3 * lift) * (1 - 0.35 * lift), l1), a2 = fit(d2, -l2 * clamp(bend / 1.6, 0, 1) * lerp(0.42, 0.1, lift) + l2 * 0.05, l2);
+          return [shT[0] + a1[0] + a2[0], shT[1] + a1[1] + a2[1]];
+        };
+        const tg = [s0[0] + (want[0] - shT[0]) / MET, s0[1] + (want[1] - shT[1]) / MET];
+        let best = null, got = want;
+        for (let i = 0; i < 6; i++) {
+          let r = null, ang = null;
+          for (const sd of [-1, 1]) {
+            const k2 = CharRig.ik2(s0, tg, pr.upperArm, pr.foreArm, sd);
+            const ua = Math.atan2(k2.mid[1] - s0[1], k2.mid[0] - s0[0]), fa = Math.atan2(k2.end[1] - k2.mid[1], k2.end[0] - k2.mid[0]), el = wrapA(fa - ua);
+            if (el >= -1e-6 && (!r || sd < 0)) { r = k2; ang = [wrapA(ua - ta + Math.PI / 2), el, fa]; }
+          }
+          if (!r) break;
+          got = drawn(r.mid, r.end); best = ang;
+          tg[0] += (want[0] - got[0]) / MET; tg[1] += (want[1] - got[1]) / MET;
+        }
+        if (!best) continue;
+        const a = pose.arms[side], w = C.w;
+        a.shoulder += wrapA(best[0] - a.shoulder) * w; a.elbow += wrapA(best[1] - a.elbow) * w;
+        // the hand lies along the side of the box, fingers forward and a little down
+        a.wrist = lerp(a.wrist, clamp(wrapA(lerp(-0.5, -0.12, q) - best[2]), -1, 1), w);
+        if (side === 'near') near = [got, a];
+      }
+      if (!near) return null;
+      let at = near[0];
+      if (C.w < 1) {   // on the way there the box follows the hand as it is
+        const s1 = CharRig.solve(ch, pose).joints, w0 = s1['wrist.near'], s0 = s1['shoulder.near'];
+        at = [shT[0] + (w0[0] - s0[0]) * MET, shT[1] + (w0[1] - s0[1]) * MET];
+      }
+      const c = [at[0] + G.off[0], Math.max(G.h / 2, at[1] + G.off[1])];
+      return { c, size: [G.w, G.h, G.d], tilt: clamp((Math.atan2(up[0], up[1])) / D2R * 0.5, -10, 10) * q, view: pose.view || 0 };
+    }
+
     // persistent hold layer + transient gestures (each new gesture blends over the previous one)
     const holds = [], gestures = [];
+    // while a v2 person gives, throws or takes, that action moves the arms, not the holding pose
+    const v2Pairs = evs.filter(e => e.args && +e.args.v2 && /^(give|throwto)\.[ab]$/.test(e.name)), freeHold = t => { let o = 0; for (const e of v2Pairs) o = Math.max(o, Math.min(smooth((t - e.t) / (/^give/.test(e.name) ? 0.5 : 0.3)), smooth(((endOf[e.i] || e.t + 1.5) - (/b$/.test(e.name) ? 0.55 : 0) - t) / 0.35))); return 1 - o; };
     for (const ev of evs.filter(e => e.channel === 'arms')) {
       const spec = ev.spec;
       if (ev.name === 'hold') {
         const keys = spec.variants[ev.args.how] || spec.variants.front;
         const dur = keys.reduce((s, q) => s + q.dur, 0);
-        holds.push({ t0: ev.t, ev, keys, dur, end: Infinity, how: ev.args.how, prop: ev.args.prop });
+        holds.push({ t0: ev.t, ev, keys, dur, end: Infinity, how: ev.args.how, prop: ev.args.prop, carry: (ev.args.how || 'front') === 'front' ? carryGeom(ev.args.prop) : null });
         endOf[ev.i] = ev.t + dur;
         continue;
       }
@@ -1227,6 +1370,8 @@
       if (spec.mood) moodHints.push({ t: ev.t, mood: spec.mood, until: ev.t + kdur + hold + rel });
     }
     for (let i = 1; i < holds.length; i++) if (holds[i - 1].end > holds[i].t0) holds[i - 1].end = holds[i].t0;
+    // putdown() leaves a carried box on the ground: the hands let go at the bottom of the bend, not after standing up
+    for (const h of holds) if (h.carry) { const pd = evs.find(e => e.name === 'putdown' && e.t > h.t0 && e.t < h.end); if (pd) h.end = Math.min(h.end, pd.t + 1.25 * TS); }
     for (let i = 0; i + 1 < gestures.length; i++) gestures[i].cut = gestures[i + 1].t0 + (gestures[i + 1].keys[0] ? gestures[i + 1].keys[0].dur : 0.2);
 
     // value of a key sequence at time tau: { arms: {N:[..], F:[..]}, add, hands, stretch, wig }
@@ -1374,7 +1519,7 @@
         if (!st.airborne && Math.abs(dx) < maxD) pose.root[1] = Math.min(pose.root[1], fy + Math.sqrt(maxD * maxD - dx * dx));
         pose.arms[s] = { shoulder: S.arms[s][0], elbow: S.arms[s][1], wrist: S.arms[s][2], stretch: S.armStretch && S.armStretch[s] };
       }
-      pose.root[1] = Math.max(pose.root[1], 0.55 * pr.radius.hip);   // the seat never sinks into the ground
+      pose.root[1] = Math.max(pose.root[1], (ch.human ? 0.93 : 0.55) * pr.radius.hip);   // the seat never sinks into the ground
       return pose;
     }
     // stage position of a rig point for a state
@@ -1438,19 +1583,23 @@
       const handsOut = Object.assign({}, S.hands);
       const armStretch = { near: 1, far: 1 };
       // hold layer
-      let holdArm = null;
+      let holdArm = null, carry = null;
       for (const h of holds) {
         if (h.t0 > t || t >= h.end + 0.2) continue;
         const v = keyVals(h.keys, t - h.t0, h.ev.args, null);
         const fade = t >= h.end ? 1 - smooth((t - h.end) / 0.2) : 1;
-        const w = smooth((t - h.t0) / (h.keys[0].dur || 0.3)) * fade;
-        if (v.N) S.arms.near = S.arms.near.map((a, j) => lerp(a, v.N[j], w));
-        if (v.F) S.arms.far = S.arms.far.map((a, j) => lerp(a, v.F[j], w));
+        const w = smooth((t - h.t0) / (h.keys[0].dur || 0.3)) * fade * freeHold(t);
+        if (v.N) S.arms.near = S.arms.near.map((a, j) => lerp(a, h.ev.args.one ? [0.44, 1.31, -0.1][j] : v.N[j], w));   // one: a small thing in one hand, a little lower
+        if (v.F && !h.ev.args.one) S.arms.far = S.arms.far.map((a, j) => lerp(a, v.F[j], w));
         for (const f of Object.keys(add)) add[f] += (v.add[f] || 0) * w;
-        if (v.hands && w > 0.5) { handsOut.near = v.hands[0]; if (v.F) handsOut.far = v.hands[1]; }
+        if (v.hands && w > 0.5) { handsOut.near = v.hands[0]; if (v.F && !h.ev.args.one) handsOut.far = v.hands[1]; }
         const wt = clamp(+h.ev.args.weight || 0, 0, 1);   // a heavy load (docs/PROPS.md): lean back against it, knees give
-        if (wt > 0 && t < h.end) { add.lean -= 0.3 * wt * w; add.h -= 0.05 * L * wt * w; }
-        if (t >= h.t0 + (+h.ev.args.quick ? 0 : 0.6 * h.dur) && t < h.end + 0.1) heldInfo = { prop: h.prop, how: h.how, side: 'near' };
+        if (wt > 0 && t < h.end) {
+          const up = h.carry ? smooth(clamp(((st.S.ry - A) / L - 0.55) / 0.3, 0, 1)) : 1;   // no leaning back while down in a squat
+          add.lean -= (h.carry ? 0.14 * up : 0.3) * wt * w; add.h -= 0.05 * L * wt * w * up;
+        }
+        if (t >= h.t0 + (+h.ev.args.quick ? 0 : 0.6 * h.dur) && t < h.end + 0.1) heldInfo = { prop: h.prop, how: h.how, side: 'near', carry: !!h.carry };
+        if (h.carry) { const cw = (+h.ev.args.quick ? 1 : smooth((t - h.t0) / 0.3)) * fade; if (cw > 0) { carry = { g: h.carry, w: cw }; if (cw > 0.4) { handsOut.near = 'flat'; handsOut.far = 'flat'; } } }
         if (t < h.end) holdArm = h.how === 'front' ? null : 'near';
       }
       // gestures
@@ -1570,7 +1719,19 @@
         const tau = t - e.t;
         if (tau >= 0 && tau < 0.75) S.head += 0.2 * Math.sin(TAU * 2.67 * tau) * Math.sin(Math.PI * tau / 0.75) + 0.06 * Math.sin(Math.PI * tau / 0.75);
       }
-      return { st, S, held: heldInfo, eye: lk.eye, lookTh: lk.th, contacts };
+      // listening by itself: never over a scripted line; only the pelvis moves, so planted feet stay put
+      const lis = listenAt(t, st);
+      let eyeL = lk.eye;
+      if (lis) {
+        if (!looks.some(e => e.t <= t)) {
+          S.neck -= 0.22 * lis.th * lis.w; S.head -= 0.4 * lis.th * lis.w; S.head += lis.tilt;
+          eyeL = [lerp(lk.eye[0], 0.6, lis.w), lerp(lk.eye[1], clamp(lis.th / 0.7, -1, 1), lis.w)];
+        }
+        S.head += lis.nod; S.neck += 0.2 * lis.nod;
+        const sway = 0.06 * L * lis.sway;   // the pelvis moves over the feet: root and place together
+        S.rx += sway; st.x += st.facing * k * sway; S.lean += 0.03 * lis.sway;
+      }
+      return { st, S, held: heldInfo, carry, eye: eyeL, lookTh: lk.th, contacts, listen: lis };
     }
 
     // look value at t: pitch th (+ up) and eye offset; blends over 0.3 s from the previous look
@@ -1604,6 +1765,66 @@
       return { th: v.th * (1 - 0.6 * v.back), eye: [ex, ey] };
     }
 
+    // ---------------------------------------------------------------- listening (docs/SPEECH.md "Listeners")
+    // An idle person with look 'v2' who faces a near speaker listens by itself: looks over, nods now and then on a
+    // stressed word or a phrase end, lifts the brows, shifts the weight. env.hear() gives the others' lines.
+    // Everything is a function of name and time, so a frame is the same whenever it is asked for.
+    const chance = v => { let n = 2166136261; for (const c of String(env.name || skin.name || '') + '|' + v) n = Math.imul(n ^ c.charCodeAt(0), 16777619) >>> 0; return hash(n % 100003); };
+    // 0 while a scripted line of this actor runs, easing out before it and back in after it (faces and looks aside)
+    function freeAt(t) {
+      let w = 1;
+      for (const e of evs) {
+        if (e.channel === 'face' || e.channel === 'mood' || e.channel === 'look') continue;
+        const end = endOf[e.i];
+        if (e.t > t) w *= smooth((e.t - t) / 0.4);
+        else if (end !== undefined) w *= smooth((t - end) / 0.4);
+        if (w <= 0) return 0;
+      }
+      return w;
+    }
+    function listenAt(t, st) {
+      if (!ch.human || !env.hear || env.listen === false) return null;
+      const free = freeAt(t);
+      if (free <= 0) return null;
+      const pxm = k / 0.3286;
+      let best = null;
+      for (const q of env.hear()) {
+        const on = smooth((t - q.t - 0.1) / 0.45) * (1 - smooth((t - q.t - q.dur - 0.5) / 0.6));
+        if (on <= 0) continue;
+        const p = q.at(t), dx = (p.x - st.x) * st.facing / pxm;   // metres ahead of me
+        const w = free * on * smooth((dx - 0.1) / 0.3) * (1 - smooth((Math.abs(dx) - 3.5) / 1));
+        if (w > 0.001 && (!best || w > best.w)) best = { w, q, p, dx };
+      }
+      if (!best) return null;
+      const { w, q, p, dx } = best, at0 = q.t + 0.35 + 1.2 * chance('start' + q.t);   // each listener starts in its own time
+      let nod = 0, brow = 0, blink = 0, smile = 0, wide = 0, next = at0;
+      // a nod on a stressed word or a phrase end, two or three in five seconds
+      for (const b of q.stress.concat(q.ends).sort((a, b) => a - b)) {
+        const at = b + 0.1 + 0.2 * chance('d' + b.toFixed(2)), tau = t - at;
+        if (at >= next) {
+          next = at + 1.3 + 0.8 * chance('g' + b.toFixed(2));
+          if (tau > 0 && tau < 0.6) nod = 0.155 * (0.92 + 0.16 * chance('keen')) * Math.pow(Math.sin(Math.PI * tau / 0.6), 2);
+        }
+      }
+      // the face answers each phrase in turn: a small smile, then surprise (brows up, eyes wider), and so on
+      const first = chance('mood' + q.t) < 0.5 ? 0 : 1;
+      let from = q.t;
+      q.ends.forEach((end, i) => {
+        const on = from + 0.25 + 0.35 * chance('f' + i), u = smooth((t - on) / 0.25) * (i + 1 < q.ends.length ? 1 - smooth((t - end - 0.45) / 0.3) : 1);
+        if ((i + first) % 2) { brow += 1.1 * u; wide += 0.1 * u; } else { smile += 0.9 * u; brow += 0.25 * u; }
+        const bt = t - end - 0.5;
+        if (bt > 0 && bt < 0.17) blink = bt < 0.06 ? bt / 0.06 : 1 - (bt - 0.06) / 0.11;
+        from = end;
+      });
+      const eyeY = st.y - k * (A + L + pr.torso + pr.neck + 0.5);
+      const th = clamp(Math.atan2(eyeY - (p.y - 0.85 * p.h), Math.abs(dx) * pxm), -0.35, 0.4);
+      // once per line the weight goes over to the other leg, and the head takes a new angle
+      const shift = smooth((t - q.t - q.dur * (0.25 + 0.4 * chance('when' + q.t))) / 0.8);
+      const tilt = (chance('tilt' + q.t) < 0.5 ? -1 : 1) * 0.1 * smooth((t - q.t - q.dur * (0.3 + 0.35 * chance('tt' + q.t))) / 0.5);
+      return { w, th, nod: nod * w, brow: brow * w, blink: blink * w, smile: smile * w, wide: wide * w,
+        sway: (chance('side') < 0.5 ? -1 : 1) * shift * w, tilt: tilt * w };
+    }
+
     function blinkAmount(t) {
       let b = 0;
       const shape = d => d < 0 ? 0 : d < 0.06 ? d / 0.06 : d < 0.17 ? 1 - (d - 0.06) / 0.11 : 0;
@@ -1628,7 +1849,7 @@
     // gravity, air drag and wind; a light spring overlap on the arms, the head and the torso (bend
     // and squash, keeping area). Fixed steps of 1/60 s (4 substeps each) from t = 0, with cached
     // snapshots every 0.5 s: sample(t) gives the same frame in any order.
-    const chainSpecs = skin.chains || {};
+    const chainSpecs = skin.chains || (ch.human && ch.chains) || {};
     const chainNames = Object.keys(chainSpecs);
     const stiffOf = s => s.stiff === undefined ? 0.3 : s.stiff;
     const simNames = chainNames.filter(n => chainSpecs[n] && stiffOf(chainSpecs[n]) < 1 && Array.isArray(chainSpecs[n].seg) && chainSpecs[n].seg.length);
@@ -1944,6 +2165,7 @@
       const sp = speechAt(t), fp = faceAt(t);
       const swaps = { hand: S.hands.near, handFar: S.hands.far, mouth: sp ? (sp.u < 0.5 ? sp.a : sp.b) : (S.mouth || mood.mouth), eye: mood.eye, brow: mood.brow };
       pose.face = { blink, eye, mouth: swaps.mouth, turn: S.faceTurn || 0, browH: fp.browH, browLift: sp ? sp.emph : 0, browA: fp.browA, lid: fp.lid, smile: fp.smile, speaking: !!sp };
+      if (c.listen) { pose.face.browLift += c.listen.brow; pose.face.smile = (pose.face.smile || 0) + c.listen.smile; pose.face.lid = (pose.face.lid || 1) * (1 + c.listen.wide); pose.face.blink = Math.max(blink, c.listen.blink); }
       if (sp) Object.assign(pose.face, { open: sp.open, wide: sp.wide, round: sp.round, teeth: sp.teeth, tongue: sp.tongue, viseme: [sp.a, sp.b, sp.u] });
       const tk = S.talk;
       if (tk) {
@@ -1961,6 +2183,8 @@
       const hd = handsAt(t);
       if (hd) { pose.fingers = hd.fing; for (const s of SIDES) pose.arms[s].wrist += hd.wrist[s]; }
       pose.squash = S.squash.slice();
+      let box = null;
+      if (c.carry) { if (ch.human) { const v = Math.max(viewAt(t), st.view || 0); if (v > 0.001) pose.view = v; } box = carryPose(pose, st, c.carry); }
       const chains = {};
       if (sim && simNames.length) {
         const sol = CharRig.solve(ch, pose);
@@ -1983,8 +2207,11 @@
         const rest = { side: 90, up: -90 }[c.held.how];
         const tilt = rest === undefined ? 0 : clamp(0.25 * wrapA((hd - rest) * D2R) / D2R, -30, 30);
         held = { prop: c.held.prop, how: c.held.how, joint: sp, angle: tilt, handAngle: hd, hand: side, flip: st.facing };
+        if (c.held.carry && box) held.carry = box;
       }
-      return { x: st.x, y: st.y, facing: st.facing, pose, swaps, held, scale: k, height: H * k, offstage: !!st.offstage, mood: moodAt(t), airborne: !!st.airborne,
+      if (ch.human) { const v = Math.max(viewAt(t), st.view || 0); if (v > 0.001) pose.view = v; let gs = gestAt(t); const tk = says.length ? talkAt(t) : null; if (tk && tk.E > 0.002 && tk.T.amp + (tk.T.mouthHand ? 1 : 0) > 0) { gs = gs || {}; if (tk.T.mouthHand) gs.mouth = smooth(clamp(1.5 * tk.E - 0.3, 0, 1)); else { let q = 0; for (const e of evs) if ((e.channel === 'arms' || e.spec.user) && t > e.t - 0.3 && t < endOf[e.i] + 0.3) q = Math.max(q, Math.min(smooth((t - e.t + 0.3) / 0.3), smooth((endOf[e.i] + 0.3 - t) / 0.3))); gs.clear = clamp(tk.E * 2, 0, 1) * (1 - q); } } if (gs) pose.gest = gs; }
+      return { x: st.x, y: st.y, facing: st.facing, pose, swaps, held, scale: k, height: H * k, offstage: !!st.offstage, mood: moodAt(t), airborne: !!st.airborne, resting: pose.root[1] < (Math.abs(pose.spineLean || 0) > 0.9 ? 5 : 1.3) * pr.radius.hip,   // resting: the seat or the belly carries the weight
+       
         contacts: c.contacts && c.contacts.length ? c.contacts : null };
     }
 
@@ -2024,6 +2251,12 @@
         for (const q of c.keys) if (q._pts) for (const side of SIDES) if (q._pts[side]) out.push({ side, t: q.t * TS, target: q._pts[side], at: q['_tg' + side] });
         return out;
       },
+      // a box this person carries: its size and where it stands on the floor before a pickup (null: not carried this way)
+      carryBox(name) { const G = carryGeom(name); return G ? { size: [G.w, G.h, G.d], floor: G.floor * k / MET, m: k / MET } : null; },
+      // this actor's spoken lines (stressed syllables, phrase ends) and where it is, for the listeners
+      lines: () => says.map(q => ({ t: q.t, dur: q.dur, ends: q.ph.map(p => Math.min(p[1], q.t + q.dur)),
+        stress: CharSpeech && CharSpeech.beatTimes ? CharSpeech.beatTimes(q.cues, 0.45).map(v => q.t + v) : [] })),
+      place(t) { const st = bodyAt(t); return { x: st.x, y: st.y, h: H * k, offstage: !!st.offstage }; },
       sample,
       end(i) { return endOf[i] !== undefined ? endOf[i] : (events && events[i] && isFinite(+events[i].t) ? +events[i].t : 0); },
       diagnostics,
@@ -2041,9 +2274,12 @@
   }
 
   // SVG for one actor in its own space: origin = its feet (place it at sample.x, sample.y)
+  const bodyLib = () => typeof module === 'object' && module.exports ? require('./body.js') : globalThis.CharBody;
   function draw(skin, sample) {
     if (!sample || !sample.pose) return '';
-    const ch = isSkin(skin) ? skin : CharRig.skinCharacter(skin || {});
+    const ch = skin && skin.look === 'v2' && !skin.human ? CharRig.skinCharacter(skin) : isSkin(skin) ? skin : CharRig.skinCharacter(skin || {});
+    // both hands are on a carried box: the walking stick is out of the picture meanwhile
+    if (ch.human) return bodyLib().draw(sample.held && sample.held.carry && ch.human.wear.cane ? Object.assign({}, ch, { human: Object.assign({}, ch.human, { wear: Object.assign({}, ch.human.wear, { cane: undefined }) }) }) : ch, sample);
     return CharRig.render(ch, sample.pose, { x: 0, y: 0, scale: sample.scale, facing: sample.facing, squash: sample.pose.squash, layers: sample._layers });
   }
 

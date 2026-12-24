@@ -1,0 +1,7 @@
+film "Rex the dog: trots in and sits" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Rex = dog at 420
+
+0 cam: cut(to=640, zoom=2.09)
+0 Rex: trot(to=700)
++0 Rex: sit(wag=1)

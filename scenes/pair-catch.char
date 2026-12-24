@@ -1,0 +1,9 @@
+film "Catch!" 4.2s
+stage width=1280 ground=610 scale=100
+prop ball
+actor Kai = skin kai at 300
+actor Skye = skin skye at 980
+0 cam: cut(to=640, zoom=1)
+0 Kai: hold(prop=ball, how=side, quick=1), face(happy)
+0 Skye: face(happy)
+0.2 Kai: throwto(with=Skye, prop=ball)

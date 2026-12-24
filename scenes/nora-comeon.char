@@ -1,0 +1,6 @@
+film "Nora calls them over" 5s
+stage width=1280 ground=610 scale=82
+actor Nora = skin nora at 760
+0 Nora: walk(to=640)
++0.1 Nora: turn(), face(happy)
++0.1 Nora: beckon(times=2)

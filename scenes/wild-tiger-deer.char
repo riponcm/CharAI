@@ -1,0 +1,14 @@
+film "Tiger and deer: stalk, startle, chase" 5s
+stage width=6000 ground=600 scale=68
+puppet Doe = deer at 1277
+puppet Tig = tiger at 880
+
+0.0  cam: cut(to=1076, zoom=1.52)
+0.0  Doe: graze(for=1.0)
++0   Doe: look(at=Tig)
+1.65 Doe: startle(for=0.45)
++0   Doe: flee(from=Tig, speed=735, for=3.6)
+0.0  Tig: stalk(to=940, for=1.4)
++0   Tig: crouch(for=0.55)
++0   Tig: chase(Doe, for=3.7, speed=695, lead=0.45)
+1.95 cam: follow(Tig, over=0.7), zoom(1.66, over=0.9)

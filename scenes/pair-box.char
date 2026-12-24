@@ -1,0 +1,9 @@
+film "Hand over the box" 4.6s
+stage width=1280 ground=610 scale=94
+prop box as Parcel
+actor Kai = skin kai at 440
+actor Nora = skin nora at 800 facing left
+0 cam: cut(to=640, zoom=1)
+0 Kai: hold(prop=Parcel, how=front, weight=1, quick=1), face(happy)
+0 Nora: face(happy)
+0.3 Kai: give(with=Nora, prop=Parcel)

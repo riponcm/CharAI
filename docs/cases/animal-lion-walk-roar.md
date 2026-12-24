@@ -1,5 +1,7 @@
 # Case: lion walks in, roars, looks around
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-lion-walk-roar.webp)
 
 [Watch the clip](../../media/cases/animal-lion-walk-roar.mp4) · [Film](../../films/case-animal-lion-walk-roar/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -26,12 +28,12 @@ node tools/check.cjs films/case-animal-lion-walk-roar
 node tools/render.cjs films/case-animal-lion-walk-roar out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-lion-walk-roar/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-lion-walk-roar/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Lion: walk in, roar, look around" 5s
 stage width=1280 ground=560 scale=68
-puppet Leo = lion at 90
+puppet Leo = classic-lion at 90
 
 0.0  cam: cut(to=400, zoom=2.4)
 0.0  Leo: walk(to=330)
@@ -46,7 +48,7 @@ Each change below was run through `node tools/check.cjs films/case-animal-lion-w
 
 1. A shorter walk-in: change `walk(to=330)` to `walk(to=250)`.
 2. A faster walk: change `walk(to=330)` to `walk(to=330, speed=200)`.
-3. A lioness: copy `extras/puppets/lion.js`, drop the mane blobs in `head` and set `thick: 1`.
+3. A lioness: copy `extras/puppets/classic-lion.js`, drop the mane blobs in `head` and set `thick: 1`.
 
 ## Not right yet
 

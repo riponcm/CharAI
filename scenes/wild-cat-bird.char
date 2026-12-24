@@ -1,0 +1,12 @@
+film "Cat and bird: the pounce that comes too late" 5s
+stage width=1280 ground=600 scale=68
+puppet Moss = cat at 510
+puppet Pip = bird at 690 facing left
+
+0.0  cam: cut(to=575, zoom=3.0)
+0.0  Pip: peck()
+0.0  Moss: crouch(for=1.9)
++0   Moss: pounce(to=655)
+2.18 Pip: fly(to=485, arc=135)
+3.5  Moss: look(at=Pip)
+3.65 Pip: sing(for=1.2)

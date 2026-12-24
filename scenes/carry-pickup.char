@@ -1,0 +1,5 @@
+film "Tess picks up a heavy box" 4s
+stage width=1280 ground=665 scale=165
+prop box as Load at 710
+actor Tess = skin tess at 560
+0.3 Tess: pickup(prop=Load), face(determined)

@@ -1,5 +1,7 @@
 # Case: counting on the fingers
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/count.webp)
 
 [Watch the clip](../../media/cases/count.mp4) · [Film](../../films/case-count/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -29,8 +31,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "Counting on the fingers" 5s
 stage width=1280 ground=600 scale=60
-actor Vera = skin vera at 480
-actor Baker = skin baker at 840 facing left
+actor Vera = skin classic-vera at 480
+actor Baker = skin classic-baker at 840 facing left
 0 cam: frame(on=Vera, top=head, bottom=waist, x=0.4, over=0)
 0 Vera: idle(), look(at=Baker)
 0.1 Vera: count(n=3)
@@ -43,7 +45,7 @@ actor Baker = skin baker at 840 facing left
 Each change below was run through `node tools/check.cjs films/case-count` and printed `OK`. Copy the folder first if you want to keep the original.
 
 1. Another number: change `count(n=3)` to `count(n=5)` on both lines.
-2. Another skin: change `actor Vera = skin vera at 480` to `skin tess` (a shared skin in `skins/`).
+2. Another skin: change `actor Vera = skin classic-vera at 480` to `skin classic-tess` (a shared skin in `skins/`).
 3. A different count for Baker: change his line to `count(n=2), look(at=Vera)`.
 
 ## Not right yet

@@ -1,7 +1,7 @@
 # PROPS.md: objects the CharAI actors use
 
 A prop is one file in `extras/props/` (shared) or a film's `props/`, drawn in stage pixels at the usual
-actor scale (a 7-head grown-up is about 420 px tall at `scale=60`). Copy `extras/props/box.js`.
+actor scale (a new-look person is about height in metres x `scale` x 3 pixels tall). Copy `extras/props/box.js`.
 
 ## 1. The grip contract
 
@@ -21,6 +21,14 @@ actor scale (a 7-head grown-up is about 420 px tall at `scale=60`). Copy `extras
 
 The five reference props: `loaf` (one hand, 0.05), `ball` (one hand, 0.03, spins), `box` (two hands,
 0.6), `chair` (a seat, 0.35), `door` (an upright, 1).
+
+### A box carried by new-look people
+
+A prop with `carry: true` (the box) is held by a new-look person with `how=front` against the belly or lower chest, elbows bent,
+one hand on each side, leaning back a little. It is drawn in space, sized to the person (bigger for a big one, small for a
+child), between the body and the near arm. `scale=` on the prop line changes its size: `prop box as Load at 900 scale=1.2`.
+`pickup` lifts it from the floor; `putdown()` leaves it there by itself (a `drop(quiet=1)` after it is harmless). A walking
+stick is not drawn while both hands are on the box. Classic people hold the box as before.
 
 ## 2. In the script
 

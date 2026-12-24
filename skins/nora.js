@@ -1,15 +1,26 @@
-(function (g) {
-  (g.CharSkins = g.CharSkins || {}).nora = { name: 'nora', extends: 'mannequin',
-    build: { heads: 7, chest: 0.8, waist: 0.6, hips: 0.85 },
-    motion: { energy: 0.7 },
-    palette: { shirt: '#e2574c', jeans: '#3d5a8a', boot: '#5a3a28', hair: '#5a3a28' },
-    parts: {
-      torso: { cover: true, loose: 0.02, fill: 'shirt' },
-      arm: { cover: [0, 0.3], loose: 0.02, flat: 'end', fill: 'shirt' },
-      leg: [{ cover: [0, 1], loose: 0.02, fill: 'jeans' }, { cover: [0, 1], loose: 0.02, inset: -0.35, fill: 'jeansShade' },
-        { cover: [0.8, 1.02], loose: 0.03, flat: 'start', fill: 'boot' }],
-      hair: { d: 'M-0.5 0.6C-0.55 1.0 0.1 1.15 0.42 0.82C0.2 0.9 -0.1 0.85 -0.3 0.7Z', fill: 'hair' },
+// skins/nora.js - Nora, a practical woman of about thirty: red T-shirt, blue jeans, broad belt, boots, ponytail.
+(function (root, factory) {
+  const skin = factory();
+  if (typeof module === 'object' && module.exports) module.exports = skin;
+  else { root.CharSkins = root.CharSkins || {}; root.CharSkins[skin.name] = skin; }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  return {
+    name: 'nora', look: 'v2',
+    body: { height: 1.7, weight: 0.22, muscle: 0.3, bust: 0.35 },
+    motion: { weight: 0.35, energy: 0.65, age: 'adult' },
+    skin: '#e3a57a',
+    face: {
+      eyes: { color: 'grey', w: 0.21, h: 0.25 },
+      nose: { bridge: true }, jaw: 0.61, chin: 1.0, cheek: 0.9, smile: 0.4, lips: '#b05248', lashes: true,
+      brow: { t: 8.5, c: '#452616' },
     },
-    chains: { tail: { bone: 'head', at: [-0.45, 0.85], rest: 200, seg: [0.25, 0.22], width: [0.16, 0.14, 0.04],
-      fill: 'hair', layer: 'back', stiff: 0.35 } } };
-})(typeof self !== 'undefined' ? self : this);
+    hair: { style: 'ponytail', color: '#6a3a22', fringe: 'side', tie: '#d9382f' },
+    wear: {
+      top: { color: '#d9382f', sleeves: 0.6, length: 0.28, collar: 'round', trim: '#a82822' },
+      legs: { color: '#3f5f92', length: 1.85, wide: 0.25 },
+      belt: '#5a3524',
+    },
+    shoes: { style: 'boot', color: '#7a4a2c', sole: '#3c2418', cuff: '#d9382f' },
+  };
+});

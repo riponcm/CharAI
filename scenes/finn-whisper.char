@@ -1,0 +1,7 @@
+film "Finn whispers a secret" 4.5s
+stage width=1280 ground=610 scale=122
+actor Finn = skin finn at 640
+0 cam: frame(on=Finn, top=head, bottom=waist, x=0.5, pad=0.22, over=0)
+0 Finn: look(at=front)
+0.4 Finn: say("Psst! I found a map.", for=2.2, style=whisper)
+3.0 Finn: face(happy), nod()

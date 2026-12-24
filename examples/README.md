@@ -1,7 +1,8 @@
 # Examples: one `.char` file, one film
 
-Each file is a complete short film that runs with the shared library plus `examples/skins/` and
-`examples/actions/`. Run any of them from the engine folder:
+Each file is a complete short film that runs with the shared library. `examples/skins/` shows that a film folder
+may carry its own people (copies of seven library people), `examples/actions/` its own actions. Run any of them
+from the engine folder:
 
 ```
 node tools/check.cjs examples/hello.char                  # checks it, writes examples/hello.html (open to play)
@@ -12,8 +13,8 @@ node tools/sheet.cjs examples/hello.char sheet.png --n=8  # a contact sheet of 8
 | File | Shows | Length |
 | --- | --- | --- |
 | `hello.char` | the smallest film: walk in, wave, a speech bubble | 8 s |
-| `walk-run-jump.char` | walk, run, jump, skid; camera `cut`, `follow`, `zoom`, `pan` | 13 s |
-| `moods.char` | the same walk under four `mood` lines | 14 s |
+| `walk-run-jump.char` | walk, run, jump, skid, turn to the camera; camera `cut`, `follow`, `zoom`, `pan` | 13 s |
+| `moods.char` | the same walk under four `mood` lines, with `turn(to=front)` poses | 14 s |
 | `conversation.char` | `say` plus captions with `by=`, `look`, `face` | 13 s |
 | `hug-and-handover.char` | paired actions `hug` and `give` with a prop | 15 s |
 | `montage.char` | fifteen catalogue actions on five actors | 14 s |
@@ -39,6 +40,9 @@ puppet Pip = bird at branch      # an animal; prop lantern at 532 adds an object
 - **The camera** (`cam`) has `pan`, `follow`, `cut`, `zoom`, `shake`, `fade` and `frame`/`home`.
 - **Pairs**: `Kai: hug(with=Tot)` drives both actors. Actions are files in `actions/`.
 - `#` starts a comment. Names are case-sensitive.
+
+`host.html`, `page.html` and `timeline.html` are host pages (build `dist/char.js` first). For more, shorter films
+see the 206 scenes in `scenes/` ([docs/SCENES.md](../docs/SCENES.md)).
 
 Full reference: [docs/AUTHORING.md](../docs/AUTHORING.md), with [docs/ACTIONS.md](../docs/ACTIONS.md),
 [docs/SPEECH.md](../docs/SPEECH.md) and [docs/PAIRS.md](../docs/PAIRS.md).

@@ -8,7 +8,7 @@ set hillside
 actor Tess = skin tess at 640
 
 # a timed line is  <seconds> <who>: action(args)
-# enter() walks Tess in from off screen to her "at" place (700)
+# enter() walks Tess in from off screen to her "at" place (640)
 0.0  Tess: enter(from=left, speed=2), face(happy)
 
 # +0.2 means "0.2 s after Tess's previous line has finished"; the caption has its own absolute time

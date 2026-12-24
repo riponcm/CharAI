@@ -1,54 +1,81 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/header-dark.svg"><img src="docs/img/header-light.svg" alt="CharAI: draw any person as data, direct them with a script" width="1280"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/header-dark.webp"><img src="docs/img/header-light.webp" alt="CharAI: draw a character once, direct it with a script. A girl in a yellow raincoat runs in with her dog, turns to the camera and waves." width="1280"></picture>
 </p>
 
-<p align="center"><a href="#get-started-in-three-steps"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-quick-start-dark.svg"><img src="docs/img/btn-quick-start-light.svg" alt="Quick start"></picture></a><a href="#gallery"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-gallery-dark.svg"><img src="docs/img/btn-gallery-light.svg" alt="Gallery"></picture></a><a href="#evidence-in-short"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-evidence-dark.svg"><img src="docs/img/btn-evidence-light.svg" alt="Evidence"></picture></a><a href="docs/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-docs-dark.svg"><img src="docs/img/btn-docs-light.svg" alt="Docs"></picture></a><a href="SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-agent-skill-dark.svg"><img src="docs/img/btn-agent-skill-light.svg" alt="Agent skill"></picture></a></p>
+<p align="center"><a href="#get-started-in-three-steps"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-quick-start-dark.svg"><img src="docs/img/btn-quick-start-light.svg" alt="Quick start"></picture></a><a href="#all-206-scenes"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-gallery-dark.svg"><img src="docs/img/btn-gallery-light.svg" alt="Gallery"></picture></a><a href="#what-it-saves"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-evidence-dark.svg"><img src="docs/img/btn-evidence-light.svg" alt="Evidence"></picture></a><a href="docs/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-docs-dark.svg"><img src="docs/img/btn-docs-light.svg" alt="Docs"></picture></a><a href="SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-agent-skill-dark.svg"><img src="docs/img/btn-agent-skill-light.svg" alt="Agent skill"></picture></a></p>
 
 <p align="center">
   <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/badge-apache-2-dark.svg"><img src="docs/img/badge-apache-2-light.svg" alt="Apache 2.0"></picture></a>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/badge-side-view-dark.svg"><img src="docs/img/badge-side-view-light.svg" alt="Side view"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/badge-views-dark.svg"><img src="docs/img/badge-views-light.svg" alt="Turns to the camera"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/badge-no-dependencies-dark.svg"><img src="docs/img/badge-no-dependencies-light.svg" alt="No dependencies"></picture>
 </p>
 
 # CharAI: 2D character animation engine and AI agent skill
 
-CharAI is an open-source 2D character animation engine and agent skill (a Claude Code skill, usable by any agent that can read a skill file and run Node). It is for people and AI agents who want text to animation for human characters: the agent draws any human as a small data file (a skeletal rig skin, SVG paths), directs it with a short `.char` script, and CharAI supplies motion, physics, moods, lip sync and speech, two-character contact and props. Characters only, side view only. Every frame is a pure function of time (`seek(t)`), so any tool with a clock can drive it. No runtime dependencies: one script file, `dist/char.js`, and a `<char-stage>` web component. Export MP4, transparent WebM and ProRes, PNG sequence, or animated SVG. Scenery is not drawn; the host supplies it.
+Your AI agent describes a person or an animal in one small file. You direct it with a short text script. CharAI does the acting: walking, running, talking, hugging, carrying, moods, and hair and clothes that swing and settle. It is open source, runs in any browser, and works as a Claude Code skill.
+
+**[Watch the trailer](media/trailer.mp4)** (38 seconds) · **[Try it in your browser](https://riponcm.github.io/CharAI/playground/)** · **[Get started](#get-started-in-three-steps)**
+
+## One character, every scene
+
+<p align="center">
+  <a href="docs/SCENES.md#mia"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/one-character-dark.webp"><img src="docs/img/one-character-light.webp" alt="One character, every scene: ten short clips of the same girl playing at once, each made by a script of about 240 bytes" width="1280"></picture></a>
+</p>
+
+Most AI animation draws the character again for every clip, and you pay for it again each time. Here you make a character **once** and keep it:
+
+- **The same face in every shot.** The look lives in one file, so shot 40 matches shot 1.
+- **Long videos stay cheap.** A new scene is a few lines of script. The 206 scenes below average 200 bytes each.
+- **The physics is included.** Feet stay planted, weight shifts, and hair, coats and capes follow. Nobody has to describe that to an agent.
+- **Change one line, not the film.** Edit the script and render again.
+
+<p align="center">
+  <a href="media/mia-and-rex.mp4"><img src="media/mia-and-rex.webp" width="100%" alt="The twelve scenes of the one-minute film Mia and Rex, playing at once"></a>
+</p>
+
+**[Mia and Rex](media/mia-and-rex.mp4)** is a one-minute film: 12 scenes, six characters. Claude Sonnet made it with this skill for **166,394 tokens**, in one run. It drew nothing new: the characters came from the library, and its [scene scripts](films/mia-and-rex/) are 4.1 KB of text.
 
 ## Try it live
 
 <a href="https://riponcm.github.io/CharAI/playground/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/playground-dark.webp">
-    <img src="docs/img/playground-light.webp" width="100%" alt="The CharAI playground in use: the bird is chosen, named Kiwi, and made to hop, peck and fly by clicking buttons.">
+    <img src="docs/img/playground-light.webp" width="100%" alt="The CharAI playground in use: a character is chosen, named, and made to act by clicking buttons.">
   </picture>
 </a>
 
 **[Open the playground](https://riponcm.github.io/CharAI/playground/)**: nothing to install, it runs in your browser.
 
-<sub>**Things to try:** choose `bird`, name it Kiwi, then click hop, peck and fly · add a second character and click hug, or pair a tiger with a deer and click chase · type in the script box and the film replays · misspell `walk` to see the checker's hint · pick a ready scene from "Start from a ready script" · click "Copy share link" to send your scene to someone.</sub>
+<sub>**Things to try:** pick a character, give it a name and click its actions · add a second one and click hug · turn a person to the camera · pair a tiger with a deer and click chase · type in the script box and the film replays · click "Copy share link" to send your scene to someone, or "Download video" to save it as an MP4.</sub>
 
 ## Get started in three steps
 
-Needs Node 18 or newer. For pictures and video also Chrome or Edge, and ffmpeg for MP4.
+Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpeg for MP4.
 
 **With Claude Code (the skill).** Only Claude models have been tried.
 
-1. `git clone https://github.com/riponcm/CharAI .claude/skills/charai`
-2. `cd .claude/skills/charai && npm install`
-3. Ask Claude Code: "Use CharAI to draw a character, a tall grandmother with a silver bun and a green cardigan, and show me her cast sheet."
+1. In your project folder, run these four lines. They fetch the engine without the gallery videos.
+   ```
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
+   cd .claude/skills/charai
+   git sparse-checkout set src skins extras actions tools examples scenes films dist docs/cases
+   npm install
+   ```
+2. Start Claude Code in that project.
+3. Ask: "Use CharAI to make a character, a tall grandmother with a silver bun and a green cardigan, and show her walking in and waving."
 
 **By yourself, with the engine.**
 
-1. `git clone https://github.com/riponcm/CharAI && cd CharAI && npm install`
-2. `node tools/check.cjs examples/hello.char`
-3. `node tools/render.cjs examples/hello.char hello.mp4` and watch eight seconds of a girl walking in and waving.
+1. Run the same four lines, with `CharAI` in place of `.claude/skills/charai`.
+2. `node tools/check.cjs scenes/mia-hello.char`
+3. `node tools/render.cjs scenes/mia-hello.char mia.mp4 --bg=warm`
 
 Your own page, a video editor, making a character, and what to do when a step fails: [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md).
 
 <table>
   <tr>
     <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-any-body-from-numbers-dark.webp"><img src="docs/img/feature-any-body-from-numbers-light.webp" alt="Any body from numbers: six very different bodies jump for joy" width="280"></picture></td>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-physics-that-settles-dark.webp"><img src="docs/img/feature-physics-that-settles-light.webp" alt="Physics that settles: hair and scarf swing and settle after a stop" width="280"></picture></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-physics-that-settles-dark.webp"><img src="docs/img/feature-physics-that-settles-light.webp" alt="Physics that settles: hair and clothes swing and settle after a stop" width="280"></picture></td>
     <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/feature-moods-change-the-walk-dark.webp"><img src="docs/img/feature-moods-change-the-walk-light.webp" alt="Moods change the walk: happy, sad and angry" width="280"></picture></td>
   </tr>
   <tr>
@@ -58,7 +85,7 @@ Your own page, a video editor, making a character, and what to do when a step fa
   </tr>
 </table>
 
-## The .char script
+## The script
 
 A film is plain text. This one is complete:
 
@@ -66,181 +93,192 @@ A film is plain text. This one is complete:
 film "Hello" 6s
 actor Kai = skin kai at 160
 0.0 Kai: walk(to=700), face(happy)
-2.0 Kai: say("Nice to meet you.", for=2)
++0  Kai: turn(to=front)
++0  Kai: say("Nice to meet you.", for=2)
 ```
 
-Each line is a time, an actor and calls such as `walk`, `face`, `say`, `hug`. More single-file examples: [`examples/`](examples/). Full syntax: [`docs/AUTHORING.md`](docs/AUTHORING.md).
+Each line is a time, an actor and what they do. Full syntax: [`docs/AUTHORING.md`](docs/AUTHORING.md).
 
-## With and without CharAI
+## All 206 scenes
 
-"Without" means an agent hand-codes each film; the measured baseline is the Lemo-Opuscar style-library workflow.
+<p align="center">
+  <a href="media/trailer.mp4"><img src="media/trailer.webp" width="100%" alt="The trailer: 42 characters and 206 scenes, all playing at once"></a>
+</p>
+
+27 people and 15 animals, free to use in your own films. Every clip is 5 seconds or less and comes with the script that made it. Click a clip to watch it, or open the **[scene library](https://riponcm.github.io/CharAI/gallery/scenes.html)** to search, filter, and copy a script or a ready prompt for your agent.
+
+### When characters meet
+
+<!-- scenes:together -->
+**Together** · [scripts](docs/SCENES.md#together)
+
+<p>
+<a href="media/scenes/pair-block.mp4"><img src="media/scenes/pair-block.webp" width="158" alt="Nice try, Captain" title="Nice try, Captain"></a>
+<a href="media/scenes/pair-box.mp4"><img src="media/scenes/pair-box.webp" width="158" alt="Hand over the box" title="Hand over the box"></a>
+<a href="media/scenes/pair-catch.mp4"><img src="media/scenes/pair-catch.webp" width="158" alt="Catch!" title="Catch!"></a>
+<a href="media/scenes/pair-comfort.mp4"><img src="media/scenes/pair-comfort.webp" width="158" alt="Mia cheers up Gigi" title="Mia cheers up Gigi"></a>
+<a href="media/scenes/pair-elders.mp4"><img src="media/scenes/pair-elders.webp" width="158" alt="Gramps hugs Gran" title="Gramps hugs Gran"></a>
+<a href="media/scenes/pair-fall.mp4"><img src="media/scenes/pair-fall.webp" width="158" alt="Play boxing: the big tumble" title="Play boxing: the big tumble"></a>
+<a href="media/scenes/pair-handshake.mp4"><img src="media/scenes/pair-handshake.webp" width="158" alt="Otto and Rosa shake hands" title="Otto and Rosa shake hands"></a>
+<a href="media/scenes/pair-highfive.mp4"><img src="media/scenes/pair-highfive.webp" width="158" alt="High five!" title="High five!"></a>
+<a href="media/scenes/pair-hug.mp4"><img src="media/scenes/pair-hug.webp" width="158" alt="Two friends hug" title="Two friends hug"></a>
+<a href="media/scenes/pair-kneel.mp4"><img src="media/scenes/pair-kneel.webp" width="158" alt="Bram kneels to hug Mia" title="Bram kneels to hug Mia"></a>
+<a href="media/scenes/pair-loaf.mp4"><img src="media/scenes/pair-loaf.webp" width="158" alt="A loaf for the neighbour" title="A loaf for the neighbour"></a>
+<a href="media/scenes/pair-pat.mp4"><img src="media/scenes/pair-pat.webp" width="158" alt="Well done, Ren" title="Well done, Ren"></a>
+<a href="media/scenes/pair-shove.mp4"><img src="media/scenes/pair-shove.webp" width="158" alt="Hey, stop that" title="Hey, stop that"></a>
+</p>
+
+**Carrying, stumbling, listening** · [scripts](docs/SCENES.md#carrying-stumbling-listening)
+
+<p>
+<a href="media/scenes/carry-bigman.mp4"><img src="media/scenes/carry-bigman.webp" width="158" alt="Bram carries a heavy box" title="Bram carries a heavy box"></a>
+<a href="media/scenes/carry-kai.mp4"><img src="media/scenes/carry-kai.webp" width="158" alt="Kai carries a heavy box" title="Kai carries a heavy box"></a>
+<a href="media/scenes/carry-mia.mp4"><img src="media/scenes/carry-mia.webp" width="158" alt="Mia carries a heavy box" title="Mia carries a heavy box"></a>
+<a href="media/scenes/carry-pickup.mp4"><img src="media/scenes/carry-pickup.webp" width="158" alt="Tess picks up a heavy box" title="Tess picks up a heavy box"></a>
+<a href="media/scenes/carry-putdown.mp4"><img src="media/scenes/carry-putdown.webp" width="158" alt="Zuri sets a box down" title="Zuri sets a box down"></a>
+<a href="media/scenes/listen-three.mp4"><img src="media/scenes/listen-three.webp" width="158" alt="Two friends listen to Rosa" title="Two friends listen to Rosa"></a>
+<a href="media/scenes/listen-two.mp4"><img src="media/scenes/listen-two.webp" width="158" alt="Nora listens to Otto" title="Nora listens to Otto"></a>
+<a href="media/scenes/stumble-gran.mp4"><img src="media/scenes/stumble-gran.webp" width="158" alt="Gran trips and catches herself" title="Gran trips and catches herself"></a>
+<a href="media/scenes/stumble-tallwoman.mp4"><img src="media/scenes/stumble-tallwoman.webp" width="158" alt="A tall woman catches her toe" title="A tall woman catches her toe"></a>
+</p>
+
+**Animals together** · [scripts](docs/SCENES.md#animals-together)
+
+<p>
+<a href="media/scenes/wild-bear-monkey.mp4"><img src="media/scenes/wild-bear-monkey.webp" width="158" alt="Bear and monkey: whose fruit is it" title="Bear and monkey: whose fruit is it"></a>
+<a href="media/scenes/wild-cat-bird.mp4"><img src="media/scenes/wild-cat-bird.webp" width="158" alt="Cat and bird: the pounce that comes too late" title="Cat and bird: the pounce that comes too late"></a>
+<a href="media/scenes/wild-dog-child.mp4"><img src="media/scenes/wild-dog-child.webp" width="158" alt="Dog and child: nice to meet you" title="Dog and child: nice to meet you"></a>
+<a href="media/scenes/wild-elephant-bird.mp4"><img src="media/scenes/wild-elephant-bird.webp" width="158" alt="Elephant and bird: a small visitor" title="Elephant and bird: a small visitor"></a>
+<a href="media/scenes/wild-lion-elephant.mp4"><img src="media/scenes/wild-lion-elephant.webp" width="158" alt="Lion and elephant: a standoff" title="Lion and elephant: a standoff"></a>
+<a href="media/scenes/wild-snake-frog.mp4"><img src="media/scenes/wild-snake-frog.webp" width="158" alt="Snake and frog: a miss" title="Snake and frog: a miss"></a>
+<a href="media/scenes/wild-tiger-deer.mp4"><img src="media/scenes/wild-tiger-deer.webp" width="158" alt="Tiger and deer: stalk, startle, chase" title="Tiger and deer: stalk, startle, chase"></a>
+<a href="media/scenes/wild-zebra-herd.mp4"><img src="media/scenes/wild-zebra-herd.webp" width="158" alt="Zebras: a family on the run" title="Zebras: a family on the run"></a>
+</p>
+<!-- /scenes:together -->
+
+### People
+
+<!-- scenes:people -->
+<table>
+<tr><td><b><a href="docs/CHARACTERS.md#athlete">athlete</a></b><br><sub><a href="docs/SCENES.md#athlete">scripts</a></sub></td><td><a href="media/scenes/athlete-hurdle.mp4"><img src="media/scenes/athlete-hurdle.webp" width="124" alt="Clear the hurdle" title="Clear the hurdle"></a> <a href="media/scenes/athlete-ready.mp4"><img src="media/scenes/athlete-ready.webp" width="124" alt="Easy" title="Easy"></a> <a href="media/scenes/athlete-sprint.mp4"><img src="media/scenes/athlete-sprint.webp" width="124" alt="Personal best" title="Personal best"></a> <a href="media/scenes/athlete-winner.mp4"><img src="media/scenes/athlete-winner.webp" width="124" alt="First place" title="First place"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#baker">baker</a></b><br><sub><a href="docs/SCENES.md#baker">scripts</a></sub></td><td><a href="media/scenes/baker-clap.mp4"><img src="media/scenes/baker-clap.webp" width="124" alt="The bread is ready" title="The bread is ready"></a> <a href="media/scenes/baker-laugh.mp4"><img src="media/scenes/baker-laugh.webp" width="124" alt="The Baker has a belly laugh" title="The Baker has a belly laugh"></a> <a href="media/scenes/baker-proud.mp4"><img src="media/scenes/baker-proud.webp" width="124" alt="The Baker shows off" title="The Baker shows off"></a> <a href="media/scenes/baker-yawn.mp4"><img src="media/scenes/baker-yawn.webp" width="124" alt="The Baker is up before the sun" title="The Baker is up before the sun"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#bigman">bigman</a></b><br><sub><a href="docs/SCENES.md#bigman">scripts</a></sub></td><td><a href="media/scenes/bigman-hurry.mp4"><img src="media/scenes/bigman-hurry.webp" width="124" alt="Bigman hurries" title="Bigman hurries"></a> <a href="media/scenes/bigman-laugh.mp4"><img src="media/scenes/bigman-laugh.webp" width="124" alt="Bigman gets the joke" title="Bigman gets the joke"></a> <a href="media/scenes/bigman-shrug.mp4"><img src="media/scenes/bigman-shrug.webp" width="124" alt="Bigman does not mind" title="Bigman does not mind"></a> <a href="media/scenes/bigman-shy.mp4"><img src="media/scenes/bigman-shy.webp" width="124" alt="Bigman says hello, shyly" title="Bigman says hello, shyly"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#bram">bram</a></b><br><sub><a href="docs/SCENES.md#bram">scripts</a></sub></td><td><a href="media/scenes/bram-angry.mp4"><img src="media/scenes/bram-angry.webp" width="124" alt="Bram is angry" title="Bram is angry"></a> <a href="media/scenes/bram-forgot.mp4"><img src="media/scenes/bram-forgot.webp" width="124" alt="Bram forgot his bait" title="Bram forgot his bait"></a> <a href="media/scenes/bram-laugh.mp4"><img src="media/scenes/bram-laugh.webp" width="124" alt="Bram laughs" title="Bram laughs"></a> <a href="media/scenes/bram-sit.mp4"><img src="media/scenes/bram-sit.webp" width="124" alt="Bram sits down" title="Bram sits down"></a> <a href="media/scenes/bram-yawn.mp4"><img src="media/scenes/bram-yawn.webp" width="124" alt="Bram yawns and stretches" title="Bram yawns and stretches"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#captain">captain</a></b><br><sub><a href="docs/SCENES.md#captain">scripts</a></sub></td><td><a href="media/scenes/captain-angry.mp4"><img src="media/scenes/captain-angry.webp" width="124" alt="The Captain has had enough" title="The Captain has had enough"></a> <a href="media/scenes/captain-lookout.mp4"><img src="media/scenes/captain-lookout.webp" width="124" alt="The Captain looks out to sea" title="The Captain looks out to sea"></a> <a href="media/scenes/captain-salute.mp4"><img src="media/scenes/captain-salute.webp" width="124" alt="The Captain salutes" title="The Captain salutes"></a> <a href="media/scenes/captain-stroll.mp4"><img src="media/scenes/captain-stroll.webp" width="124" alt="The Captain takes his walk" title="The Captain takes his walk"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#duchess">duchess</a></b><br><sub><a href="docs/SCENES.md#duchess">scripts</a></sub></td><td><a href="media/scenes/duchess-dismiss.mp4"><img src="media/scenes/duchess-dismiss.webp" width="124" alt="Her Grace is not amused" title="Her Grace is not amused"></a> <a href="media/scenes/duchess-entrance.mp4"><img src="media/scenes/duchess-entrance.webp" width="124" alt="Her Grace arrives" title="Her Grace arrives"></a> <a href="media/scenes/duchess-shock.mp4"><img src="media/scenes/duchess-shock.webp" width="124" alt="Well, I never" title="Well, I never"></a> <a href="media/scenes/duchess-wait.mp4"><img src="media/scenes/duchess-wait.webp" width="124" alt="Her Grace waits" title="Her Grace waits"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#finn">finn</a></b><br><sub><a href="docs/SCENES.md#finn">scripts</a></sub></td><td><a href="media/scenes/finn-cold.mp4"><img src="media/scenes/finn-cold.webp" width="124" alt="Finn is cold" title="Finn is cold"></a> <a href="media/scenes/finn-scared.mp4"><img src="media/scenes/finn-scared.webp" width="124" alt="Finn is scared" title="Finn is scared"></a> <a href="media/scenes/finn-sneak.mp4"><img src="media/scenes/finn-sneak.webp" width="124" alt="Finn sneaks" title="Finn sneaks"></a> <a href="media/scenes/finn-trip.mp4"><img src="media/scenes/finn-trip.webp" width="124" alt="Finn trips" title="Finn trips"></a> <a href="media/scenes/finn-whisper.mp4"><img src="media/scenes/finn-whisper.webp" width="124" alt="Finn whispers a secret" title="Finn whispers a secret"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#gramps">gramps</a></b><br><sub><a href="docs/SCENES.md#gramps">scripts</a></sub></td><td><a href="media/scenes/gramps-bus.mp4"><img src="media/scenes/gramps-bus.webp" width="124" alt="Gramps runs for the bus" title="Gramps runs for the bus"></a> <a href="media/scenes/gramps-clap.mp4"><img src="media/scenes/gramps-clap.webp" width="124" alt="Gramps is delighted" title="Gramps is delighted"></a> <a href="media/scenes/gramps-forgot.mp4"><img src="media/scenes/gramps-forgot.webp" width="124" alt="Where was I going" title="Where was I going"></a> <a href="media/scenes/gramps-watch.mp4"><img src="media/scenes/gramps-watch.webp" width="124" alt="Is that the time" title="Is that the time"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#gran">gran</a></b><br><sub><a href="docs/SCENES.md#gran">scripts</a></sub></td><td><a href="media/scenes/gran-dance.mp4"><img src="media/scenes/gran-dance.webp" width="124" alt="Gran dances a little" title="Gran dances a little"></a> <a href="media/scenes/gran-laugh.mp4"><img src="media/scenes/gran-laugh.webp" width="124" alt="Gran has a good laugh" title="Gran has a good laugh"></a> <a href="media/scenes/gran-scold.mp4"><img src="media/scenes/gran-scold.webp" width="124" alt="Gran tells someone off" title="Gran tells someone off"></a> <a href="media/scenes/gran-walk.mp4"><img src="media/scenes/gran-walk.webp" width="124" alt="Gran takes a stroll" title="Gran takes a stroll"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#kai">kai</a></b><br><sub><a href="docs/SCENES.md#kai">scripts</a></sub></td><td><a href="media/scenes/kai-hello.mp4"><img src="media/scenes/kai-hello.webp" width="124" alt="Kai waves hello" title="Kai waves hello"></a> <a href="media/scenes/kai-joy.mp4"><img src="media/scenes/kai-joy.webp" width="124" alt="Kai runs in and jumps for joy" title="Kai runs in and jumps for joy"></a> <a href="media/scenes/kai-proud.mp4"><img src="media/scenes/kai-proud.webp" width="124" alt="Kai draws himself up" title="Kai draws himself up"></a> <a href="media/scenes/kai-sneak.mp4"><img src="media/scenes/kai-sneak.webp" width="124" alt="Kai sneaks" title="Kai sneaks"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#mannequin">mannequin</a></b><br><sub><a href="docs/SCENES.md#mannequin">scripts</a></sub></td><td><a href="media/scenes/mannequin-jump.mp4"><img src="media/scenes/mannequin-jump.webp" width="124" alt="Mannequin jumps" title="Mannequin jumps"></a> <a href="media/scenes/mannequin-run.mp4"><img src="media/scenes/mannequin-run.webp" width="124" alt="Mannequin runs" title="Mannequin runs"></a> <a href="media/scenes/mannequin-turn.mp4"><img src="media/scenes/mannequin-turn.webp" width="124" alt="Mannequin turns to camera" title="Mannequin turns to camera"></a> <a href="media/scenes/mannequin-walk.mp4"><img src="media/scenes/mannequin-walk.webp" width="124" alt="Mannequin walks" title="Mannequin walks"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#mia">mia</a></b><br><sub><a href="docs/SCENES.md#mia">scripts</a></sub></td><td><a href="media/scenes/mia-fall.mp4"><img src="media/scenes/mia-fall.webp" width="124" alt="Mia falls on her bottom" title="Mia falls on her bottom"></a> <a href="media/scenes/mia-hello.mp4"><img src="media/scenes/mia-hello.webp" width="124" alt="Mia says hello" title="Mia says hello"></a> <a href="media/scenes/mia-shy.mp4"><img src="media/scenes/mia-shy.webp" width="124" alt="Mia is shy" title="Mia is shy"></a> <a href="media/scenes/mia-skip.mp4"><img src="media/scenes/mia-skip.webp" width="124" alt="Mia skips along" title="Mia skips along"></a> <a href="media/scenes/mia-tantrum.mp4"><img src="media/scenes/mia-tantrum.webp" width="124" alt="Mia has a tantrum" title="Mia has a tantrum"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#nora">nora</a></b><br><sub><a href="docs/SCENES.md#nora">scripts</a></sub></td><td><a href="media/scenes/nora-check.mp4"><img src="media/scenes/nora-check.webp" width="124" alt="Nora checks the track" title="Nora checks the track"></a> <a href="media/scenes/nora-comeon.mp4"><img src="media/scenes/nora-comeon.webp" width="124" alt="Nora calls them over" title="Nora calls them over"></a> <a href="media/scenes/nora-hurry.mp4"><img src="media/scenes/nora-hurry.webp" width="124" alt="Nora has places to be" title="Nora has places to be"></a> <a href="media/scenes/nora-leap.mp4"><img src="media/scenes/nora-leap.webp" width="124" alt="Nora clears the gap" title="Nora clears the gap"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#oldman">oldman</a></b><br><sub><a href="docs/SCENES.md#oldman">scripts</a></sub></td><td><a href="media/scenes/oldman-greet.mp4"><img src="media/scenes/oldman-greet.webp" width="124" alt="A slow greeting" title="A slow greeting"></a> <a href="media/scenes/oldman-no.mp4"><img src="media/scenes/oldman-no.webp" width="124" alt="Not so fast" title="Not so fast"></a> <a href="media/scenes/oldman-sky.mp4"><img src="media/scenes/oldman-sky.webp" width="124" alt="The Old Man reads the sky" title="The Old Man reads the sky"></a> <a href="media/scenes/oldman-think.mp4"><img src="media/scenes/oldman-think.webp" width="124" alt="The Old Man considers" title="The Old Man considers"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#otto">otto</a></b><br><sub><a href="docs/SCENES.md#otto">scripts</a></sub></td><td><a href="media/scenes/otto-bow.mp4"><img src="media/scenes/otto-bow.webp" width="124" alt="Otto bows" title="Otto bows"></a> <a href="media/scenes/otto-explain.mp4"><img src="media/scenes/otto-explain.webp" width="124" alt="Otto explains" title="Otto explains"></a> <a href="media/scenes/otto-late.mp4"><img src="media/scenes/otto-late.webp" width="124" alt="Otto checks the time" title="Otto checks the time"></a> <a href="media/scenes/otto-think.mp4"><img src="media/scenes/otto-think.webp" width="124" alt="Otto has an idea" title="Otto has an idea"></a> <a href="media/scenes/otto-trudge.mp4"><img src="media/scenes/otto-trudge.webp" width="124" alt="Otto walks slowly" title="Otto walks slowly"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#pia">pia</a></b><br><sub><a href="docs/SCENES.md#pia">scripts</a></sub></td><td><a href="media/scenes/pia-clap.mp4"><img src="media/scenes/pia-clap.webp" width="124" alt="Pia claps" title="Pia claps"></a> <a href="media/scenes/pia-dance.mp4"><img src="media/scenes/pia-dance.webp" width="124" alt="Pia dances" title="Pia dances"></a> <a href="media/scenes/pia-goal.mp4"><img src="media/scenes/pia-goal.webp" width="124" alt="Pia celebrates" title="Pia celebrates"></a> <a href="media/scenes/pia-shrug.mp4"><img src="media/scenes/pia-shrug.webp" width="124" alt="Pia does not know" title="Pia does not know"></a> <a href="media/scenes/pia-sprint.mp4"><img src="media/scenes/pia-sprint.webp" width="124" alt="Pia sprints and jumps" title="Pia sprints and jumps"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#ren">ren</a></b><br><sub><a href="docs/SCENES.md#ren">scripts</a></sub></td><td><a href="media/scenes/ren-count.mp4"><img src="media/scenes/ren-count.webp" width="124" alt="Ren counts it out" title="Ren counts it out"></a> <a href="media/scenes/ren-dash.mp4"><img src="media/scenes/ren-dash.webp" width="124" alt="Ren dashes" title="Ren dashes"></a> <a href="media/scenes/ren-idea.mp4"><img src="media/scenes/ren-idea.webp" width="124" alt="Ren has an idea" title="Ren has an idea"></a> <a href="media/scenes/ren-sneak.mp4"><img src="media/scenes/ren-sneak.webp" width="124" alt="Ren sneaks up and peeps" title="Ren sneaks up and peeps"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#rosa">rosa</a></b><br><sub><a href="docs/SCENES.md#rosa">scripts</a></sub></td><td><a href="media/scenes/rosa-cry.mp4"><img src="media/scenes/rosa-cry.webp" width="124" alt="Rosa cries" title="Rosa cries"></a> <a href="media/scenes/rosa-curtsy.mp4"><img src="media/scenes/rosa-curtsy.webp" width="124" alt="Rosa takes her bow" title="Rosa takes her bow"></a> <a href="media/scenes/rosa-gasp.mp4"><img src="media/scenes/rosa-gasp.webp" width="124" alt="Rosa is shocked" title="Rosa is shocked"></a> <a href="media/scenes/rosa-proud.mp4"><img src="media/scenes/rosa-proud.webp" width="124" alt="Rosa is proud" title="Rosa is proud"></a> <a href="media/scenes/rosa-sing.mp4"><img src="media/scenes/rosa-sing.webp" width="124" alt="Rosa sings" title="Rosa sings"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#skye">skye</a></b><br><sub><a href="docs/SCENES.md#skye">scripts</a></sub></td><td><a href="media/scenes/skye-bus.mp4"><img src="media/scenes/skye-bus.webp" width="124" alt="Skye flags down the bus" title="Skye flags down the bus"></a> <a href="media/scenes/skye-dance.mp4"><img src="media/scenes/skye-dance.webp" width="124" alt="Skye dances to her song" title="Skye dances to her song"></a> <a href="media/scenes/skye-look.mp4"><img src="media/scenes/skye-look.webp" width="124" alt="Skye takes in the city" title="Skye takes in the city"></a> <a href="media/scenes/skye-stroll.mp4"><img src="media/scenes/skye-stroll.webp" width="124" alt="Skye strolls with music on" title="Skye strolls with music on"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#tallwoman">tallwoman</a></b><br><sub><a href="docs/SCENES.md#tallwoman">scripts</a></sub></td><td><a href="media/scenes/tallwoman-daydream.mp4"><img src="media/scenes/tallwoman-daydream.webp" width="124" alt="Head in the clouds" title="Head in the clouds"></a> <a href="media/scenes/tallwoman-late.mp4"><img src="media/scenes/tallwoman-late.webp" width="124" alt="Iris remembers the time" title="Iris remembers the time"></a> <a href="media/scenes/tallwoman-trip.mp4"><img src="media/scenes/tallwoman-trip.webp" width="124" alt="Mind your feet" title="Mind your feet"></a> <a href="media/scenes/tallwoman-yawn.mp4"><img src="media/scenes/tallwoman-yawn.webp" width="124" alt="A very long stretch" title="A very long stretch"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#teen">teen</a></b><br><sub><a href="docs/SCENES.md#teen">scripts</a></sub></td><td><a href="media/scenes/teen-late.mp4"><img src="media/scenes/teen-late.webp" width="124" alt="Too late" title="Too late"></a> <a href="media/scenes/teen-shrug.mp4"><img src="media/scenes/teen-shrug.webp" width="124" alt="Dunno" title="Dunno"></a> <a href="media/scenes/teen-slouch.mp4"><img src="media/scenes/teen-slouch.webp" width="124" alt="Waiting, again" title="Waiting, again"></a> <a href="media/scenes/teen-time.mp4"><img src="media/scenes/teen-time.webp" width="124" alt="Monday morning" title="Monday morning"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#tess">tess</a></b><br><sub><a href="docs/SCENES.md#tess">scripts</a></sub></td><td><a href="media/scenes/tess-brave.mp4"><img src="media/scenes/tess-brave.webp" width="124" alt="Tess is scared, then brave" title="Tess is scared, then brave"></a> <a href="media/scenes/tess-clap.mp4"><img src="media/scenes/tess-clap.webp" width="124" alt="Tess runs up and claps" title="Tess runs up and claps"></a> <a href="media/scenes/tess-look.mp4"><img src="media/scenes/tess-look.webp" width="124" alt="Tess looks around" title="Tess looks around"></a> <a href="media/scenes/tess-skip.mp4"><img src="media/scenes/tess-skip.webp" width="124" alt="Tess goes skipping" title="Tess goes skipping"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#titan">titan</a></b><br><sub><a href="docs/SCENES.md#titan">scripts</a></sub></td><td><a href="media/scenes/titan-score.mp4"><img src="media/scenes/titan-score.webp" width="124" alt="Number seven scores" title="Number seven scores"></a> <a href="media/scenes/titan-stomp.mp4"><img src="media/scenes/titan-stomp.webp" width="124" alt="Titan wants the ball" title="Titan wants the ball"></a> <a href="media/scenes/titan-throw.mp4"><img src="media/scenes/titan-throw.webp" width="124" alt="The long pass" title="The long pass"></a> <a href="media/scenes/titan-wall.mp4"><img src="media/scenes/titan-wall.webp" width="124" alt="Nobody gets past" title="Nobody gets past"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#toddler">toddler</a></b><br><sub><a href="docs/SCENES.md#toddler">scripts</a></sub></td><td><a href="media/scenes/toddler-charge.mp4"><img src="media/scenes/toddler-charge.webp" width="124" alt="Full steam ahead" title="Full steam ahead"></a> <a href="media/scenes/toddler-curious.mp4"><img src="media/scenes/toddler-curious.webp" width="124" alt="What is that" title="What is that"></a> <a href="media/scenes/toddler-no.mp4"><img src="media/scenes/toddler-no.webp" width="124" alt="Stubborn" title="Stubborn"></a> <a href="media/scenes/toddler-tantrum.mp4"><img src="media/scenes/toddler-tantrum.webp" width="124" alt="No, and stamping" title="No, and stamping"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#tot">tot</a></b><br><sub><a href="docs/SCENES.md#tot">scripts</a></sub></td><td><a href="media/scenes/tot-clap.mp4"><img src="media/scenes/tot-clap.webp" width="124" alt="Tot claps for everything" title="Tot claps for everything"></a> <a href="media/scenes/tot-run.mp4"><img src="media/scenes/tot-run.webp" width="124" alt="Tot runs for joy" title="Tot runs for joy"></a> <a href="media/scenes/tot-wobble.mp4"><img src="media/scenes/tot-wobble.webp" width="124" alt="Tot wobbles and sits down" title="Tot wobbles and sits down"></a> <a href="media/scenes/tot-wow.mp4"><img src="media/scenes/tot-wow.webp" width="124" alt="Tot sees something wonderful" title="Tot sees something wonderful"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#vera">vera</a></b><br><sub><a href="docs/SCENES.md#vera">scripts</a></sub></td><td><a href="media/scenes/vera-bow.mp4"><img src="media/scenes/vera-bow.webp" width="124" alt="Vera takes her bow" title="Vera takes her bow"></a> <a href="media/scenes/vera-horizon.mp4"><img src="media/scenes/vera-horizon.webp" width="124" alt="Vera watches the horizon" title="Vera watches the horizon"></a> <a href="media/scenes/vera-story.mp4"><img src="media/scenes/vera-story.webp" width="124" alt="Vera explains" title="Vera explains"></a> <a href="media/scenes/vera-stroll.mp4"><img src="media/scenes/vera-stroll.webp" width="124" alt="Vera takes the evening air" title="Vera takes the evening air"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#zuri">zuri</a></b><br><sub><a href="docs/SCENES.md#zuri">scripts</a></sub></td><td><a href="media/scenes/zuri-arms-crossed.mp4"><img src="media/scenes/zuri-arms-crossed.webp" width="124" alt="Zuri is not impressed" title="Zuri is not impressed"></a> <a href="media/scenes/zuri-lookout.mp4"><img src="media/scenes/zuri-lookout.webp" width="124" alt="Zuri spots something" title="Zuri spots something"></a> <a href="media/scenes/zuri-turn.mp4"><img src="media/scenes/zuri-turn.webp" width="124" alt="Zuri turns to the camera" title="Zuri turns to the camera"></a> <a href="media/scenes/zuri-turn-round.mp4"><img src="media/scenes/zuri-turn-round.webp" width="124" alt="Zuri turns right round" title="Zuri turns right round"></a> <a href="media/scenes/zuri-walk-run.mp4"><img src="media/scenes/zuri-walk-run.webp" width="124" alt="Zuri walks, then runs" title="Zuri walks, then runs"></a></td></tr>
+</table>
+<!-- /scenes:people -->
+
+### Animals
+
+<!-- scenes:animals -->
+<table>
+<tr><td><b><a href="docs/CHARACTERS.md#bear">bear</a></b><br><sub><a href="docs/SCENES.md#bear">scripts</a></sub></td><td><a href="media/scenes/bear-run.mp4"><img src="media/scenes/bear-run.webp" width="124" alt="Bruno the bear: runs" title="Bruno the bear: runs"></a> <a href="media/scenes/bear-sit.mp4"><img src="media/scenes/bear-sit.webp" width="124" alt="Bruno the bear: sits down and looks round" title="Bruno the bear: sits down and looks round"></a> <a href="media/scenes/bear-sniff.mp4"><img src="media/scenes/bear-sniff.webp" width="124" alt="Bruno the bear: sniffs the ground" title="Bruno the bear: sniffs the ground"></a> <a href="media/scenes/bear-walk.mp4"><img src="media/scenes/bear-walk.webp" width="124" alt="Bruno the bear: a heavy walk" title="Bruno the bear: a heavy walk"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#bird">bird</a></b><br><sub><a href="docs/SCENES.md#bird">scripts</a></sub></td><td><a href="media/scenes/bird-flutter.mp4"><img src="media/scenes/bird-flutter.webp" width="124" alt="Kiwi the bird: flutters up and down" title="Kiwi the bird: flutters up and down"></a> <a href="media/scenes/bird-fly.mp4"><img src="media/scenes/bird-fly.webp" width="124" alt="Kiwi the bird: flies across" title="Kiwi the bird: flies across"></a> <a href="media/scenes/bird-hop.mp4"><img src="media/scenes/bird-hop.webp" width="124" alt="Kiwi the bird: hops and pecks" title="Kiwi the bird: hops and pecks"></a> <a href="media/scenes/bird-sing.mp4"><img src="media/scenes/bird-sing.webp" width="124" alt="Kiwi the bird: sings" title="Kiwi the bird: sings"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#camel">camel</a></b><br><sub><a href="docs/SCENES.md#camel">scripts</a></sub></td><td><a href="media/scenes/camel-lie.mp4"><img src="media/scenes/camel-lie.webp" width="124" alt="Kamal the camel: kneels down to rest" title="Kamal the camel: kneels down to rest"></a> <a href="media/scenes/camel-look.mp4"><img src="media/scenes/camel-look.webp" width="124" alt="Kamal the camel: looks around" title="Kamal the camel: looks around"></a> <a href="media/scenes/camel-pace.mp4"><img src="media/scenes/camel-pace.webp" width="124" alt="Kamal the camel: paces, both legs of one side together" title="Kamal the camel: paces, both legs of one side together"></a> <a href="media/scenes/camel-walk.mp4"><img src="media/scenes/camel-walk.webp" width="124" alt="Kamal the camel: a rocking walk" title="Kamal the camel: a rocking walk"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#cat">cat</a></b><br><sub><a href="docs/SCENES.md#cat">scripts</a></sub></td><td><a href="media/scenes/cat-meow.mp4"><img src="media/scenes/cat-meow.webp" width="124" alt="Mimi the cat: sits and meows" title="Mimi the cat: sits and meows"></a> <a href="media/scenes/cat-pounce.mp4"><img src="media/scenes/cat-pounce.webp" width="124" alt="Mimi the cat: wiggles and pounces" title="Mimi the cat: wiggles and pounces"></a> <a href="media/scenes/cat-stretch.mp4"><img src="media/scenes/cat-stretch.webp" width="124" alt="Mimi the cat: stretches and sits" title="Mimi the cat: stretches and sits"></a> <a href="media/scenes/cat-walk.mp4"><img src="media/scenes/cat-walk.webp" width="124" alt="Mimi the cat: a neat walk" title="Mimi the cat: a neat walk"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#deer">deer</a></b><br><sub><a href="docs/SCENES.md#deer">scripts</a></sub></td><td><a href="media/scenes/deer-bound.mp4"><img src="media/scenes/deer-bound.webp" width="124" alt="Dara the deer: bounds away" title="Dara the deer: bounds away"></a> <a href="media/scenes/deer-graze.mp4"><img src="media/scenes/deer-graze.webp" width="124" alt="Dara the deer: grazes, then looks up" title="Dara the deer: grazes, then looks up"></a> <a href="media/scenes/deer-trot.mp4"><img src="media/scenes/deer-trot.webp" width="124" alt="Dara the deer: trots" title="Dara the deer: trots"></a> <a href="media/scenes/deer-walk.mp4"><img src="media/scenes/deer-walk.webp" width="124" alt="Dara the deer: a light walk" title="Dara the deer: a light walk"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#dog">dog</a></b><br><sub><a href="docs/SCENES.md#dog">scripts</a></sub></td><td><a href="media/scenes/dog-bark.mp4"><img src="media/scenes/dog-bark.webp" width="124" alt="Rex the dog: hears something and barks" title="Rex the dog: hears something and barks"></a> <a href="media/scenes/dog-run.mp4"><img src="media/scenes/dog-run.webp" width="124" alt="Rex the dog: runs flat out" title="Rex the dog: runs flat out"></a> <a href="media/scenes/dog-sniff.mp4"><img src="media/scenes/dog-sniff.webp" width="124" alt="Rex the dog: sniffs, then shakes" title="Rex the dog: sniffs, then shakes"></a> <a href="media/scenes/dog-trot.mp4"><img src="media/scenes/dog-trot.webp" width="124" alt="Rex the dog: trots in and sits" title="Rex the dog: trots in and sits"></a> <a href="media/scenes/dog-walk.mp4"><img src="media/scenes/dog-walk.webp" width="124" alt="Rex the dog: an easy walk" title="Rex the dog: an easy walk"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#eagle">eagle</a></b><br><sub><a href="docs/SCENES.md#eagle">scripts</a></sub></td><td><a href="media/scenes/eagle-flight.mp4"><img src="media/scenes/eagle-flight.webp" width="124" alt="Aru the eagle: takes off, flies and lands" title="Aru the eagle: takes off, flies and lands"></a> <a href="media/scenes/eagle-fly.mp4"><img src="media/scenes/eagle-fly.webp" width="124" alt="Aru the eagle: beats its wings in flight" title="Aru the eagle: beats its wings in flight"></a> <a href="media/scenes/eagle-perch.mp4"><img src="media/scenes/eagle-perch.webp" width="124" alt="Aru the eagle: opens its wings" title="Aru the eagle: opens its wings"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#elephant">elephant</a></b><br><sub><a href="docs/SCENES.md#elephant">scripts</a></sub></td><td><a href="media/scenes/elephant-charge.mp4"><img src="media/scenes/elephant-charge.webp" width="124" alt="Tembo the elephant: charges with ears wide" title="Tembo the elephant: charges with ears wide"></a> <a href="media/scenes/elephant-curl.mp4"><img src="media/scenes/elephant-curl.webp" width="124" alt="Tembo the elephant: curls the trunk" title="Tembo the elephant: curls the trunk"></a> <a href="media/scenes/elephant-trumpet.mp4"><img src="media/scenes/elephant-trumpet.webp" width="124" alt="Tembo the elephant: lifts the trunk and trumpets" title="Tembo the elephant: lifts the trunk and trumpets"></a> <a href="media/scenes/elephant-walk.mp4"><img src="media/scenes/elephant-walk.webp" width="124" alt="Tembo the elephant: walks" title="Tembo the elephant: walks"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#frog">frog</a></b><br><sub><a href="docs/SCENES.md#frog">scripts</a></sub></td><td><a href="media/scenes/frog-croak.mp4"><img src="media/scenes/frog-croak.webp" width="124" alt="Hop the frog: croaks" title="Hop the frog: croaks"></a> <a href="media/scenes/frog-hop.mp4"><img src="media/scenes/frog-hop.webp" width="124" alt="Hop the frog: hops along" title="Hop the frog: hops along"></a> <a href="media/scenes/frog-leap.mp4"><img src="media/scenes/frog-leap.webp" width="124" alt="Hop the frog: one long leap" title="Hop the frog: one long leap"></a> <a href="media/scenes/frog-tongue.mp4"><img src="media/scenes/frog-tongue.webp" width="124" alt="Hop the frog: shoots its tongue" title="Hop the frog: shoots its tongue"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#lamb">lamb</a></b><br><sub><a href="docs/SCENES.md#lamb">scripts</a></sub></td><td><a href="media/scenes/lamb-bleat.mp4"><img src="media/scenes/lamb-bleat.webp" width="124" alt="Woolly the lamb: bleats and wags" title="Woolly the lamb: bleats and wags"></a> <a href="media/scenes/lamb-hop.mp4"><img src="media/scenes/lamb-hop.webp" width="124" alt="Woolly the lamb: hops on stiff legs" title="Woolly the lamb: hops on stiff legs"></a> <a href="media/scenes/lamb-run.mp4"><img src="media/scenes/lamb-run.webp" width="124" alt="Woolly the lamb: runs" title="Woolly the lamb: runs"></a> <a href="media/scenes/lamb-walk.mp4"><img src="media/scenes/lamb-walk.webp" width="124" alt="Woolly the lamb: a small walk" title="Woolly the lamb: a small walk"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#lion">lion</a></b><br><sub><a href="docs/SCENES.md#lion">scripts</a></sub></td><td><a href="media/scenes/lion-rest.mp4"><img src="media/scenes/lion-rest.webp" width="124" alt="Leo the lion: lies down to rest" title="Leo the lion: lies down to rest"></a> <a href="media/scenes/lion-roar.mp4"><img src="media/scenes/lion-roar.webp" width="124" alt="Leo the lion: sits and roars" title="Leo the lion: sits and roars"></a> <a href="media/scenes/lion-run.mp4"><img src="media/scenes/lion-run.webp" width="124" alt="Leo the lion: runs" title="Leo the lion: runs"></a> <a href="media/scenes/lion-walk.mp4"><img src="media/scenes/lion-walk.webp" width="124" alt="Leo the lion: walks across the plain" title="Leo the lion: walks across the plain"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#monkey">monkey</a></b><br><sub><a href="docs/SCENES.md#monkey">scripts</a></sub></td><td><a href="media/scenes/monkey-fruit.mp4"><img src="media/scenes/monkey-fruit.webp" width="124" alt="Miko the monkey: sits and picks up a fruit" title="Miko the monkey: sits and picks up a fruit"></a> <a href="media/scenes/monkey-run.mp4"><img src="media/scenes/monkey-run.webp" width="124" alt="Miko the monkey: runs" title="Miko the monkey: runs"></a> <a href="media/scenes/monkey-scratch.mp4"><img src="media/scenes/monkey-scratch.webp" width="124" alt="Miko the monkey: sits and scratches" title="Miko the monkey: sits and scratches"></a> <a href="media/scenes/monkey-swing.mp4"><img src="media/scenes/monkey-swing.webp" width="124" alt="Miko the monkey: swings on a vine" title="Miko the monkey: swings on a vine"></a> <a href="media/scenes/monkey-walk.mp4"><img src="media/scenes/monkey-walk.webp" width="124" alt="Miko the monkey: walks on all fours" title="Miko the monkey: walks on all fours"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#snake">snake</a></b><br><sub><a href="docs/SCENES.md#snake">scripts</a></sub></td><td><a href="media/scenes/snake-coil.mp4"><img src="media/scenes/snake-coil.webp" width="124" alt="Sasi the snake: coils up" title="Sasi the snake: coils up"></a> <a href="media/scenes/snake-rear.mp4"><img src="media/scenes/snake-rear.webp" width="124" alt="Sasi the snake: rears and flicks its tongue" title="Sasi the snake: rears and flicks its tongue"></a> <a href="media/scenes/snake-slither.mp4"><img src="media/scenes/snake-slither.webp" width="124" alt="Sasi the snake: slides along" title="Sasi the snake: slides along"></a> <a href="media/scenes/snake-strike.mp4"><img src="media/scenes/snake-strike.webp" width="124" alt="Sasi the snake: rears and strikes" title="Sasi the snake: rears and strikes"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#tiger">tiger</a></b><br><sub><a href="docs/SCENES.md#tiger">scripts</a></sub></td><td><a href="media/scenes/tiger-pounce.mp4"><img src="media/scenes/tiger-pounce.webp" width="124" alt="Tara the tiger: stalks, crouches and pounces" title="Tara the tiger: stalks, crouches and pounces"></a> <a href="media/scenes/tiger-roar.mp4"><img src="media/scenes/tiger-roar.webp" width="124" alt="Tara the tiger: roars" title="Tara the tiger: roars"></a> <a href="media/scenes/tiger-spring.mp4"><img src="media/scenes/tiger-spring.webp" width="124" alt="Tara the tiger: springs from a crouch into a run" title="Tara the tiger: springs from a crouch into a run"></a> <a href="media/scenes/tiger-walk.mp4"><img src="media/scenes/tiger-walk.webp" width="124" alt="Tara the tiger: a slow walk" title="Tara the tiger: a slow walk"></a></td></tr>
+<tr><td><b><a href="docs/CHARACTERS.md#zebra">zebra</a></b><br><sub><a href="docs/SCENES.md#zebra">scripts</a></sub></td><td><a href="media/scenes/zebra-gallop.mp4"><img src="media/scenes/zebra-gallop.webp" width="124" alt="Zee the zebra: gallops" title="Zee the zebra: gallops"></a> <a href="media/scenes/zebra-graze.mp4"><img src="media/scenes/zebra-graze.webp" width="124" alt="Zee the zebra: grazes and shakes" title="Zee the zebra: grazes and shakes"></a> <a href="media/scenes/zebra-trot.mp4"><img src="media/scenes/zebra-trot.webp" width="124" alt="Zee the zebra: trots" title="Zee the zebra: trots"></a> <a href="media/scenes/zebra-walk.mp4"><img src="media/scenes/zebra-walk.webp" width="124" alt="Zee the zebra: walks" title="Zee the zebra: walks"></a></td></tr>
+</table>
+<!-- /scenes:animals -->
+
+**Make them yours.** Use one by name (`actor Mia = skin mia at 500`, `puppet Rex = dog at 300`), or start from one and change age, size, hair, clothes and colours. [`docs/CHARACTERS.md`](docs/CHARACTERS.md) has the catalogue and tested recipes.
+
+**Looking for the first characters and clips?** The v1 cast and its motion library still work and are in [`docs/CLASSIC.md`](docs/CLASSIC.md). Their names now start with `classic-`, such as `classic-kai`.
+
+## Star it, share it
+
+<p align="center">
+  <a href="https://github.com/riponcm/CharAI"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/star-dark.webp"><img src="docs/img/star-light.webp" alt="Star it. Share it. Seven characters jump for joy as a star fills in." width="1280"></picture></a>
+</p>
+
+If CharAI saved you a redraw, press **Star** at the top of this page. It is how other film makers find it. And show people what you made:
+
+[Post on X](https://x.com/intent/post?text=CharAI%3A%20draw%20a%20character%20once%2C%20then%20direct%20it%20with%20a%20script.%20Open-source%202D%20animation%20engine%20for%20AI%20agents.&url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI) · [Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI&title=CharAI%3A%20draw%20a%20character%20once%2C%20then%20direct%20it%20with%20a%20script.%20Open-source%202D%20animation%20engine%20for%20AI%20agents.) · [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI) · [Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI&t=CharAI%3A%202D%20character%20animation%20engine%20for%20AI%20agents) · [Show your film in Discussions](https://github.com/riponcm/CharAI/discussions)
+
+## What it saves
+
+"Without" means an agent hand-codes each film; the measured baseline is the Lemo-Opuscar style-library workflow. These tests were made with v1; each was run once.
 
 | | Without CharAI | With CharAI |
 | --- | --- | --- |
-| A character | re-coded inside every film | one skin file of 1.3 to 2.2 KB, reused unchanged |
-| Two 30-second episodes, Claude Sonnet | 667,202 tokens, 74 minutes | 425,057 tokens, 25 minutes |
-| Two 30-second episodes, Claude Opus | 532,368 tokens, 39 minutes | 477,333 tokens, 33 minutes |
-| A new action | key poses inside the film's code | a 0.4 to 0.7 KB file, about 8,200 Sonnet tokens |
-| On a smaller model | cost more than the larger model | the cheapest run of all |
-| Changing one moment | regenerate; the rest may change | edit one script line and render again; only what follows from the edit changes |
-| A scenery-rich one-off film (silhouette, Opus) | 318,987 tokens, 24.7 minutes, better-looking | 391,611 tokens, 35.7 minutes: CharAI lost |
-| Views and 3D | anything the agent can code | side view only, no 3D |
+| A character | re-coded inside every film | one file, reused unchanged |
+| Two 30-second episodes, Claude Sonnet | 667,202 tokens, 74 minutes | **425,057 tokens, 25 minutes** |
+| Two 30-second episodes, Claude Opus | 532,368 tokens, 39 minutes | **477,333 tokens, 33 minutes** |
+| Changing one moment | regenerate; the rest may change | edit one line; only what follows from it changes |
+| A scenery-rich one-off film (silhouette, Opus) | **318,987 tokens, better-looking** | 391,611 tokens: CharAI lost |
+| Views and 3D | anything the agent can code | side, three-quarter and front; no back view, no 3D |
 
-Single runs; the baseline's setup and the engine's build cost are not counted. Full table, when to use it and when not: [`docs/COMPARISON.md`](docs/COMPARISON.md).
+So use it when characters come back: series, explainers, stories, games. For a single film that is mostly scenery, it is not the cheaper way. The baseline's setup and the engine's own build cost are not counted. More: [`docs/COMPARISON.md`](docs/COMPARISON.md) and [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
 
 ## Works with
 
-- **Claude Code and Claude models.** Built with them (see the FAQ). Only Claude models have been tried; any agent that can read a skill file and run Node can use it.
-- **Hosts.** Plain HTML pages: tested (`examples/host.html`, `examples/page.html`). Remotion, HyperFrames and GSAP: snippets in [`docs/HOSTS.md`](docs/HOSTS.md), not yet tested.
-- **Style libraries** such as Lemo-Opuscar: meant as a character layer beside them. There is no integration code.
-- **As an agent skill:** [`SKILL.md`](SKILL.md) sends the agent to one document for each of three jobs: draw a character ([`docs/CHARACTER.md`](docs/CHARACTER.md)), write a film ([`docs/AUTHORING.md`](docs/AUTHORING.md)), add an action ([`docs/ACTIONS.md`](docs/ACTIONS.md)).
+- **Claude Code and Claude models.** Only Claude models have been tried; any agent that can read a skill file and run Node can use it. The skill is [`SKILL.md`](SKILL.md).
+- **Your own page.** One script file, `dist/char.js`, and a `<char-stage>` element (tested: `examples/host.html`, `examples/page.html`).
+- **Video editors.** MP4, transparent WebM and ProRes, PNG sequence.
+- **Remotion, HyperFrames and GSAP.** Every frame depends only on time (`seek(t)`), as those tools expect. Snippets are in [`docs/HOSTS.md`](docs/HOSTS.md), not yet tested.
 
-## Evidence in short
-
-Figures from [`docs/EVIDENCE.md`](docs/EVIDENCE.md); each case was run once.
-
-- A character skin: 1.3 to 2.2 KB, about 41,800 tokens and about 40 s each (6 characters, Claude Sonnet).
-- An action: about 8,200 tokens and 9 s each (36 actions, all passed the checker).
-- A 20 s scene, two characters, moods, 3 own actions: 98,844 tokens, 2.4 minutes.
-- Two 30 s episodes against the style-library workflow, both on Sonnet: 425,057 tokens against 667,202, 25 minutes against 74.
-- **Where CharAI lost:** a 30 s silhouette film on Opus cost 391,611 tokens and 35.7 minutes against 318,987 and 24.7, and the other film looked better. Not re-run.
-
-## Gallery
-
-Click a preview for the MP4, or a name for its recipe and script. All clips on one page: [`gallery/index.html`](gallery/index.html).
-
-<p align="center">
-<a href="media/cast-lineup.mp4"><img src="media/cast-lineup.webp" alt="Six people in a line-up" width="32%"></a>
-<a href="media/toddler-and-captain.mp4"><img src="media/toddler-and-captain.webp" alt="A toddler and a captain" width="32%"></a>
-<a href="media/together.mp4"><img src="media/together.webp" alt="A hug, a handover, a scuffle" width="32%"></a>
-<a href="media/talk-voice.mp4"><img src="media/talk-voice.webp" alt="A voiced talking scene" width="32%"></a>
-<a href="media/gallery-moods.mp4"><img src="media/gallery-moods.webp" alt="One walk in four moods" width="32%"></a>
-<a href="media/gallery-actions.mp4"><img src="media/gallery-actions.webp" alt="Ten actions on three bodies" width="32%"></a>
-</p>
-
-**From the experiments.** Made with an earlier engine, from the measured tests in the evidence page:
-
-<p align="center">
-<a href="media/kai-the-bridge.mp4"><img src="media/kai-the-bridge.webp" alt="Kai, episode 1, the bridge" width="32%"></a>
-<a href="media/kai-the-cave.mp4"><img src="media/kai-the-cave.webp" alt="Kai, episode 2, the cave" width="32%"></a>
-<a href="media/first-jump.mp4"><img src="media/first-jump.webp" alt="First Jump, a silhouette film" width="32%"></a>
-</p>
-
-- **Kai, the bridge:** Claude Sonnet, 203,205 tokens, 10.9 minutes.
-- **Kai, the cave:** Claude Sonnet, 221,852 tokens, 13.9 minutes.
-- **First Jump:** Claude Opus, 391,611 tokens, 35.7 minutes. CharAI lost this comparison on cost and looks, and it has not been re-run.
-
-## Motion library
-
-Thirty five-second clips, each with a short recipe and the complete script that made it: watch one, copy it, change a skin or a number, and check it. Click a preview for the MP4.
-
-**Walking**
-
-<table>
-<tr><td align="center" width="25%"><a href="media/cases/stroll.mp4"><img src="media/cases/stroll.webp" alt="Relaxed stroll" width="100%"></a><br><a href="docs/cases/stroll.md"><b>Relaxed stroll</b></a></td><td align="center" width="25%"><a href="media/cases/hurry.mp4"><img src="media/cases/hurry.webp" alt="Hurrying, late" width="100%"></a><br><a href="docs/cases/hurry.md"><b>Hurrying, late</b></a></td><td align="center" width="25%"><a href="media/cases/trudge.mp4"><img src="media/cases/trudge.webp" alt="Tired trudge" width="100%"></a><br><a href="docs/cases/trudge.md"><b>Tired trudge</b></a></td><td align="center" width="25%"><a href="media/cases/carry.mp4"><img src="media/cases/carry.webp" alt="Carrying a heavy box" width="100%"></a><br><a href="docs/cases/carry.md"><b>Carrying a heavy box</b></a></td></tr>
-</table>
-
-**Hands**
-
-<table>
-<tr><td align="center" width="25%"><a href="media/cases/count.mp4"><img src="media/cases/count.webp" alt="Counting one, two, three" width="100%"></a><br><a href="docs/cases/count.md"><b>Counting one, two, three</b></a></td><td align="center" width="25%"><a href="media/cases/pinch.mp4"><img src="media/cases/pinch.webp" alt="Pinch and examine" width="100%"></a><br><a href="docs/cases/pinch.md"><b>Pinch and examine</b></a></td><td align="center" width="25%"><a href="media/cases/point-beckon.mp4"><img src="media/cases/point-beckon.webp" alt="Point, then beckon" width="100%"></a><br><a href="docs/cases/point-beckon.md"><b>Point, then beckon</b></a></td><td align="center" width="25%"><a href="media/cases/explain.mp4"><img src="media/cases/explain.webp" alt="Explaining with both hands" width="100%"></a><br><a href="docs/cases/explain.md"><b>Explaining with both hands</b></a></td></tr>
-</table>
-
-**Talking**
-
-<table>
-<tr><td align="center" width="25%"><a href="media/cases/calm.mp4"><img src="media/cases/calm.webp" alt="Calm explanation" width="100%"></a><br><a href="docs/cases/calm.md"><b>Calm explanation</b></a></td><td align="center" width="25%"><a href="media/cases/excited.mp4"><img src="media/cases/excited.webp" alt="Excited announcement" width="100%"></a><br><a href="docs/cases/excited.md"><b>Excited announcement</b></a></td><td align="center" width="25%"><a href="media/cases/whisper.mp4"><img src="media/cases/whisper.webp" alt="Whisper" width="100%"></a><br><a href="docs/cases/whisper.md"><b>Whisper</b></a></td><td align="center" width="25%"><a href="media/cases/disagree.mp4"><img src="media/cases/disagree.webp" alt="Disagreeing" width="100%"></a><br><a href="docs/cases/disagree.md"><b>Disagreeing</b></a></td></tr>
-</table>
-
-**Animals: four-legged**
-
-<table>
-<tr><td align="center" width="25%"><a href="media/cases/animal-dog-trot.mp4"><img src="media/cases/animal-dog-trot.webp" alt="Dog: walk, trot, sit" width="100%"></a><br><a href="docs/cases/animal-dog-trot.md"><b>Dog: walk, trot, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-dog-bark.mp4"><img src="media/cases/animal-dog-bark.webp" alt="Dog: sniff, bark, lie down" width="100%"></a><br><a href="docs/cases/animal-dog-bark.md"><b>Dog: sniff, bark, lie down</b></a></td><td align="center" width="25%"><a href="media/cases/animal-cat-stretch.mp4"><img src="media/cases/animal-cat-stretch.webp" alt="Cat: walk, stretch, sit" width="100%"></a><br><a href="docs/cases/animal-cat-stretch.md"><b>Cat: walk, stretch, sit</b></a></td><td align="center" width="25%"><a href="media/cases/animal-tiger-stalk.mp4"><img src="media/cases/animal-tiger-stalk.webp" alt="Tiger: stalk, freeze, pounce" width="100%"></a><br><a href="docs/cases/animal-tiger-stalk.md"><b>Tiger: stalk, freeze, pounce</b></a></td></tr>
-<tr><td align="center" width="25%"><a href="media/cases/animal-deer-graze.mp4"><img src="media/cases/animal-deer-graze.webp" alt="Deer: graze, startle, bound away" width="100%"></a><br><a href="docs/cases/animal-deer-graze.md"><b>Deer: graze, startle, bound away</b></a></td><td align="center" width="25%"><a href="media/cases/animal-lion-walk-roar.mp4"><img src="media/cases/animal-lion-walk-roar.webp" alt="Lion: walk in, roar, look around" width="100%"></a><br><a href="docs/cases/animal-lion-walk-roar.md"><b>Lion: walk in, roar, look around</b></a></td><td align="center" width="25%"><a href="media/cases/animal-zebra-trot.mp4"><img src="media/cases/animal-zebra-trot.webp" alt="Zebra: walk, trot, graze" width="100%"></a><br><a href="docs/cases/animal-zebra-trot.md"><b>Zebra: walk, trot, graze</b></a></td><td align="center" width="25%"><a href="media/cases/animal-camel-walk.mp4"><img src="media/cases/animal-camel-walk.webp" alt="Camel: pacing, then slow and stop" width="100%"></a><br><a href="docs/cases/animal-camel-walk.md"><b>Camel: pacing, then slow and stop</b></a></td></tr>
-</table>
-
-**Animals: other bodies**
-
-<table>
-<tr><td align="center" width="25%"><a href="media/cases/animal-bird-hop.mp4"><img src="media/cases/animal-bird-hop.webp" alt="Bird: hop, peck, flutter" width="100%"></a><br><a href="docs/cases/animal-bird-hop.md"><b>Bird: hop, peck, flutter</b></a></td><td align="center" width="25%"><a href="media/cases/animal-bird-flight.mp4"><img src="media/cases/animal-bird-flight.webp" alt="Eagle: take off, fly, glide, land" width="100%"></a><br><a href="docs/cases/animal-bird-flight.md"><b>Eagle: take off, fly, glide, land</b></a></td><td align="center" width="25%"><a href="media/cases/animal-snake-slither.mp4"><img src="media/cases/animal-snake-slither.webp" alt="Snake: slither, coil, rear, flick" width="100%"></a><br><a href="docs/cases/animal-snake-slither.md"><b>Snake: slither, coil, rear, flick</b></a></td><td align="center" width="25%"><a href="media/cases/animal-frog-hop.mp4"><img src="media/cases/animal-frog-hop.webp" alt="Frog: croak, two hops, a long leap" width="100%"></a><br><a href="docs/cases/animal-frog-hop.md"><b>Frog: croak, two hops, a long leap</b></a></td></tr>
-<tr><td align="center" width="25%"><a href="media/cases/animal-elephant-walk.mp4"><img src="media/cases/animal-elephant-walk.webp" alt="Elephant: walk in, flap, trumpet" width="100%"></a><br><a href="docs/cases/animal-elephant-walk.md"><b>Elephant: walk in, flap, trumpet</b></a></td><td align="center" width="25%"><a href="media/cases/animal-monkey-play.mp4"><img src="media/cases/animal-monkey-play.webp" alt="Monkey: lope in, sit, scratch, pick up, stand" width="100%"></a><br><a href="docs/cases/animal-monkey-play.md"><b>Monkey: lope in, sit, scratch, pick up, stand</b></a></td></tr>
-</table>
-
-**Animals: encounters**
-
-<table>
-<tr><td align="center" width="25%"><a href="media/cases/animal-tiger-deer-chase.mp4"><img src="media/cases/animal-tiger-deer-chase.webp" alt="Tiger and deer: stalk, startle, chase" width="100%"></a><br><a href="docs/cases/animal-tiger-deer-chase.md"><b>Tiger and deer: stalk, startle, chase</b></a></td><td align="center" width="25%"><a href="media/cases/animal-snake-frog.mp4"><img src="media/cases/animal-snake-frog.webp" alt="Snake and frog: the strike that misses" width="100%"></a><br><a href="docs/cases/animal-snake-frog.md"><b>Snake and frog: the strike that misses</b></a></td><td align="center" width="25%"><a href="media/cases/animal-lion-elephant.mp4"><img src="media/cases/animal-lion-elephant.webp" alt="Lion and elephant: a standoff" width="100%"></a><br><a href="docs/cases/animal-lion-elephant.md"><b>Lion and elephant: a standoff</b></a></td><td align="center" width="25%"><a href="media/cases/animal-dog-child.mp4"><img src="media/cases/animal-dog-child.webp" alt="A dog and a child" width="100%"></a><br><a href="docs/cases/animal-dog-child.md"><b>A dog and a child</b></a></td></tr>
-</table>
-
-All thirty are also on [`gallery/cases.html`](gallery/cases.html), with copy buttons for the script and for a ready prompt for your agent. The index with the notes, films and open faults is [`docs/cases/README.md`](docs/cases/README.md).
-
-What the library added, with the exact call:
-
-- **Walk styles:** `walk(to=2200, gait=stroll)`; also `hurry`, `trudge`, `carry`; per call `cadence=0.7, lean=-6`.
-- **Finger poses:** `count(n=3)`, `pointbeckon(times=2)`, `pluck(ahead=1.3, up=-0.9)` then `examine(for=1.3)`.
-- **Speaking styles:** `say("Psst.", for=2.8, style=whisper)`; also `calm`, `excited`, `firm`.
-- **Animals:** `puppet Rex = dog at 300`, then `Rex: trot(to=900)` and `Rex: sit(wag=1)`; the same puppet line works for `cat`, `tiger` (`Tig: pounce(to=780)`), `deer` (`Doe: bound(to=1450)`), `lion` (`Leo: roar()`), `zebra` (`Zed: trot(to=300)`), `camel` (`Cam: trot(to=1800, speed=540)`, a pace), `snake` (`Sable: coil()`), `frog` (`Fern: leap(to=785)`), `elephant` (`Tembo: trumpet()`), `monkey` (`Miko: pickup(for=1.5)`) and `eagle` (`Aru: fly(to=560, height=220, speed=380)`). The states are in `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md` and `docs/ANIMALS-MORE.md`.
-
-## Character library
-
-Every character in CharAI is here to reuse: 20 people and 15 animals, free under Apache 2.0. Click a picture for its file, a name for its catalogue entry.
-
-<!-- characters:grid -->
-<table>
-<tr><td align="center" width="20%"><a href="skins/mannequin.js"><img src="docs/img/characters/mannequin.png" width="100%" alt="mannequin"></a><br><a href="docs/CHARACTERS.md#mannequin">mannequin</a></td><td align="center" width="20%"><a href="skins/tess.js"><img src="docs/img/characters/tess.png" width="100%" alt="tess"></a><br><a href="docs/CHARACTERS.md#tess">tess</a></td><td align="center" width="20%"><a href="skins/kai.js"><img src="docs/img/characters/kai.png" width="100%" alt="kai"></a><br><a href="docs/CHARACTERS.md#kai">kai</a></td><td align="center" width="20%"><a href="skins/ren.js"><img src="docs/img/characters/ren.png" width="100%" alt="ren"></a><br><a href="docs/CHARACTERS.md#ren">ren</a></td><td align="center" width="20%"><a href="skins/tot.js"><img src="docs/img/characters/tot.png" width="100%" alt="tot"></a><br><a href="docs/CHARACTERS.md#tot">tot</a></td></tr>
-<tr><td align="center" width="20%"><a href="skins/toddler.js"><img src="docs/img/characters/toddler.png" width="100%" alt="toddler"></a><br><a href="docs/CHARACTERS.md#toddler">toddler</a></td><td align="center" width="20%"><a href="skins/teen.js"><img src="docs/img/characters/teen.png" width="100%" alt="teen"></a><br><a href="docs/CHARACTERS.md#teen">teen</a></td><td align="center" width="20%"><a href="skins/nora.js"><img src="docs/img/characters/nora.png" width="100%" alt="nora"></a><br><a href="docs/CHARACTERS.md#nora">nora</a></td><td align="center" width="20%"><a href="skins/skye.js"><img src="docs/img/characters/skye.png" width="100%" alt="skye"></a><br><a href="docs/CHARACTERS.md#skye">skye</a></td><td align="center" width="20%"><a href="skins/vera.js"><img src="docs/img/characters/vera.png" width="100%" alt="vera"></a><br><a href="docs/CHARACTERS.md#vera">vera</a></td></tr>
-<tr><td align="center" width="20%"><a href="skins/tallwoman.js"><img src="docs/img/characters/tallwoman.png" width="100%" alt="tallwoman"></a><br><a href="docs/CHARACTERS.md#tallwoman">tallwoman</a></td><td align="center" width="20%"><a href="skins/athlete.js"><img src="docs/img/characters/athlete.png" width="100%" alt="athlete"></a><br><a href="docs/CHARACTERS.md#athlete">athlete</a></td><td align="center" width="20%"><a href="skins/titan.js"><img src="docs/img/characters/titan.png" width="100%" alt="titan"></a><br><a href="docs/CHARACTERS.md#titan">titan</a></td><td align="center" width="20%"><a href="skins/baker.js"><img src="docs/img/characters/baker.png" width="100%" alt="baker"></a><br><a href="docs/CHARACTERS.md#baker">baker</a></td><td align="center" width="20%"><a href="skins/bigman.js"><img src="docs/img/characters/bigman.png" width="100%" alt="bigman"></a><br><a href="docs/CHARACTERS.md#bigman">bigman</a></td></tr>
-<tr><td align="center" width="20%"><a href="skins/captain.js"><img src="docs/img/characters/captain.png" width="100%" alt="captain"></a><br><a href="docs/CHARACTERS.md#captain">captain</a></td><td align="center" width="20%"><a href="skins/duchess.js"><img src="docs/img/characters/duchess.png" width="100%" alt="duchess"></a><br><a href="docs/CHARACTERS.md#duchess">duchess</a></td><td align="center" width="20%"><a href="skins/gramps.js"><img src="docs/img/characters/gramps.png" width="100%" alt="gramps"></a><br><a href="docs/CHARACTERS.md#gramps">gramps</a></td><td align="center" width="20%"><a href="skins/gran.js"><img src="docs/img/characters/gran.png" width="100%" alt="gran"></a><br><a href="docs/CHARACTERS.md#gran">gran</a></td><td align="center" width="20%"><a href="skins/oldman.js"><img src="docs/img/characters/oldman.png" width="100%" alt="oldman"></a><br><a href="docs/CHARACTERS.md#oldman">oldman</a></td></tr>
-<tr><td align="center" width="20%"><a href="extras/puppets/dog.js"><img src="docs/img/characters/dog.png" width="100%" alt="dog"></a><br><a href="docs/CHARACTERS.md#dog">dog</a></td><td align="center" width="20%"><a href="extras/puppets/cat.js"><img src="docs/img/characters/cat.png" width="100%" alt="cat"></a><br><a href="docs/CHARACTERS.md#cat">cat</a></td><td align="center" width="20%"><a href="extras/puppets/tiger.js"><img src="docs/img/characters/tiger.png" width="100%" alt="tiger"></a><br><a href="docs/CHARACTERS.md#tiger">tiger</a></td><td align="center" width="20%"><a href="extras/puppets/lion.js"><img src="docs/img/characters/lion.png" width="100%" alt="lion"></a><br><a href="docs/CHARACTERS.md#lion">lion</a></td><td align="center" width="20%"><a href="extras/puppets/deer.js"><img src="docs/img/characters/deer.png" width="100%" alt="deer"></a><br><a href="docs/CHARACTERS.md#deer">deer</a></td></tr>
-<tr><td align="center" width="20%"><a href="extras/puppets/zebra.js"><img src="docs/img/characters/zebra.png" width="100%" alt="zebra"></a><br><a href="docs/CHARACTERS.md#zebra">zebra</a></td><td align="center" width="20%"><a href="extras/puppets/camel.js"><img src="docs/img/characters/camel.png" width="100%" alt="camel"></a><br><a href="docs/CHARACTERS.md#camel">camel</a></td><td align="center" width="20%"><a href="extras/puppets/elephant.js"><img src="docs/img/characters/elephant.png" width="100%" alt="elephant"></a><br><a href="docs/CHARACTERS.md#elephant">elephant</a></td><td align="center" width="20%"><a href="extras/puppets/bear.js"><img src="docs/img/characters/bear.png" width="100%" alt="bear"></a><br><a href="docs/CHARACTERS.md#bear">bear</a></td><td align="center" width="20%"><a href="extras/puppets/lamb.js"><img src="docs/img/characters/lamb.png" width="100%" alt="lamb"></a><br><a href="docs/CHARACTERS.md#lamb">lamb</a></td></tr>
-<tr><td align="center" width="20%"><a href="extras/puppets/bird.js"><img src="docs/img/characters/bird.png" width="100%" alt="bird"></a><br><a href="docs/CHARACTERS.md#bird">bird</a></td><td align="center" width="20%"><a href="extras/puppets/snake.js"><img src="docs/img/characters/snake.png" width="100%" alt="snake"></a><br><a href="docs/CHARACTERS.md#snake">snake</a></td><td align="center" width="20%"><a href="extras/puppets/frog.js"><img src="docs/img/characters/frog.png" width="100%" alt="frog"></a><br><a href="docs/CHARACTERS.md#frog">frog</a></td><td align="center" width="20%"><a href="extras/puppets/monkey.js"><img src="docs/img/characters/monkey.png" width="100%" alt="monkey"></a><br><a href="docs/CHARACTERS.md#monkey">monkey</a></td><td align="center" width="20%"><a href="extras/puppets/eagle.js"><img src="docs/img/characters/eagle.png" width="100%" alt="eagle"></a><br><a href="docs/CHARACTERS.md#eagle">eagle</a></td></tr>
-</table>
-<!-- /characters:grid -->
-
-Use one by name in any film (`actor Baker = skin baker at 500`, `puppet Rex = dog at 300`), or customise it: [`gallery/characters.html`](gallery/characters.html) has a copy button for the script line and one for a ready prompt for your AI agent, and [`docs/CHARACTERS.md`](docs/CHARACTERS.md) has the catalogue and six tested recipes (recolour, body, clothes and hair, markings). You can still draw your own.
+CharAI draws characters only. Backgrounds come from you or your tool.
 
 ## FAQ
 
 **What is CharAI?**
-CharAI is an open-source 2D character animation engine and agent skill. An AI agent or a person draws any human as a small skin data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync, two-character contact and props.
+An open-source 2D character animation engine and agent skill. An AI agent or a person describes a character in a small data file and directs it with a short `.char` script; the engine supplies body, motion, physics, moods, lip sync, contact between characters and props.
 
 **How do I animate a character with Claude Code?**
-Put this repository in `.claude/skills/charai/` and ask Claude Code to draw a character or write a film. It reads `SKILL.md`, follows the document for the job, then loops: write, run the check (`node tools/check.cjs films/x`), look at the picture, fix.
+Put this repository in `.claude/skills/charai/` and ask Claude Code for a character or a film. It reads `SKILL.md`, writes the files, runs the checker, looks at the picture and fixes what is wrong.
 
-**Does it work with HyperFrames, Remotion or GSAP?**
-The frame is a pure function of time (`seek(t)`), the contract those timelines use, and `docs/HOSTS.md` has a snippet for each. Those three snippets are untested; HyperFrames is "snippet provided, not yet tested". Two plain-HTML host examples in `examples/` are tested.
+**Can I keep one character through a long video?**
+Yes, that is what it is for. Keep the character's file, write each scene as its own short script, and join the clips. The one-minute film Mia and Rex was made that way. `SKILL.md` has the steps.
 
-**How does it compare with Lemo-Opuscar?**
-Lemo-Opuscar is a style library for code-made films. On two 30 s episodes on Sonnet, CharAI used 425,057 tokens against 667,202; on a 30 s silhouette film on Opus it lost, at 391,611 against 318,987, and looked worse. These are single runs, and CharAI is meant to complement style libraries as their character layer.
-
-**Why use CharAI when new models can animate freehand?**
-Code-made animation by frontier models is improving fast, but those films are generated from scratch each time, so the cost is paid again for every film and every change, and characters are re-drawn each time. CharAI does the repeated part once, which is what the table above measures. It has been tried only with the Claude models named in the evidence page and has not been compared with any unreleased or newer model (see `docs/COMPARISON.md`, November 2026).
+**Why use it when new models can animate freehand?**
+Freehand animation by new models is improving fast, but each film is drawn from scratch, so you pay for the character again each time and it can come out different. CharAI does that part once. It was tested only with the Claude models named in the evidence page.
 
 **Which models built it?**
-It was built with Claude Code. Claude Fable 5.2 was architect and reviewer, Claude Opus 5.5 wrote the engine code, and Claude Sonnet wrote characters, actions, scenes, tools and packaging from the documents alone. Only Claude models have been tried.
-
-**What does it cost in tokens?**
-Claude Sonnet wrote a character in about 41,800 tokens, an action in about 8,200, and a 20 s two-character scene in 98,844. Each figure is one run; see `docs/EVIDENCE.md`.
-
-**What can't it do?**
-Side view only (no three-quarter or front view), flat cartoon styles, no scenery, no 3D, simple hands, and spring physics for hair and cloth rather than simulation. Lip sync matches the speech but is not polished. Known faults are in `docs/KNOWN-ISSUES.md`.
+It was built with Claude Code. For v1, Claude Fable 5.2 was architect, Claude Opus 5.5 wrote the engine code, and Claude Sonnet wrote characters, actions, scenes and tools. For v2, Claude Opus 5.6 drew the new bodies and motion, and Claude Sonnet made most of the characters and scenes from the written guides.
 
 **Does it need an artist or motion capture?**
-No. The agent writes a skin as numbers plus a few SVG paths, and motion comes from the engine's actions, which are a few key poses each. There is a library of 35 example characters (20 people and 15 animals), free to reuse and customise under Apache 2.0 (`docs/CHARACTERS.md`), and you can still draw your own.
+No. A person is a list of choices: age, size, face, hair, clothes, colours. Motion comes from the engine's actions, which are a few key poses each.
+
+**What can't it do?**
+No back view, no walking toward the camera, no scenery, no 3D. Walking hand in hand and carrying a child are not built. Known faults: [`docs/KNOWN-ISSUES.md`](docs/KNOWN-ISSUES.md). Agents wrote all of the code; no person has reviewed it line by line.
 
 **What licence is it under?**
-Apache License 2.0; see `LICENSE` and `NOTICE`. It has no runtime dependencies.
-
-**How do I add a new action?**
-Write a small file of key poses in body terms, register it in `CharActions`, and check it with `node tools/actioncheck.cjs actions/x.js`. See it with `node tools/action.cjs x out.png`. The format is in `docs/ACTIONS.md`.
-
-## Limits and status
-
-Known faults: [`docs/KNOWN-ISSUES.md`](docs/KNOWN-ISSUES.md). Agents wrote all of the code; no person has reviewed it line by line yet. Next: three-quarter and front views.
+Apache License 2.0. The characters are included. It has no runtime dependencies.
 
 ## Contribute
 
-Draw a character, add an action, write an example film, fix a known issue, or try a host. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md); share what you make in [Discussions](https://github.com/riponcm/CharAI/discussions).
+Draw a character, add an action, write an example film or fix a known issue. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 <p align="center">
   <a href="CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/contribute-dark.webp"><img src="docs/img/contribute-light.webp" alt="Make CharAI better: draw a character, add an action, write an example film, fix a known issue" width="1280"></picture></a>

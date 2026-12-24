@@ -1,5 +1,7 @@
 # Case: frog croaks, hops twice, takes a long leap
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-frog-hop.webp)
 
 [Watch the clip](../../media/cases/animal-frog-hop.mp4) · [Film](../../films/case-animal-frog-hop/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -27,12 +29,12 @@ node tools/check.cjs films/case-animal-frog-hop
 node tools/render.cjs films/case-animal-frog-hop out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-frog-hop/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-frog-hop/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Frog: croak, two hops, a long leap" 5s
 stage width=1280 ground=560 scale=68
-puppet Fern = frog at 385
+puppet Fern = classic-frog at 385
 
 0.0  cam: cut(to=575, zoom=2.6)
 0.1  Fern: croak(times=2)

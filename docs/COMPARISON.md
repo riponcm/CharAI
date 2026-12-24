@@ -1,21 +1,22 @@
 # With and without CharAI
 
-"Without CharAI" means an AI agent hand-codes each film (SVG, canvas or three.js), with or without a style library. The measured baseline is the style-library workflow (Lemo-Opuscar). Figures are from [`EVIDENCE.md`](EVIDENCE.md).
+"Without CharAI" means an AI agent hand-codes each film (SVG, canvas or three.js), with or without a style library. The measured baseline is the style-library workflow (Lemo-Opuscar). Figures are from [`EVIDENCE.md`](EVIDENCE.md). The token comparisons were measured with v1 and its characters; they have not been repeated with v2.
 
 | | Without CharAI | With CharAI |
 | --- | --- | --- |
-| A character | re-coded inside every film; in the baseline runs the agent rebuilt a body and its poses each time (13.9 KB of figures and 27.6 KB of poses in the silhouette film) | one skin file of 1.3 to 2.2 KB, reused unchanged in every scene |
-| Cost of a new character | part of each film's cost, not separable | about 41,800 Claude Sonnet tokens and about 40 seconds |
+| A character | re-coded inside every film; in the baseline runs the agent rebuilt a body and its poses each time (13.9 KB of figures and 27.6 KB of poses in the silhouette film) | one file, reused unchanged in every scene: 0.9 to 1.4 KB for a new-look person, 1.3 to 2.2 KB in v1 |
+| Cost of a new character | part of each film's cost, not separable | v1: about 41,800 Claude Sonnet tokens. v2: about 28,600 per person, including four short scenes with that person (15 people and 60 scenes in one run) |
 | Animation code for a 30-second episode | 28.6 to 29.1 KB | 5.9 to 6.3 KB (script plus new actions) |
 | Two 30-second episodes on Claude Sonnet | 667,202 tokens, 74 minutes | 425,057 tokens, 25 minutes |
 | Two 30-second episodes on Claude Opus | 532,368 tokens, 39 minutes | 477,333 tokens, 33 minutes |
 | A new action | key poses written into the film's own code | a 0.4 to 0.7 KB file, about 8,200 Sonnet tokens, fitted by the engine to every body |
 | Spring physics, moods, lip sync, hugs and handovers | written again per film, if at all | built in; one script line each |
 | On a smaller model | the smaller model cost more tokens and time than the larger one (667,202 against 532,368) | the smaller model was the cheapest run of all, working from the documents alone |
+| A one-minute film reusing library characters (v2, Sonnet) | not measured | 166,394 tokens, 17 minutes with rendering, 4.1 KB of scripts |
 | Changing one moment afterwards | prompt again and regenerate; the rest may change too | edit one script line and render again; the same script always gives the same frames, so only what follows from your edit changes |
 | A scenery-rich one-off film (30-second silhouette, Opus) | 318,987 tokens, 24.7 minutes, and the better-looking film | 391,611 tokens, 35.7 minutes: CharAI lost |
 | Scenery, lighting, painted styles | whatever the agent or style library draws | none: characters only, the host supplies scenery |
-| Views and 3D | anything the agent can code | side view only, no 3D |
+| Views and 3D | anything the agent can code | people turn between side, three-quarter and front; no back view, no 3D |
 
 These are single runs. The baseline's setup is not counted. The one-time cost of building the engine is on the evidence page and is not in these rows. The 5.9 to 6.3 KB is script plus new actions for episode 2 (2,349 + 3,551 and 2,054 + 4,264 bytes); the 28.6 to 29.1 KB is the baseline's animation code for the same episode.
 
@@ -31,8 +32,7 @@ These are single runs. The baseline's setup is not counted. The one-time cost of
 
 - you want a single showpiece shot
 - you want painted, photographic or 3D looks
-- you need front or three-quarter views
-- non-human characters are the main subject
+- characters must turn their back or walk toward the camera
 
 ## Why an engine, when new models can animate freehand? (November 2026)
 

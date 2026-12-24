@@ -1,0 +1,6 @@
+film "Mia falls on her bottom" 4.5s
+stage width=1280 ground=610 scale=129
+actor Mia = skin mia at 330
+0 Mia: walk(to=560), face(happy)
++0 Mia: fallsit(), face(surprised)
+3.4 Mia: face(sad), look(at=front)

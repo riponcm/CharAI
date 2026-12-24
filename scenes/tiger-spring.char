@@ -1,0 +1,8 @@
+film "Tara the tiger: springs from a crouch into a run" 4s
+stage width=6000 ground=600 scale=68
+puppet Tara = tiger at 900
+
+0 cam: cut(to=900, zoom=2.17)
+0 cam: follow(Tara)
+0 Tara: crouch(for=1.4)
++0 Tara: chase(to=2743)

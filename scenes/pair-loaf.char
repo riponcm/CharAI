@@ -1,0 +1,8 @@
+film "A loaf for the neighbour" 4.6s
+stage width=1280 ground=610 scale=84
+prop loaf
+actor Baker = skin baker at 440
+actor Neighbour = skin oldman at 790
+0 cam: cut(to=640, zoom=1)
+0 Baker: hold(prop=loaf, how=side, quick=1), face(happy)
+0.3 Baker: give(with=Neighbour, prop=loaf)

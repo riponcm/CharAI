@@ -1,0 +1,8 @@
+film "Two friends hug" 4.8s
+stage width=1280 ground=610 scale=94
+actor Vera = skin vera at 470
+actor Zuri = skin zuri at 760
+0 cam: cut(to=640, zoom=1)
+0 Vera: face(happy)
+0 Zuri: face(happy)
+0.2 Vera: hug(with=Zuri)

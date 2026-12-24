@@ -7,7 +7,7 @@ camera and the text from it. You write what happens and when; you never draw fra
 `node tools/check.cjs examples/hello.char` (also `render.cjs`, `sheet.cjs`, `export.cjs`). Its own
 folder plays the film folder: `skins/`, `actions/`, `props/`, `lines/` next to it win over the shared ones,
 and the page is written next to it as `<name>.html`. A folder with `film.char` works as before
-(page `index.html`). Seven runnable examples, one idea each, are in `examples/` (see `examples/README.md`).
+(page `index.html`). Eight runnable examples, one idea each, are in `examples/` (see `examples/README.md`), and 206 short scenes in `scenes/` ([SCENES.md](SCENES.md)): copy the nearest one and change it.
 
 ```
 films/<name>/film.char        the script (required)
@@ -17,7 +17,7 @@ films/<name>/skins|sets|puppets|props/*.js   your own library files (optional; t
 ## Layout, bare stage and Char.mount
 
 Run everything from the engine folder. Paths: engine files in `src/`, the character library in `skins/`
-(20 people, listed in `docs/CHARACTERS.md`; use any by name), optional scenery and
+(27 new-look people, listed in `docs/CHARACTERS.md`, and the classic ones as `classic-<name>`, listed in `docs/CLASSIC.md`; use any by name), optional scenery and
 creatures in `extras/sets|puppets|props/`, regression films in `films/`, a host page in
 `examples/host.html`. A film's own `skins|sets|puppets|props/` still win over the shared ones.
 Tests: `node --test tests/*.cjs`. `tools/shot.cjs` needs `puppeteer-core` (installed in this
@@ -36,8 +36,8 @@ A move `to=` (walk, run, sneak, jump), by number, anchor or name, must land betw
 width (the set's width when a `set` is used), or the check fails; to let an actor run off screen, make
 the stage wider than the frame, for example `stage width=1500`.
 
-**Char.mount (for a host page).** Load `src/rig.js gait.js poses.js clips.js perform.js`, your
-skin files, then `src/script.js stage.js`. Then:
+**Char.mount (for a host page).** Load `dist/char.js` (build it with `node tools/build.cjs`), then your
+skin files. Then:
 
 ```js
 const m = Char.mount(document.getElementById('chars'), { script: text, skins: CharSkins, width: 1280, height: 720 });
@@ -116,7 +116,8 @@ Header lines (before or between timed lines):
 | --- | --- |
 | `film "Title" 30s` | title and length in seconds (required, first) |
 | `set <name> [variant]` | one set per film, e.g. `set hillside dusk` |
-| `actor <Name> = skin <skin> at <place> [facing left] [scale=1]` | a person drawn by a skin |
+| `actor <Name> = skin <skin> at <place> [facing left] [scale=1] [listen=off]` | a person drawn by a skin |
+| `stage ... listen=off` | switch idle listening off for the whole film |
 | `puppet <Name> = <kind> at <place> [facing left] [scale=1]` | an animal or creature |
 | `prop <kind> [as <Name>] [at <place>]` | an object; without `at` it appears when first held |
 
@@ -142,7 +143,7 @@ the body), **face**, **look**. Required arguments have no `=`.
 
 | Channel | Call | Notes |
 | --- | --- | --- |
-| body | `walk(to, speed=1)` | speed 0.5..2 |
+| body | `walk(to, speed=1, gait=)` | speed 0.5..2; `gait=stroll\|hurry\|trudge\|carry`. `walk` then `+0 ... run` speeds up with no stop (new-look people) |
 | body | `run(to, speed=1, end=stop)` | a pumping run (speed 0.5..2.5, see Speeds below); starts with an anticipation beat; `end=skid` arrives at full speed and skids to a stop at `to` |
 | body | `sneak(to, speed=1)` | tiptoe, crouched |
 | body | `enter(from=left, speed=1)` | walk in from off screen to the `at` place |
@@ -150,6 +151,7 @@ the body), **face**, **look**. Required arguments have no `=`.
 | body | `skid()` | stop from a run on the spot: brace, slide, overshoot, settle (`run(..., end=skid)` is usually better) |
 | body | `bounce(times=3)` | bounce on the toes, `times` bobs |
 | body | `turn()` | face the other way: a quick dip and hop-pivot on the back foot, the feet re-planted under her (0.48 s) |
+| body | `turn(to=front)` | new-look people only: turn to face the camera (0.62 s). `threequarter` = half way, `side` = back to the usual view. Any later walk, or an action with a partner, goes back to the side view by itself. There is no back view |
 | body | `stand()`, `idle()` | idle = standing with life (weight shifts, a glance, breathing); holds until the next body line |
 | body | `kneel()`, `crouch()`, `recoil()` | recoil = flinch and step back in fear |
 | body | `sit(on=0)` | on = seat height in px |
@@ -166,15 +168,15 @@ the body), **face**, **look**. Required arguments have no `=`.
 | look | `look(at=front)` | a place or name, or up, down, front, back. At a name the head aims at that actor's eyes and follows them; the pitch stays within about 25 degrees down and 30 up. It holds until the next `look`: `look(at=front)` releases it |
 | look | `nod()` | |
 
-Moving actors face the way they go. Walking speed depends on the skin's legs (about
-80-130 px/s for walk); `check --timeline` shows the real end times.
+Moving actors face the way they go. Walking speed depends on the body's size;
+`check --timeline` shows the real end times. New-look people who are idle near a speaker listen by themselves (`docs/SPEECH.md`).
 
 **Chaining body lines.** A body line whose time falls before the previous body move has finished
 is an error in `check` ("... runs until 6.02s, but this line starts ... and cuts it short"). To
 chain moves write `+0` (starts the moment the previous one ends) or `+0.2` (a small pause);
 use `check --timeline` to see when each move really ends.
 
-**Speeds and timing** (a child skin of about 2.7 heads at actorScale 68; scale with actorScale):
+**Speeds and timing** (measured with a classic child skin of about 2.7 heads at actorScale 68; new-look people are larger and faster, so read the real times with `--timeline`):
 
 | Move | speed=1 | speed=2 |
 | --- | --- | --- |
@@ -212,9 +214,9 @@ Gusts add to the steady wind. Only spring chains feel the wind (sets draw their 
 A puppet does one state per line: `Pip: fly(to=branch)`. States that move need `to=`; the
 others take `for=<seconds>`. `turn` flips it. States switch smoothly.
 
-`bird` (44 px tall): `perch` (default, holds), `hop(to)` (hops along the ground), `flap`
-(1.2 s), `fly(to)` (arcs through the air, 260 px/s), `peck` (1.35 s), `sing` (1.5 s). After
-a timed or moving state it returns to `perch`.
+`bird`: `perch` (default, holds), `hop(to)` (hops along the ground), `flap`
+(1.2 s), `fly(to)` (arcs through the air), `peck`, `sing`, `flutter`. After
+a timed or moving state it returns to `perch`. The other animals: `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`.
 
 ## Camera: `cam`
 
@@ -259,7 +261,7 @@ Keep captions under about 60 characters.
   1250 (top of a gentle hill), `tree` 1640 (beside the trunk), `branch` (on the tree, above
   the ground), `rock` 2050, `right` 2260. Variants: `day` (default), `dawn`, `dusk`, `night`.
   The camera starts at x=640; at zoom 1 it shows 1280 px of the set.
-- Skins: `tess` (a girl with a ponytail and scarf); the demo adds `ren`.
+- Skins: the library people (`docs/CHARACTERS.md`), for example `tess` and `ren`.
 - Puppets: `bird`. Props: `lantern` (glows; shines best at dusk and night).
 
 ## Adding your own
@@ -288,17 +290,19 @@ frames). The top comment of each example lists every field.
   every state.
 - **Prop** (`props/lantern.js`): SVG with the grip at (0, 0), `base` (the point that rests on
   the ground), `hang` (swings from the hand) and optional `glow`.
-- **Skin**: copy `skins/kai.js` (it uses every feature below) or `skins/tess.js` (plain, no
+- **Skin**: for a new-look person see `docs/PEOPLE.md`. For the classic format copy `skins/classic-kai.js` (it uses every feature below) or `skins/classic-tess.js` (plain, no
   outline) and read "Writing a skin" below. For a recolour, write only the difference:
   ```js
-  (function (g) { (g.CharSkins = g.CharSkins || {}).ren = { name: 'ren', extends: 'tess',
+  (function (g) { (g.CharSkins = g.CharSkins || {}).tess2 = { name: 'tess2', extends: 'classic-tess',
     palette: { hair: '#231a16', top: '#d0573f' } }; })(globalThis);
   ```
 
-## Writing a skin
+## Writing a skin (classic format)
+
+A new-look person is a short data file (`docs/PEOPLE.md`). The rest of this section is the classic format.
 
 **The full skin contract is `docs/RIG.md`** (every field, defaults, garments, the `build` body from
-numbers and `motion`). The quickest correct person is a skin that `extends: 'mannequin'` and sets
+numbers and `motion`). The quickest correct person is a skin that `extends: 'classic-mannequin'` and sets
 `build` numbers and a palette (see `films/lineup/skins/`, `films/rig-example/` and `films/recipes/`). The notes below
 cover the older hand-drawn skins (kai, tess) and spring-chain recipes.
 
@@ -355,7 +359,7 @@ and drawn as one tapered ribbon:
 | `freq` | override the spring (Hz); default 0.8 + 4 * stiff |
 | `end`, `endUpright` | a part drawn at the tip. Without `endUpright` its x axis runs along the last segment; with `endUpright: true` it is drawn in the bone's upright frame (x forward, y up), turned only as far as the chain swings: use this for a backpack or pouch |
 
-Recipes (see `skins/kai.js`):
+Recipes (see `skins/classic-kai.js`):
 - *Several hair tufts*: one chain per tuft on `bone: 'head'`, each its own `at`, `rest`, `curl`,
   `seg` (2 segments) and tapering `width` ending near 0, `stiff` 0.35-0.5, `limit` 60-80. Tufts
   behind the head go on layer `back`, tufts over the crown or fringe on `head`. Mix `hair` and a

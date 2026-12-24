@@ -1,5 +1,7 @@
 # Motion library
 
+Classic cases, made with the v1 characters (in the scripts they are `classic-<name>`). New scenes: [docs/SCENES.md](../SCENES.md). The case film folders keep their own copies of the skins under the plain names.
+
 Thirty motions, each a five-second, 30 fps clip with a short recipe and the complete `film.char` that made it. Twelve are human (on two different bodies each), eighteen are animals. The page with all clips, copy buttons and a ready prompt for an AI agent is [`gallery/cases.html`](../../gallery/cases.html).
 
 ## How to use a case

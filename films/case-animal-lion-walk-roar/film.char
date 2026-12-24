@@ -1,6 +1,6 @@
 film "Lion: walk in, roar, look around" 5s
 stage width=1280 ground=560 scale=68
-puppet Leo = lion at 90
+puppet Leo = classic-lion at 90
 
 0.0  cam: cut(to=400, zoom=2.4)
 0.0  Leo: walk(to=330)

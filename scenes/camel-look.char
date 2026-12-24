@@ -1,0 +1,8 @@
+film "Kamal the camel: looks around" 4s
+stage width=1280 ground=600 scale=68
+puppet Kamal = camel at 600
+
+0 cam: cut(to=640, zoom=1.68)
+0 Kamal: look(at=up, for=1.5)
++0 Kamal: shake()
++0 Kamal: stand()

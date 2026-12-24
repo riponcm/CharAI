@@ -1,0 +1,5 @@
+film "Vera takes her bow" 4s
+stage width=1280 ground=610 scale=76
+actor Vera = skin vera at 440
+0 Vera: walk(to=610, gait=stroll), mood(proud)
++0.1 Vera: bow(deep=0.8)

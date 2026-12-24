@@ -7,20 +7,24 @@ const exists = p => fs.existsSync(path.join(root, p));
 const read = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n').trim();
 const pkg = JSON.parse(read('package.json'));
 
-const summary = 'CharAI is an open-source (Apache 2.0) 2D character animation engine and agent skill. An AI agent, or a person, draws any human as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. Characters only (the host supplies scenery), side view only in this release, no runtime dependencies, one script file `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version ' + pkg.version + '.';
+const summary = 'CharAI is an open-source (Apache 2.0) 2D character animation engine and agent skill. An AI agent, or a person, writes a person or an animal as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. 27 people and 15 animals in the new look (the v1 characters are kept as classic-<name>) and 206 short ready scenes. Characters only (the host supplies scenery); people turn between side, three-quarter and front, with no back view; no runtime dependencies, one script file `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version ' + pkg.version + '.';
 
 const sections = [
   ['The skill', [
     ['docs/GETTING-STARTED.md', 'Step by step: use it as a Claude Code skill, use the engine yourself, or put characters in your own page.'],
-    ['SKILL.md', 'Start here: which document to read for each of the three jobs (draw a character, write a film, add an action).'],
+    ['SKILL.md', 'Start here: copy a ready scene, write a film, draw a person or an animal, add an action, with exact commands and checks.'],
     ['README.md', 'What CharAI is, the .char script, install as an agent skill, FAQ.'],
     ['AGENTS.md', 'Rules and commands for coding agents working in this repository.'],
     ['CONTRIBUTING.md', 'How to contribute: characters, actions, films, fixes, documents, hosts; the rules.'],
   ]],
   ['Documents', [
-    ['docs/CHARACTERS.md', 'Character library: 20 people and 15 animals free to reuse and customise, with a use line each, six tested customising recipes and what each can do.'],
-    ['docs/CHARACTER.md', 'Draw a character: one skin file of numbers plus a few SVG paths.'],
-    ['docs/RIG.md', 'The skin contract: every field and default.'],
+    ['docs/SCENES.md', '206 ready scripts, 5 seconds or less each, in scenes/: copy the nearest one and change it.'],
+    ['docs/CHARACTERS.md', 'Character library: 27 people and 15 animals free to reuse and customise.'],
+    ['docs/CLASSIC.md', 'The classic (v1) characters, used as classic-<name>.'],
+    ['docs/PEOPLE.md', 'Make a new-look person: one data file of sizes, colours and clothes by name.'],
+    ['docs/ANIMALS-V2.md', 'Make a new-look animal: copy the nearest file, change numbers and colours.'],
+    ['docs/CHARACTER.md', 'Classic format: draw a character as one skin file of numbers plus a few SVG paths.'],
+    ['docs/RIG.md', 'The classic skin contract: every field and default.'],
     ['docs/AUTHORING.md', 'Write a film as a .char script: actors, actions, camera, captions.'],
     ['docs/ACTIONS.md', 'Action catalogue, moods, and how to write a new action.'],
     ['docs/SPEECH.md', 'Faces, expressions, speech and lip sync.'],
@@ -54,7 +58,7 @@ if (ex.length) sections.push(['Examples', ex]);
 const caseNotes = exists('docs/cases') ? fs.readdirSync(path.join(root, 'docs/cases')).filter(f => f.endsWith('.md') && f !== 'README.md').sort() : [];
 const caseTitle = f => read('docs/cases/' + f).split('\n')[0].replace(/^#\s*Case( \(bonus\))?:\s*/, '');
 if (caseNotes.length) sections.push(['Motion cases', caseNotes.map(f => ['docs/cases/' + f, 'Motion case: ' + caseTitle(f) + '. Recipe, the complete .char script and how to adapt it.'])]);
-sections.push(['Optional', [['playground/index.html', 'Live playground: pick a character, click actions, edit the script in the browser.'], ['gallery/index.html', 'All preview clips on one page.'], ['gallery/cases.html', 'The motion library page: every case with a copy-script button.'], ['gallery/characters.html', 'The character library page: every character with a use-line button and a ready prompt to customise it.']]]);
+sections.push(['Optional', [['playground/index.html', 'Live playground: pick a character, click actions, edit the script in the browser.'], ['gallery/index.html', 'All preview clips on one page.'], ['gallery/scenes.html', 'The 206 ready scenes with their scripts.'], ['gallery/classic.html', 'The classic (v1) clips.'], ['gallery/cases.html', 'The motion library page: every case with a copy-script button.'], ['gallery/characters.html', 'The character library page: every character with a use-line button and a ready prompt to customise it.']]]);
 
 let idx = '# CharAI\n\n> ' + summary + '\n\n';
 const full = [];
@@ -65,7 +69,7 @@ for (const [title, items] of sections) {
 }
 fs.writeFileSync(path.join(root, 'llms.txt'), idx.trim() + '\n');
 
-const order = ['README.md', 'docs/GETTING-STARTED.md', 'SKILL.md', 'CONTRIBUTING.md', 'AGENTS.md', 'docs/CHARACTER.md', 'docs/RIG.md', 'docs/AUTHORING.md', 'docs/ACTIONS.md',
+const order = ['README.md', 'docs/GETTING-STARTED.md', 'SKILL.md', 'CONTRIBUTING.md', 'AGENTS.md', 'docs/SCENES.md', 'docs/PEOPLE.md', 'docs/ANIMALS-V2.md', 'docs/CHARACTER.md', 'docs/RIG.md', 'docs/AUTHORING.md', 'docs/ACTIONS.md',
   'docs/SPEECH.md', 'docs/cases/README.md', 'docs/ANIMALS.md', 'docs/ANIMALS-OTHER.md', 'docs/ANIMALS-MORE.md', 'docs/PAIRS.md', 'docs/PROPS.md', 'docs/HOSTS.md', 'docs/VOICE-WINDOWS.md', 'docs/COMPARISON.md', 'docs/EVIDENCE.md', 'docs/KNOWN-ISSUES.md', 'examples/README.md', 'examples/hello.char']
   .filter(exists);
 for (const f of caseNotes) order.push('docs/cases/' + f);

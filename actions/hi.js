@@ -1,6 +1,6 @@
 // actions/hi.js - a quick "hi": hand up beside the head, palm out, a little wag, down.
 (function (g) { (g.CharActions = g.CharActions || {}).hi = {
-  channel: 'arms', doc: 'a quick hi with one raised hand', face: 'happy', release: 0.35,
+  channel: 'arms', doc: 'a quick hi with one raised hand', face: 'happy', release: 0.35, depth: { off: 1 },
   keys: [
     { t: 0.22, armNear: [135, 30, -15], hands: { near: 'open' }, head: -4, turn: 0.3 },
     { t: 0.4, armNear: [140, 15, -25] },

@@ -1,0 +1,8 @@
+film "Mia cheers up Gigi" 5s
+stage width=1280 ground=610 scale=94
+actor Mia = skin mia at 480
+actor Gigi = skin duchess at 760
+0 cam: cut(to=640, zoom=1)
+0 Gigi: face(sad)
+0.3 Mia: pat(with=Gigi)
++0 Gigi: face(happy)

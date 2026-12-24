@@ -60,7 +60,7 @@
       gait: 'sneak', blendIn: 0.45, accel: 0.45, settle: 0.5, startLean: 4, stopLean: 3 },
     enter: { channel: 'body', moves: true, args: { from: 'left', speed: 1, gait: '', stride: 0, cadence: 0, swing: 0, bounce: 0, lean: 0 }, doc: 'walk in from off screen (left|right) to her place',
       gait: 'walk', params: { cadence: 1.02 }, blendIn: 0.0, accel: 0.25, settle: 0.42, startLean: 0, stopLean: 5 },
-    turn: { channel: 'body', args: {}, doc: 'turn round to face the other way', dur: 0.34, clip: 'turn' },
+    turn: { channel: 'body', args: { to: 'back' }, doc: 'turn round to face the other way; to=front faces the camera, to=threequarter half way, to=side goes back (new-style people)', dur: 0.34, clip: 'turn' },
     // ---- clip actions (data in clips.js) ----
     bounce: { channel: 'body', args: { times: 3 }, doc: 'bounce on the toes, times = number of bobs', clip: 'bounce' },
     skid: { channel: 'body', args: {}, doc: 'skid to a stop (best straight after a run: run(to=x, end=skid) does it at the target)', clip: 'skid' },
@@ -171,7 +171,7 @@
         { dur: 0.22, ease: 'back', armN: [108, 14, 20], armF: [140, 40, 10], h: 0.02, lean: -9, head: -10, stretch: 1.1 },
         { dur: 0.85, ease: 'linear', wiggle: [{ arm: 'N', j: 0, amp: 9, hz: 2.2 }, { arm: 'F', j: 0, amp: 9, hz: 2.2, ph: 0.5 }], bob: [0.03, 2.2] },
       ] },
-    hold: { channel: 'arms', args: { prop: null, how: 'front', weight: 0, quick: 0 }, doc: 'take and keep holding a prop: how=up|front|side|pinch', hold: Infinity, release: 0.4,
+    hold: { channel: 'arms', args: { prop: null, how: 'front', weight: 0, quick: 0, one: 0 }, doc: 'take and keep holding a prop: how=up|front|side|pinch', hold: Infinity, release: 0.4,
       variants: {
         front: [{ dur: 0.32, ease: 'inOut', armN: [42, 92, -10], armF: [48, 88, -10], hands: ['grip', 'grip'] }],
         up: [{ dur: 0.18, ease: 'out', armN: [60, 60, 0], hands: ['grip', 'relaxed'] }, { dur: 0.3, ease: 'back', armN: [172, 10, 0], armF: [-10, 24, 0], lean: -4, head: -8 }],

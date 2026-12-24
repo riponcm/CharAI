@@ -1,5 +1,7 @@
 # Case: elephant walks in, flaps its ears, trumpets
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-elephant-walk.webp)
 
 [Watch the clip](../../media/cases/animal-elephant-walk.mp4) · [Film](../../films/case-animal-elephant-walk/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -26,12 +28,12 @@ node tools/check.cjs films/case-animal-elephant-walk
 node tools/render.cjs films/case-animal-elephant-walk out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-elephant-walk/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-elephant-walk/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Elephant: walk in, flap, trumpet" 5s
 stage width=1280 ground=600 scale=68
-puppet Tembo = elephant at 40
+puppet Tembo = classic-elephant at 40
 
 0.0  cam: cut(to=480, zoom=1.33)
 0.0  Tembo: walk(to=250, speed=130)

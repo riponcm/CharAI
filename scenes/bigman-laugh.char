@@ -1,0 +1,5 @@
+film "Bigman gets the joke" 4.6s
+stage width=1280 ground=610 scale=76
+actor Bigman = skin bigman at 440
+0 Bigman: walk(to=600, gait=stroll)
++0.1 Bigman: laugh()

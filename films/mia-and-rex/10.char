@@ -1,0 +1,9 @@
+film "A bark" 4s
+stage width=1600 ground=610 scale=68
+actor Mia = skin mia at 640
+0 cam: cut(to=680, zoom=2.1)
+0 Mia: mood(sad), stand()
+0.6 caption: "Woof! Woof!", for=1.6, at=top
+1.0 Mia: face(surprised), look(at=1500)
+2.0 Mia: face(excited)
+2.3 Mia: run(to=1100, speed=1.6)

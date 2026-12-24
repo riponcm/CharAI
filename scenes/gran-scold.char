@@ -1,0 +1,6 @@
+film "Gran tells someone off" 5s
+stage width=1280 ground=610 scale=83
+actor Gran = skin gran at 440
+0 Gran: walk(to=540), mood(angry)
++0 Gran: point(at=1100, for=1.0), face(angry)
++0.2 Gran: point(at=1100, for=0.4)

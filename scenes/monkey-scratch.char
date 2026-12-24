@@ -1,0 +1,8 @@
+film "Miko the monkey: sits and scratches" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Miko = monkey at 620
+
+0 cam: cut(to=640, zoom=2.66)
+0 Miko: sit(for=1.2)
++0 Miko: scratch()
++0 Miko: hoot(times=2)

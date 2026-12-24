@@ -1,0 +1,5 @@
+film "Pia claps" 4s
+stage width=1280 ground=610 scale=100
+actor Pia = skin pia at 640
+0 Pia: turn(to=front), mood(happy)
+0.7 Pia: clap(times=6)

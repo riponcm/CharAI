@@ -1,0 +1,8 @@
+film "Aru the eagle: beats its wings in flight" 5s
+stage width=6000 ground=600 scale=68
+puppet Aru = eagle at 900
+
+0 cam: cut(to=900, zoom=1.95)
+0 cam: follow(Aru)
+0 Aru: takeoff(for=0.9)
++0 Aru: fly(to=1900, height=170, speed=260)

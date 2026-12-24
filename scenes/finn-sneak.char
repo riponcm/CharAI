@@ -1,0 +1,5 @@
+film "Finn sneaks" 5s
+stage width=6000 ground=610 scale=122
+actor Finn = skin finn at 700
+0 cam: follow(Finn)
+0 Finn: sneak(to=1300), face(scared)

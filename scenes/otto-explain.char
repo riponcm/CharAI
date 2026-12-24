@@ -1,0 +1,6 @@
+film "Otto explains" 5s
+stage width=1280 ground=610 scale=76
+actor Otto = skin otto at 640
+0 cam: frame(on=Otto, top=head, bottom=waist, x=0.5, pad=0.22, over=0)
+0 Otto: look(at=front)
+0.2 Otto: explain(for=3.6), say("A good clock is never in a hurry.", for=3, style=calm)

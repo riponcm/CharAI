@@ -1,5 +1,7 @@
 # Case: excited announcement
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/excited.webp)
 
 [Watch the clip](../../media/cases/excited.mp4) · [Film](../../films/case-excited/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -31,8 +33,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "An excited announcement" 5s
 stage width=1280 ground=600 scale=60
-actor Skye = skin skye at 600
-actor Baker = skin baker at 770 facing left
+actor Skye = skin classic-skye at 600
+actor Baker = skin classic-baker at 770 facing left
 0 cam: frame(on=Skye, top=head, bottom=waist, x=0.26, pad=0.22, over=0)
 0 Skye: idle(), look(at=Baker), mood(happy)
 0 Baker: idle(), look(at=Skye), face(neutral)

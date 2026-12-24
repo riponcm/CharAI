@@ -5,19 +5,19 @@ const path = require('node:path');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
 const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'demo'));
 
-const HEAD = 'film "T" 20s\nset hillside\nactor Kai = skin tess at 200\npuppet Pip = bird at branch\nprop lantern at 500\n';
+const HEAD = 'film "T" 20s\nset hillside\nactor Kai = skin classic-tess at 200\npuppet Pip = classic-bird at branch\nprop lantern at 500\n';
 const parse = body => CharScript.parse(HEAD + body);
 const codes = P => P.diagnostics.map(d => d.code);
 const find = (P, code) => P.diagnostics.find(d => d.code === code);
 const LINE = 6;   // first line after HEAD
 
 test('header statements', () => {
-  const P = CharScript.parse('# comment\nfilm "The Bridge" 30s\nset hillside dusk\nactor Kai = skin tess at 120 facing left scale=0.9\npuppet Pip = bird at branch\nprop lantern as Lamp at 300\n');
+  const P = CharScript.parse('# comment\nfilm "The Bridge" 30s\nset hillside dusk\nactor Kai = skin classic-tess at 120 facing left scale=0.9\npuppet Pip = classic-bird at branch\nprop lantern as Lamp at 300\n');
   assert.deepStrictEqual(P.film, { title: 'The Bridge', duration: 30, line: 2 });
   assert.deepStrictEqual(P.sets, [{ name: 'hillside', variant: 'dusk', line: 3 }]);
-  assert.strictEqual(P.actors[0].name, 'Kai'); assert.strictEqual(P.actors[0].skin, 'tess');
+  assert.strictEqual(P.actors[0].name, 'Kai'); assert.strictEqual(P.actors[0].skin, 'classic-tess');
   assert.strictEqual(P.actors[0].at, 120); assert.strictEqual(P.actors[0].facing, -1); assert.strictEqual(P.actors[0].scale, 0.9);
-  assert.deepStrictEqual([P.puppets[0].name, P.puppets[0].kind, P.puppets[0].at], ['Pip', 'bird', 'branch']);
+  assert.deepStrictEqual([P.puppets[0].name, P.puppets[0].kind, P.puppets[0].at], ['Pip', 'classic-bird', 'branch']);
   assert.deepStrictEqual([P.props[0].kind, P.props[0].name, P.props[0].at], ['lantern', 'Lamp', 300]);
   assert.deepStrictEqual(P.diagnostics, []);
 });
@@ -67,9 +67,9 @@ test('syntax and header diagnostics carry the line and what to write', () => {
   assert.ok(codes(P).includes('no-set'));
   P = parse('set meadow');
   assert.strictEqual(find(P, 'one-set').line, LINE);
-  P = parse('actor Kai = skin tess at 50');
+  P = parse('actor Kai = skin classic-tess at 50');
   assert.match(find(P, 'duplicate').message, /already used/);
-  P = parse('actor cam = skin tess at 50');
+  P = parse('actor cam = skin classic-tess at 50');
   assert.ok(codes(P).includes('reserved'));
   P = parse('walk Kai to 300');
   assert.strictEqual(find(P, 'syntax').line, LINE);
@@ -133,7 +133,7 @@ test('time order, overlap and past-end', () => {
 });
 
 test('library diagnostics: set, variant, skin, puppet, state, prop, place', () => {
-  const P = CharScript.parse('film "x" 5s\nset hilside noon\nactor A = skin nobody at 100\npuppet B = dragon at 100\npuppet C = bird at nowhere\nprop bucket\n' +
+  const P = CharScript.parse('film "x" 5s\nset hilside noon\nactor A = skin nobody at 100\npuppet B = dragon at 100\npuppet C = classic-bird at nowhere\nprop bucket\n' +
     '1 C: dance\n2 C: fly()\n1 A: hold(lamp)\n2 A: walk(to=hiltop)\n3 cam: zoom(0.5)');
   const v = CharScript.validate(P, lib);
   const c = v.map(d => d.code);
@@ -183,7 +183,7 @@ test('a held prop is drawn at the hand', () => {
 test('clock: freeze holds the world, tempo snaps poses to the beat', () => {
   const src = `film "Clock" 6s
 set hillside
-actor Tess = skin tess at 300
+actor Tess = skin classic-tess at 300
 0 clock: tempo(bpm=120)
 0 Tess: walk(to=700, steps=6)
 2 clock: freeze(for=1)`;

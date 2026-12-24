@@ -1,0 +1,8 @@
+film "Gramps hugs Gran" 5s
+stage width=1280 ground=610 scale=100
+actor Gramps = skin gramps at 470
+actor Gran = skin gran at 760
+0 cam: cut(to=640, zoom=1)
+0 Gramps: face(happy)
+0 Gran: face(happy)
+0.2 Gramps: hug(with=Gran)

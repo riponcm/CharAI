@@ -1,0 +1,8 @@
+film "Kiwi the bird: flies across" 4s
+stage width=1280 ground=600 scale=68
+puppet Kiwi = bird at 410
+
+0 cam: cut(to=640, zoom=2)
+0 Kiwi: perch(for=0.6)
++0 Kiwi: fly(to=880, for=1.7)
++0 Kiwi: perch()

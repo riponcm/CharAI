@@ -1,0 +1,5 @@
+film "Titan wants the ball" 4.5s
+stage width=1280 ground=610 scale=70
+actor Titan = skin titan at 400
+0 Titan: walk(to=640), mood(angry)
++0.1 Titan: stomp()

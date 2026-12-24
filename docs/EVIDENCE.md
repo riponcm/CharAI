@@ -2,6 +2,8 @@
 
 This page reports what we measured, including where CharAI lost.
 
+Sections 1 to 5 were measured with v1 and its characters. Section 6 has the v2 figures. The comparison with the style-library workflow has not been repeated with v2.
+
 ## How this was measured, and the limits
 
 - Each case was run **once**. There are no repeats and no error bars.
@@ -123,10 +125,37 @@ Final totals for the first-release build: Sonnet 1,821,399 tokens; Claude Opus a
 
 These break-evens cover the early engine only. The later stages added far more build cost and the log gives no break-even for them. The silhouette test saved nothing.
 
-## 6. What has not been measured
+## 6. The new look (v2)
 
-- A film that reuses existing characters with nothing new to draw. This is the engine's best case, and it was never run.
-- Anything longer than 30 seconds.
+| What was made | By | Tokens |
+| --- | --- | --- |
+| 2 people, from the written guide alone | Sonnet | 78,634, 2 failed checks |
+| 2 more people, after the guide was improved | Sonnet | 75,822, no failed checks |
+| 5 people and 20 scenes | Sonnet, two agents | 281,045 |
+| 15 people and 60 scenes | Sonnet, two agents | 428,686 (about 28,600 per person with four scenes) |
+
+- After the guide tests, three of the four people were adjusted by hand. After the last run, six people, two scenes and the timing of three scripts were adjusted by hand.
+- A person is a file of 0.9 to 1.4 KB. The 206 scene scripts average 200 bytes.
+- The 15 animals and the two-character actions needed new engine code and were made by Claude Opus. The animals were not counted separately; the two-character and animal-encounter work was at least 939,000 Opus tokens and 447,000 Sonnet tokens.
+- Live speed at 1280x720 on an RTX 4060: one person about 65 frames a second, two 29, three 22. Slower computers will do worse. Rendered videos are not affected.
+
+**A one-minute film that reuses characters.** "Mia and Rex" (`media/mia-and-rex.mp4`, scripts in `films/mia-and-rex/`): 61 seconds, 12 scenes, six library characters, nothing new drawn. Claude Sonnet, one agent, one run, given the skill and a short description of the story.
+
+| Measure | Result |
+| --- | --- |
+| Tokens | 166,394 |
+| Time, with rendering | 17 minutes |
+| Scene scripts | 4,181 bytes |
+| Character files changed | none |
+
+The same film was not made without CharAI, so there is no figure to compare it with.
+
+
+## 7. What has not been measured
+
+- The one-minute film above made without CharAI, for comparison.
+- Anything longer than about one minute.
+- Whether v2 costs more or less than v1 for the same film.
 - Quality rated by humans.
 - The host snippets for Remotion, HyperFrames and GSAP, and the `src` attribute over http.
 - Dollar cost: input and output tokens were not reported separately.

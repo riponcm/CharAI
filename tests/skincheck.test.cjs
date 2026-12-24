@@ -10,10 +10,10 @@ const run = (name, src) => {
   const r = spawnSync(process.execPath, [TOOL, f], { encoding: 'utf8' });
   return { code: r.status, out: r.stdout };
 };
-const mq = path.join(__dirname, '..', 'skins');   // extends 'mannequin' resolves from skins/
+const mq = path.join(__dirname, '..', 'skins');   // extends 'classic-mannequin' resolves from skins/
 
 test('a correct dressed skin passes', () => {
-  const r = run('good', wrap('good', `{ name: 'good', extends: 'mannequin', build: { heads: 6 }, motion: { age: 'elder', weight: 0.6 },
+  const r = run('good', wrap('good', `{ name: 'good', extends: 'classic-mannequin', build: { heads: 6 }, motion: { age: 'elder', weight: 0.6 },
     palette: { coat: '#445566', hair: '#999999' },
     parts: { torso: { cover: true, fill: 'coat' }, skirt: { skirt: true, length: 0.8, flare: 0.25, fill: 'coat' },
       hair: { d: 'M-0.5 0.6C-0.55 1.0 0.1 1.15 0.42 0.82Z', fill: 'hair' } },
@@ -23,7 +23,7 @@ test('a correct dressed skin passes', () => {
 });
 
 test('misspelled fields, wrong types, ranges and name are reported with the fix', () => {
-  const r = run('bad1', wrap('bad1', `{ name: 'other', extends: 'mannequin', bulid: { heads: 9 }, build: { heads: 12, musle: 1, belly: 'big' },
+  const r = run('bad1', wrap('bad1', `{ name: 'other', extends: 'classic-mannequin', bulid: { heads: 9 }, build: { heads: 12, musle: 1, belly: 'big' },
     motion: { age: 'old', energy: 3 }, palete: {} }`));
   assert.equal(r.code, 1);
   assert.match(r.out, /name: .*bad1/);
@@ -37,7 +37,7 @@ test('misspelled fields, wrong types, ranges and name are reported with the fix'
 });
 
 test('undefined palette keys and paths drawn in pixels or unparsable are reported', () => {
-  const r = run('bad2', wrap('bad2', `{ name: 'bad2', extends: 'mannequin', palette: { hair: '#112233', coat: 'red' },
+  const r = run('bad2', wrap('bad2', `{ name: 'bad2', extends: 'classic-mannequin', palette: { hair: '#112233', coat: 'red' },
     parts: { hair: { d: 'M0 0L1 0L1 1Z', fill: 'hiar' }, head: [{ d: 'M200 300L260 300L260 380Z', fill: 'hair' }, { d: 'M0 0L1 Q', fill: 'hair' }],
       torso: { cover: [0, 1], fill: 'jumper' } } }`));
   assert.equal(r.code, 1);
@@ -71,10 +71,10 @@ test('every worked example skin passes', () => {
 });
 
 test('hold parts, upright, hide hair, shade colours, ignored fields and syntax errors', () => {
-  const ok = run('good2', wrap('good2', `{ name: 'good2', extends: 'mannequin', build: { heads: 6, hide: ['hair'] }, palette: { wood: '#553311', dress: '#334455' },
+  const ok = run('good2', wrap('good2', `{ name: 'good2', extends: 'classic-mannequin', build: { heads: 6, hide: ['hair'] }, palette: { wood: '#553311', dress: '#334455' },
     parts: { holdNear: { upright: true, d: 'M-0.025 0.05L0.025 0.05L0.025 -2.6L-0.025 -2.6Z', fill: 'wood' }, skirt: { skirt: true, length: 1, fill: 'dress', shade: 'dressShade' }, arm: { cover: true, fill: 'dress' } } }`));
   assert.equal(ok.code, 0, ok.out);
-  const bad = run('bad4', wrap('bad4', `{ name: 'bad4', extends: 'mannequin', palette: { hair: '#112233' },
+  const bad = run('bad4', wrap('bad4', `{ name: 'bad4', extends: 'classic-mannequin', palette: { hair: '#112233' },
     parts: { torso: [{ cover: true, fill: 'hoodieShade' }, { d: 'M0 0L1 0L1 1Z', fill: 'hair', opacity: 0 }], neck: { d: 'M0 0L1 0L1 1Z', fill: 'hair', upright: true } } }`));
   assert.equal(bad.code, 1);
   assert.match(bad.out, /hoodieShade' is not in the palette/);

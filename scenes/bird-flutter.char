@@ -1,0 +1,8 @@
+film "Kiwi the bird: flutters up and down" 4s
+stage width=1280 ground=600 scale=68
+puppet Kiwi = bird at 640
+
+0 cam: cut(to=640, zoom=4)
+0 Kiwi: perch(for=0.7)
++0 Kiwi: flutter()
++0 Kiwi: perch()

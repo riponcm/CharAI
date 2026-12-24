@@ -1,0 +1,5 @@
+film "Gramps runs for the bus" 5s
+stage width=1280 ground=610 scale=84
+actor Gramps = skin gramps at 340
+0 Gramps: run(to=700), mood(happy)
++0.1 Gramps: lookaround(), face(sad)

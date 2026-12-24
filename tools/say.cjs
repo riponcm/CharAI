@@ -28,7 +28,7 @@ const VIS = ['rest', 'mbp', 'ah', 'ee', 'oh', 'oo', 'fv', 'l', 'wq'];
   fs.mkdirSync(path.join(tmp, 'skins'), { recursive: true });
   for (const { name, file } of found) if (!F.isRoot(file)) {
     fs.copyFileSync(file, path.join(tmp, 'skins', name + '.js'));
-    const m = fs.readFileSync(file, 'utf8').match(/extends:s*'(w+)'/), p = m && F.parent(m[1], file);
+    const m = fs.readFileSync(file, 'utf8').match(/extends:\s*'([\w-]+)'/), p = m && F.parent(m[1], file);
     if (p && !F.isRoot(p)) fs.copyFileSync(p, path.join(tmp, 'skins', m[1] + '.js'));
   }
   if (opt.track) {   // the track file, relative to the film it belongs to

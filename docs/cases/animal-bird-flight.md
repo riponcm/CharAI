@@ -1,5 +1,7 @@
 # Case: eagle takes off, flies, glides and lands
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-bird-flight.webp)
 
 [Watch the clip](../../media/cases/animal-bird-flight.mp4) · [Film](../../films/case-animal-bird-flight/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -26,12 +28,12 @@ node tools/check.cjs films/case-animal-bird-flight
 node tools/render.cjs films/case-animal-bird-flight out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-bird-flight/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-bird-flight/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Eagle: take off, fly, glide, land" 5s
 stage width=1280 ground=600 scale=68
-puppet Aru = eagle at 250 scale=1.3
+puppet Aru = classic-eagle at 250 scale=1.3
 
 0.0  cam: cut(to=585, zoom=1.55)
 0.1  Aru: takeoff(for=0.9)

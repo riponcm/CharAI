@@ -1,0 +1,16 @@
+film "The bait" 6s
+stage width=1600 ground=610 scale=68
+puppet Tom = cat at 1150 facing left scale=0.9
+actor Mia = skin mia at 580
+prop loaf at 610
+0 cam: cut(to=680, zoom=1.9)
+0 Mia: mood(happy), hold(loaf, how=front, quick=1)
+0.3 caption: "Here, Rex! Snack!", by=Mia, for=1.8
+0.3 Mia: say("Here, Rex! Snack!", for=1.4)
+1.0 Tom: trot(to=690)
++0 Tom: sit()
++0.2 Tom: meow(times=2)
+3.4 Mia: look(at=Tom), face(surprised)
+4.4 Mia: turn(to=front), face(tired)
+4.9 caption: "Not you!", by=Mia, for=1.1
+4.9 Mia: say("Not you!", for=0.8)

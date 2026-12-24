@@ -1,0 +1,10 @@
+film "Gone" 4s
+stage width=1600 ground=610 scale=68
+actor Mia = skin mia at 640
+0 cam: cut(to=640, zoom=2.0)
+0 Mia: turn(to=front), face(happy)
+0.8 Mia: gasp()
+0.8 Mia: face(scared)
+1.4 cam: frame(on=Mia, top=head, bottom=chest, x=0.5, over=0.7)
+1.9 caption: "Rex?!", for=1.9
+2.7 Mia: face(scared)

@@ -1,5 +1,7 @@
 # Case: dog sniffs, looks up, barks twice, lies down
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-dog-bark.webp)
 
 [Watch the clip](../../media/cases/animal-dog-bark.mp4) · [Film](../../films/case-animal-dog-bark/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -26,12 +28,12 @@ node tools/check.cjs films/case-animal-dog-bark
 node tools/render.cjs films/case-animal-dog-bark out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-dog-bark/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-dog-bark/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Dog: sniff, bark, lie down" 5s
 stage width=1280 ground=560 scale=68
-puppet Rex = dog at 600
+puppet Rex = classic-dog at 600
 
 0.0  cam: cut(to=640, zoom=2.2)
 0.2  Rex: sniff(for=1.8)

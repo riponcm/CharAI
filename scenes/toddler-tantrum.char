@@ -1,0 +1,6 @@
+film "No, and stamping" 5s
+stage width=1280 ground=610 scale=105
+actor Kid = skin toddler at 360
+0 Kid: walk(to=600), mood(angry)
++0 Kid: turn(to=front)
++0 Kid: tantrum(times=3)

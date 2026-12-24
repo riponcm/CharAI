@@ -1,0 +1,7 @@
+film "Tess looks around" 5s
+stage width=1280 ground=610 scale=90
+actor Tess = skin tess at 380
+0 Tess: walk(to=640)
++0 Tess: turn()
++0 Tess: lookaround()
++0 Tess: turn(), face(surprised)

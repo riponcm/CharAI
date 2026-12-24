@@ -1,0 +1,14 @@
+film "Bear and monkey: whose fruit is it" 5s
+stage width=1280 ground=600 scale=68
+puppet Miko = monkey at 690
+puppet Bruno = bear at 400
+
+0.0  cam: cut(to=531, zoom=2.4)
+0.0  Miko: pickup(for=2.3)
+0.0  Bruno: walk(to=490)
++0   Bruno: sniff(for=1.1)
+2.3  Miko: turn()
++0   Miko: hoot(times=3)
+2.7  Bruno: startle(for=0.6)
++0   Bruno: back(to=410, at=Miko, for=1.45)
++0   Bruno: look(at=Miko)

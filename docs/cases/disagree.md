@@ -1,5 +1,7 @@
 # Case: disagreeing
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/disagree.webp)
 
 [Watch the clip](../../media/cases/disagree.mp4) · [Film](../../films/case-disagree/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -30,8 +32,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "Disagreeing" 5s
 stage width=1280 ground=600 scale=60
-actor Gramps = skin gramps at 560
-actor Baker = skin baker at 730 facing left
+actor Gramps = skin classic-gramps at 560
+actor Baker = skin classic-baker at 730 facing left
 0 cam: frame(on=Baker, top=head, bottom=waist, x=0.68, pad=0.2, over=0)
 0 Gramps: idle(), look(at=Baker), face(happy, strength=0.5)
 0 Baker: idle(), look(at=Gramps), face(neutral)

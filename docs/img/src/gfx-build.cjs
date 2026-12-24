@@ -1,6 +1,6 @@
 // Builds every readme graphic in docs/img (header SVG, buttons, badges, feature cards, contribute card), light and dark.
-// Usage (from the engine folder):  node docs/img/src/gfx-build.cjs [header|buttons|cards|contribute|all] [--only=<slug>]
-// The header is an animated SVG made by tools/svgloop.cjs from films/header. Card backdrops are drawn in a headless browser; the characters come from films/header-* and films/card-*
+// Usage (from the engine folder):  node docs/img/src/gfx-build.cjs [header|buttons|cards|contribute|star|all] [--only=<slug>]
+// Card and header backdrops are drawn in a headless browser; the characters come from films/header-* and films/card-*
 // through tools/webploop.cjs, which lays them over the backdrop and writes a 30 fps animated WebP.
 const fs = require('node:fs'), path = require('node:path'), { spawnSync } = require('node:child_process');
 const { launch } = require('../../../tools/render.cjs');
@@ -34,7 +34,7 @@ const icon = (name, size, color, x = 0, y = 0) => `<svg x="${x}" y="${y}" width=
 
 // ---- buttons and badges (SVG) ----
 const BUTTONS = [['quick-start', 'Quick start', 'bolt'], ['gallery', 'Gallery', 'gallery'], ['evidence', 'Evidence', 'evidence'], ['docs', 'Docs', 'docs'], ['agent-skill', 'Agent skill', 'agent']];
-const BADGES = [['apache-2', 'Apache 2.0', 'scale'], ['side-view', 'Side view', 'side'], ['no-dependencies', 'No dependencies', 'cube']];
+const BADGES = [['apache-2', 'Apache 2.0', 'scale'], ['views', 'Turns to the camera', 'side'], ['no-dependencies', 'No dependencies', 'cube']];
 async function buttons(browser) {
   const p = await browser.newPage();
   const measure = async (txt, size, weight) => p.evaluate((t, s, w, f) => { const c = document.createElement('canvas').getContext('2d'); c.font = w + ' ' + s + 'px ' + f; return c.measureText(t).width; }, txt, size, weight, FONT);
@@ -61,18 +61,15 @@ async function buttons(browser) {
   await p.close();
 }
 
-// ---- the header: a vector flip-book SVG (tools/svgloop.cjs) with the panel and text from header-under.svgfrag ----
-function headerSvg() {
-  const tpl = fs.readFileSync(path.join(__dirname, 'header-under.svgfrag'), 'utf8');
-  for (const th of ['light', 'dark']) {
-    const c = T[th], fill = t => t.replace(/@([A-Za-z]+)@/g, (_, k) => k === 'FONT' ? FONT : c[k.toLowerCase()]);
-    const under = path.join(TMP, `header-under-${th}.svg`), over = path.join(TMP, `header-over-${th}.svg`);
-    fs.writeFileSync(under, fill(tpl));
-    fs.writeFileSync(over, `<rect x=".5" y=".5" width="1279" height="359" rx="19.5" fill="none" stroke="${c.ink}" stroke-opacity=".08"/>`);
-    const r = spawnSync('node', ['tools/svgloop.cjs', 'films/header', path.join(IMG, `header-${th}.svg`), '--fps=10', '--crop=0,360,1280,360', '--round=20', '--under=' + under, '--over=' + over], { cwd: ROOT, encoding: 'utf8' });
-    console.log((r.stdout || '').trim(), r.stderr || '');
-  }
-}
+// ---- the header: panel, wordmark and ground line from header-under.svgfrag, the characters over it ----
+const header = (c) => {
+  const under = fs.readFileSync(path.join(__dirname, 'header-under.svgfrag'), 'utf8').replace(/@([A-Za-z]+)@/g, (_, k) => k === 'FONT' ? FONT : c[k.toLowerCase()]);
+  return { css: '.panel{border-radius:20px;background:' + c.panel + '}svg{position:absolute;inset:0;margin:-1px}', html: `<svg width="1280" height="360" viewBox="0 0 1280 360">${under}</svg>` };
+};
+// ---- the star card ----
+const star = (c) => ({ css: `h2{position:absolute;left:60px;top:76px;font-size:50px;font-weight:500;letter-spacing:-1px}.mark{position:absolute;left:60px;top:58px;width:40px;height:4px}
+.sub{position:absolute;left:62px;top:146px;font-size:20px;line-height:1.45;color:${c.sec};width:520px}.ground{height:40px}`,
+  html: '<i class=mark></i><h2>Star it. Share it.</h2><div class=sub>42 characters, free to use in your films.<br>A star helps the next film maker find them.</div><div class=ground></div>' });
 
 // ---- backdrops (HTML screenshots with transparent corners): card surface, hairline, radius 14, one ink ground line ----
 const base = (c, W, H, extra) => `<!doctype html><meta charset=utf-8><style>*{box-sizing:border-box;margin:0}html,body{width:${W}px;height:${H}px;background:transparent;font-family:${FONT};color:${c.ink};overflow:hidden}
@@ -111,19 +108,21 @@ const ITEMS = [
   { id: 'speech', out: 'feature-speech-and-lip-sync', title: 'Speech and lip sync', film: 'films/card-speech', from: 0, to: 3.2, crop: '430,222,420,260', noGround: true },
   { id: 'touch', out: 'feature-characters-that-touch', title: 'Characters that touch', film: 'films/card-touch', from: 0, to: 4 },
   { id: 'script', out: 'feature-one-line-of-script', title: 'One line of script', film: 'films/card-script', from: 0, to: 4, inject: 'inject-script.js' },
-  { id: 'contribute', out: 'contribute', W: 1280, H: 300, film: 'films/header-contribute', crop: '0,324,1280,300', from: 0, to: 5.2, q: 80, back: contribute },
+  { id: 'header', out: 'header', W: 1280, H: 360, film: 'films/header', crop: '0,360,1280,360', from: 0, to: 8, fps: 24, q: 76, back: header },
+  { id: 'star', out: 'star', W: 1280, H: 300, film: 'films/card-star', crop: '0,340,1280,300', from: 0, to: 5, fps: 20, q: 58, inject: 'inject-star.js', back: star },
+  { id: 'contribute', out: 'contribute', W: 1280, H: 300, film: 'films/header-contribute', crop: '0,324,1280,300', from: 0, to: 5.2, q: 62, back: contribute },
 ];
 async function animated(browser, which, only) {
   for (const it of ITEMS) {
     const isCard = !it.W;
-    if (which === 'cards' ? !isCard : which === 'header' ? true : which === 'contribute' ? it.id !== 'contribute' : false) continue;
+    if (which === 'cards' ? !isCard : which === 'header' || which === 'contribute' || which === 'star' ? it.id !== which : false) continue;
     if (only && it.id !== only) continue;
     const W = it.W || CARD.W, H = it.H || CARD.H, crop = it.crop || `${CARD.cx},${CARD.cy},${CARD.W},${CARD.H}`;
     for (const th of ['light', 'dark']) {
       const c = T[th], under = path.join(TMP, `${it.id}-${th}.png`);
       await shot(browser, c, W, H, it.back ? it.back(c) : card(c, it.title, it.noGround), under);
-      const args = ['tools/webploop.cjs', it.film, path.join(IMG, `${it.out}-${th}.webp`), `--from=${it.from}`, `--to=${it.to}`, `--fps=30`, `--w=${W}`, `--h=${H}`,
-        `--crop=${crop}`, `--under=${under}`, '--alpha', `--q=${it.q || 72}`, `--theme=${th}`];
+      const args = ['tools/webploop.cjs', it.film, path.join(IMG, `${it.out}-${th}.webp`), `--from=${it.from}`, `--to=${it.to}`, `--fps=${it.fps || 20}`, `--w=${W}`, `--h=${H}`,
+        `--crop=${crop}`, `--under=${under}`, '--alpha', `--q=${it.q || 58}`, `--theme=${th}`];
       if (it.inject) args.push('--inject=' + path.join(__dirname, it.inject));
       const r = spawnSync('node', args, { cwd: ROOT, encoding: 'utf8' });
       console.log((r.stdout || '').split('\r').pop().trim(), r.stderr || '');
@@ -136,7 +135,6 @@ async function animated(browser, which, only) {
   const browser = await launch();
   try {
     if (which === 'all' || which === 'buttons') await buttons(browser);
-    if (which === 'all' || which === 'header') headerSvg();
     if (which !== 'buttons') await animated(browser, which, only);
   } finally { await browser.close(); }
 })();

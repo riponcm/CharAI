@@ -178,7 +178,7 @@
     }
 
     // ---- render ----
-    function render(p) {
+    function render(p, t, env) {
       const bl = b.body, bd = b.depth;
       const base = p.alt + 6 * p.lift * smooth(p.alt / 30);
       const legLen = b.leg * (1 - 0.45 * p.crouch);
@@ -231,6 +231,11 @@
       let foot = [lerp(tuckFoot[0], 0, p.legK), lerp(tuckFoot[1], 0, p.legK)];
       foot = [lerp(foot[0], reachFoot[0], p.reach), lerp(foot[1], reachFoot[1], p.reach)];
       if (foot[1] > 0) foot[1] = 0;
+      if (spec.v2 && g.CharBody && g.CharBody.wild) {
+        const TR2 = at(-0.48, 0.05), td2 = pitch + 180 + p.tailP;
+        return g.CharBody.wild.eagle(spec, p, { at, bd, bl, near, far, hip, foot, knee: f => twoBone(hip, f, 0.5 * b.leg, 0.62 * b.leg, 1)[0], leg: b.leg, tw: b.tail, pw: b.primary, sw: b.secondary,
+          tail: [-2, -1, 0, 1, 2].map(k => [TR2, add(TR2, dirv(td2 + k * (4 + 7 * p.fan)), b.tail)]), NC: at(0.5, 0.18), ha: pitch * 0.35 + p.head, head: b.head }, Object.assign({ t }, env));
+      }
       const drawLeg = (dx, col, colD) => {
         const f = [foot[0] + dx, foot[1]], [kn] = twoBone(hip, f, 0.5 * b.leg, 0.62 * b.leg, 1);
         let o = limb(hip, kn, 0.42 * bd, 0.22 * bd, colD) + limb(kn, f, 0.09 * bd, 0.08 * bd, col);
@@ -262,7 +267,7 @@
       return o;
     }
 
-    return { name: spec.name || 'eagle', height: Math.round(standH + 0.8 * b.body), initial: 'perch', blend: 0.25, flier: true, body: b,
+    return { name: spec.name || 'eagle', look: spec.v2 ? 'v2' : 'classic', height: Math.round(standH + 0.8 * b.body), initial: 'perch', blend: 0.25, turnView: !!spec.v2, turnTime: 0.4, flier: true, body: b,
       states, pose, render, ease: g.CharQuad ? g.CharQuad.easeFor({ ramp: 0.7 }) : undefined, altAt: (ctx, t) => altAt(ctx, t, H),
       draw: (t, state, since) => render(pose(state, since, t, {})) };
   }

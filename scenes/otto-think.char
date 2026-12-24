@@ -1,0 +1,6 @@
+film "Otto has an idea" 5s
+stage width=1280 ground=610 scale=76
+actor Otto = skin otto at 640
+0 Otto: turn(to=threequarter)
+0.7 Otto: think()
+3.1 Otto: face(excited), nod()

@@ -314,10 +314,11 @@
       return bone(S, el, 0.08 * L * lw, 0.065 * L * lw, col) + bone(el, wr, 0.065 * L * lw, 0.05 * L * lw, col) + digits(wr, tip, 3, 26, B.hd, 0.028 * L * lw, col, null);
     }
 
-    function render(p) {
+    function render(p, t, env) {
       const H = p.H, psi = p.psi, sq = p.sq || 0, ax = 1 + 0.5 * sq, ay = (1 - sq) * (1 + (p.breath || 0));
       const bp = q => add(H, rot([q[0] * ax, q[1] * ay], psi), L);
       const S = shoulderOf(B, H, psi);
+      if (spec.v2 && g.CharBody && g.CharBody.wild) return g.CharBody.wild.frog(spec, p, { bp, H, S, L, FAR }, Object.assign({ t }, env));
       const far = j => j.map(q => add(q, FAR));
       let o = '';
       // far limbs behind the body, in the shadow tone
@@ -380,7 +381,7 @@
       const J = plan(B, kind, d, 0), q = hipAt(B, J, tau).H[0] - B.hip[0];
       return clamp((k + clamp(q / d, 0, 1)) / n, 0, 1);
     }
-    return { name: spec.name || 'frog', height: B.height, initial: 'sit', blend: 0.2, body: B, palette: C,
+    return { name: spec.name || 'frog', look: spec.v2 ? 'v2' : 'classic', height: B.height, initial: 'sit', blend: 0.2, turnView: !!spec.v2, turnTime: 0.3, body: B, palette: C,
       states, pose, render, ease, draw: (t, st, since) => render(pose(st, since, t, {})) };
   }
 

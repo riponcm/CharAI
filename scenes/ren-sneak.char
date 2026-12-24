@@ -1,0 +1,6 @@
+film "Ren sneaks up and peeps" 5s
+stage width=1280 ground=610 scale=102
+actor Ren = skin ren at 380
+0 Ren: sneak(to=580), face(determined)
++0.1 Ren: peer()
++0 Ren: turn(to=front), face(happy)

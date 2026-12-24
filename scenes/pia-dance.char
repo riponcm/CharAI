@@ -1,0 +1,5 @@
+film "Pia dances" 5s
+stage width=1280 ground=610 scale=100
+actor Pia = skin pia at 640
+0 Pia: turn(to=threequarter), mood(happy)
++0 Pia: dance(for=4.2)

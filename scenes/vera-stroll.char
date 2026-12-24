@@ -1,0 +1,6 @@
+film "Vera takes the evening air" 4.3s
+stage width=1280 ground=610 scale=76
+actor Vera = skin vera at 420
+0 Vera: walk(to=720, gait=stroll), mood(happy)
++0 Vera: turn(to=threequarter)
++0.2 Vera: nod()

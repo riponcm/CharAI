@@ -1,0 +1,15 @@
+film "Dog and child: nice to meet you" 5s
+stage width=1280 ground=600 scale=68
+puppet Rex = dog at 420 scale=0.8
+actor Mia = skin mia at 790 facing left
+
+0.0  cam: cut(to=585, zoom=2.2)
+0.0  Mia: face(happy), look(at=Rex)
+0.0  Rex: trot(to=636)
++0   Rex: sit(wag=1)
+0.0  Mia: wave(hand=far)
+1.55 Mia: crouch()
+1.6  Mia: look(at=Rex)
+1.95 Mia: stroke()
+2.35 Rex: nuzzle(at=Mia)
+1.4  cam: pan(to=705, over=1.4), zoom(2.85, over=1.4)

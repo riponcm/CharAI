@@ -1,0 +1,8 @@
+film "Kiwi the bird: sings" 4s
+stage width=1280 ground=600 scale=68
+puppet Kiwi = bird at 640
+
+0 cam: cut(to=640, zoom=5.75)
+0 Kiwi: perch(for=0.5)
++0 Kiwi: sing(for=2.6)
++0 Kiwi: perch()

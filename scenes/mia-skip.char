@@ -1,0 +1,7 @@
+film "Mia skips along" 5s
+stage width=6000 ground=610 scale=129
+actor Mia = skin mia at 700
+0 cam: follow(Mia)
+0 Mia: skip(), mood(happy)
++0 Mia: skip()
++0 Mia: skip()

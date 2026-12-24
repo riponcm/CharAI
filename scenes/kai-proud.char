@@ -1,0 +1,6 @@
+film "Kai draws himself up" 4.5s
+stage width=1280 ground=610 scale=76
+actor Kai = skin kai at 340
+0 Kai: walk(to=640), mood(proud)
++0 Kai: turn(to=front)
++0 Kai: handsonhips()

@@ -1,31 +1,10 @@
-// puppets/bird.js - a small songbird with states perch, hop, flap, fly, peck, sing, flutter. Copy this file
-// to make a small creature; four-legged animals use src/quad.js instead (extras/puppets/dog.js).
-//
-// A puppet registers CharPuppets.<name> with:
-//   height        px from the feet to the top of the head (speech bubbles sit above it)
-//   initial       the state it starts in
-//   states        { name: { loop?, dur?, then?, travel?, speed?, step?, stepLength?, doc } }
-//                   loop: true     holds until the script says otherwise (perch)
-//                   dur + then     plays for dur seconds, then switches to `then` (flap -> perch)
-//                   travel         'ground' or 'air': the state moves the puppet; the script must give to=
-//                   speed          px per second while travelling
-//                   step, stepLength   ground travel in hops: one hop every `step` s, `stepLength` px each,
-//                                  so the feet never slide (the stage moves x only while airborne)
-//   pose(state, since, t) -> params   numbers only; `since` = seconds since the state began
-//   render(params, t)     -> SVG       drawn facing +x, origin at the feet, y down, in px
-//   draw(t, state, since) -> SVG       the contract form; the stage prefers pose + render because it
-//                                      blends the numbers of the old and new state for `blend` seconds,
-//                                      so state changes never pop.
-//   optional: states.<s>.blend (s, overrides blend), states.<s>.args ({ name: default }, read in pose as
-//   ctx.args), states.<s>.dur may be a function of the args, ease(u, move, moves) -> 0..1 shapes travel,
-//   and pose's 4th argument ctx = { x, y, facing, args, path(t), moves, place(name) }.
+// puppets/bird.js - the songbird in the new look: bluebird back, coral breast, a crest. This file is complete: its motion (the same as bird.js) is included.
+// The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
 (function (g) {
   'use strict';
   const TAU = Math.PI * 2;
-  const r1 = v => Math.round(v * 100) / 100;
   const frac = x => x - Math.floor(x);
   const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
-  const C = { back: '#5b7fa6', backDark: '#3a587a', wing: '#6d93bd', breast: '#f08a3c', belly: '#f7e7cf', beak: '#f2b33d', leg: '#c0783a', eye: '#1d1a19', line: '#2c3440' };
 
   // blink: a short close at irregular, fixed times
   function blink(t) {
@@ -38,7 +17,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const smooth = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
   const bell = u => (u <= 0 || u >= 1) ? 0 : Math.sin(Math.PI * u);
-  function pose(state, since, t) {
+  function pose(state, since, t, ctx) {
     const p = { lift: 0, tilt: 0, wing: 0, spread: 0, head: 0, headTilt: 0, tail: 0, tuck: 0, blink: blink(t), beak: 0, sq: 0 };
     if (state === 'perch') {
       p.head = -1.5 * Math.max(0, Math.sin(t * 1.7)) ;           // small look-around bob
@@ -60,6 +39,11 @@
     } else if (state === 'fly') {
       const w = Math.sin(since * TAU * 4.5);
       p.wing = 15 + 58 * w; p.spread = 1; p.tilt = -6 + 4 * w; p.tuck = 1; p.lift = 2 * w; p.tail = 4;
+      const m = ctx && (ctx.moves || []).filter(q => q.t0 <= t).pop();
+      if (m) {   // legs push off, fold away, and come forward again as the body rears back to brake
+        const up = 1 - smooth((t - m.t0) / 0.16), fl = smooth((t - m.t1 + 0.42) / 0.3);
+        p.tuck = 1 - Math.max(up, fl); p.tilt += -26 * Math.max(0.7 * up, fl); p.tail += 16 * fl; p.wing = p.wing * (1 - 0.7 * fl) + 30 * fl;
+      }
     } else if (state === 'peck') {
       // lean in, a fast dart down until the beak meets the ground, a short hold, back up, look
       const f = frac(since / 0.5), n = Math.floor(since / 0.5);
@@ -80,62 +64,30 @@
     return p;
   }
 
-  function render(p) {
-    // wing: a feather fan hinged at the shoulder; folded (spread 0) it lies along the back
-    function wing(col, edge, k) {
-      const len = 24 + 14 * p.spread;
-      // the wing points backward (-x); a positive SVG rotation swings a backward-pointing wing up
-      const d = `M0 0C-6 -9 ${r1(-len * 0.6)} -10 ${r1(-len)} -3L${r1(-len + 6)} 2L${r1(-len + 10)} 3L${r1(-len + 15)} 6C${r1(-len * 0.4)} 10 -6 8 0 0Z`;
-      const feathers = `M${r1(-len + 8)} 0L${r1(-len * 0.45)} 1M${r1(-len + 12)} 3L${r1(-len * 0.4)} 4`;
-      return `<g transform="translate(4 -24) rotate(${r1(p.wing * k - 4)}) scale(1 ${r1(0.8 + 0.45 * p.spread)})"><path d="${d}" fill="${col}" stroke="${edge}" stroke-width="1.2"/><path d="${feathers}" stroke="${edge}" stroke-width="1.4" stroke-linecap="round" fill="none"/></g>`;
-    }
-    const legs = (() => {
-      const L = 10 * (1 - 0.6 * p.tuck), back = 4 * p.tuck;
-      let o = '';
-      for (const dx of [-3, 3]) {
-        o += `<path d="M${dx} -11L${r1(dx - back)} ${r1(-11 + L)}" stroke="${C.leg}" stroke-width="2" stroke-linecap="round"/>`;
-        if (p.tuck < 0.5) o += `<path d="M${r1(dx - back - 3)} ${r1(-11 + L)}L${r1(dx - back + 4)} ${r1(-11 + L)}" stroke="${C.leg}" stroke-width="2" stroke-linecap="round"/>`;
-      }
-      return o;
-    })();
-    const eyeR = 2.4;
-    const eye = p.blink > 0.5
-      ? `<path d="M14.5 -33.5L18.5 -33.5" stroke="${C.eye}" stroke-width="1.6" stroke-linecap="round"/>`
-      : `<circle cx="16.5" cy="-33.5" r="${eyeR}" fill="${C.eye}"/><circle cx="17.3" cy="-34.4" r="0.8" fill="#fff"/>`;
-    const bo = p.beak * 3;
-    const head = `<g transform="translate(0 ${r1(p.head)}) rotate(${r1(p.headTilt)} 12 -28)">` +
-      `<path d="M20 -33L29 ${r1(-31 - bo * 0.3)}L20 -30Z" fill="${C.beak}"/><path d="M20 -30L27 ${r1(-29 + bo)}L20 -28Z" fill="${C.beak}"/>` +
-      `<circle cx="13" cy="-31" r="9.5" fill="${C.back}"/><path d="M13 -26C17 -26 21 -27 21.5 -30C20 -24 15 -22 10 -23Z" fill="${C.breast}"/>${eye}</g>`;
-    const body = `<g transform="rotate(${r1(p.tail)} -14 -19)"><path d="M-12 -22L-31 -29L-33 -22L-30 -16L-12 -15Z" fill="${C.backDark}"/></g>` +
-      wing(C.backDark, C.backDark, 0.85) +
-      `<ellipse cx="0" cy="-20" rx="18" ry="12.5" fill="${C.back}"/>` +
-      `<path d="M4 -29C14 -27 17 -18 12 -11C7 -7 -2 -8 -6 -11C2 -14 6 -20 4 -29Z" fill="${C.breast}"/>` +
-      `<path d="M-6 -11C0 -9 6 -9 10 -11C4 -8 -2 -8 -6 -11Z" fill="${C.belly}"/>` +
-      head + wing(C.wing, C.backDark, 1);
-    const sq = p.sq || 0;   // squash (+) and stretch (-) about the feet, the volume kept
-    return `<g transform="translate(0 ${r1(-p.lift)}) scale(${r1(1 + 0.6 * sq)} ${r1(1 - sq)})">${legs}<g transform="rotate(${r1(p.tilt)} 0 -18)">${body}</g></g>`;
-  }
-
+  const spec = { name: 'bird', look: 'v2',
+    v2: { palette: { coat: '#4f86d9', wing: '#5f9be8', flight: '#2f4f9a', bar: '#ffe7c4', breast: '#ff8a4c', belly: '#fff0d9', head: '#4f86d9', beak: '#ffbe3d', leg: '#e08a3c' },
+      head: { R: 13, yaw: 34, beak: { len: 0.46, w: 0.24, h: 0.20, u: -0.16, gape: 44 }, crest: { n: 3, len: 0.42, a0: 76, a1: 132 }, blush: 'rgba(255,120,110,.6)',
+        patches: [{ color: 'breast', pts: [[-70, -22], [-40, -8], [0, -14], [40, -8], [70, -22], [70, -80], [-70, -80]] }], eyes: { lon: 36, lat: 8, w: 21, h: 25, c: ['#241a2e', '#5a3524', '#d98a3a'] } } } };
   const bird = {
-    name: 'bird', height: 44, initial: 'perch', blend: 0.22,
+    name: 'bird', look: 'v2', height: 47, initial: 'perch', blend: 0.22, turnView: true, turnTime: 0.3,
     states: {
       perch: { loop: true, doc: 'sit still, look around' },
       hop: { travel: 'ground', step: STEP, stepLength: 34, blend: 0.1, then: 'perch', doc: 'hop along the ground to=' },
       flap: { dur: 1.2, then: 'perch', doc: 'flap the wings in place' },
-      fly: { travel: 'air', speed: 260, then: 'perch', doc: 'fly in an arc to= a place or anchor' },
+      fly: { travel: 'air', speed: 260, then: 'perch', args: { up: 0, arc: 0 }, doc: 'fly in an arc to= a place or anchor; arc= px higher in the middle; up= px lands it that high (a branch, an animal\'s back)' },
       peck: { dur: 1.5, then: 'perch', doc: 'peck at the ground three times' },
       sing: { dur: 1.5, then: 'perch', doc: 'open the beak and sing' },
       flutter: { dur: 1.2, then: 'perch', blend: 0.12, doc: 'flutter straight up and land on the same spot' },
     },
-    pose, render,
+    pose, render: (p, t, env) => g.CharBody && g.CharBody.wild ? g.CharBody.wild.song(spec, p, Object.assign({ t }, env)) : '',
     // hops move the bird only while it is in the air, so its feet never slide; other moves ease in and out
     ease(u, m) {
       u = clamp(u, 0, 1);
-      if (!m.step) return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      if (!m.step) return 0.45 * smooth(u) + 0.55 * (1 - (1 - u) * (1 - u));   // off the ground at once, then braking all the way in
       const n = m.n, k = Math.min(n - 1, Math.floor(u * n)), f = u * n - k;
       return (k + smooth((f - AIR[0]) / (AIR[1] - AIR[0]))) / n;
     },
-    draw: (t, state, since) => render(pose(state, since, t)),
+    draw: (t, state, since) => bird.render(pose(state, since, t), t),
   };
   (g.CharPuppets = g.CharPuppets || {}).bird = bird;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -1,0 +1,5 @@
+film "The Old Man considers" 4s
+stage width=1280 ground=610 scale=82
+actor Sage = skin oldman at 480
+0 Sage: walk(to=600)
++0.2 Sage: think()

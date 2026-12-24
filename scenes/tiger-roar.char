@@ -1,0 +1,8 @@
+film "Tara the tiger: roars" 4s
+stage width=1280 ground=600 scale=68
+puppet Tara = tiger at 600
+
+0 cam: cut(to=640, zoom=2.17)
+0 Tara: look(at=front, for=0.9)
++0 Tara: roar()
++0 Tara: stand()

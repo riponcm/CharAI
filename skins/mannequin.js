@@ -1,6 +1,4 @@
-// skins/mannequin.js - the neutral human. Its whole body is generated from numbers (`build`):
-// copy this file, or write a skin with extends: 'mannequin' and change only build numbers, motion,
-// palette, and add your own head, hair and garments. Every field: docs/RIG.md.
+// skins/mannequin.js - the Mannequin, the plain base person to copy from: bald, calm, all in quiet grey-blue.
 (function (root, factory) {
   const skin = factory();
   if (typeof module === 'object' && module.exports) module.exports = skin;
@@ -8,12 +6,20 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   return {
-    name: 'mannequin',
-    // height 5 heads; every other number has a default that follows `heads` (docs/RIG.md)
-    build: { heads: 5 },
-    motion: { weight: 0.3, energy: 0.5, age: 'adult', posture: 0 },
-    outline: 0.03,
-    // shades (skinShade, suitShade) are made from these unless a skin sets them
-    palette: { skin: '#e8c3a2', suit: '#8a94a6', shoe: '#5b4a42', sole: '#3a2f2a', hair: '#5a4636' },
+    name: 'mannequin', look: 'v2',
+    body: { height: 1.72, weight: 0.2 },
+    motion: { weight: 0.3, energy: 0.5, age: 'adult' },
+    skin: '#bccad7',
+    face: {
+      eyes: { color: 'grey', w: 0.215, h: 0.265 },
+      nose: 0, jaw: 0.54, chin: 0.985, cheek: 0.92, smile: 0, blush: 0,
+      brow: { t: 7, c: '#5d6f84' },
+    },
+    hair: { style: 'bald' },
+    wear: {
+      top: { color: '#7b90a8', sleeves: 1.8, length: 0.35, collar: 'round', trim: '#66798f' },
+      legs: { color: '#52647b', length: 1.85, wide: 0.3 },
+    },
+    shoes: { style: 'shoe', color: '#38475a' },
   };
 });

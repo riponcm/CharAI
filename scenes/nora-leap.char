@@ -1,0 +1,6 @@
+film "Nora clears the gap" 4.5s
+stage width=1280 ground=610 scale=82
+actor Nora = skin nora at 240
+0.2 Nora: run(to=560), face(determined)
++0 Nora: jump(to=860)
++0.1 Nora: turn(to=front), mood(proud)

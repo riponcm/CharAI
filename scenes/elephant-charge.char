@@ -1,0 +1,8 @@
+film "Tembo the elephant: charges with ears wide" 4.5s
+stage width=6000 ground=600 scale=68
+puppet Tembo = elephant at 900
+
+0 cam: cut(to=900, zoom=1.68)
+0 cam: follow(Tembo)
+0 Tembo: threat(for=1.8)
++0 Tembo: charge(to=1524)

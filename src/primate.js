@@ -163,7 +163,7 @@
     function base(t, posture) {
       const P = posture === 1 ? SIT : posture === 2 ? STAND : FOUR, br = Math.sin(t * 2.2);
       const p = { hx: P.hx, hy: P.hy, sx: P.sx, sy: P.sy - 0.6 * br, head: posture === 4 ? 4 : 0, neck: 0, jaw: 0, purse: 0, blink: 0, squint: 0,
-        tail: [0, 0, 0, 0, 0, 0, 0, 0, 0].slice(0, NT), carry: 0, rot: 0, ox: 0, oy: 0, vine: 0, vx: 0, vy: 0, fruit: 0, fx: 0, fy: 0, hold: 0,
+        tail: [0, 0, 0, 0, 0, 0, 0, 0, 0].slice(0, NT), carry: 0, elb: 0, rot: 0, ox: 0, oy: 0, vine: 0, vx: 0, vy: 0, fruit: 0, fx: 0, fy: 0, hold: 0,
         f: P.f ? P.f.map(q => q.slice()) : null };
       if (!p.f) p.f = B.neutral.map((x, i) => i < 2 ? [x - 0.04 * A[2], -0.8 * A[2], -90] : [x - 0.3 * Lg[2], -0.3 * Lg[2], 0]);
       return p;
@@ -173,7 +173,7 @@
       const n = Math.floor(t / 0.9), e = t - n * 0.9, a0 = (hash(n + 3) - 0.5) * 36, a1 = (hash(n + 4) - 0.5) * 36;
       p.head += k * lerp(a0, a1, smooth(e / 0.15));
     }
-    const tailBase = posture => posture === 1 ? [-38, -12, -10, -6, 0, 6, 12, 18, 24] : posture === 2 ? [42, 22, 16, 10, 4, -4, -14, -24, -34] : [28, 22, 16, 8, 0, -10, -20, -30, -38];
+    const tailBase = posture => posture === 1 ? [-38, 20, 14, 10, 22, 36, 46, 52, 56] : posture === 2 ? [42, 22, 16, 10, 4, -4, -14, -24, -34] : [28, 22, 16, 8, 0, -10, -20, -30, -38];
 
     function pose(state, since, t, ctx) {
       ctx = ctx || {};
@@ -201,12 +201,12 @@
       else if (state === 'scratch') {
         const k = win(since, 0, 0.3, dur - 0.3, dur), sc = Math.sin(TAU * 6 * since);
         if (args.where === 'side') near = [lerp(p.hx, p.sx, 0.5) + 6 + 3 * sc, lerp(p.hy, p.sy, 0.5) + 2 * sc, -150];
-        else { near = [p.sx - 12 + 3 * sc, p.sy - 34 - 2 * sc, -20]; p.head -= 14 * k; }
+        else { near = [p.sx - 12 + 3 * sc, p.sy - 34 - 2 * sc, -20]; p.head -= 14 * k; if (spec.v2) p.elb = k; }   // elbow behind the head, so the face stays clear
         p.squint = 0.8 * k; p.head += 8 * k; p.neck += 4 * k * sc;
         near.push(k);
       } else if (state === 'pickup') {
         const down = win(since, 0, 0.5, 0.75, 1.15), up = smooth((since - 0.85) / 0.4) * (1 - smooth((since - dur + 0.35) / 0.35));
-        const G = [p.sx + 34, -4], face = [p.sx + 26, p.sy - 14];
+        const G = [p.sx + 34, -4], face = spec.v2 ? [p.sx + 37, p.sy + 14] : [p.sx + 26, p.sy - 14];
         const w = [lerp(G[0], face[0], up), lerp(G[1], face[1], up)];
         near = [w[0] + 1.5 * Math.sin(TAU * 1.3 * since) * up, w[1] + 2 * Math.sin(TAU * 0.9 * since) * up, lerp(-60, 20, up), Math.max(down, up)];
         p.sx += 8 * down; p.sy += 10 * down; p.head -= 35 * down;
@@ -219,7 +219,7 @@
         for (let k = 0; k < n; k++) h = Math.max(h, win(since - 0.25 - 0.42 * k, 0, 0.08, 0.22, 0.36));
         const on = win(since, 0, 0.25, dur - 0.25, dur);
         p.purse = on; p.head += 22 * on + 8 * h; p.sy -= 4 * h; p.jaw = 0.4 * h;
-        p.carry = 15 * h;
+        p.carry = 6 * h;
       } else if (state === 'leap') leap(p, t, since, ctx);
       else if (state === 'swing') swing(p, t, since, ctx);
       // held fruit: once picked up it stays in the near hand
@@ -294,6 +294,7 @@
         X = lerp(F1[0], D, k); Y = lerp(F1[1], 0, k * k) - 10 * bell(k); th = th0 * (1 - k); hang = 1 - smooth((u - z) / 0.12);
         p.hy += 10 * win(u, 0.93, 0.97, 0.98, 1); p.sy += 12 * win(u, 0.93, 0.97, 0.98, 1);
       }
+      const vth = u < a ? -th0 : th, fx0 = Lh * Math.sin(th) * hang; X -= fx0; Y += Lh * (1 - Math.cos(th)) * hang;   // the body turns about the gripping hand, so the root hangs straight under it
       const here = Math.abs(ctx.path(t).x - m.from[0]);
       p.ox = X - here; p.oy = Y;
       if (hang > 0) {   // hanging pose: near arm straight up over the head, body long, legs together
@@ -310,7 +311,7 @@
         p.rot = -th / D2R * hang; p.vx = 0; p.vy = -Lh;
         p.head += 20 * hang; p.carry = -20 * hang;
       }
-      p.vine = 1; p.ax = anchor[0] - X; p.ay = anchor[1] - Y; p.gx = hand(th)[0] - X; p.gy = hand(th)[1] - Y;
+      p.vine = 1; p.ax = anchor[0] - X; p.ay = anchor[1] - Y; p.gx = hand(vth)[0] - X; p.gy = hand(vth)[1] - Y;
     }
     // leap timing: crouch, then the arc, then a landing crouch
     function ease(u, m) {
@@ -319,13 +320,14 @@
     }
 
     // ---- render ----
-    function render(p) {
+    function render(p, t, env) {
       const H = [p.hx, p.hy], S = [p.sx, p.sy], dx = S[0] - H[0], dy = S[1] - H[1], Ls = Math.hypot(dx, dy) || 1;
       const u = [dx / Ls, dy / Ls], n = [u[1], -u[0]], pitch = Math.atan2(-dy, dx) / D2R;
       const at = (s, h) => add(add(H, u, s * Ls), n, h * c);
       const arm = i => {
         const w = p.f[i], hd = dirv(w[2]);
-        const root = add(S, [i === 1 ? -2 : 0, 0]), [el, wr] = twoBone(root, [w[0], w[1]], A[0], A[1], 1);
+        const root = add(S, [i === 1 ? -2 : 0, 0]), [el0, wr] = twoBone(root, [w[0], w[1]], A[0], A[1], 1); let el = el0;
+        if (i === 0 && p.elb > 0) { const e2 = twoBone(root, [w[0], w[1]], A[0], A[1], -1)[0]; el = [lerp(el0[0], e2[0], p.elb), lerp(el0[1], e2[1], p.elb)]; }
         return { root, el, wr, tip: add(wr, hd, A[2]) };
       };
       const leg = i => {
@@ -333,6 +335,7 @@
         const root = add(H, [i === 3 ? 3 : 0, 0]), [kn, an] = twoBone(root, [w[0], w[1]], Lg[0], Lg[1], -1);
         return { root, kn, an, toe: add(an, fd, Lg[2]), heel: add(an, fd, -0.25 * Lg[2]) };
       };
+      const v2 = spec.v2 && g.CharBody && g.CharBody.wild;
       const drawArm = i => {
         const J = arm(i), col = i ? C.furDark : C.fur, sk = i ? C.skinDark : C.skin;
         return limb(J.root, J.el, 0.42 * c, 0.3 * c, col) + limb(J.el, J.wr, 0.3 * c, 0.24 * c, col) + limb(J.wr, J.tip, 0.24 * c, 0.2 * c, sk);
@@ -346,6 +349,16 @@
       let ta = 180;
       const sl = b.tail / NT;
       for (let i = 0; i < NT; i++) { ta -= p.tail[i]; const q = tp[i], d = dirv(ta); tp.push([q[0] + d[0] * sl, Math.min(q[1] + d[1] * sl, -0.06 * c + (p.oy || 0) * 0)]); }
+      if (v2) {
+        const N0 = at(1.0, 0.3), N1 = add(N0, dirv(pitch * 0.4 + 15 + p.neck), b.neck), arms = [arm(0), arm(1)];
+        const curl = [p.vine || p.hold ? 1 : 0, 0, 0, 0], held = p.hold ? add(arms[0].wr, dirv(p.f[0][2]), 0.75 * A[2]) : null;
+        let o = '', body = v2.monkey(spec, p, { c, at, head: b.head, arms, legs: [leg(2), leg(3)], tail: tp, N1, curl, fruit: held }, Object.assign({ t }, env));
+        if (p.vine) { const G = [p.gx, p.gy], An = [p.ax, p.ay], L1 = Math.hypot(G[0] - An[0], G[1] - An[1]) || 1, ux = (G[0] - An[0]) / L1, uy = (G[1] - An[1]) / L1, d = `M${P2([An[0] - ux * 900, An[1] - uy * 900])}L${P2([G[0] + ux * 16, G[1] + uy * 16])}`; o += `<path d="${d}" stroke="#1b1a30" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${spec.v2.palette.vine || C.vine}" stroke-width="3.8" fill="none" stroke-linecap="round"/>`; }
+        if (p.fruit && !p.hold) o += v2.fruit(spec, [p.fx, p.fy - 5], p.fruit, env || {});
+        if (p.rot) body = `<g transform="rotate(${r1(p.rot)} ${P2([p.vx, p.vy])})">${body}</g>`;
+        o += body;
+        return p.ox || p.oy ? `<g transform="translate(${P2([p.ox, p.oy])})">${o}</g>` : o;
+      }
       let tail = '';
       for (let i = 0; i < NT; i++) tail += limb(tp[i], tp[i + 1], lerp(0.3, 0.14, i / NT) * c, lerp(0.3, 0.14, (i + 1) / NT) * c, C.furDark);
       const torso = [at(-0.12, 0.05), at(-0.06, 0.5), at(0.3, 0.55), at(0.75, 0.62), at(1.06, 0.45), at(1.12, 0), at(1.02, -0.5), at(0.7, -0.52), at(0.4, -0.42), at(0.05, -0.48)];
@@ -368,7 +381,7 @@
     }
     const fruit = (q, k) => ell(q, 5.5 * k, 6.5 * k, 0, C.fruit) + ell([q[0] + 1.6 * k, q[1] + 1.2 * k], 2.5 * k, 3.6 * k, 0, C.fruitDark) + ell([q[0] + 2, q[1] - 7 * k], 3 * k, 1.4 * k, -30, C.leaf);
 
-    return { name: spec.name || 'monkey', height: Math.round(-STAND.sy + 1.1 * b.head), initial: 'rest', blend: 0.3, primate: true, body: b, rig: B,
+    return { name: spec.name || 'monkey', look: spec.v2 ? 'v2' : 'classic', height: Math.round(-STAND.sy + 1.1 * b.head), initial: 'rest', blend: 0.3, turnView: !!spec.v2, turnTime: 0.36, primate: true, body: b, rig: B,
       states, pose, render, ease, locomote: (ctx, t) => locomote(B, ctx, t), draw: (t, state, since) => render(pose(state, since, t, {})) };
   }
 

@@ -1,0 +1,5 @@
+film "Full steam ahead" 4.2s
+stage width=1280 ground=610 scale=105
+actor Kid = skin toddler at 300
+0 Kid: run(to=750), face(determined)
++0.1 Kid: jump(to=900, height=0.8), face(excited)

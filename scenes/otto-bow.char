@@ -1,0 +1,5 @@
+film "Otto bows" 4s
+stage width=1280 ground=610 scale=76
+actor Otto = skin otto at 640
+0 Otto: turn(to=threequarter), mood(happy)
+0.9 Otto: bow()

@@ -19,7 +19,7 @@ function loadEngine(filmDir) {
     try { vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(file, 'utf8') + '\n})', { filename: file }).call(globalThis); }
     catch (e) { errors.push({ file: path.relative(process.cwd(), file), message: e.message }); }
   };
-  for (const f of ['rig.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(path.join(ROOT, 'src', f))) run(path.join(ROOT, 'src', f));
+  for (const f of ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(path.join(ROOT, 'src', f))) run(path.join(ROOT, 'src', f));
   for (const kind of KINDS) for (const dir of [kindDir(kind), filmDir && path.join(filmDir, kind)]) {
     if (!dir || !fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort()) run(path.join(dir, f));
@@ -52,12 +52,12 @@ function build(filmDir) {
   const { CharScript } = loadEngine(filmDir);
   const P = CharScript.parse(text);
   const files = [];
-  for (const f of ['rig.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(path.join(ROOT, 'src', f))) files.push(path.join(ROOT, 'src', f));
+  for (const f of ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(path.join(ROOT, 'src', f))) files.push(path.join(ROOT, 'src', f));
   const want = { skins: [], sets: P.sets.map(s => s.name), puppets: P.puppets.map(p => p.kind), props: P.props.map(p => p.kind),
     // action files the script calls, plus the ones the stage adds itself (a step to close a gap, picking up a prop)
     actions: ['stepback', 'pickup'].concat(...P.statements.filter(st => st.kind === 'actor').map(st => st.calls.map(c => c.name))) };
   const skins = loadEngine(filmDir).lib.skins;
-  const addSkin = n => { if (skins[n] && skins[n].extends && skins[n].extends !== n) addSkin(skins[n].extends); want.skins.push(n); };   // base skins load first
+  const addSkin = n => { const b = skins[n] && skins[n].extends && loadEngine(filmDir).CharStage.baseName(skins[n], skins); if (b && b !== n) addSkin(b); want.skins.push(n); };   // base skins load first
   for (const a of P.actors) addSkin(a.skin);
   for (const kind of KINDS) for (const name of new Set(want[kind])) { const f = libFile(filmDir, kind, name); if (f) files.push(f); }
   files.push(path.join(ROOT, 'src', 'script.js'), path.join(ROOT, 'src', 'stage.js'));
@@ -115,6 +115,8 @@ function check(filmDir, opts) {
     const sink = [], float = [], slide = [], off = [];
     let prev = null, prevFacing = 0;
     const jumpsAt = t => A.events.some((e, i) => e.action === 'jump' && t >= e.t && t <= A.perf.end(i));
+    // run(end=skid) slides on purpose, over its last part
+    const skidsAt = t => A.events.some((e, i) => ((e.args && e.args.end) || e.end) === 'skid' && t >= e.t + (A.perf.end(i) - e.t) * 0.3 && t <= A.perf.end(i));
     for (let i = 0; i <= N; i++) {
       const t = i / fps;
       const smp = A.sample(t), j = A.joints(t);
@@ -128,17 +130,17 @@ function check(filmDir, opts) {
         gap = Math.min(gap, gy - f.low);
       }
       sink.push(sk > 4 ? sk : 0);
-      float.push(gap > 6 && !jumpsAt(t) && !smp.airborne ? gap : 0);   // a jump, or any action's declared air time
+      float.push(gap > 6 && !jumpsAt(t) && !smp.airborne && !smp.resting ? gap : 0);   // a jump, or any action's declared air time
       let sl = 0;
       // turning round swaps heel and toe of a planted foot in side view: compare the ankle then
       const turned = prev && prevFacing !== smp.facing;
       if (prev) for (const side of ['near', 'far']) for (const k of (turned ? ['ankle'] : ['heel', 'toe'])) {
         const a = k === 'ankle' ? [prev.feet[side].ankle[0], prev.feet[side].heel[1]] : prev.feet[side][k];
         const c = k === 'ankle' ? [j.feet[side].ankle[0], j.feet[side].heel[1]] : j.feet[side][k];
-        const onA = Math.abs(a[1] - film.ground(a[0])) < 1.5, onC = Math.abs(c[1] - film.ground(c[0])) < 1.5;   // planted = within 1.5 px
+        const onA = Math.abs(a[1] - film.ground(a[0])) < 0.5, onC = Math.abs(c[1] - film.ground(c[0])) < 0.5;   // planted = within half a pixel; a heel still landing may travel
         if (onA && onC) sl = Math.max(sl, Math.abs(c[0] - a[0]));
       }
-      slide.push(sl > 2.5 ? sl : 0);
+      slide.push(sl > 2.5 && !skidsAt(t) ? sl : 0);
       prev = j; prevFacing = smp.facing;
     }
     for (const r of ranges(sink, 0)) out.push({ sev: 'error', line: (lineAt(A.name, r.t0) || A.decl).line, t: r.t0, msg: `${A.name}'s feet are up to ${r.worst.toFixed(0)}px under the ground from ${fmtT(r.t0)} to ${fmtT(r.t1)}, during ${callStr(lineAt(A.name, r.t0))}. This is an engine problem if the line is plain; otherwise move the actor to flatter ground (another x or anchor).` });
@@ -146,7 +148,8 @@ function check(filmDir, opts) {
     for (const r of ranges(slide, 0)) out.push({ sev: 'warning', line: (lineAt(A.name, r.t0) || A.decl).line, t: r.t0, msg: `${A.name}'s planted foot slides up to ${r.worst.toFixed(0)}px per frame from ${fmtT(r.t0)} to ${fmtT(r.t1)}, during ${callStr(lineAt(A.name, r.t0))}.` });
     for (const r of ranges(off, 0)) {
       // only a problem if the actor is asked to act while nobody can see it
-      const acts = film.statements.filter(s => s.target === A.name && s.t >= r.t0 - 1e-6 && s.t <= r.t1 && s.calls.some(c => !c.moves));
+      // (a face or mood on the same line as enter() is worn on the way in, so it does not count)
+      const acts = film.statements.filter(s => s.target === A.name && s.t >= r.t0 - 1e-6 && s.t <= r.t1 && !s.calls.some(c => c.name === 'enter') && s.calls.some(c => !c.moves));
       if (acts.length) out.push({ sev: 'warning', line: acts[0].line, t: acts[0].t, msg: `${A.name} is outside the frame from ${fmtT(r.t0)} to ${fmtT(r.t1)} but acts on line ${acts.map(a => a.line).join(', ')}. Pan the camera to ${A.name} first (cam: pan(to=${A.name})) or use cam: follow(${A.name}).` });
       else if (r.t1 - r.t0 > film.duration * 0.9) out.push({ sev: 'warning', line: A.decl.line, t: 0, msg: `${A.name} is never in the frame. Put the actor nearer the camera (camera starts at x=${Math.round(film.camera(0).x)}) or pan to it.` });
     }

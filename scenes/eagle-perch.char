@@ -1,0 +1,8 @@
+film "Aru the eagle: opens its wings" 4s
+stage width=1280 ground=600 scale=68
+puppet Aru = eagle at 640
+
+0 cam: cut(to=640, zoom=2.6)
+0 Aru: perch(for=1.3)
++0 Aru: flap(for=1.3)
++0 Aru: perch()

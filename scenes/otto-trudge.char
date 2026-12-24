@@ -1,0 +1,5 @@
+film "Otto walks slowly" 5s
+stage width=6000 ground=610 scale=76
+actor Otto = skin otto at 700
+0 cam: follow(Otto)
+0 Otto: walk(to=1500, gait=trudge), face(sad)

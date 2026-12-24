@@ -1,5 +1,7 @@
 # Case: dog trots to a child and sits
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-dog-child.webp)
 
 [Watch the clip](../../media/cases/animal-dog-child.mp4) · [Film](../../films/case-animal-dog-child/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -30,8 +32,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "Dog and child" 5s
 stage width=1280 ground=560 scale=68
-actor Tot = skin tot at 880 facing left
-puppet Rex = dog at 120
+actor Tot = skin classic-tot at 880 facing left
+puppet Rex = classic-dog at 120
 
 0.0  cam: cut(to=560, zoom=1.3)
 0.0  Tot: face(happy)
@@ -46,7 +48,7 @@ Each change below was run through `node tools/check.cjs films/case-animal-dog-ch
 
 1. Faster: change `trot(to=650)` to `gallop(to=650)`.
 2. A quiet sit: change `sit(wag=1)` to `sit()`.
-3. A cat instead: change `puppet Rex = dog at 120` to `puppet Rex = cat at 120`.
+3. A cat instead: change `puppet Rex = classic-dog at 120` to `puppet Rex = classic-cat at 120`.
 
 ## Not right yet
 

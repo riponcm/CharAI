@@ -1,5 +1,7 @@
 # Case: camel paces, slows, grazes
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-camel-walk.webp)
 
 [Watch the clip](../../media/cases/animal-camel-walk.mp4) · [Film](../../films/case-animal-camel-walk/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -27,12 +29,12 @@ node tools/check.cjs films/case-animal-camel-walk
 node tools/render.cjs films/case-animal-camel-walk out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-camel-walk/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-camel-walk/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Camel: pacing, then slow and stop" 5s
 stage width=2400 ground=560 scale=68
-puppet Cam = camel at 340
+puppet Cam = classic-camel at 340
 
 0.0  cam: cut(to=470, zoom=1.8)
 0.0  Cam: trot(to=1800, speed=540)

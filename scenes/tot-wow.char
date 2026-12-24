@@ -1,0 +1,7 @@
+film "Tot sees something wonderful" 5s
+stage width=1280 ground=610 scale=125
+actor Tot = skin tot at 380
+0 Tot: walk(to=600)
++0 Tot: look(at=up), face(surprised)
++0.4 Tot: point(at=900, for=1.1), face(excited)
++0 Tot: turn(to=front), face(happy)

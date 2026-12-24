@@ -841,7 +841,10 @@
     builtCache.set(skin, out);
     return out;
   }
+  // look: 'v2' = the second-generation people, drawn by body.js from a short data file
+  const bodyLib = () => { try { return typeof module === 'object' && module.exports ? require('./body.js') : globalThis.CharBody; } catch (e) { return null; } };
   function skinCharacter(skin) {
+    if (skin && skin.look === 'v2' && !skin.human && bodyLib()) skin = bodyLib().prepare(skin);
     const d = defaultCharacter();
     const prop = Object.assign({}, d.proportions, skin.proportions || {});
     prop.radius = Object.assign({}, d.proportions.radius, (skin.proportions || {}).radius || {});

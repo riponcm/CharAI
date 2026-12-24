@@ -1,0 +1,7 @@
+film "Leo the lion: lies down to rest" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Leo = lion at 620
+
+0 cam: cut(to=640, zoom=2.24)
+0 Leo: lie(for=2.4)
++0 Leo: look(at=up)

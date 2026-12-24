@@ -1,0 +1,8 @@
+film "High five!" 3.8s
+stage width=1280 ground=610 scale=94
+actor Ada = skin athlete at 480
+actor Finn = skin finn at 780
+0 cam: cut(to=640, zoom=1)
+0 Ada: face(happy)
+0 Finn: face(excited)
+0.2 Ada: highfive(with=Finn)

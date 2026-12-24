@@ -1,5 +1,7 @@
 # Case: whisper
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/whisper.webp)
 
 [Watch the clip](../../media/cases/whisper.mp4) · [Film](../../films/case-whisper/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -29,8 +31,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "A whisper" 5s
 stage width=1280 ground=600 scale=60
-actor Skye = skin skye at 610
-actor Captain = skin captain at 790 facing left
+actor Skye = skin classic-skye at 610
+actor Captain = skin classic-captain at 790 facing left
 0 cam: frame(on=Skye, top=head, bottom=waist, x=0.25, pad=0.2, over=0)
 0 Skye: idle(), look(at=Captain), face(neutral)
 0 Captain: idle(), look(at=Skye), face(neutral)
@@ -50,7 +52,7 @@ Each change below was run through `node tools/check.cjs films/case-whisper` and 
 
 1. Another line of speech: replace the text with `"Psst. The door is open."`.
 2. Another style: change `style=whisper` to `style=firm`.
-3. Another skin: change `actor Captain = skin captain at 790 facing left` to `skin kai` (a shared skin in `skins/`).
+3. Another skin: change `actor Captain = skin classic-captain at 790 facing left` to `skin classic-kai` (a shared skin in `skins/`).
 
 ## Not right yet
 

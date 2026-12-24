@@ -1,0 +1,6 @@
+film "Mind your feet" 4s
+stage width=1280 ground=610 scale=76
+actor Iris = skin tallwoman at 360
+0 Iris: walk(to=560), mood(happy)
++0 Iris: wobble()
++0.2 Iris: face(surprised)

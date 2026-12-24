@@ -1,0 +1,5 @@
+film "Monday morning" 5s
+stage width=1280 ground=610 scale=80
+actor Jay = skin teen at 520
+0 Jay: walk(to=640)
++0.1 Jay: yawn()

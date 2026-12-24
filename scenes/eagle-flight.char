@@ -1,0 +1,10 @@
+film "Aru the eagle: takes off, flies and lands" 5s
+stage width=1280 ground=600 scale=68
+puppet Aru = eagle at 330
+
+0 cam: cut(to=640, zoom=1.3)
+0 Aru: takeoff(for=0.9)
++0 Aru: fly(to=560, height=190, speed=390)
++0 Aru: glide(to=760, speed=340)
++0 Aru: land(to=930, speed=270)
++0 Aru: perch()

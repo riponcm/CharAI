@@ -26,6 +26,9 @@ Attributes: `src` (film script URL, needs http, not file://; or inline script te
 Methods `seek(t)`, `play()`, `pause()`; properties `duration`, `currentTime`; events `ready`, `error`.
 Put the page's ground line at the script's `ground=`. See `examples/page.html`.
 
+New-look characters take longer to draw than classic ones. Measured live on a test machine with an RTX 4060
+laptop-class GPU: about 65 frames a second with one, 29 with two, 22 with three. Rendered video is not affected.
+
 ## Page-owned clock
 
 `Char.mount(el, { script, skins })` returns `{ duration, seek(t), destroy() }`. `seek` is a pure
@@ -77,5 +80,4 @@ engine, shown one at a time by a CSS animation. No script, no external file, so 
 `<img>` tag on GitHub. Options: `--from --to --fps --crop=x,y,w,h --round --under --over --still
 --decimals` (see the top of the tool). The motion stops under `prefers-reduced-motion`, showing the
 `--still` frame. The frame at `--to` must equal the frame at `--from`, or the loop will jump. Each
-frame stores the characters in full, so keep it short: the header, 7 s at 10 fps with two small
-characters, is about 840 KB. `films/header` and `docs/img/src/` hold the header's film and artwork.
+frame stores the characters in full, so keep it short and small. `films/header` and `docs/img/src/` hold the header's film and artwork.

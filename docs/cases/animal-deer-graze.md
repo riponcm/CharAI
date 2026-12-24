@@ -1,5 +1,7 @@
 # Case: deer grazes, startles, bounds away
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-deer-graze.webp)
 
 [Watch the clip](../../media/cases/animal-deer-graze.mp4) · [Film](../../films/case-animal-deer-graze/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -26,12 +28,12 @@ node tools/check.cjs films/case-animal-deer-graze
 node tools/render.cjs films/case-animal-deer-graze out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-deer-graze/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-deer-graze/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Deer: graze, startle, bound away" 5s
 stage width=1600 ground=560 scale=68
-puppet Doe = deer at 420
+puppet Doe = classic-deer at 420
 
 0.0  cam: cut(to=640, zoom=1.4)
 0.0  Doe: graze()

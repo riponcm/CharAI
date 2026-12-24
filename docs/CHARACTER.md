@@ -1,18 +1,20 @@
-# CHARACTER.md: draw a character for CharAI
+# CHARACTER.md: draw a classic character for CharAI
+
+> This file describes the classic character format (numbers and hand-drawn SVG paths), the one behind the `classic-<name>` people. A new-look person is a much shorter data file: [PEOPLE.md](PEOPLE.md). Both work in the same film.
 
 You write ONE file, a **skin**: numbers for the body and SVG paths for what is distinctive (head,
 hair, clothes, accessories). CharAI supplies skeleton, motion and the physics of hair and cloth.
-Full fields and recipes: `docs/RIG.md`. Follow this page in order. Before drawing, look at the library of 20 people and 15 animals in `docs/CHARACTERS.md`: any of them can be used by name or changed with a new skin that `extends` it, and you can still draw your own.
+Full fields and recipes: `docs/RIG.md`. Follow this page in order. Before drawing, look at the library in `docs/CHARACTERS.md` (27 people and 15 animals in the new look, plus the classic ones in `docs/CLASSIC.md`): any of them can be used by name or changed with a new skin that `extends` it, and you can still draw your own.
 
 ## Commands
 
 ```
-node tools/skincheck.cjs skins/mia.js          # rules check; fix every ERROR it prints
-node tools/cast.cjs skins/mia.js mia.png       # picture: standing, walk, run, jump, wave, sit
+node tools/skincheck.cjs skins/lina.js          # rules check; fix every ERROR it prints
+node tools/cast.cjs skins/lina.js lina.png       # picture: standing, walk, run, jump, wave, sit
 ```
 
 Check after every edit; cast and LOOK at the whole picture after every step. Both accept
-`films/<film>/skins/mia.js`.
+`films/<film>/skins/lina.js`.
 
 ## Units and directions
 
@@ -30,7 +32,7 @@ File name, `name` and key are the same word.
 
 ```js
 (function (g) {
-  (g.CharSkins = g.CharSkins || {}).mia = { name: 'mia', extends: 'mannequin',
+  (g.CharSkins = g.CharSkins || {}).lina = { name: 'lina', extends: 'classic-mannequin',
     build:   { heads: 5.5 },
     motion:  { weight: 0.3, energy: 0.6 },
     palette: { skin: '#d9a07a', hair: '#2b1d16', suit: '#2f6f6a' },
@@ -39,7 +41,7 @@ File name, `name` and key are the same word.
 })(typeof self !== 'undefined' ? self : this);
 ```
 
-`extends: 'mannequin'` gives a complete person from your numbers; `parts` draw ON TOP of it.
+`extends: 'classic-mannequin'` gives a complete person from your numbers; `parts` draw ON TOP of it.
 
 ## The loop
 

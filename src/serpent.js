@@ -89,6 +89,19 @@
   // the strike: the S straightens in 3 frames, holds, recoils
   const STRIKE = 0.8;
   const strikeK = tau => tau < 0 || tau > STRIKE ? 0 : tau < 0.1 ? smooth(tau / 0.1) : tau < 0.2 ? 1 : 1 - smooth((tau - 0.2) / 0.42);
+  // the full strike (body.strike = seconds of wind-up; the snakes of the new look have it): the S draws back and tightens
+  // (k below 0), the neck shoots out in 3 frames with the mouth wide (k 1; some of the body on the ground is pulled up
+  // after it, so it overshoots), hangs there an instant, then whips back past the S and settles
+  const LUNGE = 0.09, HANG = 0.27, BACK = 0.34;
+  const strikeS = (tau, W) => {
+    if (tau <= 0) return 0;
+    if (tau < W) return -0.30 * smooth(tau / (0.8 * W));
+    const e = tau - W;
+    if (e < LUNGE) return lerp(-0.30, 1, Math.pow(e / LUNGE, 1.5));
+    if (e < HANG) return 1;
+    if (e < HANG + BACK) return lerp(1, -0.20, smooth((e - HANG) / BACK));
+    return -0.20 * (1 - smooth((e - HANG - BACK) / 0.3));
+  };
   // the tongue: flicks (out, flutter, in) in flick states and now and then at rest
   function tongueAt(list, t, cur) {
     let out = 0, ph = 0;
@@ -105,10 +118,17 @@
   // pieces: { a, len, kind: 'line'|'coil', ... }; sigma = distance along the track (world px)
   function track(B, ctx, list, t) {
     const sc = ctx.scale || 1, L = B.length * sc, A = B.sway * L, lam = B.wave * L;
-    const all = (ctx.moves || []).slice().sort((p, q) => p.t0 - q.t0);
-    const first = all.find(m => Math.abs(m.to[0] - m.from[0]) > 1e-6);
-    const dir0 = first ? Math.sign(first.to[0] - first.from[0]) : (ctx.facing || 1);
-    const x0 = all.length ? all[0].from[0] : ctx.x;
+    let all = (ctx.moves || []).slice().sort((p, q) => p.t0 - q.t0);
+    const moving = m => Math.abs(m.to[0] - m.from[0]) > 1e-6, tn = (ctx.turns || []).filter(q => q.t <= t).pop();
+    const first = all.find(moving);
+    let dir0 = first ? Math.sign(first.to[0] - first.from[0]) : (ctx.facing || 1);
+    let x0 = all.length ? all[0].from[0] : ctx.x;
+    if (first && !tn && (ctx.turns || []).some(q => q.t <= first.t0)) dir0 = ctx.facing0 || 1;   // it will turn before it first moves
+    if (tn && first && ctx.path) {   // turn(): the body has been drawn in and laid out the other way, so the track starts afresh there
+      const last = all.filter(m => moving(m) && m.t0 <= tn.t).pop(), n = ctx.turns.filter(q => q.t <= tn.t && (!last || q.t >= last.t0)).length;
+      dir0 = (last ? Math.sign(last.to[0] - last.from[0]) : ctx.facing0 || 1) * (n % 2 ? -1 : 1);
+      x0 = ctx.path(tn.t).x; all = all.filter(m => m.t0 > tn.t - 1e-9); list = list.filter(c => c.t >= tn.t - 1e-9);
+    }
     const T = { sc, L, A, lam, x0, dir0, pieces: [] };
     const ev = all.filter(m => m.t0 <= t).map(m => ({ t: m.t0, m }));
     for (const c of list) if (c.state === 'coil') {
@@ -182,20 +202,21 @@
       // the strike in progress (latest strike change) and its target, fixed where it was just before the strike
       let k = 0, beta = 20;
       const sk = list.slice().reverse().find(c => c.state === 'strike');
-      const F = B.rear * L;                                      // free length of the S (world px)
+      const WU = +B.strike || 0, tau = sk ? t - sk.t : -1;       // seconds of wind-up; time in the strike
+      if (sk) k = WU ? strikeS(tau, WU) : strikeK(tau);
+      const F = B.rear * L * (WU ? 1 + 0.30 * Math.max(0, k) : 1);   // free length of the S (world px); a lunge pulls some of the body up after it
       const base = pointAt(B, T, T.head - F);
       if (sk) {
-        k = strikeK(t - sk.t);
         if (k > 0) {
           const at = (sk.args || {}).at;
           let w = null;
-          if (at !== undefined && at !== '' && ctx.place) { try { w = ctx.place(at, sk.t - 0.1); } catch (e) { w = null; } }
+          if (at !== undefined && at !== '' && ctx.place) { try { w = ctx.place(at, sk.t + (WU ? WU - 0.05 : -0.1)); } catch (e) { w = null; } }
           const bh = base[1] + B.thick * sc / 2 + K * base[2];
           if (w) beta = Math.atan2((ctx.y - w[1]) - bh, Math.max(0.3 * F, (w[0] - base[0]) * f)) / D2R;
           beta = clamp(beta, -25, 40);
         }
       }
-      const raise = Math.max(pst.raise, k), W = smooth(Math.min(1, raise / 0.45));
+      const raise = Math.max(pst.raise, Math.min(1, k)), W = smooth(Math.min(1, raise / 0.45));
       // look: the head pitches toward a place (eased in and out over 0.35 s)
       let pitch = 0;
       const lookArgs = c => c && c.state === 'look' && c.args && c.args.at !== undefined && c.args.at !== 'front' && c.args.at !== '' ? c.args.at : null;
@@ -206,7 +227,12 @@
       const M = 28, sp = [[0, 0]];
       const endAng = 0;
       for (let i = 0; i < M; i++) {
-        const u = (i + 0.5) / M, th = lerp(raise * (sAngle(u) + (u > 0.9 ? endAng : 0)), beta, k) * D2R;
+        const u = (i + 0.5) / M;
+        let th = lerp(raise * (sAngle(u) + (u > 0.9 ? endAng : 0)), beta, k) * D2R;
+        if (WU && tau > 0) {   // the head goes first and the bend runs down the neck; stretched out, the neck is a flat bow, never a rod
+          const e = tau - WU, kk = strikeS(e < HANG - 0.01 ? tau - 0.025 * (1 - u) : tau - 0.05 * u, WU), a = sAngle(u);
+          th = (kk < 0 ? raise * (a - kk * (u < 0.6 ? 74 * smooth(u / 0.22) : lerp(74, -52, smooth((u - 0.6) / 0.4)))) : lerp(raise * a, beta + 34 * (1 - smooth(u / 0.45)) - 14 * smooth((u - 0.45) / 0.5), kk)) * D2R;
+        }
         const q = sp[i];
         sp.push([q[0] + Math.cos(th) * F / M, q[1] + Math.sin(th) * F / M]);
       }
@@ -242,7 +268,9 @@
         }
       }
       const tg = tongueAt(list, t, cur);
-      const jaw = sk ? 0.9 * bell(clamp((t - sk.t + 0.02) / 0.32, 0, 1)) : 0;
+      const gape = WU && sk ? smooth((tau - WU + 0.07) / 0.09) * (1 - smooth((tau - WU - 0.24) / 0.10)) : 0;
+      if (gape) pitch += 20 * gape;                              // it strikes with the head thrown back
+      const jaw = WU ? 1.3 * gape : sk ? 0.9 * bell(clamp((t - sk.t + 0.02) / 0.32, 0, 1)) : 0;
       // the head axis without the depth part (it only foreshortens the head): a head going away stays upright
       const ax = (w3[0][0] - w3[1][0]) * f, ay = -(w3[0][1] - w3[1][1]), az = w3[0][2] - w3[1][2], la2 = Math.hypot(ax, ay);
       const hd = la2 > 0.05 * B.head * sc ? [ax / la2, ay / la2] : [Math.sign(ax) || 1, 0];
@@ -251,7 +279,8 @@
     }
 
     // ---------- drawing ----------
-    function render(p) {
+    function render(p, t, env) {
+      if (spec.v2 && g.CharBody && g.CharBody.wild) return g.CharBody.wild.snake(spec, B, p, Object.assign({ t }, env));
       const P = p.pts, n = Math.floor(P.length / 6);
       const pt = i => [P[6 * i], P[6 * i + 1]], dk = i => P[6 * i + 2], wd = i => P[6 * i + 3], dn = i => [P[6 * i + 4], P[6 * i + 5]];
       const ds = B.length / (n - 1);
@@ -353,7 +382,7 @@
       coil: { dur: B.coilTime, then: 'rest', doc: 'the head spirals inward and the body follows it into a coil' },
       rear: { dur: 0.8, then: 'look', doc: 'raise the head and neck in an S (holds)' },
       flick: { dur: 0.95, then: 'look', doc: 'three quick tongue flicks; keeps the posture' },
-      strike: { dur: STRIKE, then: 'look', args: { at: '' }, doc: 'the S straightens toward at= in three frames, holds, recoils into the S' },
+      strike: { dur: B.strike ? r1(+B.strike + 0.8) : STRIKE, then: 'look', args: { at: '' }, doc: B.strike ? 'draw back, then lunge at= with the mouth wide, overshoot, whip back into the S (the lunge starts ' + B.strike + ' s in)' : 'the S straightens toward at= in three frames, holds, recoils into the S' },
       look: { loop: true, args: { at: 'front' }, doc: 'pitch the head toward at= (a name or x); keeps the posture' },
     };
     // travel speed: ramps up and down over RAMP s; a move that starts as the last one ends keeps its speed
@@ -372,7 +401,7 @@
       else { const e = T - tt; s = 1 - vc * e * e / (2 * td); }
       return clamp(s, 0, 1);
     }
-    return { name: spec.name || 'snake', height: B.height, initial: 'rest', blend: 0.001, body: B, palette: C,
+    return { name: spec.name || 'snake', look: spec.v2 ? 'v2' : 'classic', height: B.height, initial: 'rest', blend: 0.001, trackBody: true, body: B, palette: C,
       states, pose, render, ease, draw: (t, st, since) => render(pose(st, since, t, {})) };
   }
 

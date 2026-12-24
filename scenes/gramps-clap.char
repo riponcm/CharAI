@@ -1,0 +1,6 @@
+film "Gramps is delighted" 5s
+stage width=1280 ground=610 scale=84
+actor Gramps = skin gramps at 500
+0 Gramps: walk(to=620, gait=stroll), mood(happy)
++0 Gramps: turn(to=front)
++0 Gramps: clap(times=4)

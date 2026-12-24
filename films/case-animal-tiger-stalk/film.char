@@ -1,6 +1,6 @@
 film "Tiger: stalk, freeze, pounce" 5s
 stage width=1280 ground=560 scale=68
-puppet Tig = tiger at 240
+puppet Tig = classic-tiger at 240
 
 0.0  cam: cut(to=580, zoom=1.45)
 0.0  Tig: stalk(to=440, for=2.4)

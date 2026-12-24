@@ -1,0 +1,6 @@
+film "Tess runs up and claps" 4.5s
+stage width=1280 ground=610 scale=90
+actor Tess = skin tess at 220
+0 Tess: run(to=640), face(happy)
++0 Tess: turn(to=front)
++0 Tess: clap(times=4)

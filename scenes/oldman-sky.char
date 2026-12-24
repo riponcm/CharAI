@@ -1,0 +1,6 @@
+film "The Old Man reads the sky" 4.3s
+stage width=1280 ground=610 scale=82
+actor Sage = skin oldman at 460
+0 Sage: walk(to=600, gait=stroll)
++0.1 Sage: look(at=up)
++0.9 Sage: nod()

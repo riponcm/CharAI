@@ -1,5 +1,7 @@
 # Case: explaining with both hands
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/explain.webp)
 
 [Watch the clip](../../media/cases/explain.mp4) · [Film](../../films/case-explain/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -29,8 +31,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "Explaining with both hands" 5s
 stage width=1280 ground=600 scale=60
-actor Duchess = skin duchess at 420
-actor Baker = skin baker at 820 facing left
+actor Duchess = skin classic-duchess at 420
+actor Baker = skin classic-baker at 820 facing left
 0 cam: frame(on=Duchess, top=head, bottom=waist, x=0.35, over=0)
 0 Duchess: look(at=Baker)
 0.1 Duchess: explain(for=2.2), say("It's about this big, and it goes here.", for=2.2)
@@ -43,7 +45,7 @@ actor Baker = skin baker at 820 facing left
 Each change below was run through `node tools/check.cjs films/case-explain` and printed `OK`. Copy the folder first if you want to keep the original.
 
 1. A longer explanation: change every `for=2.2` to `for=3`.
-2. Another skin: change `actor Duchess = skin duchess at 420` to `skin tess` (a shared skin in `skins/`).
+2. Another skin: change `actor Duchess = skin classic-duchess at 420` to `skin classic-tess` (a shared skin in `skins/`).
 3. Another line of speech: replace the text with `"It is this wide, and it goes on the shelf."`.
 
 ## Not right yet

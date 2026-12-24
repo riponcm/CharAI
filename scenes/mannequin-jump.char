@@ -1,0 +1,5 @@
+film "Mannequin jumps" 3.8s
+stage width=1280 ground=610 scale=81
+actor Mannequin = skin mannequin at 460
+0.2 Mannequin: walk(to=560)
++0.1 Mannequin: jump(to=800)

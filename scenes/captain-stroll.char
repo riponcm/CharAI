@@ -1,0 +1,6 @@
+film "The Captain takes his walk" 5s
+stage width=1280 ground=610 scale=75
+actor Captain = skin captain at 340
+0 Captain: walk(to=720, gait=stroll)
++0 Captain: turn(to=threequarter)
++0 Captain: nod()

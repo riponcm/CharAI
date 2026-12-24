@@ -1,6 +1,6 @@
 # Snakes and frogs
 
-Beside the four-legged rig ([ANIMALS.md](ANIMALS.md)): `src/serpent.js` (`CharSerpent`) for legless bodies, `src/hopper.js` (`CharHopper`) for leapers. Shipped: `snake`, `frog`.
+Beside the four-legged rig ([ANIMALS.md](ANIMALS.md)): `src/serpent.js` (`CharSerpent`) for legless bodies, `src/hopper.js` (`CharHopper`) for leapers. Shipped: `snake`, `frog` (new look) and `classic-snake`, `classic-frog`. States and body numbers hold for both; a new new-look snake or frog: [ANIMALS-V2.md](ANIMALS-V2.md).
 
 ```
 puppet Sable = snake at 250
@@ -63,9 +63,9 @@ Frog (shares of `length`):
 | `eye`, `sitPitch`, `hipHeight` | 0.1, 24, 0.17 | eye radius; sitting tilt (degrees); hip height |
 | `legWidth` | 1 | limb thickness |
 
-## Make a new one
+## Make a new one (classic format)
 
-Copy `extras/puppets/snake.js` or `frog.js`; change numbers. A grass snake:
+Copy `extras/puppets/classic-snake.js` or `classic-frog.js`; change numbers. A grass snake:
 
 ```js
 (function (g) {

@@ -1,0 +1,6 @@
+film "Waiting, again" 4.7s
+stage width=1280 ground=610 scale=80
+actor Jay = skin teen at 520
+0 Jay: walk(to=640, gait=trudge), mood(tired)
++0.1 Jay: sit()
++1 Jay: look(at=up)

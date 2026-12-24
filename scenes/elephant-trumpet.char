@@ -1,0 +1,7 @@
+film "Tembo the elephant: lifts the trunk and trumpets" 4.5s
+stage width=1280 ground=600 scale=68
+puppet Tembo = elephant at 580
+
+0 cam: cut(to=640, zoom=1.68)
+0 Tembo: flap(times=2)
++0 Tembo: trumpet()

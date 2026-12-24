@@ -1,7 +1,7 @@
 film "Snake and frog: the strike that misses" 5s
 stage width=1600 ground=560 scale=68
-puppet Fern = frog at 780
-puppet Sable = snake at 250
+puppet Fern = classic-frog at 780
+puppet Sable = classic-snake at 250
 
 0.0  cam: cut(to=620, zoom=1.7)
 0.1  Fern: croak(times=3)

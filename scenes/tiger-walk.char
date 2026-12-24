@@ -1,0 +1,7 @@
+film "Tara the tiger: a slow walk" 5s
+stage width=6000 ground=600 scale=68
+puppet Tara = tiger at 900
+
+0 cam: cut(to=900, zoom=2.17)
+0 cam: follow(Tara)
+0 Tara: walk(to=1638)

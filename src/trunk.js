@@ -94,7 +94,7 @@
     const fd = B.SJ - foot, hd = B.HJ - foot;
     B.fl = [0.506 * fd, 0.506 * fd, foot]; B.hl = [0.51 * hd, 0.502 * hd, foot];
     B.neutral = [len / 2 + 0.02 * L, len / 2 - 0.05 * L, -len / 2 + 0.03 * L, -len / 2 + 0.11 * L];
-    B.fk = b.stride; B.trotAt = 99; B.gallop = false; B.ramp = b.ramp;
+    B.force = { back: 'back' }; B.fk = b.stride; B.trotAt = 99; B.gallop = false; B.ramp = b.ramp;
     const N = b.segs, TL = b.trunk * s, lens = Array.from({ length: N }, (_, i) => TL / N * (1.12 - 0.24 * i / (N - 1)));
     const C = Object.assign({ coat: '#8f8d96', coatDark: '#706e79', inner: '#c79aa0', innerDark: '#a87d84', tusk: '#efe5cc', tuskDark: '#cdbf9f',
       nail: '#d9d2c4', eye: '#211b1a', mouth: '#9c5a62', tuft: '#3c3638' }, spec.palette || {});
@@ -144,6 +144,7 @@
       stand: { loop: true, doc: 'stand: breathing, weight shifts, the trunk sways, an ear flap now and then' },
       walk: { travel: 'ground', speed: b.walk, ramp: b.ramp, then: 'stand', doc: 'walk to= (slow four-beat walk; speed= px/s)' },
       charge: { travel: 'ground', speed: b.charge, ramp: 0.9, then: 'stand', args: { swing: 0 }, doc: 'charge to= (a fast walk: ears out, head high, trunk tucked; never airborne); swing=1 swings the trunk as it goes (swing=s starts it s seconds in)' },
+      back: { travel: 'ground', back: true, speed: r1(0.8 * b.walk), ramp: b.ramp, then: 'stand', doc: 'back to= walk backwards, still facing the same way' },
       look: { loop: true, blend: 0.45, args: { at: 'front' }, doc: 'look at= a name, an x, up, down or front' },
       reach: { loop: true, blend: 0.3, args: { at: 'front' }, doc: 'reach at= a name or an x: the trunk tip goes to it and sniffs' },
       curl: { dur: 2.0, then: 'stand', blend: 0.3, doc: 'curl the trunk up under the chin' },
@@ -153,7 +154,7 @@
       swing: { dur: 1.5, then: 'stand', blend: 0.15, doc: 'swing the trunk as a blow: wind up under the chin, whip forward and up' },
       threat: { dur: 2.6, then: 'stand', blend: 0.25, doc: 'threat: ears out, head high, a step forward and back, a head shake' },
     };
-    const TRAV = { walk: 1, charge: 1 };
+    const TRAV = { walk: 1, charge: 1, back: 1 };
     const spreadOf = (st, since, dur) => {
       if (st === 'threat' || st === 'charge') return 1;
       if (st === 'trumpet') return win(since, 0.1, 0.45, dur - 0.5, dur);
@@ -188,7 +189,7 @@
 
     function base(t) {
       const br = Math.sin(t * 1.1), sw = Math.sin(t * 0.45);
-      return { hx: -len / 2 + 1.5 * sw, hy: -B.HJ, sx: len / 2 + 1.5 * sw, sy: -B.SJ - 0.006 * c * br, neck: 0, head: b.headAngle,
+      return { hx: -len / 2 + 1.5 * sw, hy: -B.HJ, sx: len / 2 + 1.5 * sw, sy: -B.SJ - 0.006 * c * br, neck: 0, head: b.headAngle, glance: 0,
         jaw: 0, ear: 0, rim: 0, spread: 0, tail: [0, 0, 0, 0, 0], blink: 0, squint: 0, squash: 1, trunk: null,
         f: B.neutral.map((x, i) => [x, 0, 90]) };
     }
@@ -198,7 +199,8 @@
       else if (at !== 'front' && at !== undefined && ctx.place) {
         const w = ctx.place(at);
         if (w) { const sc = ctx.scale || 1, F = frame(p), lx = (w[0] - ctx.x) * (ctx.facing || 1) / sc, ly = (w[1] - ctx.y) / sc;
-          ang = Math.atan2(-(ly - F.N1[1]), Math.max(lx - F.N1[0], 0.3 * Math.abs(ly - F.N1[1]))) / D2R; }
+          ang = Math.atan2(-(ly - F.N1[1]), Math.max(lx - F.N1[0], 0.3 * Math.abs(ly - F.N1[1]))) / D2R;
+          if (spec.v2 && lx < F.N1[0] - 0.3 * L) { ang = 14; p.glance += 52 * k; } }   // behind, or up on its back: the head comes round
       }
       ang = clamp(ang, -40, 30);
       p.head = lerp(p.head, ang + b.headAngle * 0.3, k); p.neck += 0.3 * ang * k;
@@ -255,13 +257,14 @@
         p.head += 6; p.neck -= 2;
       } else if (state === 'lift') { p.head += 12 * win(since, 0, 0.5, dur - 0.5, dur); }
       // turning round: the stage flips the facing at the turn; the body squashes through a front view
-      for (const tr of ctx.turns || []) {
+      for (const tr of spec.v2 ? [] : ctx.turns || []) {
         const e = t - tr.t + 0.45;
         if (e > 0 && e < 0.9) {
           p.squash = Math.min(p.squash, 1 - 0.72 * bell(e / 0.9));
           for (let i = 0; i < 4; i++) p.f[i][1] -= 0.12 * L * bell(clamp((e - 0.15 * i) / 0.45, 0, 1));
         }
       }
+      if (typeof ctx.turning === 'number') for (const i of [0, 3]) p.f[i][1] = Math.min(p.f[i][1], -0.1 * L * bell(1 - Math.abs(ctx.turning)));   // one diagonal pair steps round, then the other
       // ---- trunk ----
       const F = frame(p), hang = hangA(F.root, t, sway);
       let A = hang;
@@ -291,7 +294,8 @@
     }
 
     // ---- render ----
-    function render(p) {
+    function render(p, t, env) {
+      if (spec.v2 && g.CharBody && g.CharBody.wild) return renderV2(p, t, env || {});
       const F = frame(p), at = F.at, L2 = L;
       const coat = C.coat, dark = C.coatDark;
       const torso = [[0, -0.55, 0.05], [0, -0.48, 0.38], [0.04, -0.2, 0.6], [0.3, 0, 0.55], [0.62, 0, 0.6], [0.95, 0, 0.66], [1, 0.25, 0.55],
@@ -383,11 +387,18 @@
       if (p.squash < 0.999) o = `<g transform="scale(${r1(p.squash * 1000) / 1000} 1)">${o}</g>`;
       return o;
     }
+    function renderV2(p, t, env) {
+      const F = frame(p), at = F.at, tp = [at(0, -0.5, 0.38)];
+      let ta = 180 + F.pitch + 62 - p.tail[0];
+      for (let i = 0; i < 5; i++) { if (i) ta -= p.tail[i]; const d = dirv(ta + 5 * i), q = tp[i]; tp.push([q[0] + d[0] * b.tail / 5, q[1] + d[1] * b.tail / 5]); }
+      const o = g.CharBody.wild.elephant(spec, B, p, { F, head: s, tail: tp, legs: [0, 1, 2, 3].map(i => Q.legJoints(B, p, i)), trunk: chain(F.root, p.trunk, lens), tw: i => lerp(0.36 * s, 0.12 * s, i / N) }, Object.assign({ t }, env));
+      return p.squash < 0.999 ? `<g transform="scale(${r1(p.squash * 1000) / 1000} 1)">${o}</g>` : o;
+    }
     // a dark crease where the ear meets the head
     const earRimLine = (F) => [F.hp([0.2 * s, -0.36 * s]), F.hp([0.14 * s, 0.0]), F.hp([0.1 * s, 0.4 * s])];
 
     return {
-      name: spec.name || 'elephant', height: Math.round(B.SJ + 0.66 * c), initial: 'stand', blend: 0.3, quad: true, body: B, elephant: b,
+      name: spec.name || 'elephant', look: spec.v2 ? 'v2' : 'classic', height: Math.round(B.SJ + 0.66 * c), initial: 'stand', blend: 0.3, quad: true, body: B, elephant: b, turnView: !!spec.v2, turnTime: 0.7, ownTurn: !spec.v2,
       states, pose, render, ease: Q.easeFor(B), lens, frame,
       draw: (t, state, since) => render(pose(state, since, t, {})),
     };

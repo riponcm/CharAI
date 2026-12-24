@@ -11,7 +11,7 @@ let n = 0;
 // run the checker on a script made of these lines; the header and two actors come first (the first body line is line 5)
 function run(...body) {
   const f = path.join(dir, `t${n++}.char`);
-  fs.writeFileSync(f, ['film "t" 20s', 'stage width=1400 ground=600 scale=60', 'actor Kai = skin kai at 200', 'actor Tess = skin tess at 600', ...body, ''].join('\n'));
+  fs.writeFileSync(f, ['film "t" 20s', 'stage width=1400 ground=600 scale=60', 'actor Kai = skin classic-kai at 200', 'actor Tess = skin classic-tess at 600', ...body, ''].join('\n'));
   return check(f);
 }
 const errorsOf = r => r.out.filter(o => o.sev === 'error');
@@ -31,7 +31,7 @@ test('a move below 0, and a move to a named place beyond the stage, are errors t
 });
 test('the set width counts when a set is used', () => {
   const f = path.join(dir, 'set.char');
-  fs.writeFileSync(f, 'film "t" 8s\nset hillside\nactor Kai = skin kai at 200\n1 Kai: walk(to=99999)\n');
+  fs.writeFileSync(f, 'film "t" 8s\nset hillside\nactor Kai = skin classic-kai at 200\n1 Kai: walk(to=99999)\n');
   const r = check(f), e = errorsOf(r)[0];
   assert.ok(e && /is off the stage; the stage is \d+ wide/.test(e.msg), r.text);
 });

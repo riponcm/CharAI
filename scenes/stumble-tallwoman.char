@@ -1,0 +1,7 @@
+film "A tall woman catches her toe" 4.5s
+stage width=3000 ground=670 scale=100
+actor T = skin tallwoman at 700
+0 cam: follow(T)
+0 T: walk(to=900)
++0 T: stumble(), face(surprised)
++0.2 T: face(happy)

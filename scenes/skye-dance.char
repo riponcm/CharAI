@@ -1,0 +1,5 @@
+film "Skye dances to her song" 4.7s
+stage width=1280 ground=610 scale=84
+actor Skye = skin skye at 640
+0.2 Skye: turn(to=front), mood(happy)
++0 Skye: dance(for=3.6)

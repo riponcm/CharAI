@@ -1,6 +1,6 @@
 film "Frog: croak, two hops, a long leap" 5s
 stage width=1280 ground=560 scale=68
-puppet Fern = frog at 385
+puppet Fern = classic-frog at 385
 
 0.0  cam: cut(to=575, zoom=2.6)
 0.1  Fern: croak(times=2)

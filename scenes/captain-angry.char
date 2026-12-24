@@ -1,0 +1,6 @@
+film "The Captain has had enough" 4.5s
+stage width=1280 ground=610 scale=75
+actor Captain = skin captain at 640
+0 Captain: turn(to=threequarter), mood(angry)
+0.8 Captain: say("Off my deck!", for=1.4, style=firm)
+2.4 Captain: stomp()

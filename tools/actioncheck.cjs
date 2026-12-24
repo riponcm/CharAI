@@ -6,8 +6,9 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 const LANDMARKS = ['top', 'forehead', 'eye', 'mouth', 'chin', 'ear', 'backhead', 'neck', 'chest', 'belly', 'hip', 'back', 'seat', 'knee', 'ground', 'front', 'up', 'out', 'down', 'wall', 'wallHigh', 'wallLow', 'face', 'shoulder', 'waist', 'side'];
 // on the partner, in a paired action (docs/PAIRS.md)
 const PARTNER = ['head', 'top', 'face', 'shoulder', 'chest', 'belly', 'back', 'waist', 'side', 'hip', 'knee', 'hand', 'arm', 'around', 'front'].map(n => 'partner.' + n);
-const PAIR_TOP = { pair: 1, doc: 1, gap: 1, args: 1, a: 1, b: 1 };
+const PAIR_TOP = { pair: 1, doc: 1, gap: 1, args: 1, a: 1, b: 1, v2: 1 };
 const PAIR_ROLE = { low: 1, high: 1 };
+const V2_TOP = ['face', 'hats', 'body', 'arms', 'hit', 'apart', 'right', 'release', 'part', 'kneel', 'kneelAt', 'kneelB', 'a', 'b'];   // the version for people with look: 'v2'
 const PAIR_KEY = ['low', 'high', 'give', 'take', 'release', 'catch', 'grab'];
 const HANDS = ['relaxed', 'fist', 'open', 'point', 'grip', 'thumb', 'pinch', 'flat', 'cup', 'curl', 'count1', 'count2', 'count3', 'count4', 'count5'];   // src/rig.js HANDPOSES
 const POSES = ['stand', 'sit', 'kneel', 'squat', 'lie', 'heels'];
@@ -34,12 +35,13 @@ function check(file) {
     if (typeof a0.doc !== 'string' || !a0.doc) W(`doc: write one line saying what the two do.`);
     if (a0.gap !== undefined && !(+a0.gap >= 0 && +a0.gap <= 8)) E(`gap: the closest the two torsos come, in arm lengths of the shorter arm (0 = touching, 0.5 = a handshake).`);
     for (const r of ['a', 'b']) { if (!a0[r] || typeof a0[r] !== 'object') { E(`${r}: write the role of ${r === 'a' ? 'the one who is told (A: hug(with=B))' : 'the partner'} as { keys: [...] }.`); continue; } checkRole(a0[r], r + '.', true); }
+    if (a0.v2) for (const k of Object.keys(a0.v2)) if (!V2_TOP.includes(k)) W(`v2.${k}: unknown field.${near(k, V2_TOP)} Fields: ${V2_TOP.join(', ')}.`);
   } else checkRole(a0, '', false);
   if (!out.some(l => l.startsWith('ERROR'))) tryIt(a0);
   return out;
 
   function checkRole(a, pre, paired) {
-  for (const k of Object.keys(a)) if (!TOP[k] && !(paired && PAIR_ROLE[k])) W(`${pre}${k}: unknown field.${near(k, Object.keys(TOP))} Fields: ${Object.keys(TOP).join(', ')}.`);
+  for (const k of Object.keys(a)) if (!TOP[k] && k !== 'v2' && !(paired && PAIR_ROLE[k])) W(`${pre}${k}: unknown field.${near(k, Object.keys(TOP))} Fields: ${Object.keys(TOP).join(', ')}.`);
   const body = a.channel !== 'arms';
   if (a.channel !== undefined && a.channel !== 'body' && a.channel !== 'arms') E(`channel: '${a.channel}' is not valid. Write channel: 'body' (whole body) or channel: 'arms' (a gesture over whatever the body does).`);
   if (!paired && (typeof a.doc !== 'string' || !a.doc)) W(`doc: write one line saying what it does, for example doc: 'bow from the waist'.`);

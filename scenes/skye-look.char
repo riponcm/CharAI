@@ -1,0 +1,6 @@
+film "Skye takes in the city" 4.6s
+stage width=1280 ground=610 scale=84
+actor Skye = skin skye at 380
+0 Skye: walk(to=640), mood(happy)
++0 Skye: lookaround()
++0 Skye: turn(to=front), face(happy)

@@ -134,7 +134,40 @@ A film that writes its own pairs (as `films/together/` does) times them the same
 Not expressible yet: walking hand in hand, lifting and carrying a person (one body would have to move
 the other's root), a chain of more than two.
 
-## 7. Check and look
+## 7. Two new-look people
+
+When both are new-look people (`docs/PEOPLE.md`, `look: 'v2'`) the pair file's `v2: { ... }` block is played instead of its `a` and
+`b`. A pair without that block, or with one classic partner, plays as described above (the gaps and times in section 6 are for that case). The scripts do not change.
+
+- **Distance** is measured on the drawn bodies: heads, hair and hats, bellies, legs. Outside a hug the faces keep
+  clear air; in a hug the heads lie cheek to cheek, the one with less hair or hat in front (a child is always in front
+  of a grown-up). When the arms are too short for all of that, they stretch, then the air shrinks.
+- **Afterwards** they end at a natural distance: a step back, by one or both (`part`).
+- **Drawing order** while they touch: far arms, the body behind, the body in front, near arms, then the finger tips that
+  close a handshake.
+- **Hands** are placed on the drawing, right hand in right hand, palm to palm. A target out of reach slides to the
+  nearest place the arm gets to: the chest, the arm or the knee of a grown-up for a small child.
+- **Sizes**: a grown-up kneels down to a small child, whichever of the two starts, and gets extra time for it.
+- **Faces**: both look at each other and react (`face`).
+
+| Field of `v2` | Meaning |
+|---|---|
+| `face` | air between the faces while they act, in half the two head widths together; negative = overlap (a hug) |
+| `hats` | how much of wide hair and hats counts as well (0.6) |
+| `body` | air between the bodies, in arm lengths |
+| `arms` | how straight the arms are while they touch (1 = straight) |
+| `apart` | a fixed distance in arm lengths (a throw) |
+| `right` | the right hand acts, whichever way the actor faces |
+| `hit` | the partner flies off, so only the moment of the hit sets the distance |
+| `release`, `part` | when the step back starts (seconds), and whose it is: 0 = A, 1 = B, between = shared |
+| `kneel`, `kneelAt`, `kneelB` | extra seconds to kneel; from how large a height difference (leg lengths); `0` = B never kneels |
+| `a`, `b` | the roles, as in section 1, plus `split: [low, high]` (0.8 and 1.25 by default), `upright` (a stooped person straightens by this many degrees) and `face: [{ from, to, smile, browH, browA, lid, blink, mouth, eye }]` |
+
+Keys may also use `a.drop` (how far your head is above the partner's, in your leg lengths) and `pose: 'heels:0.3'` (on
+the knees, the pelvis at 0.3 leg lengths). Targets made for these people: `partner.shake`, `five`, `pass` (both hands
+meet), `hug`, `neck`, `crown`, `pat`, `push`, `ribs`, `guard`.
+
+## 8. Check and look
 
 ```
 node tools/actioncheck.cjs actions/hug.js                 fields, partner targets, a toddler and an adult both ways

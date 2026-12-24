@@ -1,6 +1,7 @@
 // Render a film folder to an MP4 (1280x720, H.264) with ffmpeg (must be on PATH).
 // Usage: node tools/render.cjs <film dir | file.char> <out.mp4> [--fps=24] [--from=0] [--to=<end>] [--pages=1]
 // --bg=warm (or a #rrggbb sky colour) paints a plain backdrop with a ground line under the characters, for gallery clips.
+// --marks adds pebbles and hills that move with the camera. --scale=1.5 renders at 1920x1080.
 // --crf=<n> sets the H.264 quality (default 18). Without --bg the film looks as before.
 // Uses the same headless browser setup as tools/shot.cjs; all frames come from one browser session
 // and are piped straight into ffmpeg as JPEG images.
@@ -52,7 +53,7 @@ async function launch() {
 module.exports = { launch, browserPath };
 
 // Runs in the page: a sky colour on the body and a ground band that follows the camera (page-side, the engine is untouched).
-function setupBackdrop(bg) {
+function setupBackdrop(bg, marks) {
   const warm = bg === 'warm' || bg === 'true';
   const sky = warm ? '#f4e6d0' : bg, ground = warm ? '#dcc29c' : 'color-mix(in srgb,' + bg + ' 82%, #6b4a20)', line = warm ? '#b99a6c' : 'color-mix(in srgb,' + bg + ' 60%, #4a3010)';
   document.body.style.background = 'linear-gradient(' + sky + ',' + (warm ? '#efdcc0' : sky) + ')';
@@ -60,12 +61,22 @@ function setupBackdrop(bg) {
   d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:0;background:' + ground + ';border-top:3px solid ' + line + ';box-shadow:0 -10px 18px -8px rgba(120,80,30,.25)';
   document.body.insertBefore(d, document.body.firstChild);
   document.getElementById('stage').style.zIndex = 1;
+  let far = null;
+  if (marks) {   // pebbles on the ground and soft hills behind, both moving with the camera, so travel can be judged
+    const uri = (w, h, body) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' + body + '</svg>') + '")';
+    d.style.backgroundImage = uri(420, 90, '<g fill="#a9844f" opacity=".55"><ellipse cx="40" cy="26" rx="13" ry="4"/><ellipse cx="66" cy="32" rx="5" ry="2"/><ellipse cx="210" cy="58" rx="17" ry="5"/><ellipse cx="330" cy="22" rx="8" ry="3"/><ellipse cx="352" cy="72" rx="11" ry="4"/></g>');
+    d.style.backgroundRepeat = 'repeat-x';
+    far = document.createElement('div');
+    far.style.cssText = 'position:fixed;left:0;right:0;height:220px;z-index:0;background-repeat:repeat-x;background-size:900px 220px;background-image:' + uri(900, 220, '<path d="M0 220V130C100 200 220 60 330 120C420 170 500 150 580 100C680 40 800 60 900 130V220Z" fill="#e9d2ae"/>').replace(/"/g, "'").replace(/%27/g, '%27');
+    document.body.insertBefore(far, d);
+  }
   const orig = window.seek;
   window.seek = function (t) {
     orig(t);
     const f = window.film.film, cam = f.camera(Math.max(0, Math.min(f.duration, +t || 0)));
     const gy = f.toScreen([640, f.ground(640)], cam)[1] * innerHeight / 720;
     d.style.top = Math.min(innerHeight, Math.max(0, gy)) + 'px';
+    if (far) { const x = f.toScreen([0, f.ground(0)], cam)[0] * innerWidth / 1280; d.style.backgroundPositionX = x + 'px'; far.style.top = gy - 220 + 'px'; far.style.backgroundPositionX = x * 0.3 + 'px'; }
   };
   window.seek(0);
 }
@@ -88,9 +99,9 @@ if (require.main === module) (async () => {
     for (let i = 0; i < pages; i++) {
       const p = await browser.newPage();
       p.on('pageerror', e => errors.push(String(e)));
-      await p.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 });
+      await p.setViewport({ width: 1280, height: 720, deviceScaleFactor: +(opt.scale || 1) });
       await p.goto(url.pathToFileURL(b.out).href + '?static=1', { waitUntil: 'load' });
-      if (opt.bg) await p.evaluate(setupBackdrop, String(opt.bg));
+      if (opt.bg) await p.evaluate(setupBackdrop, String(opt.bg), !!opt.marks);
       tabs.push(p);
     }
     const dur = await tabs[0].evaluate(() => window.duration || 0);

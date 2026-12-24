@@ -1,0 +1,6 @@
+film "The Baker shows off" 4.5s
+stage width=1280 ground=610 scale=66
+actor Baker = skin baker at 330
+0 Baker: walk(to=640), mood(proud)
++0 Baker: turn(to=front)
++0 Baker: handsonhips()

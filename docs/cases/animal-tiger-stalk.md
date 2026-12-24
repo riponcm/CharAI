@@ -1,5 +1,7 @@
 # Case: tiger stalks, freezes, pounces
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-tiger-stalk.webp)
 
 [Watch the clip](../../media/cases/animal-tiger-stalk.mp4) · [Film](../../films/case-animal-tiger-stalk/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -26,12 +28,12 @@ node tools/check.cjs films/case-animal-tiger-stalk
 node tools/render.cjs films/case-animal-tiger-stalk out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-tiger-stalk/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-tiger-stalk/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Tiger: stalk, freeze, pounce" 5s
 stage width=1280 ground=560 scale=68
-puppet Tig = tiger at 240
+puppet Tig = classic-tiger at 240
 
 0.0  cam: cut(to=580, zoom=1.45)
 0.0  Tig: stalk(to=440, for=2.4)
@@ -45,7 +47,7 @@ Each change below was run through `node tools/check.cjs films/case-animal-tiger-
 
 1. A shorter leap: change `pounce(to=780)` to `pounce(to=660)`.
 2. A roar instead of the leap: change `pounce(to=780)` to `roar()` (it roars in the crouch).
-3. A house cat: change `puppet Tig = tiger at 240` to `puppet Tig = cat at 240` (it stalks and pounces at its own size).
+3. A house cat: change `puppet Tig = classic-tiger at 240` to `puppet Tig = classic-cat at 240` (it stalks and pounces at its own size).
 
 ## Not right yet
 

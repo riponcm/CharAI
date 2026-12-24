@@ -1,0 +1,6 @@
+film "Tot wobbles and sits down" 5s
+stage width=1280 ground=610 scale=125
+actor Tot = skin tot at 420
+0 Tot: walk(to=620, speed=0.8), mood(happy)
++0 Tot: wobble()
++0 Tot: fallsit()

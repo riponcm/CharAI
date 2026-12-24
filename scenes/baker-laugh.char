@@ -1,0 +1,5 @@
+film "The Baker has a belly laugh" 4s
+stage width=1280 ground=610 scale=66
+actor Baker = skin baker at 640
+0 Baker: turn(to=front), mood(happy)
+0.7 Baker: laugh(for=2.4)

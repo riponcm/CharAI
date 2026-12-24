@@ -1,0 +1,5 @@
+film "Not so fast" 4.1s
+stage width=1280 ground=610 scale=82
+actor Sage = skin oldman at 760 facing left
+0 Sage: walk(to=620)
++0.2 Sage: shakehead()

@@ -1,0 +1,5 @@
+film "Too late" 5s
+stage width=1280 ground=610 scale=80
+actor Jay = skin teen at 240
+0.2 Jay: run(to=720), face(scared)
++0 Jay: facepalm()

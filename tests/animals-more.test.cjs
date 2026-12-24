@@ -57,7 +57,7 @@ test('wing beat: extended going down with the body rising, folded at the wrist c
 });
 
 test('bird: takeoff lifts it off the ground and fly reaches height=', () => {
-  const F = film('puppet A = eagle at 200\n0.2 A: takeoff()\n+0 A: fly(to=700, height=200)\n+0 A: glide(to=1000)\n+0 A: land(to=1200)', 9);
+  const F = film('puppet A = classic-eagle at 200\n0.2 A: takeoff()\n+0 A: fly(to=700, height=200)\n+0 A: glide(to=1000)\n+0 A: land(to=1200)', 9);
   const def = eg(), sv = F.frame(4);
   assert.ok(!/NaN|undefined/.test(sv));
   // altitude from the same timeline the stage keeps
@@ -100,6 +100,6 @@ test('every new state draws without NaN; same frame for any seek order (new case
     const svg = lib.puppets[n].render(lib.puppets[n].pose(s, t, t, { args: {} }));
     assert.ok(svg.length > 200 && !/NaN|undefined/.test(svg), `${n} ${s} at ${t}`);
   }
-  const lf = film('puppet M = monkey at 300\n0.2 M: leap(to=500)\n+0 M: swing(to=800)\n+0 M: walk(to=900, legs=2)\n+0 M: hoot()', 8);
+  const lf = film('puppet M = classic-monkey at 300\n0.2 M: leap(to=500)\n+0 M: swing(to=800)\n+0 M: walk(to=900, legs=2)\n+0 M: hoot()', 8);
   for (const t of [0.4, 0.8, 1.6, 2.4, 3.2, 4.5, 6]) assert.ok(!/NaN|undefined/.test(lf.frame(t)), 'monkey leap/swing/upright at ' + t);
 });

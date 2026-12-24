@@ -4,18 +4,18 @@ const test = require('node:test');
 const assert = require('node:assert');
 const CharRig = require('../src/rig.js');
 const CharPerform = require('../src/perform.js');
-const mannequin = require('../skins/mannequin.js');
+const mannequin = require('../skins/classic-mannequin.js');
 
 const GROUND = 500;
 const env = { ground: GROUND, x: 300, scale: 50, width: 4000 };
 const mk = (name, build, motion, parts) => Object.assign({}, mannequin, { name, build: Object.assign({}, build), motion: Object.assign({}, mannequin.motion, motion || {}), parts: parts || undefined });
 const BODIES = [
-  mk('toddler', { heads: 2.2 }, { age: 'baby', energy: 0.8 }),
+  mk('classic-toddler', { heads: 2.2 }, { age: 'baby', energy: 0.8 }),
   mk('child', { heads: 3.4 }, { age: 'child' }),
   mk('thin adult', { heads: 8, chest: 0.7, waist: 0.5, hips: 0.7, arm: 0.09, leg: 0.15 }),
   mk('obese', { heads: 5.6, belly: 0.6, chest: 1.1, waist: 1.05, hips: 1.0, arm: 0.18, leg: 0.32 }, { weight: 1 }),
   mk('elder', { heads: 6.6 }, { age: 'elder' }),
-  mk('athlete', { heads: 7.6, muscle: 1 }, { energy: 1 }),
+  mk('classic-athlete', { heads: 7.6, muscle: 1 }, { energy: 1 }),
   mk('long skirt', { heads: 7.4 }, {}, { skirt: { skirt: true, length: 1, flare: 0.25, fill: 'suit' } }),
 ];
 const span = pf => [0, pf.end(0) + 0.6];

@@ -1,0 +1,5 @@
+film "The Captain salutes" 4s
+stage width=1280 ground=610 scale=75
+actor Captain = skin captain at 640
+0 Captain: turn(to=threequarter), mood(proud)
+0.9 Captain: salute()

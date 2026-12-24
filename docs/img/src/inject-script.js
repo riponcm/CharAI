@@ -5,7 +5,7 @@
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;left:448px;top:440px;width:226px;height:92px;border-radius:10px;padding:13px 0 0 14px;z-index:5;font:500 14.5px/25px Consolas,"SF Mono",Menlo,monospace;white-space:pre;color:' + col.ink + ';background:' + col.bg + ';border:1px solid ' + col.bd + '';
   document.body.appendChild(box);
-  const L = [{ t0: -1, time: '0.6 ', name: 'Tess', call: ': jump()' }, { t0: 1.55, time: '+0  ', name: 'Tess', call: ': wave()' }], CPS = 22;
+  const L = [{ t0: -1, time: '0.6 ', name: 'Kai', call: ': jump()' }, { t0: 1.55, time: '+0  ', name: 'Kai', call: ': wave()' }], CPS = 22;
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   window.__frame = t => {
     let html = '', caret = false;

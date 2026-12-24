@@ -3,7 +3,7 @@
 // Each source file is a UMD file; it is wrapped so it takes its browser branch and registers its global.
 const fs = require('node:fs'), path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
-const FIRST = ['rig.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js'];   // same order as tools/check.cjs
+const FIRST = ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js'];   // same order as tools/check.cjs
 const LAST = ['script.js', 'stage.js'];
 
 function sources() {

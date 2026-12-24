@@ -1,0 +1,6 @@
+film "Rosa is proud" 4.5s
+stage width=1280 ground=610 scale=90
+actor Rosa = skin rosa at 330
+0 Rosa: walk(to=640), mood(proud)
++0 Rosa: turn(to=front)
++0 Rosa: handsonhips()

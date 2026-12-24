@@ -1,5 +1,7 @@
 # Case: pinching a small thing off a table
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/pinch.webp)
 
 [Watch the clip](../../media/cases/pinch.mp4) · [Film](../../films/case-pinch/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -34,8 +36,8 @@ prop table as tableA at 460
 prop table as tableB at 840
 prop pebble as stoneA at 403
 prop pebble as stoneB at 905
-actor Vera = skin vera at 320
-actor Baker = skin baker at 990 facing left
+actor Vera = skin classic-vera at 320
+actor Baker = skin classic-baker at 990 facing left
 0 cam: frame(on=Vera, top=head, bottom=thigh, x=0.3, over=0)
 0 Vera: look(at=down)
 0.1 Vera: pluck(ahead=1.3, up=-0.9)

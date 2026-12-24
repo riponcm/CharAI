@@ -1,6 +1,8 @@
 # Animals
 
-Four-legged animals are puppets built on `src/quad.js` (`CharQuad`): body numbers, a palette and a drawn head. The engine supplies skeleton, gaits, behaviours, springs and the simple parts (mane, antlers, horns, hump, stripes, spots). Shipped: `dog`, `cat`, `tiger`, `deer`, `lion`, `zebra`, `camel` (`bird`, `lamb`, `bear` are older hand-made puppets). Snake and frog are in [ANIMALS-OTHER.md](ANIMALS-OTHER.md); elephant, monkey and eagle in [ANIMALS-MORE.md](ANIMALS-MORE.md).
+The 15 animals in their new look are files in `extras/puppets/` ([ANIMALS-V2.md](ANIMALS-V2.md) makes a new one). The drawings from before v2.0.0 are `classic-<name>`. States, arguments and gaits below hold for both; the body numbers, parts and the "Make a new animal" steps describe the classic format.
+
+Four-legged animals are puppets built on `src/quad.js` (`CharQuad`): body numbers, a palette and a drawn head. The engine supplies skeleton, gaits, behaviours, springs and the simple parts (mane, antlers, horns, hump, stripes, spots). Four-legged: `dog`, `cat`, `tiger`, `deer`, `lion`, `zebra`, `camel`, `lamb`, `bear`; `bird` is a small hand-made puppet (`perch`, `hop(to)`, `flap`, `fly(to)`, `peck`, `sing`, `flutter`). Snake and frog are in [ANIMALS-OTHER.md](ANIMALS-OTHER.md); elephant, monkey and eagle in [ANIMALS-MORE.md](ANIMALS-MORE.md).
 
 ```
 puppet Rex = dog at 300 [facing left] [scale=1]
@@ -21,6 +23,7 @@ Every state takes `for=` (seconds); moving states take `to=` and `speed=` (px/s)
 | `gallop` | `to`, `speed` | rotary (cats, dogs) or transverse (hoofed) gallop; spine gathers and extends | `gallop` set |
 | `bound` | `to`, `speed` | both hinds, then both fores, long flights | `bound: true` |
 | `stot` | `to`, `speed` | stiff-legged leaps, all four feet together, tail up | `bound: true` |
+| `back` | `to`, `at=front`, `speed` | walks backwards, still facing the same way: each forefoot moves first and the opposite hind foot follows; `at=Name` keeps the eyes on it | all, elephants too |
 | `stalk` | `to`, `speed` | big-cat stalk: low body, shoulder blades up, slow placed paws, still head; then `crouch` | `hunter: true` |
 | `crouch` | `at=front` | belly low, eyes fixed; with `for=` over 1.2 s the rear wiggles in the last second | `hunter: true` |
 | `pounce` | `to`, `gap` | gather, spring, fly level with the fore legs reaching, land front feet first; `to=Name` stops `gap` short (default 0.8 body lengths) | `hunter: true` |
@@ -33,6 +36,7 @@ Every state takes `for=` (seconds); moving states take `to=` and `speed=` (px/s)
 | `getup` | | front first, then the hind end | all |
 | `sniff` | | nose to the ground, twitching | all |
 | `look` | `at=front` | head to a name, an x, `up`, `down` or `front`, in the current posture | all |
+| `nuzzle` | `at=Name` | pushes the top of the head up under that person's near hand (or toward another animal), in the current posture | all |
 | `bark` / `meow` / `roar` | `times`, `at` | the voice, in the current posture; `roar`: draw back, then the head thrown forward with the jaw wide | `voice` |
 | `wag` | | stand and wag (side to side) | unless `wag: false` |
 | `stretch` | | front down, rear up, a yawn | paw animals |
@@ -46,6 +50,17 @@ Every state takes `for=` (seconds); moving states take `to=` and `speed=` (px/s)
 **Chase and flee.** The stage asks the state for its goal when the line starts, from where the target will be. Write the target's move first (an earlier line), then the chase: `2.6 Doe: flee(from=Tig, for=2.4)` then `2.9 Tig: chase(Doe, for=2, close=-120)`. A chase with a negative `close` falls behind; a positive one closes but stops `gap` short.
 
 **Gait from speed.** The gait follows the real speed in leg lengths per second, not the state name: walk below `trotAt`, trot (or pace) below `canterAt` (if set), canter below `gallopAt`, else the gallop. `stalk`, `bound`, `stot` (and `flee` with `body.flee`) force their own gait above a walking speed. Every move starts and ends with walking steps; a move that starts as the last ends keeps its speed; a planted foot keeps its place until its leg lifts. When all four feet are off the ground the body flies on a ballistic arc, so a bound or stot leaps as high as its flight time allows.
+
+## Reacting to each other
+
+- Turning round (`turn()`, or a move the other way) takes `turnTime` s, 0.3 to 0.5: new-look animals come round through a front view, flat drawings get narrow. Moves with `back: true` in their state keep the facing.
+- New-look four-legged animals look back over the shoulder at a name that is behind them; the elephant looks round at its own back.
+- A person reaches, points and looks at a new-look four-legged animal at the top of its head, wherever it is. To pet a dog: `Mia: crouch()`, `Mia: reach(at=Rex, for=3)`, then `Rex: sit()`, `Rex: nuzzle(at=Mia)`; stand them so the hand can reach, and declare the person after the animal so the arm is drawn in front.
+- `bird: fly(to=, arc=, up=)`: `arc` = px higher in the middle, `up` = px above the ground where it lands (an animal's back).
+- `snake` strikes (raise it first: `rear()` or `slither(rise=)`) with a wind-up (`body.strike` = its seconds), a fast lunge with an open mouth, an overshoot and a recoil.
+- Stroking: the head stays under the middle of a hand that moves to and fro and leans along with it (`scenes/wild-dog-child.char`, with its own action `stroke`).
+- `chase(Doe, lead=0.5)` with `cam: follow(Tig)`: the camera looks half way between the hunter and its prey, so both fill the frame.
+- Examples: `scenes/wild-*.char`.
 
 ## Gaits and footfalls
 
@@ -105,9 +120,9 @@ Parts are body fields; colours come from the palette (each with one darker tone 
 
 `at` points are in head lengths in head space. Draw anything else (a face, cheek ruffs, a white rump) in `head` or `marks`.
 
-## Make a new animal
+## Make a new animal (classic format)
 
-Copy `extras/puppets/cat.js` (paws) or `extras/puppets/deer.js` (hooves) to `extras/puppets/<name>.js`, then:
+For the new look, follow [ANIMALS-V2.md](ANIMALS-V2.md). Classic: copy `extras/puppets/classic-cat.js` (paws) or `extras/puppets/classic-deer.js` (hooves) to `extras/puppets/<name>.js`, then:
 
 1. Set body numbers and `palette` (`coat`, `coatDark` = the one shadow tone, `paw`, `pawDark`, `hoof`, `hoofDark`, `tailTip`, `belly`, `stripe`, `mane`, `antler`, `horn`, `flag` = tail colour while flagged up).
 2. Draw `head(p, B, C, kit)`: origin at the back of the skull, muzzle +x, y down, px. Read `p.jaw` (0..1; a roar opens it fully), `p.blink`, `p.squint`, `p.ear`, `p.earFar`, `p.tongue`, `p.eye`, `p.flag`. Kit: `blob`, `limb`, `band`, `ell`, `ear(type, at, size, angle, fill, inner)`, `r1`, `antlers`, `horns`.

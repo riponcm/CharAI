@@ -26,7 +26,7 @@ test('a bare-stage film mounts into a fake element and seeks', () => {
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'dist', 'char.js'), 'utf8'), sandbox);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'skins', 'kai.js'), 'utf8'), sandbox);
   const el = { style: {}, innerHTML: '' };
-  const m = sandbox.Char.mount(el, { script: 'film "t" 3s\nactor Kai = skin kai at 120\n0.0 Kai: walk(to=600)', skins: sandbox.CharSkins, width: 800, height: 450 });
+  const m = sandbox.Char.mount(el, { script: 'film "t" 3s\nactor Kai = skin classic-kai at 120\n0.0 Kai: walk(to=600)', skins: sandbox.CharSkins, width: 800, height: 450 });
   assert.ok(m.duration > 0);
   m.seek(1);
   assert.match(el.innerHTML, /<svg/);

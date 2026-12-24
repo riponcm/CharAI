@@ -1,0 +1,7 @@
+film "Mia is shy" 4.5s
+stage width=1280 ground=610 scale=129
+actor Mia = skin mia at 640
+0 Mia: turn(to=threequarter), mood(shy)
+1.0 Mia: look(at=down)
+2.2 Mia: look(at=front), face(happy)
+2.5 Mia: wave()

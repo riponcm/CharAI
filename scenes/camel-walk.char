@@ -1,0 +1,7 @@
+film "Kamal the camel: a rocking walk" 5s
+stage width=6000 ground=600 scale=68
+puppet Kamal = camel at 900
+
+0 cam: cut(to=900, zoom=1.68)
+0 cam: follow(Kamal)
+0 Kamal: walk(to=2092)

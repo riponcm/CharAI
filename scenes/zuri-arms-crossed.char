@@ -1,0 +1,6 @@
+film "Zuri is not impressed" 4.5s
+stage width=1280 ground=610 scale=88
+actor Zuri = skin zuri at 640
+0 Zuri: turn(to=front)
+0.7 Zuri: armscrossed(), face(determined)
+2.6 Zuri: shakehead()

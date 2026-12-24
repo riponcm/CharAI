@@ -1,5 +1,7 @@
 # Case: snake slithers in, coils, rears, flicks its tongue
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-snake-slither.webp)
 
 [Watch the clip](../../media/cases/animal-snake-slither.mp4) · [Film](../../films/case-animal-snake-slither/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -26,12 +28,12 @@ node tools/check.cjs films/case-animal-snake-slither
 node tools/render.cjs films/case-animal-snake-slither out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-snake-slither/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-snake-slither/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Snake: slither, coil, rear, flick" 5s
 stage width=1280 ground=560 scale=68
-puppet Sable = snake at 300
+puppet Sable = classic-snake at 300
 
 0.0  cam: cut(to=640, zoom=1.9)
 0.0  Sable: slither(to=690, speed=250)

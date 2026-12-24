@@ -1,4 +1,6 @@
-# RIG.md: the CharAI skin contract
+# RIG.md: the CharAI skin contract (classic format)
+
+> This file describes the classic character format (numbers and hand-drawn SVG paths), the one behind the `classic-<name>` people. A new-look person is a much shorter data file: [PEOPLE.md](PEOPLE.md). Both work in the same film.
 
 A **skin** is one JavaScript file of plain data that tells CharAI what a character looks
 like. CharAI owns the skeleton and all motion; the skin only says how big the body is, what
@@ -71,7 +73,7 @@ skull x = -0.53 W. The hair cap covers the top and back, from (-0.48 W, 0.66) ov
 | Field | Required | Default | Meaning |
 | --- | --- | --- | --- |
 | `name` | yes | | the skin's name |
-| `extends` | no | | name of a skin to start from; this skin's keys replace or (for `palette`, `proportions`, `build`, `motion`, `parts`, `swaps`, `chains`, `springs`) merge into its keys. `extends: 'mannequin'` is the normal start |
+| `extends` | no | | name of a skin to start from; this skin's keys replace or (for `palette`, `proportions`, `build`, `motion`, `parts`, `swaps`, `chains`, `springs`) merge into its keys. `extends: 'classic-mannequin'` is the normal start |
 | `build` | no (yes for a generated body) | see 4 | the body from numbers. With `build`, the engine draws a whole body and the skin adds to it |
 | `motion` | no | `{ weight: 0.3, energy: 0.5, age: 'adult', posture: 0 }` | how the body moves (see 6) |
 | `proportions` | no | from `build.heads`, else the default figure (about 3.4 heads) | bone lengths (see 4) |
@@ -345,7 +347,7 @@ A person from numbers only (this is already correct and well shaped):
 
 ```js
 (function (g) {
-  (g.CharSkins = g.CharSkins || {}).nora = { name: 'nora', extends: 'mannequin',
+  (g.CharSkins = g.CharSkins || {}).ida = { name: 'ida', extends: 'classic-mannequin',
     build: { heads: 7, chest: 0.8, waist: 0.6, hips: 0.85 },
     motion: { energy: 0.7 },
     palette: { suit: '#3f6fa8', hair: '#5a3a28' } };
@@ -356,7 +358,7 @@ The same person dressed: a T-shirt, jeans, boots, a ponytail and a skirt-free lo
 
 ```js
 (function (g) {
-  (g.CharSkins = g.CharSkins || {}).nora = { name: 'nora', extends: 'mannequin',
+  (g.CharSkins = g.CharSkins || {}).ida = { name: 'ida', extends: 'classic-mannequin',
     build: { heads: 7, chest: 0.8, waist: 0.6, hips: 0.85 },
     motion: { energy: 0.7 },
     palette: { shirt: '#e2574c', jeans: '#3d5a8a', boot: '#5a3a28', hair: '#5a3a28' },
@@ -374,7 +376,7 @@ The same person dressed: a T-shirt, jeans, boots, a ponytail and a skirt-free lo
 
 ## 11. Recipes
 
-All in one skin that `extends: 'mannequin'`; coordinates for a 6-7 head body (scale by the
+All in one skin that `extends: 'classic-mannequin'`; coordinates for a 6-7 head body (scale by the
 tables in 2).
 
 - **Hat**: `hair: { d: 'M-0.55 0.92C-0.5 1.3 0.45 1.3 0.5 0.92Z', fill: 'hat' }` plus a brim

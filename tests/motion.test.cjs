@@ -4,8 +4,8 @@ const assert = require('node:assert');
 const path = require('node:path');
 const CharRig = require('../src/rig.js');
 const CharPerform = require('../src/perform.js');
-const kai = require('../skins/kai.js');
-const tess = require('../skins/tess.js');
+const kai = require('../skins/classic-kai.js');
+const tess = require('../skins/classic-tess.js');
 
 const env = { ground: 500, x: 300, anchors: { far: 1500 } };
 const ch = CharRig.skinCharacter(kai);
@@ -97,7 +97,7 @@ const { loadEngine, ROOT } = require('../tools/check.cjs');
 const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'demo'));
 
 test('camera: a set without dolly scales layers as before; with dolly the background grows less', () => {
-  const P = CharScript.parse('film "T" 6s\nset hillside\nactor Kai = skin kai at 400\n0 cam: zoom(3, over=0)\n');
+  const P = CharScript.parse('film "T" 6s\nset hillside\nactor Kai = skin classic-kai at 400\n0 cam: zoom(3, over=0)\n');
   const film = CharStage.compile(P, lib);
   const cam = { x: 700, y: 400, z: 3, sx: 0, sy: 0 };
   for (const d of [0, 0.3, 0.5, 1, 1.2]) {
@@ -114,12 +114,12 @@ test('camera: a set without dolly scales layers as before; with dolly the backgr
 });
 
 test('camera: frame() puts the actor at x of the frame, head to thigh filling the height; home() returns', () => {
-  const P = CharScript.parse('film "T" 8s\nset hillside\nactor Kai = skin kai at 600\n0 cam: frame(on=Kai, top=head, bottom=thigh, x=0.3, over=0)\n4 cam: home(over=1)\n');
+  const P = CharScript.parse('film "T" 8s\nset hillside\nactor Kai = skin classic-kai at 600\n0 cam: frame(on=Kai, top=head, bottom=thigh, x=0.3, over=0)\n4 cam: home(over=1)\n');
   assert.deepStrictEqual(P.diagnostics.filter(d => d.severity === 'error'), []);
   const film = CharStage.compile(P, lib), c = film.camera(1);
   assert.ok(c.z > 3, 'close-up zoom ' + c.z.toFixed(2));
   const kx = film.toScreen([600, film.ground(600)], c, 1)[0];
   assert.ok(Math.abs(kx - 0.3 * 1280) < 30, 'actor at 30% of the frame width: ' + kx.toFixed(0));
-  const base = CharStage.compile(CharScript.parse('film "T" 8s\nset hillside\nactor Kai = skin kai at 600\n'), lib).camera(6);
+  const base = CharStage.compile(CharScript.parse('film "T" 8s\nset hillside\nactor Kai = skin classic-kai at 600\n'), lib).camera(6);
   assert.ok(Math.abs(film.camera(6).z - base.z) < 1e-9 && Math.abs(film.camera(6).y - base.y) < 1e-9, 'home() is the base camera');
 });

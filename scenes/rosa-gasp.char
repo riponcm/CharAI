@@ -1,0 +1,6 @@
+film "Rosa is shocked" 4s
+stage width=1280 ground=610 scale=90
+actor Rosa = skin rosa at 640
+0 cam: frame(on=Rosa, top=head, bottom=waist, x=0.5, pad=0.22, over=0)
+0.2 Rosa: gasp(), face(surprised)
+1.8 Rosa: say("Oh! My song sheet!", for=1.4, style=excited)

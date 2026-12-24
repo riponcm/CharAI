@@ -1,0 +1,15 @@
+film "Found" 6s
+stage width=1600 ground=610 scale=68
+puppet Rex = dog at 1150 facing left scale=0.8
+actor Mia = skin mia at 450
+0 cam: cut(to=680, zoom=1.8)
+0 Mia: face(excited), run(to=615)
+0 Rex: gallop(to=765)
++0 Rex: sit(wag=1)
+2.0 Mia: crouch()
+2.2 caption: "REX!", by=Mia, for=1.2
+2.2 Mia: say("Rex!", for=0.7, style=excited)
+2.7 Mia: stroke()
+3.0 Rex: nuzzle(at=Mia)
+2.2 cam: zoom(2.2, over=1.5)
+2.2 cam: pan(to=690, over=1.5)

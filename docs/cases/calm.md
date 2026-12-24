@@ -1,5 +1,7 @@
 # Case: calm explanation
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/calm.webp)
 
 [Watch the clip](../../media/cases/calm.mp4) · [Film](../../films/case-calm/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -31,8 +33,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "A calm explanation" 5s
 stage width=1280 ground=600 scale=60
-actor Gramps = skin gramps at 600
-actor Skye = skin skye at 790 facing left
+actor Gramps = skin classic-gramps at 600
+actor Skye = skin classic-skye at 790 facing left
 0 cam: frame(on=Gramps, top=head, bottom=waist, x=0.24, over=0)
 0 Gramps: idle(), look(at=Skye), face(neutral)
 0 Skye: idle(), look(at=Gramps), face(neutral)
@@ -49,7 +51,7 @@ Each change below was run through `node tools/check.cjs films/case-calm` and pri
 
 1. Another style: change `style=calm` to `style=firm`.
 2. Another line of speech: replace the text with `"First you fill the pot, then you wait."`.
-3. Another skin: change `actor Skye = skin skye at 790 facing left` to `skin tess` (a shared skin in `skins/`).
+3. Another skin: change `actor Skye = skin classic-skye at 790 facing left` to `skin classic-tess` (a shared skin in `skins/`).
 
 ## Not right yet
 

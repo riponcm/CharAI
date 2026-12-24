@@ -1,0 +1,6 @@
+film "Bigman hurries" 5s
+stage width=1280 ground=610 scale=74
+actor Bigman = skin bigman at 300
+0 Bigman: run(to=640), mood(tired)
++0 Bigman: turn(to=front)
++0 Bigman: wave(hand=both), face(happy)

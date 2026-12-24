@@ -3,22 +3,25 @@
 
 film "Four moods" 14s
 set hillside
-actor Tess = skin tess at 300
+actor Tess = skin tess at 660
 
 # the camera follows her all the way
 0.0  cam: follow(Tess, over=0.5)
 
-# each section: mood, face and walk go on one line (different channels start together);
-# the walk chains with +0
+# each section: mood and face first, then the walk starts on the same line's time
 0.0  Tess: mood(happy), face(happy)
-0.0  Tess: walk(to=540)
-0.0  caption: "happy", for=2.8
-+0   Tess: mood(sad), face(sad), walk(to=800)
-3.3  caption: "sad", for=2.2
+0.0  Tess: walk(to=960)
+0.0  caption: "happy", for=3
++0.2 Tess: turn(to=front)
+
+3.5  Tess: mood(sad), face(sad), walk(to=1140)
+3.5  caption: "sad", for=3
 
 # strength= makes a mood stronger or weaker
-+0   Tess: mood(angry, strength=1.2), face(angry), walk(to=1040)
-5.9  caption: "angry", for=4
+7.0  Tess: mood(angry, strength=1.2), face(angry), walk(to=1300)
+7.0  caption: "angry", for=3
++0.2 Tess: turn(to=front), armscrossed()
 
-+0   Tess: mood(proud), face(proud), walk(to=1300)
-10.3 caption: "proud", for=2.4
+10.5 Tess: mood(proud), face(proud), walk(to=1500)
+10.5 caption: "proud", for=3
++0.2 Tess: turn(to=front), handsonhips()

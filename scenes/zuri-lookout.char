@@ -1,0 +1,9 @@
+film "Zuri spots something" 4.5s
+stage width=6000 ground=610 scale=88
+actor Zuri = skin zuri at 700
+0 cam: follow(Zuri)
+0 Zuri: turn(to=front)
+0.7 Zuri: look(at=left)
+1.4 Zuri: look(at=right), face(surprised)
+2.0 Zuri: turn(to=side)
++0 Zuri: point(at=5600, for=1.5)

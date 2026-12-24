@@ -1,5 +1,7 @@
 # Case: tiger stalks a deer, the deer gets away
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-tiger-deer-chase.webp)
 
 [Watch the clip](../../media/cases/animal-tiger-deer-chase.mp4) · [Film](../../films/case-animal-tiger-deer-chase/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -27,13 +29,13 @@ node tools/check.cjs films/case-animal-tiger-deer-chase
 node tools/render.cjs films/case-animal-tiger-deer-chase out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-tiger-deer-chase/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-tiger-deer-chase/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Tiger and deer: stalk, startle, chase" 5s
 stage width=4200 ground=560 scale=68
-puppet Doe = deer at 1100
-puppet Tig = tiger at 400
+puppet Doe = classic-deer at 1100
+puppet Tig = classic-tiger at 400
 
 0.0  cam: cut(to=800, zoom=1.05)
 0.0  Doe: graze()

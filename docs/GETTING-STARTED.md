@@ -2,7 +2,7 @@
 
 Pick the path that fits you. Each goes from nothing to something you can see.
 
-You need Node 18 or newer. For pictures and video you also need Chrome or Edge and, for MP4, [ffmpeg](https://ffmpeg.org/) on your PATH. The repository is https://github.com/riponcm/CharAI.
+You need Node 22.12 or newer. For pictures and video you also need Chrome or Edge and, for MP4, [ffmpeg](https://ffmpeg.org/) on your PATH. The repository is https://github.com/riponcm/CharAI.
 
 ## Path A: use it from Claude Code (the skill)
 
@@ -10,12 +10,15 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
 
 1. Clone it into a skills folder. For one project, from the project root:
    ```
-   git clone https://github.com/riponcm/CharAI .claude/skills/charai
-   ```
-   For all your projects, clone into `~/.claude/skills/charai` instead (`%USERPROFILE%\.claude\skills\charai` on Windows).
-2. Install the screenshot and render tools once:
-   ```
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
+   git sparse-checkout set src src-human src-extra skins extras actions scenes tools examples films dist docs/cases
+   ```
+   This leaves out the gallery videos and pictures, so it downloads about 5 MB instead of well over 100. To get everything later, run `git sparse-checkout disable` in the folder. To update, run `git pull`.
+
+   For all your projects, clone into `~/.claude/skills/charai` instead (`%USERPROFILE%\.claude\skills\charai` on Windows).
+2. Install the screenshot and render tools once, in the same folder:
+   ```
    npm install
    ```
    This adds `puppeteer-core` only.
@@ -30,8 +33,9 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
 
 1. Clone and install:
    ```
-   git clone https://github.com/riponcm/CharAI
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI CharAI
    cd CharAI
+   git sparse-checkout set src src-human src-extra skins extras actions scenes tools examples films dist docs/cases
    npm install
    ```
 2. Check and render the smallest film:
@@ -39,25 +43,32 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    node tools/check.cjs examples/hello.char
    node tools/render.cjs examples/hello.char hello.mp4
    ```
-   You should see `OK: 0 errors, 2 warning(s). Wrote examples\hello.html.` (the two warnings are known and harmless), then `hello.mp4`: eight seconds, a girl walks in, waves and says hello. Open `examples/hello.html` in a browser to play it live.
+   You should see `OK: 0 errors, 0 warning(s). Wrote examples\hello.html.`, then `hello.mp4`: eight seconds, a girl walks in, waves and says hello. Open `examples/hello.html` in a browser to play it live.
 3. Edit one line. In `examples/hello.char`, change `Tess: wave()` to `Tess: bow()`, save, and render again. Only the wave becomes a bow.
-4. Make a character. Create `skins/mia.js`:
+4. Make a character. Create `skins/ada.js`:
    ```js
-   (function (g) {
-     (g.CharSkins = g.CharSkins || {}).mia = { name: 'mia', extends: 'mannequin',
-       build:   { heads: 5.5 },
-       motion:  { weight: 0.3, energy: 0.6 },
-       palette: { skin: '#d9a07a', hair: '#2b1d16', suit: '#2f6f6a' },
-       parts:   { },
-       chains:  { } };
-   })(typeof self !== 'undefined' ? self : this);
+   (function (root, factory) {
+     const skin = factory();
+     if (typeof module === 'object' && module.exports) module.exports = skin;
+     else { root.CharSkins = root.CharSkins || {}; root.CharSkins[skin.name] = skin; }
+   })(typeof self !== 'undefined' ? self : this, function () {
+     return {
+       name: 'ada', look: 'v2',
+       body: { height: 1.68, weight: 0.2 },
+       motion: { weight: 0.3, energy: 0.5, age: 'adult' },
+       skin: '#d99a72',
+       hair: { style: 'ponytail', color: '#5a2f1c' },
+       wear: { top: { color: '#d8433f', sleeves: 1.8 }, legs: { color: '#46558a' } },
+       shoes: { style: 'sneaker', color: '#f2b63c' },
+     };
+   });
    ```
 5. Check it and look at it:
    ```
-   node tools/skincheck.cjs skins/mia.js
-   node tools/cast.cjs skins/mia.js mia.png
+   node tools/skincheck.cjs skins/ada.js
+   node tools/cast.cjs skins/ada.js ada.png
    ```
-   You should see `OK: 0 errors, 0 warnings`, then `mia.png`: one person in six poses (standing, walk, run, jump, wave, sit). Use her: in `examples/hello.char` change `skin tess` to `skin mia`. Add hair, clothes and accessories as in [CHARACTER.md](CHARACTER.md).
+   You should see `OK: 0 errors, 0 warnings`, then `ada.png`: one person in six poses (standing, walk, run, jump, wave, sit). Use her: in `examples/hello.char` change `skin tess` to `skin ada`. All the fields: [PEOPLE.md](PEOPLE.md). A new animal: [ANIMALS-V2.md](ANIMALS-V2.md). Ready-made films to copy: the `scenes/` folder ([SCENES.md](SCENES.md)).
 
 ## Path C: put characters in your own page or tool
 
@@ -68,10 +79,10 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    <html><head><meta charset="utf-8"><title>My page</title>
    <style>body { margin: 0; background: #f7d6a8; }</style></head>
    <body>
-   <char-stage id="cs" width="1280" height="720" skins="skins/mannequin.js skins/kai.js" autoplay loop controls>
+   <char-stage id="cs" width="1280" height="720" skins="skins/kai.js" autoplay loop controls>
    <script type="text/plain">
    film "Mine" 5s
-   stage width=1280 ground=600 scale=68
+   stage width=1280 ground=600 scale=90
    actor Kai = skin kai at 160
    0.0 Kai: walk(to=800)
    +0.2 Kai: wave()
@@ -86,7 +97,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    ```
 3. See it without a browser window:
    ```
-   node tools/shot.cjs my-page.html my-page.png --t=3 --w=1280 --h=720
+   node tools/shot.cjs my-page.html my-page.png --t=1.5 --w=1280 --h=720
    ```
    `my-page.png` shows Kai mid-walk on your colour, with a play bar. Or open the file in a browser. Keep your own ground line at the script's `ground=`.
 4. For code control, `Char.mount(el, { script, skins })` returns `{ duration, seek(t), destroy() }`; `seek` is a pure function of time, so a timeline can call it in any order.

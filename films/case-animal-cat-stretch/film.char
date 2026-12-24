@@ -1,6 +1,6 @@
 film "Cat: walk, stretch, sit" 5s
 stage width=1280 ground=560 scale=50
-puppet Mog = cat at 470
+puppet Mog = classic-cat at 470
 
 0.0  cam: cut(to=640, zoom=2.6)
 0.0  Mog: walk(to=640)

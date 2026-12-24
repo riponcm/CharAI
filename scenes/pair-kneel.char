@@ -1,0 +1,8 @@
+film "Bram kneels to hug Mia" 5s
+stage width=1280 ground=610 scale=94
+actor Bram = skin bram at 480
+actor Mia = skin mia at 770
+0 cam: cut(to=640, zoom=1)
+0 Bram: face(happy)
+0 Mia: face(happy)
+0.2 Bram: hug(with=Mia)

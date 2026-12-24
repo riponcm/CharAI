@@ -1,0 +1,6 @@
+film "Finn trips" 4.5s
+stage width=1280 ground=610 scale=122
+actor Finn = skin finn at 330
+0 Finn: walk(to=560), face(happy)
++0 Finn: tripfall()
+4.0 Finn: look(at=front)

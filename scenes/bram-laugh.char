@@ -1,0 +1,6 @@
+film "Bram laughs" 4.5s
+stage width=1280 ground=610 scale=87
+actor Bram = skin bram at 640
+0 Bram: turn(to=front), mood(happy)
+0.7 Bram: say("What a catch!", for=1, style=excited)
+1.9 Bram: laugh(for=2)

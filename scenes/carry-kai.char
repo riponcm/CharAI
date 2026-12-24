@@ -1,0 +1,7 @@
+film "Kai carries a heavy box" 4s
+stage width=3000 ground=665 scale=135
+prop box as Load
+actor A = skin kai at 700
+0 cam: follow(A)
+0 A: hold(prop=Load, how=front, weight=1, quick=1), face(determined)
+0.2 A: walk(to=1800, gait=carry)

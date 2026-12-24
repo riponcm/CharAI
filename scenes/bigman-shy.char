@@ -1,0 +1,6 @@
+film "Bigman says hello, shyly" 5s
+stage width=1280 ground=610 scale=74
+actor Bigman = skin bigman at 480
+0 Bigman: walk(to=600), mood(shy)
++0 Bigman: turn(to=front)
++0.1 Bigman: wave(), face(shy)

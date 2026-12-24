@@ -1,0 +1,9 @@
+film "Play boxing: the big tumble" 4.4s
+stage width=1280 ground=610 scale=84
+actor Bram = skin bram at 400
+actor Titan = skin titan at 690
+0 cam: cut(to=640, zoom=1)
+0 Bram: face(determined)
+0 Titan: face(happy)
+0.2 Bram: punchfall(with=Titan)
++0 Titan: face(happy, strength=1)

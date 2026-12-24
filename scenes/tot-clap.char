@@ -1,0 +1,6 @@
+film "Tot claps for everything" 4.5s
+stage width=1280 ground=610 scale=125
+actor Tot = skin tot at 460
+0 Tot: walk(to=620), face(happy)
++0 Tot: turn(to=front), face(excited)
++0 Tot: clap(times=4)

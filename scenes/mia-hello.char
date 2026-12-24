@@ -1,0 +1,7 @@
+film "Mia says hello" 4.5s
+stage width=1280 ground=610 scale=107
+actor Mia = skin mia at 640
+0 Mia: turn(to=front), mood(happy)
+0.8 Mia: hi()
+1.0 Mia: say("Hi! I am Mia!", for=1.5, style=excited)
+2.9 Mia: jumpjoy()

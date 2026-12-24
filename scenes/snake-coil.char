@@ -1,0 +1,8 @@
+film "Sasi the snake: coils up" 4s
+stage width=1280 ground=600 scale=68
+puppet Sasi = snake at 740
+
+0 cam: cut(to=640, zoom=2.99)
+0 Sasi: rest(for=0.7)
++0 Sasi: coil()
++0 Sasi: look(at=up)

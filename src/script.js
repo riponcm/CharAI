@@ -20,7 +20,7 @@
     run: { channel: 'body', args: { to: REQ, speed: 1 }, moves: true, doc: 'run to a place' },
     sneak: { channel: 'body', args: { to: REQ }, moves: true, doc: 'tiptoe to a place' },
     jump: { channel: 'body', args: { to: REQ, height: 1 }, moves: true, doc: 'jump to a place' },
-    turn: { channel: 'body', args: {}, moves: false, doc: 'turn around' },
+    turn: { channel: 'body', args: { to: 'back' }, moves: false, doc: 'turn around; to=front faces the camera' },
     enter: { channel: 'body', args: { from: 'left' }, moves: true, doc: 'walk in from off screen' },
     stand: { channel: 'body', args: {}, moves: false, doc: 'stand still' },
     idle: { channel: 'body', args: {}, moves: false, doc: 'stand with small life' },
@@ -205,7 +205,7 @@
         const st = { line: ln };
         for (const w of m[1].split(/\s+/).filter(Boolean)) {
           const kv = w.match(/^(width|ground|scale)=(\d+(?:\.\d+)?)$/);
-          if (kv) st[kv[1]] = parseFloat(kv[2]); else D('syntax', ln, `unexpected '${w}'. Write: stage width=2400 ground=600 scale=68 (all optional)`);
+          if (kv) st[kv[1]] = parseFloat(kv[2]); else if (/^listen=(on|off)$/.test(w)) st.listen = w === 'listen=on'; else D('syntax', ln, `unexpected '${w}'. Write: stage width=2400 ground=600 scale=68 (all optional)`);
         }
         P.stage = st;
         return;
@@ -233,6 +233,7 @@
         for (let k = 0; k < rest.length; k++) {
           const w = rest[k];
           if (w === 'facing') { const f = rest[++k]; if (f === 'left') decl.facing = -1; else if (f === 'right') decl.facing = 1; else D('syntax', ln, `facing must be left or right, got '${f}'.`); }
+          else if (kind === 'actor' && /^listen=(on|off)$/.test(w)) decl.listen = w === 'listen=on';
           else if (/^scale=/.test(w)) { decl.scale = parseFloat(w.slice(6)); if (!(decl.scale > 0)) { D('syntax', ln, `scale must be a positive number, for example scale=0.8`); decl.scale = 1; } }
           else D('syntax', ln, `unexpected '${w}' at the end. Allowed: facing left|right, scale=<n>.`);
         }
@@ -244,9 +245,9 @@
         return;
       }
       if ((m = s.match(/^prop\b\s*(.*)$/))) {
-        const mm = m[1].match(/^([A-Za-z_][\w-]*)(?:\s+as\s+([A-Za-z_]\w*))?(?:\s+at\s+(\S+))?\s*$/);
-        if (!mm) { D('syntax', ln, `write: prop lantern [as Lamp] [at 300]`); return; }
-        const decl = { kind: mm[1], name: mm[2] || mm[1], at: mm[3] !== undefined ? value(mm[3]).v : null, line: ln };
+        const mm = m[1].match(/^([A-Za-z_][\w-]*)(?:\s+as\s+([A-Za-z_]\w*))?(?:\s+at\s+(\S+))?(?:\s+scale=(\d+(?:\.\d+)?|\.\d+))?\s*$/);
+        if (!mm) { D('syntax', ln, `write: prop lantern [as Lamp] [at 300] [scale=1]`); return; }
+        const decl = { kind: mm[1], name: mm[2] || mm[1], at: mm[3] !== undefined ? value(mm[3]).v : null, scale: +mm[4] > 0 ? +mm[4] : 1, line: ln };
         if (names[decl.name]) { D('duplicate', ln, `the name '${decl.name}' is already used for a ${names[decl.name]}. Use: prop ${decl.kind} as OtherName`); return; }
         names[decl.name] = 'prop';
         P.props.push(decl);
@@ -473,6 +474,7 @@
         }
         for (const k of ['to', 'at', 'from']) if (k in c.given) {
           if (c.name === 'enter' && k === 'from') { if (['left', 'right'].indexOf(c.args.from) < 0) D('bad-arg', st.line, `enter(from=left) or enter(from=right).`); continue; }
+          if (c.name === 'turn') continue;   // turn takes directions, not places (perform.js checks them)
           place(c.given[k], st.line, `${st.target}: ${c.name} ${k}`, k === 'at' ? LOOK_WORDS : []);
         }
       } else if (st.kind === 'cam') {

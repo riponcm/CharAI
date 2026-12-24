@@ -1,0 +1,13 @@
+film "Lion and elephant: a standoff" 5s
+stage width=1280 ground=600 scale=68
+puppet Tembo = elephant at 905 facing left
+puppet Leo = lion at 370
+
+0.0  cam: cut(to=650, zoom=1.13)
+0.0  Leo: roar(at=Tembo, for=1.4)
+0.3  Tembo: threat(for=1.25)
++0   Tembo: trumpet(for=1.5)
++0   Tembo: charge(to=805, for=1.95)
+1.4  Leo: back(to=265, at=Tembo, for=2.8)
+1.6  cam: pan(to=590, over=2.6)
++0   Leo: look(at=Tembo)

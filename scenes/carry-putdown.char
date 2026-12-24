@@ -1,0 +1,8 @@
+film "Zuri sets a box down" 4.5s
+stage width=1280 ground=665 scale=108
+prop box as Load
+actor Zuri = skin zuri at 560
+0 Zuri: hold(prop=Load, how=front, weight=1, quick=1), face(determined)
+0.6 Zuri: putdown()
++0 Zuri: drop(quiet=1)
++0.2 Zuri: face(happy)

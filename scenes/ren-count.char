@@ -1,0 +1,6 @@
+film "Ren counts it out" 5s
+stage width=1280 ground=610 scale=102
+actor Ren = skin ren at 520
+0 Ren: walk(to=640)
++0 Ren: turn(to=front)
++0.1 Ren: count(n=3)

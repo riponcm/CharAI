@@ -1,0 +1,5 @@
+film "Easy" 4.2s
+stage width=1280 ground=610 scale=74
+actor Ace = skin athlete at 440
+0 Ace: walk(to=620), mood(proud)
++0 Ace: thumbsup()

@@ -1,5 +1,7 @@
 # Case: dog walks, trots, sits
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-dog-trot.webp)
 
 [Watch the clip](../../media/cases/animal-dog-trot.mp4) · [Film](../../films/case-animal-dog-trot/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -26,12 +28,12 @@ node tools/check.cjs films/case-animal-dog-trot
 node tools/render.cjs films/case-animal-dog-trot out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-dog-trot/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-dog-trot/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Dog: walk, trot, sit" 5s
 stage width=1280 ground=560 scale=68
-puppet Rex = dog at 40
+puppet Rex = classic-dog at 40
 
 0.0  cam: cut(to=600, zoom=1.35)
 0.0  Rex: walk(to=330)
@@ -44,7 +46,7 @@ puppet Rex = dog at 40
 Each change below was run through `node tools/check.cjs films/case-animal-dog-trot` and printed `OK`. Copy the folder first if you want to keep the original.
 
 1. Faster: change `trot(to=930)` to `gallop(to=930)`.
-2. Another animal: change `puppet Rex = dog at 40` to `puppet Rex = cat at 40`.
+2. Another animal: change `puppet Rex = classic-dog at 40` to `puppet Rex = classic-cat at 40`.
 3. A longer first walk: change `walk(to=330)` to `walk(to=500)`.
 
 ## Not right yet

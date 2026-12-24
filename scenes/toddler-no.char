@@ -1,0 +1,6 @@
+film "Stubborn" 5s
+stage width=1280 ground=610 scale=105
+actor Kid = skin toddler at 590
+0 Kid: walk(to=640, gait=trudge), mood(angry)
++0 Kid: turn(to=front)
++0 Kid: armscrossed()

@@ -1,5 +1,7 @@
 # Case: tired trudge
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/trudge.webp)
 
 [Watch the clip](../../media/cases/trudge.mp4) · [Film](../../films/case-trudge/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -31,8 +33,8 @@ The check prints `OK` and writes the film page; the render writes `out.mp4`. The
 ```
 film "End of the day" 5s
 stage width=2900 ground=600 scale=60
-actor Gramps = skin gramps at 830
-actor Baker = skin baker at 500
+actor Gramps = skin classic-gramps at 830
+actor Baker = skin classic-baker at 500
 0 Gramps: walk(to=2000, gait=trudge), face(tired)
 0 Baker: walk(to=1800, gait=trudge), face(tired)
 0 cam: frame(on=Gramps+Baker, top=head, bottom=feet, over=0)

@@ -1,0 +1,5 @@
+film "Mia has a tantrum" 4s
+stage width=1280 ground=610 scale=129
+actor Mia = skin mia at 640
+0 Mia: mood(angry), tantrum()
++0 Mia: stomp()

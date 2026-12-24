@@ -1,0 +1,13 @@
+film "Best friends" 5s
+stage width=1600 ground=610 scale=68
+puppet Rex = dog at 575 scale=0.8
+actor Mia = skin mia at 755 facing left
+0 cam: cut(to=660, zoom=2.2)
+0 Mia: face(happy), look(at=Rex)
+0 Rex: sit(wag=1)
+0.3 caption: "Mia and Rex", for=2.2, at=top
+0.5 Mia: crouch()
+1.1 Mia: stroke()
+1.3 Rex: nuzzle(at=Mia)
+3.4 Rex: bark(times=2)
+3.5 Mia: face(excited)

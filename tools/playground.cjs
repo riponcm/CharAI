@@ -1,7 +1,7 @@
 // Regenerates the data block of playground/index.html from the files themselves:
-//   the roster (name, group, one line)  from the PEOPLE and ANIMALS lists at the top of tools/characters.cjs
+//   the roster (name, group, one line)  from the PEOPLE, ANIMALS and CLASSIC_* lists at the top of tools/characters.cjs
 //   what each animal can do             from the puppet files in extras/puppets/ (their states), read by the engine
-//   the files the page loads            from the folders skins/, extras/puppets/, extras/props/ and actions/
+//   the files the page can load         from the folders skins/, extras/puppets/, extras/props/, actions/ and scenes/actions/
 // The block sits between the two "playground:data" marker comments. Everything else in the page is hand written.
 // Usage: node tools/playground.cjs        (also: npm run playground)
 // Run it after adding or changing a character, a puppet state or an action; tests/playground.test.cjs fails when the block is stale.
@@ -19,15 +19,15 @@ function roster() {
     if (!m) throw Error('cannot find the ' + name + ' list in tools/characters.cjs');
     return new Function('return ' + m[1])();
   };
-  return { people: take('PEOPLE'), animals: take('ANIMALS') };
+  return { people: take('PEOPLE'), animals: take('ANIMALS'), classicPeople: take('CLASSIC_PEOPLE'), classicAnimals: take('CLASSIC_ANIMALS') };
 }
 
 // a short name to start each animal with (the ones the docs use), people simply get their own name
 const PET = { dog: 'Rex', cat: 'Mimi', tiger: 'Tig', lion: 'Leo', deer: 'Doe', zebra: 'Zuri', camel: 'Cleo', elephant: 'Tembo', bear: 'Bruno', lamb: 'Lulu', bird: 'Pip', snake: 'Sable', frog: 'Fern', monkey: 'Miko', eagle: 'Aru' };
 // how big to draw an animal on a 1280 px stage (puppet scale=); the rest is worked out from the puppet's own height
-const SCALE = { snake: 1.6, eagle: 1.5, elephant: 0.8, camel: 0.7, bear: 0.7 };
+const SCALE = { snake: 1.6, eagle: 1.5, elephant: 0.85, camel: 0.8, bear: 1.1, 'classic-snake': 1.6, 'classic-eagle': 1.5, 'classic-elephant': 0.8, 'classic-camel': 0.7, 'classic-bear': 0.7 };
 // an animal's first state is not always one you can see (the bear starts lurking in the dark): say which line to write first
-const START = { bear: 'stand' };
+const START = { 'classic-bear': 'stand' };
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -41,7 +41,7 @@ function distOf(d) {
 }
 
 // Buttons for one animal: [label, call, kind, doc, distance]. Kinds (the page fills the {tokens}):
-//   m  moves: {X} is a place to go to          p  plain          t  aims at {T}: the other character, or a place ahead
+//   m  moves: {X} is a place to go to, {B} a place behind (walking backwards)          p  plain          t  aims at {T}: the other character, or a place ahead
 //   o  needs the other character, {O} is its name, {A} a place away from it              c  chase: the other animal runs away as this one chases
 function actsFor(name, pup, skip) {
   const out = [], st = pup.states;
@@ -58,6 +58,7 @@ function actsFor(name, pup, skip) {
     if (s === 'fly' && d.args && 'height' in d.args) { add(s, 'fly(to={X}, height=200)', 'm', doc, distOf(d)); continue; }
     if (s === 'charge') { add(s, 'charge(to={X})', 'm', doc, distOf(d)); add('charge, swinging', 'charge(to={X}, swing=1)', 'm', doc, distOf(d)); continue; }
     if (s === 'walk' && d.args && 'legs' in d.args) { add(s, 'walk(to={X})', 'm', doc, distOf(d)); add('walk upright', 'walk(to={X}, legs=2)', 'm', doc, distOf(d)); continue; }
+    if (s === 'back') { add('back up', 'back(to={B})', 'm', doc, distOf(d)); continue; }
     if (d.travel) { add(s, s + '(to={X})', 'm', doc, distOf(d)); continue; }
     add(s, s + '()', 'p', doc);
   }
@@ -71,17 +72,23 @@ function data() {
   const eng = loadEngine(null);
   if (eng.errors.length) throw Error('library failed to load: ' + JSON.stringify(eng.errors));
   const R = roster(), chars = [];
-  for (const [id, desc] of R.people) chars.push({ id, group: 'people', pet: cap(id), desc });
-  for (const [id, group, desc, , skip] of R.animals) {
+  const base = id => id.replace('classic-', '');
+  const person = (id, desc, classic) => chars.push(Object.assign({ id, group: 'people', pet: cap(base(id)), desc }, classic ? { classic: 1 } : {}));
+  const animal = ([id, group, desc, , skip], classic) => {
     const pup = eng.lib.puppets[id];
     if (!pup) throw Error('no puppet ' + id);
     const scale = SCALE[id] || clamp(Math.round(220 / pup.height * 10) / 10, 0.7, 4);
-    const c = { id, group, pet: PET[id] || cap(id), desc, scale, acts: actsFor(id, pup, skip) };
+    const c = { id, group, pet: PET[base(id)] || cap(base(id)), desc, scale, acts: actsFor(id, pup, skip) };
     if (START[id]) c.start = START[id];
+    if (classic) c.classic = 1;
     chars.push(c);
-  }
+  };
+  for (const [id, desc] of R.people) person(id, desc);
+  for (const a of R.animals) animal(a);
+  for (const [id, desc] of R.classicPeople) person(id, desc, true);
+  for (const a of R.classicAnimals) animal(a, true);
   const ls = (dir, strip) => fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.js')).map(f => f.replace(/[.]js$/, '')).sort();
-  return { chars, skins: ls('skins'), puppets: ls('extras/puppets'), props: ls('extras/props'), actions: ls('actions') };
+  return { chars, skins: ls('skins'), puppets: ls('extras/puppets'), props: ls('extras/props'), actions: ls('actions'), sceneActions: ls('scenes/actions') };
 }
 
 // ASCII only, and nothing that could close the script element
@@ -93,7 +100,8 @@ function block() {
   L.push('const PUPPET_FILES = ' + js(d.puppets) + ';');
   L.push('const PROP_FILES = ' + js(d.props) + ';');
   L.push('const ACTION_FILES = ' + js(d.actions) + ';');
-  L.push('// id, group (people, four = four-legged, other), a name to start with, one line, puppet scale, first line to write, buttons [label, call, kind, doc, distance]');
+  L.push('const SCENE_ACTION_FILES = ' + js(d.sceneActions) + ';');
+  L.push('// id, group (people, four = four-legged, other), a name to start with, one line, puppet scale, first line to write, classic (v1), buttons [label, call, kind, doc, distance]');
   L.push('const CHARS = [');
   d.chars.forEach((c, i) => L.push('  ' + js(c) + (i < d.chars.length - 1 ? ',' : '')));
   L.push('];');

@@ -1,5 +1,7 @@
 # Case: zebra walks, trots, grazes
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-zebra-trot.webp)
 
 [Watch the clip](../../media/cases/animal-zebra-trot.mp4) · [Film](../../films/case-animal-zebra-trot/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -27,12 +29,12 @@ node tools/check.cjs films/case-animal-zebra-trot
 node tools/render.cjs films/case-animal-zebra-trot out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-zebra-trot/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-zebra-trot/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Zebra: walk, trot, graze" 5s
 stage width=1280 ground=560 scale=68
-puppet Zed = zebra at 200
+puppet Zed = classic-zebra at 200
 
 0.0  cam: cut(to=440, zoom=1.6)
 0.0  Zed: walk(to=560, speed=170)

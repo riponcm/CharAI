@@ -1,0 +1,8 @@
+film "Mimi the cat: sits and meows" 4s
+stage width=1280 ground=600 scale=68
+puppet Mimi = cat at 620
+
+0 cam: cut(to=640, zoom=3.78)
+0 Mimi: sit(for=1.3)
++0 Mimi: meow()
++0 Mimi: sit()

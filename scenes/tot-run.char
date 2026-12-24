@@ -1,0 +1,6 @@
+film "Tot runs for joy" 4.9s
+stage width=1280 ground=610 scale=125
+actor Tot = skin tot at 280
+0.2 Tot: run(to=780), face(excited)
++0.1 Tot: turn(to=front)
++0 Tot: bounce(times=2)

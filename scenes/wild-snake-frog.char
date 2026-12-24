@@ -1,0 +1,18 @@
+film "Snake and frog: a miss" 5s
+stage width=1280 ground=600 scale=68
+puppet Fern = frog at 600
+puppet Sable = snake at 462
+
+0.0  cam: cut(to=418, zoom=2.4)
+0.1  Fern: croak(times=2)
+0.0  Sable: slither(to=552, speed=110, rise=0.75)
+0.35 cam: pan(to=463, over=1.1), zoom(2.95, over=1.1)
+1.65 Fern: look(at=Sable)
+1.95 Sable: strike(at=Fern)
+1.73 Fern: leap(to=728)
+1.95 cam: pan(to=524, over=0.6), zoom(2.24, over=0.6)
+3.2  Sable: look(at=Fern)
++0.2 Sable: flick()
+3.35 Fern: turn()
++0.25 Fern: tongue(at=660)
++0.1 Fern: croak()

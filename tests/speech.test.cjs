@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const S = require('../src/speech.js');
 const CharRig = require('../src/rig.js');
 const CharPerform = require('../src/perform.js');
-const mannequin = require('../skins/mannequin.js');
+const mannequin = require('../skins/classic-mannequin.js');
 
 test('text: m, b and p close the mouth; pauses and the end are at rest; stressed syllables open', () => {
   const dur = 2.2, cs = S.fromText('Mama bought pepper, maybe.', dur);

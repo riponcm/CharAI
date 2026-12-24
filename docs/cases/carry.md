@@ -1,5 +1,7 @@
 # Case: carrying a heavy box
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/carry.webp)
 
 [Watch the clip](../../media/cases/carry.mp4) · [Film](../../films/case-carry/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -33,8 +35,8 @@ film "A heavy box" 5s
 stage width=2900 ground=600 scale=60
 prop box as boxA
 prop box as boxB
-actor Gramps = skin gramps at 830
-actor Kai = skin kai at 500
+actor Gramps = skin classic-gramps at 830
+actor Kai = skin classic-kai at 500
 0 Gramps: hold(prop=boxA, how=front, weight=1, quick=1), face(determined)
 0 Kai: hold(prop=boxB, how=front, weight=1, quick=1), face(determined)
 0 cam: frame(on=Gramps+Kai, top=head, bottom=feet, over=0)
@@ -46,7 +48,7 @@ actor Kai = skin kai at 500
 
 Each change below was run through `node tools/check.cjs films/case-carry` and printed `OK`. Copy the folder first if you want to keep the original.
 
-1. Another skin: change `actor Kai = skin kai at 500` to `skin tess` (a shared skin in `skins/`).
+1. Another skin: change `actor Kai = skin classic-kai at 500` to `skin classic-tess` (a shared skin in `skins/`).
 2. A lighter load: change `weight=1` to `weight=0.4` on both `hold` lines.
 3. Another distance: change Gramps's `walk(to=2000` to `walk(to=2400`.
 

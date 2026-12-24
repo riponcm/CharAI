@@ -1,0 +1,7 @@
+film "Mimi the cat: stretches and sits" 5s
+stage width=1280 ground=600 scale=68
+puppet Mimi = cat at 620
+
+0 cam: cut(to=640, zoom=3.78)
+0 Mimi: stretch()
++0 Mimi: sit()

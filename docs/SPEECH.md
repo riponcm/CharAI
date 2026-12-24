@@ -49,6 +49,14 @@ or tired mood shrinks the gestures, a happy or angry one grows them; low `energy
 The listener is whoever the speaker `look(at=...)`s. The numbers per style are the `TALK` table in
 `src/perform.js`; `CharSpeech.phrases(cues)` and `CharSpeech.beatTimes(cues, gap)` give the timing.
 
+## 1c. Listeners
+
+New-look people who have nothing scripted, face a speaker and stand within about 4 m listen by themselves: they
+look over, nod now and then on a stressed word or a phrase end, answer each phrase with a small smile or surprise, tilt the head, blink and once shift their weight over
+planted feet. Any line of their own (walk, gesture, `say`, `nod`) takes over smoothly, and after a `look(at=...)` their eyes
+and head stay where you sent them. The same film gives the same picture every time. Switch it off for one actor with
+`actor Mia = skin mia at 700 listen=off`, or for the whole film with `stage ... listen=off`.
+
 ## 2. Timing sources, best first
 
 1. **A track**: `say("text", track="lines/hello.json")`, a file in the film folder. Either
@@ -77,6 +85,8 @@ closed `mbp` is always reached.
 
 ## 4. What a skin needs
 
+A new-look person needs nothing: the mouth, brows and lids come with the engine. The notes below are for classic skins.
+
 - **The mannequin's head** (a skin with `build` and no `swaps.mouth`) draws all nine shapes from
   numbers, and draws brows, lids and a smile-to-frown blend from the face parameters. Nothing
   to add.
@@ -95,7 +105,7 @@ closed `mbp` is always reached.
 ## 5. Check and render
 
 ```
-node tools/say.cjs shapes.png --skin=mia --shapes                 # the nine mouths of a skin
+node tools/say.cjs shapes.png --skin=classic-baker --shapes       # the nine mouths of a classic skin
 node tools/say.cjs line.png --skin=mia --text="Good morning!" --for=1.5 --mood=happy,sad
 node tools/say.cjs line.png --skin=mia --film=myfilm --track=lines/hello.json --text="Hello"
 node tools/render.cjs films/<film> out.mp4 --fps=30 --audio=films/<film>/lines/all.wav

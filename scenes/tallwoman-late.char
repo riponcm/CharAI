@@ -1,0 +1,5 @@
+film "Iris remembers the time" 4.8s
+stage width=1280 ground=610 scale=76
+actor Iris = skin tallwoman at 280
+0 Iris: run(to=760)
++0.1 Iris: checkwatch(), face(surprised)

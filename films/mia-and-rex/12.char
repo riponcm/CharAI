@@ -1,0 +1,11 @@
+film "Home" 5s
+stage width=1600 ground=610 scale=68
+puppet Rex = dog at 735 facing left scale=0.8
+actor Mia = skin mia at 570
+0 cam: cut(to=650, zoom=2.0)
+0 Mia: turn(to=front), mood(happy)
+0 Rex: sit(wag=1)
+0.8 Mia: jumpjoy()
+1.0 Rex: bark(times=2)
+2.8 Mia: wave()
+3.4 caption: "The End", for=1.6, at=top

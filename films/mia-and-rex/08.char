@@ -1,0 +1,8 @@
+film "Trip" 5s
+stage width=1600 ground=610 scale=68
+actor Mia = skin mia at 360
+0 cam: cut(to=640, zoom=1.65)
+0 Mia: face(determined), run(to=660, speed=1.4)
++0 Mia: tripfall()
+3.3 Mia: face(sad)
+3.4 caption: "Oof!", for=1.4, at=top

@@ -1,0 +1,6 @@
+film "Personal best" 4.3s
+stage width=1280 ground=610 scale=74
+actor Ace = skin athlete at 260
+0 Ace: run(to=820, speed=1.6), mood(happy)
++0 Ace: turn(to=front)
++0 Ace: fistpump()

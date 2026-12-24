@@ -1,0 +1,6 @@
+film "Ren dashes" 4.2s
+stage width=1280 ground=610 scale=102
+actor Ren = skin ren at 250
+0 Ren: run(to=880, speed=1.6), face(excited)
++0.1 Ren: turn(to=front), face(happy)
++0.1 Ren: bounce(times=1)

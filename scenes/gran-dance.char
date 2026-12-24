@@ -1,0 +1,6 @@
+film "Gran dances a little" 5s
+stage width=1280 ground=610 scale=83
+actor Gran = skin gran at 560
+0 Gran: walk(to=640), face(happy)
++0 Gran: turn(to=front)
++0 Gran: dance(for=1.8), face(happy)

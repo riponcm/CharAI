@@ -1,0 +1,9 @@
+film "Searching" 5s
+stage width=1600 ground=610 scale=68
+actor Mia = skin mia at 330
+0 cam: cut(to=640, zoom=1.5)
+0 Mia: mood(scared), walk(to=660, speed=1.2)
+0.4 caption: "Rex! Where are you?", by=Mia, for=2.4
+0.4 Mia: say("Rex! Where are you?", for=1.8, style=excited)
++0 Mia: turn()
++0.5 Mia: turn()

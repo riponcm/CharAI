@@ -1,0 +1,7 @@
+film "Kai sneaks" 5s
+stage width=1280 ground=610 scale=76
+actor Kai = skin kai at 300
+0 Kai: sneak(to=450), face(determined)
++0 Kai: idle(), look(at=back), face(surprised)
++0.5 Kai: look(at=front), face(happy)
++0.1 Kai: sneak(to=530)

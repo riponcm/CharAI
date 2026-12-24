@@ -1,0 +1,8 @@
+film "Miko the monkey: swings on a vine" 4s
+stage width=1280 ground=600 scale=68
+puppet Miko = monkey at 440
+
+0 cam: cut(to=640, zoom=1.6)
+0 Miko: rest(for=0.5)
++0 Miko: swing(to=860)
++0 Miko: stand()

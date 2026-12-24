@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CharAI motion library: watch a motion, copy the script, adapt it</title>
-<meta name="description" content="Thirty five-second CharAI clips, each with a short recipe and the complete .char script that made it. Copy the script or a ready prompt for your AI agent.">
+<title>CharAI classic motion library (v1.x characters): watch a motion, copy the script, adapt it</title>
+<meta name="description" content="Thirty five-second CharAI clips made with the v1.x characters, each with a short recipe and the complete .char script that made it. Copy the script or a ready prompt for your AI agent.">
 <style>
 :root { color-scheme: light dark; --bg:#fbf7f0; --fg:#2a241c; --muted:#6b5f50; --card:#ffffff; --line:#e6dccb; --accent:#a3470f; --on-accent:#ffffff; --sky1:#f4e6d0; --ok:#2f7a3b; }
 @media (prefers-color-scheme: dark) { :root { --bg:#17130f; --fg:#f1e8da; --muted:#b5a893; --card:#221c15; --line:#3a3125; --accent:#f0a46a; --on-accent:#17130f; --sky1:#2b2318; --ok:#6fcf7f; } }
@@ -38,8 +38,9 @@ footer { padding-top:32px; padding-bottom:48px; color:var(--muted); font-size:.9
 </style></head>
 <body>
 <header>
-  <h1>Motion library</h1>
-  <p class="lead">Thirty five-second clips, each made from a short text script. Watch one, read what makes it look real, copy the script, and change it to suit your character. The clips are 30 fps, made with CharAI, a 2D character animation engine; every script here passes its checker.</p>
+  <p><a href="scenes.html">New: the scene library, with the new-look characters</a></p>
+  <h1>Classic motion library</h1>
+  <p class="lead">These use the v1.x characters, which still ship as <code>classic-&lt;name&gt;</code>. Thirty five-second clips, each made from a short text script. Watch one, read what makes it look real, copy the script, and change it to suit your character. The clips are 30 fps, made with CharAI, a 2D character animation engine; every script here passes its checker.</p>
   <ol class="steps"><li>Watch the clip.</li><li>Copy the script, or the ready prompt for your AI agent.</li><li>Change a skin, a gait number or a line of speech.</li><li>Run <code>node tools/check.cjs films/case-&lt;name&gt;</code> and look at the result.</li></ol>
   <div class="tools"><button type="button" id="playall">Play all</button><a href="characters.html">Character library</a><a href="index.html">All gallery clips</a><a href="https://github.com/riponcm/CharAI/blob/main/docs/cases/README.md">Case index on GitHub</a><a href="https://github.com/riponcm/CharAI">CharAI on GitHub</a></div>
 </header>
@@ -61,8 +62,8 @@ footer { padding-top:32px; padding-bottom:48px; color:var(--muted); font-size:.9
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;A relaxed stroll&quot; 5s
 stage width=2900 ground=600 scale=60
-actor Tess = skin tess at 500
-actor Skye = skin skye at 800
+actor Tess = skin classic-tess at 500
+actor Skye = skin classic-skye at 800
 0 Skye: walk(to=2200, gait=stroll), face(happy)
 0 Tess: walk(to=2200, gait=stroll), face(happy)
 0 cam: frame(on=Skye+Tess, top=head, bottom=feet, over=0)</pre>
@@ -85,8 +86,8 @@ actor Skye = skin skye at 800
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Hurrying, late&quot; 5s
 stage width=3900 ground=600 scale=60
-actor Skye = skin skye at 500
-actor Baker = skin baker at 1020
+actor Skye = skin classic-skye at 500
+actor Baker = skin classic-baker at 1020
 0 Skye: walk(to=3500, gait=hurry), face(determined)
 0 Baker: walk(to=3500, gait=hurry), face(scared)
 0 cam: frame(on=Skye+Baker, top=head, bottom=feet, over=0)</pre>
@@ -109,8 +110,8 @@ actor Baker = skin baker at 1020
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;End of the day&quot; 5s
 stage width=2900 ground=600 scale=60
-actor Gramps = skin gramps at 830
-actor Baker = skin baker at 500
+actor Gramps = skin classic-gramps at 830
+actor Baker = skin classic-baker at 500
 0 Gramps: walk(to=2000, gait=trudge), face(tired)
 0 Baker: walk(to=1800, gait=trudge), face(tired)
 0 cam: frame(on=Gramps+Baker, top=head, bottom=feet, over=0)</pre>
@@ -135,8 +136,8 @@ actor Baker = skin baker at 500
 stage width=2900 ground=600 scale=60
 prop box as boxA
 prop box as boxB
-actor Gramps = skin gramps at 830
-actor Kai = skin kai at 500
+actor Gramps = skin classic-gramps at 830
+actor Kai = skin classic-kai at 500
 0 Gramps: hold(prop=boxA, how=front, weight=1, quick=1), face(determined)
 0 Kai: hold(prop=boxB, how=front, weight=1, quick=1), face(determined)
 0 cam: frame(on=Gramps+Kai, top=head, bottom=feet, over=0)
@@ -165,8 +166,8 @@ actor Kai = skin kai at 500
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Counting on the fingers&quot; 5s
 stage width=1280 ground=600 scale=60
-actor Vera = skin vera at 480
-actor Baker = skin baker at 840 facing left
+actor Vera = skin classic-vera at 480
+actor Baker = skin classic-baker at 840 facing left
 0 cam: frame(on=Vera, top=head, bottom=waist, x=0.4, over=0)
 0 Vera: idle(), look(at=Baker)
 0.1 Vera: count(n=3)
@@ -194,8 +195,8 @@ prop table as tableA at 460
 prop table as tableB at 840
 prop pebble as stoneA at 403
 prop pebble as stoneB at 905
-actor Vera = skin vera at 320
-actor Baker = skin baker at 990 facing left
+actor Vera = skin classic-vera at 320
+actor Baker = skin classic-baker at 990 facing left
 0 cam: frame(on=Vera, top=head, bottom=thigh, x=0.3, over=0)
 0 Vera: look(at=down)
 0.1 Vera: pluck(ahead=1.3, up=-0.9)
@@ -224,8 +225,8 @@ actor Baker = skin baker at 990 facing left
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Point, then come here&quot; 5s
 stage width=1280 ground=600 scale=60
-actor Gramps = skin gramps at 420
-actor Skye = skin skye at 860 facing left
+actor Gramps = skin classic-gramps at 420
+actor Skye = skin classic-skye at 860 facing left
 0 cam: frame(on=Gramps, top=head, bottom=waist, x=0.35, over=0)
 0 Gramps: look(at=Skye)
 0.1 Gramps: pointbeckon(times=2)
@@ -250,8 +251,8 @@ actor Skye = skin skye at 860 facing left
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Explaining with both hands&quot; 5s
 stage width=1280 ground=600 scale=60
-actor Duchess = skin duchess at 420
-actor Baker = skin baker at 820 facing left
+actor Duchess = skin classic-duchess at 420
+actor Baker = skin classic-baker at 820 facing left
 0 cam: frame(on=Duchess, top=head, bottom=waist, x=0.35, over=0)
 0 Duchess: look(at=Baker)
 0.1 Duchess: explain(for=2.2), say(&quot;It's about this big, and it goes here.&quot;, for=2.2)
@@ -280,8 +281,8 @@ actor Baker = skin baker at 820 facing left
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;A calm explanation&quot; 5s
 stage width=1280 ground=600 scale=60
-actor Gramps = skin gramps at 600
-actor Skye = skin skye at 790 facing left
+actor Gramps = skin classic-gramps at 600
+actor Skye = skin classic-skye at 790 facing left
 0 cam: frame(on=Gramps, top=head, bottom=waist, x=0.24, over=0)
 0 Gramps: idle(), look(at=Skye), face(neutral)
 0 Skye: idle(), look(at=Gramps), face(neutral)
@@ -309,8 +310,8 @@ actor Skye = skin skye at 790 facing left
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;An excited announcement&quot; 5s
 stage width=1280 ground=600 scale=60
-actor Skye = skin skye at 600
-actor Baker = skin baker at 770 facing left
+actor Skye = skin classic-skye at 600
+actor Baker = skin classic-baker at 770 facing left
 0 cam: frame(on=Skye, top=head, bottom=waist, x=0.26, pad=0.22, over=0)
 0 Skye: idle(), look(at=Baker), mood(happy)
 0 Baker: idle(), look(at=Skye), face(neutral)
@@ -340,8 +341,8 @@ actor Baker = skin baker at 770 facing left
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;A whisper&quot; 5s
 stage width=1280 ground=600 scale=60
-actor Skye = skin skye at 610
-actor Captain = skin captain at 790 facing left
+actor Skye = skin classic-skye at 610
+actor Captain = skin classic-captain at 790 facing left
 0 cam: frame(on=Skye, top=head, bottom=waist, x=0.25, pad=0.2, over=0)
 0 Skye: idle(), look(at=Captain), face(neutral)
 0 Captain: idle(), look(at=Skye), face(neutral)
@@ -371,8 +372,8 @@ actor Captain = skin captain at 790 facing left
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Disagreeing&quot; 5s
 stage width=1280 ground=600 scale=60
-actor Gramps = skin gramps at 560
-actor Baker = skin baker at 730 facing left
+actor Gramps = skin classic-gramps at 560
+actor Baker = skin classic-baker at 730 facing left
 0 cam: frame(on=Baker, top=head, bottom=waist, x=0.68, pad=0.2, over=0)
 0 Gramps: idle(), look(at=Baker), face(happy, strength=0.5)
 0 Baker: idle(), look(at=Gramps), face(neutral)
@@ -406,7 +407,7 @@ actor Baker = skin baker at 730 facing left
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Dog: walk, trot, sit&quot; 5s
 stage width=1280 ground=560 scale=68
-puppet Rex = dog at 40
+puppet Rex = classic-dog at 40
 
 0.0  cam: cut(to=600, zoom=1.35)
 0.0  Rex: walk(to=330)
@@ -431,7 +432,7 @@ puppet Rex = dog at 40
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Dog: sniff, bark, lie down&quot; 5s
 stage width=1280 ground=560 scale=68
-puppet Rex = dog at 600
+puppet Rex = classic-dog at 600
 
 0.0  cam: cut(to=640, zoom=2.2)
 0.2  Rex: sniff(for=1.8)
@@ -456,7 +457,7 @@ puppet Rex = dog at 600
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Cat: walk, stretch, sit&quot; 5s
 stage width=1280 ground=560 scale=50
-puppet Mog = cat at 470
+puppet Mog = classic-cat at 470
 
 0.0  cam: cut(to=640, zoom=2.6)
 0.0  Mog: walk(to=640)
@@ -481,7 +482,7 @@ puppet Mog = cat at 470
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Tiger: stalk, freeze, pounce&quot; 5s
 stage width=1280 ground=560 scale=68
-puppet Tig = tiger at 240
+puppet Tig = classic-tiger at 240
 
 0.0  cam: cut(to=580, zoom=1.45)
 0.0  Tig: stalk(to=440, for=2.4)
@@ -506,7 +507,7 @@ puppet Tig = tiger at 240
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Deer: graze, startle, bound away&quot; 5s
 stage width=1600 ground=560 scale=68
-puppet Doe = deer at 420
+puppet Doe = classic-deer at 420
 
 0.0  cam: cut(to=640, zoom=1.4)
 0.0  Doe: graze()
@@ -531,7 +532,7 @@ puppet Doe = deer at 420
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Lion: walk in, roar, look around&quot; 5s
 stage width=1280 ground=560 scale=68
-puppet Leo = lion at 90
+puppet Leo = classic-lion at 90
 
 0.0  cam: cut(to=400, zoom=2.4)
 0.0  Leo: walk(to=330)
@@ -558,7 +559,7 @@ puppet Leo = lion at 90
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Zebra: walk, trot, graze&quot; 5s
 stage width=1280 ground=560 scale=68
-puppet Zed = zebra at 200
+puppet Zed = classic-zebra at 200
 
 0.0  cam: cut(to=440, zoom=1.6)
 0.0  Zed: walk(to=560, speed=170)
@@ -585,7 +586,7 @@ puppet Zed = zebra at 200
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Camel: pacing, then slow and stop&quot; 5s
 stage width=2400 ground=560 scale=68
-puppet Cam = camel at 340
+puppet Cam = classic-camel at 340
 
 0.0  cam: cut(to=470, zoom=1.8)
 0.0  Cam: trot(to=1800, speed=540)
@@ -615,7 +616,7 @@ puppet Cam = camel at 340
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Bird: hop, peck, flutter&quot; 5s
 stage width=1280 ground=560 scale=24
-puppet Pip = bird at 520
+puppet Pip = classic-bird at 520
 
 0.0  cam: cut(to=640, zoom=4)
 0.3  Pip: hop(to=650)
@@ -640,7 +641,7 @@ puppet Pip = bird at 520
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Eagle: take off, fly, glide, land&quot; 5s
 stage width=1280 ground=600 scale=68
-puppet Aru = eagle at 250 scale=1.3
+puppet Aru = classic-eagle at 250 scale=1.3
 
 0.0  cam: cut(to=585, zoom=1.55)
 0.1  Aru: takeoff(for=0.9)
@@ -666,7 +667,7 @@ puppet Aru = eagle at 250 scale=1.3
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Snake: slither, coil, rear, flick&quot; 5s
 stage width=1280 ground=560 scale=68
-puppet Sable = snake at 300
+puppet Sable = classic-snake at 300
 
 0.0  cam: cut(to=640, zoom=1.9)
 0.0  Sable: slither(to=690, speed=250)
@@ -693,7 +694,7 @@ puppet Sable = snake at 300
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Frog: croak, two hops, a long leap&quot; 5s
 stage width=1280 ground=560 scale=68
-puppet Fern = frog at 385
+puppet Fern = classic-frog at 385
 
 0.0  cam: cut(to=575, zoom=2.6)
 0.1  Fern: croak(times=2)
@@ -718,7 +719,7 @@ puppet Fern = frog at 385
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Elephant: walk in, flap, trumpet&quot; 5s
 stage width=1280 ground=600 scale=68
-puppet Tembo = elephant at 40
+puppet Tembo = classic-elephant at 40
 
 0.0  cam: cut(to=480, zoom=1.33)
 0.0  Tembo: walk(to=250, speed=130)
@@ -743,7 +744,7 @@ puppet Tembo = elephant at 40
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Monkey: lope in, sit, scratch, pick up, stand&quot; 5s
 stage width=1280 ground=560 scale=68
-puppet Miko = monkey at 230
+puppet Miko = classic-monkey at 230
 
 0.0  cam: cut(to=520, zoom=2.6)
 0.0  Miko: run(to=560, speed=320)
@@ -775,8 +776,8 @@ puppet Miko = monkey at 230
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Tiger and deer: stalk, startle, chase&quot; 5s
 stage width=4200 ground=560 scale=68
-puppet Doe = deer at 1100
-puppet Tig = tiger at 400
+puppet Doe = classic-deer at 1100
+puppet Tig = classic-tiger at 400
 
 0.0  cam: cut(to=800, zoom=1.05)
 0.0  Doe: graze()
@@ -808,8 +809,8 @@ puppet Tig = tiger at 400
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Snake and frog: the strike that misses&quot; 5s
 stage width=1600 ground=560 scale=68
-puppet Fern = frog at 780
-puppet Sable = snake at 250
+puppet Fern = classic-frog at 780
+puppet Sable = classic-snake at 250
 
 0.0  cam: cut(to=620, zoom=1.7)
 0.1  Fern: croak(times=3)
@@ -832,7 +833,7 @@ puppet Sable = snake at 250
 <p class="look"><strong>What to look for.</strong> The size: the elephant stands about two and a half times the lion's height. The elephant turns through a squashed front view; its ears go out before the trumpet; the charge is a fast walk, never airborne, with the trunk whipping forward and up, tip last.</p>
 <h4>Recipe</h4>
 <ul class="recipe">
-<li>The lion is <code>extras/puppets/lion.js</code> on <code>src/quad.js</code>; the elephant is <code>src/trunk.js</code>.</li>
+<li>The lion is <code>extras/puppets/classic-lion.js</code> on <code>src/quad.js</code>; the elephant is <code>src/trunk.js</code>.</li>
 <li><code>reach(at=x)</code> solves the trunk to a point (FABRIK) for the browsing at the start.</li>
 <li><code>turn()</code> flips the facing; the elephant squashes through a front view and lifts its feet while it turns.</li>
 <li><code>threat</code> spreads the ears, raises the head and steps the forefoot forward and back; <code>charge(swing=1)</code> swings the trunk as a blow during the charging step.</li>
@@ -841,8 +842,8 @@ puppet Sable = snake at 250
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Lion and elephant: a standoff&quot; 5s
 stage width=1280 ground=600 scale=68
-puppet Leo = lion at 60
-puppet Tembo = elephant at 950
+puppet Leo = classic-lion at 60
+puppet Tembo = classic-elephant at 950
 
 0.0  cam: cut(to=640, zoom=1.0)
 0.0  Tembo: reach(at=1130)
@@ -873,8 +874,8 @@ puppet Tembo = elephant at 950
 <h4>Script</h4>
 <pre class="src" tabindex="0">film &quot;Dog and child&quot; 5s
 stage width=1280 ground=560 scale=68
-actor Tot = skin tot at 880 facing left
-puppet Rex = dog at 120
+actor Tot = skin classic-tot at 880 facing left
+puppet Rex = classic-dog at 120
 
 0.0  cam: cut(to=560, zoom=1.3)
 0.0  Tot: face(happy)

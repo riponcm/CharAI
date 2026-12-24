@@ -1,5 +1,7 @@
 # Case: bird hops, pecks, flutters up and lands
 
+Classic case, made with the v1 characters. New scenes: [docs/SCENES.md](../SCENES.md)
+
 ![preview](../../media/cases/animal-bird-hop.webp)
 
 [Watch the clip](../../media/cases/animal-bird-hop.mp4) · [Film](../../films/case-animal-bird-hop/film.char) · [All cases](README.md) · [Motion library page](../../gallery/cases.html)
@@ -27,12 +29,12 @@ node tools/check.cjs films/case-animal-bird-hop
 node tools/render.cjs films/case-animal-bird-hop out.mp4 --fps=30 --bg=warm
 ```
 
-The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-bird-hop/film.char`. Animals need no skin: they are puppets from `extras/puppets/`.
+The check prints `OK` and writes the film page; the render writes `out.mp4`. The file is `films/case-animal-bird-hop/film.char`. Animals need no skin: they are the `classic-` puppets in `extras/puppets/`.
 
 ```
 film "Bird: hop, peck, flutter" 5s
 stage width=1280 ground=560 scale=24
-puppet Pip = bird at 520
+puppet Pip = classic-bird at 520
 
 0.0  cam: cut(to=640, zoom=4)
 0.3  Pip: hop(to=650)

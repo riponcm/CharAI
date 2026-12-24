@@ -1,0 +1,6 @@
+film "Rosa takes her bow" 4.5s
+stage width=1280 ground=610 scale=90
+actor Rosa = skin rosa at 640
+0 Rosa: turn(to=front), mood(happy)
+0.8 Rosa: bow()
+2.8 Rosa: hi()

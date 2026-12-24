@@ -1,0 +1,6 @@
+film "Pia does not know" 4s
+stage width=1280 ground=610 scale=100
+actor Pia = skin pia at 640
+0 Pia: turn(to=front)
+0.7 Pia: shrug(), say("No idea!", for=0.9)
+2.4 Pia: shakehead()

@@ -1,0 +1,12 @@
+film "Wrong one" 5s
+stage width=1600 ground=610 scale=68
+puppet Woolly = lamb at 790 facing left
+actor Mia = skin mia at 410
+0 cam: cut(to=640, zoom=1.85)
+0 Woolly: graze()
+0 Mia: mood(happy), sneak(to=630, speed=1.2)
+0.3 caption: "Rex? Is that you?", by=Mia, for=1.7
+2.9 Woolly: bark(times=2)
+3.3 Mia: recoil(), face(surprised)
++0 Mia: shrug()
+3.1 caption: "BAAA!", by=Woolly, for=1.6

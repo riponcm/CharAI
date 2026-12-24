@@ -6,9 +6,11 @@ First, get it running: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
 ## Ways to contribute
 
-**Draw a character.** The characters are a library of examples, free to reuse and customise under Apache 2.0 (`docs/CHARACTERS.md`). A new one should add something the existing ones do not (age, build, clothes, culture, an animal). Read `docs/CHARACTER.md` and `docs/RIG.md`. Make `skins/<name>.js`. Check: `node tools/skincheck.cjs skins/<name>.js`. Show: `node tools/cast.cjs skins/<name>.js name.png`, scale it to 960 px wide into `docs/img/characters/<name>.png`, add a line for it to the roster in `tools/characters.cjs` and run `node tools/characters.cjs`; put the cast sheet in your pull request.
+**Draw a character.** The characters are a library of examples, free to reuse and customise under Apache 2.0 (`docs/CHARACTERS.md`). A new one should add something the existing ones do not (age, build, clothes, culture, an animal). For a person read `docs/PEOPLE.md`, for an animal `docs/ANIMALS-V2.md`. Make `skins/<name>.js`. Check: `node tools/skincheck.cjs skins/<name>.js`. Show: `node tools/cast.cjs skins/<name>.js name.png`, scale it to 960 px wide into `docs/img/characters/<name>.png`, add a line for it to the roster in `tools/characters.cjs` and run `node tools/characters.cjs`; put the cast sheet in your pull request.
 
 **Add an action.** Read `docs/ACTIONS.md`. Make `actions/<name>.js`, a few key poses. Check: `node tools/actioncheck.cjs actions/<name>.js`. Show: `node tools/action.cjs <name> strip.png` on two or three different bodies, and attach the strip.
+
+**Write a scene.** A short film of 5 seconds or less in `scenes/<name>.char` (name it after its character, or `pair-`, `carry-`, `stumble-`, `listen-`, `wild-`). Check it, make a sheet, look at it.
 
 **Write an example film.** Read `docs/AUTHORING.md` and `examples/README.md`. Make `examples/<name>.char`, one file, ideally showing something the others do not. Check: `node tools/check.cjs examples/<name>.char`. Show: `node tools/sheet.cjs examples/<name>.char sheet.png --n=8`, or a short clip.
 
@@ -25,7 +27,7 @@ First, get it running: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 3. **Look at the picture.** Open the cast sheet, strip or contact sheet and look at every pose before you ask for review. Attach it.
 4. **Original designs only.** No copies of existing characters, brands or artwork, and no tracing. Inspired by is fine; the same as is not.
 5. **Apache 2.0.** By opening a pull request you agree your contribution is licensed under the Apache License 2.0, like the rest of the project.
-6. Keep changes small, one idea at a time. Add no runtime dependencies. Side view only, no scenery.
+6. Keep changes small, one idea at a time. Add no runtime dependencies. No scenery, no back view.
 
 Be kind in discussions: see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). If an AI agent helped you make your contribution, that is welcome (this project was made that way); you are still responsible for looking at the result.
 

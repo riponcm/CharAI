@@ -1,0 +1,14 @@
+film "Elephant and bird: a small visitor" 5s
+stage width=1280 ground=600 scale=68
+puppet Tembo = elephant at 560
+puppet Pip = bird at 985 facing left
+
+0.0  cam: cut(to=665, zoom=1.6)
+0.1  Pip: fly(to=888)
+0.6  Tembo: look(at=Pip)
+1.1  Pip: sing(for=1.1)
+1.6  Tembo: reach(at=846)
+2.45 Pip: fly(to=520, up=262, arc=175)
+2.75 Tembo: look(at=up)
++0.5 Tembo: look(at=Pip)
++0.4 Pip: sing(for=1.0)

@@ -1,0 +1,8 @@
+film "Hop the frog: shoots its tongue" 3s
+stage width=1280 ground=600 scale=68
+puppet Hop = frog at 610
+
+0 cam: cut(to=640, zoom=6)
+0 Hop: sit(for=1)
++0 Hop: tongue()
++0 Hop: sit()

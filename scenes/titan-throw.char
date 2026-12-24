@@ -1,0 +1,6 @@
+film "The long pass" 3.6s
+stage width=1280 ground=610 scale=72
+actor Titan = skin titan at 500
+0 Titan: face(determined)
+0.1 Titan: throw()
++0 Titan: face(happy)

@@ -1,7 +1,7 @@
 film "Tiger and deer: stalk, startle, chase" 5s
 stage width=4200 ground=560 scale=68
-puppet Doe = deer at 1100
-puppet Tig = tiger at 400
+puppet Doe = classic-deer at 1100
+puppet Tig = classic-tiger at 400
 
 0.0  cam: cut(to=800, zoom=1.05)
 0.0  Doe: graze()

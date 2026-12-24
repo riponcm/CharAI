@@ -1,6 +1,6 @@
 film "Bare stage test" 8s
 stage width=2400 ground=600 scale=68
-actor Kai = skin kai at 160
+actor Kai = skin classic-kai at 160
 actor Baker = skin baker at 300
 
 0.0  Kai: run(to=700)

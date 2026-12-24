@@ -36,7 +36,7 @@ const { launch } = require('./render.cjs');
   for (const { name, file: f } of found) if (!F.isRoot(f)) {
     fs.copyFileSync(f, path.join(tmp, 'skins', name + '.js'));
     actionDirs.add(path.join(path.dirname(path.dirname(f)), 'actions'));
-    const m = fs.readFileSync(f, 'utf8').match(/extends:\s*'(\w+)'/), p = m && F.parent(m[1], f);
+    const m = fs.readFileSync(f, 'utf8').match(/extends:\s*'([\w-]+)'/), p = m && F.parent(m[1], f);
     if (p && !F.isRoot(p)) fs.copyFileSync(p, path.join(tmp, 'skins', m[1] + '.js'));
   }
   for (const d of actionDirs) if (fs.existsSync(d)) for (const f of fs.readdirSync(d).filter(f => f.endsWith('.js'))) fs.copyFileSync(path.join(d, f), path.join(tmp, 'actions', f));
