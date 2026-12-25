@@ -168,10 +168,10 @@ Every hat, wing, sword and suit of armour is a part you can put on a person of y
 ## All 206 scenes
 
 <p align="center">
-  <a href="media/trailer.mp4"><img src="https://riponcm.github.io/CharAI/media/trailer.webp" width="100%" alt="The trailer: 42 characters and 206 scenes, all playing at once"></a>
+  <a href="media/trailer.mp4"><img src="https://riponcm.github.io/CharAI/media/trailer.webp" width="100%" alt="The trailer: a wall of all 206 scenes, with the text 132 characters, 206 scenes, every one free to use"></a>
 </p>
 
-Scenes with the first 42 characters: 27 people and 15 animals. Every clip is 5 seconds or less and comes with the script that made it. Click a clip to watch it, or open the **[scene library](https://riponcm.github.io/CharAI/gallery/scenes.html)** to search, filter, and copy a script or a ready prompt for your agent.
+These scenes star 42 of the 132 characters: 27 people and 15 animals. Every clip is 5 seconds or less and comes with the script that made it. Click a clip to watch it, or open the **[scene library](https://riponcm.github.io/CharAI/gallery/scenes.html)** to search, filter, and copy a script or a ready prompt for your agent.
 
 ### When characters meet
 
