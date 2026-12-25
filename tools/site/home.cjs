@@ -8,8 +8,11 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '
 const pic = (n, alt, w, h) => `<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/${n}-dark.webp"><img src="docs/img/${n}-light.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy"></picture>`;
 
 exports.build = () => {
+  const n = read('docs/CHARACTERS.md').match(/(\d+) characters: (\d+) people/), cast = { all: +n[1], people: +n[2] };
+  // the group pictures of the popular cast, as the readme shows them
+  const groups = [...read('README.md').matchAll(/### ([^\n]+)\n\n<a href="[^"#]*#(\w+)"><img src="[^"]*docs\/img\/cast\/\w+\.webp" width="100%" alt="([^"]+)"/g)].map(m => ({ t: m[1], g: m[2], alt: m[3] }));
   const total = scenes.length, title = 'CharAI: 2D character animation engine and AI agent skill';
-  const desc = `Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. 42 characters, ${total} scenes.`;
+  const desc = `Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. ${cast.all} characters, ${total} scenes.`;
   // the demo shows only what directs the scene: no stage or camera lines
   const lines = s => read(`scenes/${s}.char`).split('\n').filter(l => l && !/^(film|stage|#)/.test(l) && !/\bcam:/.test(l)).slice(0, 7).map(l => l.replace(/^(\S+)\s+/, (m, a) => /^[+\d]/.test(a) ? a.padEnd(5) : m)).join('\n');
   const demo = DEMO.map(d => ({ ...d, ...scenes.find(x => x.slug === d.slug), src: lines(d.slug) }));
@@ -57,10 +60,11 @@ exports.build = () => {
 </section>
 
 <section class="s-sec" aria-labelledby="h-cast">
-<h2 id="h-cast">42 characters, free to use</h2>
-<p class="s-lead">27 people and 15 animals. Use one by name, or give its file to your agent and ask for changes. There are ${total} short scenes to copy too.</p>
+<h2 id="h-cast">${cast.all} characters, free to use</h2>
+<p class="s-lead">${cast.people} people and ${cast.all - cast.people} animals and creatures, from bakers and grandmothers to knights and dragons. Use one by name, or give its file to your agent and ask for changes. There are ${total} short scenes to copy too.</p>
 <div class="s-btns"><a class="s-btn" href="gallery/characters.html">Meet the characters</a><a class="s-btn" href="gallery/scenes.html">Browse the scenes</a></div>
 <div class="row"><img src="site/img/cast-animals.webp" width="2400" height="ANIMALS_H" alt="An elephant, a monkey, a camel, a dog, a lion, a lamb, a zebra, a cat and a tiger in a row" loading="lazy"></div>
+<div class="cast">${groups.map(o => `<a href="gallery/characters.html#${o.g}"><b>${o.t}</b><img src="docs/img/cast/${o.g}.webp" alt="${o.alt}" loading="lazy"></a>`).join('\n')}</div>
 </section>
 
 <section class="s-sec" aria-labelledby="h-does">
@@ -122,6 +126,7 @@ ${R.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${R.inline(f.a)}</p>
 .share{text-align:center}.share .s-btns{justify-content:center}.share p{margin:0 auto 1.4em!important}
 @media (max-width:960px){.hero,.film,.start{grid-template-columns:minmax(0,1fr);gap:32px}.hero{padding-top:36px}.once dl{grid-template-columns:1fr;gap:16px}.film>a{order:2}}
 @media (max-width:960px){.show .cap{grid-template-columns:minmax(0,1fr)}}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;margin-top:40px}.cast a{display:flex;flex-direction:column;background:#f7f4ee;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none}.cast a:hover{border-color:var(--ink)}.cast b{display:block;padding:14px 18px 0;color:#1f1b16;font-weight:600}.cast img{display:block;width:100%;height:auto;margin:auto 0}
 @media (max-width:640px){.row{overflow:hidden}.row img{width:200%;max-width:none}}`;
   const h = f => { const b = fs.readFileSync(path.join(root, f)); const i = b.indexOf('VP8X'); return b.readUIntLE(i + 15, 3) + 1; };
   return [{ file: 'index.html', priority: 1, html: page({ file: 'index.html', title, desc, body: body.replace('ANIMALS_H', h('site/img/cast-animals.webp')), css, bare: true, ld: [soft, site, faq] }) }];

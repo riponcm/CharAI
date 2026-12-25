@@ -35,6 +35,10 @@ code { font-size:.9em; background:var(--raised); padding:0 4px; border-radius:4p
 .btns button.main { background:var(--raised); }
 .btns button.done { border-color:var(--accent); box-shadow:inset 0 -3px 0 var(--accent); }
 .tools { display:flex; gap:8px 18px; align-items:center; flex-wrap:wrap; }
+.find { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:16px 0 0; }
+.find input { font:1rem var(--sans); color:var(--ink); background:var(--card); border:1px solid var(--edge); border-radius:10px; padding:8px 14px; min-height:44px; width:min(100%,340px); }
+.find span { color:var(--second); }
+.card[hidden], section[hidden] { display:none; }
 .note { color:var(--second); font-size:.92rem; margin:32px 0 0; }
 @media (max-width:480px) { .btns button { flex:1 1 100%; } }
 </style></head>
@@ -52,6 +56,7 @@ code { font-size:.9em; background:var(--raised); padding:0 4px; border-radius:4p
   <p class="s-lead">The 35 characters from v1. They still work, under the names <code>classic-&lt;name&gt;</code>. For new films use the <a href="characters.html">new look</a>.</p>
   <ol class="steps"><li>Pick a character.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li></ol>
   <div class="tools"><a href="#people">People</a><a href="#four">Four-legged animals</a><a href="#other">Other animals</a><a href="characters.html">New characters</a><a href="cases.html">Motion library (classic)</a><a href="index.html">Gallery</a><a href="https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md">docs/CLASSIC.md</a></div>
+  <div class="find" role="search"><label for="find">Find a character</label><input type="search" id="find" placeholder="dragon, chef, red cape" autocomplete="off"><span id="found" role="status">35 characters</span></div>
 </div>
 <section aria-labelledby="h-people"><h2 id="people"><span id="h-people">People</span> (20)</h2>
 <div class="grid">
@@ -2280,6 +2285,15 @@ document.addEventListener('click',function(ev){
     clearTimeout(b._t); b._t=setTimeout(function(){ b.textContent=label; b.classList.remove('done'); },2000);
   });
 });
+var box=document.getElementById('find'), found=document.getElementById('found'), cards=[].slice.call(document.querySelectorAll('.card'));
+var texts=cards.map(function(c){ return (c.dataset.name+' '+c.querySelector('h3').textContent+' '+c.querySelector('.cap p').textContent+' '+c.closest('section').querySelector('h2').textContent).toLowerCase(); });
+function find(){
+  var words=box.value.toLowerCase().split(/\s+/).filter(Boolean), n=0;
+  cards.forEach(function(c,i){ c.hidden=!words.every(function(w){ return texts[i].indexOf(w)>=0; }); if(!c.hidden) n++; });
+  [].forEach.call(document.querySelectorAll('main section'),function(s){ s.hidden=!s.querySelector('.card:not([hidden])'); });
+  found.textContent=n?n+(n===1?' character':' characters'):'No character matches. Try one word, such as a colour or a job.';
+}
+box.addEventListener('input',find); if(box.value) find();
 })();
 </script>
 </body></html>

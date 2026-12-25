@@ -120,13 +120,58 @@ actor Kai = skin kai at 160
 
 Each line is a time, an actor and what they do. Full syntax: [`docs/AUTHORING.md`](docs/AUTHORING.md).
 
+## 132 characters, ready to use
+
+103 people and 29 animals and creatures, free to use in your own films. Write a name in your script and the character walks, runs, talks and gestures. The 90 below are the popular types, from knights to dragons; the other 42 star in the scenes further down. Click a picture to find each one in the **[character library](https://riponcm.github.io/CharAI/gallery/characters.html)**, with its script line and a ready prompt for your agent.
+
+```
+actor Merlin = skin wizard at 300
+puppet Ember = dragon at 900
+```
+
+Every hat, wing, sword and suit of armour is a part you can put on a person of your own: [`docs/PEOPLE.md`](docs/PEOPLE.md). They are original designs of well-known types, not copies of anyone's characters.
+
+<!-- characters:groups -->
+### Heroes and adventure
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#heroes"><img src="https://riponcm.github.io/CharAI/docs/img/cast/heroes.webp" width="100%" alt="Heroes and adventure: Superhero, Superheroine, Night hero, Ninja, Samurai, Knight, Pirate, Viking, Treasure hunter, Cowboy, Gladiator, Secret agent"></a>
+
+### Anime and games
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#games"><img src="https://riponcm.github.io/CharAI/docs/img/cast/games.webp" width="100%" alt="Anime and games: Spiky fighter, Magical girl, Sword hero, Robot pilot, Cat-eared streamer, Elf mage, Dwarf blacksmith, Orc warrior, Healer, Hooded thief, Demon hunter, Gamer"></a>
+
+### Fairy tales
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#fairytale"><img src="https://riponcm.github.io/CharAI/docs/img/cast/fairytale.webp" width="100%" alt="Fairy tales: Wizard, Witch, Princess, Prince, Fairy, Mermaid, Genie, Elf king, Ogre, Goblin, Gnome, Angel"></a>
+
+### Spooky
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#spooky"><img src="https://riponcm.github.io/CharAI/docs/img/cast/spooky.webp" width="100%" alt="Spooky: Vampire, Werewolf, Zombie, Skeleton, Ghost, Mummy, Grim reaper, Pumpkin-head, Little devil, Mad scientist"></a>
+
+### Space and future
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#space"><img src="https://riponcm.github.io/CharAI/docs/img/cast/space.webp" width="100%" alt="Space and future: Astronaut, Green alien, Friendly robot, Android, Cyberpunk hacker, Bounty hunter, Time traveller, Starship commander"></a>
+
+### Old legends
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#legends"><img src="https://riponcm.github.io/CharAI/docs/img/cast/legends.webp" width="100%" alt="Old legends: Sherlock Holmes, Zeus, Robin Hood, King Arthur, Santa, Monkey King, Red Riding Hood, Alice, Cleopatra, Medusa, Thor, Anubis"></a>
+
+### Everyday people
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#everyday"><img src="https://riponcm.github.io/CharAI/docs/img/cast/everyday.webp" width="100%" alt="Everyday people: Angry chef, Firefighter, Doctor, Police officer, Teacher, Rock star, DJ, Skateboarder, Tired worker, Grumpy boss"></a>
+
+### Creatures
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#creatures"><img src="https://riponcm.github.io/CharAI/docs/img/cast/creatures.webp" width="100%" alt="Creatures: Dragon, Baby dragon, Unicorn, T. rex, Panda, Fox, Wolf, Penguin, Capybara, Axolotl, Shiba dog, Fat orange cat, Duck, Phoenix"></a>
+<!-- /characters:groups -->
+
 ## All 206 scenes
 
 <p align="center">
   <a href="media/trailer.mp4"><img src="https://riponcm.github.io/CharAI/media/trailer.webp" width="100%" alt="The trailer: 42 characters and 206 scenes, all playing at once"></a>
 </p>
 
-27 people and 15 animals, free to use in your own films. Every clip is 5 seconds or less and comes with the script that made it. Click a clip to watch it, or open the **[scene library](https://riponcm.github.io/CharAI/gallery/scenes.html)** to search, filter, and copy a script or a ready prompt for your agent.
+Scenes with the first 42 characters: 27 people and 15 animals. Every clip is 5 seconds or less and comes with the script that made it. Click a clip to watch it, or open the **[scene library](https://riponcm.github.io/CharAI/gallery/scenes.html)** to search, filter, and copy a script or a ready prompt for your agent.
 
 ### When characters meet
 

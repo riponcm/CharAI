@@ -3,7 +3,7 @@ message: "If you use CharAI, please cite it as below."
 title: "CharAI: 2D character animation engine and agent skill"
 abstract: "An animation engine plus an agent skill. An AI agent or a person draws a character once, as one small data file, and directs it with a short .char script. Characters only: the host supplies the scenery."
 type: software
-version: 2.0.1
+version: 2.1.0
 date-released: 2026-12-24
 license: Apache-2.0
 repository-code: "https://github.com/riponcm/CharAI"

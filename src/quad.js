@@ -161,10 +161,10 @@
       const vr = Math.abs(v) / L;
       G = gaitAt(B, vr, forceAt(tt));
       f = G.f * B.fk * clamp(vr / (G.low ? 0.5 : 1.2), 0, 1);
-      if (vr < 1.2 && !G.low) {   // settle: near a stop, keep stepping until every paw is back under the body
+      if (vr < 1.2 && (!G.low || (B.settle && vr < 0.02))) {   // settle: near a stop, keep stepping until every paw is back under the body
         let far = 0;
         for (let i = 0; i < 4; i++) far = Math.max(far, Math.abs((legs[i].st ? legs[i].D : legs[i].cur) - d - N[i]));
-        if (far > 0.1 * L || legs.some(l => !l.st)) f = Math.max(f, 1.4 * B.fk);
+        if (far > (B.settle && vr < 0.02 ? 0.015 : 0.1) * L || legs.some(l => !l.st)) f = Math.max(f, 1.4 * B.fk);
       }
       if (G.low && vr < 0.4) {   // a stalk that slows down still places the paw it has lifted
         if (legs.some(l => !l.st)) f = Math.max(f, 0.35 * B.fk);
@@ -387,7 +387,7 @@
       p.f[0] = [B.neutral[0], 0, 95]; p.f[1] = [B.neutral[1] - 0.02 * L, 0, 95];
       p.neck = B.neckAngle - th / D2R * 0.6; p.head = B.headAngle + 4;
       const pd = th / D2R;
-      p.tail = [pd - 8, 2, -4, 6, 10];   // lying back along the ground
+      p.tail = B.tailSit ? [B.tailSit[0] + pd, ...B.tailSit.slice(1)] : [pd - 8, 2, -4, 6, 10];   // lying back along the ground (tailSit: a curled tail stays curled)
       p.th = pd;
       return p;
     })();
@@ -398,7 +398,7 @@
       else { p.f[0] = [p.sx + 0.95 * L, 0, 172]; p.f[1] = [p.sx + 0.85 * L, 0, 172]; }
       p.f[2] = [p.hx + 0.55 * L, 0, 178]; p.f[3] = [p.hx + 0.65 * L, 0, 178];
       p.neck = B.neckAngle - 8; p.head = B.headAngle + 2;
-      p.tail = [4, 2, -2, 4, 6];   // along the ground
+      p.tail = B.tailLie || [4, 2, -2, 4, 6];   // along the ground
       return p;
     })();
     const BOW = (() => {   // play bow / cat stretch: front down, rear up
@@ -539,8 +539,10 @@
     if (spec.wag !== false) states.wag = { loop: true, blend: 0.3, doc: 'stand and wag the tail' };
     if (spec.stretch !== false && !B.hoof) states.stretch = { dur: 2.6, then: 'stand', blend: 0.12, doc: 'stretch: front down, rear up, a yawn' };
 
+    if (spec.howl) states.howl = { dur: 2.8, then: 'stand', blend: 0.3, doc: 'howl: the nose goes up to the sky and stays there (for= seconds), in the current posture' };
+
     // look and the voice play in the current posture (sitting, lying, crouching): find it in the state history
-    const OVER = { look: 1, nuzzle: 1, [voice]: 1 }, POST = { sit: 1, lie: 1, crouch: 1 };
+    const OVER = { look: 1, nuzzle: 1, [voice]: 1, howl: 1 }, POST = { sit: 1, lie: 1, crouch: 1 };
     function postureOf(ctx) {
       const ch = ctx.changes, cur = ctx.change;
       if (!ch || !cur) return null;
@@ -555,6 +557,7 @@
 
     function pose(state, since, t, ctx) {
       const p = pose0(state, since, t, ctx || {});
+      if (B.settle && ctx && ctx.path && !(states[state] || {}).travel) settleFeet(p, ctx, t, state);
       p.blink = blink(spec.v2 && ctx && ctx.path ? t + 2.9 * hash(ctx.path(0).x * 0.137) : t);   // each animal of a herd blinks in its own time (seeded by where it starts)
       if (state === 'nuzzle' && spec.v2) p.blink = Math.max(p.blink, smooth(since / 0.5) * (0.5 + 0.12 * Math.sin(TAU * t / 1.7)));   // half closed with pleasure
       const tw = ctx && ctx.turning;   // turning round: one diagonal pair of feet steps, then the other
@@ -564,6 +567,13 @@
         p.sy += 0.04 * L * (1 - Math.abs(tw)); p.neck += 5 * (1 - Math.abs(tw));
       }
       return p;
+    }
+    // body.settle: after a stop the paws that are not yet under the body step there, one by one, while it already stands (they never glide)
+    function settleFeet(p, ctx, t, state) {
+      let m = null; for (const q of ctx.moves || []) if (q.t1 > q.t0 && q.t0 <= t) m = q;
+      const T = 1.3 / B.fk, e = m ? t - m.t1 : -1; if (e < 0 || e > T + 0.8 || faceOf(m) !== (ctx.facing || 1)) return;
+      const lo = locomote(B, ctx, t), k = smooth((e - T) / 0.2);
+      p.f = p.f.map((f, i) => { if (state === 'crouch' && f[1] > -0.01) { const q = lo.feet[i], u = clamp((e - T - (i % 3 ? 0.28 : 0)) / 0.3, 0, 1); return [lerp(q[0], f[0], smooth(u)), u > 0 && u < 1 ? -0.07 * L * bell(u) - 0.02 : Math.min(q[1], 0) * (1 - u), lerp(q[2], f[2], smooth(e / 0.3))]; } if (Math.abs(f[0] - B.neutral[i]) > 0.02 * L || f[1] < -0.01) return f; const q = lo.feet[i]; return [lerp(q[0], f[0], k), Math.min(f[1], q[1]), lerp(q[2], f[2], lo.stance[i] ? Math.max(k, smooth(e / 0.25)) : k)].concat(f.slice(3)); });
     }
     function pose0(state, since, t, ctx) {
       const args = ctx.args || {};
@@ -689,6 +699,11 @@
         return p;
       }
       if (state === 'startle') return startle(p, since, t);
+      if (state === 'howl') {
+        const T = +args.for || 2.8, k = win(since, 0.05, 0.6, T - 0.6, T - 0.05), j = win(since, 0.4, 0.75, T - 0.75, T - 0.4);
+        p.glance *= 1 - k; p.neck = lerp(p.neck, 74 - (posed ? 24 : 0), k); p.head = lerp(p.head, 52 + 2 * Math.sin(t * 5), k); p.jaw = 0.55 * j * (0.9 + 0.1 * Math.sin(t * 9)); p.mouth = j; p.squint = 1.4 * k; p.lay = 22 * k;
+        p.sy -= 0.05 * c * k; p.tail[0] -= 8 * k; return p;
+      }
       if (state === voice) {
         if (!posed) idle(p, t, 0.2);
         const n = Math.max(1, Math.round(+args.times || (voice === 'roar' ? 1 : 2)));

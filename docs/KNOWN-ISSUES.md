@@ -1,6 +1,6 @@
 # CharAI: known issues
 
-What is known to be wrong, missing or untested in version 2.0.1. Agents wrote all of the code; no person has
+What is known to be wrong, missing or untested in version 2.1.0. Agents wrote all of the code; no person has
 reviewed it line by line.
 
 ## Not built
@@ -19,6 +19,9 @@ reviewed it line by line.
 - The back bends deeply when picking up a box.
 - A cane disappears while a box is carried.
 - Camel, deer and zebra can land the first steps slightly late.
+- The popular cast has no scenes of its own yet. Its characters were checked in still pictures (standing, walking, running,
+  bowing, waving), not in moving video.
+- A staff can touch a hat or helmet in a deep bow. The phoenix perches, flies and glides but cannot walk.
 - New-look and classic characters can share a film, but they were not judged side by side.
 - They draw more slowly than classic ones. Measured live on a test machine with an RTX 4060 laptop-class GPU:
   about 65 frames a second with one, 29 with two, 22 with three. Rendered video is not affected.

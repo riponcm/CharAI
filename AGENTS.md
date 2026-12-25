@@ -11,7 +11,7 @@ CharAI is a 2D character animation engine and agent skill. A person or an animal
 | Add an action | `docs/ACTIONS.md` |
 | Embed or export | `docs/HOSTS.md` |
 
-Characters to reuse or customise (27 people, 15 animals) `docs/CHARACTERS.md`, the classic ones `docs/CLASSIC.md`; speech `docs/SPEECH.md`; pairs `docs/PAIRS.md`; props `docs/PROPS.md`; animals `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`; motion cases `docs/cases/README.md`.
+Characters to reuse or customise (103 people, 29 animals and creatures) `docs/CHARACTERS.md`, the classic ones `docs/CLASSIC.md`; speech `docs/SPEECH.md`; pairs `docs/PAIRS.md`; props `docs/PROPS.md`; animals `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`; motion cases `docs/cases/README.md`.
 
 ## Commands
 

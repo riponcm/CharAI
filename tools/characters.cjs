@@ -2,12 +2,12 @@
 //   gallery/characters.html          the new-look page (cards, copy buttons, every character's file embedded)
 //   gallery/classic-characters.html  the same for the classic (v1) characters
 //   docs/CHARACTERS.md, docs/CLASSIC.md  the tables between their <!-- characters:... --> markers
-//   README.md                        the picture grid between its <!-- characters:grid --> markers, when they are there
+//   README.md                        the group pictures between its <!-- characters:groups --> markers, when they are there
 // Usage: node tools/characters.cjs [--no-readme]        (also: npm run characters)
 // Run it after adding or editing a skin in skins/ or a puppet in extras/puppets/, and after adding its
 // picture docs/img/characters/<name>.png (people: the six poses of node tools/cast.cjs skins/<name>.js out.png; animals:
-// three poses, node tools/beast.cjs; 960 x 540 on warm paper).
-// To add a character: add a line to PEOPLE or ANIMALS below (name, one-line description) and run this.
+// three poses, node tools/beast.cjs; 960 x 540 on warm paper). The popular cast has four poses.
+// To add a character: add a line to PEOPLE, POPULAR, ANIMALS or CREATURES below (name, one-line description) and run this.
 const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 const shell = require('./site/shell.cjs');
@@ -66,6 +66,109 @@ const ANIMALS = [
   ['eagle', 'other', 'An eagle with chocolate wings barred in gold, a cream head and tail and a hooked yellow beak.', 'docs/ANIMALS-V2.md', []],
 ];
 
+// The popular cast: [name, group, title, one line]. People made from the parts in docs/PEOPLE.md. All are original designs of a type.
+const POPULAR = [
+  ['superhero', 'heroes', 'Superhero', 'A broad hero with a dark quiff and a domino mask: teal suit with a sun badge, cream boots and gloves, long marigold cape.'],
+  ['superheroine', 'heroes', 'Superheroine', 'An athletic heroine with a round afro and a gem circlet: violet suit with a lightning bolt, gold bracers and boots, short coral cape.'],
+  ['nighthero', 'heroes', 'Night hero', 'A lean masked hero in a smooth cowl: dark plum suit with a crescent moon, lilac boots and gloves, long ember cape.'],
+  ['ninja', 'heroes', 'Ninja', 'A slim ninja in ink blue: cloth mask, high ponytail, red scarf and sash, wrapped feet and a sword on the back.'],
+  ['samurai', 'heroes', 'Samurai', 'A sturdy samurai with a dark moustache: crimson layered armour, a helmet with a gold crest, and a katana.'],
+  ['knight', 'heroes', 'Knight', 'A knight in steel plate over a blue tunic: open helmet with an ember plume, sword, and a round shield with a gold star.'],
+  ['pirate', 'heroes', 'Pirate', 'A pirate with black curls, an eyepatch and a moustache: skull hat, long plum coat, red sash, tall boots and a sword.'],
+  ['viking', 'heroes', 'Viking', 'A big Viking with a braided ginger beard: horned helmet, fur collar, leather armour, green tunic and an axe.'],
+  ['treasurehunter', 'heroes', 'Treasure hunter', 'A red-haired explorer with a ponytail: cream shirt, khaki shorts, teal scarf, shoulder bag and a burning torch.'],
+  ['cowboy', 'heroes', 'Cowboy', 'A lanky cowboy: wide tan hat, red neckerchief, blue shirt, leather vest with a star badge, jeans and boots.'],
+  ['gladiator', 'heroes', 'Gladiator', 'A muscular gladiator: gold helmet with a red crest, one gold shoulder plate, leather skirt, round shield and spear.'],
+  ['secretagent', 'heroes', 'Secret agent', 'A calm agent with a sleek red bob: sharp black suit, dark glasses and bright soles.'],
+
+  ['spikefighter', 'games', 'Spiky fighter', 'A young fighter with huge spiky teal hair: white sleeveless top, navy sash and wristbands, loose teal trousers.'],
+  ['magicalgirl', 'games', 'Magical girl', 'A girl with pink twin tails and a jewelled tiara: cream dress with a bow, pink gloves and boots, and a star wand.'],
+  ['swordhero', 'games', 'Sword hero', 'A young hero with short dark hair: red tunic, brown belt and pouch, a sword and a round green and gold shield.'],
+  ['robotpilot', 'games', 'Robot pilot', 'A pilot in a white and ember suit: jet helmet with a blue visor, chest panel, back pack and heavy boots.'],
+  ['catstreamer', 'games', 'Cat-eared streamer', 'A young streamer with long lilac hair, cat ears and mint headphones: oversized cream hoodie with a paw print and long socks.'],
+  ['elfmage', 'games', 'Elf mage', 'A slender elf with long silver hair: deep green robe with gold trim, a gold circlet and a staff with a glowing gem.'],
+  ['dwarfsmith', 'games', 'Dwarf blacksmith', 'A short, stout smith with a braided red beard: goggles, leather apron, bracers and a hammer.'],
+  ['orcwarrior', 'games', 'Orc warrior', 'A huge green orc with small tusks and a topknot: leather armour, shoulder guards, bone necklace and an axe.'],
+  ['healer', 'games', 'Healer', 'A gentle healer with a dark braid and a circlet: white and mint robe with a heart, and a green book.'],
+  ['hoodthief', 'games', 'Hooded thief', 'A thief whose glowing eyes shine from a dark teal hood: ragged cloak, belts, tall boots and a lantern.'],
+  ['demonhunter', 'games', 'Demon hunter', 'A swordsman with long black hair and a scar: dark coat with ember edges, crossed strap, tall boots and a katana.'],
+  ['gamer', 'games', 'Gamer', 'A teenager with messy brown hair and a glowing headset: purple number 7 hoodie, grey joggers and a coffee.'],
+
+  ['wizard', 'fairytale', 'Wizard', 'An old wizard with a long white beard: midnight-blue robe, a tall starry hat, curled shoes and a gem staff.'],
+  ['witch', 'fairytale', 'Witch', 'A young witch with wavy orange hair: bent purple hat, ragged purple dress, orange stockings and a broom.'],
+  ['princess', 'fairytale', 'Princess', 'A princess with long dark braids: rose gown with a gold belt, small tiara, necklace and white gloves.'],
+  ['prince', 'fairytale', 'Prince', 'A young prince with a tall gold crown: cream coat with gold buttons, red sash, short blue cape and tall boots.'],
+  ['fairy', 'fairytale', 'Fairy', 'A tiny fairy with dark curls and pointed ears: petal-pink dress, golden wings, bare feet and a star wand.'],
+  ['mermaid', 'fairytale', 'Mermaid', 'A mermaid with midnight-blue hair and a gold circlet: mint top and a coral tail with golden fins. She swims through the air.'],
+  ['genie', 'fairytale', 'Genie', 'A violet genie with pink and gold hair like a flame: cream vest, green sash, gold bracers and a curling tail of smoke.'],
+  ['elfking', 'fairytale', 'Elf king', 'A tall elf king with long pale hair: a crown of gold leaves and an emerald robe with gold edges.'],
+  ['ogre', 'fairytale', 'Ogre', 'A very big ogre with sandy skin, small horns, tusks and a moustache: patched red vest, short blue trousers, bare feet.'],
+  ['goblin', 'fairytale', 'Goblin', 'A small green goblin with huge ears, fangs and a purple mohawk: ragged brown tunic and a lantern.'],
+  ['gnome', 'fairytale', 'Gnome', 'A knee-high gnome with a long white beard: tall red hat, blue tunic and curled shoes.'],
+  ['angel', 'fairytale', 'Angel', 'An angel with brown curls: wide feathered wings, a halo, a white robe with a gold sash and bare feet.'],
+
+  ['vampire', 'spooky', 'Vampire', 'A pale lavender vampire with sleek black hair and fangs: black suit, crimson waistcoat and a red-lined cape with a tall collar.'],
+  ['werewolf', 'spooky', 'Werewolf', 'A grey-brown werewolf with a bushy tail: torn red check shirt, ragged jeans and bare paws.'],
+  ['zombie', 'spooky', 'Zombie', 'A goofy green office zombie: messy hair, stitches, a ragged shirt, a loose tie and patched trousers.'],
+  ['skeleton', 'spooky', 'Skeleton', 'A dancing skeleton gentleman: top hat with a red band, bow tie, a black suit with bones on it and red shoes.'],
+  ['ghost', 'spooky', 'Ghost', 'A blushing mint-white ghost with a pink bow. It floats: the hem trails where legs would be.'],
+  ['mummy', 'spooky', 'Mummy', 'A mummy wrapped in sandy bandages, one bright eye showing: loose end at the back of the head and gold bracelets.'],
+  ['reaper', 'spooky', 'Grim reaper', 'A friendly skull in a long black hooded robe, with a tall scythe.'],
+  ['pumpkinhead', 'spooky', 'Pumpkin-head', 'A thin figure with a carved, glowing pumpkin for a head: ragged brown coat, green scarf, curled shoes and a lantern.'],
+  ['littledevil', 'spooky', 'Little devil', 'A cheeky little red devil with two horns and fangs: black vest with a flame, a pointed tail and a trident.'],
+  ['madscientist', 'spooky', 'Mad scientist', 'A scientist with wild white hair and goggles: lab coat, green gloves and a bubbling pink flask.'],
+
+  ['astronaut', 'space', 'Astronaut', 'An astronaut with a dark bob in a round glass helmet: white suit with ember bands, chest panel and life-support pack.'],
+  ['greenalien', 'space', 'Green alien', 'A small green alien with a big head, huge dark eyes and two antennae: lilac suit with a star and a winged collar.'],
+  ['robotpal', 'space', 'Friendly robot', 'A small cream robot with a smiling screen for a face, an antenna, teal joints and buttons on its chest.'],
+  ['android', 'space', 'Android', 'A porcelain-pale android with a silver bob: slate bodysuit with glowing seams and a round light on the chest.'],
+  ['cyberhacker', 'space', 'Cyberpunk hacker', 'A hacker with magenta hair and a see-through visor: black jacket with neon edges, gloves and bright trainers.'],
+  ['bountyhunter', 'space', 'Bounty hunter', 'A space bounty hunter in rust-coloured armour: open helmet with a blue visor, yellow scarf and a jetpack.'],
+  ['timetraveller', 'space', 'Time traveller', 'A traveller with long auburn hair and a round eyeglass: top hat with a teal band, long brown coat and a cog on a chain.'],
+  ['starcommander', 'space', 'Starship commander', 'A calm commander with grey temples: navy uniform with gold trim, peaked cap, red sash, a medal and tall boots.'],
+
+  ['sherlock', 'legends', 'Sherlock Holmes', 'The detective: deerstalker hat, brown check coat with a cape, red scarf, a pipe and a magnifying glass.'],
+  ['zeus', 'legends', 'Zeus', 'The mighty old god with a white beard: gold laurel, white toga, purple cape and a lightning bolt in his hand.'],
+  ['robinhood', 'legends', 'Robin Hood', 'The archer in forest green: feathered cap, ragged tunic, short cape, tall boots, a bow and a quiver.'],
+  ['kingarthur', 'legends', 'King Arthur', 'The king with a brown beard: gold crown, silver plate armour, a blue cape with a fur collar and a long sword.'],
+  ['santa', 'legends', 'Santa', 'A very round Santa with a long white beard and small glasses: red coat with fur, green mittens and black boots.'],
+  ['monkeyking', 'legends', 'Monkey King', 'The Monkey King with golden fur and a curling tail: gold armour, red sash, a circlet and a long red staff.'],
+  ['redhood', 'legends', 'Red Riding Hood', 'A girl with a brown fringe: bright red hood and cape, cream dress, brown boots and a small lantern.'],
+  ['alice', 'legends', 'Alice', 'A curious girl with long dark hair and a big teal bow: sunny yellow dress, teal stockings and a purple book.'],
+  ['cleopatra', 'legends', 'Cleopatra', 'The queen with a black bob and a gold circlet: white gown, turquoise top and sash, gold bracelets and sandals.'],
+  ['medusa', 'legends', 'Medusa', 'Medusa with sage-green skin and a head full of small friendly snakes: dark green gown, gold belt and bracers.'],
+  ['thor', 'legends', 'Thor', 'Thor as in the old stories, with long red hair and beard: brown tunic, fur collar, iron belt, blue cape and a hammer.'],
+  ['anubis', 'legends', 'Anubis', 'The jackal-headed god with tall gold ears: gold armour, white kilt with a blue sash and a golden crook.'],
+
+  ['angrychef', 'everyday', 'Angry chef', 'A round, cross chef with a curled moustache: tall white hat, white jacket, red neckerchief and checked trousers.'],
+  ['firefighter', 'everyday', 'Firefighter', 'A firefighter with a dark ponytail: red helmet, tan coat with yellow bands, tall boots and an axe on her back.'],
+  ['doctor', 'everyday', 'Doctor', 'A doctor in a teal headscarf and round glasses: white coat over teal scrubs, a stethoscope and a clipboard.'],
+  ['policeofficer', 'everyday', 'Police officer', 'A tall police officer: navy uniform, peaked cap with a star, gold badge, tie, belt and black boots.'],
+  ['teacher', 'everyday', 'Teacher', 'A kind teacher with a grey bun and red glasses: grey cardigan, green skirt, a name badge and a red book.'],
+  ['rockstar', 'everyday', 'Rock star', 'A rock star with a pink mohawk and a star painted on one eye: black jacket, blue jeans, pink soles and a red guitar.'],
+  ['dj', 'everyday', 'DJ', 'A DJ with a small beard, pink glasses and headphones: turquoise and purple jacket and a gold chain.'],
+  ['skateboarder', 'everyday', 'Skateboarder', 'A girl with long brown hair under a yellow beanie: red check shirt, shorts, long socks and a skateboard under her arm.'],
+  ['tiredworker', 'everyday', 'Tired worker', 'An office worker at the end of a long day: messy hair, stubble, a wrinkled shirt, a name badge and a coffee.'],
+  ['grumpyboss', 'everyday', 'Grumpy boss', 'A wide, bald boss with a big grey moustache and cross eyebrows: dark check suit and a red tie.'],
+];
+// The popular creatures: as ANIMALS, with a title at the end.
+const CREATURES = [
+  ['dragon', 'creatures', 'A big teal dragon with orange wings, curved horns, a cream belly and small spikes down its back. It walks, roars and flies.', 'docs/ANIMALS-V2.md', [], 'Dragon'],
+  ['babydragon', 'creatures', 'A round purple baby dragon with big eyes, tiny wings and half an eggshell still on its head.', 'docs/ANIMALS-V2.md', [], 'Baby dragon'],
+  ['unicorn', 'creatures', 'A slender white unicorn with a gold horn, gold hooves and a pink and blue mane and tail.', 'docs/ANIMALS-V2.md', ['bark'], 'Unicorn'],
+  ['trex', 'creatures', 'A cheerful green T. rex with purple stripes, tiny arms, a big head and a cream belly.', 'docs/ANIMALS-V2.md', [], 'T. rex'],
+  ['panda', 'creatures', 'A heavy, round panda chewing a sprig of bamboo.', 'docs/ANIMALS-V2.md', [], 'Panda'],
+  ['fox', 'creatures', 'A slim orange fox with dark legs, a white chest and a thick white-tipped tail.', 'docs/ANIMALS-V2.md', [], 'Fox'],
+  ['wolf', 'creatures', 'A blue-grey wolf with a shaggy ruff, pale legs and light eyes. It howls.', 'docs/ANIMALS-V2.md', [], 'Wolf'],
+  ['penguin', 'creatures', 'A small navy penguin in a red scarf. It waddles, flaps and slides on its belly.', 'docs/ANIMALS-V2.md', [], 'Penguin'],
+  ['capybara', 'creatures', 'A calm, barrel-shaped capybara with an orange balanced on its head.', 'docs/ANIMALS-V2.md', [], 'Capybara'],
+  ['axolotl', 'creatures', 'A smiling pink axolotl with feathery gills and a long flat tail.', 'docs/ANIMALS-V2.md', [], 'Axolotl'],
+  ['shiba', 'creatures', 'A tan and cream Shiba dog with a curled tail and a green neckerchief.', 'docs/ANIMALS-V2.md', [], 'Shiba dog'],
+  ['orangecat', 'creatures', 'A fat orange tabby cat with a round face and a white muzzle and paws.', 'docs/ANIMALS-V2.md', [], 'Fat orange cat'],
+  ['duck', 'creatures', 'A small duck with a glossy green head, a brown chest and a blue wing patch. It quacks.', 'docs/ANIMALS-V2.md', [], 'Duck'],
+  ['phoenix', 'creatures', 'A red and gold phoenix with long tail feathers that end in blue eyes. It perches, flies and glides, but does not walk.', 'docs/ANIMALS-V2.md', [], 'Phoenix'],
+];
+
 // ---------- the classic (v1) characters: kept, and listed apart ----------
 const CLASSIC_PEOPLE = [
   ['classic-mannequin', 'The plain base body: a grey-blue adult in a plain suit. Every number-only person is this body with other numbers.'],
@@ -122,17 +225,18 @@ if (eng.errors.length) throw Error('library failed to load: ' + JSON.stringify(e
 
 function collect(people, animals, classic) {
   const items = [];
-  for (const [name, desc] of people) {
+  for (const row of people) {
+    const [name, group, title, desc] = row.length > 2 ? row : [row[0], 'people', row[0], row[1]];
     const file = 'skins/' + name + '.js', talk = speaks(file);
-    items.push({ name, group: 'people', desc, file, kb: KB(file), kind: classic ? (DRAWN.has(name) ? 'drawn' : 'person') : 'v2', talk,
+    items.push({ name, title, group, person: true, desc, file, kb: KB(file), kind: classic ? (DRAWN.has(name) ? 'drawn' : 'person') : 'v2', talk,
       can: 'Speaking mouths: ' + (talk ? 'yes' : 'no'), use: `actor ${cap(name.replace('classic-', ''))} = skin ${name} at 500`,
       doc: classic ? 'docs/CHARACTER.md' : 'docs/PEOPLE.md' });
   }
-  for (const [name, group, desc, doc, skip] of animals) {
+  for (const [name, group, desc, doc, skip, title = name] of animals) {
     const file = 'extras/puppets/' + name + '.js', pup = eng.lib.puppets[name];
     if (!pup) throw Error('no puppet ' + name);
     const states = Object.keys(pup.states).filter(s => !skip.includes(s));
-    items.push({ name, group, desc, file, kb: KB(file), kind: classic ? 'puppet' : 'beast', states, can: states.join(' '),
+    items.push({ name, title, group, desc, file, kb: KB(file), kind: classic ? 'puppet' : 'beast', states, can: states.join(' '),
       use: `puppet ${cap(name.replace('classic-', ''))} = ${name} at 300`, doc });
   }
   for (const it of items) {
@@ -141,14 +245,19 @@ function collect(people, animals, classic) {
   }
   return items;
 }
-const items = collect(PEOPLE, ANIMALS, false), classic = collect(CLASSIC_PEOPLE, CLASSIC_ANIMALS, true);
-const GROUPS = [['people', 'People'], ['four', 'Four-legged animals'], ['other', 'Other animals']];
+const items = collect([...PEOPLE, ...POPULAR], [...ANIMALS, ...CREATURES], false), classic = collect(CLASSIC_PEOPLE, CLASSIC_ANIMALS, true);
+const POPULAR_GROUPS = [['heroes', 'Heroes and adventure'], ['games', 'Anime and games'], ['fairytale', 'Fairy tales'], ['spooky', 'Spooky'], ['space', 'Space and future'], ['legends', 'Old legends'], ['everyday', 'Everyday people']];
+const GROUPS = [['people', 'People'], ...POPULAR_GROUPS, ['four', 'Four-legged animals'], ['other', 'Other animals'], ['creatures', 'Creatures']];
+const groupsOf = list => GROUPS.filter(([g]) => list.some(i => i.group === g));
+const peopleIn = list => list.filter(i => i.person).length, animalsIn = list => list.length - peopleIn(list);
+// the scenes a character has, for its link (scenes/index.json)
+const inScenes = new Set(JSON.parse(read('scenes/index.json')).flatMap(s => s.characters));
 const by = (g, list = items) => list.filter(i => i.group === g);
 
 // ---------- docs/CHARACTERS.md and docs/CLASSIC.md tables ----------
 function table(g, list, withSpeech) {
-  const extra = g !== 'people' ? 'States' : withSpeech ? 'Speaking' : '';
-  const row = i => `| <a href="../${i.file}"><img src="img/characters/${i.name}.png" width="260" alt="${i.name}"></a> | <a id="${i.name}"></a>**${i.name}** | ${i.desc} | [\`${i.file}\`](../${i.file}) | ${i.kb} |` +
+  const extra = !by(g, list)[0].person ? 'States' : withSpeech ? 'Speaking' : '';
+  const row = i => `| <a href="../${i.file}"><img src="img/characters/${i.name}.png" width="260" alt="${i.title}"></a> | <a id="${i.name}"></a>${i.title === i.name ? `**${i.name}**` : `**${i.title}**<br>\`${i.name}\``} | ${i.desc} | [\`${i.file}\`](../${i.file}) | ${i.kb} |` +
     (extra ? ` ${i.can.replace(/Speaking mouths: /, '')} |` : '');
   return `| Picture | Name | What it is | File | KB |${extra ? ' ' + extra + ' |' : ''}\n| --- | --- | --- | --- | ---: |${extra ? ' --- |' : ''}\n` + by(g, list).map(row).join('\n');
 }
@@ -157,35 +266,34 @@ function fill(text, tag, body) {
   if (i < 0 || j < 0) throw Error('markers for ' + tag + ' not found');
   return text.slice(0, i + a.length) + '\n' + body + '\n' + text.slice(j);
 }
-const count = list => `${list.length} characters: ${by('people', list).length} people, ${by('four', list).length} four-legged animals, ${by('other', list).length} other animals.`;
+const count = list => `${list.length} characters: ${peopleIn(list)} people, ${by('four', list).length} four-legged animals, ${by('other', list).length} other animals${by('creatures', list).length ? `, ${by('creatures', list).length} creatures` : ''}.`;
 let md = read('docs/CHARACTERS.md');
-for (const [g] of GROUPS) md = fill(md, g, table(g, items, false));
+for (const [g] of groupsOf(items).filter(([g]) => !POPULAR_GROUPS.some(p => p[0] === g))) md = fill(md, g, table(g, items, false));
+md = fill(md, 'popular', POPULAR_GROUPS.map(([g, t]) => `### ${t}\n\n${table(g, items, false)}`).join('\n\n'));
 md = fill(md, 'count', count(items));
 write('docs/CHARACTERS.md', md);
 let old = read('docs/CLASSIC.md');
-for (const [g] of GROUPS) old = fill(old, 'classic-' + g, table(g, classic, true));
+for (const [g] of groupsOf(classic)) old = fill(old, 'classic-' + g, table(g, classic, true));
 old = fill(old, 'classic-count', count(classic));
 write('docs/CLASSIC.md', old);
 
-// ---------- README grid (skipped when the README has no markers) ----------
+// ---------- README: one picture per popular group (skipped when the README has no markers) ----------
 const readme = read('README.md');
+const posters = [...POPULAR_GROUPS, ['creatures', 'Creatures']];
 if (process.argv.includes('--no-readme')) console.log('README.md left alone (--no-readme)');
-else if (readme.includes('<!-- characters:grid -->') && readme.includes('<!-- /characters:grid -->')) {
-  const cells = items.map(i => `<td align="center" width="16%"><a href="${i.file}"><img src="${IMG}${i.name}.png" width="100%" alt="${i.name}"></a><br><a href="docs/CHARACTERS.md#${i.name}">${i.name}</a></td>`);
-  let grid = '<table>\n';
-  for (let k = 0; k < cells.length; k += 6) grid += '<tr>' + cells.slice(k, k + 6).join('') + '</tr>\n';
-  grid += '</table>';
-  write('README.md', fill(readme, 'grid', grid));
-} else console.warn('README.md has no characters:grid markers: the picture grid was skipped');
+else if (readme.includes('<!-- characters:groups -->')) {
+  write('README.md', fill(readme, 'groups', posters.map(([g, t]) => `### ${t}\n\n<a href="https://riponcm.github.io/CharAI/gallery/characters.html#${g}"><img src="docs/img/cast/${g}.webp" width="100%" alt="${esc(t)}: ${esc(by(g).map(i => i.title).join(', '))}"></a>`).join('\n\n')));
+} else console.warn('README.md has no characters:groups markers: the group pictures were skipped');
 
 // ---------- gallery/characters.html ----------
+const poses = i => (i.group === 'people' ? 'six' : i.person || i.group === 'creatures' ? 'four' : 'three') + ' poses';
 const card = i => `<article class="card" id="${i.name}" data-name="${i.name}" data-file="${i.file}" data-kind="${i.kind}" data-doc="${i.doc}" data-use="${esc(i.use)}" data-can="${esc(i.can)}" data-kb="${i.kb}">
-<a class="pic" href="../${IMG}${i.name}.png"><img src="../${IMG}${i.name}.png" width="960" height="540" loading="lazy" alt="${esc(i.name)}: ${i.group === 'people' ? 'six poses' : 'three poses'}"></a>
+<a class="pic" href="../${IMG}${i.name}.png"><img src="../${IMG}${i.name}.png" width="960" height="540" loading="lazy" alt="${esc(i.title)}: ${poses(i)}"></a>
 <div class="cap">
-<h3>${i.name}</h3>
+<h3>${esc(i.title)}</h3>
 <p>${esc(i.desc)}</p>
-<p class="meta"><code>${i.file}</code>, ${i.kb} KB. ${i.group === 'people' ? esc(i.can) + '.' : 'States: ' + esc(i.can) + '.'}</p>${i.kind === 'v2' || i.kind === 'beast' ? `
-<p class="meta"><a href="scenes.html#${i.name}">Scenes with ${i.name}</a></p>` : ''}
+<p class="meta"><code>${i.file}</code>, ${i.kb} KB. ${i.person ? esc(i.can) + '.' : 'States: ' + esc(i.can) + '.'}</p>${inScenes.has(i.name) ? `
+<p class="meta"><a href="scenes.html#${i.name}">Scenes with ${esc(i.title)}</a></p>` : ''}
 <pre class="use" tabindex="0">${esc(i.use)}</pre>
 <div class="btns"><button type="button" class="copy" data-what="use">Copy use line</button><button type="button" class="copy main" data-what="prompt">Copy prompt to customise</button></div>
 <script type="text/plain" class="file">${i.src.replace(/<\/script/gi, '<\\/script')}</script>
@@ -213,21 +321,26 @@ code { font-size:.9em; background:var(--raised); padding:0 4px; border-radius:4p
 .btns button.main { background:var(--raised); }
 .btns button.done { border-color:var(--accent); box-shadow:inset 0 -3px 0 var(--accent); }
 .tools { display:flex; gap:8px 18px; align-items:center; flex-wrap:wrap; }
+.find { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:16px 0 0; }
+.find input { font:1rem var(--sans); color:var(--ink); background:var(--card); border:1px solid var(--edge); border-radius:10px; padding:8px 14px; min-height:44px; width:min(100%,340px); }
+.find span { color:var(--second); }
+.card[hidden], section[hidden] { display:none; }
 .note { color:var(--second); font-size:.92rem; margin:32px 0 0; }
 @media (max-width:480px) { .btns button { flex:1 1 100%; } }
 `;
 
 // Search data for the library page: the collection and its characters by name.
 const ldOf = o => [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: o.title, description: o.meta, url: shell.url(o.file), isPartOf: { '@id': shell.SITE + '#site' },
-  mainEntity: { '@type': 'ItemList', itemListElement: o.list.slice(0, 50).map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: cap(i.name.replace('classic-', '')), url: shell.url(o.file) + '#' + i.name })) } }];
+  mainEntity: { '@type': 'ItemList', itemListElement: o.list.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.title === i.name ? cap(i.name.replace('classic-', '')) : i.title, url: shell.url(o.file) + '#' + i.name })) } }];
 
 const body = o => `<div class="s-top">
   <h1>${o.h1}</h1>
   <p class="s-lead">${o.lead}</p>
   <ol class="steps">${o.steps}</ol>
-  <div class="tools"><a href="#people">People</a><a href="#four">Four-legged animals</a><a href="#other">Other animals</a>${o.links}</div>
+  <div class="tools">${groupsOf(o.list).map(([g, t]) => `<a href="#${g}">${t}</a>`).join('')}${o.links}</div>
+  <div class="find" role="search"><label for="find">Find a character</label><input type="search" id="find" placeholder="dragon, chef, red cape" autocomplete="off"><span id="found" role="status">${o.list.length} characters</span></div>
 </div>
-${GROUPS.map(([g, t]) => `<section aria-labelledby="h-${g}"><h2 id="${g}"><span id="h-${g}">${t}</span> (${by(g, o.list).length})</h2>\n<div class="grid">\n${by(g, o.list).map(card).join('\n')}\n</div></section>`).join('\n')}
+${groupsOf(o.list).map(([g, t]) => `<section aria-labelledby="h-${g}"><h2 id="${g}"><span id="h-${g}">${t}</span> (${by(g, o.list).length})</h2>\n<div class="grid">\n${by(g, o.list).map(card).join('\n')}\n</div></section>`).join('\n')}
 <p class="note">${o.foot} Apache License 2.0; see <a href="https://github.com/riponcm/CharAI/blob/main/LICENSE">LICENSE</a>.</p>`;
 
 const SCRIPT = `
@@ -273,6 +386,15 @@ document.addEventListener('click',function(ev){
     clearTimeout(b._t); b._t=setTimeout(function(){ b.textContent=label; b.classList.remove('done'); },2000);
   });
 });
+var box=document.getElementById('find'), found=document.getElementById('found'), cards=[].slice.call(document.querySelectorAll('.card'));
+var texts=cards.map(function(c){ return (c.dataset.name+' '+c.querySelector('h3').textContent+' '+c.querySelector('.cap p').textContent+' '+c.closest('section').querySelector('h2').textContent).toLowerCase(); });
+function find(){
+  var words=box.value.toLowerCase().split(/\\s+/).filter(Boolean), n=0;
+  cards.forEach(function(c,i){ c.hidden=!words.every(function(w){ return texts[i].indexOf(w)>=0; }); if(!c.hidden) n++; });
+  [].forEach.call(document.querySelectorAll('main section'),function(s){ s.hidden=!s.querySelector('.card:not([hidden])'); });
+  found.textContent=n?n+(n===1?' character':' characters'):'No character matches. Try one word, such as a colour or a job.';
+}
+box.addEventListener('input',find); if(box.value) find();
 })();
 `;
 const page = o => shell.page({ file: o.file, active: 'characters', title: o.title, desc: o.meta, body: body(o), css: CSS, script: SCRIPT, ld: o.file === 'gallery/characters.html' ? ldOf(o) : [], crumbs: o.crumbs })
@@ -281,13 +403,12 @@ const page = o => shell.page({ file: o.file, active: 'characters', title: o.titl
      skins/ or extras/puppets/, its picture in docs/img/characters/, and its line in the roster at the top of tools/characters.cjs, then run it.
      Each card embeds the character's whole file; "Copy prompt to customise" builds a prompt for an AI agent from it. -->
 `);
-const animalsIn = list => by('four', list).length + by('other', list).length;
 const BLOB = 'https://github.com/riponcm/CharAI/blob/main/';
 write('gallery/characters.html', page({ file: 'gallery/characters.html', list: items, h1: 'Character library',
-  title: `CharAI characters: ${items.length} people and animals to use`,
-  meta: `${items.length} ready-made CharAI characters (${by('people', items).length} people and ${animalsIn(items)} animals), free to reuse under Apache 2.0. Copy the script line that uses one, or a prompt for your agent.`,
-  lead: `${items.length} characters made with CharAI, a 2D character animation engine: ${by('people', items).length} people and ${animalsIn(items)} animals, in the new look. They are free to reuse under Apache 2.0, in any film, by name. The characters from v1 are kept on the <a href="classic-characters.html">classic characters</a> page.`,
-  steps: '<li>Pick a character. The picture is its six poses (people) or three poses (animals).</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li>',
+  title: `CharAI characters: ${items.length} people, animals and creatures to use`,
+  meta: `${items.length} free 2D characters: ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures, from knights to dragons. Copy a script line or a prompt for your agent.`,
+  lead: `${items.length} characters made with CharAI, a 2D character animation engine: ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures, in the new look. They are free to reuse under Apache 2.0, in any film, by name. The characters from v1 are kept on the <a href="classic-characters.html">classic characters</a> page.`,
+  steps: '<li>Pick a character. The picture shows it in three to six poses.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li>',
   
   links: `<a href="classic-characters.html">Classic (v1)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/CHARACTERS.md">Catalogue on GitHub</a>`,
   foot: `People are skins in <code>skins/</code>: write <code>actor Name = skin &lt;name&gt; at 500</code> in any film. Animals are puppets in <code>extras/puppets/</code>: <code>puppet Rex = dog at 300</code>. How to customise one, with tested recipes: <a href="${BLOB}docs/CHARACTERS.md">docs/CHARACTERS.md</a>.` }));
@@ -298,4 +419,5 @@ write('gallery/classic-characters.html', page({ file: 'gallery/classic-character
   steps: '<li>Pick a character.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li>',
   links: `<a href="characters.html">New characters</a><a href="cases.html">Motion library (classic)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/CLASSIC.md">docs/CLASSIC.md</a>`,
   foot: `People: <code>actor Kai = skin classic-kai at 200</code>. Animals: <code>puppet Rex = classic-dog at 300</code>. How to customise one, with six tested recipes: <a href="${BLOB}docs/CLASSIC.md">docs/CLASSIC.md</a>.` }));
+module.exports = { posters: posters.map(([g, t]) => ({ group: g, title: t, names: by(g).map(i => i.title) })), people: peopleIn(items), animals: animalsIn(items) };
 console.log(`wrote gallery/characters.html, gallery/classic-characters.html, docs/CHARACTERS.md and docs/CLASSIC.md tables (${count(items)} classic: ${classic.length})`);

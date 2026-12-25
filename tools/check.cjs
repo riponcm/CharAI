@@ -19,7 +19,7 @@ function loadEngine(filmDir) {
     try { vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(file, 'utf8') + '\n})', { filename: file }).call(globalThis); }
     catch (e) { errors.push({ file: path.relative(process.cwd(), file), message: e.message }); }
   };
-  for (const f of ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(path.join(ROOT, 'src', f))) run(path.join(ROOT, 'src', f));
+  for (const f of ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'drake.js', 'biped.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(path.join(ROOT, 'src', f))) run(path.join(ROOT, 'src', f));
   for (const kind of KINDS) for (const dir of [kindDir(kind), filmDir && path.join(filmDir, kind)]) {
     if (!dir || !fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort()) run(path.join(dir, f));
@@ -52,7 +52,7 @@ function build(filmDir) {
   const { CharScript } = loadEngine(filmDir);
   const P = CharScript.parse(text);
   const files = [];
-  for (const f of ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(path.join(ROOT, 'src', f))) files.push(path.join(ROOT, 'src', f));
+  for (const f of ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'drake.js', 'biped.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(path.join(ROOT, 'src', f))) files.push(path.join(ROOT, 'src', f));
   const want = { skins: [], sets: P.sets.map(s => s.name), puppets: P.puppets.map(p => p.kind), props: P.props.map(p => p.kind),
     // action files the script calls, plus the ones the stage adds itself (a step to close a gap, picking up a prop)
     actions: ['stepback', 'pickup'].concat(...P.statements.filter(st => st.kind === 'actor').map(st => st.calls.map(c => c.name))) };

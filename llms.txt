@@ -1,6 +1,6 @@
 # CharAI
 
-> CharAI is an open-source (Apache 2.0) 2D character animation engine and agent skill. An AI agent, or a person, writes a person or an animal as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. 27 people and 15 animals in the new look (the v1 characters are kept as classic-<name>) and 206 short ready scenes. Characters only (the host supplies scenery); people turn between side, three-quarter and front, with no back view; no runtime dependencies, one script file `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version 2.0.1.
+> CharAI is an open-source (Apache 2.0) 2D character animation engine and agent skill. An AI agent, or a person, writes a person or an animal as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. 132 characters in the new look: 103 people and 29 animals and creatures, from everyday people to knights, wizards, robots and dragons (the v1 characters are kept as classic-<name>) and 206 short ready scenes. Characters only (the host supplies scenery); people turn between side, three-quarter and front, with no back view; no runtime dependencies, one script file `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version 2.1.0.
 
 ## The skill
 
@@ -13,7 +13,7 @@
 ## Documents
 
 - [docs/SCENES.md](https://github.com/riponcm/CharAI/blob/main/docs/SCENES.md): 206 ready scripts, 5 seconds or less each, in scenes/: copy the nearest one and change it.
-- [docs/CHARACTERS.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md): Character library: 27 people and 15 animals free to reuse and customise.
+- [docs/CHARACTERS.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md): Character library: 103 people and 29 animals and creatures free to reuse and customise.
 - [docs/CLASSIC.md](https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md): The classic (v1) characters, used as classic-<name>.
 - [docs/PEOPLE.md](https://github.com/riponcm/CharAI/blob/main/docs/PEOPLE.md): Make a new-look person: one data file of sizes, colours and clothes by name.
 - [docs/ANIMALS-V2.md](https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-V2.md): Make a new-look animal: copy the nearest file, change numbers and colours.
@@ -87,9 +87,9 @@
 
 ## Website
 
-- [CharAI: 2D character animation engine and AI agent skill](https://riponcm.github.io/CharAI/): Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. 42 characters, 206 scenes.
-- [CharAI playground: click an action and watch it act](https://riponcm.github.io/CharAI/playground/): Try CharAI in your browser. Pick one of 42 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.
-- [CharAI characters: 42 people and animals to use](https://riponcm.github.io/CharAI/gallery/characters.html): 42 ready-made CharAI characters (27 people and 15 animals), free to reuse under Apache 2.0. Copy the script line that uses one, or a prompt for your agent.
+- [CharAI: 2D character animation engine and AI agent skill](https://riponcm.github.io/CharAI/): Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. 132 characters, 206 scenes.
+- [CharAI playground: click an action and watch it act](https://riponcm.github.io/CharAI/playground/): Try CharAI in your browser. Pick one of 132 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.
+- [CharAI characters: 132 people, animals and creatures to use](https://riponcm.github.io/CharAI/gallery/characters.html): 132 free 2D characters: 103 people and 29 animals and creatures, from knights to dragons. Copy a script line or a prompt for your agent.
 - [CharAI scenes: 206 short films to copy and change](https://riponcm.github.io/CharAI/gallery/scenes.html): 206 CharAI scenes, each a small text script of 5 seconds or less with its clip. Copy the script, or a ready prompt for your AI agent.
 
 ## Website: guide

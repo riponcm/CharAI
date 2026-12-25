@@ -19,11 +19,12 @@ function roster() {
     if (!m) throw Error('cannot find the ' + name + ' list in tools/characters.cjs');
     return new Function('return ' + m[1])();
   };
-  return { people: take('PEOPLE'), animals: take('ANIMALS'), classicPeople: take('CLASSIC_PEOPLE'), classicAnimals: take('CLASSIC_ANIMALS') };
+  return { people: take('PEOPLE'), popular: take('POPULAR'), animals: take('ANIMALS'), creatures: take('CREATURES'), classicPeople: take('CLASSIC_PEOPLE'), classicAnimals: take('CLASSIC_ANIMALS') };
 }
 
 // a short name to start each animal with (the ones the docs use), people simply get their own name
-const PET = { dog: 'Rex', cat: 'Mimi', tiger: 'Tig', lion: 'Leo', deer: 'Doe', zebra: 'Zuri', camel: 'Cleo', elephant: 'Tembo', bear: 'Bruno', lamb: 'Lulu', bird: 'Pip', snake: 'Sable', frog: 'Fern', monkey: 'Miko', eagle: 'Aru' };
+const PET = { dog: 'Rex', cat: 'Mimi', tiger: 'Tig', lion: 'Leo', deer: 'Doe', zebra: 'Zuri', camel: 'Cleo', elephant: 'Tembo', bear: 'Bruno', lamb: 'Lulu', bird: 'Pip', snake: 'Sable', frog: 'Fern', monkey: 'Miko', eagle: 'Aru',
+  dragon: 'Ember', babydragon: 'Spark', unicorn: 'Luna', trex: 'Tiny', panda: 'Bao', fox: 'Rusty', wolf: 'Ash', penguin: 'Pippin', capybara: 'Coco', axolotl: 'Axel', shiba: 'Mochi', orangecat: 'Biscuit', duck: 'Quill', phoenix: 'Blaze' };
 // how big to draw an animal on a 1280 px stage (puppet scale=); the rest is worked out from the puppet's own height
 const SCALE = { snake: 1.6, eagle: 1.5, elephant: 0.85, camel: 0.8, bear: 1.1, 'classic-snake': 1.6, 'classic-eagle': 1.5, 'classic-elephant': 0.8, 'classic-camel': 0.7, 'classic-bear': 0.7 };
 // an animal's first state is not always one you can see (the bear starts lurking in the dark): say which line to write first
@@ -74,17 +75,19 @@ function data() {
   const R = roster(), chars = [];
   const base = id => id.replace('classic-', '');
   const person = (id, desc, classic) => chars.push(Object.assign({ id, group: 'people', pet: cap(base(id)), desc }, classic ? { classic: 1 } : {}));
-  const animal = ([id, group, desc, , skip], classic) => {
+  const animal = ([id, group, desc, , skip, title], classic) => {
     const pup = eng.lib.puppets[id];
     if (!pup) throw Error('no puppet ' + id);
     const scale = SCALE[id] || clamp(Math.round(220 / pup.height * 10) / 10, 0.7, 4);
     const c = { id, group, pet: PET[base(id)] || cap(base(id)), desc, scale, acts: actsFor(id, pup, skip) };
+    if (title) c.title = title;
     if (START[id]) c.start = START[id];
     if (classic) c.classic = 1;
     chars.push(c);
   };
   for (const [id, desc] of R.people) person(id, desc);
-  for (const a of R.animals) animal(a);
+  for (const [id, cat, title, desc] of R.popular) chars.push({ id, group: 'people', cat, title, pet: cap(id), desc });
+  for (const a of [...R.animals, ...R.creatures]) animal(a);
   for (const [id, desc] of R.classicPeople) person(id, desc, true);
   for (const a of R.classicAnimals) animal(a, true);
   const ls = (dir, strip) => fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.js')).map(f => f.replace(/[.]js$/, '')).sort();
@@ -101,7 +104,7 @@ function block() {
   L.push('const PROP_FILES = ' + js(d.props) + ';');
   L.push('const ACTION_FILES = ' + js(d.actions) + ';');
   L.push('const SCENE_ACTION_FILES = ' + js(d.sceneActions) + ';');
-  L.push('// id, group (people, four = four-legged, other), a name to start with, one line, puppet scale, first line to write, classic (v1), buttons [label, call, kind, doc, distance]');
+  L.push('// id, group (people, four = four-legged, other, creatures), cat (the popular people: their group in the list), title (shown instead of the id), a name to start with, one line, puppet scale, first line to write, classic (v1), buttons [label, call, kind, doc, distance]');
   L.push('const CHARS = [');
   d.chars.forEach((c, i) => L.push('  ' + js(c) + (i < d.chars.length - 1 ? ',' : '')));
   L.push('];');

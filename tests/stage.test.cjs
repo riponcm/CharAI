@@ -133,7 +133,7 @@ test('time order, overlap and past-end', () => {
 });
 
 test('library diagnostics: set, variant, skin, puppet, state, prop, place', () => {
-  const P = CharScript.parse('film "x" 5s\nset hilside noon\nactor A = skin nobody at 100\npuppet B = dragon at 100\npuppet C = classic-bird at nowhere\nprop bucket\n' +
+  const P = CharScript.parse('film "x" 5s\nset hilside noon\nactor A = skin nobody at 100\npuppet B = griffin at 100\npuppet C = classic-bird at nowhere\nprop bucket\n' +
     '1 C: dance\n2 C: fly()\n1 A: hold(lamp)\n2 A: walk(to=hiltop)\n3 cam: zoom(0.5)');
   const v = CharScript.validate(P, lib);
   const c = v.map(d => d.code);

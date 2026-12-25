@@ -1,6 +1,6 @@
 {
   "name": "charai-engine",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "private": true,
   "description": "CharAI: open-source 2D character animation engine and agent skill. Draw a person or an animal once as a small data file, direct it with a .char script. No runtime dependencies, deterministic seek(t).",
   "keywords": [

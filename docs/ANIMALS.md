@@ -1,6 +1,6 @@
 # Animals
 
-The 15 animals in their new look are files in `extras/puppets/` ([ANIMALS-V2.md](ANIMALS-V2.md) makes a new one). The drawings from before v2.0.0 are `classic-<name>`. States, arguments and gaits below hold for both; the body numbers, parts and the "Make a new animal" steps describe the classic format.
+The 29 animals and creatures in the new look are files in `extras/puppets/` ([ANIMALS-V2.md](ANIMALS-V2.md) makes a new one). The drawings from before v2.0.0 are `classic-<name>`. States, arguments and gaits below hold for both; the body numbers, parts and the "Make a new animal" steps describe the classic format.
 
 Four-legged animals are puppets built on `src/quad.js` (`CharQuad`): body numbers, a palette and a drawn head. The engine supplies skeleton, gaits, behaviours, springs and the simple parts (mane, antlers, horns, hump, stripes, spots). Four-legged: `dog`, `cat`, `tiger`, `deer`, `lion`, `zebra`, `camel`, `lamb`, `bear`; `bird` is a small hand-made puppet (`perch`, `hop(to)`, `flap`, `fly(to)`, `peck`, `sing`, `flutter`). Snake and frog are in [ANIMALS-OTHER.md](ANIMALS-OTHER.md); elephant, monkey and eagle in [ANIMALS-MORE.md](ANIMALS-MORE.md).
 

@@ -7,7 +7,7 @@ const exists = p => fs.existsSync(path.join(root, p));
 const read = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n').trim();
 const pkg = JSON.parse(read('package.json'));
 
-const summary = 'CharAI is an open-source (Apache 2.0) 2D character animation engine and agent skill. An AI agent, or a person, writes a person or an animal as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. 27 people and 15 animals in the new look (the v1 characters are kept as classic-<name>) and 206 short ready scenes. Characters only (the host supplies scenery); people turn between side, three-quarter and front, with no back view; no runtime dependencies, one script file `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version ' + pkg.version + '.';
+const summary = 'CharAI is an open-source (Apache 2.0) 2D character animation engine and agent skill. An AI agent, or a person, writes a person or an animal as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. 132 characters in the new look: 103 people and 29 animals and creatures, from everyday people to knights, wizards, robots and dragons (the v1 characters are kept as classic-<name>) and 206 short ready scenes. Characters only (the host supplies scenery); people turn between side, three-quarter and front, with no back view; no runtime dependencies, one script file `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version ' + pkg.version + '.';
 
 const sections = [
   ['The skill', [
@@ -19,7 +19,7 @@ const sections = [
   ]],
   ['Documents', [
     ['docs/SCENES.md', '206 ready scripts, 5 seconds or less each, in scenes/: copy the nearest one and change it.'],
-    ['docs/CHARACTERS.md', 'Character library: 27 people and 15 animals free to reuse and customise.'],
+    ['docs/CHARACTERS.md', 'Character library: 103 people and 29 animals and creatures free to reuse and customise.'],
     ['docs/CLASSIC.md', 'The classic (v1) characters, used as classic-<name>.'],
     ['docs/PEOPLE.md', 'Make a new-look person: one data file of sizes, colours and clothes by name.'],
     ['docs/ANIMALS-V2.md', 'Make a new-look animal: copy the nearest file, change numbers and colours.'],

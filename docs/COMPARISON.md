@@ -5,7 +5,7 @@
 | | Without CharAI | With CharAI |
 | --- | --- | --- |
 | A character | re-coded inside every film; in the baseline runs the agent rebuilt a body and its poses each time (13.9 KB of figures and 27.6 KB of poses in the silhouette film) | one file, reused unchanged in every scene: 0.9 to 1.4 KB for a new-look person, 1.3 to 2.2 KB in v1 |
-| Cost of a new character | part of each film's cost, not separable | v1: about 41,800 Claude Sonnet tokens. v2: about 28,600 per person, including four short scenes with that person (15 people and 60 scenes in one run) |
+| Cost of a new character | part of each film's cost, not separable | v1: about 41,800 Claude Sonnet tokens. v2: about 28,600 per person, including four short scenes with that person (15 people and 60 scenes in one run), or about 6,700 without scenes, from ready parts and a written design (76 people in one run) |
 | Animation code for a 30-second episode | 28.6 to 29.1 KB | 5.9 to 6.3 KB (script plus new actions) |
 | Two 30-second episodes on Claude Sonnet | 667,202 tokens, 74 minutes | 425,057 tokens, 25 minutes |
 | Two 30-second episodes on Claude Opus | 532,368 tokens, 39 minutes | 477,333 tokens, 33 minutes |

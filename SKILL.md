@@ -24,7 +24,7 @@ It works if the second prints `OK:` and the third writes the PNG. Sheet, look, c
 | "a film of a girl waving", "two friends hug", "a dog trots in" | Start from a scene, then Write a film |
 | "a longer story", "keep the same character" | One character, a long film |
 | "a fat chef", "a grandmother with a cane" | Draw a character (or use one from the cast) |
-| "a fox", "a grey cat" | A new animal |
+| "an otter", "a grey cat" | A new animal (look in the cast first) |
 | "make him do a cartwheel" | Add an action (`ls actions/` first) |
 | "put it on my page", "MP4", "transparent video" | Embed or export |
 
@@ -33,6 +33,18 @@ It works if the second prints `OK:` and the third writes the PNG. Sheet, look, c
 Use any by name, no copying. People (`actor Mia = skin mia at 500`): mia child in a yellow raincoat, tess schoolgirl with pigtails, ren small girl in dungarees, finn red-haired boy, kai boy with a red scarf, toddler three-year-old, tot baby toddler, pia sporty girl, teen lanky boy, skye girl with headphones, zuri woman in dungarees, nora practical woman, vera tall elegant woman, tallwoman dreamy giantess, duchess haughty lady, rosa big woman in a gown, athlete sprinter, titan huge strongman, bigman shy big man, baker chef, bram bearded sailor, captain old sea captain, otto tall stooped man, gramps cheerful grandpa, gran small old lady, oldman old man with a cane, mannequin plain base.
 
 Animals (`puppet Rex = dog at 300`): dog terrier, cat black cat, tiger striped, lion maned, bear brown, deer stag, zebra striped, camel blanketed, lamb woolly, elephant grey-blue, monkey chestnut, eagle flying, bird songbird, frog green, snake honey-coloured.
+
+The popular cast, people too (`actor Merlin = skin wizard at 300`):
+
+- Heroes: superhero superheroine nighthero ninja samurai knight pirate viking treasurehunter cowboy gladiator secretagent
+- Games: spikefighter magicalgirl swordhero robotpilot catstreamer elfmage dwarfsmith orcwarrior healer hoodthief demonhunter gamer
+- Fairy tales: wizard witch princess prince fairy mermaid genie elfking ogre goblin gnome angel
+- Spooky: vampire werewolf zombie skeleton ghost mummy reaper pumpkinhead littledevil madscientist
+- Space: astronaut greenalien robotpal android cyberhacker bountyhunter timetraveller starcommander
+- Legends: sherlock zeus robinhood kingarthur santa monkeyking redhood alice cleopatra medusa thor anubis
+- Everyday: angrychef firefighter doctor policeofficer teacher rockstar dj skateboarder tiredworker grumpyboss
+
+Creatures (`puppet Ember = dragon at 300`): dragon babydragon unicorn trex panda fox wolf penguin capybara axolotl shiba orangecat duck phoenix. Their states: `docs/CHARACTERS.md`. When someone asks for a famous owned character, use or draw an original of that type instead.
 
 The older drawings are `classic-<name>` (`skin classic-kai`, `puppet Rex = classic-dog at 300`). Props: `ball box chair door lantern loaf thorn`. Pictures: `docs/CHARACTERS.md`.
 

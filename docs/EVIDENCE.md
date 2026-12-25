@@ -133,8 +133,12 @@ These break-evens cover the early engine only. The later stages added far more b
 | 2 more people, after the guide was improved | Sonnet | 75,822, no failed checks |
 | 5 people and 20 scenes | Sonnet, two agents | 281,045 |
 | 15 people and 60 scenes | Sonnet, two agents | 428,686 (about 28,600 per person with four scenes) |
+| 76 people of the popular cast, no scenes | Sonnet, four agents | about 507,000 (about 6,700 per person) |
+| The new parts for them: hats, masks, armour, robes and more | Sonnet, three agents | about 795,000 |
+| Wings, tails, things to hold, and 14 creatures | Opus, two agents | about 420,000 |
 
 - After the guide tests, three of the four people were adjusted by hand. After the last run, six people, two scenes and the timing of three scripts were adjusted by hand.
+- The 76 people were drawn from a written design for each one, made by Claude Opus and not counted. About ten of them were adjusted by hand afterwards.
 - A person is a file of 0.9 to 1.4 KB. The 206 scene scripts average 200 bytes.
 - The 15 animals and the two-character actions needed new engine code and were made by Claude Opus. The animals were not counted separately; the two-character and animal-encounter work was at least 939,000 Opus tokens and 447,000 Sonnet tokens.
 - Live speed at 1280x720 on an RTX 4060: one person about 65 frames a second, two 29, three 22. Slower computers will do worse. Rendered videos are not affected.
