@@ -1,8 +1,11 @@
 // Writes the scene pictures in README.md from scenes/index.json: every scene, one row per character.
 // Usage: node tools/readme.cjs            (run tools/scenes.cjs first when scenes changed)
 //        node tools/readme.cjs --check    exit 1 when the readme is out of date
+// Every picture address is made absolute, on the website: GitHub's own file server refuses some requests when a page
+// asks for many pictures (503 "max_conn reached"), and visitors then see broken pictures. Links stay relative.
 // It fills the text between <!-- scenes:together --> <!-- scenes:people --> <!-- scenes:animals --> and their closing markers.
 const fs = require('node:fs'), path = require('node:path');
+const { sitePics } = require('./site/shell.cjs');
 const ROOT = path.join(__dirname, '..'), FILE = path.join(ROOT, 'README.md');
 const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'scenes', 'index.json'), 'utf8')), all = Array.isArray(j) ? j : j.scenes;
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -26,6 +29,7 @@ for (const [k, v] of Object.entries(out)) {
   if (i < 0 || e < i) { console.error(`README.md has no ${a} ... ${b}`); process.exit(1); }
   md = md.slice(0, i + a.length) + '\n' + v + '\n' + md.slice(e);
 }
+md = sitePics(md, 'README.md');
 const shown = (md.match(/media\/scenes\/[\w-]+\.webp/g) || []).length;
 if (shown !== all.length) { console.error(`README.md shows ${shown} of ${all.length} scenes`); process.exit(1); }
 if (process.argv.includes('--check')) { if (md !== old) { console.error('README.md is out of date: run node tools/readme.cjs'); process.exit(1); } console.log('README.md is up to date: ' + shown + ' scenes'); }

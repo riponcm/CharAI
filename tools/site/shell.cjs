@@ -74,4 +74,12 @@ function write(file, text) {
   const f = path.join(root, file), old = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null, s = old && old.includes('\r\n') ? text.replace(/\r?\n/g, '\r\n') : text;
   if (old === s) return false; fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); return true;
 }
-module.exports = { root, SITE, GH, NAV, esc, up, url, head, header, footer, page, charHtml, code, write, jsonld };
+// Picture addresses in a Markdown file made absolute, on the website. GitHub's own file server refuses some requests
+// when a page asks for many pictures (503 "max_conn reached") and visitors see broken ones. Links stay relative.
+const sitePics = (md, file) => md.replace(/\b(src|srcset)="(?!https?:|data:)([^"]+)"/g, (_, k, u) => {
+  const p = path.posix.normalize(path.posix.join(path.posix.dirname(file), u));
+  if (!fs.existsSync(path.join(root, p))) throw Error(file + ' shows a picture that is not in the repository: ' + u);
+  return `${k}="${SITE}${p}"`;
+});
+
+module.exports = { sitePics, root, SITE, GH, NAV, esc, up, url, head, header, footer, page, charHtml, code, write, jsonld };

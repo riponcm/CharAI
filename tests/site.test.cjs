@@ -70,3 +70,12 @@ test('website: no page loads anything from another site', () => {
     assert.ok(/rel="canonical"/.test(m[0]), `${p.file}: ${m[1]}`);
   }
 });
+
+test('pictures in the readme and the picture lists load from the website', () => {
+  // GitHub's file server refuses some requests on pages with many pictures; relative addresses would bring that back
+  const { sitePics, root } = require('../tools/site/shell.cjs'), fs = require('node:fs'), path = require('node:path');
+  for (const f of ['README.md', 'docs/SCENES.md', 'docs/CLASSIC.md', 'docs/CHARACTERS.md', 'docs/cases/README.md']) {
+    const md = fs.readFileSync(path.join(root, f), 'utf8');
+    require('node:assert').ok(sitePics(md, f) === md, f + ' has a relative picture address');
+  }
+});

@@ -89,7 +89,7 @@ ${groups.map(g => `[${g.title}](#${g.title.toLowerCase().replace(/[^a-z0-9 -]/g,
 `;
   const cell = s => String(s).replace(/\|/g, '\\|');
   const row = r => `| <a href="../media/scenes/${r.slug}.mp4"><img src="../media/scenes/${r.slug}.webp" width="160" alt="${esc(cell(r.title))}"></a> | [${cell(r.title)}](../scenes/${r.slug}.char)${r.actions.map(a => `<br>Action file: [\`${a}.js\`](../scenes/actions/${a}.js)`).join('')} | ${r.characters.join(', ')} | ${r.seconds} |`;
-  return head + groups.map(g => `\n## ${g.title}\n\n| Preview | Scene | Characters | Seconds |\n| --- | --- | --- | ---: |\n${g.list.map(row).join('\n')}\n`).join('');
+  return shell.sitePics(head + groups.map(g => `\n## ${g.title}\n\n| Preview | Scene | Characters | Seconds |\n| --- | --- | --- | ---: |\n${g.list.map(row).join('\n')}\n`).join(''), OUT.md);
 }
 
 const STILL = 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==';

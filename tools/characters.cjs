@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, '..');
 const shell = require('./site/shell.cjs');
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 // keep a file's line endings (the working tree may be CRLF)
-const write = (p, s) => { if (fs.existsSync(path.join(ROOT, p)) && read(p) === s.replace(/\r\n/g, '\n')) return; const f = path.join(ROOT, p); const crlf = fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes('\r\n'); fs.writeFileSync(f, crlf ? s.replace(/\r?\n/g, '\r\n') : s); };
+const write = (p, s) => { if (p.endsWith('.md')) s = shell.sitePics(s, p); if (fs.existsSync(path.join(ROOT, p)) && read(p) === s.replace(/\r\n/g, '\n')) return; const f = path.join(ROOT, p); const crlf = fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes('\r\n'); fs.writeFileSync(f, crlf ? s.replace(/\r?\n/g, '\r\n') : s); };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- the roster ----------
