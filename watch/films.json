@@ -47,6 +47,24 @@
     "posterAt": 2.9
   },
   {
+    "slug": "the-universe-in-his-mouth",
+    "title": "The Universe in His Mouth",
+    "summary": "Little Krishna says he did not eat the mud. His mother looks in his mouth and sees the universe.",
+    "story": "Little Krishna is hiding something in his mouth. His brother Balaram tells on him, and Krishna says it is not true. His mother Yashoda asks him to open his mouth. She looks for mud and sees stars, mountains, oceans, the moon and her own village. The story comes from the Bhagavata Purana, book 10, chapter 8. The spoken words, the hug and the last joke were written for this film.",
+    "desc": "The Universe in His Mouth, a 52-second 2D animated film with voices and music: little Krishna, the mud, and what his mother Yashoda saw.",
+    "seconds": 51.7,
+    "look": "v2",
+    "date": "2026-12-26",
+    "sound": true,
+    "cast": [{"name": "Little Krishna", "id": "littlekrishna"}, {"name": "Yashoda"}, {"name": "Balaram"}],
+    "castNote": "Yashoda and young Balaram were made for this film from library characters: Sita and little Krishna.",
+    "scripts": [],
+    "madeBy": "Claude Opus 5.6, with the CharAI engine for the characters. The village, the universe, the music and the sounds were made in code for this film; CharAI animates characters only. The voices are computer voices (Kokoro). No image or video model was used.",
+    "rights": "All rights reserved for the film itself. Its library character, little Krishna, is free to use with credit.",
+    "posterAt": 15.72,
+    "posterY": 0.366
+  },
+  {
     "slug": "trailer",
     "title": "CharAI trailer",
     "summary": "The characters, the script and many scenes in 38 seconds.",

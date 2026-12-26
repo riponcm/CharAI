@@ -5,12 +5,19 @@ const fs = require('node:fs'), path = require('node:path'), { execFileSync } = r
 const { root, SITE, GH, esc, page, charHtml, code } = require('./shell.cjs');
 const films = () => JSON.parse(fs.readFileSync(path.join(root, 'watch/films.json'), 'utf8'));
 const posterFile = f => `site/img/film-${f.slug}.jpg`;
+// A tall film (9:16) has two posters: the wide one for cards, cut from the frame at `posterY` (0 top, 1 bottom), and a whole frame for its player.
+const tallFile = f => `site/img/film-${f.slug}-tall.jpg`, isTall = f => { const [w, h] = videoSize(`media/${f.slug}.mp4`); return h > w; };
 
 // The poster: 1280x720, kept under 90 KB.
 function poster(f) {
-  const out = path.join(root, posterFile(f));
+  const tall = isTall(f);
+  still(f, posterFile(f), tall ? `crop=iw:iw*9/16:0:(ih-oh)*${f.posterY ?? 0.5},scale=1280:720:flags=lanczos` : 'scale=1280:720:flags=lanczos');
+  if (tall) still(f, tallFile(f), 'scale=720:1280:flags=lanczos');
+}
+function still(f, file, filter) {
+  const out = path.join(root, file);
   for (let q = 3; q <= 20; q++) {
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(f.posterAt), '-i', path.join(root, `media/${f.slug}.mp4`), '-frames:v', '1', '-vf', 'scale=1280:720:flags=lanczos', '-q:v', String(q), out], { stdio: 'inherit' });
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(f.posterAt), '-i', path.join(root, `media/${f.slug}.mp4`), '-frames:v', '1', '-vf', filter, '-q:v', String(q), out], { stdio: 'inherit' });
     if (fs.statSync(out).size < 90000) return;
   }
 }
@@ -91,6 +98,9 @@ ${v1.length ? `<section class="s-sec" aria-labelledby="h-v1"><h2 id="h-v1">Made 
 
 const PAGECSS = `
 .player{display:block;width:100%;height:auto;max-height:80vh;border-radius:16px;border:1px solid var(--line);background:var(--raised)}
+.player.tall{width:auto;max-width:100%;height:80vh;aspect-ratio:9/16;object-fit:cover}
+.beside{display:flex;gap:44px;align-items:center}.beside .player{flex:none}.beside .about{margin-top:0;font-size:1.1rem}
+@media (max-width:820px){.beside{display:block}.beside .player{margin:0 auto}.beside .about{margin-top:28px}}
 .head h1{margin-bottom:.15em}.head p{color:var(--second);margin:0 0 16px}
 .about{max-width:44em;margin-top:28px}
 .cast{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -107,10 +117,11 @@ function filmPage(f, prev, next) {
   const facts = [['Length', len], ['Picture', `${w} x ${h}`], ['Sound', f.sound ? 'Yes' : 'No sound'], ['Look', { v1: 'Version 1 (classic)', concept: 'The film the version 2 look came from' }[f.look] || 'Version 2'], ['Added', day(f.date)]];
   if (f.madeBy) facts.push(['Made by', f.madeBy]);
   facts.push(['Scripts', scripts.length ? `${scripts.length} ${many ? 'files, one per scene' : 'file'}, below` : f.look === 'concept' ? 'None. It was drawn directly in code, not directed with a .char script' : 'Not published for this film']);
+  if (f.rights) facts.push(['Rights', f.rights]);
   const body = `
 <div class="head"><h1>${esc(f.title)}</h1><p>${len}, ${f.sound ? 'with sound' : 'no sound'}</p></div>
-<video class="player" controls playsinline preload="metadata" poster="../${posterFile(f)}" width="${w}" height="${h}" src="../${src}" aria-label="${esc(f.title)}"><a href="../${src}">Download the film</a></video>
-<div class="about"><p>${esc(f.story)}</p></div>
+${h > w ? '<div class="beside">' : ''}<video class="player${h > w ? ' tall' : ''}" controls playsinline preload="metadata" poster="../${h > w ? tallFile(f) : posterFile(f)}" width="${w}" height="${h}" src="../${src}" aria-label="${esc(f.title)}"><a href="../${src}">Download the film</a></video>
+<div class="about"><p>${esc(f.story)}</p></div>${h > w ? '</div>' : ''}
 ${f.cast.length ? `<section class="s-sec" aria-labelledby="h-cast"><h2 id="h-cast">Cast</h2><ul class="cast">${f.cast.map(c => `<li>${castLink(c)}</li>`).join('')}</ul>${f.castNote ? `<p>${esc(f.castNote)}</p>` : ''}</section>` : ''}
 <section class="s-sec" aria-labelledby="h-how"><h2 id="h-how">How it was made</h2>
 <dl class="facts">${facts.map(([t, d]) => `<dt>${t}</dt><dd>${esc(d)}</dd>`).join('')}</dl></section>
@@ -122,7 +133,7 @@ ${scripts.map((s, i) => `<details${i ? '' : ' open'}><summary>${many ? `Scene ${
   const thumb = SITE + posterFile(f), url = SITE + src;
   const kind = f.slug === 'trailer' ? '2D animation engine' : `${Math.round(f.seconds) === 61 ? 'a one-minute' : 'a short'} 2D animated film`;
   const title = [`${f.title}, ${kind} | CharAI`, `${f.title}, a 2D animated film | CharAI`, `${f.title} | CharAI`].find(t => t.length < 60) || f.title;
-  const ld = { '@context': 'https://schema.org', '@type': 'VideoObject', name: f.title, description: f.desc, thumbnailUrl: thumb, uploadDate: f.date, duration: iso(f.seconds), contentUrl: url, width: w, height: h, isFamilyFriendly: true, license: 'https://creativecommons.org/licenses/by/4.0/' };
+  const ld = { '@context': 'https://schema.org', '@type': 'VideoObject', name: f.title, description: f.desc, thumbnailUrl: thumb, uploadDate: f.date, duration: iso(f.seconds), contentUrl: url, width: w, height: h, isFamilyFriendly: true, ...(f.rights ? {} : { license: 'https://creativecommons.org/licenses/by/4.0/' }) };
   const og = [['og:video', url], ['og:video:secure_url', url], ['og:video:type', 'video/mp4'], ['og:video:width', w], ['og:video:height', h]].map(([p, c]) => `<meta property="${p}" content="${c}">`).join('');
   return { file, html: page({ file, active: 'films', title, ogTitle: f.title, desc: f.desc, type: 'video.other', og, image: posterFile(f), crumbs: [['Films', 'watch/'], [f.title]], css: PAGECSS, ld: [ld], body }), video: { thumb, title: f.title, desc: f.desc, src: url, seconds: f.seconds } };
 }
