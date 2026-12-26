@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A lanky, easy-going cowboy with a tan hat, red bandana, blue shirt, leather vest and a star badge.
 (function (root, factory) {
   const skin = factory();

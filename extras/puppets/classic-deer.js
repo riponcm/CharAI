@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-deer.js - a white-tailed buck: warm brown coat, white throat, belly and eye ring, big leaf ears,
 // four-point antlers, a short tail that flags up white when it bolts.
 // Built on src/quad.js (CharQuad) on hoofed legs. Format and states: docs/ANIMALS.md.

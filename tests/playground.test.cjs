@@ -57,8 +57,8 @@ test('the generated data block is current (run: npm run playground)', () => {
 });
 
 const NEW = CHARS.filter(c => !c.classic), OLD = CHARS.filter(c => c.classic);
-test('both groups are listed: 132 in the new look, the 35 classic ones kept apart', () => {
-  for (const [list, people, creatures] of [[NEW, 103, 14], [OLD, 20, 0]]) {
+test('both groups are listed: 165 in the new look, the 35 classic ones kept apart', () => {
+  for (const [list, people, creatures] of [[NEW, 136, 14], [OLD, 20, 0]]) {
     assert.strictEqual(list.length, people + 15 + creatures);
     assert.strictEqual(list.filter(c => c.group === 'creatures').length, creatures);
     assert.strictEqual(list.filter(c => c.group === 'people').length, people);
@@ -68,6 +68,8 @@ test('both groups are listed: 132 in the new look, the 35 classic ones kept apar
   assert.ok(NEW.every(c => !c.id.startsWith('classic-')) && OLD.every(c => c.id.startsWith('classic-')));
   assert.deepStrictEqual(CHARS.slice(0, NEW.length), NEW, 'the new look comes first');
   for (const c of CHARS) if (c.group !== 'people') assert.ok(c.acts.length >= 4, c.id + ' has buttons');
+  const menu = html.match(/const fillSelect = [^\n]*/)[0];   // a group missing here would hide its characters
+  for (const c of CHARS) assert.ok(menu.includes(`['${c.cat || c.group}', `), c.id + ' is in the menu');
   assert.match(html, /<summary>Classic \(v1\)<\/summary>/);
   assert.match(html, /const DEFAULT_SCRIPT = `[^`]*skin kai /);
 });

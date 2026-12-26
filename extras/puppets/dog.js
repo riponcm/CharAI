@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/dog.js - a scruffy little terrier in the new look: one flop ear, one folded ear, a red spotted neckerchief.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
 //   puppet Rex = dog at 300      0.0 Rex: trot(to=900)     +0 Rex: sit(wag=1)     Rex: bark(times=2)

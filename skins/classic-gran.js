@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-gran.js - RIG.md recipes in one skin: hat, glasses, earrings, cane, cardigan over a blouse, coat tails.
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-gran'] = { name: 'classic-gran', extends: 'classic-mannequin',

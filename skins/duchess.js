@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/duchess.js - The Duchess, tall and haughty: swept-up grey hair, plum gown, wide lilac hat, lilac gloves, pearls.
 (function (root, factory) {
   const skin = factory();

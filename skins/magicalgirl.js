@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A sparkling magical girl with pink twintails, a tiara, a cream and pink bow dress, tall boots and a star wand.
 (function (root, factory) {
   const skin = factory();

@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/babydragon.js - a round lilac dragon chick with huge eyes and wings far too small for it, still wearing a piece of its egg.
 // The motion is src/quad.js and src/drake.js (wings); the look is `v2`, drawn by src-human/8-beast.js and 9-beings.js. Format: docs/ANIMALS-V2.md.
 (function (g) {

@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A fired-up young martial artist with huge swept-back teal hair, a white and teal fighting top, sash and wrist wraps.
 (function (root, factory) {
   const skin = factory();

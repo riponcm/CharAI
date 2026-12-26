@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A kind doctor in a teal headscarf and glasses, a white coat over teal scrubs, with a stethoscope and clipboard.
 (function (root, factory) {
   const skin = factory();

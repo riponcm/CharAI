@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/oldman.js - The Old Man, thin and very stooped, slow and wise: long white hair, pointed beard, long olive coat, orange sash, cane.
 (function (root, factory) {
   const skin = factory();

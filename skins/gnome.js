@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A round old gnome with a tall red hat, a long white beard, a blue tunic and curled shoes.
 (function (root, factory) {
   const skin = factory();

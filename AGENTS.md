@@ -11,7 +11,7 @@ CharAI is a 2D character animation engine and agent skill. A person or an animal
 | Add an action | `docs/ACTIONS.md` |
 | Embed or export | `docs/HOSTS.md` |
 
-Characters to reuse or customise (103 people, 29 animals and creatures) `docs/CHARACTERS.md`, the classic ones `docs/CLASSIC.md`; speech `docs/SPEECH.md`; pairs `docs/PAIRS.md`; props `docs/PROPS.md`; animals `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`; motion cases `docs/cases/README.md`.
+Characters to reuse or customise (136 people, 29 animals and creatures) `docs/CHARACTERS.md`, the classic ones `docs/CLASSIC.md`; speech `docs/SPEECH.md`; pairs `docs/PAIRS.md`; props `docs/PROPS.md`; animals `docs/ANIMALS.md`, `docs/ANIMALS-OTHER.md`, `docs/ANIMALS-MORE.md`; motion cases `docs/cases/README.md`.
 
 ## Commands
 
@@ -38,5 +38,6 @@ Sheet, cast, render and export need puppeteer-core (`npm install` only if missin
 - Run the check and the tests before saying a job is done; look at the picture.
 - No scenery, no back view; do not claim untested host support.
 - A skin is plain data (`look: 'v2'`); never copy helper code.
-- An app that includes CharAI must keep `LICENSE` and `NOTICE` and credit the repository; videos need no credit (`docs/HOSTS.md`).
+- The engine is Apache 2.0; the character files are CC BY 4.0. A video with a library character needs the credit line in its description, and an app must keep `LICENSE`, `LICENSE-CHARACTERS` and `NOTICE` (`docs/HOSTS.md`).
+- A new library character starts with the comment `MARK` from `tools/credit.cjs`; a test checks it.
 - Characters are a library: use one by name, or make a new skin that `extends` it. Add a character to `skins/` or `extras/puppets/`, then run `npm run characters`.

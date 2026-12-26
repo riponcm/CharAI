@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A sleepy teenage gamer in headphones and a numbered hoodie, holding a mug of coffee.
 (function (root, factory) {
   const skin = factory();

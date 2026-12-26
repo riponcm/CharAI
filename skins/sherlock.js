@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A lean, sharp detective in a deerstalker and a check cape coat, with a pipe and a magnifying glass.
 (function (root, factory) {
   const skin = factory();

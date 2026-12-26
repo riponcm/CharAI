@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A sturdy, calm samurai in crimson lamellar armour and a gold-crested helmet, holding a katana.
 (function (root, factory) {
   const skin = factory();

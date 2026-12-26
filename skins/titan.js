@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/titan.js - Titan, a huge broad giant: fair flat-top, square jaw, red number 7 vest, black shorts, long white socks.
 (function (root, factory) {
   const skin = factory();

@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A powerful tanned gladiator with a red-crested helmet, gold shoulder, leather skirt, sandals, shield and spear.
 (function (root, factory) {
   const skin = factory();

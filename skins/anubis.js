@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Anubis, the tall jackal-headed guardian in black and gold, with a blue striped nemes, white kilt and crook.
 (function (root, factory) {
   const skin = factory();

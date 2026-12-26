@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-lion.js - a male lion: tawny coat, big dark-brown mane, pale muzzle, dark tail tuft.
 // Built on src/quad.js (CharQuad): body numbers + a drawn head. Format and states: docs/ANIMALS.md.
 //   puppet Leo = lion at 300

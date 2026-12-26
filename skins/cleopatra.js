@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A queen of the Nile with a glossy black bob, a gold cobra circlet, a broad gold and turquoise collar and a white gown.
 (function (root, factory) {
   const skin = factory();

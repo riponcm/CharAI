@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-tess.js - Tess, the reference skin. Copy this file to draw a new character.
 // UMD: registers CharSkins.tess in the browser, module.exports in Node.
 //

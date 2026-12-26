@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A very stout little dwarf smith with a braided red beard, goggles, a leather apron, bare strong arms and a hammer.
 (function (root, factory) {
   const skin = factory();

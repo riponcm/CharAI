@@ -1,8 +1,8 @@
 // Joins src-human/*.js into src/body.js (one closure, so its short names stay private).
 const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..', 'src-human');
-const out = ['1-svg.js', '2-kit.js', '3-space.js', '4-gait.js', '5-wear.js', 'hand3.js', 'foot3.js', '6-head.js', '6-wardrobe.js', '6-costume.js', '6-faces.js', '7-outfit.js', '7-gear.js', '7-body.js', '8-beast.js', '9-wild.js', '9-beings.js'];
+const out = ['1-svg.js', '2-kit.js', '3-space.js', '4-gait.js', '5-wear.js', 'hand3.js', 'foot3.js', '6-head.js', '6-wardrobe.js', '6-costume.js', '6-faces.js', '6-sage.js', '6-india.js', '6-joint.js', '6-divine.js', '7-outfit.js', '7-gear.js', '7-arms.js', '7-body.js', '8-beast.js', '9-wild.js', '9-beings.js'];
 const src = Object.fromEntries(out.map(f => [f, fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r\n/g, '\n').trimEnd()]));
-const order = ['1-svg.js', '2-kit.js', '3-space.js', '4-gait.js', 'hand3.js', 'foot3.js', '5-wear.js', '6-head.js', '6-wardrobe.js', '6-costume.js', '6-faces.js', '7-outfit.js', '7-gear.js', '7-body.js', '8-beast.js', '9-wild.js', '9-beings.js'];
+const order = ['1-svg.js', '2-kit.js', '3-space.js', '4-gait.js', 'hand3.js', 'foot3.js', '5-wear.js', '6-head.js', '6-wardrobe.js', '6-costume.js', '6-faces.js', '6-sage.js', '6-india.js', '6-joint.js', '6-divine.js', '7-outfit.js', '7-gear.js', '7-arms.js', '7-body.js', '8-beast.js', '9-wild.js', '9-beings.js'];
 const text = `// Built by tools/human.cjs from src-human/. Edit those files, not this one.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(() => require('./rig.js')); else root.CharBody = factory(() => root.CharRig); })(typeof self !== 'undefined' ? self : this, function (CharRigRef) {
 'use strict';

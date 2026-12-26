@@ -150,6 +150,41 @@ const POPULAR = [
   ['skateboarder', 'everyday', 'Skateboarder', 'A girl with long brown hair under a yellow beanie: red check shirt, shorts, long socks and a skateboard under her arm.'],
   ['tiredworker', 'everyday', 'Tired worker', 'An office worker at the end of a long day: messy hair, stubble, a wrinkled shirt, a name badge and a coffee.'],
   ['grumpyboss', 'everyday', 'Grumpy boss', 'A wide, bald boss with a big grey moustache and cross eyebrows: dark check suit and a red tie.'],
+
+  ['rishi', 'india', 'Forest sage', 'A strong old sage with a long white beard and a high bun tied with beads: saffron cloth over one shoulder, dhoti, prayer beads and bare feet.'],
+  ['jogi', 'india', 'Wandering sadhu', 'A lean sadhu with ash-grey skin, a brown beard and matted locks in a knot: red dhoti, wooden beads and a tall trident.'],
+  ['babaji', 'india', 'Jolly baba', 'A round, cheerful baba with a long grey beard: orange turban and shoulder cloth, cream dhoti, beads, sandals and a walking stick.'],
+  ['maharaja', 'india', 'Maharaja', 'A bearded king in a red turban with a green jewel and a feather: long blue coat with gold flowers, red sash and curled shoes.'],
+  ['maharani', 'india', 'Maharani', 'A graceful queen in a red sari with a gold border: green blouse, forehead jewel, nose ring, gold necklace and bangles.'],
+  ['dadi', 'india', 'Indian grandmother', 'A small, stooped grandmother with a grey bun and big round glasses: white sari with a blue border, blue blouse and a walking stick.'],
+  ['chaiwala', 'india', 'Tea seller', 'A smiling tea seller with a black quiff and a moustache: long light-blue kurta, red scarf, sandals and a steel kettle.'],
+  ['kisan', 'india', 'Farmer', 'An old farmer with a white moustache and a red turban: white kurta and dhoti, curled leather shoes and a bamboo staff.'],
+  ['priya', 'india', 'Schoolgirl', 'A bright girl with a long black braid: yellow dotted kurta, teal trousers, pink scarf, bangles and pink curled shoes.'],
+  ['dulhan', 'india', 'Bride', 'A bride in an orange-red sari with a pink stole: red flowers round her bun, forehead jewel, nose ring and green bangles.'],
+  ['dulha', 'india', 'Groom', 'A groom with a short black beard: long mustard kurta with cream cuffs, pink cloth over one shoulder and a pink dhoti.'],
+  ['veer', 'india', 'Archer king', 'A tall warrior king with a curled moustache and a sunburst crown: purple stole, white dhoti, golden bow and a quiver.'],
+
+  ['krishna', 'hindu', 'Krishna', 'Krishna with blue skin and dark curls: gold crown with a peacock feather, yellow dhoti, long flower garland and a flute.'],
+  ['littlekrishna', 'hindu', 'Little Krishna', 'Krishna as a small child: dark curls with a peacock feather, gold circlet, orange dhoti, beads and anklets.'],
+  ['balram', 'hindu', 'Balaram', 'Balaram, the strong elder brother of Krishna: gold crown, coral stole, blue dhoti and a wooden plough on his shoulder.'],
+  ['rama', 'hindu', 'Rama', 'Rama with blue skin and a high bun: orange shoulder cloth and dhoti, gold bangles, a bow and a quiver.'],
+  ['sita', 'hindu', 'Sita', 'Sita in a green sari with a gold border: white flowers round her bun, forehead jewel, nose ring and gold bangles.'],
+  ['lakshman', 'hindu', 'Lakshman', 'Lakshman, the loyal brother of Rama: high bun, orange stole, red dhoti, a bow and a green quiver.'],
+  ['hanuman', 'hindu', 'Hanuman', 'Hanuman, strong and kind, with a pale mouth area and a long curling tail: gold crown, red waistcloth and a golden mace.'],
+  ['balhanuman', 'hindu', 'Little Hanuman', 'Hanuman as a cheerful child: brown hair in a beaded bun, big eyes, orange dhoti, gold bracers and a curled tail.'],
+  ['shiva', 'hindu', 'Shiva', 'Shiva with blue-grey skin and a third eye: moon and a stream of water in his matted hair, a snake, tiger skin and a trident.'],
+  ['parvati', 'hindu', 'Parvati', 'Parvati in a magenta sari over a green blouse: gold crown, long braid, nose ring and a pink lotus in her hand.'],
+  ['ganesha', 'hindu', 'Ganesha', 'Ganesha with an elephant head, one broken tusk and four arms: gold crown, red stole, lotus, axe and a bowl of sweets.'],
+  ['kartikeya', 'hindu', 'Kartikeya', 'Kartikeya, the young warrior god, with dark curls: gold crown with a peacock feather, green waistcloth, red dhoti and a spear.'],
+  ['vishnu', 'hindu', 'Vishnu', 'Vishnu with blue skin and four arms: tall gold crown, long garland, yellow dhoti, conch, discus and mace.'],
+  ['lakshmi', 'hindu', 'Lakshmi', 'Lakshmi with four arms and a golden light behind her: gold crown, red sari, two lotuses and a pot of gold coins.'],
+  ['brahma', 'hindu', 'Brahma', 'Brahma with three white-bearded faces and four arms: gold crowns, red stole, white dhoti, lotus, scripture and a gold pot.'],
+  ['saraswati', 'hindu', 'Saraswati', 'Saraswati with four arms in a white sari with a blue hem: white flowers in her long hair, a veena, a scripture and prayer beads.'],
+  ['durga', 'hindu', 'Durga', 'Durga with eight arms: tall gold crown, third eye, red sari and a garland, with trident, sword, discus, mace, conch, lotus and shield.'],
+  ['kali', 'hindu', 'Kali', 'Kali with deep blue skin, a third eye and four arms: dark curls, wine-red sari, long red flower garland, sword and trident.'],
+  ['surya', 'hindu', 'Surya', 'Surya, the sun god, with four arms and a sunburst crown: golden light behind his head, red shoulder cloth, yellow dhoti and two lotuses.'],
+  ['kubera', 'hindu', 'Kubera', 'Kubera, the round god of wealth, with a curled moustache: gold crown, red stole, green dhoti, a garland and a pot of gold coins.'],
+  ['narasimha', 'hindu', 'Narasimha', 'Narasimha with a lion head and mane and four arms: gold crown, garland, orange dhoti, discus and conch.'],
 ];
 // The popular creatures: as ANIMALS, with a title at the end.
 const CREATURES = [
@@ -246,7 +281,7 @@ function collect(people, animals, classic) {
   return items;
 }
 const items = collect([...PEOPLE, ...POPULAR], [...ANIMALS, ...CREATURES], false), classic = collect(CLASSIC_PEOPLE, CLASSIC_ANIMALS, true);
-const POPULAR_GROUPS = [['heroes', 'Heroes and adventure'], ['games', 'Anime and games'], ['fairytale', 'Fairy tales'], ['spooky', 'Spooky'], ['space', 'Space and future'], ['legends', 'Old legends'], ['everyday', 'Everyday people']];
+const POPULAR_GROUPS = [['heroes', 'Heroes and adventure'], ['games', 'Anime and games'], ['fairytale', 'Fairy tales'], ['spooky', 'Spooky'], ['space', 'Space and future'], ['legends', 'Old legends'], ['everyday', 'Everyday people'], ['india', 'People of India'], ['hindu', 'Hindu gods and epic heroes']];
 const GROUPS = [['people', 'People'], ...POPULAR_GROUPS, ['four', 'Four-legged animals'], ['other', 'Other animals'], ['creatures', 'Creatures']];
 const groupsOf = list => GROUPS.filter(([g]) => list.some(i => i.group === g));
 const peopleIn = list => list.filter(i => i.person).length, animalsIn = list => list.length - peopleIn(list);
@@ -338,10 +373,10 @@ const body = o => `<div class="s-top">
   <p class="s-lead">${o.lead}</p>
   <ol class="steps">${o.steps}</ol>
   <div class="tools">${groupsOf(o.list).map(([g, t]) => `<a href="#${g}">${t}</a>`).join('')}${o.links}</div>
-  <div class="find" role="search"><label for="find">Find a character</label><input type="search" id="find" placeholder="dragon, chef, red cape" autocomplete="off"><span id="found" role="status">${o.list.length} characters</span></div>
+  <div class="find" role="search"><label for="find">Find a character</label><input type="search" id="find" placeholder="dragon, Krishna, red cape" autocomplete="off"><span id="found" role="status">${o.list.length} characters</span></div>
 </div>
 ${groupsOf(o.list).map(([g, t]) => `<section aria-labelledby="h-${g}"><h2 id="${g}"><span id="h-${g}">${t}</span> (${by(g, o.list).length})</h2>\n<div class="grid">\n${by(g, o.list).map(card).join('\n')}\n</div></section>`).join('\n')}
-<p class="note">${o.foot} Apache License 2.0; see <a href="https://github.com/riponcm/CharAI/blob/main/LICENSE">LICENSE</a>.</p>`;
+<p class="note">${o.foot} The characters are under CC BY 4.0: a video that shows them needs the <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit line</a> in its description.</p>`;
 
 const SCRIPT = `
 (function(){
@@ -406,15 +441,15 @@ const page = o => shell.page({ file: o.file, active: 'characters', title: o.titl
 const BLOB = 'https://github.com/riponcm/CharAI/blob/main/';
 write('gallery/characters.html', page({ file: 'gallery/characters.html', list: items, h1: 'Character library',
   title: `CharAI characters: ${items.length} people, animals and creatures to use`,
-  meta: `${items.length} free 2D characters: ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures, from knights to dragons. Copy a script line or a prompt for your agent.`,
-  lead: `${items.length} characters made with CharAI, a 2D character animation engine: ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures, in the new look. They are free to reuse under Apache 2.0, in any film, by name. The characters from v1 are kept on the <a href="classic-characters.html">classic characters</a> page.`,
+  meta: `${items.length} free 2D characters: ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures, from knights and Hindu gods to dragons. Copy a script line or a prompt for your agent.`,
+  lead: `${items.length} characters made with CharAI, a 2D character animation engine: ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures, in the new look. They are free to use in any film, by name, with one credit line in the video's description (CC BY 4.0). The characters from v1 are kept on the <a href="classic-characters.html">classic characters</a> page.`,
   steps: '<li>Pick a character. The picture shows it in three to six poses.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li>',
   
   links: `<a href="classic-characters.html">Classic (v1)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/CHARACTERS.md">Catalogue on GitHub</a>`,
   foot: `People are skins in <code>skins/</code>: write <code>actor Name = skin &lt;name&gt; at 500</code> in any film. Animals are puppets in <code>extras/puppets/</code>: <code>puppet Rex = dog at 300</code>. How to customise one, with tested recipes: <a href="${BLOB}docs/CHARACTERS.md">docs/CHARACTERS.md</a>.` }));
 write('gallery/classic-characters.html', page({ file: 'gallery/classic-characters.html', crumbs: [['Characters', 'gallery/characters.html'], ['Classic characters']], list: classic, h1: 'Classic characters (v1)',
   title: `CharAI classic characters: the ${classic.length} characters from v1`,
-  meta: `The ${classic.length} CharAI characters from v1, kept under the names classic-<name> and free to reuse under Apache 2.0. Copy a use line or a prompt.`,
+  meta: `The ${classic.length} CharAI characters from v1, kept under the names classic-<name> and free to use with credit (CC BY 4.0). Copy a use line or a prompt.`,
   lead: `The ${classic.length} characters from v1. They still work, under the names <code>classic-&lt;name&gt;</code>. For new films use the <a href="characters.html">new look</a>.`,
   steps: '<li>Pick a character.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li>',
   links: `<a href="characters.html">New characters</a><a href="cases.html">Motion library (classic)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/CLASSIC.md">docs/CLASSIC.md</a>`,

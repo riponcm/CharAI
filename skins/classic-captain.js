@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   var btn = function (x, y) { return { d: 'M' + (x-0.025) + ' ' + y + 'A0.025 0.025 0 1 0 ' + (x+0.025) + ' ' + y + 'A0.025 0.025 0 1 0 ' + (x-0.025) + ' ' + y + 'Z', fill: 'gold' }; };
   (g.CharSkins = g.CharSkins || {})['classic-captain'] = { name: 'classic-captain', extends: 'classic-mannequin',

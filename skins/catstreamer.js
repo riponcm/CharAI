@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A cosy young streamer with lilac hair, cat ears, headphones, an oversized cream hoodie and long striped socks.
 (function (root, factory) {
   const skin = factory();

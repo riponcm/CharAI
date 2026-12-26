@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-tiger.js - a heavy striped big cat: burnt-orange coat, white cheek ruff and belly, amber eyes,
 // round dark-backed ears, a long ringed tail with a black tip.
 // Built on src/quad.js (CharQuad): body numbers + a drawn head. Format and states: docs/ANIMALS.md.

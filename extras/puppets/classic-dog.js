@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-dog.js - Biscuit-type medium dog: tan coat, white blaze and socks, dark folded ears, teal collar.
 // Built on src/quad.js (CharQuad): body numbers + a drawn head. Format and states: docs/ANIMALS.md.
 //   puppet Rex = dog at 300

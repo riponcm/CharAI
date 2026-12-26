@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A round, furious chef with steaming red cheeks, a black moustache, a tall white hat and a wooden spoon.
 (function (root, factory) {
   const skin = factory();

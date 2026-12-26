@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A dancing gentleman skeleton in a top hat, a bow tie and black clothes printed with bones.
 (function (root, factory) {
   const skin = factory();

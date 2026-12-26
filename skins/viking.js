@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A huge, jolly viking with a horned helmet, a great ginger braided beard, a fur collar, leather armour and an axe.
 (function (root, factory) {
   const skin = factory();

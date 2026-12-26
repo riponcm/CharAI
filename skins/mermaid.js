@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A mermaid with long midnight-blue hair, a shell-pink top, a pearl pendant and a coral tail with golden fins.
 (function (root, factory) {
   const skin = factory();

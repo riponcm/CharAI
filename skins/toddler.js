@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/toddler.js - a child of about three: fair curls, ochre jumper, teal trousers, little red boots.
 (function (root, factory) {
   const skin = factory();

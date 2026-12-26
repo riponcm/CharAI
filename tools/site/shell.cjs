@@ -46,7 +46,7 @@ function footer(b) {
 ${col('Explore', [['Playground', 'playground/'], ['Characters', 'gallery/characters.html'], ['Scenes', 'gallery/scenes.html'], ['Films', 'watch/'], ['Classic (v1)', 'gallery/classic.html']])}
 ${col('Learn', [['Guide', 'guide/'], ['Use it with Claude Code', 'guide/claude-code.html'], ['Get started', 'guide/getting-started.html'], ['Make a person', 'guide/make-a-person.html'], ['What it saves', 'guide/evidence.html']])}
 ${col('Project', [['GitHub', GH], ['Releases', GH + '/releases'], ['Discussions', GH + '/discussions'], ['Contribute', GH + '/blob/main/CONTRIBUTING.md'], ['Known issues', 'guide/known-issues.html']])}
-</div><div class="s-legal"><span>Apache License 2.0. The characters are included.</span><a href="${b}llms.txt">llms.txt for AI agents</a></div></div></div>
+</div><div class="s-legal"><span>Engine: Apache 2.0. Characters: CC BY 4.0, <a href="${b}guide/your-own-page.html#credit-charai-in-your-video">credit required</a>.</span><a href="${b}llms.txt">llms.txt for AI agents</a></div></div></div>
 </footer>`;
 }
 // A whole page. body goes inside <main>; `css` and `script` are for that page only; `bare` leaves out <main>'s width class.

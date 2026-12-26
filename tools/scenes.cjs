@@ -63,7 +63,9 @@ function collect() {
       props: uniq(P.props.map(p => p.kind)), actions: ownActions.filter(a => called.includes(a)), script });
   }
   if (problems.length) throw Error(`${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
-  return { groups: groups.filter(g => g.list.length), people, animals };
+  // the page's menu offers only the characters that are in a scene
+  const starring = new Set(groups.flatMap(g => g.list.flatMap(s => s.characters))), inMenu = n => starring.has(n);
+  return { groups: groups.filter(g => g.list.length), people: people.filter(inMenu), animals: animals.filter(inMenu) };
 }
 
 const INTRO = 'Each scene is one small text file of 5 seconds or less, with the clip it makes.';
@@ -171,7 +173,7 @@ function page(groups, people, animals, total) {
 <div class="s-main">
 <p id="none" hidden>No scene matches. Try another word or choose All.</p>
 ${groups.map(g => `<section aria-labelledby="g-${g.id}"><h2 id="g-${g.id}">${g.title} <span>${g.list.length}</span></h2>\n<div class="grid">\n${g.list.map(r => card(r, g)).join('\n')}\n</div></section>`).join('\n')}
-<p class="note">The scripts are in <code>scenes/</code>; the same list for GitHub is <a href="https://github.com/riponcm/CharAI/blob/main/docs/SCENES.md">docs/SCENES.md</a>. Apache License 2.0.</p>
+<p class="note">The scripts are in <code>scenes/</code>; the same list for GitHub is <a href="https://github.com/riponcm/CharAI/blob/main/docs/SCENES.md">docs/SCENES.md</a>. The scripts are Apache 2.0. The characters are CC BY 4.0: a video that shows them needs the <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit line</a> in its description.</p>
 </div>
 ${actions.map(a => `<script type="text/plain" class="action" data-name="${a}">${embed(read(`scenes/actions/${a}.js`))}</script>`).join('\n')}`;
   const script = `

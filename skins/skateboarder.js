@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A teenage skater girl in a mustard beanie, long copper hair, an open check shirt, baggy shorts and a skateboard.
 (function (root, factory) {
   const skin = factory();

@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A tiny mischievous red devil child with little horns, fangs, a pointed tail and a trident.
 (function (root, factory) {
   const skin = factory();

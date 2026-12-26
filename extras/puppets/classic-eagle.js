@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-eagle.js - Kestrel-brown sea eagle: dark brown body and wings, cream head, neck ruff and tail, yellow beak and feet.
 // Built on src/wing.js (CharWing): body numbers, a palette and a drawn head.
 //   puppet Aru = eagle at 200

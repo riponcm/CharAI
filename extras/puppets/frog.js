@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/frog.js - the frog in the new look: leaf green, gold eyes, round toe pads. The motion is src/hopper.js.
 // The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
 (function (g) {

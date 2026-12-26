@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A freckled treasure hunter with a ponytail, cream shirt, khaki shorts, a satchel and a glowing torch.
 (function (root, factory) {
   const skin = factory();

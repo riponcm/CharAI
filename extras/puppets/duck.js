@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/duck.js - a cheerful drake: bottle-green head, white collar, chestnut breast, a blue wing bar and two curled tail feathers.
 // The motion is src/biped.js (body numbers); the look is `v2`, drawn by src-human/9-beings.js. Format: docs/ANIMALS-V2.md.
 (function (g) {

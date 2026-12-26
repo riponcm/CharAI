@@ -122,7 +122,7 @@ ${scripts.map((s, i) => `<details${i ? '' : ' open'}><summary>${many ? `Scene ${
   const thumb = SITE + posterFile(f), url = SITE + src;
   const kind = f.slug === 'trailer' ? '2D animation engine' : `${Math.round(f.seconds) === 61 ? 'a one-minute' : 'a short'} 2D animated film`;
   const title = [`${f.title}, ${kind} | CharAI`, `${f.title}, a 2D animated film | CharAI`, `${f.title} | CharAI`].find(t => t.length < 60) || f.title;
-  const ld = { '@context': 'https://schema.org', '@type': 'VideoObject', name: f.title, description: f.desc, thumbnailUrl: thumb, uploadDate: f.date, duration: iso(f.seconds), contentUrl: url, width: w, height: h, isFamilyFriendly: true, license: 'https://www.apache.org/licenses/LICENSE-2.0' };
+  const ld = { '@context': 'https://schema.org', '@type': 'VideoObject', name: f.title, description: f.desc, thumbnailUrl: thumb, uploadDate: f.date, duration: iso(f.seconds), contentUrl: url, width: w, height: h, isFamilyFriendly: true, license: 'https://creativecommons.org/licenses/by/4.0/' };
   const og = [['og:video', url], ['og:video:secure_url', url], ['og:video:type', 'video/mp4'], ['og:video:width', w], ['og:video:height', h]].map(([p, c]) => `<meta property="${p}" content="${c}">`).join('');
   return { file, html: page({ file, active: 'films', title, ogTitle: f.title, desc: f.desc, type: 'video.other', og, image: posterFile(f), crumbs: [['Films', 'watch/'], [f.title]], css: PAGECSS, ld: [ld], body }), video: { thumb, title: f.title, desc: f.desc, src: url, seconds: f.seconds } };
 }

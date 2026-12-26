@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   var E = function (x, y, a, b) { return 'M' + (x - a) + ' ' + y + 'A' + a + ' ' + b + ' 0 1 0 ' + (x + a) + ' ' + y + 'A' + a + ' ' + b + ' 0 1 0 ' + (x - a) + ' ' + y + 'Z'; };
   var L = function (x, y, a, c) { return 'M' + (x - a) + ' ' + y + 'Q' + x + ' ' + (y + c) + ' ' + (x + a) + ' ' + y; };

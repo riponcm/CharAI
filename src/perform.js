@@ -2210,7 +2210,7 @@
         if (c.held.carry && box) held.carry = box;
       }
       if (ch.human) { const v = Math.max(viewAt(t), st.view || 0); if (v > 0.001) pose.view = v; let gs = gestAt(t); const tk = says.length ? talkAt(t) : null; if (tk && tk.E > 0.002 && tk.T.amp + (tk.T.mouthHand ? 1 : 0) > 0) { gs = gs || {}; if (tk.T.mouthHand) gs.mouth = smooth(clamp(1.5 * tk.E - 0.3, 0, 1)); else { let q = 0; for (const e of evs) if ((e.channel === 'arms' || e.spec.user) && t > e.t - 0.3 && t < endOf[e.i] + 0.3) q = Math.max(q, Math.min(smooth((t - e.t + 0.3) / 0.3), smooth((endOf[e.i] + 0.3 - t) / 0.3))); gs.clear = clamp(tk.E * 2, 0, 1) * (1 - q); } } if (gs) pose.gest = gs; }
-      return { x: st.x, y: st.y, facing: st.facing, pose, swaps, held, scale: k, height: H * k, offstage: !!st.offstage, mood: moodAt(t), airborne: !!st.airborne, resting: pose.root[1] < (Math.abs(pose.spineLean || 0) > 0.9 ? 5 : 1.3) * pr.radius.hip,   // resting: the seat or the belly carries the weight
+      return { time: t, x: st.x, y: st.y, facing: st.facing, pose, swaps, held, scale: k, height: H * k, offstage: !!st.offstage, mood: moodAt(t), airborne: !!st.airborne, resting: pose.root[1] < (Math.abs(pose.spineLean || 0) > 0.9 ? 5 : 1.3) * pr.radius.hip,   // resting: the seat or the belly carries the weight
        
         contacts: c.contacts && c.contacts.length ? c.contacts : null };
     }

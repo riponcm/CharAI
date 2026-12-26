@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A calm android woman with porcelain skin, a sleek bob, a slate bodysuit with glowing seams and a round chest light.
 (function (root, factory) {
   const skin = factory();

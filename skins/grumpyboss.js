@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A short-tempered, wide, bald boss with a big grey moustache, pinstripe suit, red tie and braces.
 (function (root, factory) {
   const skin = factory();

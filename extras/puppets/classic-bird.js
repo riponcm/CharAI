@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-bird.js - a small songbird with states perch, hop, flap, fly, peck, sing, flutter. Copy this file
 // to make a small creature; four-legged animals use src/quad.js instead (extras/puppets/dog.js).
 //

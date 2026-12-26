@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A worn-out office worker with bags under his eyes, stubble, messy hair, a loose tie, a lanyard and a huge coffee.
 (function (root, factory) {
   const skin = factory();

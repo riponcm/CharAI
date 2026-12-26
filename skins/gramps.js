@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/gramps.js - Gramps, stooped, cheerful and forgetful: bald crown, white sides, glasses, brown jacket, mustard scarf.
 (function (root, factory) {
   const skin = factory();

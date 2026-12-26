@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A DJ in a neon windbreaker with big headphones, shutter shades and a fat gold chain.
 (function (root, factory) {
   const skin = factory();

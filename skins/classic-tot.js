@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-tot'] = { name: 'classic-tot', extends: 'classic-mannequin',
     build:   { heads: 2.3 },

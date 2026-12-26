@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A gentle healer in a white and mint robe with a gem circlet, a heart emblem and a book of remedies.
 (function (root, factory) {
   const skin = factory();

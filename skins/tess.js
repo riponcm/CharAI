@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/tess.js - Tess, a small girl of about seven: chestnut pigtails, yellow tunic, red scarf and trainers.
 (function (root, factory) {
   const skin = factory();

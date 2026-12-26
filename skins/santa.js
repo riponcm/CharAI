@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A very round, jolly Santa with a long white beard, little glasses, red fur-trimmed coat and black boots.
 (function (root, factory) {
   const skin = factory();

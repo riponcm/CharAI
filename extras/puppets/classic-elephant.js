@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-elephant.js - Tembo-type savanna elephant: warm grey hide, big rose-lined ears, ivory tusks.
 // Built on src/trunk.js (CharTrunk, which calls src/quad.js): body numbers, a palette and face marks.
 //   puppet Tembo = elephant at 300

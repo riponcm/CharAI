@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A brave young adventurer with tousled hair, a sunny red tunic, sword and round shield.
 (function (root, factory) {
   const skin = factory();

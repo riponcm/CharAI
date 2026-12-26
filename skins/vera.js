@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/vera.js - Vera, tall and graceful: long locs, emerald gown with gold hem, belt and necklace.
 (function (root, factory) {
   const skin = factory();

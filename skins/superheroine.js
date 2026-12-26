@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A confident superheroine in a violet suit with a bolt emblem, gold bracers, a short coral cape and a gem circlet.
 (function (root, factory) {
   const skin = factory();

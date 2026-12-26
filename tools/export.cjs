@@ -46,6 +46,7 @@ const { launch } = require('./render.cjs');
     }
     if (ff) { ff.stdin.end(); await done; }
     console.log(`\rwrote ${out}: ${N} frames at ${fps} fps, ${W}x${H}, ${format}`, errors.length ? '\nPAGE ERRORS:\n' + errors.join('\n') : '');
+    const credit = require('./credit.cjs').message(b.out); if (credit) console.log(credit);
     if (errors.length) process.exitCode = 1;
   } finally { await browser.close(); }
 })().catch(e => { console.error(e.message); process.exit(1); });

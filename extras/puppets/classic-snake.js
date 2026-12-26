@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-snake.js - Sable, a sand-coloured ground snake with chocolate saddles, a dark cap and a cream belly.
 // Built on src/serpent.js (CharSerpent): body numbers + a palette + a band pattern. See docs/ANIMALS-OTHER.md.
 //   puppet Sable = snake at 200

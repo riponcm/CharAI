@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A serene elf mage with long silver hair, a deep green robe with gold trim, a circlet and a glowing staff.
 (function (root, factory) {
   const skin = factory();

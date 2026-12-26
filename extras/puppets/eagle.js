@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/eagle.js - the eagle in the new look: chocolate wings with golden bars, cream hood, hooked beak. The motion is src/wing.js.
 // The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
 (function (g) {

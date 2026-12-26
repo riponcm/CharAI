@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A swaggering pirate with a tricorn, eyepatch, curled moustache, plum long coat, striped shirt and cutlass.
 (function (root, factory) {
   const skin = factory();

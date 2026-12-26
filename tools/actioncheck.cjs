@@ -13,7 +13,7 @@ const PAIR_KEY = ['low', 'high', 'give', 'take', 'release', 'catch', 'grab'];
 const HANDS = ['relaxed', 'fist', 'open', 'point', 'grip', 'thumb', 'pinch', 'flat', 'cup', 'curl', 'count1', 'count2', 'count3', 'count4', 'count5'];   // src/rig.js HANDPOSES
 const POSES = ['stand', 'sit', 'kneel', 'squat', 'lie', 'heels'];
 const MOODS = ['neutral', 'happy', 'excited', 'scared', 'surprised', 'determined', 'sad', 'angry', 'tired', 'proud', 'shy'];
-const TOP = { channel: 1, doc: 1, args: 1, keys: 1, planted: 1, end: 1, loop: 1, travel: 1, anticipation: 1, settle: 1, overlap: 1, face: 1, hold: 1, release: 1, blendIn: 1, back: 1, name: 1, contact: 1, air: 1, height: 1, step: 1, wall: 1, from: 1 };
+const TOP = { channel: 1, depth: 1, doc: 1, args: 1, keys: 1, planted: 1, end: 1, loop: 1, travel: 1, anticipation: 1, settle: 1, overlap: 1, face: 1, hold: 1, release: 1, blendIn: 1, back: 1, name: 1, contact: 1, air: 1, height: 1, step: 1, wall: 1, from: 1 };
 const KEY_BODY = ['t', 'hold', 'stand', 'pose', 'lean', 'bend', 'twist', 'head', 'neck', 'tilt', 'turn', 'chest', 'squash', 'x', 'y', 'crouch', 'rise', 'armNear', 'armFar', 'handNear', 'handFar', 'footNear', 'footFar', 'hands', 'mouth', 'wristNear', 'wristFar', 'grab'];
 const KEY_ARMS = ['t', 'hold', 'lean', 'bend', 'head', 'twist', 'neck', 'turn', 'bob', 'armNear', 'armFar', 'handNear', 'handFar', 'hands', 'mouth', 'wristNear', 'wristFar'];
 const lev = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };

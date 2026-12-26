@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A goofy green zombie office worker with stitches, tired eyes, a torn shirt and a crooked tie.
 (function (root, factory) {
   const skin = factory();

@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/teen.js - a lanky boy of about fifteen: dark quiff, loose green hoodie, dark trousers, big orange trainers.
 (function (root, factory) {
   const skin = factory();

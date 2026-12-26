@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A bright-eyed woman astronaut in a white space suit with ember-orange trim and a bubble helmet.
 (function (root, factory) {
   const skin = factory();

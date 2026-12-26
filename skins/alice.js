@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A curious storybook girl in a sunny yellow dress with a big teal bow, knee socks and a book under her arm.
 (function (root, factory) {
   const skin = factory();

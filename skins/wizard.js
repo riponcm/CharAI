@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A very old wizard with a long white beard, a starry midnight robe, a tall hat and a staff.
 (function (root, factory) {
   const skin = factory();

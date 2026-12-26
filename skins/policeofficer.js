@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A cheerful, sturdy police officer in a navy uniform with a peaked police cap, gold badge, tie and belt.
 (function (root, factory) {
   const skin = factory();

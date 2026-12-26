@@ -8,4 +8,4 @@
 - [ ] The checks for what I made pass (`skincheck`, `actioncheck` or `check`)
 - [ ] I looked at the picture and attached it (cast sheet, strip or contact sheet)
 - [ ] It is original work, not a copy of an existing character or artwork
-- [ ] I agree to license it under Apache 2.0
+- [ ] I agree to license it like the project: characters under CC BY 4.0, everything else under Apache 2.0

@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/tallwoman.js - Very tall, slim and dreamy: long auburn waves, wide purple dress, a very long turquoise scarf.
 (function (root, factory) {
   const skin = factory();

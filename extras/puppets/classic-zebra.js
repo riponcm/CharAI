@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-zebra.js - a plains zebra: cream coat, black stripes, upright striped mane, black muzzle, tufted tail.
 // Built on src/quad.js (CharQuad): body numbers + a drawn head + stripes drawn as paths on the trunk.
 //   puppet Zed = zebra at 300

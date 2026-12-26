@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/kai.js - Kai, a lively boy of about ten: cowlick, long red scarf, blue tunic, wooden toy sword.
 (function (root, factory) {
   const skin = factory();

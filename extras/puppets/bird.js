@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/bird.js - the songbird in the new look: bluebird back, coral breast, a crest. This file is complete: its motion (the same as bird.js) is included.
 // The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
 (function (g) {

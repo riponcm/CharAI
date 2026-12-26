@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-ren.js - a second character made by recolouring the shared tess skin.
 // `extends` takes every part of the named skin; only the keys given here change.
 // The palette keys are the base skin's (see the palette block in skins/tess.js).

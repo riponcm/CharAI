@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Thor as in the old stories, a huge red-haired, red-bearded thunder god with a fur collar, iron belt and short hammer.
 (function (root, factory) {
   const skin = factory();

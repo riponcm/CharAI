@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A small curious green alien with huge dark eyes, antennae and a silver-violet suit.
 (function (root, factory) {
   const skin = factory();

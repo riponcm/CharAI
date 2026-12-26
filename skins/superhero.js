@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A big cheerful superhero in a teal suit with a sun emblem, a long marigold cape and a domino mask.
 (function (root, factory) {
   const skin = factory();

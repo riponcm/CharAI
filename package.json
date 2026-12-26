@@ -41,5 +41,5 @@
   "devDependencies": {
     "puppeteer-core": "^26.3.0"
   },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0 AND CC-BY-4.0"
 }

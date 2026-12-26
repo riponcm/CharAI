@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A young witch with wavy orange hair, a plum dress, striped socks, a pointed hat and a broom.
 (function (root, factory) {
   const skin = factory();

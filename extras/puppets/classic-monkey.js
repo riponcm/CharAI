@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-monkey.js - Miko-type monkey: chestnut fur, dark cap, cream face mask, dark hands and feet.
 // Built on src/primate.js (CharPrimate): body numbers, a palette and a drawn head.
 //   puppet Miko = monkey at 300

@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-gramps'] = { name: 'classic-gramps', extends: 'classic-mannequin',
     build:   { heads: 6.5, belly: 0.1, chest: 0.8, waist: 0.7, arm: 0.1, leg: 0.17, neck: 0.1 },

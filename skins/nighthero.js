@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A lean, calm night hero in a plum-charcoal suit with a smooth cowl, a moon emblem and an ember cape.
 (function (root, factory) {
   const skin = factory();

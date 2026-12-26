@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A slim, quick ninja in ink-blue wraps with a face mask, a long red sash and a katana on the back.
 (function (root, factory) {
   const skin = factory();

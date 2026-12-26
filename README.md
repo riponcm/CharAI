@@ -120,9 +120,9 @@ actor Kai = skin kai at 160
 
 Each line is a time, an actor and what they do. Full syntax: [`docs/AUTHORING.md`](docs/AUTHORING.md).
 
-## 132 characters, ready to use
+## 165 characters, ready to use
 
-103 people and 29 animals and creatures, free to use in your own films. Write a name in your script and the character walks, runs, talks and gestures. The 90 below are the popular types, from knights to dragons; the other 42 star in the scenes further down. Click a picture to find each one in the **[character library](https://riponcm.github.io/CharAI/gallery/characters.html)**, with its script line and a ready prompt for your agent.
+136 people and 29 animals and creatures, free to use in your own films. Write a name in your script and the character walks, runs, talks and gestures. The 123 below are the popular types, from knights and Hindu gods to dragons; the other 42 star in the scenes further down. Click a picture to find each one in the **[character library](https://riponcm.github.io/CharAI/gallery/characters.html)**, with its script line and a ready prompt for your agent.
 
 ```
 actor Merlin = skin wizard at 300
@@ -160,6 +160,14 @@ Every hat, wing, sword and suit of armour is a part you can put on a person of y
 
 <a href="https://riponcm.github.io/CharAI/gallery/characters.html#everyday"><img src="https://riponcm.github.io/CharAI/docs/img/cast/everyday.webp" width="100%" alt="Everyday people: Angry chef, Firefighter, Doctor, Police officer, Teacher, Rock star, DJ, Skateboarder, Tired worker, Grumpy boss"></a>
 
+### People of India
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#india"><img src="https://riponcm.github.io/CharAI/docs/img/cast/india.webp" width="100%" alt="People of India: Forest sage, Wandering sadhu, Jolly baba, Maharaja, Maharani, Indian grandmother, Tea seller, Farmer, Schoolgirl, Bride, Groom, Archer king"></a>
+
+### Hindu gods and epic heroes
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#hindu"><img src="https://riponcm.github.io/CharAI/docs/img/cast/hindu.webp" width="100%" alt="Hindu gods and epic heroes: Krishna, Little Krishna, Balaram, Rama, Sita, Lakshman, Hanuman, Little Hanuman, Shiva, Parvati, Ganesha, Kartikeya, Vishnu, Lakshmi, Brahma, Saraswati, Durga, Kali, Surya, Kubera, Narasimha"></a>
+
 ### Creatures
 
 <a href="https://riponcm.github.io/CharAI/gallery/characters.html#creatures"><img src="https://riponcm.github.io/CharAI/docs/img/cast/creatures.webp" width="100%" alt="Creatures: Dragon, Baby dragon, Unicorn, T. rex, Panda, Fox, Wolf, Penguin, Capybara, Axolotl, Shiba dog, Fat orange cat, Duck, Phoenix"></a>
@@ -168,10 +176,10 @@ Every hat, wing, sword and suit of armour is a part you can put on a person of y
 ## All 206 scenes
 
 <p align="center">
-  <a href="media/trailer.mp4"><img src="https://riponcm.github.io/CharAI/media/trailer.webp" width="100%" alt="The trailer: a wall of all 206 scenes, with the text 132 characters, 206 scenes, every one free to use"></a>
+  <a href="media/trailer.mp4"><img src="https://riponcm.github.io/CharAI/media/trailer.webp" width="100%" alt="The trailer: a wall of all 206 scenes, with the text 165 characters, 206 scenes, every one free to use"></a>
 </p>
 
-These scenes star 42 of the 132 characters: 27 people and 15 animals. Every clip is 5 seconds or less and comes with the script that made it. Click a clip to watch it, or open the **[scene library](https://riponcm.github.io/CharAI/gallery/scenes.html)** to search, filter, and copy a script or a ready prompt for your agent.
+These scenes star 42 of the 165 characters: 27 people and 15 animals. Every clip is 5 seconds or less and comes with the script that made it. Click a clip to watch it, or open the **[scene library](https://riponcm.github.io/CharAI/gallery/scenes.html)** to search, filter, and copy a script or a ready prompt for your agent.
 
 ### When characters meet
 
@@ -340,10 +348,10 @@ No. A person is a list of choices: age, size, face, hair, clothes, colours. Moti
 No back view, no walking toward the camera, no scenery, no 3D. Walking hand in hand and carrying a child are not built. Known faults: [`docs/KNOWN-ISSUES.md`](docs/KNOWN-ISSUES.md). Agents wrote all of the code; no person has reviewed it line by line.
 
 **What licence is it under?**
-Apache License 2.0. The characters are included. It has no runtime dependencies.
+The engine is under the Apache License 2.0. The ready-made characters are under CC BY 4.0. It has no runtime dependencies.
 
 **Can I use it commercially, and do I have to give credit?**
-Yes, commercial use is free. If you put CharAI in an app, website or tool that you share or sell, you must credit it: keep the licence and the notice, which links to the CharAI repository. Videos you make with it need no credit, even with the ready-made characters.
+Yes, commercial use is free. A video with our ready-made characters, changed or not, must credit CharAI with one line and a link in its description; nothing has to appear in the video itself. A video with only characters you designed yourself needs no credit. If you put CharAI in an app, website or tool that you share or sell, keep the licence files and the notice, which links to the CharAI repository.
 
 ## Contribute
 
@@ -355,13 +363,14 @@ Draw a character, add an action, write an example film or fix a known issue. Sta
 
 ## Licence and credit
 
-Apache 2.0: [`LICENSE`](LICENSE), [`NOTICE`](NOTICE). Commercial use is free.
+Commercial use is free. The engine is Apache 2.0 ([`LICENSE`](LICENSE)). The ready-made characters are CC BY 4.0 ([`LICENSE-CHARACTERS`](LICENSE-CHARACTERS)). [`NOTICE`](NOTICE) has the details.
 
 | You make | Credit |
 | --- | --- |
-| An app, website or tool that includes CharAI's code or characters | **Required.** Keep `LICENSE` and `NOTICE` with it. Please also show the line below on an About page, in the footer or in your readme. |
-| A video, for any use | Not needed. |
+| A video with our ready-made characters, changed or not | **Required.** Put the line below in the description. It does not have to be in the video. |
+| A video with only characters you designed yourself | Not needed. |
+| An app, website or tool that includes CharAI's code or characters | **Required.** Keep `LICENSE`, `LICENSE-CHARACTERS` and `NOTICE` with it, and show the line below on an About page, in the footer or in your readme. |
 
 ```text
-Made with CharAI by riponcm: https://github.com/riponcm/CharAI (Apache 2.0)
+Characters: CharAI by riponcm, https://github.com/riponcm/CharAI (CC BY 4.0)
 ```

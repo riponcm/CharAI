@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/trex.js - a big friendly T. rex: moss green with plum stripes, a toothy grin, tiny arms that wave and a tuft of orange down.
 // The motion is src/biped.js (body numbers); the look is `v2`, drawn by src-human/9-beings.js. Format: docs/ANIMALS-V2.md.
 (function (g) {

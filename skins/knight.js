@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A noble knight in steel plate over a blue tunic, with an ember plume, a sword and a shield.
 (function (root, factory) {
   const skin = factory();

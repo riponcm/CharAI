@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A calm, seasoned starship commander with grey temples, a navy double-breasted uniform and a gold medal.
 (function (root, factory) {
   const skin = factory();

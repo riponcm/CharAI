@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A hooded thief with glowing eyes, a face cloth, crossed belts and a lantern.
 (function (root, factory) {
   const skin = factory();

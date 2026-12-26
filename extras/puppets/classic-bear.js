@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-bear.js - a very large, dark brown bear with gentle eyes. Format: see puppets/bird.js.
 // Faces right with the feet at (0, 0). Built on a tiny skeleton: hip, shoulder and head points
 // plus four paw targets; the legs are solved with two-bone IK, so every state is a set of points.

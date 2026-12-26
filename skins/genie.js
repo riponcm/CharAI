@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A big violet genie with flame hair, a curled moustache, gold bracers, a red sash and a smoke tail.
 (function (root, factory) {
   const skin = factory();

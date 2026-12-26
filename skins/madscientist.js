@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A wild-haired old scientist with goggles, a white lab coat, green gloves and a bubbling flask.
 (function (root, factory) {
   const skin = factory();

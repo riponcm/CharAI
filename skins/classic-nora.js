@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-nora'] = { name: 'classic-nora', extends: 'classic-mannequin',
     build: { heads: 7, chest: 0.8, waist: 0.6, hips: 0.85 },

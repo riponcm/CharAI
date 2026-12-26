@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A gentle old mummy wrapped all over in sand-coloured bandages, with one bright eye and gold bracelets.
 (function (root, factory) {
   const skin = factory();

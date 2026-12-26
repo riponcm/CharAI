@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/phoenix.js - a phoenix: crimson and gold wings, a crest of flames and five long tail plumes with a teal eye at the end.
 // The motion is src/wing.js, as the eagle's; the look is `v2`, drawn by src-human/9-wild.js and 9-beings.js. Format: docs/ANIMALS-V2.md.
 (function (g) {

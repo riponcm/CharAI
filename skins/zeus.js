@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A mighty old sky god with a long white beard, gold laurel, white toga and a lightning bolt.
 (function (root, factory) {
   const skin = factory();

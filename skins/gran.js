@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/gran.js - Gran, a small stooped old lady: lilac dress, plum shawl, dark beret, round glasses, cane.
 (function (root, factory) {
   const skin = factory();

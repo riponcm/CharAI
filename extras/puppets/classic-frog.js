@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-frog.js - Fern, a leaf-green pond frog with olive blotches, a dark eye mask, a cream throat and gold eyes.
 // Built on src/hopper.js (CharHopper): body numbers + a palette + spots. See docs/ANIMALS-OTHER.md.
 //   puppet Fern = frog at 400

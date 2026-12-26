@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // An elf king with long pale hair, pointed ears, a gold leaf crown and an emerald robe.
 (function (root, factory) {
   const skin = factory();

@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A lanky rock star with a huge hot-pink mohawk, star face paint, black leather jacket, ripped jeans and a guitar.
 (function (root, factory) {
   const skin = factory();

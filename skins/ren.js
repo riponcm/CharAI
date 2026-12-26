@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/ren.js - Ren, a small quick girl of about six: black high bunch, blue dungarees, yellow scarf and boots.
 (function (root, factory) {
   const skin = factory();

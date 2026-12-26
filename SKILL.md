@@ -43,6 +43,8 @@ The popular cast, people too (`actor Merlin = skin wizard at 300`):
 - Space: astronaut greenalien robotpal android cyberhacker bountyhunter timetraveller starcommander
 - Legends: sherlock zeus robinhood kingarthur santa monkeyking redhood alice cleopatra medusa thor anubis
 - Everyday: angrychef firefighter doctor policeofficer teacher rockstar dj skateboarder tiredworker grumpyboss
+- India: rishi jogi babaji maharaja maharani dadi chaiwala kisan priya dulhan dulha veer
+- Hindu gods and epic heroes (people pray to many of them: keep scenes respectful): krishna littlekrishna balram rama sita lakshman hanuman balhanuman shiva parvati ganesha kartikeya vishnu lakshmi brahma saraswati durga kali surya kubera narasimha
 
 Creatures (`puppet Ember = dragon at 300`): dragon babydragon unicorn trex panda fox wolf penguin capybara axolotl shiba orangecat duck phoenix. Their states: `docs/CHARACTERS.md`. When someone asks for a famous owned character, use or draw an original of that type instead.
 
@@ -111,7 +113,7 @@ Calls on one line start together and use different channels. Actor channels: `bo
 | --- | --- |
 | moving | `walk(to, speed=1, gait=stroll\|hurry\|trudge\|carry)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` (other way) `turn(to=front\|threequarter\|side)` `bounce(times=3)` |
 | poses | `idle()` `stand()` `kneel()` `crouch()` `sit(on=0)` `recoil()` |
-| gestures | `wave(hand=near\|far\|both)` `hi()` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `jumpjoy()` `bow()` `shrug()` `clap(times=4)` `dance()` `skip()` `thumbsup()` `salute()` `think()` `yawn()` `cry()` `gasp()` `laugh()` `facepalm()` `armscrossed()` `handsonhips()` `count(n=3)` `explain(for)` `beckon()` `dismiss()` `shakehead()` `tantrum()` `stumble()` `tripfall()` (all files in `actions/`) |
+| gestures | `wave(hand=near\|far\|both)` `hi()` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `jumpjoy()` `bow()` `shrug()` `clap(times=4)` `dance()` `skip()` `thumbsup()` `namaste()` `bless(for=2)` `meditate()` (sits cross-legged) `playflute(for=3)` `salute()` `think()` `yawn()` `cry()` `gasp()` `laugh()` `facepalm()` `armscrossed()` `handsonhips()` `count(n=3)` `explain(for)` `beckon()` `dismiss()` `shakehead()` `tantrum()` `stumble()` `tripfall()` (all files in `actions/`) |
 | feelings | `mood(name, strength=1)` neutral happy sad angry scared tired proud shy; `face(mood, strength=1)` adds excited surprised determined |
 | face, speech | `look(at=front)` a name or up down front back; `nod()`; `say("text", for=0, beats=0, style=calm\|excited\|whisper\|firm)` |
 | pairs | `hug(with)` `handshake(with)` `highfive(with)` `pat(with)` `shove(with)` `punchblock(with)` `punchfall(with)` `give(with, prop)` `throwto(with, prop)`; `speed=` or `for=` sets length |
@@ -266,14 +268,17 @@ Hand shapes for `hands:` relaxed open flat cup curl fist grip point pinch thumb 
 
 Transparent output needs a bare-stage film (a `set` line paints scenery). Keep the host's ground line at the script's `ground=`. Remotion, HyperFrames and GSAP snippets are untested: `docs/HOSTS.md`.
 
-**Credit.** When you put CharAI's code or characters in an app, website or tool that will be shared or sold, copy `LICENSE` and `NOTICE` into it, keep the comment at the top of `char.js`, and add this line to its About page, footer or readme. Tell the user you did. Videos need no credit.
+**Credit.** The library characters are CC BY 4.0: every video or picture that shows one, changed or not, must credit CharAI in its description or caption, not in the video itself. `render.cjs` and `export.cjs` print the line when it is needed (`node tools/credit.cjs films/<name>` prints it again). Always give it to the user with the finished video, ready to paste, and put it in any description you write:
 
 ```text
-Made with CharAI by riponcm: https://github.com/riponcm/CharAI (Apache 2.0)
+Characters: CharAI by riponcm, https://github.com/riponcm/CharAI (CC BY 4.0)
 ```
+
+A film with only characters you drew yourself needs no credit; when you copy a library character to change it, keep the first line of its file. When you put CharAI in an app, website or tool that will be shared or sold, copy `LICENSE`, `LICENSE-CHARACTERS` and `NOTICE` into it, keep the comment at the top of `char.js`, show the same line on its About page, footer or readme, and tell the user you did.
 
 ## Check before you say it is done
 
+- [ ] The user has the credit line, if the film uses a library character.
 - [ ] `node tools/check.cjs` prints `OK: 0 errors`, and every warning was read.
 - [ ] You opened the sheet (films) or the look/cast picture (characters) and looked at it.
 - [ ] No actor is outside the frame while it acts.

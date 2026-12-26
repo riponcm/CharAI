@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-camel.js - a one-humped dromedary: sand coat, tall hump, long arched neck, small head with a split lip, shaggy throat.
 // Built on src/quad.js (CharQuad): body numbers + a drawn head; the hump is drawn as a path on the trunk.
 //   puppet Cam = camel at 300

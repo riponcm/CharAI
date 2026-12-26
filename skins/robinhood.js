@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A merry archer in a forest-green tunic and feathered cap, with a bow, a quiver and tall boots.
 (function (root, factory) {
   const skin = factory();

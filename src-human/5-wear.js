@@ -32,7 +32,9 @@ function handPose(v) {
 }
 function drawArm(a, i, B, o = {}) {   // bare arm and hand in one form
   if (B.mech) return gearArm(a, i, B, o);
-  const t = B.arm, z = Math.sqrt(t), F = handFrame(a.el, a.wr, i, { turn: a.hand.turn + (a.turn || 0), flex: a.hand.flex, dev: a.dev || 0 }), hd = hand3(F, a.hand, B.hand);
+  if (B.bare && !o.from) return bareArm(a, i, B);
+  if (B.hole && !o.from) { let F; B.hole(i, () => { F = drawArm(a, i, Object.assign({}, B, { hole: null }), o); }); return F; }
+  const t = B.arm, z = Math.sqrt(t), F = handFrame(a.hel || a.el, a.wr, i, { turn: a.hand.turn + (a.turn || 0), flex: a.hand.flex, dev: a.dev || 0 }), hd = hand3(F, a.hand, B.hand);
   const from = o.from || 0, all = [...(from >= 1 ? [] : from > 0 ? [sw([R4(at3(a.sh, a.el, from), 0.043 * t), R4(at3(a.sh, a.el, lerp(from, 1, 0.6)), 0.038 * t), R4(a.el, 0.037 * t)], 8)] : [sw([R4(a.sh, 0.050 * t), R4(at3(a.sh, a.el, 0.45), 0.045 * t), R4(at3(a.sh, a.el, 0.85), 0.038 * t), R4(a.el, 0.037 * t)], 14)]), from > 1 ? sw([R4(at3(a.el, a.wr, from - 1), 0.033 * t), R4(at3(a.el, a.wr, lerp(from - 1, 1, 0.5)), 0.029 * z), R4(a.wr, 0.0245 * z)], 8) : sw([R4(a.el, 0.037 * t), R4(at3(a.el, a.wr, 0.3), 0.039 * t), R4(at3(a.el, a.wr, 0.7), 0.030 * z), R4(a.wr, 0.0245 * z)], 14), ...hd.all];
   form(all, { fill: C.skin, lw: LW(), sh: 0 }); hd.details(); tint(all, 0.020); form(all, { fill: 'rgba(0,0,0,0)', lw: 0, sh: 0, rim: C.rim, rw: 3.4 * WEIGHT });
   if (B.glove) { const c = fabric(B.glove), old = C, d = nrm(sub(a.wr, a.el)); C = Object.assign({}, C, { skin: c[0], skinS: c[1], skinD: c[2], rim: c[3], nail: 'rgba(0,0,0,0)' }); form(hd.all, { fill: c[0], shade: c[1], sh: 0.012 * cam.s, rim: c[3], rw: 3, lw: LW() }); hd.details(); band(a.wr, d, 0.014 * B.hand, 0.0245 * z + 0.010, c, { sh: 0.01 }); C = old; }
@@ -59,10 +61,17 @@ function bareLeg(l0, i, t, k, from = 0) {   // thigh, shin and calf down into th
     for (const w of F.toes) { const n = pj(add(w.P[2], [w.r * 0.55, w.r * 0.45, 0])); g.fillStyle = C.nail; g.fill(ell(n[0], n[1], w.r * 0.46 * cam.s, w.r * 0.40 * cam.s)); }
     if (z > 1) { g.restore(); cam = old; } });
 }
+// an open sandal: the locked bare foot, a sole under it, a band over the instep and a strap to the toes
+function chappal(l0, i, w, k) {
+  sized(k, q => { const l = legIn(l0, q, k), P = footFrame(l, i), n = -Stride.ANK, c = fabric(w.color || '#7a4a2b'), strap = (L, b) => { const Q = L.map(pt); stroke(Q, b + 6, INK, 0.9); stroke(Q, b, c[0], 0.9); };
+    flatSole(l, P, fabric(w.sole || mulC(c[0], 0.6)), 1.02, 0.014);
+    strap([P.put(0.088, n + 0.052, 0), P.toe(0.120, n + 0.046, -0.006), P.toe(0.150, n + 0.030, -0.010)], 8);
+    strap([P.put(0.070, n + 0.014, 0.043), P.put(0.078, n + 0.046, 0.027), P.put(0.082, n + 0.060, 0), P.put(0.078, n + 0.046, -0.029), P.put(0.070, n + 0.014, -0.045)], 15); });
+}
 function flatSole(l, P, c, w, hh) { const o = [], bend = (l.foot.toe || 0); for (const u of [0.001, hh]) for (const [f, q, r] of [[-0.022, 0, 0.037], [0.09, -0.004, 0.044]]) for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8; o.push(pt(P.put(f + r * w * Math.cos(a), -Stride.ANK + u, q + r * w * Math.sin(a)))); }
   const t = []; for (const u of [0.001, hh]) for (const [f, q, r] of [[0.115, -0.004, 0.046], [0.165, 0.004, 0.041]]) for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8; t.push(pt(P.toe(f + r * w * Math.cos(a), -Stride.ANK + u, q + r * w * Math.sin(a)))); }
   cloth([hullOf(o), hullOf(t)], c, { sh: 0.010, rw: 3 }); }
-const SHOES = { sneaker: { high: 0.05, laces: 1, cap: 1 }, shoe: { high: 0.02 }, slipper: { high: 0 }, boot: { high: 0.14, wide: 1.12 }, sandal: { high: 0 } };
+const SHOES = { sneaker: { high: 0.05, laces: 1, cap: 1 }, shoe: { high: 0.02 }, slipper: { high: 0 }, boot: { high: 0.14, wide: 1.12 }, sandal: { high: 0 }, chappal: { high: 0 } };
 function shoe(l0, i, w, k) {   // fitted over the locked foot, so it bends where the foot bends
   const st = Object.assign({}, SHOES[w.style] || SHOES.shoe, w), openTop = dot(nrm(sub(l0.knee, l0.ank)), [sP * cT, sT, cP * cT]) > 0.06, c = fabric(w.color || st.color || '#5a4668');
   sized(k, q => { const l = legIn(l0, q, k), P = footFrame(l, i), n = -Stride.ANK, up = nrm(sub(l.knee, l.ank)), W = st.wide || 1, h = st.up && w.high === undefined ? len(sub(l.knee, l.ank)) * st.up : st.high;

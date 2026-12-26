@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A tall pale vampire with sleek hair, fangs, a black suit, a crimson vest and a high-collared cape.
 (function (root, factory) {
   const skin = factory();

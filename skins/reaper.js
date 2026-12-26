@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A cheerful skeleton reaper in a black hooded robe with violet edges, leaning on a scythe.
 (function (root, factory) {
   const skin = factory();

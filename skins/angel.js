@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A curly-haired angel in a white and gold robe, with feathered wings, a halo and bare feet.
 (function (root, factory) {
   const skin = factory();

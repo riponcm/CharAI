@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The monkey king, a cheeky golden-furred hero in gold armour with a red sash, a circlet and a gold-ended staff.
 (function (root, factory) {
   const skin = factory();

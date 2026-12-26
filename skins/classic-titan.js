@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-titan'] = { name: 'classic-titan', extends: 'classic-mannequin',
     build:   { heads: 7.5, muscle: 1, shoulders: 1.1, chest: 1.05, waist: 0.7, neck: 0.14 },

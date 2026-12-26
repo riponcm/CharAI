@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-kai.js - Kai, a small ten-year-old boy: messy dark hair with a cowlick, a knitted red
 // scarf (knot in front, long tail behind), a blue tunic with a belt and a sword strap, short
 // sleeves and leather bracers, oatmeal trousers, brown boots, a wooden sword on his back.

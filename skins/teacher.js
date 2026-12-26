@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A warm teacher with a silver-streaked bun, round glasses, a grey cardigan, plaid skirt, lanyard and book.
 (function (root, factory) {
   const skin = factory();

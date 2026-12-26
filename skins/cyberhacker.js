@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A cool young hacker with a magenta sidecut, a neon visor and a black jacket with glowing trim.
 (function (root, factory) {
   const skin = factory();

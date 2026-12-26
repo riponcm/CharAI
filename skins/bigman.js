@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/bigman.js - Bigman, very fat, shy and kind: brown curls, blue smock, mustard neckerchief, big boots.
 (function (root, factory) {
   const skin = factory();

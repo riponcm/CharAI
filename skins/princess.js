@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A princess with long dark braids in a rose ball gown, with a tiara, necklace and gloves.
 (function (root, factory) {
   const skin = factory();

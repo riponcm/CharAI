@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-lamb.js - a small white lamb with a black face and legs and a tiny bell on a red
 // collar. Format: see puppets/bird.js. About 58 px tall at scale 1 (Kai is about 200 px).
 // States: stand (default, holds), bleat (1.3 s), tremble (holds: frightened shiver), walk(to)

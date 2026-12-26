@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A huge gentle ogre with sandy-olive skin, one horn, a big moustache and a patchwork vest.
 (function (root, factory) {
   const skin = factory();

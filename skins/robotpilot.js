@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A keen giant-robot pilot in a white and ember pilot suit with a jet helmet and chest panel.
 (function (root, factory) {
   const skin = factory();

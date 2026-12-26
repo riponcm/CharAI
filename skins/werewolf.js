@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A friendly werewolf with a grey-brown wolf head, a torn check shirt, torn jeans and a tail.
 (function (root, factory) {
   const skin = factory();

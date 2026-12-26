@@ -59,12 +59,12 @@ To vary someone who exists, write only the differences: `{ name: 'ada2', extends
 | `face` extras | `lips: '#b8433f'`, `glasses: '#2fb3a4'`, `earrings: '#f2b63c'`, `beardColor: '#e4e2dc'`; `beard: 'full'`, `'goatee'` or `'stubble'`; `blush` (0 none, 1 normal); write `true` for `lashes`, `freckles`, `cheekLines` (small blush strokes), `wrinkles`, `moustache` |
 | `face.mask` | `{ type, color }`: `domino` (hero eye mask), `ninja` (cloth over nose and mouth, forehead band), `cowl` (smooth hood with a crescent ridge on the brow in `trim`; hides the hair), `bandana`, `half` (one side), `visorband`. The eyes stay visible |
 | `face.ears` `horns` | `ears`: `elf long goblin` (instead of the human ears), `cat wolf fox bunny` (on top, in `earColor`, default the hair colour). `horns`: `small curved ram oni antennae`, with `hornColor` |
-| `face` marks | `true` for `fangs`, `tusks`, `scar`, `stitches`, `bags` (tired eyes); `paint: { type, color }` with `stripes bar dots star`; a colour or `true` for `eyepatch`, `sunglasses`, `monocle`, `pipe` (unlit), `halo`, `gem` (on the forehead) |
+| `face` marks | `true` for `fangs`, `tusks`, `scar`, `stitches`, `bags` (tired eyes); `paint: { type, color }` with `stripes bar dots star`, or a forehead mark: `tilak` (three lines, `dot` adds a round mark) and `naam` (a U, `dot` is the line inside); a colour or `true` for `eyepatch`, `sunglasses`, `monocle`, `pipe` (unlit), `halo`, `gem` (on the forehead), `bindi`, `tikka` (a jewel in the parting), `nosering` |
 | `face.eyes` extras | `white` (colour of the eye white), `slit` 0.2 to 1 (narrow pupil), `glow` `true` or a colour (bright, no pupil) |
 | more beards | `beard: 'long'` (to the chest) or `'braided'`; `moustache: 'curl'` or `'big'` |
 | `face.kind` | another head: `skull pumpkin robot sack alien mummy ghost`, with `color`, `glow`; robot also `screen`, `shape: 'dome'`. They blink, look and talk; hair is not drawn. Give `skin` the head's colour so neck and hands match |
 | `face.beast` | an animal's head: the `head` fields of [ANIMALS-V2.md](ANIMALS-V2.md) (`ears muzzle nose eyes patches`...) plus `palette: { coat, cream, inner, mark }` and `size` |
-| `hair.style` | `bald`, `balding` (bare on top, hair round the sides), `short` (tousled), `spiky` (stiff points), `curly` (a big cloud), `bob` (chin length), `long`, `ponytail`, `bun`, `afro`, `pigtails`, `highpony` (a bunch high on the crown), `braid` (one plait over the shoulder), `wavy` (long loose waves), `locs`, `buzz`, `wisp` (a baby's curl), `quiff`, `chignon` (swept up, low knot), `snakes` (little friendly ones), `bowl`, `topknot`, `sidecut`, `flame` (`tie` is the second colour), `drill` (ringlets), `heroic` (big swept-back spikes), `twintails` (`length` 1.1 to 2.6), `odango` (two buns), `mohawk`; with `color`, `fringe` (`full side short none`), `cowlick` (`true`: one unruly tuft; on `short` the whole head is tousled), `length` (`long`, `wavy`, `braid`, `locs`: 1.1 to 2.6), `tie` (colour of the bands and beads) |
+| `hair.style` | `bald`, `balding` (bare on top, hair round the sides), `short` (tousled), `spiky` (stiff points), `curly` (a big cloud), `bob` (chin length), `long`, `ponytail`, `bun`, `afro`, `pigtails`, `highpony` (a bunch high on the crown), `braid` (one plait over the shoulder), `wavy` (long loose waves), `locs`, `buzz`, `wisp` (a baby's curl), `quiff`, `chignon` (swept up, low knot), `snakes` (little friendly ones), `bowl`, `topknot`, `sidecut`, `flame` (`tie` is the second colour), `drill` (ringlets), `heroic` (big swept-back spikes), `twintails` (`length` 1.1 to 2.6), `odango` (two buns), `mohawk`, `sage` (a high bun with a ring of beads, loose hair behind), `jata` (matted ropes swept into a coiled knot); with `color`, `fringe` (`full side short none`), `cowlick` (`true`: one unruly tuft; on `short` the whole head is tousled), `length` (`long`, `wavy`, `braid`, `locs`: 1.1 to 2.6), `tie` (colour of the bands and beads) |
 | `hat` | `{ type, color, band }`: `beanie cap sunhat headband chef peaked` (captain's cap; `peak` is the colour of its shade) `beret flatcap widehat` (a lady's wide hat; add `feather: '#f2c14e'`) `headphones bow`. One per person |
 
 Costume hats (`hat: { type, ... }`; every one has a default `color`):
@@ -78,7 +78,7 @@ Costume hats (`hat: { type, ... }`; every one has a default `color`):
 | `cowboy`, `fedora`, `tophat`, `tricorn` | `band`, `trim`; `badge: true` puts a skull on the `tricorn` |
 | `robin`, `deerstalker`, `santa`, `gnome`, `police` | `feather` (`robin`), `band` (check lines, fur, cap band), `trim` |
 | `crown`, `tiara`, `circlet`, `laurel` | `gem`; `trim` (side stones of the `crown`) |
-| `nemes`, `turban` | `stripe` and `cobra: true` (`nemes`); `gem`, `band`, `trim`, `feather` (`turban`) |
+| `nemes`, `turban` | `stripe` and `cobra: true` (`nemes`); `gem`, `band`, `trim`, `feather`, `plain: true` for no jewel (`turban`) |
 | `goggles`, `visor`, `bubble`, `jet` | `on: true` (goggles over the eyes), `lens`, `band`, `trim` |
 
 ## wear and shoes
@@ -92,14 +92,16 @@ Where only a name is given below (`belt`, `scarf`, `apron`...), write a colour: 
 | `legs` | `type` (`trousers`, the default, or `skirt`), `color`, `length` (0.6 shorts, 1.2 breeches, 1.85 full, 1.95 the longest), `wide` (0 slim to 2 baggy), `cuff` (`true` or a colour: turned-up ends), `pattern` (`check flowers`, drawn in `trim`) |
 | over the top | `vest` (a waistcoat over the `top`, which becomes the shirt), `shawl`, `apron`, `cape`, `scarf`, `tie`, `bowtie`, `necklace`, `gloves`, `backpack`: a colour each. A scarf can be `{ color, length, stripe }`: `length` 1 to the chest, 1.7 to the belt; `stripe` is the colour of its end bands |
 | carried | `cane: true` or a wood colour (walks with the opposite foot by itself), `sword: true` (a wooden toy sword on the back) |
-| in the hand | `hold: 'staff'` or `{ type, color, hand, gem, blade }`: `staff trident spear scythe crook broom` (stand on the ground and walk along), `wand sword katana hammer axe torch bolt magnifier book mic clipboard coffee flask bow guitar lantern shield skateboard`. `hand` is `far` (the default, best) or `near`; `gem` is the second colour (gem, star, sword guard, torch bowl, hammer handle, bristles), `blade` the metal. A busy hand passes it to the other one; when both are busy it is put away for a moment |
+| in the hand | `hold: 'staff'` or `{ type, color, hand, gem, blade }`: `staff pole trident spear scythe crook broom` (stand on the ground and walk along), `wand sword katana hammer axe torch bolt magnifier book mic clipboard coffee flask bow guitar lantern kettle shield skateboard`. `hand` is `far` (the default, best) or `near`; `gem` is the second colour (gem, star, sword guard, torch bowl, hammer handle, bristles), `blade` the metal. A busy hand passes it to the other one; when both are busy it is put away for a moment |
 | on the back | `back: 'sword'` or `{ type, color, gem }`: `sword katana shield axe bow guitar surfboard jetpack quiver`; `wings: { type, color, size }`: `angel bat fairy mech`, `size` 0.5 to 1.6; `tail: { type, color, tip }`: `cat wolf fox devil dragon monkey` |
 | other bodies | `lower`: `legs` (default), `fish` (mermaid), `smoke` (genie) or `ghost`, with `lowerColor` and `lowerTrim` (leave out `legs` and `shoes`; a `ghost` with no `top` is one sheet). `machine: { color, joint, trim }` is a robot body, `{ color, trim, light: true }` a smooth android with glowing seams. `scales: '#3f8f5a'` puts a scale pattern on bare skin or the fish tail |
 | more | `socks: '#f4f1e6'` or `{ color, length }` (0.62 up to the calf, 0.9 to the knee), `bib` (dungarees; same colour as `legs`), `belt`, `braces`, `cape: { color, length }` (0.5 to the waist, 0.9 to the calf), `strap: { color, bag: '#c98a4b' }` (a shoulder bag; `bag` is its colour) |
-| `shoes` | `'bare'` or `{ style, color, sole, cuff }`: `sneaker shoe slipper boot sandal cowboy tall curl plated wrap` (`cowboy` heel and stitching, `tall` knee boot, `curl` curled toe with a bell, `plated` armour boot, `wrap` cloth wraps) |
+| `shoes` | `'bare'` or `{ style, color, sole, cuff }`: `sneaker shoe slipper boot sandal chappal cowboy tall curl plated wrap` (`chappal` an open sandal that shows the foot, `cowboy` heel and stitching, `tall` knee boot, `curl` curled toe with a bell, `plated` armour boot, `wrap` cloth wraps) |
 
 A dress is one long `top`, not a top and a skirt: `length` 1.1 to the knee or 1.75 for a gown to the floor, `flare` 1 to 2, with
 `legs: { color, length: 0.4 }` in the same colour underneath. A `belt` marks the waist.
+
+**Shoulders join by themselves.** The engine draws the arm as part of the body in every garment: a shirt runs into its sleeve, a bare arm comes out of an armhole, and scarves, lapels, hoods and fur lie on top. Nothing to set. If you add a new garment to the engine, use `joinedSleeve`, `armhole` or `overShoulders` in `src-human/6-joint.js`; never lay an outlined tube over the body. Look at the shoulders up close, front and side, with the arms down and raised.
 
 ## Costume clothes
 
@@ -110,9 +112,24 @@ A dress is one long `top`, not a top and a skirt: `length` 1.1 to the knee or 1.
 | `suit` | `{ color, trim, pack }`: space suit rings, chest box, backpack; give `top` and `legs` the same colour and add `gloves` |
 | `robe` | `{ color, trim, open, length, ragged, bell }`: long coat or robe over the top; `open: false` closes it; `length: 1` is a lab coat (no wide sleeves) |
 | `kimono`, `toga` | `kimono: { color, trim, belt }` (replaces the `top`); `toga: '#f4f0e6'` over one shoulder (add a sleeveless `top`) |
+| Indian dress | `legs: { type: 'dhoti', color, length, wide }` (bare chest, or a shirt with `length` 0.6 or more over it); `drape: '#e8722a'` over one shoulder of a bare chest, knotted at the hip; `sari: { color, trim }` with a short `top` (`length: 0.1`, `sleeves: 0.6`) and `legs: { type: 'skirt', color, length: 1.9, hem }` in the same colours; `dupatta: { color, trim }` a long scarf across the chest, both ends behind; `bangles: { color, trim }`; `beads: '#7a3b22'` (neck, arm and wrist; `neck`, `arms`, `wrists: false` leaves some out). They greet with the action `namaste` |
 | collars | `ruff`, `highcollar` (stands behind the head), `furcollar`: a colour |
 | worn on top | `sash`, `bandolier`, `lanyard`: a colour; `pendant: { color, shape }`; `medal: true`; `badge: 'star'` or `'shield'`; `stethoscope: true` |
 | whole body | `bones: '#f4f0e4'` (on dark clothes), `wraps: '#e8dcc0'` (mummy bandages), `patches`, `fur` (tufts at neck, wrists and shins): a colour |
+
+## Crowns, many arms, gods and epic heroes
+
+| Field | Write |
+| --- | --- |
+| `hat` | `{ type: 'mukut', color, gem, trim, tall: 0.6..1.6, feather: true, rays: true }`: a tall tiered crown; `feather` is a peacock feather, `rays` a sunburst |
+| `hair` | `style: 'curls'` (soft shoulder-length curls); on any style `feather: true`, `moon: true`, `stream: true` (water from the knot), `flowers: '#c22f3a'` (round a bun) |
+| `face` | `thirdeye: true`; `heads: 2` (two more faces beside the first); `aura: { color, rays: true }` (a disc of light behind the head); `vanara: '#f8d6a6'` (the pale mouth area of a monkey hero on a human face) |
+| `face.beast` | an elephant head: `trunk: { side: 'far', len: 1 }`, `tusks: { color, broken: 'near' }`, `ears: { type: 'fan' }`, `palette: { coat, inner }` |
+| `wear.arms` | `4`, `6`, `8` or `10`, or `{ back: ['discus', { hold: { type: 'lotus', color }, side: 'far' }, { pose: 'bless' }] }`: more arms from behind the shoulders, in pairs. `pose`: `soft bless give low` |
+| `hold` (and in the extra hands) | `mace discus conch lotus flute veena rosary scripture sweets goldpot drum plough sabre`, and everything above |
+| `wear` | `garland: { color, second, length }` (0.5 chest, 1 hips, 2 knees), `snake: { color }`, `stole: { color, trim }`, `waistcloth: { color, trim }` (over a dhoti), `anklets: { color }`; `drape: { color, pattern: 'tiger' }`; `legs.pattern`: `tiger` or `leopard` |
+
+Actions: `namaste`, `bless` (a raised open hand), `meditate` (sits down cross-legged and stays), `playflute`. They are drawn for the new look; on classic characters they look wrong. People pray to many of these figures: keep them calm and dignified, no blood, and design your own from the traditional signs instead of tracing a picture.
 
 ## In a script
 
@@ -125,7 +142,7 @@ These people understand the whole script language, and three things the classic 
 - `walk(to=1300)` followed by `+0 ... run(to=3000)` speeds up in mid-stride.
 - Hair, capes, aprons and skirts swing by themselves.
 
-An action file in `actions/` can say where its hands go in depth with `depth: { ... }`, each 0 to 1: `cross` (folded arms), `hips`, `in` (hands meet in the middle), `out` (spread), `face` (hands on the cheeks), `top` (the crown of the head), `off` (a raised hand stays beside the face instead of covering it).
+An action file in `actions/` can say where its hands go in depth with `depth: { ... }`, each 0 to 1: `cross` (folded arms), `hips`, `in` (hands meet in the middle), `out` (spread), `face` (hands on the cheeks), `top` (the crown of the head), `palms` (hands pressed flat together, fingers up), `off` (a raised hand stays beside the face instead of covering it).
 
 ## Make someone people remember
 

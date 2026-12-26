@@ -79,7 +79,7 @@ function fxBack(k, h, st) {
 function fxUnder(k, h, st, face) {
   const e = st.eyes, G = e.gap, Y = e.y;
   if (st.paint) { const t = st.paint.type || 'stripes', c = st.paint.color || '#d8433f'; g.save(); g.clip(face);
-    if (t === 'bar') fxFill(c, curve(fxQ(k, [[-92, Y + 10], [-40, Y + 15], [0, Y + 9], [40, Y + 15], [92, Y + 10], [92, Y - 14], [40, Y - 17], [0, Y - 9], [-40, Y - 17], [-92, Y - 14]], 1.02)));
+    if (t === 'tilak' || t === 'naam') indiaMark(k, st); else if (t === 'bar') fxFill(c, curve(fxQ(k, [[-92, Y + 10], [-40, Y + 15], [0, Y + 9], [40, Y + 15], [92, Y + 10], [92, Y - 14], [40, Y - 17], [0, Y - 9], [-40, Y - 17], [-92, Y - 14]], 1.02)));
     else if (t === 'star') { const p = k.B(-G, Y, 1), z = Math.cos((h.yaw - G) * D), P = []; for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i & 1 ? 23 : 52; P.push([p[0] + Math.cos(a) * r * z, p[1] + Math.sin(a) * r, 1]); } fxFill(c, curve(P)); }
     else for (const sd of [-1, 1]) { const p = k.B(sd * 36, -24, 1); if (p[2] < 0.12) continue; const z = Math.max(0.55, p[2]); if (t === 'dots') for (const [a, b, r] of [[-18, -3, 6.6], [0, 4, 8], [18, -2, 6]]) fxDot(c, p[0] + a * z, p[1] + b, r * z, r); else for (const dy of [-6, 11]) stroke([[p[0] - sd * 20 * z, p[1] + dy + 3], [p[0] + sd * 8 * z, p[1] + dy], [p[0] + sd * 38 * z, p[1] + dy - 8]], 12, c, 0.3); }
     g.restore(); }
@@ -145,6 +145,7 @@ function fxTop(k, h, st) {
     fxForm(k, [curve([[p[0] - w, p[1] - 18], [p[0], p[1] - 25], [p[0] + w, p[1] - 16], [p[0] + w * 0.86, p[1] + 14], [p[0], p[1] + 28], [p[0] - w * 0.9, p[1] + 12]])], c, { sh: 8 }); }
   if (st.monocle) { const c = typeof st.monocle === 'string' ? st.monocle : '#f2c14e', p = k.B(-G, Y, 1.1), w = 33 * Math.max(0.4, Math.cos((h.yaw - G) * D)) ** 0.6, E = ell(p[0], p[1], w, 34), ch = [[p[0] - w * 0.8, p[1] + 24], [p[0] - w - 16, p[1] + 66], [p[0] - w - 8, p[1] + 104], [p[0] - w - 22, p[1] + 132]];
     stroke(ch, 7, INK, 0.9); stroke(ch, 3.6, c, 0.9); fxFill('rgba(200,240,255,.16)', E); fxLine(E, 12, INK); fxLine(E, 6, c); stroke([[p[0] - w * 0.55, p[1] - 5], [p[0] - w * 0.38, p[1] - 20], [p[0] - w * 0.02, p[1] - 25]], 5, 'rgba(255,255,255,.85)', 0.1); }
+  if (st.bindi || st.tikka || st.nosering) indiaFace(k, h, st); if (st.thirdeye) dvThirdEye(k);
   if (st.gem) { const c = typeof st.gem === 'string' ? st.gem : '#8fd0ff', p = fxAt(k, 0, 37, 1.14), z = Math.max(0.6, Math.cos(h.yaw * D)), [x, y] = p;
     fxShape(k, [[x, y - 23, 1], [x + 17 * z, y, 1], [x, y + 23, 1], [x - 17 * z, y, 1]], '#f2c14e', 0.7); fxFill(c, curve([[x, y - 16, 1], [x + 11 * z, y, 1], [x, y + 16, 1], [x - 11 * z, y, 1]])); fxFill(mixC(c, '#ffffff', 0.55), curve([[x, y - 16, 1], [x + 11 * z, y, 1], [x, y, 1]])); fxDot('#ffffff', x + 3 * LX, y - 6, 3, 3.6); }
 }
@@ -362,7 +363,7 @@ const HEADS = {
   },
 };
 // an animal's head on a person, drawn by the animals' own head code (8-beast.js)
-function fxBeast(k, h, st) {
+function fxBeast(k, h, st) { if (st.beast && (st.beast.trunk || (st.beast.ears || {}).type === 'fan')) return dvElephant(k, h, st);
   const V = st.beast || {}, pal = Object.assign({ coat: C.skin, inner: '#f0b9a6', mark: '#3a2430' }, V.palette), E = Object.assign({}, V.eyes), br = Object.assign({ up: 24, color: pal.mark }, E.brow), z = V.size || 1.07;
   E.brow = Object.assign(br, { up: br.up + ((h.brow || 0) - 0.25) * 7 });
   const HP = Object.assign({}, V, { pal, eyes: Object.assign(E, { c: E.c || st.eyes.c }) }), blink = h.blink || 0;

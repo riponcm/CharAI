@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A noble king with a short beard, gold crown, steel plate armour, royal blue cape and sword.
 (function (root, factory) {
   const skin = factory();

@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A cool secret agent with a sleek bob, sunglasses, black suit, white shirt, ember tie and pendant.
 (function (root, factory) {
   const skin = factory();

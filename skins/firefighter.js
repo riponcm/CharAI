@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A firefighter woman in a tan turnout coat with bright yellow stripes, a red helmet, tall boots and an axe on her back.
 (function (root, factory) {
   const skin = factory();

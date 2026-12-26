@@ -19,9 +19,12 @@ reviewed it line by line.
 - The back bends deeply when picking up a box.
 - A cane disappears while a box is carried.
 - Camel, deer and zebra can land the first steps slightly late.
-- The popular cast has no scenes of its own yet. Its characters were checked in still pictures (standing, walking, running,
-  bowing, waving), not in moving video.
+- The popular cast has no scenes of its own yet. Its characters were checked in still pictures (standing, walking and a few
+  gestures), not in moving video.
+- The 206 scene clips were recorded before shoulders were joined to the body, so people in them show the older shoulders.
 - A staff can touch a hat or helmet in a deep bow. The phoenix perches, flies and glides but cannot walk.
+- Eight arms with items look crowded from the side, and a tall crown hides most of a forehead mark. Ganesha's hands cross his
+  trunk in `namaste` and `playflute`. The legs change quickly when someone sits down with `meditate`.
 - New-look and classic characters can share a film, but they were not judged side by side.
 - They draw more slowly than classic ones. Measured live on a test machine with an RTX 4060 laptop-class GPU:
   about 65 frames a second with one, 29 with two, 22 with three. Rendered video is not affected.

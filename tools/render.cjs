@@ -135,6 +135,7 @@ if (require.main === module) (async () => {
     await done;
     const secs = (Date.now() - started) / 1000;
     console.log(`\rwrote ${out}: ${N} frames, ${(N / fps).toFixed(2)}s at ${fps} fps, 1280x720, in ${secs.toFixed(1)}s`, errors.length ? '\nPAGE ERRORS:\n' + errors.join('\n') : '');
+    const credit = require('./credit.cjs').message(b.out); if (credit) console.log(credit);
     if (errors.length) process.exitCode = 1;
   } catch (e) {
     if (ff) ff.kill();

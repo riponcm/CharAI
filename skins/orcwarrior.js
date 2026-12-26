@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A huge, friendly green orc warrior with tusks, a topknot, bone shoulder armour, leather and a big axe.
 (function (root, factory) {
   const skin = factory();

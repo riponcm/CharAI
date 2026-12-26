@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A tiny barefoot fairy with pointed ears, bright wings, a petal-pink dress and a wand.
 (function (root, factory) {
   const skin = factory();

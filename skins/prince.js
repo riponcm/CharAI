@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A prince in a cream coat with gold trim, a red sash, a crown, tall boots and a short cape.
 (function (root, factory) {
   const skin = factory();

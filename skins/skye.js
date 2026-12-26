@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/skye.js - Skye, a music-loving city girl of about twenty: teal bob, headphones, grey hoodie, purple backpack.
 (function (root, factory) {
   const skin = factory();

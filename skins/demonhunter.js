@@ -1,3 +1,4 @@
+/*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A scarred demon hunter with long black hair, a dark coat with an ember hem, a bandolier and a katana.
 (function (root, factory) {
   const skin = factory();
