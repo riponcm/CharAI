@@ -25,7 +25,7 @@ reviewed it line by line.
 - A staff can touch a hat or helmet in a deep bow. The phoenix perches, flies and glides but cannot walk.
 - Eight arms with items look crowded from the side, and a tall crown hides most of a forehead mark. Ganesha's hands cross his
   trunk in `namaste` and `playflute`. The legs change quickly when someone sits down with `meditate`.
-- Stick figures were checked in still pictures and one short clip, and not with speech. Black limbs disappear on a dark background, and
+- Stick figures were checked in still pictures and one short clip. Four of them were checked talking. Black limbs disappear on a dark background, and
   black hands merge into one shape when arms are crossed.
 - New-look and classic characters can share a film, but they were not judged side by side.
 - They draw more slowly than classic ones. Measured live on a test machine with an RTX 4060 laptop-class GPU:

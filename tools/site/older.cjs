@@ -7,7 +7,7 @@ const { root, SITE, esc, up, head, header, footer, write } = require('./shell.cj
 
 const PAGES = [
   { file: 'playground/index.html', active: 'playground', title: 'CharAI playground: click an action and watch it act',
-    desc: 'Try CharAI in your browser. Pick one of 165 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.',
+    desc: 'Try CharAI in your browser. Pick one of 195 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.',
     ld: d => [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'CharAI playground', description: d, url: SITE + 'playground/', applicationCategory: 'MultimediaApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }] },
   { file: 'gallery/index.html', title: 'CharAI gallery: scenes, characters, films and classics',
     desc: 'The CharAI gallery in one place: ready scenes with their scripts, the character library, films, the playground and the classic v1 pages.' },

@@ -185,6 +185,37 @@ const POPULAR = [
   ['surya', 'hindu', 'Surya', 'Surya, the sun god, with four arms and a sunburst crown: golden light behind his head, red shoulder cloth, yellow dhoti and two lotuses.'],
   ['kubera', 'hindu', 'Kubera', 'Kubera, the round god of wealth, with a curled moustache: gold crown, red stole, green dhoti, a garland and a pot of gold coins.'],
   ['narasimha', 'hindu', 'Narasimha', 'Narasimha with a lion head and mane and four arms: gold crown, garland, orange dhoti, discus and conch.'],
+  // stick figures (docs/STICK.md)
+  ['stickman', 'stick', 'Stick man', 'The classic: a white round head with big eyes, three hairs and thin black lines for everything else.'],
+  ['stickwoman', 'stick', 'Stick woman', 'A cheerful woman with long brown hair, red lips and an orange dress on thin black legs.'],
+  ['stickdad', 'stick', 'Stick dad', 'A calm dad with round glasses and a moustache: light-blue shirt, red tie and brown trousers.'],
+  ['stickcool', 'stick', 'Cool stick man', 'A relaxed figure with an oval white body, black curls, sunglasses and teal sneakers.'],
+  ['stickboy', 'stick', 'Stick boy', 'A lively boy with spiky brown hair: striped blue T-shirt, dark shorts and red sneakers.'],
+  ['stickgirl', 'stick', 'Stick girl', 'A small girl with blonde pigtails, a pink dotted dress and purple shoes.'],
+  ['stickgrandpa', 'stick', 'Stick grandpa', 'An old man with a white beard and round glasses: green cardigan, brown trousers and a walking stick.'],
+  ['stickgrandma', 'stick', 'Stick grandma', 'An old woman with a grey bun and round glasses: long purple dress and a yellow scarf.'],
+  ['stickgamer', 'stick', 'Stick gamer', 'A teenager with green eyes and big headphones: green hoodie, dark trousers and white sneakers.'],
+  ['stickskater', 'stick', 'Stick skater', 'A teenager with an orange bob under a blue beanie: yellow T-shirt with a bolt, shorts and a red skateboard.'],
+  ['stickboss', 'stickjobs', 'Stick boss', 'A serious boss with side-swept black hair: dark-blue suit, white shirt and red tie.'],
+  ['stickdoctor', 'stickjobs', 'Stick doctor', 'A friendly doctor with a dark bun: long white coat with a red cross over teal trousers.'],
+  ['stickchef', 'stickjobs', 'Stick chef', 'A jolly chef with a brown moustache: tall white hat, white jacket and red neckerchief.'],
+  ['stickbuilder', 'stickjobs', 'Stick builder', 'A builder with a ponytail under a yellow helmet: orange striped vest, blue trousers and brown boots.'],
+  ['stickgraduate', 'stickjobs', 'Stick graduate', 'A happy graduate with a dark bob: navy gown and a square cap with a gold tassel.'],
+  ['stickrocker', 'stickjobs', 'Stick rocker', 'A rocker with spiky pink hair: black top with a bolt, red skirt, boots and an orange guitar.'],
+  ['stickhero', 'stickjobs', 'Stick hero', 'A hero with a dark quiff: green suit with a gold star and belt, orange boots and cape.'],
+  ['stickqueen', 'stickjobs', 'Stick queen', 'A queen with brown curls: gold crown, long purple gown and a crimson cape.'],
+  ['stickmuscle', 'stickjobs', 'Stick muscle man', 'A huge muscle man on thin legs, with a red mohawk, angry brows and blue shorts.'],
+  ['stickchamp', 'stickjobs', 'Stick champion', 'A strong woman with a copper ponytail: teal headband, teal sports top and dark shorts.'],
+  ['stickninja', 'toon', 'Stick ninja', 'A solid black fighter with big white eyes, a teal headband and a teal belt.'],
+  ['stickfighter', 'toon', 'Stick fighter', 'A solid black fighter with a crimson ponytail, eyelashes and a yellow belt.'],
+  ['stickshadow', 'toon', 'Grinning shadow', 'A solid black prankster with glowing mint eyes and a toothy grin: purple beanie, white gloves and sneakers.'],
+  ['stickblue', 'toon', 'Blue stick man', 'A solid blue figure with a yellow quiff and a white smile.'],
+  ['toonmax', 'toon', 'Max', 'A cheerful cartoon man with huge blue eyes, brown hair, a red headband and a blue top.'],
+  ['toongus', 'toon', 'Gus', 'A grumpy cartoon man with huge eyes and a brown moustache: green cap and a red top.'],
+  ['toonrita', 'toon', 'Rita', 'A bright cartoon woman with huge brown eyes, a black ponytail and a yellow dress.'],
+  ['toonkid', 'toon', 'Cartoon kid', 'An excited child with huge green eyes, spiky orange hair, a striped green top and blue sneakers.'],
+  ['toonnana', 'toon', 'Nana', 'A cartoon grandmother with huge eyes and a white bun: teal dotted dress and pink shoes.'],
+  ['toonzed', 'toon', 'Zed', 'A laid-back cartoon teenager with huge brown eyes and black curls: purple top, white sneakers and a phone.'],
 ];
 // The popular creatures: as ANIMALS, with a title at the end.
 const CREATURES = [
@@ -258,6 +289,7 @@ function speaks(file) {   // skincheck warns when a skin draws its own head with
 const eng = require('./check.cjs').loadEngine(null);
 if (eng.errors.length) throw Error('library failed to load: ' + JSON.stringify(eng.errors));
 
+const STICK = new Set(['stick', 'stickjobs', 'toon']);   // groups whose guide is docs/STICK.md
 function collect(people, animals, classic) {
   const items = [];
   for (const row of people) {
@@ -265,7 +297,7 @@ function collect(people, animals, classic) {
     const file = 'skins/' + name + '.js', talk = speaks(file);
     items.push({ name, title, group, person: true, desc, file, kb: KB(file), kind: classic ? (DRAWN.has(name) ? 'drawn' : 'person') : 'v2', talk,
       can: 'Speaking mouths: ' + (talk ? 'yes' : 'no'), use: `actor ${cap(name.replace('classic-', ''))} = skin ${name} at 500`,
-      doc: classic ? 'docs/CHARACTER.md' : 'docs/PEOPLE.md' });
+      doc: classic ? 'docs/CHARACTER.md' : STICK.has(group) ? 'docs/STICK.md' : 'docs/PEOPLE.md' });
   }
   for (const [name, group, desc, doc, skip, title = name] of animals) {
     const file = 'extras/puppets/' + name + '.js', pup = eng.lib.puppets[name];
@@ -281,7 +313,7 @@ function collect(people, animals, classic) {
   return items;
 }
 const items = collect([...PEOPLE, ...POPULAR], [...ANIMALS, ...CREATURES], false), classic = collect(CLASSIC_PEOPLE, CLASSIC_ANIMALS, true);
-const POPULAR_GROUPS = [['heroes', 'Heroes and adventure'], ['games', 'Anime and games'], ['fairytale', 'Fairy tales'], ['spooky', 'Spooky'], ['space', 'Space and future'], ['legends', 'Old legends'], ['everyday', 'Everyday people'], ['india', 'People of India'], ['hindu', 'Hindu gods and epic heroes']];
+const POPULAR_GROUPS = [['heroes', 'Heroes and adventure'], ['games', 'Anime and games'], ['fairytale', 'Fairy tales'], ['spooky', 'Spooky'], ['space', 'Space and future'], ['legends', 'Old legends'], ['everyday', 'Everyday people'], ['india', 'People of India'], ['hindu', 'Hindu gods and epic heroes'], ['stick', 'Stick people'], ['stickjobs', 'Stick jobs and heroes'], ['toon', 'Solid figures and big-eyed cartoons']];
 const GROUPS = [['people', 'People'], ...POPULAR_GROUPS, ['four', 'Four-legged animals'], ['other', 'Other animals'], ['creatures', 'Creatures']];
 const groupsOf = list => GROUPS.filter(([g]) => list.some(i => i.group === g));
 const peopleIn = list => list.filter(i => i.person).length, animalsIn = list => list.length - peopleIn(list);

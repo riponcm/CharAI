@@ -45,6 +45,7 @@ The popular cast, people too (`actor Merlin = skin wizard at 300`):
 - Everyday: angrychef firefighter doctor policeofficer teacher rockstar dj skateboarder tiredworker grumpyboss
 - India: rishi jogi babaji maharaja maharani dadi chaiwala kisan priya dulhan dulha veer
 - Hindu gods and epic heroes (people pray to many of them: keep scenes respectful): krishna littlekrishna balram rama sita lakshman hanuman balhanuman shiva parvati ganesha kartikeya vishnu lakshmi brahma saraswati durga kali surya kubera narasimha
+- Stick figures (simple lines, funny and quick to read; use a light or colourful place): stickman stickwoman stickdad stickcool stickboy stickgirl stickgrandpa stickgrandma stickgamer stickskater stickboss stickdoctor stickchef stickbuilder stickgraduate stickrocker stickhero stickqueen stickmuscle stickchamp stickninja stickfighter stickshadow stickblue toonmax toongus toonrita toonkid toonnana toonzed
 
 Creatures (`puppet Ember = dragon at 300`): dragon babydragon unicorn trex panda fox wolf penguin capybara axolotl shiba orangecat duck phoenix. Their states: `docs/CHARACTERS.md`. When someone asks for a famous owned character, use or draw an original of that type instead.
 

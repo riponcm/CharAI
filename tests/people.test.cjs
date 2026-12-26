@@ -16,7 +16,7 @@ test('every person passes the checker and draws without NaN in every core motion
     const skin = require(path.join(ROOT, 'skins', f));
     for (const [action, args] of [['walk', { to: 900 }], ['run', { to: 1400 }], ['wave', {}], ['jump', {}], ['sit', {}]]) {
       const c = P.compile(skin, [{ t: 0, channel: 'body', action, args }], { scale: 90, x: 100, ground: 600, width: 3000 });
-      for (const t of [0, 0.6, 1.3]) { const svg = P.draw(skin, c.sample ? c.sample(t) : c.at(t)); assert.ok(svg.length > 20000 && !/NaN|undefined|Infinity/.test(svg), `${f} ${action} at ${t}`); }
+      for (const t of [0, 0.6, 1.3]) { const svg = P.draw(skin, c.sample ? c.sample(t) : c.at(t)); assert.ok(svg.length > (skin.stick ? 4000 : 20000) && !/NaN|undefined|Infinity/.test(svg), `${f} ${action} at ${t}`); }
     }
   }
 });

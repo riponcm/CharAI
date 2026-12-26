@@ -51,7 +51,7 @@ A strong one: `body: { head: 1, muscle: 1 }`. A child: `height: 1.15, head: 1.45
 
 ![Solid figures and big-eyed cartoons: ninja, fighter, shadow, blue one, Max, Gus, Rita, a kid, Nana and Zed](img/stick/solid-and-big-eyes.webp)
 
-These show what the parts can do. Their files are not in the character library yet.
+All thirty are in the [character library](CHARACTERS.md). Use one by the name under it, such as `actor Max = skin toonmax at 300`, or start your own from one with `extends`.
 
 ## Keep it readable
 

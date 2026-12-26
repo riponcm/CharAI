@@ -69,7 +69,7 @@ const header = (c) => {
 // ---- the star card ----
 const star = (c) => ({ css: `h2{position:absolute;left:60px;top:76px;font-size:50px;font-weight:500;letter-spacing:-1px}.mark{position:absolute;left:60px;top:58px;width:40px;height:4px}
 .sub{position:absolute;left:62px;top:146px;font-size:20px;line-height:1.45;color:${c.sec};width:520px}.ground{height:40px}`,
-  html: '<i class=mark></i><h2>Star it. Share it.</h2><div class=sub>165 characters, free to use in your films.<br>A star helps the next film maker find them.</div><div class=ground></div>' });
+  html: '<i class=mark></i><h2>Star it. Share it.</h2><div class=sub>195 characters, free to use in your films.<br>A star helps the next film maker find them.</div><div class=ground></div>' });
 
 // ---- backdrops (HTML screenshots with transparent corners): card surface, hairline, radius 14, one ink ground line ----
 const base = (c, W, H, extra) => `<!doctype html><meta charset=utf-8><style>*{box-sizing:border-box;margin:0}html,body{width:${W}px;height:${H}px;background:transparent;font-family:${FONT};color:${c.ink};overflow:hidden}

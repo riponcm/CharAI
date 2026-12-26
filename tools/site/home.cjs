@@ -10,7 +10,7 @@ const pic = (n, alt, w, h) => `<picture><source media="(prefers-color-scheme: da
 exports.build = () => {
   const n = read('docs/CHARACTERS.md').match(/(\d+) characters: (\d+) people/), cast = { all: +n[1], people: +n[2] };
   // the group pictures of the popular cast, as the readme shows them
-  const groups = [...read('README.md').matchAll(/### ([^\n]+)\n\n<a href="[^"#]*#(\w+)"><img src="[^"]*docs\/img\/cast\/\w+\.webp" width="100%" alt="([^"]+)"/g)].map(m => ({ t: m[1], g: m[2], alt: m[3] }));
+  const groups = [...read('README.md').matchAll(/### ([^\n]+)\n\n<a href="[^"#]*#(\w+)"><img src="[^"]*(docs\/img\/[\w\/-]+\.webp)" width="100%" alt="([^"]+)"/g)].map(m => ({ t: m[1], g: m[2], src: m[3], alt: m[4] }));
   const total = scenes.length, title = 'CharAI: 2D character animation engine and AI agent skill';
   const desc = `Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. ${cast.all} characters, ${total} scenes.`;
   // the demo shows only what directs the scene: no stage or camera lines
@@ -64,7 +64,7 @@ exports.build = () => {
 <p class="s-lead">${cast.people} people and ${cast.all - cast.people} animals and creatures, from bakers and grandmothers to knights and dragons. Use one by name, or give its file to your agent and ask for changes. There are ${total} short scenes to copy too.</p>
 <div class="s-btns"><a class="s-btn" href="gallery/characters.html">Meet the characters</a><a class="s-btn" href="gallery/scenes.html">Browse the scenes</a></div>
 <div class="row"><img src="site/img/cast-animals.webp" width="2400" height="ANIMALS_H" alt="An elephant, a monkey, a camel, a dog, a lion, a lamb, a zebra, a cat and a tiger in a row" loading="lazy"></div>
-<div class="cast">${groups.map(o => `<a href="gallery/characters.html#${o.g}"><b>${o.t}</b><img src="docs/img/cast/${o.g}.webp" alt="${o.alt}" loading="lazy"></a>`).join('\n')}</div>
+<div class="cast">${groups.map(o => `<a href="gallery/characters.html#${o.g}"><b>${o.t}</b><img src="${o.src}" alt="${o.alt}" loading="lazy"></a>`).join('\n')}</div>
 </section>
 
 <section class="s-sec" aria-labelledby="h-does">
