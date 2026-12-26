@@ -314,7 +314,7 @@ Warnings do not fail the check. `camera wants x=5000 but stops at x=760` means t
 ## Where to read more
 
 - `docs/SCENES.md`: the ready scenes. `docs/AUTHORING.md`: exact argument, camera and set rules.
-- `docs/PEOPLE.md`, `docs/ANIMALS-V2.md`: new characters. `docs/CHARACTERS.md`: pictures of the cast; `docs/CLASSIC.md`: the classic ones.
+- `docs/PEOPLE.md`, `docs/ANIMALS-V2.md`: new characters. `docs/STICK.md`: stick figures (`stick: {}` in a person's file). `docs/CHARACTERS.md`: pictures of the cast; `docs/CLASSIC.md`: the classic ones.
 - `docs/ACTIONS.md`, `docs/PAIRS.md`, `docs/PROPS.md`, `docs/SPEECH.md` (`docs/VOICE-WINDOWS.md` for a voice track on Windows).
 - `docs/cases/README.md`: 30 classic motion cases (walks, hands, talking, animals).
 - `docs/HOSTS.md`: web pages and video. `docs/KNOWN-ISSUES.md`: something looks wrong. `examples/README.md`: one runnable file per idea.

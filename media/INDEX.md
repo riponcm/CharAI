@@ -26,6 +26,12 @@ Original films from the measured tests in `docs/EVIDENCE.md`, made with an earli
 | `kai-the-cave.mp4` | Kai, episode 2 ("the cave"): Claude Sonnet, 221,852 tokens, 13.9 min | 30 s | 3.24 MB | `kai-the-cave.webp`, from 10 s | 0.89 MB |
 | `first-jump.mp4` | "First Jump" silhouette film: Claude Opus, 391,611 tokens, 35.7 min; CharAI lost this comparison on cost and looks | 30 s | 2.89 MB | `first-jump.webp`, from 12 s | 0.93 MB |
 
+## Stick figures
+
+| Clip | Shows | Duration | Size |
+| --- | --- | --- | --- |
+| `stick-card-table.mp4` | Max laughs over his cards and Gus jumps off his chair | 5 s | 0.8 MB |
+
 ## Story films
 
 Characters animated by the engine; places, music and sounds made for the film. 1080x1920, H.264, 30 fps, AAC sound. All rights reserved, see `NOTICE`.

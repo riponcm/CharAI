@@ -1,6 +1,6 @@
 # CharAI: known issues
 
-What is known to be wrong, missing or untested in version 2.1.0. Agents wrote all of the code; no person has
+What is known to be wrong, missing or untested in version 2.2.0. Agents wrote all of the code; no person has
 reviewed it line by line.
 
 ## Not built
@@ -25,6 +25,8 @@ reviewed it line by line.
 - A staff can touch a hat or helmet in a deep bow. The phoenix perches, flies and glides but cannot walk.
 - Eight arms with items look crowded from the side, and a tall crown hides most of a forehead mark. Ganesha's hands cross his
   trunk in `namaste` and `playflute`. The legs change quickly when someone sits down with `meditate`.
+- Stick figures were checked in still pictures and one short clip, and not with speech. Black limbs disappear on a dark background, and
+  black hands merge into one shape when arms are crossed.
 - New-look and classic characters can share a film, but they were not judged side by side.
 - They draw more slowly than classic ones. Measured live on a test machine with an RTX 4060 laptop-class GPU:
   about 65 frames a second with one, 29 with two, 22 with three. Rendered video is not affected.

@@ -35,6 +35,8 @@ Copy the code below into a new file `skins/ada.js`, change `name` to match the f
 
 To vary someone who exists, write only the differences: `{ name: 'ada2', extends: 'ada', hair: { color: '#222038' } }`.
 
+Want a simple line figure instead? See [STICK.md](STICK.md).
+
 ## body: real sizes
 
 | Field | Range | Meaning |
@@ -92,7 +94,7 @@ Where only a name is given below (`belt`, `scarf`, `apron`...), write a colour: 
 | `legs` | `type` (`trousers`, the default, or `skirt`), `color`, `length` (0.6 shorts, 1.2 breeches, 1.85 full, 1.95 the longest), `wide` (0 slim to 2 baggy), `cuff` (`true` or a colour: turned-up ends), `pattern` (`check flowers`, drawn in `trim`) |
 | over the top | `vest` (a waistcoat over the `top`, which becomes the shirt), `shawl`, `apron`, `cape`, `scarf`, `tie`, `bowtie`, `necklace`, `gloves`, `backpack`: a colour each. A scarf can be `{ color, length, stripe }`: `length` 1 to the chest, 1.7 to the belt; `stripe` is the colour of its end bands |
 | carried | `cane: true` or a wood colour (walks with the opposite foot by itself), `sword: true` (a wooden toy sword on the back) |
-| in the hand | `hold: 'staff'` or `{ type, color, hand, gem, blade }`: `staff pole trident spear scythe crook broom` (stand on the ground and walk along), `wand sword katana hammer axe torch bolt magnifier book mic clipboard coffee flask bow guitar lantern kettle shield skateboard`. `hand` is `far` (the default, best) or `near`; `gem` is the second colour (gem, star, sword guard, torch bowl, hammer handle, bristles), `blade` the metal. A busy hand passes it to the other one; when both are busy it is put away for a moment |
+| in the hand | `hold: 'staff'` or `{ type, color, hand, gem, blade }`: `staff pole trident spear scythe crook broom` (stand on the ground and walk along), `wand sword katana hammer axe torch bolt magnifier book mic clipboard coffee flask cards phone bow guitar lantern kettle shield skateboard`. `hand` is `far` (the default, best) or `near`; `gem` is the second colour (gem, star, sword guard, torch bowl, hammer handle, bristles), `blade` the metal. A busy hand passes it to the other one; when both are busy it is put away for a moment |
 | on the back | `back: 'sword'` or `{ type, color, gem }`: `sword katana shield axe bow guitar surfboard jetpack quiver`; `wings: { type, color, size }`: `angel bat fairy mech`, `size` 0.5 to 1.6; `tail: { type, color, tip }`: `cat wolf fox devil dragon monkey` |
 | other bodies | `lower`: `legs` (default), `fish` (mermaid), `smoke` (genie) or `ghost`, with `lowerColor` and `lowerTrim` (leave out `legs` and `shoes`; a `ghost` with no `top` is one sheet). `machine: { color, joint, trim }` is a robot body, `{ color, trim, light: true }` a smooth android with glowing seams. `scales: '#3f8f5a'` puts a scale pattern on bare skin or the fish tail |
 | more | `socks: '#f4f1e6'` or `{ color, length }` (0.62 up to the calf, 0.9 to the knee), `bib` (dungarees; same colour as `legs`), `belt`, `braces`, `cape: { color, length }` (0.5 to the waist, 0.9 to the calf), `strap: { color, bag: '#c98a4b' }` (a shoulder bag; `bag` is its colour) |

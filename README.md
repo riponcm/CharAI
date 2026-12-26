@@ -173,6 +173,20 @@ Every hat, wing, sword and suit of armour is a part you can put on a person of y
 <a href="https://riponcm.github.io/CharAI/gallery/characters.html#creatures"><img src="https://riponcm.github.io/CharAI/docs/img/cast/creatures.webp" width="100%" alt="Creatures: Dragon, Baby dragon, Unicorn, T. rex, Panda, Fox, Wolf, Penguin, Capybara, Axolotl, Shiba dog, Fat orange cat, Duck, Phoenix"></a>
 <!-- /characters:groups -->
 
+## New: stick figures
+
+<p align="center">
+  <a href="https://riponcm.github.io/CharAI/media/stick-card-table.mp4"><img src="https://riponcm.github.io/CharAI/media/stick-card-table.webp" width="100%" alt="Two big-eyed stick figures play cards at a cafe table; one laughs and the other jumps up in a rage"></a>
+</p>
+
+Add `stick: {}` to a person's file and the engine draws them with simple lines: classic white heads, solid black fighters or cartoons with huge eyes. They keep the same bones, so they walk, run, gesture and hug like everyone else. The 30 designs below show what the parts can do; **[make your own with this guide](docs/STICK.md)**. Their ready-made files are not in the library yet.
+
+<img src="https://riponcm.github.io/CharAI/docs/img/stick/people.webp" width="100%" alt="Stick people: man, woman, dad, cool guy, boy, girl, grandpa, grandma, gamer and skater">
+
+<img src="https://riponcm.github.io/CharAI/docs/img/stick/jobs-and-heroes.webp" width="100%" alt="Jobs and heroes: boss, doctor, chef, builder, graduate, rocker, hero, queen, muscle man and strong woman">
+
+<img src="https://riponcm.github.io/CharAI/docs/img/stick/solid-and-big-eyes.webp" width="100%" alt="Solid figures and big-eyed cartoons: ninja, fighter, shadow, blue one, Max, Gus, Rita, a kid, Nana and Zed">
+
 ## All 206 scenes
 
 <p align="center">

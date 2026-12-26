@@ -1,6 +1,6 @@
 # CharAI
 
-> CharAI is an open-source (engine Apache 2.0, characters CC BY 4.0) 2D character animation engine and agent skill. An AI agent, or a person, writes a person or an animal as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. 165 characters in the new look: 136 people and 29 animals and creatures, from everyday people to knights, wizards, robots and dragons (the v1 characters are kept as classic-<name>) and 206 short ready scenes. Characters only (the host supplies scenery); people turn between side, three-quarter and front, with no back view; no runtime dependencies, one script file `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version 2.1.0.
+> CharAI is an open-source (engine Apache 2.0, characters CC BY 4.0) 2D character animation engine and agent skill. An AI agent, or a person, writes a person or an animal as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. 165 characters in the new look: 136 people and 29 animals and creatures, from everyday people to knights, wizards, robots and dragons (the v1 characters are kept as classic-<name>) and 206 short ready scenes. Characters only (the host supplies scenery); people turn between side, three-quarter and front, with no back view; no runtime dependencies, one script file `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version 2.2.0.
 
 ## The skill
 
@@ -16,6 +16,7 @@
 - [docs/CHARACTERS.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md): Character library: 136 people and 29 animals and creatures free to reuse and customise.
 - [docs/CLASSIC.md](https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md): The classic (v1) characters, used as classic-<name>.
 - [docs/PEOPLE.md](https://github.com/riponcm/CharAI/blob/main/docs/PEOPLE.md): Make a new-look person: one data file of sizes, colours and clothes by name.
+- [docs/STICK.md](https://github.com/riponcm/CharAI/blob/main/docs/STICK.md): Make a stick figure: the same bones and actions, drawn with simple lines.
 - [docs/ANIMALS-V2.md](https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-V2.md): Make a new-look animal: copy the nearest file, change numbers and colours.
 - [docs/CHARACTER.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTER.md): Classic format: draw a character as one skin file of numbers plus a few SVG paths.
 - [docs/RIG.md](https://github.com/riponcm/CharAI/blob/main/docs/RIG.md): The classic skin contract: every field and default.
@@ -104,6 +105,7 @@
 - [Known issues and limits](https://riponcm.github.io/CharAI/guide/known-issues.html): What is wrong, missing or untested in CharAI: views and actions not built, drawing faults in people and animals, speech limits and untested hosts.
 - [Keep one character across scenes](https://riponcm.github.io/CharAI/guide/long-films.html): Keep the same cartoon character through a long video: write short scenes and join them with ffmpeg, or use one script with camera cuts.
 - [Make a 2D cartoon character](https://riponcm.github.io/CharAI/guide/make-a-person.html): Design a 2D cartoon person in one small file: body sizes, face, hair, hats, clothes, shoes and colours, then check the file and look at the picture.
+- [Make a stick figure animation](https://riponcm.github.io/CharAI/guide/make-a-stick-figure.html): Make an animated stick figure in one small file: classic line, solid black or big-eyed cartoon, with hair, hats, clothes and every CharAI action.
 - [Make a 2D cartoon animal](https://riponcm.github.io/CharAI/guide/make-an-animal.html): Make a new cartoon animal by copying the nearest one and changing sizes, colours and head shape, with every field and the faults you may see.
 - [Objects characters can hold](https://riponcm.github.io/CharAI/guide/props.html): How props work in CharAI: draw an object once, then pick it up, carry it, sit on it, knock on it, hand it over or throw it from a script line.
 - [Lip sync for 2D characters](https://riponcm.github.io/CharAI/guide/talking.html): Make a 2D character talk with one script line: moods on the face, gesture styles, listeners, timing from text or audio tracks, and nine mouth shapes.

@@ -22,6 +22,7 @@ const sections = [
     ['docs/CHARACTERS.md', 'Character library: 136 people and 29 animals and creatures free to reuse and customise.'],
     ['docs/CLASSIC.md', 'The classic (v1) characters, used as classic-<name>.'],
     ['docs/PEOPLE.md', 'Make a new-look person: one data file of sizes, colours and clothes by name.'],
+    ['docs/STICK.md', 'Make a stick figure: the same bones and actions, drawn with simple lines.'],
     ['docs/ANIMALS-V2.md', 'Make a new-look animal: copy the nearest file, change numbers and colours.'],
     ['docs/CHARACTER.md', 'Classic format: draw a character as one skin file of numbers plus a few SVG paths.'],
     ['docs/RIG.md', 'The classic skin contract: every field and default.'],
