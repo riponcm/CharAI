@@ -111,7 +111,7 @@ arms, anticipation and settle, weight, mood, hand keep-out, planted feet and ble
 <code>clench</code>, <code>pet</code>, <code>hesitate</code>, <code>tug</code>, <code>shield</code>, <code>laugh</code>; face <code>face</code>; look <code>look</code>, <code>nod</code>.</p>
 <p>Action files in <code>actions/</code> (shared) and <code>films/&lt;film&gt;/actions/</code> (that film only, wins); a file
 with a built-in name replaces the built-in. The reference files show each feature: <code>bow</code> (angles,
-an argument), <code>clap</code> (landmarks, a loop), <code>stumble</code> (travel, feet), <code>getup</code> and <code>standup</code> (start
+an argument), <code>clap</code> and <code>sweep</code> (<code>depth</code> as a function), <code>scratchhead</code> (landmarks), <code>stumble</code> (travel, feet), <code>getup</code> and <code>standup</code> (start
 in a pose), <code>stepup</code> (a step, <code>y</code>), <code>lean</code> (a wall), <code>jumpjoy</code> (<code>air</code>), <code>skip</code>, <code>hi</code> (raw arm
 angles, <code>turn</code>), <code>scratchhead</code> (<code>contact</code>). Start a new action by copying the closest one.</p>
 <p>Hand and talk actions from the case library (<code>docs/cases/</code>): <code>count(n=3)</code> (fingers one per beat,
@@ -220,6 +220,9 @@ and a walking stick.</li>
 <li>Body-only: <code>chest</code>, <code>squash</code>, <code>crouch</code>, <code>rise</code>, <code>y</code>, <code>x</code>, <code>pose</code>, feet. Arms actions add <code>lean</code>,
 <code>bend</code>, <code>head</code>, <code>neck</code>, <code>twist</code>, <code>turn</code>, <code>bob</code> to the body.</li>
 <li>A wall landmark is reached only within arm's length: wall 0.5-0.9 leg lengths ahead.</li>
+<li><code>depth</code> and <code>loop</code> may be functions. <code>depth: (t, args, length) =&gt; ({ ... })</code> is asked on every frame (<code>t</code> = seconds since the
+action began), so the hands can follow a curve: <code>actions/clap.js</code> opens and closes the palms with it, <code>actions/swing.js</code> moves
+a weapon. <code>loop: args =&gt; [a, b]</code> lets an argument set the length of one repeat.</li>
 <li><code>loop: [a, b]</code> plays to b, repeats a..b, then plays on to the last key and <code>end</code>; <code>loop: true</code>
 does the same with <code>times=</code>/<code>for=</code>, else repeats until the next body line.</li>
 <li>Started while sitting or lying, an action without a starting <code>pose</code> plays only its upper body.</li>
@@ -229,13 +232,13 @@ happy and angry about 10% quicker.</li>
 <li><code>check</code> calls a foot more than 6 px up outside a <code>jump</code> or <code>air</code> time &quot;floats&quot;.</li>
 </ul>
 <h2 id="4-worked-examples">4. Worked examples</h2>
-<p><strong>Clap</strong> (arms, landmarks, a repeating stretch):</p>
-<div class="s-code"><pre tabindex="0"><code>(function (g) { (g.CharActions = g.CharActions || {}).clap = {
-  channel: 'arms', doc: 'clap (times = claps)', args: { times: 4, for: 0 }, loop: [0.3, 0.56], face: 'happy',
+<p><strong>Wring the hands</strong> (arms, landmarks, a repeating stretch):</p>
+<div class="s-code"><pre tabindex="0"><code>(function (g) { (g.CharActions = g.CharActions || {}).wringhands = {
+  channel: 'arms', doc: 'wring the hands (times = turns)', args: { times: 3, for: 0 }, loop: [0.3, 0.9], face: 'scared', depth: { in: 1 },
   keys: [
-    { t: 0.3, handNear: ['chest', 0.35, 0.12], handFar: ['chest', 0.3, -0.08], hands: 'open' },
-    { t: 0.43, handNear: ['chest', 0.32, 0.02], handFar: ['chest', 0.32, 0.0] },
-    { t: 0.56, handNear: ['chest', 0.35, 0.12], handFar: ['chest', 0.3, -0.08] },
+    { t: 0.3, handNear: ['chest', 0.30, -0.10], handFar: ['chest', 0.32, -0.16], hands: 'cup' },
+    { t: 0.6, handNear: ['chest', 0.32, -0.16], handFar: ['chest', 0.30, -0.10] },
+    { t: 0.9, handNear: ['chest', 0.30, -0.10], handFar: ['chest', 0.32, -0.16] },
   ] }; })(typeof self !== 'undefined' ? self : this);</code></pre><button type="button" class="s-copy">Copy</button></div>
 <p><strong>Stand up from sitting</strong> (start in a pose, pass through another, hand on the ground):</p>
 <div class="s-code"><pre tabindex="0"><code>(function (g) { (g.CharActions = g.CharActions || {}).standup = {

@@ -870,7 +870,7 @@
       // aim windows: while a hand goes to (or stays at) a landmark, the keep-out leaves it alone
       const win = ts => { const w = []; ts.forEach((t, i) => w.push([t - 0.3, (i + 1 < ts.length && ts[i + 1] - t < 0.8 ? ts[i + 1] : t) + 0.25])); return w; };
       const userLast = keys.length ? Math.max(...keys.map(q => +q.t)) : dur;
-      const loop = loopAll ? [0, dur] : def.loop === true ? [Math.min(+keys[0].t, userLast - 0.05), userLast] : (Array.isArray(def.loop) ? def.loop : null);
+      const loop = loopAll ? [0, dur] : def.loop === true ? [Math.min(+keys[0].t, userLast - 0.05), userLast] : typeof def.loop === 'function' ? def.loop(args || {}) : (Array.isArray(def.loop) ? def.loop : null);
       // contact: hands may touch the head and body on purpose for the whole action (no keep-out)
       const ct = def.contact ? [[-1, dur + 1]] : null;
       // start: the action eases out of whatever the actor was doing (sitting, kneeling...) over its first key
@@ -928,8 +928,9 @@
     const VIEWS = { front: 1, threequarter: 0.45, side: 0 };
     const viewEvs = !ch.human ? [] : evs.filter(e => e.name === 'turn' ? 1 : e.args && (e.args.with || (e.channel === 'body' && e.args.to !== undefined && e.args.to !== null))).map(e => ({ t: e.name === 'turn' && !VIEWS.hasOwnProperty(e.args.to) ? e.t + TURN / 2 : e.t, d: e.name === 'turn' ? (VIEWS.hasOwnProperty(e.args.to) ? TURN : TURN / 2) : 0.4, v: e.name === 'turn' ? VIEWS[e.args.to] || 0 : 0 }));
     function viewAt(t) { let v = 0; for (const e of viewEvs) { if (e.t > t) break; v = lerp(v, e.v, smooth((t - e.t) / e.d)); } return v; }
-    // gestures that say where the arms go in depth: cross (folded), hips, out (open wide), in (at the face)
-    function gestAt(t) { let o = null; for (const e of evs) { const g = e.spec.user ? e.spec.user.depth : e.name === 'wave' ? { off: 1 } : null; if (!g || e.t > t) continue; const end = e.spec.user && e.spec.user.end === 'hold' ? Math.min(...evs.filter(q => q.t > e.t && q.channel === e.channel).map(q => q.t + 0.2), Infinity) : endOf[e.i], w = smooth((t - e.t) / 0.4) * (isFinite(end) ? 1 - smooth((t - end + 0.45) / 0.45) : 1); if (w > 0.002) { o = o || {}; for (const k of Object.keys(g)) o[k] = Math.max(o[k] || 0, g[k] * w); } } return o; }
+    // gestures that say where the arms go in depth: cross (folded), hips, out (open wide), in (at the face), clap, two (both hands on a thing).
+    // `depth` may also be a function (seconds since the start, args, length) => gestures, for hands that keep moving
+    function gestAt(t) { let o = null; for (const e of evs) { if (e.t > t) continue; const gd = e.spec.user ? e.spec.user.depth : e.name === 'wave' ? { off: 1 } : null, g = typeof gd === 'function' ? gd(t - e.t, e.args || {}, endOf[e.i] - e.t) : gd; if (!g) continue; const end = e.spec.user && e.spec.user.end === 'hold' ? Math.min(...evs.filter(q => q.t > e.t && q.channel === e.channel).map(q => q.t + 0.2), Infinity) : endOf[e.i], w = smooth((t - e.t) / 0.4) * (isFinite(end) ? 1 - smooth((t - end + 0.45) / 0.45) : 1); if (w > 0.002) { o = o || {}; for (const k of Object.keys(g)) o[k] = typeof g[k] === 'number' ? Math.max(o[k] || 0, g[k] * w) : g[k]; } } return o; }
     // stand back up first when coming from a low pose (kneel, sit, crouch)
     function maybeGetUp(list, t, cur) {
       if (cur.S.ry > A + 0.82 * L) return { t, cur };

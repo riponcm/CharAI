@@ -15,7 +15,7 @@ Built in (see `docs/AUTHORING.md` for arguments): body `walk`, `run`, `sneak`, `
 
 Action files in `actions/` (shared) and `films/<film>/actions/` (that film only, wins); a file
 with a built-in name replaces the built-in. The reference files show each feature: `bow` (angles,
-an argument), `clap` (landmarks, a loop), `stumble` (travel, feet), `getup` and `standup` (start
+an argument), `clap` and `sweep` (`depth` as a function), `scratchhead` (landmarks), `stumble` (travel, feet), `getup` and `standup` (start
 in a pose), `stepup` (a step, `y`), `lean` (a wall), `jumpjoy` (`air`), `skip`, `hi` (raw arm
 angles, `turn`), `scratchhead` (`contact`). Start a new action by copying the closest one.
 
@@ -145,6 +145,9 @@ out of the head, chest and belly) moves only hands that are not on a landmark an
 - Body-only: `chest`, `squash`, `crouch`, `rise`, `y`, `x`, `pose`, feet. Arms actions add `lean`,
   `bend`, `head`, `neck`, `twist`, `turn`, `bob` to the body.
 - A wall landmark is reached only within arm's length: wall 0.5-0.9 leg lengths ahead.
+- `depth` and `loop` may be functions. `depth: (t, args, length) => ({ ... })` is asked on every frame (`t` = seconds since the
+  action began), so the hands can follow a curve: `actions/clap.js` opens and closes the palms with it, `actions/swing.js` moves
+  a weapon. `loop: args => [a, b]` lets an argument set the length of one repeat.
 - `loop: [a, b]` plays to b, repeats a..b, then plays on to the last key and `end`; `loop: true`
   does the same with `times=`/`for=`, else repeats until the next body line.
 - Started while sitting or lying, an action without a starting `pose` plays only its upper body.
@@ -155,15 +158,15 @@ out of the head, chest and belly) moves only hands that are not on a landmark an
 
 ## 4. Worked examples
 
-**Clap** (arms, landmarks, a repeating stretch):
+**Wring the hands** (arms, landmarks, a repeating stretch):
 
 ```js
-(function (g) { (g.CharActions = g.CharActions || {}).clap = {
-  channel: 'arms', doc: 'clap (times = claps)', args: { times: 4, for: 0 }, loop: [0.3, 0.56], face: 'happy',
+(function (g) { (g.CharActions = g.CharActions || {}).wringhands = {
+  channel: 'arms', doc: 'wring the hands (times = turns)', args: { times: 3, for: 0 }, loop: [0.3, 0.9], face: 'scared', depth: { in: 1 },
   keys: [
-    { t: 0.3, handNear: ['chest', 0.35, 0.12], handFar: ['chest', 0.3, -0.08], hands: 'open' },
-    { t: 0.43, handNear: ['chest', 0.32, 0.02], handFar: ['chest', 0.32, 0.0] },
-    { t: 0.56, handNear: ['chest', 0.35, 0.12], handFar: ['chest', 0.3, -0.08] },
+    { t: 0.3, handNear: ['chest', 0.30, -0.10], handFar: ['chest', 0.32, -0.16], hands: 'cup' },
+    { t: 0.6, handNear: ['chest', 0.32, -0.16], handFar: ['chest', 0.30, -0.10] },
+    { t: 0.9, handNear: ['chest', 0.30, -0.10], handFar: ['chest', 0.32, -0.16] },
   ] }; })(typeof self !== 'undefined' ? self : this);
 ```
 

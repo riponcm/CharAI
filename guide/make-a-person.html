@@ -214,6 +214,20 @@ Where only a name is given below (<code>belt</code>, <code>scarf</code>, <code>a
 <li>Hair, capes, aprons and skirts swing by themselves.</li>
 </ul>
 <p>An action file in <code>actions/</code> can say where its hands go in depth with <code>depth: { ... }</code>, each 0 to 1: <code>cross</code> (folded arms), <code>hips</code>, <code>in</code> (hands meet in the middle), <code>out</code> (spread), <code>face</code> (hands on the cheeks), <code>top</code> (the crown of the head), <code>palms</code> (hands pressed flat together, fingers up), <code>off</code> (a raised hand stays beside the face instead of covering it).</p>
+<h2 id="clapping-and-holding-with-both-hands">Clapping, and holding with both hands</h2>
+<p><code>clap(times=4, beat=0.34)</code>: the palms open and meet. Give each person in a crowd another <code>beat</code> (0.28 to 0.42) and start, or they
+clap like one machine. Someone who carries a thing puts it away first and takes it back afterwards.</p>
+<p>Whatever is in <code>wear.hold</code> sits inside the closed fist, in every view. Three actions take it in both hands:</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Action</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><td><code>ready(for=2)</code></td><td>the sword, axe, staff or broom held ready across the body</td></tr>
+<tr><td><code>swing(times=1, hands=2)</code></td><td>up over the shoulder, then a blow; it lands 0.7 s after the start for someone small and quick, 0.8 to 0.9 s for most, up to 1.2 s for the heavy and the old. <code>hands=1</code> for one hand</td></tr>
+<tr><td><code>sweep(for=3)</code></td><td>sweeps the floor; needs a broom or another long stick</td></tr>
+</tbody></table></div>
+<p>They work with <code>staff pole trident spear scythe crook broom sword katana sabre hammer axe mace</code>. With empty hands the person mimes it;
+a kettle, a book or a shield stays where it was. In your own action ask for it in <code>depth</code>, as <code>actions/ready.js</code> does:
+<code>depth: { two: 1, rod: { x, y, a, gap, butt, hands } }</code>. <code>x</code>, <code>y</code>: the middle between the hands, forward of and above the shoulders, in
+body heights; <code>a</code>: the tilt in degrees, 0 upright, 90 pointing forward; <code>gap</code>: between the hands; <code>butt</code>: how much sticks out below.
+The arms never stretch, and the stick keeps clear of the face by itself.</p>
 <h2 id="make-someone-people-remember">Make someone people remember</h2>
 <ul>
 <li><strong>A clear silhouette.</strong> Decide one strong shape first: round, tall and thin, tiny with a huge hat.</li>
@@ -237,6 +251,7 @@ poke through, do neighbouring colours separate?</li>
 <li><a href="#costume-clothes">Costume clothes</a></li>
 <li><a href="#crowns-many-arms-gods-and-epic-heroes">Crowns, many arms, gods and epic heroes</a></li>
 <li><a href="#in-a-script">In a script</a></li>
+<li><a href="#clapping-and-holding-with-both-hands">Clapping, and holding with both hands</a></li>
 <li><a href="#make-someone-people-remember">Make someone people remember</a></li>
 </ul></nav></aside>
 </div>

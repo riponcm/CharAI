@@ -657,7 +657,8 @@ Calls on one line start together and use different channels. Actor channels: `bo
 | --- | --- |
 | moving | `walk(to, speed=1, gait=stroll\|hurry\|trudge\|carry)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` (other way) `turn(to=front\|threequarter\|side)` `bounce(times=3)` |
 | poses | `idle()` `stand()` `kneel()` `crouch()` `sit(on=0)` `recoil()` |
-| gestures | `wave(hand=near\|far\|both)` `hi()` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `jumpjoy()` `bow()` `shrug()` `clap(times=4)` `dance()` `skip()` `thumbsup()` `namaste()` `bless(for=2)` `meditate()` (sits cross-legged) `playflute(for=3)` `salute()` `think()` `yawn()` `cry()` `gasp()` `laugh()` `facepalm()` `armscrossed()` `handsonhips()` `count(n=3)` `explain(for)` `beckon()` `dismiss()` `shakehead()` `tantrum()` `stumble()` `tripfall()` (all files in `actions/`) |
+| gestures | `wave(hand=near\|far\|both)` `hi()` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `jumpjoy()` `bow()` `shrug()` `clap(times=4, beat=0.34)` `dance()` `skip()` `thumbsup()` `namaste()` `bless(for=2)` `meditate()` (sits cross-legged) `playflute(for=3)` `salute()` `think()` `yawn()` `cry()` `gasp()` `laugh()` `facepalm()` `armscrossed()` `handsonhips()` `count(n=3)` `explain(for)` `beckon()` `dismiss()` `shakehead()` `tantrum()` `stumble()` `tripfall()` (all files in `actions/`) |
+| with a thing in `wear.hold` | `ready(for=2)` `swing(times=1, hands=2)` (the blow lands after 0.7 to 1.2 s, later for the heavy and old) `sweep(for=3)` (a broom): both hands on the sword, axe, staff or broom |
 | feelings | `mood(name, strength=1)` neutral happy sad angry scared tired proud shy; `face(mood, strength=1)` adds excited surprised determined |
 | face, speech | `look(at=front)` a name or up down front back; `nod()`; `say("text", for=0, beats=0, style=calm\|excited\|whisper\|firm)` |
 | pairs | `hug(with)` `handshake(with)` `highfive(with)` `pat(with)` `shove(with)` `punchblock(with)` `punchfall(with)` `give(with, prop)` `throwto(with, prop)`; `speed=` or `for=` sets length |
@@ -1564,6 +1565,25 @@ These people understand the whole script language, and three things the classic 
 - Hair, capes, aprons and skirts swing by themselves.
 
 An action file in `actions/` can say where its hands go in depth with `depth: { ... }`, each 0 to 1: `cross` (folded arms), `hips`, `in` (hands meet in the middle), `out` (spread), `face` (hands on the cheeks), `top` (the crown of the head), `palms` (hands pressed flat together, fingers up), `off` (a raised hand stays beside the face instead of covering it).
+
+## Clapping, and holding with both hands
+
+`clap(times=4, beat=0.34)`: the palms open and meet. Give each person in a crowd another `beat` (0.28 to 0.42) and start, or they
+clap like one machine. Someone who carries a thing puts it away first and takes it back afterwards.
+
+Whatever is in `wear.hold` sits inside the closed fist, in every view. Three actions take it in both hands:
+
+| Action | What happens |
+| --- | --- |
+| `ready(for=2)` | the sword, axe, staff or broom held ready across the body |
+| `swing(times=1, hands=2)` | up over the shoulder, then a blow; it lands 0.7 s after the start for someone small and quick, 0.8 to 0.9 s for most, up to 1.2 s for the heavy and the old. `hands=1` for one hand |
+| `sweep(for=3)` | sweeps the floor; needs a broom or another long stick |
+
+They work with `staff pole trident spear scythe crook broom sword katana sabre hammer axe mace`. With empty hands the person mimes it;
+a kettle, a book or a shield stays where it was. In your own action ask for it in `depth`, as `actions/ready.js` does:
+`depth: { two: 1, rod: { x, y, a, gap, butt, hands } }`. `x`, `y`: the middle between the hands, forward of and above the shoulders, in
+body heights; `a`: the tilt in degrees, 0 upright, 90 pointing forward; `gap`: between the hands; `butt`: how much sticks out below.
+The arms never stretch, and the stick keeps clear of the face by itself.
 
 ## Make someone people remember
 
@@ -2919,7 +2939,7 @@ Built in (see `docs/AUTHORING.md` for arguments): body `walk`, `run`, `sneak`, `
 
 Action files in `actions/` (shared) and `films/<film>/actions/` (that film only, wins); a file
 with a built-in name replaces the built-in. The reference files show each feature: `bow` (angles,
-an argument), `clap` (landmarks, a loop), `stumble` (travel, feet), `getup` and `standup` (start
+an argument), `clap` and `sweep` (`depth` as a function), `scratchhead` (landmarks), `stumble` (travel, feet), `getup` and `standup` (start
 in a pose), `stepup` (a step, `y`), `lean` (a wall), `jumpjoy` (`air`), `skip`, `hi` (raw arm
 angles, `turn`), `scratchhead` (`contact`). Start a new action by copying the closest one.
 
@@ -3049,6 +3069,9 @@ out of the head, chest and belly) moves only hands that are not on a landmark an
 - Body-only: `chest`, `squash`, `crouch`, `rise`, `y`, `x`, `pose`, feet. Arms actions add `lean`,
   `bend`, `head`, `neck`, `twist`, `turn`, `bob` to the body.
 - A wall landmark is reached only within arm's length: wall 0.5-0.9 leg lengths ahead.
+- `depth` and `loop` may be functions. `depth: (t, args, length) => ({ ... })` is asked on every frame (`t` = seconds since the
+  action began), so the hands can follow a curve: `actions/clap.js` opens and closes the palms with it, `actions/swing.js` moves
+  a weapon. `loop: args => [a, b]` lets an argument set the length of one repeat.
 - `loop: [a, b]` plays to b, repeats a..b, then plays on to the last key and `end`; `loop: true`
   does the same with `times=`/`for=`, else repeats until the next body line.
 - Started while sitting or lying, an action without a starting `pose` plays only its upper body.
@@ -3059,15 +3082,15 @@ out of the head, chest and belly) moves only hands that are not on a landmark an
 
 ## 4. Worked examples
 
-**Clap** (arms, landmarks, a repeating stretch):
+**Wring the hands** (arms, landmarks, a repeating stretch):
 
 ```js
-(function (g) { (g.CharActions = g.CharActions || {}).clap = {
-  channel: 'arms', doc: 'clap (times = claps)', args: { times: 4, for: 0 }, loop: [0.3, 0.56], face: 'happy',
+(function (g) { (g.CharActions = g.CharActions || {}).wringhands = {
+  channel: 'arms', doc: 'wring the hands (times = turns)', args: { times: 3, for: 0 }, loop: [0.3, 0.9], face: 'scared', depth: { in: 1 },
   keys: [
-    { t: 0.3, handNear: ['chest', 0.35, 0.12], handFar: ['chest', 0.3, -0.08], hands: 'open' },
-    { t: 0.43, handNear: ['chest', 0.32, 0.02], handFar: ['chest', 0.32, 0.0] },
-    { t: 0.56, handNear: ['chest', 0.35, 0.12], handFar: ['chest', 0.3, -0.08] },
+    { t: 0.3, handNear: ['chest', 0.30, -0.10], handFar: ['chest', 0.32, -0.16], hands: 'cup' },
+    { t: 0.6, handNear: ['chest', 0.32, -0.16], handFar: ['chest', 0.30, -0.10] },
+    { t: 0.9, handNear: ['chest', 0.30, -0.10], handFar: ['chest', 0.32, -0.16] },
   ] }; })(typeof self !== 'undefined' ? self : this);
 ```
 
@@ -4340,6 +4363,9 @@ reviewed it line by line.
 - The popular cast has no scenes of its own yet. Its characters were checked in still pictures (standing, walking and a few
   gestures), not in moving video.
 - The 206 scene clips were recorded before shoulders were joined to the body, so people in them show the older shoulders.
+- The scene clips with clapping were recorded before the clap was redrawn: in them the palms hardly open.
+- `ready`, `swing` and `sweep` are new. They were checked in still pictures and by measuring every frame, not by watching video. Swinging a
+  staff or a scythe needs a lot of room above the head: leave space in the picture. Sweeping with a sword looks odd; use a broom.
 - A staff can touch a hat or helmet in a deep bow. The phoenix perches, flies and glides but cannot walk.
 - Eight arms with items look crowded from the side, and a tall crown hides most of a forehead mark. Ganesha's hands cross his
   trunk in `namaste` and `playflute`. The legs change quickly when someone sits down with `meditate`.

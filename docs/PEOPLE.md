@@ -146,6 +146,25 @@ These people understand the whole script language, and three things the classic 
 
 An action file in `actions/` can say where its hands go in depth with `depth: { ... }`, each 0 to 1: `cross` (folded arms), `hips`, `in` (hands meet in the middle), `out` (spread), `face` (hands on the cheeks), `top` (the crown of the head), `palms` (hands pressed flat together, fingers up), `off` (a raised hand stays beside the face instead of covering it).
 
+## Clapping, and holding with both hands
+
+`clap(times=4, beat=0.34)`: the palms open and meet. Give each person in a crowd another `beat` (0.28 to 0.42) and start, or they
+clap like one machine. Someone who carries a thing puts it away first and takes it back afterwards.
+
+Whatever is in `wear.hold` sits inside the closed fist, in every view. Three actions take it in both hands:
+
+| Action | What happens |
+| --- | --- |
+| `ready(for=2)` | the sword, axe, staff or broom held ready across the body |
+| `swing(times=1, hands=2)` | up over the shoulder, then a blow; it lands 0.7 s after the start for someone small and quick, 0.8 to 0.9 s for most, up to 1.2 s for the heavy and the old. `hands=1` for one hand |
+| `sweep(for=3)` | sweeps the floor; needs a broom or another long stick |
+
+They work with `staff pole trident spear scythe crook broom sword katana sabre hammer axe mace`. With empty hands the person mimes it;
+a kettle, a book or a shield stays where it was. In your own action ask for it in `depth`, as `actions/ready.js` does:
+`depth: { two: 1, rod: { x, y, a, gap, butt, hands } }`. `x`, `y`: the middle between the hands, forward of and above the shoulders, in
+body heights; `a`: the tilt in degrees, 0 upright, 90 pointing forward; `gap`: between the hands; `butt`: how much sticks out below.
+The arms never stretch, and the stick keeps clear of the face by itself.
+
 ## Make someone people remember
 
 - **A clear silhouette.** Decide one strong shape first: round, tall and thin, tiny with a huge hat.
