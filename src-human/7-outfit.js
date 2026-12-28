@@ -62,7 +62,7 @@ function outfit(X, wear) {
   const kim = wear.kimono && (typeof wear.kimono === 'string' ? { color: wear.kimono } : wear.kimono);
   const worn = kim ? Object.assign({}, wear, { top: { color: kim.color || '#5a4a9a', sleeves: 1.72, bell: 1.6, length: kim.length === undefined ? 1.5 : kim.length, flare: 0.2, loose: 0.3, collar: 'none' } }) : wear;
   const G = garments(X, worn);
-  if (!['armor', 'suit', 'robe', 'sash', 'bandolier', 'toga', 'kimono', 'ruff', 'highcollar', 'furcollar', 'pendant', 'medal', 'badge', 'stethoscope', 'lanyard', 'bones', 'wraps', 'patches', 'fur', 'drape', 'beads', 'sari', 'dupatta', 'bangles', ...DV_WEAR].some(k => wear[k]) && !(wear.legs && wear.legs.type === 'dhoti') && !(wear.top && (wear.top.emblem || wear.top.bell))) return G;
+  if (!['armor', 'suit', 'robe', 'sash', 'bandolier', 'toga', 'kimono', 'ruff', 'highcollar', 'furcollar', 'pendant', 'medal', 'badge', 'stethoscope', 'lanyard', 'bones', 'wraps', 'patches', 'fur', 'drape', 'beads', 'sari', 'dupatta', 'bangles', ...DV_WEAR, ...AM_WEAR].some(k => wear[k]) && !(wear.legs && wear.legs.type === 'dhoti') && !(wear.top && (wear.top.emblem || wear.top.bell))) return G;
   const { S, T, legs, arms, flow } = X, q = Math.pow(S.h, 0.8), top = worn.top, lg = wear.legs;
   const obj = (v, d) => v && (typeof v === 'string' ? { color: v } : v === true ? d || {} : v);
   const am = obj(wear.armor), st = am && (am.style || 'plate'), has = p => !!am && (am.parts || PARTS).includes(p), ac = am && fabric(am.color || ARMOUR[st][0]), at_ = am && fabric(am.trim || ARMOUR[st][1]);
@@ -254,5 +254,5 @@ function outfit(X, wear) {
     if (su) { const P = [-40, -10, 20, 50, 80, 110, 145].map(v => { const t = (v - 54.5 * VW) * D; return pt(T(1.10 - 0.055 * Math.cos(t), 0.10 * q * Math.cos(t), 0.11 * q * (1 + 0.3 * S.w) * Math.sin(t))); }); strap(P, 30, sc[0], 0.8); strap(P, 8, stc[0], 0.8); }
     if (fur) tuft(T(1.02, 0.03, 0), sub(T(0.8, 0, 0), T(1, 0, 0)), 0.082 * q * (1 + 0.5 * S.w), fur, 0.75);
     if (wear.ruff) ruff(); if (wear.furcollar) furCollar(); };
-  return DV_WEAR.some(k => wear[k]) ? divineWear(X, wear, G, { q, px, E, onLeg, onArm, inflate, ring }) : G;
+  return amOutfit(X, wear, DV_WEAR.some(k => wear[k]) ? divineWear(X, wear, G, { q, px, E, onLeg, onArm, inflate, ring }) : G, { q, px, E, onLeg, onArm, inflate, ring, armR, legR, strap });
 }

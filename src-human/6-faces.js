@@ -92,7 +92,7 @@ function fxUnder(k, h, st, face) {
     stroke(fxQ(k, [[-86, 12], [-78, -18], [-66, -38]], 1.05), 4, rgba(mixC(c, '#100820', 0.5), 0.6), 0.1); }
 }
 // ---------- on the skin, over the eyes
-function fxMarks(k, h, st) {
+function fxMarks(k, h, st) { amFaceCracks(k);
   const e = st.eyes, G = e.gap, Y = e.y;
   if (st.bags) for (const sd of [-1, 1]) { const p = k.B(sd * G, Y - 17, 1); if (p[2] < 0.15) continue; const w = 100 * e.w * p[2] ** 0.6; for (const [d, a] of [[0, 0.75], [8, 0.35]]) stroke([[p[0] - w, p[1] + d - 2], [p[0], p[1] + d + 6], [p[0] + w, p[1] + d - 2]], 4.6, rgba(mixC(C.skinD, '#4a2a72', 0.5), a), 0.1); }
   if (st.scar) { const c = mixC(C.skin, '#8a1c3a', 0.66); for (const P of [[[-G - 15, Y + 30], [-G - 11, Y + 23], [-G - 9, Y + 16]], [[-G - 6, Y - 17], [-G - 1, Y - 28], [-G + 8, Y - 40]]]) stroke(P.map(([l, a]) => fxAt(k, l, a, 1.04)), 9, c, 0.2);
@@ -165,8 +165,8 @@ const fxHang = (k, p, o, w = 1) => { const a = -0.7 * (k.h.roll || 0) * clamp(w)
 // ---------- long beards
 const fxBeardTop = (k, h) => { const q = (l, t, r) => { const p = k.B(clamp(l, -118, 92 - h.yaw), t, r); return [p[0], p[1]]; }; return [q(-86, 12, 1.03), q(-84, -14, 1.10)]; };
 const fxBeardRim = (k, h) => { const q = (l, t, r) => { const p = k.B(clamp(l, -118, 92 - h.yaw), t, r); return [p[0], p[1]]; }; return [q(76, -12, 1.06), q(72, 12, 1.0), q(58, -18, 1.0), q(32, -28, 1.02), q(0, -26, 1.04), q(-32, -28, 1.02), q(-62, -18, 1.0)]; };
-BEARDS.long = (k, H, h) => { const s = k.s, x = 36 * s, o = (h.open || 0) * 14, S = k.sway;
-  const hg = p => fxHang(k, p, [x, 80], (p[1] - 80) / 90);
+BEARDS.long = (k, H, h) => { const s = k.s, x = 36 * s, o = (h.open || 0) * 14, S = k.sway, L = h.beardLength || 1;
+  const hg = p => fxHang(k, L > 1 ? [p[0], p[1] > 100 ? 100 + (p[1] - 100) * L : p[1], ...p.slice(2)] : p, [x, 80], (p[1] - 80) / 90);
   form([curve([...fxBeardTop(k, h), [-102, 62], ...[[-96, 110 + o], [x - 70 + S * 0.3, 158 + o], [x - 46 + S * 0.6, 206 + o], [x - 14 + S * 0.8, 214 + o], [x + 6 + S, 252 + o, 1], [x + 24 + S * 0.8, 210 + o], [x + 52 + S * 0.6, 194 + o], [x + 64 + S * 0.3, 148 + o], [100, 108 + o]].map(hg), [106 - 10 * s, 58], ...fxBeardRim(k, h)])], { fill: H.fill, shade: H.shade, shade2: H.shade2, sh: 24, rim: H.rim, rw: 4.4, lw: h.lw });
   for (const [a, b, e] of [[-66, 64, -1], [-36, 110, -1], [14, 126, 1], [52, 92, 1], [-6, 164, 1], [24, 176, 0]]) stroke([[a + x * 0.4 - e * 4, b - 24 + o * 0.5], [a + x * 0.5 + e * 9, b + o * 0.5], [a + x * 0.6 + S * 0.4, b + 30 + o]].map(hg), 4.6, rgba(H.line, 0.55), 0.05); };
 BEARDS.braided = (k, H, h) => { const s = k.s, x = 34 * s, o = (h.open || 0) * 12, S = k.sway;
@@ -178,11 +178,11 @@ BEARDS.braided = (k, H, h) => { const s = k.s, x = 34 * s, o = (h.open || 0) * 1
 function beardOver(h, st, hr) {
   if ((st.beard !== 'long' && st.beard !== 'braided') || st.kind || st.beast) return;
   const k = hairKit(h, hr), H = HAIRC(st.beardColor || hr.color || '#5a3420'), m = fxAt(k, 0, -49, 1.06), a = h.roll || 0, c = Math.cos(a), s = Math.sin(a);
-  g.save(); g.clip(curve([[-400, 46], [400, 46], [400, 500], [-400, 500]].map(([x, y]) => [x * c + y * s, y * c - x * s, 1])));   // below the nose only
+  g.save(); g.clip(curve([[-400, 46], [400, 46], [400, st.beardLength > 1 ? 900 : 500], [-400, st.beardLength > 1 ? 900 : 500]].map(([x, y]) => [x * c + y * s, y * c - x * s, 1])));   // below the nose only
   // hair that hangs in front of the beard stays in front: its outlines are collected (the drawing is thrown away) and cut out
   const low = [], n = g.o.length, front = (HAIR[hr.style] || HAIR.short).front; if (front) front({ ...k, put: P => low.push(...P), glints() {}, part() {} }); g.o.length = n;
   for (const P of low) if (P.bb && P.bb[3] > 46) g.clip({ d: HUGE + P.d }, 'evenodd');
-  BEARDS[st.beard](k, H, h);
+  BEARDS[st.beard](k, H, st.beardLength ? { ...h, beardLength: st.beardLength } : h);
   (typeof st.moustache === 'string' ? fxMoustache : moustache)(k, H, h, typeof st.moustache === 'string' ? st.moustache : 1);
   mouthOn(m, { ...h, open: Math.max(h.open || 0, 0.16) }, { ...st, lips: null, mouth: 0.9 }, h.lw); fxAtMouth(k, h, st, m); if (st.pipe) fxPipe(k, h, st);
   g.restore();
@@ -363,7 +363,7 @@ const HEADS = {
   },
 };
 // an animal's head on a person, drawn by the animals' own head code (8-beast.js)
-function fxBeast(k, h, st) { if (st.beast && (st.beast.trunk || (st.beast.ears || {}).type === 'fan')) return dvElephant(k, h, st);
+function fxBeast(k, h, st) { if (st.beast && AM_BEASTS[st.beast.type]) return AM_BEASTS[st.beast.type](k, h, st); if (st.beast && (st.beast.trunk || (st.beast.ears || {}).type === 'fan')) return dvElephant(k, h, st);
   const V = st.beast || {}, pal = Object.assign({ coat: C.skin, inner: '#f0b9a6', mark: '#3a2430' }, V.palette), E = Object.assign({}, V.eyes), br = Object.assign({ up: 24, color: pal.mark }, E.brow), z = V.size || 1.07;
   E.brow = Object.assign(br, { up: br.up + ((h.brow || 0) - 0.25) * 7 });
   const HP = Object.assign({}, V, { pal, eyes: Object.assign(E, { c: E.c || st.eyes.c }) }), blink = h.blink || 0;

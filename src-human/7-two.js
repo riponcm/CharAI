@@ -12,7 +12,7 @@ const TWO_GRIP = { hammer: [0.11, -0.02], axe: [0.11, -0.02], mace: [0.11, -0.02
 const twoWork = H => { const K = H && GEAR_HOLD[H.type]; return !H || K.how === 'plant' || K.how === 'up'; };   // empty hands mime it; a kettle, a shield or a bow stays as it was
 function twoHands(arms, H, w, q, X) {   // changes `arms` and returns the thing's place, or null
   if (w < 0.01 || !twoWork(H)) return null;
-  const { S, headC, belly, root } = X, z = S.h, K = H && GEAR_HOLD[H.type], plant = K && K.how === 'plant', floor = q.floor !== undefined && plant, turned = plant && H.type === 'broom' && !floor, c = arms[0].item ? 0 : 1, o = 1 - c, it = arms[c].item, Lg = plant ? K.len * z : 0.4 * z;
+  const { S, headC, belly, root } = X, z = S.h, K = H && GEAR_HOLD[H.type], plant = K && K.how === 'plant', floor = q.floor !== undefined && plant, turned = plant && (H.type === 'broom' || K.turn) && !floor, c = arms[0].item && !arms[0].item.hold ? 0 : 1, o = 1 - c, it = arms[c].item, Lg = plant ? K.len * z : 0.4 * z;
   const both = q.hands !== 1 && (!H || plant || TWO_GRIP[H.type]), tg = K && !plant && TWO_GRIP[H.type] || [0, -0.095], wide = 0.092 * S.hand, gap = plant ? Math.max(wide, (q.gap || 0.30) * z) : Math.max(wide, (tg[0] - tg[1]) * z), vc1 = plant ? (floor ? 0.92 * Lg : Math.min(Lg * 0.6, (q.butt === undefined ? 0.16 : q.butt) * Lg + gap)) : tg[0] * z;
   const M = at3(arms[0].sh, arms[1].sh, 0.5), mx = (S.up + S.fo) * 0.965, pole = i => [-0.35, -1, (i ? -1 : 1) * lerp(0.55, 0.9, VW)];
   // the wrist behind a grip: the fist's own axis lies along the thing, the thumb toward its head

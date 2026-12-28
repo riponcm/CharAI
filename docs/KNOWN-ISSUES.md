@@ -30,6 +30,9 @@ reviewed it line by line.
   trunk in `namaste` and `playflute`. The legs change quickly when someone sits down with `meditate`.
 - Stick figures were checked in still pictures and one short clip. Four of them were checked talking. Black limbs disappear on a dark background, and
   black hands merge into one shape when arms are crossed.
+- The American characters were checked in still pictures (standing, walking, running, clapping, bowing), not in moving video. Hats and
+  long hair tip stiffly with the head in a bow, the grey alien's hand covers part of its face when it waves, and the
+  peak of the baseball cap is hard to see from the front. `dribble`, `throwball` and `playtrumpet` are new too.
 - New-look and classic characters can share a film, but they were not judged side by side.
 - They draw more slowly than classic ones. Measured live on a test machine with an RTX 4060 laptop-class GPU:
   about 65 frames a second with one, 29 with two, 22 with three. Rendered video is not affected.

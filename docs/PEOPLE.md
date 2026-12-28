@@ -133,6 +133,25 @@ A dress is one long `top`, not a top and a skirt: `length` 1.1 to the knee or 1.
 
 Actions: `namaste`, `bless` (a raised open hand), `meditate` (sits down cross-legged and stays), `playflute`. They are drawn for the new look; on classic characters they look wrong. People pray to many of these figures: keep them calm and dignified, no blood, and design your own from the traditional signs instead of tracing a picture.
 
+## Hats, coats and things from American stories
+
+Any person can wear these. Working examples: `skins/unclesam.js`, `skins/ladyliberty.js`, `skins/tinwoodman.js`, `skins/quarterback.js`, `skins/starshield.js`.
+
+| Field | Write |
+| --- | --- |
+| `hat.type` | `tophat` (`stripe`, `stars: true`, `tall: 0.8..1.4`), `liberty` (rayed crown), `straw` (`ragged: true`), `bonnet`, `funnel`, `pot`, `football` (`stripe`), `aviator`, `bandana` (`pattern: 'dots'`, `knot: 'front'`), `headwrap`, `diner`, `sailor`, `hero` (`fins: true` or `'wings'`, `lens: '#ff9a2e'` for goggles), `powered` (a helmet with a raised visor) |
+| `face` | `beard: 'chin'` (no moustache) or `'point'`; `beardLength: 1..2.6` makes a `'long'` beard longer; `kind: 'none'` (no head: `collar`, `mist`, `embers`), `'tin'`, `'sack'` (with `painted: true, straw: true`); `beast: { type: 'ape' }` or `'moth'` |
+| `hair.style` | `queue` (rolled and tied), `twinbraids`, `balding` with a `length` |
+| cloth | `top.pattern` or `legs.pattern`: `stripes pinstripes gingham plaid` (the second colour is `trim`); `top.chevron`: a colour; `legs.pleats: true` on a skirt |
+| `legs.waist: true` | a straight waist at the belt. Use it when the shirt is tucked in (`top.length` 0.15 or less) or the chest is bare; without it the trousers rise in a dome |
+| coats and extras | `tailcoat: { color, under, facings, cuffs, buttons, frock }`, `cravat`, `jabot`, `fringe`, `chaps`, `pads: true` (sports shoulders), `straw: true` (at the hems), `pouch: { color }`, `medals: 3`, `watchchain`, `tattoo: { color, type: 'anchor' }` or `'star'` |
+| whole body | `hero: { color, second, style }` (`panels scales plates`), `flightarmor: { color, trim, glow }`, `machine: { tin: true, heart }`, `cracks: '#ff9a2e'` (glowing), `fur: { color, full: true }`, `wings: { type: 'moth' }` |
+| `hold` | `tablet pumpkin lasso basket umbrella paintbrush fishingrod kite sack football basketball baseball bat ballglove pompoms coffeepot tray trumpet wrench starshield spyglass parchment handkerchief longaxe steelhammer`; `umbrella` takes `open: true`, `tray` takes `load: 'burger'`, `'milkshake'` or `'both'` |
+| `hold.raise: true` | the thing is held high, like a torch: `hold: { type: 'torch', hand: 'far', raise: true }` |
+| `hold2` | a second thing for the other hand |
+
+Actions: `dribble(for=3)` with a `basketball`, `throwball()` with a football, baseball or basketball, `playtrumpet(for=3)` with a `trumpet`. Real people from history deserve care: draw them warm and dignified, not as caricatures, and do not invent quotes for them.
+
 ## In a script
 
 Size on screen: a person is about `height` x `scale` x 3 pixels tall (hat extra), so someone 1.7 m tall at `stage ... scale=80` is about 410 px. `stage width=1280 ground=610 scale=80` suits most adults, `scale=95` a child.

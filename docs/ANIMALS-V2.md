@@ -41,12 +41,13 @@ Shortest path: copy the closest finished animal to `extras/puppets/<name>.js` (o
 | snake | `snake.js` (`src/serpent.js`) | `9-wild.js` |
 | fox, wolf with a ruff, curl-tailed dog | `fox.js`, `wolf.js`, `shiba.js` | `8-beast.js` |
 | fat cat | `orangecat.js` | `8-beast.js` |
+| heavy and shaggy with a hump | `bison.js` | `8-beast.js` |
 | panda; big rodent | `panda.js`; `capybara.js` | `8-beast.js` |
 | unicorn, horse with a flowing mane | `unicorn.js` | `8-beast.js`, `9-beings.js` |
 | newt, salamander | `axolotl.js` | `8-beast.js`, `9-beings.js` |
 | dragon: four legs and wings | `dragon.js`, `babydragon.js` (`src/drake.js`) | `8-beast.js`, `9-beings.js` |
 | two-legged dinosaur | `trex.js` (`src/biped.js`) | `9-beings.js` |
-| penguin; duck, goose, hen | `penguin.js`; `duck.js` (`src/biped.js`) | `9-beings.js` |
+| penguin; duck, goose, hen, turkey | `penguin.js`; `duck.js`, `turkey.js` (`src/biped.js`) | `9-beings.js` |
 | phoenix, long-tailed bird | `phoenix.js` (`src/wing.js`) | `9-wild.js`, `9-beings.js` |
 
 ## A complete four-legged animal

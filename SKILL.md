@@ -45,9 +45,14 @@ The popular cast, people too (`actor Merlin = skin wizard at 300`):
 - Everyday: angrychef firefighter doctor policeofficer teacher rockstar dj skateboarder tiredworker grumpyboss
 - India: rishi jogi babaji maharaja maharani dadi chaiwala kisan priya dulhan dulha veer
 - Hindu gods and epic heroes (people pray to many of them: keep scenes respectful): krishna littlekrishna balram rama sita lakshman hanuman balhanuman shiva parvati ganesha kartikeya vishnu lakshmi brahma saraswati durga kali surya kubera narasimha
+- American legends: unclesam ladyliberty paulbunyan headlesshorseman johnhenry johnnyappleseed pecosbill ripvanwinkle
+- American storybooks (as in the old books, not the films): dorothy scarecrow tinwoodman cowardlylion wickedwitch tomsawyer huckfinn
+- American history (real people: keep scenes respectful, invent no quotes): lincoln washington benfranklin harriettubman annieoakley ameliaearhart
+- Everyday America: quarterback cheerleader basketballstar baseballplayer cowgirl waitress biker jazztrumpeter factoryworker
+- Heroes and mysteries: starshield flightinventor wallclimber lavagiant sailortoon bigfoot greyalien mothman
 - Stick figures (simple lines, funny and quick to read; use a light or colourful place): stickman stickwoman stickdad stickcool stickboy stickgirl stickgrandpa stickgrandma stickgamer stickskater stickboss stickdoctor stickchef stickbuilder stickgraduate stickrocker stickhero stickqueen stickmuscle stickchamp stickninja stickfighter stickshadow stickblue toonmax toongus toonrita toonkid toonnana toonzed
 
-Creatures (`puppet Ember = dragon at 300`): dragon babydragon unicorn trex panda fox wolf penguin capybara axolotl shiba orangecat duck phoenix. Their states: `docs/CHARACTERS.md`. When someone asks for a famous owned character, use or draw an original of that type instead.
+Creatures (`puppet Ember = dragon at 300`): dragon babydragon unicorn trex panda fox wolf penguin capybara axolotl shiba orangecat duck phoenix bison turkey. Their states: `docs/CHARACTERS.md`. When someone asks for a famous owned character, use or draw an original of that type instead.
 
 The older drawings are `classic-<name>` (`skin classic-kai`, `puppet Rex = classic-dog at 300`). Props: `ball box chair door lantern loaf thorn`. Pictures: `docs/CHARACTERS.md`.
 
@@ -115,7 +120,7 @@ Calls on one line start together and use different channels. Actor channels: `bo
 | moving | `walk(to, speed=1, gait=stroll\|hurry\|trudge\|carry)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` (other way) `turn(to=front\|threequarter\|side)` `bounce(times=3)` |
 | poses | `idle()` `stand()` `kneel()` `crouch()` `sit(on=0)` `recoil()` |
 | gestures | `wave(hand=near\|far\|both)` `hi()` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `jumpjoy()` `bow()` `shrug()` `clap(times=4, beat=0.34)` `dance()` `skip()` `thumbsup()` `namaste()` `bless(for=2)` `meditate()` (sits cross-legged) `playflute(for=3)` `salute()` `think()` `yawn()` `cry()` `gasp()` `laugh()` `facepalm()` `armscrossed()` `handsonhips()` `count(n=3)` `explain(for)` `beckon()` `dismiss()` `shakehead()` `tantrum()` `stumble()` `tripfall()` (all files in `actions/`) |
-| with a thing in `wear.hold` | `ready(for=2)` `swing(times=1, hands=2)` (the blow lands after 0.7 to 1.2 s, later for the heavy and old) `sweep(for=3)` (a broom): both hands on the sword, axe, staff or broom |
+| with a thing in `wear.hold` | `ready(for=2)` `swing(times=1, hands=2)` (the blow lands after 0.7 to 1.2 s, later for the heavy and old) `sweep(for=3)` (a broom): both hands on the sword, axe, staff or broom; `dribble(for=3)` a basketball; `throwball()` a football, baseball or basketball; `playtrumpet(for=3)` |
 | feelings | `mood(name, strength=1)` neutral happy sad angry scared tired proud shy; `face(mood, strength=1)` adds excited surprised determined |
 | face, speech | `look(at=front)` a name or up down front back; `nod()`; `say("text", for=0, beats=0, style=calm\|excited\|whisper\|firm)` |
 | pairs | `hug(with)` `handshake(with)` `highfive(with)` `pat(with)` `shove(with)` `punchblock(with)` `punchfall(with)` `give(with, prop)` `throwto(with, prop)`; `speed=` or `for=` sets length |

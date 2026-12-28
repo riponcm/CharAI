@@ -24,7 +24,7 @@ function roster() {
 
 // a short name to start each animal with (the ones the docs use), people simply get their own name
 const PET = { dog: 'Rex', cat: 'Mimi', tiger: 'Tig', lion: 'Leo', deer: 'Doe', zebra: 'Zuri', camel: 'Cleo', elephant: 'Tembo', bear: 'Bruno', lamb: 'Lulu', bird: 'Pip', snake: 'Sable', frog: 'Fern', monkey: 'Miko', eagle: 'Aru',
-  dragon: 'Ember', babydragon: 'Spark', unicorn: 'Luna', trex: 'Tiny', panda: 'Bao', fox: 'Rusty', wolf: 'Ash', penguin: 'Pippin', capybara: 'Coco', axolotl: 'Axel', shiba: 'Mochi', orangecat: 'Biscuit', duck: 'Quill', phoenix: 'Blaze' };
+  dragon: 'Ember', babydragon: 'Spark', unicorn: 'Luna', trex: 'Tiny', panda: 'Bao', fox: 'Rusty', wolf: 'Ash', penguin: 'Pippin', capybara: 'Coco', axolotl: 'Axel', shiba: 'Mochi', orangecat: 'Biscuit', duck: 'Quill', phoenix: 'Blaze', bison: 'Boone', turkey: 'Gus' };
 // how big to draw an animal on a 1280 px stage (puppet scale=); the rest is worked out from the puppet's own height
 const SCALE = { snake: 1.6, eagle: 1.5, elephant: 0.85, camel: 0.8, bear: 1.1, 'classic-snake': 1.6, 'classic-eagle': 1.5, 'classic-elephant': 0.8, 'classic-camel': 0.7, 'classic-bear': 0.7 };
 // an animal's first state is not always one you can see (the bear starts lurking in the dark): say which line to write first

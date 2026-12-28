@@ -57,8 +57,8 @@ test('the generated data block is current (run: npm run playground)', () => {
 });
 
 const NEW = CHARS.filter(c => !c.classic), OLD = CHARS.filter(c => c.classic);
-test('both groups are listed: 195 in the new look, the 35 classic ones kept apart', () => {
-  for (const [list, people, creatures] of [[NEW, 166, 14], [OLD, 20, 0]]) {
+test('both groups are listed: 235 in the new look, the 35 classic ones kept apart', () => {
+  for (const [list, people, creatures] of [[NEW, 204, 16], [OLD, 20, 0]]) {
     assert.strictEqual(list.length, people + 15 + creatures);
     assert.strictEqual(list.filter(c => c.group === 'creatures').length, creatures);
     assert.strictEqual(list.filter(c => c.group === 'people').length, people);

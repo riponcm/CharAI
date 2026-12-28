@@ -216,6 +216,45 @@ const POPULAR = [
   ['toonkid', 'toon', 'Cartoon kid', 'An excited child with huge green eyes, spiky orange hair, a striped green top and blue sneakers.'],
   ['toonnana', 'toon', 'Nana', 'A cartoon grandmother with huge eyes and a white bun: teal dotted dress and pink shoes.'],
   ['toonzed', 'toon', 'Zed', 'A laid-back cartoon teenager with huge brown eyes and black curls: purple top, white sneakers and a phone.'],
+  // American characters: tall tales, old books in the public domain, history, everyday types and originals
+  ['unclesam', 'usalegends', 'Uncle Sam', 'A tall, lean Uncle Sam with a white goatee: striped top hat with stars, navy tailcoat and striped trousers.'],
+  ['ladyliberty', 'usalegends', 'Lady Liberty', 'Lady Liberty come alive, green all over: rayed crown, long gown, a tablet in one arm and her torch held high.'],
+  ['paulbunyan', 'usalegends', 'Paul Bunyan', 'A giant lumberjack with a huge dark beard: yellow knit cap, red plaid shirt, braces, jeans and a long axe.'],
+  ['headlesshorseman', 'usalegends', 'Headless Horseman', 'A rider with no head, only mist and embers above a high collar: plum coat, long cape and a glowing pumpkin in the hand.'],
+  ['johnhenry', 'usalegends', 'John Henry', 'The powerful railroad hero: sand work shirt with rolled sleeves, braces, red neckerchief and a steel hammer.'],
+  ['johnnyappleseed', 'usalegends', 'Johnny Appleseed', 'A merry barefoot wanderer with a tin pot for a hat: patched shirt, rolled green trousers and a sack over the shoulder.'],
+  ['pecosbill', 'usalegends', 'Pecos Bill', 'A tall-tale cowboy with a ginger moustache: pale hat, turquoise shirt, fringed chaps and a lasso.'],
+  ['ripvanwinkle', 'usalegends', 'Rip Van Winkle', 'An old sleeper with a grey beard down to his belt: floppy hat, patched green coat and a walking stick.'],
+  ['dorothy', 'storybook', 'Dorothy', 'Dorothy as the 1900 book tells it: pink sunbonnet, two plaits, blue gingham dress, silver shoes and a basket.'],
+  ['scarecrow', 'storybook', 'Scarecrow', 'The Scarecrow of the book: painted sack face, pointed blue hat, patched blue clothes and straw at every hem.'],
+  ['tinwoodman', 'storybook', 'Tin Woodman', 'The Tin Woodman of the book: round riveted head, funnel hat, barrel body with a red heart, and an axe.'],
+  ['cowardlylion', 'storybook', 'Cowardly Lion', 'An upright lion with a great golden mane, worried brows, a green waistcoat and a long tail.'],
+  ['wickedwitch', 'storybook', 'Wicked Witch of the West', 'The old witch of the book, with one eye and a patch: tall yellow hat, grey plaits, mustard coat and an umbrella.'],
+  ['tomsawyer', 'storybook', 'Tom Sawyer', 'A freckled barefoot boy in a straw hat: cream shirt, one brace, rolled trousers and a dripping paintbrush.'],
+  ['huckfinn', 'storybook', 'Huckleberry Finn', 'A thin barefoot boy in a ragged straw hat and a torn blue shirt, with a fishing rod over the shoulder.'],
+  ['lincoln', 'history', 'Abraham Lincoln', 'A very tall, thin Lincoln with a chin beard: black top hat, long black coat, bow tie and watch chain.'],
+  ['washington', 'history', 'George Washington', 'Washington with white rolled hair: black tricorn, navy coat with cream facings, cream breeches and tall boots.'],
+  ['benfranklin', 'history', 'Benjamin Franklin', 'A stout Franklin with long grey hair and round glasses: brown coat, lace collar and a kite with a key.'],
+  ['harriettubman', 'history', 'Harriet Tubman', 'A short, strong Harriet Tubman: red headwrap, ochre shawl, plum dress, boots and a lantern to lead the way.'],
+  ['annieoakley', 'history', 'Annie Oakley', 'The famous show star with long dark waves: wide hat with a star, fringed brown jacket and skirt, and a row of medals.'],
+  ['ameliaearhart', 'history', 'Amelia Earhart', 'The pilot with freckles and short light hair: flying cap with goggles, leather jacket, white scarf and tall boots.'],
+  ['quarterback', 'america', 'Quarterback', 'A football player with wide pads: teal and orange helmet and number 12 shirt, cream trousers and a football.'],
+  ['cheerleader', 'america', 'Cheerleader', 'A cheerleader with blonde pigtails and a bow: violet and yellow outfit, pleated skirt and two pompoms.'],
+  ['basketballstar', 'america', 'Basketball star', 'A very tall player with a white headband: orange-red number 7 kit, long shorts and a basketball.'],
+  ['baseballplayer', 'america', 'Baseball player', 'A baseball player in a cream kit with navy pinstripes and number 21, with a navy cap and a bat.'],
+  ['cowgirl', 'america', 'Cowgirl', 'A cowgirl with a long red plait: coral hat, shirt and boots, blue jeans and a lasso.'],
+  ['waitress', 'america', 'Diner waitress', 'A diner waitress with dark curls: mint dress, white apron, paper cap and a tray with a burger and a milkshake.'],
+  ['biker', 'america', 'Biker', 'A big, gentle biker: red dotted bandana, sunglasses, braided grey beard, black vest and anchor tattoos.'],
+  ['jazztrumpeter', 'america', 'Jazz trumpeter', 'A jazz musician in a burgundy suit: small-brim hat, bow tie, a handkerchief and a shining trumpet.'],
+  ['factoryworker', 'america', 'Factory woman', 'A 1940s factory worker: red dotted headscarf, dark curls, blue shirt with rolled sleeves and a big wrench.'],
+  ['starshield', 'viral', 'Star-shield hero', 'A hero in a cream, burgundy and teal suit: winged helmet, striped gloves and a tall shield with a gold star.'],
+  ['flightinventor', 'viral', 'Flying-armour inventor', 'An inventor in teal and copper armour she built herself: raised visor, a light in the chest and a wrench.'],
+  ['wallclimber', 'viral', 'Gecko hero', 'A teenage hero in a lime scale suit, with big orange goggles, dark grip gloves and a gecko tail.'],
+  ['lavagiant', 'viral', 'Lava giant', 'A huge angry giant of dark stone with glowing cracks, hair of flame, small tusks and rust-red shorts.'],
+  ['sailortoon', 'viral', '1930s cartoon sailor', 'A black-and-cream sailor like an old cartoon: round sailor cap, striped shirt, white gloves and wide trousers.'],
+  ['bigfoot', 'viral', 'Bigfoot', 'A shy forest giant with shaggy red-brown fur from head to ankle and very big bare feet.'],
+  ['greyalien', 'viral', 'Grey alien', 'A small, thin alien with smooth grey skin, a very big head, huge black eyes and a silver suit.'],
+  ['mothman', 'viral', 'Mothman', 'A tall, quiet night figure with glowing red eyes, feathery antennae, a pale ruff and folded moth wings.'],
 ];
 // The popular creatures: as ANIMALS, with a title at the end.
 const CREATURES = [
@@ -233,6 +272,8 @@ const CREATURES = [
   ['orangecat', 'creatures', 'A fat orange tabby cat with a round face and a white muzzle and paws.', 'docs/ANIMALS-V2.md', [], 'Fat orange cat'],
   ['duck', 'creatures', 'A small duck with a glossy green head, a brown chest and a blue wing patch. It quacks.', 'docs/ANIMALS-V2.md', [], 'Duck'],
   ['phoenix', 'creatures', 'A red and gold phoenix with long tail feathers that end in blue eyes. It perches, flies and glides, but does not walk.', 'docs/ANIMALS-V2.md', [], 'Phoenix'],
+  ['bison', 'creatures', 'A heavy American bison with a high hump, a shaggy dark front half, a beard and short curved horns.', 'docs/ANIMALS-V2.md', [], 'Bison'],
+  ['turkey', 'creatures', 'A round bronze turkey with a blue head, a red wattle and a wide fan of banded tail feathers.', 'docs/ANIMALS-V2.md', [], 'Turkey'],
 ];
 
 // ---------- the classic (v1) characters: kept, and listed apart ----------
@@ -313,7 +354,7 @@ function collect(people, animals, classic) {
   return items;
 }
 const items = collect([...PEOPLE, ...POPULAR], [...ANIMALS, ...CREATURES], false), classic = collect(CLASSIC_PEOPLE, CLASSIC_ANIMALS, true);
-const POPULAR_GROUPS = [['heroes', 'Heroes and adventure'], ['games', 'Anime and games'], ['fairytale', 'Fairy tales'], ['spooky', 'Spooky'], ['space', 'Space and future'], ['legends', 'Old legends'], ['everyday', 'Everyday people'], ['india', 'People of India'], ['hindu', 'Hindu gods and epic heroes'], ['stick', 'Stick people'], ['stickjobs', 'Stick jobs and heroes'], ['toon', 'Solid figures and big-eyed cartoons']];
+const POPULAR_GROUPS = [['heroes', 'Heroes and adventure'], ['games', 'Anime and games'], ['fairytale', 'Fairy tales'], ['spooky', 'Spooky'], ['space', 'Space and future'], ['legends', 'Old legends'], ['everyday', 'Everyday people'], ['india', 'People of India'], ['hindu', 'Hindu gods and epic heroes'], ['usalegends', 'American legends'], ['storybook', 'American storybooks'], ['history', 'People from American history'], ['america', 'Everyday America'], ['viral', 'Heroes and mysteries'], ['stick', 'Stick people'], ['stickjobs', 'Stick jobs and heroes'], ['toon', 'Solid figures and big-eyed cartoons']];
 const GROUPS = [['people', 'People'], ...POPULAR_GROUPS, ['four', 'Four-legged animals'], ['other', 'Other animals'], ['creatures', 'Creatures']];
 const groupsOf = list => GROUPS.filter(([g]) => list.some(i => i.group === g));
 const peopleIn = list => list.filter(i => i.person).length, animalsIn = list => list.length - peopleIn(list);

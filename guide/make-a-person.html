@@ -204,6 +204,21 @@ Where only a name is given below (<code>belt</code>, <code>scarf</code>, <code>a
 <tr><td><code>wear</code></td><td><code>garland: { color, second, length }</code> (0.5 chest, 1 hips, 2 knees), <code>snake: { color }</code>, <code>stole: { color, trim }</code>, <code>waistcloth: { color, trim }</code> (over a dhoti), <code>anklets: { color }</code>; <code>drape: { color, pattern: 'tiger' }</code>; <code>legs.pattern</code>: <code>tiger</code> or <code>leopard</code></td></tr>
 </tbody></table></div>
 <p>Actions: <code>namaste</code>, <code>bless</code> (a raised open hand), <code>meditate</code> (sits down cross-legged and stays), <code>playflute</code>. They are drawn for the new look; on classic characters they look wrong. People pray to many of these figures: keep them calm and dignified, no blood, and design your own from the traditional signs instead of tracing a picture.</p>
+<h2 id="hats-coats-and-things-from-american-stories">Hats, coats and things from American stories</h2>
+<p>Any person can wear these. Working examples: <code>skins/unclesam.js</code>, <code>skins/ladyliberty.js</code>, <code>skins/tinwoodman.js</code>, <code>skins/quarterback.js</code>, <code>skins/starshield.js</code>.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Write</th></tr></thead><tbody>
+<tr><td><code>hat.type</code></td><td><code>tophat</code> (<code>stripe</code>, <code>stars: true</code>, <code>tall: 0.8..1.4</code>), <code>liberty</code> (rayed crown), <code>straw</code> (<code>ragged: true</code>), <code>bonnet</code>, <code>funnel</code>, <code>pot</code>, <code>football</code> (<code>stripe</code>), <code>aviator</code>, <code>bandana</code> (<code>pattern: 'dots'</code>, <code>knot: 'front'</code>), <code>headwrap</code>, <code>diner</code>, <code>sailor</code>, <code>hero</code> (<code>fins: true</code> or <code>'wings'</code>, <code>lens: '#ff9a2e'</code> for goggles), <code>powered</code> (a helmet with a raised visor)</td></tr>
+<tr><td><code>face</code></td><td><code>beard: 'chin'</code> (no moustache) or <code>'point'</code>; <code>beardLength: 1..2.6</code> makes a <code>'long'</code> beard longer; <code>kind: 'none'</code> (no head: <code>collar</code>, <code>mist</code>, <code>embers</code>), <code>'tin'</code>, <code>'sack'</code> (with <code>painted: true, straw: true</code>); <code>beast: { type: 'ape' }</code> or <code>'moth'</code></td></tr>
+<tr><td><code>hair.style</code></td><td><code>queue</code> (rolled and tied), <code>twinbraids</code>, <code>balding</code> with a <code>length</code></td></tr>
+<tr><td>cloth</td><td><code>top.pattern</code> or <code>legs.pattern</code>: <code>stripes pinstripes gingham plaid</code> (the second colour is <code>trim</code>); <code>top.chevron</code>: a colour; <code>legs.pleats: true</code> on a skirt</td></tr>
+<tr><td><code>legs.waist: true</code></td><td>a straight waist at the belt. Use it when the shirt is tucked in (<code>top.length</code> 0.15 or less) or the chest is bare; without it the trousers rise in a dome</td></tr>
+<tr><td>coats and extras</td><td><code>tailcoat: { color, under, facings, cuffs, buttons, frock }</code>, <code>cravat</code>, <code>jabot</code>, <code>fringe</code>, <code>chaps</code>, <code>pads: true</code> (sports shoulders), <code>straw: true</code> (at the hems), <code>pouch: { color }</code>, <code>medals: 3</code>, <code>watchchain</code>, <code>tattoo: { color, type: 'anchor' }</code> or <code>'star'</code></td></tr>
+<tr><td>whole body</td><td><code>hero: { color, second, style }</code> (<code>panels scales plates</code>), <code>flightarmor: { color, trim, glow }</code>, <code>machine: { tin: true, heart }</code>, <code>cracks: '#ff9a2e'</code> (glowing), <code>fur: { color, full: true }</code>, <code>wings: { type: 'moth' }</code></td></tr>
+<tr><td><code>hold</code></td><td><code>tablet pumpkin lasso basket umbrella paintbrush fishingrod kite sack football basketball baseball bat ballglove pompoms coffeepot tray trumpet wrench starshield spyglass parchment handkerchief longaxe steelhammer</code>; <code>umbrella</code> takes <code>open: true</code>, <code>tray</code> takes <code>load: 'burger'</code>, <code>'milkshake'</code> or <code>'both'</code></td></tr>
+<tr><td><code>hold.raise: true</code></td><td>the thing is held high, like a torch: <code>hold: { type: 'torch', hand: 'far', raise: true }</code></td></tr>
+<tr><td><code>hold2</code></td><td>a second thing for the other hand</td></tr>
+</tbody></table></div>
+<p>Actions: <code>dribble(for=3)</code> with a <code>basketball</code>, <code>throwball()</code> with a football, baseball or basketball, <code>playtrumpet(for=3)</code> with a <code>trumpet</code>. Real people from history deserve care: draw them warm and dignified, not as caricatures, and do not invent quotes for them.</p>
 <h2 id="in-a-script">In a script</h2>
 <p>Size on screen: a person is about <code>height</code> x <code>scale</code> x 3 pixels tall (hat extra), so someone 1.7 m tall at <code>stage ... scale=80</code> is about 410 px. <code>stage width=1280 ground=610 scale=80</code> suits most adults, <code>scale=95</code> a child.</p>
 <p>These people understand the whole script language, and three things the classic characters do not:</p>
@@ -250,6 +265,7 @@ poke through, do neighbouring colours separate?</li>
 <li><a href="#wear-and-shoes">wear and shoes</a></li>
 <li><a href="#costume-clothes">Costume clothes</a></li>
 <li><a href="#crowns-many-arms-gods-and-epic-heroes">Crowns, many arms, gods and epic heroes</a></li>
+<li><a href="#hats-coats-and-things-from-american-stories">Hats, coats and things from American stories</a></li>
 <li><a href="#in-a-script">In a script</a></li>
 <li><a href="#clapping-and-holding-with-both-hands">Clapping, and holding with both hands</a></li>
 <li><a href="#make-someone-people-remember">Make someone people remember</a></li>

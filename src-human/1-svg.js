@@ -38,4 +38,4 @@ function svgForm(paths, o) {
   if (lw) g.o.push(`<g fill="none" stroke="${o.ink || INK}" stroke-linejoin="round" stroke-linecap="round"${g.op()}><use href="#${id}" stroke-width="${F1(lw * 1.25)}"/><use href="#${id}" x="${F1(-lw * 0.42 * q)}" y="${F1(lw * 0.42)}" stroke-width="${F1(lw * 1.5)}"/></g>`);
   g.o.push(`<use href="#${id}" fill="${ghost ? '#000' : o.fill}"${P.length ? ` filter="url(#${id}f)"` : ''}${g.op()}/>`);
 }
-const Path2D = SvgPath, form = svgForm;
+const Path2D = SvgPath, form = (P, o) => svgForm(AM_RAYS ? amFurred(P) : P, o);

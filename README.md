@@ -120,9 +120,9 @@ actor Kai = skin kai at 160
 
 Each line is a time, an actor and what they do. Full syntax: [`docs/AUTHORING.md`](docs/AUTHORING.md).
 
-## 195 characters, ready to use
+## 235 characters, ready to use
 
-166 people and 29 animals and creatures, free to use in your own films. Write a name in your script and the character walks, runs, talks and gestures. The 153 below are the popular types, from knights and Hindu gods to stick figures and dragons; the other 42 star in the scenes further down. Click a picture to find each one in the **[character library](https://riponcm.github.io/CharAI/gallery/characters.html)**, with its script line and a ready prompt for your agent.
+204 people and 31 animals and creatures, free to use in your own films. Write a name in your script and the character walks, runs, talks and gestures. The 193 below are the popular types, from knights and Uncle Sam to Hindu gods, stick figures and dragons; the other 42 star in the scenes further down. Click a picture to find each one in the **[character library](https://riponcm.github.io/CharAI/gallery/characters.html)**, with its script line and a ready prompt for your agent.
 
 ```
 actor Merlin = skin wizard at 300
@@ -168,6 +168,26 @@ Every hat, wing, sword and suit of armour is a part you can put on a person of y
 
 <a href="https://riponcm.github.io/CharAI/gallery/characters.html#hindu"><img src="https://riponcm.github.io/CharAI/docs/img/cast/hindu.webp" width="100%" alt="Hindu gods and epic heroes: Krishna, Little Krishna, Balaram, Rama, Sita, Lakshman, Hanuman, Little Hanuman, Shiva, Parvati, Ganesha, Kartikeya, Vishnu, Lakshmi, Brahma, Saraswati, Durga, Kali, Surya, Kubera, Narasimha"></a>
 
+### American legends
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#usalegends"><img src="https://riponcm.github.io/CharAI/docs/img/cast/usalegends.webp" width="100%" alt="American legends: Uncle Sam, Lady Liberty, Paul Bunyan, Headless Horseman, John Henry, Johnny Appleseed, Pecos Bill, Rip Van Winkle"></a>
+
+### American storybooks
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#storybook"><img src="https://riponcm.github.io/CharAI/docs/img/cast/storybook.webp" width="100%" alt="American storybooks: Dorothy, Scarecrow, Tin Woodman, Cowardly Lion, Wicked Witch of the West, Tom Sawyer, Huckleberry Finn"></a>
+
+### People from American history
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#history"><img src="https://riponcm.github.io/CharAI/docs/img/cast/history.webp" width="100%" alt="People from American history: Abraham Lincoln, George Washington, Benjamin Franklin, Harriet Tubman, Annie Oakley, Amelia Earhart"></a>
+
+### Everyday America
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#america"><img src="https://riponcm.github.io/CharAI/docs/img/cast/america.webp" width="100%" alt="Everyday America: Quarterback, Cheerleader, Basketball star, Baseball player, Cowgirl, Diner waitress, Biker, Jazz trumpeter, Factory woman"></a>
+
+### Heroes and mysteries
+
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#viral"><img src="https://riponcm.github.io/CharAI/docs/img/cast/viral.webp" width="100%" alt="Heroes and mysteries: Star-shield hero, Flying-armour inventor, Gecko hero, Lava giant, 1930s cartoon sailor, Bigfoot, Grey alien, Mothman"></a>
+
 ### Stick people
 
 <a href="https://riponcm.github.io/CharAI/gallery/characters.html#stick"><img src="https://riponcm.github.io/CharAI/docs/img/cast/stick.webp" width="100%" alt="Stick people: Stick man, Stick woman, Stick dad, Cool stick man, Stick boy, Stick girl, Stick grandpa, Stick grandma, Stick gamer, Stick skater"></a>
@@ -182,7 +202,7 @@ Every hat, wing, sword and suit of armour is a part you can put on a person of y
 
 ### Creatures
 
-<a href="https://riponcm.github.io/CharAI/gallery/characters.html#creatures"><img src="https://riponcm.github.io/CharAI/docs/img/cast/creatures.webp" width="100%" alt="Creatures: Dragon, Baby dragon, Unicorn, T. rex, Panda, Fox, Wolf, Penguin, Capybara, Axolotl, Shiba dog, Fat orange cat, Duck, Phoenix"></a>
+<a href="https://riponcm.github.io/CharAI/gallery/characters.html#creatures"><img src="https://riponcm.github.io/CharAI/docs/img/cast/creatures.webp" width="100%" alt="Creatures: Dragon, Baby dragon, Unicorn, T. rex, Panda, Fox, Wolf, Penguin, Capybara, Axolotl, Shiba dog, Fat orange cat, Duck, Phoenix, Bison, Turkey"></a>
 <!-- /characters:groups -->
 
 ## New: stick figures
@@ -201,10 +221,10 @@ actor Hero = skin stickman at 700
 ## All 206 scenes
 
 <p align="center">
-  <a href="media/trailer.mp4"><img src="https://riponcm.github.io/CharAI/media/trailer.webp" width="100%" alt="The trailer: a wall of all 206 scenes, with the text 195 characters, 206 scenes, every one free to use"></a>
+  <a href="media/trailer.mp4"><img src="https://riponcm.github.io/CharAI/media/trailer.webp" width="100%" alt="The trailer: a wall of all 206 scenes, with the text 235 characters, 206 scenes, every one free to use"></a>
 </p>
 
-These scenes star 42 of the 195 characters: 27 people and 15 animals. Every clip is 5 seconds or less and comes with the script that made it. Click a clip to watch it, or open the **[scene library](https://riponcm.github.io/CharAI/gallery/scenes.html)** to search, filter, and copy a script or a ready prompt for your agent.
+These scenes star 42 of the 235 characters: 27 people and 15 animals. Every clip is 5 seconds or less and comes with the script that made it. Click a clip to watch it, or open the **[scene library](https://riponcm.github.io/CharAI/gallery/scenes.html)** to search, filter, and copy a script or a ready prompt for your agent.
 
 ### When characters meet
 

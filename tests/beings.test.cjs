@@ -1,11 +1,11 @@
-// The fourteen newer creatures: planted feet stay put, legs reach the ground, wings open when they should, and every state draws.
+// The sixteen newer creatures: planted feet stay put, legs reach the ground, wings open when they should, and every state draws.
 const test = require('node:test'), assert = require('node:assert'), { loadEngine } = require('../tools/check.cjs');
 const { CharScript, CharStage, lib } = loadEngine(), P = lib.puppets;
 const film = src => { const F = CharStage.compile(CharScript.parse(`film "x" 12s\nstage width=9000 ground=500 scale=68\n${src}`), lib); assert.deepEqual((F.diagnostics || []).filter(d => d.severity === 'error'), []); return F; };
 function drawn(F, name, t) { const D = P[name], keep = D.render; let out = null; D.render = (p, tt, env) => { out = { p, env }; return ''; }; try { F.frame(t); } finally { D.render = keep; } return out; }
-const FOUR = ['panda', 'fox', 'wolf', 'capybara', 'shiba', 'orangecat', 'unicorn', 'axolotl', 'dragon', 'babydragon'], TWO = ['trex', 'penguin', 'duck'], ALL = [...FOUR, ...TWO, 'phoenix'];
+const FOUR = ['panda', 'fox', 'wolf', 'capybara', 'shiba', 'orangecat', 'unicorn', 'bison', 'axolotl', 'dragon', 'babydragon'], TWO = ['trex', 'penguin', 'duck', 'turkey'], ALL = [...FOUR, ...TWO, 'phoenix'];
 
-test('all fourteen are there, in the new look, with a front view', () => { for (const n of ALL) { assert.ok(P[n], n); assert.equal(P[n].look, 'v2'); assert.ok(P[n].turnView, n); } });
+test('all sixteen are there, in the new look, with a front view', () => { for (const n of ALL) { assert.ok(P[n], n); assert.equal(P[n].look, 'v2'); assert.ok(P[n].turnView, n); } });
 
 for (const n of [...FOUR, ...TWO]) for (const dir of [1, -1]) test(`${n}: planted feet do not slide, facing ${dir > 0 ? 'right' : 'left'}`, () => {
   for (const g of ['walk', 'trot', 'run', 'gallop', 'bound', 'stalk']) {
