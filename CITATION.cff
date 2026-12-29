@@ -7,7 +7,7 @@ version: 2.2.0
 date-released: 2026-12-26
 license: Apache-2.0
 repository-code: "https://github.com/riponcm/CharAI"
-url: "https://riponcm.github.io/CharAI/"
+url: "https://charai.dev/"
 authors:
   - name: "CharAI contributors"
 keywords:

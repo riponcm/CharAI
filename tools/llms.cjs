@@ -60,7 +60,7 @@ const caseNotes = exists('docs/cases') ? fs.readdirSync(path.join(root, 'docs/ca
 const caseTitle = f => read('docs/cases/' + f).split('\n')[0].replace(/^#\s*Case( \(bonus\))?:\s*/, '');
 if (caseNotes.length) sections.push(['Motion cases', caseNotes.map(f => ['docs/cases/' + f, 'Motion case: ' + caseTitle(f) + '. Recipe, the complete .char script and how to adapt it.'])]);
 // web pages: the title and description each page gives itself
-const WEB = 'https://riponcm.github.io/CharAI/', un = t => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const WEB = 'https://charai.dev/', un = t => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const web = f => { const h = read(f), t = un(h.match(/<title>([^<]*)/)[1]).replace(/ \| CharAI( guide)?$/, ''), d = un(h.match(/name="description" content="([^"]*)/)[1]); return [f, d, t, WEB + f.replace(/(^|\/)index\.html$/, '$1')]; };
 const pagesIn = d => exists(d) ? fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')).sort((x, y) => (y === 'index.html') - (x === 'index.html') || x.localeCompare(y)).map(f => web(d + '/' + f)) : [];
 sections.push(['Website', ['index.html', 'playground/index.html', 'gallery/characters.html', 'gallery/scenes.html'].map(web)]);

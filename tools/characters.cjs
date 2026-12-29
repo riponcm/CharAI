@@ -390,7 +390,7 @@ const readme = read('README.md');
 const posters = [...POPULAR_GROUPS, ['creatures', 'Creatures']];
 if (process.argv.includes('--no-readme')) console.log('README.md left alone (--no-readme)');
 else if (readme.includes('<!-- characters:groups -->')) {
-  write('README.md', fill(readme, 'groups', posters.map(([g, t]) => `### ${t}\n\n<a href="https://riponcm.github.io/CharAI/gallery/characters.html#${g}"><img src="docs/img/cast/${g}.webp" width="100%" alt="${esc(t)}: ${esc(by(g).map(i => i.title).join(', '))}"></a>`).join('\n\n')));
+  write('README.md', fill(readme, 'groups', posters.map(([g, t]) => `### ${t}\n\n<a href="https://charai.dev/gallery/characters.html#${g}"><img src="docs/img/cast/${g}.webp" width="100%" alt="${esc(t)}: ${esc(by(g).map(i => i.title).join(', '))}"></a>`).join('\n\n')));
 } else console.warn('README.md has no characters:groups markers: the group pictures were skipped');
 
 // ---------- gallery/characters.html ----------

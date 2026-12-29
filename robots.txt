@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://riponcm.github.io/CharAI/sitemap.xml
+Sitemap: https://charai.dev/sitemap.xml

@@ -1,6 +1,6 @@
 // The website: every page has its own search data, the shared header and footer, and links that lead somewhere.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
-const root = path.join(__dirname, '..'), SITE = 'https://riponcm.github.io/CharAI/';
+const root = path.join(__dirname, '..'), SITE = 'https://charai.dev/';
 const list = d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')).map(f => d + '/' + f);
 const files = ['index.html', 'playground/index.html', ...list('gallery'), ...list('guide'), ...list('watch')];
 const pages = files.map(file => ({ file, html: fs.readFileSync(path.join(root, file), 'utf8') }));

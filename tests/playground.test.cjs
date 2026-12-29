@@ -16,7 +16,7 @@ const STARTERS = evalBlock('/* playground:starters:begin */', '/* playground:sta
 test('the page exists and asks for nothing from another host', () => {
   // Two kinds of absolute address load nothing and are allowed: the canonical address of this page, and links a visitor
   // follows to the project on GitHub. Every other attribute must be relative.
-  const loads = html.replace('<link rel="canonical" href="https://riponcm.github.io/CharAI/playground/">', '')
+  const loads = html.replace('<link rel="canonical" href="https://charai.dev/playground/">', '')
     .replace(/(<a\b[^>]*?)\shref="https:\/\/github\.com\/riponcm\/CharAI(?:\/[^"]*)?"/g, '$1');
   // the only <link>s are the site's own icon and style sheet, and the only script files are its own
   const linked = [...loads.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]);

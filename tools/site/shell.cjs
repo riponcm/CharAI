@@ -4,7 +4,7 @@
 // `file` is the path from the repository root; relative links and the canonical address come from it.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.join(__dirname, '..', '..');
-const SITE = 'https://riponcm.github.io/CharAI/', GH = 'https://github.com/riponcm/CharAI';
+const SITE = 'https://charai.dev/', GH = 'https://github.com/riponcm/CharAI';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const NAV = [['playground', 'playground/', 'Playground'], ['characters', 'gallery/characters.html', 'Characters'], ['scenes', 'gallery/scenes.html', 'Scenes'], ['films', 'watch/', 'Films'], ['guide', 'guide/', 'Guide']];
 const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
@@ -13,7 +13,7 @@ const url = file => SITE + file.replace(/(^|\/)index\.html$/, '$1');
 const jsonld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const GHICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>';
 
-// base: how to reach the site root from this page ('' , '../' or, for 404.html, '/CharAI/')
+// base: how to reach the site root from this page ('' , '../' or, for 404.html, '/')
 function head(o) {
   const b = o.base ?? up(o.file), img = SITE + (o.image || 'docs/img/social-preview.png'), u = url(o.file);
   const ld = [...(o.ld || [])];
