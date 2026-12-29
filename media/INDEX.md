@@ -39,6 +39,7 @@ Characters animated by the engine; places, music and sounds made for the film. 1
 | Clip | Shows | Duration | Size |
 | --- | --- | --- | --- |
 | `the-universe-in-his-mouth.mp4` | Little Krishna, the mud, and what his mother Yashoda saw | 52 s | 18.3 MB |
+| `dhuk-dhuk.mp4` | A shy student in Bangladesh, a red flower and a song on a flute; no spoken words | 90 s | 32.3 MB |
 
 ## The films that set the look
 

@@ -115,6 +115,7 @@
 ## Website: films
 
 - [2D animated short films made with CharAI](https://riponcm.github.io/CharAI/watch/): Short 2D animated films made in code by AI agents, most with the CharAI engine. Watch each one, see its cast and read the scripts that are published.
+- [Dhuk Dhuk (ধুক ধুক), a short 2D animated film](https://riponcm.github.io/CharAI/watch/dhuk-dhuk.html): Dhuk Dhuk, a 90-second 2D animated love story without words: a shy student on a campus in Bangladesh, a red flower and a song on a flute.
 - [First Jump, a short 2D animated film](https://riponcm.github.io/CharAI/watch/first-jump.html): First Jump, a 30-second silhouette film from a measured test that CharAI lost on cost and looks. Four children and one first jump.
 - [Kai: the bridge, a short 2D animated film](https://riponcm.github.io/CharAI/watch/kai-the-bridge.html): Kai, episode 1: a 30-second 2D animated film about a broken bridge and a lamb on the other side. Made by an AI agent with CharAI version 1.
 - [Kai: the cave, a short 2D animated film](https://riponcm.github.io/CharAI/watch/kai-the-cave.html): Kai, episode 2: a 30-second 2D animated film in which a boy finds a hurt bear in a dark cave. Made by an AI agent with CharAI version 1.

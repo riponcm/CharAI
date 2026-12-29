@@ -165,5 +165,23 @@
     "cast": [{ "name": "Baker", "id": "classic-baker" }, { "name": "Skye", "id": "classic-skye" }],
     "scripts": ["films/talk-voice/film.char"],
     "posterAt": 1.9
+  },
+  {
+    "slug": "dhuk-dhuk",
+    "title": "Dhuk Dhuk (ধুক ধুক)",
+    "summary": "Every day he sees her, and his heart goes dhuk, dhuk. She never notices.",
+    "story": "Rafi is a shy student on a campus in Bangladesh. He sees Maya in the library, at the tea stall, in the rain and through three seasons, and each time his heart beats louder. One evening he picks a red flower for her, and sees her hand in hand with someone else. The colours drain away. Alone on a rooftop he plays a bamboo flute, and his heartbeat becomes a song that brings the colours back. There are no spoken words.",
+    "desc": "Dhuk Dhuk, a 90-second 2D animated love story without words: a shy student on a campus in Bangladesh, a red flower and a song on a flute.",
+    "seconds": 90,
+    "look": "v2",
+    "date": "2026-12-28",
+    "sound": true,
+    "cast": [{ "name": "Rafi" }, { "name": "Maya" }, { "name": "Tanim" }, { "name": "Tea seller", "id": "chaiwala" }],
+    "castNote": "Rafi, Maya and Tanim were designed for this film. They are not in the library.",
+    "scripts": [],
+    "madeBy": "Claude Opus 5.6, with the CharAI engine for the characters. The campus, library, tea stall, lake and rooftop, the music and the sounds were made in code for this film; CharAI animates characters only. No recordings and no image or video model were used.",
+    "rights": "All rights reserved for the film itself. Its library character, the tea seller, is free to use with credit.",
+    "posterAt": 77.6,
+    "posterY": 0.58
   }
 ]
