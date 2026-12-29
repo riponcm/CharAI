@@ -40,6 +40,8 @@ Characters animated by the engine; places, music and sounds made for the film. 1
 | --- | --- | --- | --- |
 | `the-universe-in-his-mouth.mp4` | Little Krishna, the mud, and what his mother Yashoda saw | 52 s | 18.3 MB |
 | `dhuk-dhuk.mp4` | A shy student in Bangladesh, a red flower and a song on a flute; no spoken words | 90 s | 32.3 MB |
+| `the-last-bit-of-pencil.mp4` | The Pencil S01E01: Max draws a friend, and the pencil breaks before her smile; no spoken words | 38 s | 12.6 MB |
+| `the-wrong-end.mp4` | The Pencil S01E02: the eraser wipes his smile away, and Rita draws a new one; no spoken words | 30 s | 13.7 MB |
 
 ## The films that set the look
 

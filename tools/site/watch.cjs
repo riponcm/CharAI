@@ -98,7 +98,7 @@ ${v1.length ? `<section class="s-sec" aria-labelledby="h-v1"><h2 id="h-v1">Made 
 
 const PAGECSS = `
 .player{display:block;width:100%;height:auto;max-height:80vh;border-radius:16px;border:1px solid var(--line);background:var(--raised)}
-.player.tall{width:auto;max-width:100%;height:80vh;aspect-ratio:9/16;object-fit:cover}
+.player.tall{width:min(100%,45vh);height:auto;max-height:none;aspect-ratio:9/16}
 .beside{display:flex;gap:44px;align-items:center}.beside .player{flex:none}.beside .about{margin-top:0;font-size:1.1rem}
 @media (max-width:820px){.beside{display:block}.beside .player{margin:0 auto}.beside .about{margin-top:28px}}
 .head h1{margin-bottom:.15em}.head p{color:var(--second);margin:0 0 16px}
@@ -140,7 +140,10 @@ ${scripts.map((s, i) => `<details${i ? '' : ' open'}><summary>${many ? `Scene ${
 
 exports.films = films; exports.poster = poster;
 exports.build = () => {
-  const all = films(), byDate = (a, b) => b.date.localeCompare(a.date);
+  const all = films();
+  // newest first; the episodes of a series stay together, in story order, at the date of the newest one
+  const when = f => f.series ? all.filter(x => x.series === f.series).map(x => x.date).sort().pop() : f.date;
+  const byDate = (a, b) => when(b).localeCompare(when(a)) || (a.series && a.series === b.series ? a.episode - b.episode : 0);
   if (!process.argv.includes('--check')) for (const f of all) if (!fs.existsSync(path.join(root, posterFile(f)))) poster(f);
   const new2 = all.filter(f => f.look === 'v2').sort(byDate), top = new2.find(f => f.featured) || new2[0];
   const set = all.filter(f => f.look === 'concept'), v2 = new2.filter(f => f !== top), v1 = all.filter(f => f.look === 'v1').sort(byDate), order = [top, ...set, ...v2, ...v1];
