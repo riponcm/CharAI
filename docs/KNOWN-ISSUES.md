@@ -39,6 +39,7 @@ reviewed it line by line.
 
 ## Faults in classic characters
 
+- **A hand can jump** in one frame when an arm has to get out of the way of the body or head. It was not found in the new-look characters that were measured.
 - **Hug with a small child.** A grown-up's arm is drawn behind the child but still passes the back of its head. A
   toddler's arms are too short to go round a large belly, so its hands rest on the front.
 - **Very different sizes.** A toddler's punch can fall short of a grown-up's knee. A very fat, short-armed character
@@ -56,6 +57,8 @@ reviewed it line by line.
 ## Faults in both
 
 - **An object** is taken from where the script placed it, not from where it was last dropped.
+- **`throw` and `throwball`** are quick on purpose. `fallsit` lands with a quick move of the arms on tall characters.
+- **Movement** was checked by measuring the hands in every frame and in still pictures, not by watching video. The recorded scene clips show the older, stiffer movement.
 - **Speech.** Lip sync matches the words but is not polished: mouths are small in side view, head nods are guessed
   from the text and not taken from the audio, and the mouth rests for about half a second at commas.
 - **Foot slides.** The film checker warns of planted feet sliding a few px for a single frame in some films, mostly

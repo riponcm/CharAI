@@ -130,11 +130,11 @@
         { dur: 0.3, ease: 'inOut', lean: (a) => a.on > 0 ? 6 : -5 },
       ] },
     // ---- added for films/ep2 (Kai): fallsit ----
-    fallsit: { channel: 'body', args: {}, doc: 'something gives way: pop up, topple backwards and land sitting on the ground (holds; ~0.9 s)',
+    fallsit: { channel: 'body', args: {}, doc: 'something gives way: pop up, topple backwards and land sitting on the ground (holds; ~1.3 s)',
       keys: [
-        { dur: 0.12, ease: 'out', x: -0.08, h: 0.97, lean: -20, neck: -6, head: -12, near: [0.12, 0.1, 18], far: [-0.06, 0, 0], armN: [70, 12, 0], armF: [58, 16, 0], hands: ['open', 'open'], mouth: 'o' },
-        { dur: 0.26, ease: 'in', x: -0.42, h: (a, b) => (Math.max(0.25, b.pr.radius.hip * 0.85) - b.A) / b.L, lean: -18, head: -8, near: [0.22, 0.2, 30], far: [0.1, 0.12, 24], armN: [128, 22, 0], armF: [104, 30, 0] },
-        { dur: 0.32, ease: 'back', lean: -6, neck: 2, head: 6, near: [0.28, 0, 14], far: [0.14, 0, 10], armN: [-38, 8, -70], armF: [-30, 8, -70], mouth: null },
+        { dur: 0.24, ease: 'inOut', x: -0.08, h: 0.97, lean: -18, neck: -6, head: -12, near: [0.12, 0.1, 18], far: [-0.06, 0, 0], armN: [54, 26, 0], armF: [44, 30, 0], hands: ['open', 'open'], mouth: 'o' },
+        { dur: 0.3, ease: 'in', x: -0.42, h: (a, b) => (Math.max(0.25, b.pr.radius.hip * 0.85) - b.A) / b.L, lean: -18, head: -8, near: [0.22, 0.2, 30], far: [0.1, 0.12, 24], armN: [34, 44, -20], armF: [28, 48, -20] },
+        { dur: 0.6, ease: 'inOut', lean: -6, neck: 2, head: 6, near: [0.28, 0, 14], far: [0.14, 0, 10], armN: [-38, 8, -70], armF: [-30, 8, -70], mouth: null },
         { dur: 0.2, ease: 'inOut', lean: -4 },
       ] },
 

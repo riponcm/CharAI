@@ -711,7 +711,7 @@
     }
     const BODYF = ['lean', 'bend', 'twist', 'head', 'neck', 'tilt', 'chest', 'squash', 'x', 'h'];
     // actions whose hands are meant to be fast (the arm speed limit is about double for them)
-    const QUICK = /^(gasp|wave|throw|throwball|punch|slap|clap|tantrum)(\.|$)/;
+    const QUICK = /^(gasp|wave|throw|throwball|punch|slap|clap|tantrum|jumpjoy)(\.|$)/;
     // how much later the first big arm key should come: 0.12 s + 0.16 s per arm length of travel
     function moreTime(out, def) {
       const rest = resolveKey(STAND, baseS(), {}).arms, u = pr.upperArm / (pr.upperArm + pr.foreArm);
@@ -752,7 +752,8 @@
           return o;
         });
       }
-      const keys = src.map(variant).map(k0 => { const q = {}; for (const f of Object.keys(k0)) if (f !== 'low' && f !== 'high' && !(def.split && /^(arm|hand)Far$/.test(f) && ch.human && ch.human.wear.cane)) q[f] = val(k0[f]); return q; })   // (a hand that holds a walking stick keeps it on the ground)
+      const stick = def.cane === 'down' && ch.human && ch.human.wear.cane && !ch.human.wear.cane.gear;
+      const keys = src.map(variant).map(k0 => stick && k0.cane ? Object.assign({}, k0, k0.cane) : k0).map(k0 => { const q = {}; for (const f of Object.keys(k0)) if (f !== 'low' && f !== 'high' && f !== 'cane' && k0[f] !== undefined && !(stick && /^(arm|hand)Far$/.test(f)) && !(def.split && /^(arm|hand)Far$/.test(f) && ch.human && ch.human.wear.cane)) q[f] = val(k0[f]); return q; })   // (a hand that holds a walking stick keeps it on the ground)
        .filter(q => isFinite(+q.t)).sort((a, b) => a.t - b.t);
       // time to kneel down first and to get up at the end (v2 pairs, late: seconds)
       if (args && +args.late && def.split && keys.length) { const l = +args.late, z = keys[keys.length - 1]; for (const q of keys) q.t = +q.t + l * Math.min(1, q.t / 0.3); z.t += l; }

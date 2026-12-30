@@ -125,7 +125,9 @@ it), <code>explain(for=0)</code> (both hands: offer palms up, size, set down, tu
 <p>Dance moves share one beat (120 a minute, beat 1 at 0.5 s after the line starts) and one tempo on every
 body. Write <code>for=4</code> (or 8, 12) and start the next move exactly that many seconds later: <code>0.5 Mia: dance(for=4)</code>,
 <code>4.5 Mia: disco(for=4)</code>. Read best after <code>turn(to=threequarter)</code>: <code>dance()</code> (step-touch groove), <code>disco()</code>
-(hand on hip, point up and across), <code>twist()</code> (sinks and rises over 8 beats), <code>armsup()</code> (hands high, swaying).</p>
+(hand on hip, point up and across), <code>twist()</code> (sinks and rises over 8 beats), <code>armsup()</code> (hands high, swaying). Somebody with a walking stick keeps it on
+the ground and dances with the other hand; in your own action file, <code>cane: 'down'</code> does the same (a key may add
+<code>cane: { ... }</code> for what the free hand does instead).</p>
 <h2 id="2-moods">2. Moods</h2>
 <p><code>Mia: mood(sad)</code> or <code>mood(name=angry, strength=1.5)</code> colours everything she does until the next
 <code>mood</code> line: posture, head, arms, step length and tempo, arm swing, action speed, face. It

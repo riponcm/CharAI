@@ -133,3 +133,38 @@ test('dancers are not clones: two actors differ, the same actor twice is identic
     assert.notDeepStrictEqual(frames('Kai'), frames('Mia'), `${act}: two actors differ`);
   }
 });
+
+// how fast a hand moves against its shoulder, in arm lengths per 1/60 s
+const handSpeed = (body, lines, from, to) => {
+  const { F } = film(body, lines), X = F.actors[0], ch = CharRig.skinCharacter(X.skin), L = ch.proportions.upperArm + ch.proportions.foreArm;
+  let last = null, top = 0;
+  for (let i = Math.round(from * 60); i <= to * 60; i++) {
+    const J = CharRig.solve(ch, X.perf.sample(i / 60).pose).joints;
+    const now = ['near', 'far'].map(s => [J['wrist.' + s][0] - J['shoulder.' + s][0], J['wrist.' + s][1] - J['shoulder.' + s][1]]);
+    if (last) now.forEach((p, j) => { top = Math.max(top, Math.hypot(p[0] - last[j][0], p[1] - last[j][1]) / L); });
+    last = now;
+  }
+  return top;
+};
+test('falling, jumping for joy and getting up have no snap, from the frame before they start', () => {
+  for (const body of ['mia', 'knight', 'toddler', 'gran']) {
+    for (const [name, lines, from, to] of [['fallsit', '1 A: fallsit()', 0.6, 3], ['jumpjoy', '1 A: jumpjoy()', 0.6, 4], ['getup', '0.4 A: liedown()\n4 A: getup()', 3.9, 8]]) {
+      const v = handSpeed(body, lines, from, to);
+      assert.ok(v < 0.18, `${body} ${name}: a hand moves ${(100 * v).toFixed(0)}% of the arm in one frame`);
+    }
+  }
+});
+test('a walking stick stays on the ground in every dance, and the other hand still dances', () => {
+  for (const act of DANCES) {
+    const { A } = dance(`${act}(for=4)`, 'A', 'gran'), ch = CharRig.skinCharacter(A.skin);
+    const rest = A.perf.sample(0.2).pose.arms.far.shoulder;
+    let near = [9, -9];
+    for (let t = 0.4; t < 4.4; t += 1 / 20) {
+      const p = A.perf.sample(t).pose;
+      assert.ok(Math.abs(p.arms.far.shoulder - rest) < 0.45, `${act}: the hand on the stick leaves it at ${t.toFixed(2)}`);
+      near = [Math.min(near[0], p.arms.near.shoulder), Math.max(near[1], p.arms.near.shoulder)];
+    }
+    assert.ok(near[1] - near[0] > 0.5, `${act}: the free hand dances`);
+    assert.ok(ch.human.wear.cane, 'she has a stick');
+  }
+});

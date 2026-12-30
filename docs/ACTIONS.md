@@ -32,7 +32,9 @@ it), `explain(for=0)` (both hands: offer palms up, size, set down, turn over), `
 Dance moves share one beat (120 a minute, beat 1 at 0.5 s after the line starts) and one tempo on every
 body. Write `for=4` (or 8, 12) and start the next move exactly that many seconds later: `0.5 Mia: dance(for=4)`,
 `4.5 Mia: disco(for=4)`. Read best after `turn(to=threequarter)`: `dance()` (step-touch groove), `disco()`
-(hand on hip, point up and across), `twist()` (sinks and rises over 8 beats), `armsup()` (hands high, swaying).
+(hand on hip, point up and across), `twist()` (sinks and rises over 8 beats), `armsup()` (hands high, swaying). Somebody with a walking stick keeps it on
+the ground and dances with the other hand; in your own action file, `cane: 'down'` does the same (a key may add
+`cane: { ... }` for what the free hand does instead).
 
 ## 2. Moods
 

@@ -3599,7 +3599,7 @@ function gearHands(smp, pose, wear, up) {
   const U = usaHands(smp, pose, wear, up); if (U) return U;   // 7-america.js
   const H = wear.hold, K = GEAR_HOLD[H.type], gs = pose.gest || {}, gb = pose.grab || {}, A = pose.arms, dg = s => (A[s].shoulder || 0) / D, eb = s => (A[s].elbow || 0) / D, n = dg('near'), f = dg('far'), lo = Math.min(n, f);
   const stoop = smooth((Math.atan2(up[0], up[1]) / D - 26) / 14), both = Math.max(gs.cross || 0, gs.palms || 0, H.type === 'bow' ? gs.lotus || 0 : 0, ...['near', 'far'].map(s => gb[s] && gb[s].off > 0.13 ? smooth(gb[s].w * 2) : 0),   // arms round somebody
-     wear.cane ? 0 : 1, smooth((lo - 42) / 14) * Math.max(1 - smooth((Math.max(n, f) - 122) / 14), smooth((Math.min(eb('near'), eb('far')) - 95) / 20)), 1 - smooth((up[1] - 0.18) / 0.2)), held = s => smp.held && (smp.held.hand === s || smp.held.carry) ? 1 : 0;
+     wear.cane ? 0 : 1, (1 - clamp(gs.keep || 0)) * smooth((lo - 42) / 14) * Math.max(1 - smooth((Math.max(n, f) - 122) / 14), smooth((Math.min(eb('near'), eb('far')) - 95) / 20)), 1 - smooth((up[1] - 0.18) / 0.2)), held = s => smp.held && (smp.held.hand === s || smp.held.carry) ? 1 : 0;
   const busy = { near: Math.max(both, held('near'), gb.near ? gb.near.w : 0, smooth((n - 44) / 14), stoop, gs.mouth || 0, gs.top || 0, gs.face || 0, (gs.in || 0) * smooth((eb('near') - 30) / 30)), far: Math.max(both, held('far'), gb.far ? gb.far.w : 0, gs.face || 0, (gs.in || 0) * Math.max(smooth(f / 12), K.how === 'plant' ? 0 : smooth((eb('far') - 40) / 30))) };
   if (gs.two > 0.01 && twoWork(H)) for (const s of ['near', 'far']) busy[s] *= 1 - smooth(gs.two * 2);
   if (K.both) return [busy.near, busy.far].map(b => 1 - smooth((b - 0.25) / 0.4));
@@ -5512,11 +5512,11 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
         { dur: 0.3, ease: 'inOut', lean: (a) => a.on > 0 ? 6 : -5 },
       ] },
     // ---- added for films/ep2 (Kai): fallsit ----
-    fallsit: { channel: 'body', args: {}, doc: 'something gives way: pop up, topple backwards and land sitting on the ground (holds; ~0.9 s)',
+    fallsit: { channel: 'body', args: {}, doc: 'something gives way: pop up, topple backwards and land sitting on the ground (holds; ~1.3 s)',
       keys: [
-        { dur: 0.12, ease: 'out', x: -0.08, h: 0.97, lean: -20, neck: -6, head: -12, near: [0.12, 0.1, 18], far: [-0.06, 0, 0], armN: [70, 12, 0], armF: [58, 16, 0], hands: ['open', 'open'], mouth: 'o' },
-        { dur: 0.26, ease: 'in', x: -0.42, h: (a, b) => (Math.max(0.25, b.pr.radius.hip * 0.85) - b.A) / b.L, lean: -18, head: -8, near: [0.22, 0.2, 30], far: [0.1, 0.12, 24], armN: [128, 22, 0], armF: [104, 30, 0] },
-        { dur: 0.32, ease: 'back', lean: -6, neck: 2, head: 6, near: [0.28, 0, 14], far: [0.14, 0, 10], armN: [-38, 8, -70], armF: [-30, 8, -70], mouth: null },
+        { dur: 0.24, ease: 'inOut', x: -0.08, h: 0.97, lean: -18, neck: -6, head: -12, near: [0.12, 0.1, 18], far: [-0.06, 0, 0], armN: [54, 26, 0], armF: [44, 30, 0], hands: ['open', 'open'], mouth: 'o' },
+        { dur: 0.3, ease: 'in', x: -0.42, h: (a, b) => (Math.max(0.25, b.pr.radius.hip * 0.85) - b.A) / b.L, lean: -18, head: -8, near: [0.22, 0.2, 30], far: [0.1, 0.12, 24], armN: [34, 44, -20], armF: [28, 48, -20] },
+        { dur: 0.6, ease: 'inOut', lean: -6, neck: 2, head: 6, near: [0.28, 0, 14], far: [0.14, 0, 10], armN: [-38, 8, -70], armF: [-30, 8, -70], mouth: null },
         { dur: 0.2, ease: 'inOut', lean: -4 },
       ] },
 
@@ -6807,7 +6807,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     }
     const BODYF = ['lean', 'bend', 'twist', 'head', 'neck', 'tilt', 'chest', 'squash', 'x', 'h'];
     // actions whose hands are meant to be fast (the arm speed limit is about double for them)
-    const QUICK = /^(gasp|wave|throw|throwball|punch|slap|clap|tantrum)(\.|$)/;
+    const QUICK = /^(gasp|wave|throw|throwball|punch|slap|clap|tantrum|jumpjoy)(\.|$)/;
     // how much later the first big arm key should come: 0.12 s + 0.16 s per arm length of travel
     function moreTime(out, def) {
       const rest = resolveKey(STAND, baseS(), {}).arms, u = pr.upperArm / (pr.upperArm + pr.foreArm);
@@ -6848,7 +6848,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
           return o;
         });
       }
-      const keys = src.map(variant).map(k0 => { const q = {}; for (const f of Object.keys(k0)) if (f !== 'low' && f !== 'high' && !(def.split && /^(arm|hand)Far$/.test(f) && ch.human && ch.human.wear.cane)) q[f] = val(k0[f]); return q; })   // (a hand that holds a walking stick keeps it on the ground)
+      const stick = def.cane === 'down' && ch.human && ch.human.wear.cane && !ch.human.wear.cane.gear;
+      const keys = src.map(variant).map(k0 => stick && k0.cane ? Object.assign({}, k0, k0.cane) : k0).map(k0 => { const q = {}; for (const f of Object.keys(k0)) if (f !== 'low' && f !== 'high' && f !== 'cane' && k0[f] !== undefined && !(stick && /^(arm|hand)Far$/.test(f)) && !(def.split && /^(arm|hand)Far$/.test(f) && ch.human && ch.human.wear.cane)) q[f] = val(k0[f]); return q; })   // (a hand that holds a walking stick keeps it on the ground)
        .filter(q => isFinite(+q.t)).sort((a, b) => a.t - b.t);
       // time to kneel down first and to get up at the end (v2 pairs, late: seconds)
       if (args && +args.late && def.split && keys.length) { const l = +args.late, z = keys[keys.length - 1]; for (const q of keys) q.t = +q.t + l * Math.min(1, q.t / 0.3); z.t += l; }

@@ -19,7 +19,7 @@
     return k;
   });
   (g.CharActions = g.CharActions || {}).twist = {
-    channel: 'body', tempo: 'fixed', vary: 1,   // every body on the same beat, each actor in its own way
+    channel: 'body', tempo: 'fixed', vary: 1, cane: 'down',   // every body on the same beat, each actor in its own way
     doc: 'the twist: low and up again (for = 4, 8, 12 seconds)', face: 'happy', planted: 'none', depth: { out: 0.8 },
     args: { times: 1, for: 0 }, anticipation: 0, loop: [1.5, 5.5], back: 0.15, keys };
 })(typeof self !== 'undefined' ? self : this);

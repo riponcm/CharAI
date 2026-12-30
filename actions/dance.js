@@ -30,7 +30,7 @@
   const other = keys.map((_, i) => Object.assign({ t: 0.25 + 0.25 * i, hands: 'relaxed' }, key(i + 4),
     i < 2 ? { footNear: [0.12, 0, 0] } : {}, i === 0 ? { footFar: [-0.13, 0.14, 8] } : {}));
   (g.CharActions = g.CharActions || {}).dance = {
-    channel: 'body', tempo: 'fixed', vary: 1,   // every body on the same beat, each actor in its own way
+    channel: 'body', tempo: 'fixed', vary: 1, cane: 'down',   // every body on the same beat, each actor in its own way
     doc: 'dance: a step-touch groove (for = 4, 8, 12 seconds)', face: 'happy', planted: 'none', depth: { out: 0.7 },
     args: { times: 1, for: 0 }, anticipation: 0, loop: [1.5, 3.5], keys, other };
 })(typeof self !== 'undefined' ? self : this);

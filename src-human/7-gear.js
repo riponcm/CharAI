@@ -24,7 +24,7 @@ function gearHands(smp, pose, wear, up) {
   const U = usaHands(smp, pose, wear, up); if (U) return U;   // 7-america.js
   const H = wear.hold, K = GEAR_HOLD[H.type], gs = pose.gest || {}, gb = pose.grab || {}, A = pose.arms, dg = s => (A[s].shoulder || 0) / D, eb = s => (A[s].elbow || 0) / D, n = dg('near'), f = dg('far'), lo = Math.min(n, f);
   const stoop = smooth((Math.atan2(up[0], up[1]) / D - 26) / 14), both = Math.max(gs.cross || 0, gs.palms || 0, H.type === 'bow' ? gs.lotus || 0 : 0, ...['near', 'far'].map(s => gb[s] && gb[s].off > 0.13 ? smooth(gb[s].w * 2) : 0),   // arms round somebody
-     wear.cane ? 0 : 1, smooth((lo - 42) / 14) * Math.max(1 - smooth((Math.max(n, f) - 122) / 14), smooth((Math.min(eb('near'), eb('far')) - 95) / 20)), 1 - smooth((up[1] - 0.18) / 0.2)), held = s => smp.held && (smp.held.hand === s || smp.held.carry) ? 1 : 0;
+     wear.cane ? 0 : 1, (1 - clamp(gs.keep || 0)) * smooth((lo - 42) / 14) * Math.max(1 - smooth((Math.max(n, f) - 122) / 14), smooth((Math.min(eb('near'), eb('far')) - 95) / 20)), 1 - smooth((up[1] - 0.18) / 0.2)), held = s => smp.held && (smp.held.hand === s || smp.held.carry) ? 1 : 0;
   const busy = { near: Math.max(both, held('near'), gb.near ? gb.near.w : 0, smooth((n - 44) / 14), stoop, gs.mouth || 0, gs.top || 0, gs.face || 0, (gs.in || 0) * smooth((eb('near') - 30) / 30)), far: Math.max(both, held('far'), gb.far ? gb.far.w : 0, gs.face || 0, (gs.in || 0) * Math.max(smooth(f / 12), K.how === 'plant' ? 0 : smooth((eb('far') - 40) / 30))) };
   if (gs.two > 0.01 && twoWork(H)) for (const s of ['near', 'far']) busy[s] *= 1 - smooth(gs.two * 2);
   if (K.both) return [busy.near, busy.far].map(b => 1 - smooth((b - 0.25) / 0.4));

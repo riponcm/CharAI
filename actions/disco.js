@@ -11,14 +11,15 @@
   // one key each half beat. The first two steps go from standing into the stance, one foot after the other (no sliding);
   // the loop starts after that. for=4, 8, 12 fill exactly that long with dancing: start the next move for= seconds later.
   const keys = Array.from({ length: 16 }, (_, i) => {
-    const k = Object.assign({ t: 0.25 + 0.25 * i, hands: { near: 'relaxed', far: 'point' } }, key(i));
+    const k = Object.assign({ t: 0.25 + 0.25 * i, hands: { near: 'relaxed', far: 'point' } }, key(i)), a = k.armFar;
+    k.cane = { handNear: undefined, armNear: [-a[0], a[1], 0], hands: { near: 'point' } };   // the other hand is on a walking stick
     if (i === 0) Object.assign(k, { footNear: [0.19, 0.14, 8], footFar: [-0.08, 0, 0] });
     if (i === 1) k.footFar = [-0.08, 0, 0];
     if (i === 2) k.footFar = [-0.13, 0.14, 8];
     return k;
   });
   (g.CharActions = g.CharActions || {}).disco = {
-    channel: 'body', tempo: 'fixed', vary: 1,   // every body on the same beat, each actor in its own way
+    channel: 'body', tempo: 'fixed', vary: 1, cane: 'down',   // every body on the same beat, each actor in its own way
     doc: 'disco point: up and across, hand on hip (for = 4, 8, 12 seconds)', face: 'happy', depth: { out: 1 },
     args: { times: 1, for: 0 }, anticipation: 0, loop: [1.5, 3.5], keys };
 })(typeof self !== 'undefined' ? self : this);
