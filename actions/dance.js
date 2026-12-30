@@ -21,14 +21,14 @@
   // the loop starts after that. for=4, 8, 12 fill exactly that long with dancing: start the next move for= seconds later.
   const keys = Array.from({ length: 16 }, (_, i) => {
     const k = Object.assign({ t: 0.25 + 0.25 * i, hands: 'relaxed' }, key(i));
-    if (i === 0) Object.assign(k, { footNear: [0.19, 0.14, 8], footFar: [-0.08, 0, 0] });
-    if (i === 1) k.footFar = [-0.08, 0, 0];
+    if (i === 0) Object.assign(k, { footNear: [0.19, 0.14, 8], footFar: [-0.018, 0, 0] });
+    if (i === 1) k.footFar = [-0.018, 0, 0];
     if (i === 2) k.footFar = [-0.13, 0.14, 8];
     return k;
   });
   // the other side first: the far foot steps out, then the near foot touches in; from then on it is two beats ahead
   const other = keys.map((_, i) => Object.assign({ t: 0.25 + 0.25 * i, hands: 'relaxed' }, key(i + 4),
-    i < 2 ? { footNear: [0.12, 0, 0] } : {}, i === 0 ? { footFar: [-0.13, 0.14, 8] } : {}));
+    i < 2 ? { footNear: [0.02, 0, 0] } : {}, i === 0 ? { footFar: [-0.13, 0.14, 8] } : {}));
   (g.CharActions = g.CharActions || {}).dance = {
     channel: 'body', tempo: 'fixed', vary: 1, cane: 'down',   // every body on the same beat, each actor in its own way
     doc: 'dance: a step-touch groove (for = 4, 8, 12 seconds)', face: 'happy', planted: 'none', depth: { out: 0.7 },

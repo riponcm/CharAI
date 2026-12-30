@@ -8,7 +8,7 @@
   'use strict';
   return {
     name: 'tiredworker', look: 'v2',
-    body: { height: 1.74, weight: 0.12, hunch: 0.4 },
+    body: { height: 1.74, weight: 0.12, hunch: 0.25 },
     motion: { weight: 0.8, energy: 0.08, age: 'adult' },
     skin: '#dfae90',
     face: {

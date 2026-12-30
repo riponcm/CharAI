@@ -174,7 +174,7 @@
     for (const f of Object.keys(A)) out[f] = (A[f] * (f === 'open' ? ka : 1)) * (1 - u) + (B[f] * (f === 'open' ? kb : 1)) * u;
     // stress and emphasis pulses (for head bobs and brow lifts): 0..1, peaking 60 ms into a stressed cue
     let st = 0, em = 0;
-    for (let j = Math.max(0, i - 2); j <= i; j++) {
+    for (let j = i; j >= 0 && tau - cs[j].t < 0.35; j--) {   // a nod lasts 0.35 s: look that far back, or it is cut off half way
       const d = tau - cs[j].t;
       if (d >= 0 && d < 0.35) { const p = Math.sin(Math.PI * d / 0.35); if (cs[j].stress) st = Math.max(st, p); if (cs[j].emph) em = Math.max(em, p); }
     }

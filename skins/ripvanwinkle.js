@@ -8,7 +8,7 @@
   'use strict';
   return {
     name: 'ripvanwinkle', look: 'v2',
-    body: { height: 1.7, weight: 0.3, belly: 0.3, hunch: 0.45 },
+    body: { height: 1.7, weight: 0.3, belly: 0.3, hunch: 0.25 },
     motion: { weight: 0.55, energy: 0.2, age: 'elder' },
     skin: '#e8b394',
     face: { eyes: { color: 'grey', w: 0.2, h: 0.2 }, nose: 27, smile: 0.1, bags: true, wrinkles: true, brow: { t: 13, c: '#c9c6c0', tilt: 0.55 }, beard: 'long', beardLength: 2.2, beardColor: '#d6d3cc', moustache: 'big' },

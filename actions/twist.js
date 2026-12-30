@@ -13,8 +13,8 @@
   // the loop starts after that. for=4, 8, 12 fill exactly that long with dancing: start the next move for= seconds later.
   const keys = Array.from({ length: 22 }, (_, i) => {
     const k = Object.assign({ t: 0.25 + 0.25 * i, hands: 'relaxed' }, key(i));
-    if (i === 0) Object.assign(k, { footNear: [0.19, 0.14, 8], footFar: [-0.08, 0, 0] });
-    if (i === 1) k.footFar = [-0.08, 0, 0];
+    if (i === 0) Object.assign(k, { footNear: [0.19, 0.14, 8], footFar: [-0.018, 0, 0] });
+    if (i === 1) k.footFar = [-0.018, 0, 0];
     if (i === 2) k.footFar = [-0.13, 0.14, 8];
     return k;
   });

@@ -105,7 +105,7 @@
     // The defaults (0.3, 0.5, adult, 0) change nothing, so older skins move as before.
     const MO = Object.assign({ weight: 0.3, energy: 0.5, age: 'adult', posture: undefined }, skin.motion || {});
     MO.weight = clamp(+MO.weight || 0, 0, 1); MO.energy = clamp(MO.energy === undefined ? 0.5 : +MO.energy, 0, 1);
-    if (MO.posture === undefined) MO.posture = MO.age === 'elder' ? 0.5 : 0;
+    if (MO.posture === undefined) MO.posture = MO.age === 'elder' ? 0.12 : 0;
     MO.posture = clamp(+MO.posture || 0, -1, 1);
     const AGE = { baby: 1, child: 2, adult: 3, elder: 4 }[MO.age] || 3;
     // time stretch for clips: heavy, old and tired bodies move slower
@@ -141,7 +141,7 @@
 
     // ---------------------------------------------------------------- body state helpers
     function baseS() {
-      return { rx: 0, ry: A + 0.975 * L, lean: 0, tilt: 0, twist: 0, neck: 0, head: 0,
+      return { rx: 0, ry: A + CharPoses.STAND.h * L, lean: 0, tilt: 0, twist: 0, neck: 0, head: 0,
         feet: { near: { x: 0.1 * L, y: -minRotY(0), a: 0 }, far: { x: -0.1 * L, y: -minRotY(0), a: 0 } },
         arms: { near: [0, 0.2, 0], far: [0, 0.2, 0] }, hands: { near: 'relaxed', far: 'relaxed' },
         squash: [1, 1], stretch: 1, mouth: null, bend: 0, chest: 1 };
@@ -707,7 +707,7 @@
       const f = { h: (S.ry - A) / L, lean: S.lean / D2R, bend: (S.bend || 0) / D2R, twist: S.twist / D2R, head: S.head / D2R, neck: S.neck / D2R, tilt: S.tilt / D2R,
         chest: S.chest || 1, armN: S.arms.near.map(v => v / D2R), armF: S.arms.far.map(v => v / D2R) };
       const ft = sd => { const q = S.feet[sd]; return [(q.x - S.rx) / L, Math.max(0, (q.y + minRotY(q.a)) / L), q.a / D2R]; };
-      return (presetCache[name] = { f, dx: S.rx / L, near: ft('near'), far: ft('far') });
+      return (presetCache[name] = { f, back: /^heels/.test(name) ? -0.12 : 0, dx: S.rx / L, near: ft('near'), far: ft('far') });
     }
     const BODYF = ['lean', 'bend', 'twist', 'head', 'neck', 'tilt', 'chest', 'squash', 'x', 'h'];
     // actions whose hands are meant to be fast (the arm speed limit is about double for them)
@@ -761,19 +761,19 @@
         : { lean: 0, head: 0, twist: 0, neck: 0, h: 0, armN: STAND.armN.slice(), armF: STAND.armF.slice() };
       const out = [Object.assign({ t: 0 }, JSON.parse(JSON.stringify(standK)))];
       const aim = { near: [], far: [] };
-      let lastCrouch = 0, lastY = 0, curX = 0;
+      let lastCrouch = 0, lastY = 0, curX = 0, sitBack = 0;   // sitBack: on the heels the hips go back over the planted feet, and forward again on the way up
       const step = def.step || null;
       const footSpec = f => {   // [ahead, lift, angle] | 'step' | ['step', dx] | 'ground' | ['ground', dx]
         const nm = typeof f === 'string' ? f : (Array.isArray(f) && typeof f[0] === 'string' ? f[0] : null);
         if (!nm) return f.slice();
         const dx = Array.isArray(f) ? (+f[1] || 0) : 0;
-        return nm === 'step' && step ? [(+step.ahead || 0.4) + 0.12 + dx, +step.height || 0.2, 0] : [STAND.near[0] + dx, 0, 0];
+        return nm === 'step' && step ? [(+step.ahead || 0.4) + STAND.near[0] + dx, +step.height || 0.2, 0] : [STAND.near[0] + dx, 0, 0];
       };
       for (const k of keys) {
         const c = { t: Math.max(0.02, +k.t) };
         if (k.hold) c.flat = true;
         if (k.stand) Object.assign(c, JSON.parse(JSON.stringify(standK)));
-        if (body && k.pose) { const p = presetOf(k.pose); if (p) { const bx = (k.x !== undefined ? +k.x : curX) + p.dx; Object.assign(c, JSON.parse(JSON.stringify(p.f))); c.x = bx; if (!k.footNear) c._fN = [p.near[0] + bx, p.near[1], p.near[2]]; if (!k.footFar) c._fF = [p.far[0] + bx, p.far[1], p.far[2]]; lastCrouch = 0; lastY = 0; } }
+        if (body && k.pose) { const p = presetOf(k.pose); if (p) { const bx = (k.x !== undefined ? +k.x : curX - sitBack) + p.dx + p.back; sitBack = p.back; Object.assign(c, JSON.parse(JSON.stringify(p.f))); c.x = bx; if (!k.footNear) c._fN = [p.near[0] + bx, p.near[1], p.near[2]]; if (!k.footFar) c._fF = [p.far[0] + bx, p.far[1], p.far[2]]; lastCrouch = 0; lastY = 0; } }
         if (k.turn !== undefined) c.turn = clamp(+k.turn, -1, 1);
         for (const f of ['lean', 'bend', 'twist', 'head', 'neck', 'tilt']) if (k[f] !== undefined) c[f] = +k[f];
         if (def.upright && c.lean !== undefined) c.lean -= def.upright * (skin.body && +skin.body.hunch || 0);   // a stooped person straightens a little
@@ -784,11 +784,11 @@
         if (body && (k.crouch !== undefined || k.y !== undefined)) {   // pelvis height: crouch lowers it, y raises the whole body (a step, a ledge)
           if (k.crouch !== undefined) lastCrouch = clamp(+k.crouch, 0, 1);
           if (k.y !== undefined) lastY = +k.y;
-          c.h = 0.975 - 0.45 * lastCrouch + lastY;
+          c.h = STAND.h - 0.45 * lastCrouch + lastY;
         }
         if (body && k.rise !== undefined) {   // up on the toes: heels lift (the toes stay planted), pelvis rises
           const r = clamp(+k.rise, 0, 1);
-          c.h = 0.975 + 0.06 * r;
+          c.h = STAND.h + 0.06 * r;
           if (!k.footNear) c._fN = [STAND.near[0], 0, -32 * r];
           if (!k.footFar) c._fF = [STAND.far[0], 0, -32 * r];
         }
@@ -909,7 +909,7 @@
       if (body && Array.isArray(def.air)) {
         const a0 = def.air[0] + later, a1 = def.air[1] + later;
         if (!out.some(c => c.t > a1 && c.t <= a1 + 0.2 && c.squash)) {
-          out.push({ t: a1 + 0.08, squash: [1.07, 0.93], h: 0.975 - 0.45 * 0.25 }, { t: a1 + 0.3, squash: [1, 1], h: 0.975 });
+          out.push({ t: a1 + 0.08, squash: [1.07, 0.93], h: STAND.h - 0.45 * 0.25 }, { t: a1 + 0.3, squash: [1, 1], h: STAND.h });
           out.sort((p, q) => p.t - q.t);
         }
       }
@@ -967,7 +967,7 @@
       const E = rebase(entry), end = t0 + TURN, v0 = viewAt(t0);
       return { t0, end, at(t) {
         const u = clamp((t - t0) / TURN, 0, 1), b = Math.sin(Math.PI * u), S = cloneS(E.S), up = S.ry > A + 0.7 * L;
-        if (up) { S.ry -= 0.012 * L * b; SIDES.forEach((s, i) => { const w = clamp((u - (i ? 0.42 : 0.08)) / 0.46, 0, 1), h = Math.sin(Math.PI * w); S.feet[s].y += 0.075 * L * h; S.feet[s].a -= 10 * D2R * h; }); }
+        if (up) { S.ry -= 0.004 * L * b; SIDES.forEach((s, i) => { const w = clamp((u - (i ? 0.42 : 0.08)) / 0.46, 0, 1), h = Math.sin(Math.PI * w); S.feet[s].y += 0.018 * L * h; S.feet[s].a -= 3 * D2R * h; }); }
         S.lean += 0.03 * b;
         const view = !flip || u >= 1 ? 0 : u < 0.5 ? lerp(v0, 1, smooth(2 * u)) : 1 - smooth(2 * u - 1);
         return mkState(S, E.x, flip && u >= 0.5 ? -E.facing : E.facing, { view, life: u >= 1 ? smooth((t - end) / 0.6) : 0 });
@@ -1166,7 +1166,8 @@
             const fs = Sentry.feet[stance], gs = G.feet[stance];
             St.feet[stance] = { x: gs.x, y: lerp(fs.y, gs.y, w), a: lerp(fs.a, gs.a, w) };
             const fo = Sentry.feet[other], go = G.feet[other], wy = smooth(w * 1.8), wx = smooth((w - 0.3) / 0.7);
-            St.feet[other] = { x: lerp(fo.x, go.x, wx), y: lerp(fo.y, go.y, wy), a: lerp(fo.a, go.a, wy) };
+            const up = 0.05 * L * smooth((w - 0.12) / 0.22) * (1 - smooth((w - 0.55) / 0.45));   // clear of the floor before it moves (the feet start level)
+            St.feet[other] = { x: lerp(fo.x, go.x, wx), y: lerp(fo.y, go.y, wy) + up, a: lerp(fo.a, go.a, wy) };
             if (w < 0.5) St.hands = Object.assign({}, Sentry.hands);
             const b = Math.sin(Math.PI * w);
             if (!startP) { St.lean += (spec.startLean || 0) * D2R * b; St.ry -= (spec.startDip || 0) * L * b; }
@@ -1890,15 +1891,21 @@
       const free = freeAt(t);
       if (free <= 0) return null;
       const pxm = k / 0.3286;
-      let best = null;
+      const all = [];
       for (const q of env.hear()) {
         const on = smooth((t - q.t - 0.1) / 0.45) * (1 - smooth((t - q.t - q.dur - 0.5) / 0.6));
         if (on <= 0) continue;
         const p = q.at(t), dx = (p.x - st.x) * st.facing / pxm;   // metres ahead of me
         const w = free * on * smooth((dx - 0.1) / 0.3) * (1 - smooth((Math.abs(dx) - 3.5) / 1));
-        if (w > 0.001 && (!best || w > best.w)) best = { w, q, p, dx };
+        if (w > 0) all.push(hearOne(t, st, pxm, { w, q, p, dx }));
       }
-      if (!best) return null;
+      if (!all.length) return null;
+      // blend from one speaker to the next: switching at once made the listener jump sideways
+      const sum = all.reduce((a, o) => a + o.w, 0), out = { w: Math.min(1, sum), th: all.reduce((a, o) => a + o.w * o.th, 0) / sum };
+      for (const n of ['nod', 'brow', 'blink', 'smile', 'wide', 'sway', 'tilt']) out[n] = all.reduce((a, o) => a + o[n], 0) / Math.max(1, sum);
+      return out;
+    }
+    function hearOne(t, st, pxm, best) {
       const { w, q, p, dx } = best, at0 = q.t + 0.35 + 1.2 * chance('start' + q.t);   // each listener starts in its own time
       let nod = 0, brow = 0, blink = 0, smile = 0, wide = 0, next = at0;
       // a nod on a stressed word or a phrase end, two or three in five seconds

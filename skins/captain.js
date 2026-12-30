@@ -7,7 +7,7 @@
   'use strict';
   return {
     name: 'captain', look: 'v2',
-    body: { height: 1.76, weight: 0.6, hunch: 0.25, head: 1.08, shoulders: 1.1 },
+    body: { height: 1.76, weight: 0.6, hunch: 0.12, head: 1.08, shoulders: 1.1 },
     motion: { weight: 0.8, energy: 0.3, age: 'elder' },
     skin: '#dd9c78',
     face: {

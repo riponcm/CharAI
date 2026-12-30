@@ -41,10 +41,10 @@ const PEOPLE = [
   ['bigman', 'A very large, shy man with brown curls: long blue smock with mustard braces and big boots.'],
   ['bram', 'A broad barefoot man with a red beard: orange beanie, striped sailor shirt, red braces and rolled-up trousers.'],
   ['captain', 'An old sea captain with a white beard: navy coat with brass buttons, peaked cap and a walking stick.'],
-  ['gramps', 'A stooped, cheerful old man, bald on top, with round glasses: brown jacket, yellow bow tie and red slippers.'],
-  ['gran', 'A small, stooped old woman with round glasses: dark beret, lilac dress, plum shawl and a walking stick.'],
-  ['oldman', 'A thin, very stooped old man with long white hair and a pointed beard: long olive coat, orange sash and scarf, and a walking stick.'],
-  ['otto', 'A tall, very stooped old man, bald on top, with a white moustache and glasses: cream shirt, brown apron and navy trousers.'],
+  ['gramps', 'A cheerful old man, bald on top, with round glasses: brown jacket, yellow bow tie and red slippers.'],
+  ['gran', 'A small old woman with round glasses: dark beret, lilac dress, plum shawl and a walking stick.'],
+  ['oldman', 'A thin old man with long white hair and a pointed beard: long olive coat, orange sash and scarf, and a walking stick.'],
+  ['otto', 'A tall, lean old man, bald on top, with a white moustache and glasses: cream shirt, brown apron and navy trousers.'],
   ['mannequin', 'The plain base person: bald, grey-blue skin, a plain grey-blue top and trousers. A good one to copy from.'],
 ];
 // Animals: [name, group, one line, doc, states to leave out of the list (a state the engine lists but the animal does not use)]
@@ -156,7 +156,7 @@ const POPULAR = [
   ['babaji', 'india', 'Jolly baba', 'A round, cheerful baba with a long grey beard: orange turban and shoulder cloth, cream dhoti, beads, sandals and a walking stick.'],
   ['maharaja', 'india', 'Maharaja', 'A bearded king in a red turban with a green jewel and a feather: long blue coat with gold flowers, red sash and curled shoes.'],
   ['maharani', 'india', 'Maharani', 'A graceful queen in a red sari with a gold border: green blouse, forehead jewel, nose ring, gold necklace and bangles.'],
-  ['dadi', 'india', 'Indian grandmother', 'A small, stooped grandmother with a grey bun and big round glasses: white sari with a blue border, blue blouse and a walking stick.'],
+  ['dadi', 'india', 'Indian grandmother', 'A small grandmother with a grey bun and big round glasses: white sari with a blue border, blue blouse and a walking stick.'],
   ['chaiwala', 'india', 'Tea seller', 'A smiling tea seller with a black quiff and a moustache: long light-blue kurta, red scarf, sandals and a steel kettle.'],
   ['kisan', 'india', 'Farmer', 'An old farmer with a white moustache and a red turban: white kurta and dhoti, curled leather shoes and a bamboo staff.'],
   ['priya', 'india', 'Schoolgirl', 'A bright girl with a long black braid: yellow dotted kurta, teal trousers, pink scarf, bangles and pink curled shoes.'],

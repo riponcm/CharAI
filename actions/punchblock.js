@@ -12,7 +12,7 @@
       { t: 0.42, lean: 12, twist: 6, handNear: ['partner.face', -0.3, 0], footNear: [0.3, 0, 0], high: { handNear: ['partner.front', -0.15, 0] } },
       { t: 0.55, lean: 9, handNear: ['partner.face', -0.35, -0.02], high: { handNear: ['partner.front', -0.15, 0] } },
       { t: 0.8, lean: 2, twist: 0, armNear: [25, 110, 0] },
-      { t: 1.2, pose: 'stand', footNear: [0.12, 0, 0], hands: 'relaxed' },
+      { t: 1.2, pose: 'stand', footNear: [0.02, 0, 0], hands: 'relaxed' },
     ] },
   b: {
     planted: 'none',

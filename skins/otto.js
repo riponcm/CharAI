@@ -7,7 +7,7 @@
   'use strict';
   return {
     name: 'otto', look: 'v2',
-    body: { height: 2.02, weight: 0, hunch: 1, arms: 1.08, shoulders: 0.85, hips: 0.85 },
+    body: { height: 2.02, weight: 0, hunch: 0.4, arms: 1.08, shoulders: 0.85, hips: 0.85 },
     motion: { weight: 0.3, energy: 0.2, age: 'elder' },
     skin: '#e0b091',
     face: {

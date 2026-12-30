@@ -8,7 +8,7 @@
   'use strict';
   return {
     name: 'madscientist', look: 'v2',
-    body: { height: 1.72, weight: 0.08, hunch: 0.3, head: 1.08 },
+    body: { height: 1.72, weight: 0.08, hunch: 0.15, head: 1.08 },
     motion: { weight: 0.3, energy: 0.95, age: 'adult' },
     skin: '#eab592',
     face: {

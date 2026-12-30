@@ -22,7 +22,7 @@
 //   life            0..1 idle wobble left on top while/after the clip plays (default 0)
 // }
 // Body fields (as in poses.js keys): x = root motion (pelvis forward, leg lengths); h = pelvis
-// height above the ankles (0.975 standing); lean, tilt, twist, neck, head (degrees); bend = spine
+// height above the ankles (0.9992 standing); lean, tilt, twist, neck, head (degrees); bend = spine
 // curve (degrees, + = chest curls forward); chest = torso stretch (1 = rest, 1.1 = tall and thin,
 // 0.88 = short and wide; area is kept); near, far = feet [x from the PELVIS, lift, angle (+ toes up)];
 // armN, armF = [shoulder, elbow, wrist]; squash [sx, sy]; stretch (limbs, <= 1.12); hands
@@ -34,7 +34,7 @@
   else root.CharClips = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const ST = { h: 0.975, lean: -2, tilt: 3, twist: 5, neck: -2, head: 3, bend: 0, chest: 1, armN: [7, 16, 10], armF: [-9, 24, 4] };
+  const ST = { h: 0.9992, lean: 0, tilt: 1, twist: 2, neck: 0, head: 1, bend: 0, chest: 1, armN: [1, 9, 5], armF: [-2, 11, 4] };
   const stand = (t, extra) => Object.assign({ t }, ST, extra || {});
 
   return {
@@ -43,10 +43,10 @@
       lag: { head: 0.25, neck: 0.2, armN: 0.3, armF: 0.4 },
       contacts: { near: [[0, 4.8]], far: [[0, 4.8]] },
       keys: [
-        stand(0, { x: 0, near: [0.12, 0, 0], far: [-0.08, 0, 0] }),
-        { t: 1.2, x: 0.035, h: 0.966, lean: -1, tilt: 6, twist: 3, head: 6, neck: 0, bend: 2, chest: 1.01, armN: [4, 20, 12], armF: [-6, 22, 4] },
-        { t: 2.4, x: 0.045, h: 0.972, head: -3, neck: -5, chest: 1.025, armN: [10, 14, 8] },
-        { t: 3.6, x: 0.0, h: 0.962, lean: -3, tilt: 0, twist: 7, head: 4, neck: -1, bend: -2, chest: 0.99, armF: [-13, 28, 4] },
+        stand(0, { x: 0, near: [0.02, 0, 0], far: [-0.018, 0, 0] }),
+        { t: 1.2, x: 0.006, h: 0.998, lean: 0.5, tilt: 2.5, twist: 1, head: 2.5, neck: 0.5, bend: 1, chest: 1.008, armN: [0, 11, 6], armF: [-1, 10, 4] },
+        { t: 2.4, x: 0.008, h: 0.9988, head: -1, neck: -1.5, chest: 1.018, armN: [2, 8, 4] },
+        { t: 3.6, x: 0, h: 0.9978, lean: -0.5, tilt: -0.5, twist: 3.5, head: 1.5, neck: 0, bend: -1, chest: 0.995, armF: [-4, 13, 4] },
         stand(4.8, { x: 0 }),
       ] },
 
@@ -55,14 +55,14 @@
       lag: { head: 0.06, neck: 0.05, armN: 0.08, armF: 0.11 },
       contacts: { near: [[0, 1.3]], far: [[0, 1.3]] },
       keys: [
-        stand(0, { x: 0, near: [0.12, 0, 0], far: [-0.08, 0, 0] }),
-        { t: 0.18, flat: true, h: 0.9, lean: 9, bend: 7, chest: 0.93, head: 2, armN: [-22, 30, 0], armF: [-30, 34, 0], near: [0.12, 0, 0], far: [-0.08, 0, 0] },
-        { t: 0.36, h: 1.0, lean: -3, bend: -3, chest: 1.07, head: -4, armN: [34, 40, 0], armF: [22, 46, 0], hands: 'open', near: [0.12, 0, -30], far: [-0.08, 0, -30] },
-        { t: 0.5, h: 1.01, chest: 1.05, armN: [44, 52, 0], armF: [34, 56, 0], near: [0.12, 0, -36], far: [-0.08, 0, -36] },
-        { t: 0.62, flat: true, h: 0.925, lean: 6, bend: 5, chest: 0.93, head: 3, armN: [8, 38, 0], armF: [-4, 44, 0], near: [0.12, 0, -20], far: [-0.08, 0, -20] },
-        { t: 0.76, h: 1.0, lean: -3, bend: -3, chest: 1.07, head: -4, armN: [34, 40, 0], armF: [22, 46, 0], near: [0.12, 0, -30], far: [-0.08, 0, -30] },
-        { t: 0.98, flat: true, h: 0.94, lean: 4, bend: 3, chest: 0.96, head: 2, armN: [12, 22, 8], armF: [-4, 26, 4], near: [0.12, 0, 0], far: [-0.08, 0, 0], hands: 'relaxed' },
-        stand(1.3, { near: [0.12, 0, 0], far: [-0.08, 0, 0] }),
+        stand(0, { x: 0, near: [0.02, 0, 0], far: [-0.018, 0, 0] }),
+        { t: 0.18, flat: true, h: 0.9, lean: 9, bend: 7, chest: 0.93, head: 2, armN: [-22, 30, 0], armF: [-30, 34, 0], near: [0.02, 0, 0], far: [-0.018, 0, 0] },
+        { t: 0.36, h: 1.0, lean: -3, bend: -3, chest: 1.07, head: -4, armN: [34, 40, 0], armF: [22, 46, 0], hands: 'open', near: [0.02, 0, -30], far: [-0.018, 0, -30] },
+        { t: 0.5, h: 1.01, chest: 1.05, armN: [44, 52, 0], armF: [34, 56, 0], near: [0.02, 0, -36], far: [-0.018, 0, -36] },
+        { t: 0.62, flat: true, h: 0.925, lean: 6, bend: 5, chest: 0.93, head: 3, armN: [8, 38, 0], armF: [-4, 44, 0], near: [0.02, 0, -20], far: [-0.018, 0, -20] },
+        { t: 0.76, h: 1.0, lean: -3, bend: -3, chest: 1.07, head: -4, armN: [34, 40, 0], armF: [22, 46, 0], near: [0.02, 0, -30], far: [-0.018, 0, -30] },
+        { t: 0.98, flat: true, h: 0.94, lean: 4, bend: 3, chest: 0.96, head: 2, armN: [12, 22, 8], armF: [-4, 26, 4], near: [0.02, 0, 0], far: [-0.018, 0, 0], hands: 'relaxed' },
+        stand(1.3, { near: [0.02, 0, 0], far: [-0.018, 0, 0] }),
       ] },
 
     // the first beat of a run: sink and lean in, arms cock back, push. The gait cross-fades in after.
@@ -80,7 +80,7 @@
       lag: { head: 0.04, neck: 0.03, armN: 0.05, armF: 0.075 },
       contacts: { near: [[0, 0.4], [0.84, 1.52]], far: [[0, 0.4], [0.84, 1.52]] },
       keys: [
-        stand(0, { x: 0, near: [0.12, 0, 0], far: [-0.08, 0, 0] }),
+        stand(0, { x: 0, near: [0.02, 0, 0], far: [-0.018, 0, 0] }),
         { t: 0.12, h: 0.93, lean: 7, bend: 3, armN: [22, 30, 0], armF: [12, 34, 0] },
         { t: 0.3, flat: true, x: -0.03, h: 0.68, lean: 32, bend: 14, chest: 0.87, neck: -10, head: -14, armN: [-62, 30, 0], armF: [-52, 36, 0], hands: 'open', near: [0.2, 0, 0], far: [0.0, 0, 0], mouth: 'grit', squash: [1.03, 0.97] },
         { t: 0.4, x: 0.08, h: 1.03, lean: 12, bend: -6, chest: 1.13, neck: -4, head: -6, armN: [126, 14, 10], armF: [106, 24, 10], near: [-0.08, 0, -42], far: [-0.2, 0, -42], mouth: 'open', stretch: 1.08, squash: [0.96, 1.05] },
@@ -114,7 +114,7 @@
       lag: { head: 0.03, armN: 0.04, armF: 0.06 },
       contacts: { near: [[0, 0.07], [0.27, 0.48]], far: [[0, 0.48]] },
       keys: [
-        stand(0, { x: 0, squash: [1, 1], near: [0.12, 0, 0], far: [-0.08, 0, 0] }),
+        stand(0, { x: 0, squash: [1, 1], near: [0.02, 0, 0], far: [-0.018, 0, 0] }),
         { t: 0.07, flat: true, x: -0.025, h: 0.9, lean: 8, bend: 6, chest: 0.93, armN: [-10, 40, 0], armF: [-16, 44, 0], squash: [1.04, 0.96], near: [0.14, 0, 0], far: [-0.055, 0, 0] },
         { t: 0.17, x: -0.07, h: 0.96, lean: 0, bend: 0, chest: 1.05, armN: [24, 70, 0], armF: [18, 74, 0], squash: [0.86, 1.05], near: [-0.01, 0.1, -12], far: [-0.01, 0, 0] },
         { t: 0.27, x: -0.03, h: 0.93, lean: 3, chest: 0.95, near: [0.19, 0, 0], far: [-0.05, 0, 0], squash: [1.05, 0.95] },

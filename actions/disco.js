@@ -13,8 +13,8 @@
   const keys = Array.from({ length: 16 }, (_, i) => {
     const k = Object.assign({ t: 0.25 + 0.25 * i, hands: { near: 'relaxed', far: 'point' } }, key(i)), a = k.armFar;
     k.cane = { handNear: undefined, armNear: [-a[0], a[1], 0], hands: { near: 'point' } };   // the other hand is on a walking stick
-    if (i === 0) Object.assign(k, { footNear: [0.19, 0.14, 8], footFar: [-0.08, 0, 0] });
-    if (i === 1) k.footFar = [-0.08, 0, 0];
+    if (i === 0) Object.assign(k, { footNear: [0.19, 0.14, 8], footFar: [-0.018, 0, 0] });
+    if (i === 1) k.footFar = [-0.018, 0, 0];
     if (i === 2) k.footFar = [-0.13, 0.14, 8];
     return k;
   });

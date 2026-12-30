@@ -13,8 +13,8 @@
   const make = shift => Array.from({ length: 16 }, (_, i) => {
     const k = Object.assign({ t: 0.25 + 0.25 * i, hands: 'open' }, key(i < 3 ? i : i + shift));
     // the near arm goes up and down on its own side (angles below 0: out behind the shoulder), so the hand never passes the face
-    if (i === 0) Object.assign(k, { footNear: [0.19, 0.14, 8], footFar: [-0.08, 0, 0], armNear: [-48, 34, 0], armFar: [40, 40, 0] });
-    if (i === 1) Object.assign(k, { footFar: [-0.08, 0, 0], armNear: [-112, 22, 0], armFar: [98, 24, 0] });
+    if (i === 0) Object.assign(k, { footNear: [0.19, 0.14, 8], footFar: [-0.018, 0, 0], armNear: [-48, 34, 0], armFar: [40, 40, 0] });
+    if (i === 1) Object.assign(k, { footFar: [-0.018, 0, 0], armNear: [-112, 22, 0], armFar: [98, 24, 0] });
     if (i === 2) k.footFar = [-0.13, 0.14, 8];
     return k;
   });

@@ -194,7 +194,7 @@ only where it sticks out past the body's outline.
 | `weight` | 0.3 | 0 light .. 1 heavy: slower starts and stops, lower jumps, less bounce, more squash and jiggle of the torso |
 | `energy` | 0.5 | 0 tired .. 1 lively: cadence, bounce, arm swing, jump height, quicker actions |
 | `age` | 'adult' | 'baby' toddles (short quick steps, arms held out, leaning back), 'child', 'adult', 'elder' (shorter slower steps, no flight in a run, low jumps, a stoop) |
-| `posture` | 0 (0.5 for elder) | -1 proud .. 1 stooped: rounded back, neck forward, head up |
+| `posture` | 0 (0.12 for elder) | -1 proud .. 1 stooped: rounded back, neck forward, head up |
 
 Always on, from the body's own numbers: stride in leg lengths and cadence slower for longer
 legs; jump height in leg lengths; hands are kept out of the head and out of the chest and belly

@@ -18,7 +18,7 @@
 //           about 12% then settles; use it for fast moves) | 'linear'.
 //    Body fields (positions in leg lengths L, angles in degrees):
 //      x     pelvis forward/back from where the action started (+ = the way she faces)
-//      h     pelvis height above the ankles: 0.975 standing, 0.58 deep crouch
+//      h     pelvis height above the ankles: 0.9992 standing, 0.58 deep crouch
 //      lean  spine (+ forward)   tilt  hips   twist  chest   neck, head (+ = chin down)
 //      near, far   feet: [x, lift, angle]  (angle + = toes up), or 'keep' (stay planted),
 //                  or { knee: x, shin: deg } to put that knee on the ground
@@ -46,9 +46,10 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  // The resting pose: weight on the back leg, hips and chest turned a touch, arms asymmetric.
-  const STAND = { x: 0, h: 0.975, lean: -2, tilt: 3, twist: 5, neck: -2, head: 3,
-    near: [0.12, 0, 0], far: [-0.08, 0, 0], armN: [7, 16, 10], armF: [-9, 24, 4], hands: ['relaxed', 'relaxed'] };
+  // The resting pose: upright. Ear, shoulder, hip, knee and ankle on one line, knees nearly straight,
+  // feet almost level under the hips, arms beside the body (not quite even, so nobody looks like a post).
+  const STAND = { x: 0, h: 0.9992, lean: 0, tilt: 1, twist: 2, neck: 0, head: 1,
+    near: [0.02, 0, 0], far: [-0.018, 0, 0], armN: [1, 9, 5], armF: [-2, 11, 4], hands: ['relaxed', 'relaxed'] };
 
   const actions = {
     // ------------------------------------------------------------------ moves (code in perform.js)
@@ -71,7 +72,7 @@
       push: { dur: 0.1, ease: 'out', h: 1.02, lean: 14, neck: -4, head: -6, armN: [118, 16, 10], armF: [100, 28, 10], squash: [0.95, 1.06], stretch: 1.07, toe: -40, mouth: 'open' },
       tuck: { lean: 6, armN: [104, 44, 10], armF: [88, 56, 10], feet: [[0.12, -0.52], [-0.12, -0.42]] },
       leap: { lean: 4, armN: [128, 12, 10], armF: [-72, 18, 0], feet: [[0.56, -0.7], [-0.58, -0.62]] },   // added for the early jump film
-      contact: { h: 0.93, lean: 10, armN: [80, 30, 0], armF: [65, 35, 0], squash: [1, 1], near: [0.12, 0, 8], far: [-0.1, 0, 4] },
+      contact: { h: 0.93, lean: 10, armN: [80, 30, 0], armF: [65, 35, 0], squash: [1, 1], near: [0.02, 0, 8], far: [-0.1, 0, 4] },
       land: { dur: 0.13, ease: 'out', h: 0.62, lean: 32, neck: -10, head: -14, armN: [62, 45, 0], armF: [48, 50, 0], squash: [1.07, 0.93], mouth: 'grit' },
       recover: { dur: 0.45, ease: 'back', squash: [1, 1], mouth: null },
       flight: 0.42, flightPerL: 0.05, heightL: 0.55 },
@@ -89,7 +90,7 @@
       ] },
     crouch: { channel: 'body', args: {}, doc: 'squat down low, ready',
       keys: [
-        { dur: 0.36, ease: 'back', h: 0.6, lean: 30, neck: -12, head: -16, near: [0.17, 0, 0], far: [-0.12, 0, -22], armN: [40, 58, 12], armF: [30, 64, 4] },
+        { dur: 0.36, ease: 'back', h: 0.6, lean: 30, neck: -12, head: -16, near: [0.08, 0, 0], far: [-0.06, 0, -22], armN: [40, 58, 12], armF: [30, 64, 4] },
       ] },
     recoil: { channel: 'body', args: {}, doc: 'flinch and step back in fear', mood: 'scared',
       keys: [
@@ -100,15 +101,15 @@
     // ---- added for films/ep1 (Kai): peer, breathe, wobble ----
     peer: { channel: 'body', args: {}, doc: 'lean out over an edge to look down, arms back for balance (holds)',
       keys: [
-        { dur: 0.55, ease: 'inOut', x: 0.05, h: 0.955, lean: 13, neck: 4, head: 5, twist: 2, near: [0.3, 0, 0], far: [-0.1, 0, 0], armN: [-32, 22, 6], armF: [-40, 26, 4], hands: ['open', 'open'] },
+        { dur: 0.55, ease: 'inOut', x: 0.05, h: 0.97, lean: 13, neck: 4, head: 5, twist: 2, near: [0.18, 0, 0], far: [-0.04, 0, 0], armN: [-32, 22, 6], armF: [-40, 26, 4], hands: ['open', 'open'] },
         { dur: 0.7, ease: 'inOut', lean: 17, head: 7, armN: [-38, 26, 8], armF: [-46, 30, 6] },
       ] },
     breathe: { channel: 'body', args: {}, doc: 'a deep breath: chest up, hold, blow out, settle (about 2.4 s)',
       keys: [
-        { dur: 0.75, ease: 'inOut', h: 0.99, lean: -8, tilt: 2, neck: -6, head: -10, twist: 2, near: [0.12, 0, 0], far: [-0.1, 0, 0], armN: [-6, 20, 6], armF: [-14, 24, 2], squash: [0.97, 1.04], hands: ['relaxed', 'relaxed'] },
+        { dur: 0.75, ease: 'inOut', h: 0.99, lean: -8, tilt: 2, neck: -6, head: -10, twist: 2, near: [0.02, 0, 0], far: [-0.1, 0, 0], armN: [-6, 20, 6], armF: [-14, 24, 2], squash: [0.97, 1.04], hands: ['relaxed', 'relaxed'] },
         { dur: 0.45, ease: 'linear', lean: -9, head: -11 },
         { dur: 0.8, ease: 'inOut', h: 0.955, lean: 5, neck: 3, head: 7, armN: [6, 18, 8], armF: [-4, 22, 4], squash: [1.02, 0.98], mouth: 'o' },
-        { dur: 0.4, ease: 'inOut', h: 0.975, lean: -1, neck: -2, head: 2, squash: [1, 1], armN: STAND.armN, armF: STAND.armF },
+        { dur: 0.4, ease: 'inOut', h: STAND.h, lean: 0, neck: 0, head: 1, squash: [1, 1], armN: STAND.armN, armF: STAND.armF },
       ] },
     wobble: { channel: 'body', args: {}, doc: 'lose balance (after a landing): pitch forward and back, arms windmill, recover',
       keys: [
@@ -132,7 +133,7 @@
     // ---- added for films/ep2 (Kai): fallsit ----
     fallsit: { channel: 'body', args: {}, doc: 'something gives way: pop up, topple backwards and land sitting on the ground (holds; ~1.3 s)',
       keys: [
-        { dur: 0.24, ease: 'inOut', x: -0.08, h: 0.97, lean: -18, neck: -6, head: -12, near: [0.12, 0.1, 18], far: [-0.06, 0, 0], armN: [54, 26, 0], armF: [44, 30, 0], hands: ['open', 'open'], mouth: 'o' },
+        { dur: 0.24, ease: 'inOut', x: -0.08, h: 0.97, lean: -18, neck: -6, head: -12, near: [0.02, 0.1, 18], far: [-0.06, 0, 0], armN: [54, 26, 0], armF: [44, 30, 0], hands: ['open', 'open'], mouth: 'o' },
         { dur: 0.3, ease: 'in', x: -0.42, h: (a, b) => (Math.max(0.25, b.pr.radius.hip * 0.85) - b.A) / b.L, lean: -18, head: -8, near: [0.22, 0.2, 30], far: [0.1, 0.12, 24], armN: [34, 44, -20], armF: [28, 48, -20] },
         { dur: 0.6, ease: 'inOut', lean: -6, neck: 2, head: 6, near: [0.28, 0, 14], far: [0.14, 0, 10], armN: [-38, 8, -70], armF: [-30, 8, -70], mouth: null },
         { dur: 0.2, ease: 'inOut', lean: -4 },
@@ -141,7 +142,7 @@
     // ---- added for the early jump film: backstep ----
     backstep: { channel: 'body', args: {}, doc: 'back away from something: three wary steps backwards, hands up in front (~1.4 s, about 1.4 leg lengths)', mood: 'scared',
       keys: [
-        { dur: 0.32, ease: 'inOut', x: -0.28, h: 0.955, lean: -9, neck: 6, head: 6, near: [0.12, 0, 0], far: [-0.62, 0, 0], armN: [36, 78, -14], armF: [28, 86, -10], hands: ['open', 'open'] },
+        { dur: 0.32, ease: 'inOut', x: -0.28, h: 0.955, lean: -9, neck: 6, head: 6, near: [0.02, 0, 0], far: [-0.62, 0, 0], armN: [36, 78, -14], armF: [28, 86, -10], hands: ['open', 'open'] },
         { dur: 0.34, ease: 'inOut', x: -0.78, lean: -7, near: [-1.08, 0, 0], armN: [40, 82, -16], armF: [30, 90, -12] },
         { dur: 0.34, ease: 'inOut', x: -1.26, lean: -8, far: [-1.5, 0, 0], head: 8 },
         { dur: 0.4, ease: 'inOut', x: -1.36, h: 0.97, lean: -3, neck: 2, head: 4, near: [-1.24, 0, 0], armN: [14, 40, 6], armF: [8, 46, 4], hands: ['relaxed', 'relaxed'] },

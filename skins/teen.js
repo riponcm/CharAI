@@ -8,7 +8,7 @@
   'use strict';
   return {
     name: 'teen', look: 'v2',
-    body: { height: 1.74, weight: 0, belly: 0, legs: 1.1, arms: 1.06, shoulders: 0.94, hips: 0.9, neck: 1.1, head: 0.98, feet: 1.15, hunch: 0.22 },
+    body: { height: 1.74, weight: 0, belly: 0, legs: 1.1, arms: 1.06, shoulders: 0.94, hips: 0.9, neck: 1.1, head: 0.98, feet: 1.15, hunch: 0.1 },
     motion: { weight: 0.35, energy: 0.6, age: 'adult' },
     skin: '#dba278',
     face: {

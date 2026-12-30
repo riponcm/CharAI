@@ -1,5 +1,5 @@
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
-// skins/oldman.js - The Old Man, thin and very stooped, slow and wise: long white hair, pointed beard, long olive coat, orange sash, cane.
+// skins/oldman.js - The Old Man, thin, slow and wise: long white hair, pointed beard, long olive coat, orange sash, cane.
 (function (root, factory) {
   const skin = factory();
   if (typeof module === 'object' && module.exports) module.exports = skin;
@@ -8,7 +8,7 @@
   'use strict';
   return {
     name: 'oldman', look: 'v2',
-    body: { height: 1.74, weight: 0, hunch: 0.85, head: 1.02, shoulders: 0.9, arms: 1.05 },
+    body: { height: 1.74, weight: 0, hunch: 0.38, head: 1.02, shoulders: 0.9, arms: 1.05 },
     motion: { weight: 0.3, energy: 0.15, age: 'elder' },
     skin: '#bd805a',
     face: {

@@ -602,7 +602,7 @@ It works if the second prints `OK:` and the third writes the PNG. Sheet, look, c
 
 ## Cast
 
-Use any by name, no copying. People (`actor Mia = skin mia at 500`): mia child in a yellow raincoat, tess schoolgirl with pigtails, ren small girl in dungarees, finn red-haired boy, kai boy with a red scarf, toddler three-year-old, tot baby toddler, pia sporty girl, teen lanky boy, skye girl with headphones, zuri woman in dungarees, nora practical woman, vera tall elegant woman, tallwoman dreamy giantess, duchess haughty lady, rosa big woman in a gown, athlete sprinter, titan huge strongman, bigman shy big man, baker chef, bram bearded sailor, captain old sea captain, otto tall stooped man, gramps cheerful grandpa, gran small old lady, oldman old man with a cane, mannequin plain base.
+Use any by name, no copying. People (`actor Mia = skin mia at 500`): mia child in a yellow raincoat, tess schoolgirl with pigtails, ren small girl in dungarees, finn red-haired boy, kai boy with a red scarf, toddler three-year-old, tot baby toddler, pia sporty girl, teen lanky boy, skye girl with headphones, zuri woman in dungarees, nora practical woman, vera tall elegant woman, tallwoman dreamy giantess, duchess haughty lady, rosa big woman in a gown, athlete sprinter, titan huge strongman, bigman shy big man, baker chef, bram bearded sailor, captain old sea captain, otto tall lean old man, gramps cheerful grandpa, gran small old lady, oldman old man with a cane, mannequin plain base.
 
 Animals (`puppet Rex = dog at 300`): dog terrier, cat black cat, tiger striped, lion maned, bear brown, deer stag, zebra striped, camel blanketed, lamb woolly, elephant grey-blue, monkey chestnut, eagle flying, bird songbird, frog green, snake honey-coloured.
 
@@ -783,7 +783,7 @@ To vary someone who exists, write only the differences: `{ name: 'ada2', extends
 | adult | `{ height: 1.72, weight: 0.2 }` | `{ weight: 0.4, energy: 0.6, age: 'adult' }` |
 | heavy adult | `{ height: 1.8, weight: 0.9 }` | `{ weight: 0.9, energy: 0.35, age: 'adult' }` |
 | tall thin | `{ height: 1.95, weight: 0.02 }` | `{ weight: 0.1, energy: 0.5, age: 'adult' }` |
-| elder | `{ height: 1.64, weight: 0.3, hunch: 0.45 }` | `{ weight: 0.5, energy: 0.3, age: 'elder' }` |
+| elder | `{ height: 1.64, weight: 0.3, hunch: 0.2 }` | `{ weight: 0.5, energy: 0.3, age: 'elder' }` |
 
 `height` is metres (0.7 to 2.2); `weight` 0 to 1. Other `body` fields: `head legs arms neck shoulders hips hands feet` (about 0.85 to 1.15, 1 = normal), `muscle belly bust hunch` (0 to 1).
 
@@ -1498,7 +1498,7 @@ Want a simple line figure instead? See [STICK.md](STICK.md).
 | `height` | 0.7 to 2.2 | metres. Below about 1.45 the head grows and the legs shorten, as in a child: 1.0 is about 4 years, 1.2 about 7, 1.4 about 11 |
 | `weight` | 0 to 1 | 0 slim, 0.2 average, 0.5 stout, 1 very heavy with a big belly. For stout without a paunch add `belly: 0` |
 | `head` `legs` `arms` `neck` `shoulders` `hips` `hands` `feet` | about 0.85 to 1.15 | multipliers, 1 = normal. Change one or two, not all: `legs`, `neck` and `head` share the same height |
-| `muscle` `belly` `bust` `hunch` | 0 to 1 | extra on top; `belly` follows `weight` if you leave it out; `hunch` rounds the back and pushes the head forward: 0.4 old, 1 very bent |
+| `muscle` `belly` `bust` `hunch` | 0 to 1 | extra on top; `belly` follows `weight` if you leave it out; `hunch` rounds the back and pushes the head forward. Leave it at 0 for most people; 0.2 old, 0.4 very old, 1 a hunched monster. Everyone stands upright by default: ear, shoulder, hip, knee and ankle on one line |
 
 `motion` changes how they move: `weight` 0 to 1 (light or heavy steps), `energy` 0 to 1, `age` `child`, `adult` or `elder` (for a teenager write `adult` with `energy: 0.8`).
 
@@ -2337,7 +2337,7 @@ only where it sticks out past the body's outline.
 | `weight` | 0.3 | 0 light .. 1 heavy: slower starts and stops, lower jumps, less bounce, more squash and jiggle of the torso |
 | `energy` | 0.5 | 0 tired .. 1 lively: cadence, bounce, arm swing, jump height, quicker actions |
 | `age` | 'adult' | 'baby' toddles (short quick steps, arms held out, leaning back), 'child', 'adult', 'elder' (shorter slower steps, no flight in a run, low jumps, a stoop) |
-| `posture` | 0 (0.5 for elder) | -1 proud .. 1 stooped: rounded back, neck forward, head up |
+| `posture` | 0 (0.12 for elder) | -1 proud .. 1 stooped: rounded back, neck forward, head up |
 
 Always on, from the body's own numbers: stride in leg lengths and cadence slower for longer
 legs; jump height in leg lengths; hands are kept out of the head and out of the chest and belly
@@ -3097,7 +3097,7 @@ standing (or at the first key's `pose`). A key with only `t` and `hold: true` is
 | `chest`, `squash` | body | torso stretch (1 normal, 0.9 squashed, 1.1 tall); whole body `[width, height]` |
 | `handNear`, `handFar` | both | put that wrist at a **landmark** (below), solved for this body |
 | `armNear`, `armFar` | both | raw angles `[shoulder, elbow, wrist]`: shoulder 0 hanging down, 90 forward, 180 up; elbow 0 straight .. 140 folded, bending the forearm forward and up; `[90, 90, 0]` puts the hand in front of the face on any body |
-| `footNear`, `footFar` | body | `[ahead, lift, toe angle]` in leg lengths from where the pelvis started (standing: `[0.12, 0, 0]`, `[-0.08, 0, 0]`), or `'step'` / `['step', dx]`. A foot down in the same place at two keys is planted between them |
+| `footNear`, `footFar` | body | `[ahead, lift, toe angle]` in leg lengths from where the pelvis started (standing: `[0.02, 0, 0]`, `[-0.018, 0, 0]`), or `'step'` / `['step', dx]`. A foot down in the same place at two keys is planted between them |
 | `hands` | both | `'open'` or `{ near: 'open', far: 'fist' }`: relaxed, open, flat, cup (palm up), curl (palm up, fingers curled), fist, grip, point, pinch, thumb (thumb up), count1 .. count5. Poses blend over about 0.2 s (`docs/RIG.md` "Hands") |
 | `wristNear`, `wristFar` | both | wrist flex in degrees on a key that also places that arm (`handNear`/`armNear`); + bends the hand toward the back of the hand (up when the arm points forward) |
 | `grab` | body | `true`: the key at which a `prop=` action takes the prop (`docs/PROPS.md`) |
@@ -4429,6 +4429,8 @@ reviewed it line by line.
 - The popular cast has no scenes of its own yet. Its characters were checked in still pictures (standing, walking and a few
   gestures), not in moving video.
 - The 206 scene clips were recorded before shoulders were joined to the body, so people in them show the older shoulders.
+- Those clips, the films and the moving pictures in the readme were also recorded before people stood upright: in them people stand and walk
+  with bent knees and the head pushed forward. The library pictures show the new posture.
 - The scene clips with clapping were recorded before the clap was redrawn: in them the palms hardly open.
 - `ready`, `swing` and `sweep` are new. They were checked in still pictures and by measuring every frame, not by watching video. Swinging a
   staff or a scythe needs a lot of room above the head: leave space in the picture. Sweeping with a sword looks odd; use a broom.

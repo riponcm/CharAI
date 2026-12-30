@@ -119,7 +119,7 @@ standing (or at the first key's `pose`). A key with only `t` and `hold: true` is
 | `chest`, `squash` | body | torso stretch (1 normal, 0.9 squashed, 1.1 tall); whole body `[width, height]` |
 | `handNear`, `handFar` | both | put that wrist at a **landmark** (below), solved for this body |
 | `armNear`, `armFar` | both | raw angles `[shoulder, elbow, wrist]`: shoulder 0 hanging down, 90 forward, 180 up; elbow 0 straight .. 140 folded, bending the forearm forward and up; `[90, 90, 0]` puts the hand in front of the face on any body |
-| `footNear`, `footFar` | body | `[ahead, lift, toe angle]` in leg lengths from where the pelvis started (standing: `[0.12, 0, 0]`, `[-0.08, 0, 0]`), or `'step'` / `['step', dx]`. A foot down in the same place at two keys is planted between them |
+| `footNear`, `footFar` | body | `[ahead, lift, toe angle]` in leg lengths from where the pelvis started (standing: `[0.02, 0, 0]`, `[-0.018, 0, 0]`), or `'step'` / `['step', dx]`. A foot down in the same place at two keys is planted between them |
 | `hands` | both | `'open'` or `{ near: 'open', far: 'fist' }`: relaxed, open, flat, cup (palm up), curl (palm up, fingers curled), fist, grip, point, pinch, thumb (thumb up), count1 .. count5. Poses blend over about 0.2 s (`docs/RIG.md` "Hands") |
 | `wristNear`, `wristFar` | both | wrist flex in degrees on a key that also places that arm (`handNear`/`armNear`); + bends the hand toward the back of the hand (up when the arm points forward) |
 | `grab` | body | `true`: the key at which a `prop=` action takes the prop (`docs/PROPS.md`) |

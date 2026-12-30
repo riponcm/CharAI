@@ -1448,7 +1448,7 @@ const G2 = (() => {
   const two = (A, u, r) => lerp(pc(A[0], u), pc(A[1], u), r);
   // stride in leg lengths and cycles per second measured from the approved clip
   const presets = {
-    walk: { stride: 1.60, cadence: 0.926, duty: 0.61, bounce: 0.045, lean: 0.044, armSwing: 0.5, elbowBend: 0.3, run: 0 },
+    walk: { stride: 1.60, cadence: 0.926, duty: 0.61, bounce: 0.045, lean: 0.03, armSwing: 0.5, elbowBend: 0.3, run: 0 },
     jog: { stride: 2.25, cadence: 1.24, duty: 0.43, bounce: 0.06, lean: 0.12, armSwing: 0.7, elbowBend: 1.35, run: 0.62 },
     run: { stride: 2.92, cadence: 1.43, duty: 0.32, bounce: 0.045, lean: 0.175, armSwing: 1, elbowBend: 1.05, run: 1 },
     sneak: { stride: 1.25, cadence: 0.55, duty: 0.66, run: 0.0, crouch: 0.07, lean: 0.30 },
@@ -1464,10 +1464,10 @@ const G2 = (() => {
     const vx = (a.x - a1.x) / (e * d), vy = (a.y - a1.y) / (e * d), wx = (b1.x - b.x) / (e * d), wy = (b1.y - b.y) / (e * d);
     const world = s => { if (s < d) return st(s / d); const u = (s - d) / T; return { x: H(a.x, vx, b.x + S, wx, u) + lerp(0.045, 0, r) * U * Math.sin(Math.PI * Math.pow(u, 1.5)) ** 2, y: Math.max(by * 0.8, H(a.y, vy, b.y, wy, u) + lerp(0.05, 0.21, r) * U * lift * Math.sin(Math.PI * Math.pow(u, lerp(0.62, 0.8, r))) ** 2), th: (q => q < 0 ? q * cl(up, 0, 1.6) : q * (u < 0.5 ? cl(soft, 0.4, 1.2) : 1))(two(SWING, u, r)) }; };
     const leg = s => { const w = world(s); return { x: w.x - s * S, y: w.y, th: w.th }; };   // relative to the hips
-    const hipAt = q => { const w = TAU * q; return k.ah + (lerp(0.815 + 0.018 * bob * Math.cos(2 * (w - 0.31 * TAU)), 0.777 - 0.028 * bob * Math.cos(2 * (w - 0.16 * TAU)), r)) * U - p.crouch * L; };
+    const hipAt = q => { const w = TAU * q; return k.ah + (lerp(0.833 + 0.006 * bob * Math.cos(2 * (w - 0.31 * TAU)), 0.777 - 0.028 * bob * Math.cos(2 * (w - 0.16 * TAU)), r)) * U - p.crouch * L; };
     // where a leg would run out of reach the hips sink a little, smoothly
-    const N = 96, need = []; for (let i = 0; i < N; i++) { const q = i / N; let m = 0; for (const o of [0, 0.5]) { const s = (q - o + 1) % 1, f = leg(s), M = L * 0.998, dx = f.x; m = Math.max(m, hipAt(q) - f.y - Math.sqrt(Math.max(0, M * M - dx * dx))); } need.push(m); }
-    const W = 6, mx = need.map((_, i) => { let v = 0; for (let j = -W; j <= W; j++) v = Math.max(v, need[(i + j + N) % N]); return v; }), low = mx.map((_, i) => { let v = 0, c = 0; for (let j = -W; j <= W; j++) { const w = 1 + Math.cos(Math.PI * j / (W + 1)); v += w * mx[(i + j + N) % N]; c += w; } return v / c; });
+    const N = 96, need = []; for (let i = 0; i < N; i++) { const q = i / N; let m = 0; for (const o of [0, 0.5]) { const s = (q - o + 1) % 1, f = leg(s), M = L * (r < 0.3 ? 0.9995 : 0.998), dx = f.x; m = Math.max(m, hipAt(q) - f.y - Math.sqrt(Math.max(0, M * M - dx * dx))); } need.push(m); }
+    const W = r < 0.3 ? 2 : 6, mx = need.map((_, i) => { let v = 0; for (let j = -W; j <= W; j++) v = Math.max(v, need[(i + j + N) % N]); return v; }), low = mx.map((_, i) => { let v = 0, c = 0; for (let j = -W; j <= W; j++) { const w = 1 + Math.cos(Math.PI * j / (W + 1)); v += w * mx[(i + j + N) % N]; c += w; } return v / c; });
     const sink = q => { const f = (((q % 1) + 1) % 1) * N, i = Math.floor(f); return lerp(low[i % N], low[(i + 1) % N], f - i); };
     return { S, r, leg, root: q => hipAt(q) - sink(q) };
   }
@@ -4427,7 +4427,7 @@ function draw(ch, smp) {
     if (gw > 0.001) { dev = lerp(dev, gdev, gw); turn = lerp(turn, (gr.turn || 0) - 8, gw); }
     if (rise) { const lu = len(sub(el, shP)), lf = len(sub(wr, el)); wr = [wr[0], wr[1] - rise, wr[2]]; el = ik3(shP, wr, lu, lf, sub(el, at3(shP, wr, 0.5))); }
     if (!smp.airborne) { const lo = 0.024 * S.hand; if (wr[1] < lo) { wr = [wr[0], lo, wr[2]]; el = ik3(shP, wr, len(sub(el, shP)), S.fo, sub(el, at3(shP, wr, 0.5))); } const fd = sub(wr, el), a0 = Math.atan2(fd[1], fd[0]), a1 = a0 + dev * D, reach = 0.185 * S.hand, lim = Math.asin(clamp(-(wr[1] - 0.013) / reach, -1, 1)); if (Math.sin(a1) < Math.sin(lim) - 1e-3) { const fw = Math.cos(a1) >= -0.25 ? 1 : -1, g1 = fw > 0 ? lim : Math.PI - lim, need = clamp(Math.abs(wrapPi(g1 - a1)) / (35 * D)); dev = wrapPi(g1 - a0) / D; turn = lerp(turn, 84 * fw, need); } el[1] = Math.max(el[1], 0.04 * S.armT); }
-    let cane = null, hp = gw > 0.001 && GRASP[gr.hand] ? mixH(Object.assign({}, H3.relax, hv), GRASP[gr.hand], gw) : hv; if (i && wear.cane && !wear.cane.gear && gw < 0.5) { const pm = Math.max(gs.palms || 0, gs.clap || 0, gs.two || 0), Lc = (S.sh - (S.up + S.fo) * 0.84) * 1.0, ft = legs[0], lift0 = Math.max(0, ft.ank[1] - S.ank * 1.02), low = smooth((-(wr[1] - shP[1]) / (S.up + S.fo) - 0.16) / 0.22), up1 = smooth((shP[1] / S.sh - 0.72) / 0.12), w = smp.airborne ? 0 : low * up1 * (1 - pm);
+    let cane = null, hp = gw > 0.001 && GRASP[gr.hand] ? mixH(Object.assign({}, H3.relax, hv), GRASP[gr.hand], gw) : hv; if (i && wear.cane && !wear.cane.gear && gw < 0.5) { const pm = Math.max(gs.palms || 0, gs.clap || 0, gs.two || 0), Lc = (S.sh - (S.up + S.fo) * 0.84) * 1.0, ft = legs[0], lift0 = Math.max(0, ft.ank[1] - S.ank * 1.02), low = smooth((-(wr[1] - shP[1]) / (S.up + S.fo) + 0.55) / 1.15), up1 = smooth((shP[1] / S.sh - 0.72) / 0.12), w = smp.airborne ? 0 : low * up1 * (1 - pm);
       const tip = [ft.ank[0] + 0.10 * S.h, Math.min(0.05, lift0 * 0.5) + 0.006, -(S.shW + 0.05 * S.h)], hx = lerp(shP[0] + 0.14 * S.h, tip[0], 0.55), dx = clamp(hx - tip[0], -Lc * 0.6, Lc * 0.6), grip = [tip[0] + dx, tip[1] + Math.sqrt(Lc * Lc - dx * dx), -(S.shW + 0.03 * S.h)];
       if (w > 0) { wr = at3(wr, add(grip, [-0.055 * S.hand, 0.030 * S.hand, 0]), w); const mx = (S.up + S.fo) * 0.985, dl = len(sub(wr, shP)); if (dl > mx) wr = at3(shP, wr, mx / dl); el = ik3(shP, wr, S.up, S.fo, [-1, -0.25, -0.35]); }
       const g0 = add(wr, [0.055 * S.hand, -0.030 * S.hand, 0]), fd = nrm(sub(wr, el)), g1 = at3(add(wr, fd, 0.075 * S.hand), g0, w); let dir = nrm(at3([0.30, -0.95, 0], sub(tip, g1), w)); const dn = -(g1[1] - 0.012) / Lc; if (dir[1] < dn) dir = nrm([Math.sqrt(Math.max(0, 1 - dn * dn)), dn, 0]); cane = pm > 0.55 ? null : { a: g1, b: add(g1, dir, Lc), alpha: 1 - smooth((pm - 0.1) / 0.45) }; hp = pm > 0.001 ? mixH(H3.fist, Object.assign({}, H3.relax, hv), pm) : H3.fist; dev = lerp(dev, clamp(wrapPi(-0.35 - Math.atan2(wr[1] - el[1], wr[0] - el[0])) / D, -60, 75), w); turn = lerp(turn, 20, w); }
@@ -5400,7 +5400,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
 //           about 12% then settles; use it for fast moves) | 'linear'.
 //    Body fields (positions in leg lengths L, angles in degrees):
 //      x     pelvis forward/back from where the action started (+ = the way she faces)
-//      h     pelvis height above the ankles: 0.975 standing, 0.58 deep crouch
+//      h     pelvis height above the ankles: 0.9992 standing, 0.58 deep crouch
 //      lean  spine (+ forward)   tilt  hips   twist  chest   neck, head (+ = chin down)
 //      near, far   feet: [x, lift, angle]  (angle + = toes up), or 'keep' (stay planted),
 //                  or { knee: x, shin: deg } to put that knee on the ground
@@ -5428,9 +5428,10 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  // The resting pose: weight on the back leg, hips and chest turned a touch, arms asymmetric.
-  const STAND = { x: 0, h: 0.975, lean: -2, tilt: 3, twist: 5, neck: -2, head: 3,
-    near: [0.12, 0, 0], far: [-0.08, 0, 0], armN: [7, 16, 10], armF: [-9, 24, 4], hands: ['relaxed', 'relaxed'] };
+  // The resting pose: upright. Ear, shoulder, hip, knee and ankle on one line, knees nearly straight,
+  // feet almost level under the hips, arms beside the body (not quite even, so nobody looks like a post).
+  const STAND = { x: 0, h: 0.9992, lean: 0, tilt: 1, twist: 2, neck: 0, head: 1,
+    near: [0.02, 0, 0], far: [-0.018, 0, 0], armN: [1, 9, 5], armF: [-2, 11, 4], hands: ['relaxed', 'relaxed'] };
 
   const actions = {
     // ------------------------------------------------------------------ moves (code in perform.js)
@@ -5453,7 +5454,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       push: { dur: 0.1, ease: 'out', h: 1.02, lean: 14, neck: -4, head: -6, armN: [118, 16, 10], armF: [100, 28, 10], squash: [0.95, 1.06], stretch: 1.07, toe: -40, mouth: 'open' },
       tuck: { lean: 6, armN: [104, 44, 10], armF: [88, 56, 10], feet: [[0.12, -0.52], [-0.12, -0.42]] },
       leap: { lean: 4, armN: [128, 12, 10], armF: [-72, 18, 0], feet: [[0.56, -0.7], [-0.58, -0.62]] },   // added for the early jump film
-      contact: { h: 0.93, lean: 10, armN: [80, 30, 0], armF: [65, 35, 0], squash: [1, 1], near: [0.12, 0, 8], far: [-0.1, 0, 4] },
+      contact: { h: 0.93, lean: 10, armN: [80, 30, 0], armF: [65, 35, 0], squash: [1, 1], near: [0.02, 0, 8], far: [-0.1, 0, 4] },
       land: { dur: 0.13, ease: 'out', h: 0.62, lean: 32, neck: -10, head: -14, armN: [62, 45, 0], armF: [48, 50, 0], squash: [1.07, 0.93], mouth: 'grit' },
       recover: { dur: 0.45, ease: 'back', squash: [1, 1], mouth: null },
       flight: 0.42, flightPerL: 0.05, heightL: 0.55 },
@@ -5471,7 +5472,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       ] },
     crouch: { channel: 'body', args: {}, doc: 'squat down low, ready',
       keys: [
-        { dur: 0.36, ease: 'back', h: 0.6, lean: 30, neck: -12, head: -16, near: [0.17, 0, 0], far: [-0.12, 0, -22], armN: [40, 58, 12], armF: [30, 64, 4] },
+        { dur: 0.36, ease: 'back', h: 0.6, lean: 30, neck: -12, head: -16, near: [0.08, 0, 0], far: [-0.06, 0, -22], armN: [40, 58, 12], armF: [30, 64, 4] },
       ] },
     recoil: { channel: 'body', args: {}, doc: 'flinch and step back in fear', mood: 'scared',
       keys: [
@@ -5482,15 +5483,15 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     // ---- added for films/ep1 (Kai): peer, breathe, wobble ----
     peer: { channel: 'body', args: {}, doc: 'lean out over an edge to look down, arms back for balance (holds)',
       keys: [
-        { dur: 0.55, ease: 'inOut', x: 0.05, h: 0.955, lean: 13, neck: 4, head: 5, twist: 2, near: [0.3, 0, 0], far: [-0.1, 0, 0], armN: [-32, 22, 6], armF: [-40, 26, 4], hands: ['open', 'open'] },
+        { dur: 0.55, ease: 'inOut', x: 0.05, h: 0.97, lean: 13, neck: 4, head: 5, twist: 2, near: [0.18, 0, 0], far: [-0.04, 0, 0], armN: [-32, 22, 6], armF: [-40, 26, 4], hands: ['open', 'open'] },
         { dur: 0.7, ease: 'inOut', lean: 17, head: 7, armN: [-38, 26, 8], armF: [-46, 30, 6] },
       ] },
     breathe: { channel: 'body', args: {}, doc: 'a deep breath: chest up, hold, blow out, settle (about 2.4 s)',
       keys: [
-        { dur: 0.75, ease: 'inOut', h: 0.99, lean: -8, tilt: 2, neck: -6, head: -10, twist: 2, near: [0.12, 0, 0], far: [-0.1, 0, 0], armN: [-6, 20, 6], armF: [-14, 24, 2], squash: [0.97, 1.04], hands: ['relaxed', 'relaxed'] },
+        { dur: 0.75, ease: 'inOut', h: 0.99, lean: -8, tilt: 2, neck: -6, head: -10, twist: 2, near: [0.02, 0, 0], far: [-0.1, 0, 0], armN: [-6, 20, 6], armF: [-14, 24, 2], squash: [0.97, 1.04], hands: ['relaxed', 'relaxed'] },
         { dur: 0.45, ease: 'linear', lean: -9, head: -11 },
         { dur: 0.8, ease: 'inOut', h: 0.955, lean: 5, neck: 3, head: 7, armN: [6, 18, 8], armF: [-4, 22, 4], squash: [1.02, 0.98], mouth: 'o' },
-        { dur: 0.4, ease: 'inOut', h: 0.975, lean: -1, neck: -2, head: 2, squash: [1, 1], armN: STAND.armN, armF: STAND.armF },
+        { dur: 0.4, ease: 'inOut', h: STAND.h, lean: 0, neck: 0, head: 1, squash: [1, 1], armN: STAND.armN, armF: STAND.armF },
       ] },
     wobble: { channel: 'body', args: {}, doc: 'lose balance (after a landing): pitch forward and back, arms windmill, recover',
       keys: [
@@ -5514,7 +5515,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     // ---- added for films/ep2 (Kai): fallsit ----
     fallsit: { channel: 'body', args: {}, doc: 'something gives way: pop up, topple backwards and land sitting on the ground (holds; ~1.3 s)',
       keys: [
-        { dur: 0.24, ease: 'inOut', x: -0.08, h: 0.97, lean: -18, neck: -6, head: -12, near: [0.12, 0.1, 18], far: [-0.06, 0, 0], armN: [54, 26, 0], armF: [44, 30, 0], hands: ['open', 'open'], mouth: 'o' },
+        { dur: 0.24, ease: 'inOut', x: -0.08, h: 0.97, lean: -18, neck: -6, head: -12, near: [0.02, 0.1, 18], far: [-0.06, 0, 0], armN: [54, 26, 0], armF: [44, 30, 0], hands: ['open', 'open'], mouth: 'o' },
         { dur: 0.3, ease: 'in', x: -0.42, h: (a, b) => (Math.max(0.25, b.pr.radius.hip * 0.85) - b.A) / b.L, lean: -18, head: -8, near: [0.22, 0.2, 30], far: [0.1, 0.12, 24], armN: [34, 44, -20], armF: [28, 48, -20] },
         { dur: 0.6, ease: 'inOut', lean: -6, neck: 2, head: 6, near: [0.28, 0, 14], far: [0.14, 0, 10], armN: [-38, 8, -70], armF: [-30, 8, -70], mouth: null },
         { dur: 0.2, ease: 'inOut', lean: -4 },
@@ -5523,7 +5524,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     // ---- added for the early jump film: backstep ----
     backstep: { channel: 'body', args: {}, doc: 'back away from something: three wary steps backwards, hands up in front (~1.4 s, about 1.4 leg lengths)', mood: 'scared',
       keys: [
-        { dur: 0.32, ease: 'inOut', x: -0.28, h: 0.955, lean: -9, neck: 6, head: 6, near: [0.12, 0, 0], far: [-0.62, 0, 0], armN: [36, 78, -14], armF: [28, 86, -10], hands: ['open', 'open'] },
+        { dur: 0.32, ease: 'inOut', x: -0.28, h: 0.955, lean: -9, neck: 6, head: 6, near: [0.02, 0, 0], far: [-0.62, 0, 0], armN: [36, 78, -14], armF: [28, 86, -10], hands: ['open', 'open'] },
         { dur: 0.34, ease: 'inOut', x: -0.78, lean: -7, near: [-1.08, 0, 0], armN: [40, 82, -16], armF: [30, 90, -12] },
         { dur: 0.34, ease: 'inOut', x: -1.26, lean: -8, far: [-1.5, 0, 0], head: 8 },
         { dur: 0.4, ease: 'inOut', x: -1.36, h: 0.97, lean: -3, neck: 2, head: 4, near: [-1.24, 0, 0], armN: [14, 40, 6], armF: [8, 46, 4], hands: ['relaxed', 'relaxed'] },
@@ -5722,7 +5723,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
 //   life            0..1 idle wobble left on top while/after the clip plays (default 0)
 // }
 // Body fields (as in poses.js keys): x = root motion (pelvis forward, leg lengths); h = pelvis
-// height above the ankles (0.975 standing); lean, tilt, twist, neck, head (degrees); bend = spine
+// height above the ankles (0.9992 standing); lean, tilt, twist, neck, head (degrees); bend = spine
 // curve (degrees, + = chest curls forward); chest = torso stretch (1 = rest, 1.1 = tall and thin,
 // 0.88 = short and wide; area is kept); near, far = feet [x from the PELVIS, lift, angle (+ toes up)];
 // armN, armF = [shoulder, elbow, wrist]; squash [sx, sy]; stretch (limbs, <= 1.12); hands
@@ -5734,7 +5735,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   else root.CharClips = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const ST = { h: 0.975, lean: -2, tilt: 3, twist: 5, neck: -2, head: 3, bend: 0, chest: 1, armN: [7, 16, 10], armF: [-9, 24, 4] };
+  const ST = { h: 0.9992, lean: 0, tilt: 1, twist: 2, neck: 0, head: 1, bend: 0, chest: 1, armN: [1, 9, 5], armF: [-2, 11, 4] };
   const stand = (t, extra) => Object.assign({ t }, ST, extra || {});
 
   return {
@@ -5743,10 +5744,10 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       lag: { head: 0.25, neck: 0.2, armN: 0.3, armF: 0.4 },
       contacts: { near: [[0, 4.8]], far: [[0, 4.8]] },
       keys: [
-        stand(0, { x: 0, near: [0.12, 0, 0], far: [-0.08, 0, 0] }),
-        { t: 1.2, x: 0.035, h: 0.966, lean: -1, tilt: 6, twist: 3, head: 6, neck: 0, bend: 2, chest: 1.01, armN: [4, 20, 12], armF: [-6, 22, 4] },
-        { t: 2.4, x: 0.045, h: 0.972, head: -3, neck: -5, chest: 1.025, armN: [10, 14, 8] },
-        { t: 3.6, x: 0.0, h: 0.962, lean: -3, tilt: 0, twist: 7, head: 4, neck: -1, bend: -2, chest: 0.99, armF: [-13, 28, 4] },
+        stand(0, { x: 0, near: [0.02, 0, 0], far: [-0.018, 0, 0] }),
+        { t: 1.2, x: 0.006, h: 0.998, lean: 0.5, tilt: 2.5, twist: 1, head: 2.5, neck: 0.5, bend: 1, chest: 1.008, armN: [0, 11, 6], armF: [-1, 10, 4] },
+        { t: 2.4, x: 0.008, h: 0.9988, head: -1, neck: -1.5, chest: 1.018, armN: [2, 8, 4] },
+        { t: 3.6, x: 0, h: 0.9978, lean: -0.5, tilt: -0.5, twist: 3.5, head: 1.5, neck: 0, bend: -1, chest: 0.995, armF: [-4, 13, 4] },
         stand(4.8, { x: 0 }),
       ] },
 
@@ -5755,14 +5756,14 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       lag: { head: 0.06, neck: 0.05, armN: 0.08, armF: 0.11 },
       contacts: { near: [[0, 1.3]], far: [[0, 1.3]] },
       keys: [
-        stand(0, { x: 0, near: [0.12, 0, 0], far: [-0.08, 0, 0] }),
-        { t: 0.18, flat: true, h: 0.9, lean: 9, bend: 7, chest: 0.93, head: 2, armN: [-22, 30, 0], armF: [-30, 34, 0], near: [0.12, 0, 0], far: [-0.08, 0, 0] },
-        { t: 0.36, h: 1.0, lean: -3, bend: -3, chest: 1.07, head: -4, armN: [34, 40, 0], armF: [22, 46, 0], hands: 'open', near: [0.12, 0, -30], far: [-0.08, 0, -30] },
-        { t: 0.5, h: 1.01, chest: 1.05, armN: [44, 52, 0], armF: [34, 56, 0], near: [0.12, 0, -36], far: [-0.08, 0, -36] },
-        { t: 0.62, flat: true, h: 0.925, lean: 6, bend: 5, chest: 0.93, head: 3, armN: [8, 38, 0], armF: [-4, 44, 0], near: [0.12, 0, -20], far: [-0.08, 0, -20] },
-        { t: 0.76, h: 1.0, lean: -3, bend: -3, chest: 1.07, head: -4, armN: [34, 40, 0], armF: [22, 46, 0], near: [0.12, 0, -30], far: [-0.08, 0, -30] },
-        { t: 0.98, flat: true, h: 0.94, lean: 4, bend: 3, chest: 0.96, head: 2, armN: [12, 22, 8], armF: [-4, 26, 4], near: [0.12, 0, 0], far: [-0.08, 0, 0], hands: 'relaxed' },
-        stand(1.3, { near: [0.12, 0, 0], far: [-0.08, 0, 0] }),
+        stand(0, { x: 0, near: [0.02, 0, 0], far: [-0.018, 0, 0] }),
+        { t: 0.18, flat: true, h: 0.9, lean: 9, bend: 7, chest: 0.93, head: 2, armN: [-22, 30, 0], armF: [-30, 34, 0], near: [0.02, 0, 0], far: [-0.018, 0, 0] },
+        { t: 0.36, h: 1.0, lean: -3, bend: -3, chest: 1.07, head: -4, armN: [34, 40, 0], armF: [22, 46, 0], hands: 'open', near: [0.02, 0, -30], far: [-0.018, 0, -30] },
+        { t: 0.5, h: 1.01, chest: 1.05, armN: [44, 52, 0], armF: [34, 56, 0], near: [0.02, 0, -36], far: [-0.018, 0, -36] },
+        { t: 0.62, flat: true, h: 0.925, lean: 6, bend: 5, chest: 0.93, head: 3, armN: [8, 38, 0], armF: [-4, 44, 0], near: [0.02, 0, -20], far: [-0.018, 0, -20] },
+        { t: 0.76, h: 1.0, lean: -3, bend: -3, chest: 1.07, head: -4, armN: [34, 40, 0], armF: [22, 46, 0], near: [0.02, 0, -30], far: [-0.018, 0, -30] },
+        { t: 0.98, flat: true, h: 0.94, lean: 4, bend: 3, chest: 0.96, head: 2, armN: [12, 22, 8], armF: [-4, 26, 4], near: [0.02, 0, 0], far: [-0.018, 0, 0], hands: 'relaxed' },
+        stand(1.3, { near: [0.02, 0, 0], far: [-0.018, 0, 0] }),
       ] },
 
     // the first beat of a run: sink and lean in, arms cock back, push. The gait cross-fades in after.
@@ -5780,7 +5781,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       lag: { head: 0.04, neck: 0.03, armN: 0.05, armF: 0.075 },
       contacts: { near: [[0, 0.4], [0.84, 1.52]], far: [[0, 0.4], [0.84, 1.52]] },
       keys: [
-        stand(0, { x: 0, near: [0.12, 0, 0], far: [-0.08, 0, 0] }),
+        stand(0, { x: 0, near: [0.02, 0, 0], far: [-0.018, 0, 0] }),
         { t: 0.12, h: 0.93, lean: 7, bend: 3, armN: [22, 30, 0], armF: [12, 34, 0] },
         { t: 0.3, flat: true, x: -0.03, h: 0.68, lean: 32, bend: 14, chest: 0.87, neck: -10, head: -14, armN: [-62, 30, 0], armF: [-52, 36, 0], hands: 'open', near: [0.2, 0, 0], far: [0.0, 0, 0], mouth: 'grit', squash: [1.03, 0.97] },
         { t: 0.4, x: 0.08, h: 1.03, lean: 12, bend: -6, chest: 1.13, neck: -4, head: -6, armN: [126, 14, 10], armF: [106, 24, 10], near: [-0.08, 0, -42], far: [-0.2, 0, -42], mouth: 'open', stretch: 1.08, squash: [0.96, 1.05] },
@@ -5814,7 +5815,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       lag: { head: 0.03, armN: 0.04, armF: 0.06 },
       contacts: { near: [[0, 0.07], [0.27, 0.48]], far: [[0, 0.48]] },
       keys: [
-        stand(0, { x: 0, squash: [1, 1], near: [0.12, 0, 0], far: [-0.08, 0, 0] }),
+        stand(0, { x: 0, squash: [1, 1], near: [0.02, 0, 0], far: [-0.018, 0, 0] }),
         { t: 0.07, flat: true, x: -0.025, h: 0.9, lean: 8, bend: 6, chest: 0.93, armN: [-10, 40, 0], armF: [-16, 44, 0], squash: [1.04, 0.96], near: [0.14, 0, 0], far: [-0.055, 0, 0] },
         { t: 0.17, x: -0.07, h: 0.96, lean: 0, bend: 0, chest: 1.05, armN: [24, 70, 0], armF: [18, 74, 0], squash: [0.86, 1.05], near: [-0.01, 0.1, -12], far: [-0.01, 0, 0] },
         { t: 0.27, x: -0.03, h: 0.93, lean: 3, chest: 0.95, near: [0.19, 0, 0], far: [-0.05, 0, 0], squash: [1.05, 0.95] },
@@ -6058,7 +6059,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     for (const f of Object.keys(A)) out[f] = (A[f] * (f === 'open' ? ka : 1)) * (1 - u) + (B[f] * (f === 'open' ? kb : 1)) * u;
     // stress and emphasis pulses (for head bobs and brow lifts): 0..1, peaking 60 ms into a stressed cue
     let st = 0, em = 0;
-    for (let j = Math.max(0, i - 2); j <= i; j++) {
+    for (let j = i; j >= 0 && tau - cs[j].t < 0.35; j--) {   // a nod lasts 0.35 s: look that far back, or it is cut off half way
       const d = tau - cs[j].t;
       if (d >= 0 && d < 0.35) { const p = Math.sin(Math.PI * d / 0.35); if (cs[j].stress) st = Math.max(st, p); if (cs[j].emph) em = Math.max(em, p); }
     }
@@ -6201,7 +6202,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     // The defaults (0.3, 0.5, adult, 0) change nothing, so older skins move as before.
     const MO = Object.assign({ weight: 0.3, energy: 0.5, age: 'adult', posture: undefined }, skin.motion || {});
     MO.weight = clamp(+MO.weight || 0, 0, 1); MO.energy = clamp(MO.energy === undefined ? 0.5 : +MO.energy, 0, 1);
-    if (MO.posture === undefined) MO.posture = MO.age === 'elder' ? 0.5 : 0;
+    if (MO.posture === undefined) MO.posture = MO.age === 'elder' ? 0.12 : 0;
     MO.posture = clamp(+MO.posture || 0, -1, 1);
     const AGE = { baby: 1, child: 2, adult: 3, elder: 4 }[MO.age] || 3;
     // time stretch for clips: heavy, old and tired bodies move slower
@@ -6237,7 +6238,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
 
     // ---------------------------------------------------------------- body state helpers
     function baseS() {
-      return { rx: 0, ry: A + 0.975 * L, lean: 0, tilt: 0, twist: 0, neck: 0, head: 0,
+      return { rx: 0, ry: A + CharPoses.STAND.h * L, lean: 0, tilt: 0, twist: 0, neck: 0, head: 0,
         feet: { near: { x: 0.1 * L, y: -minRotY(0), a: 0 }, far: { x: -0.1 * L, y: -minRotY(0), a: 0 } },
         arms: { near: [0, 0.2, 0], far: [0, 0.2, 0] }, hands: { near: 'relaxed', far: 'relaxed' },
         squash: [1, 1], stretch: 1, mouth: null, bend: 0, chest: 1 };
@@ -6803,7 +6804,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       const f = { h: (S.ry - A) / L, lean: S.lean / D2R, bend: (S.bend || 0) / D2R, twist: S.twist / D2R, head: S.head / D2R, neck: S.neck / D2R, tilt: S.tilt / D2R,
         chest: S.chest || 1, armN: S.arms.near.map(v => v / D2R), armF: S.arms.far.map(v => v / D2R) };
       const ft = sd => { const q = S.feet[sd]; return [(q.x - S.rx) / L, Math.max(0, (q.y + minRotY(q.a)) / L), q.a / D2R]; };
-      return (presetCache[name] = { f, dx: S.rx / L, near: ft('near'), far: ft('far') });
+      return (presetCache[name] = { f, back: /^heels/.test(name) ? -0.12 : 0, dx: S.rx / L, near: ft('near'), far: ft('far') });
     }
     const BODYF = ['lean', 'bend', 'twist', 'head', 'neck', 'tilt', 'chest', 'squash', 'x', 'h'];
     // actions whose hands are meant to be fast (the arm speed limit is about double for them)
@@ -6857,19 +6858,19 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
         : { lean: 0, head: 0, twist: 0, neck: 0, h: 0, armN: STAND.armN.slice(), armF: STAND.armF.slice() };
       const out = [Object.assign({ t: 0 }, JSON.parse(JSON.stringify(standK)))];
       const aim = { near: [], far: [] };
-      let lastCrouch = 0, lastY = 0, curX = 0;
+      let lastCrouch = 0, lastY = 0, curX = 0, sitBack = 0;   // sitBack: on the heels the hips go back over the planted feet, and forward again on the way up
       const step = def.step || null;
       const footSpec = f => {   // [ahead, lift, angle] | 'step' | ['step', dx] | 'ground' | ['ground', dx]
         const nm = typeof f === 'string' ? f : (Array.isArray(f) && typeof f[0] === 'string' ? f[0] : null);
         if (!nm) return f.slice();
         const dx = Array.isArray(f) ? (+f[1] || 0) : 0;
-        return nm === 'step' && step ? [(+step.ahead || 0.4) + 0.12 + dx, +step.height || 0.2, 0] : [STAND.near[0] + dx, 0, 0];
+        return nm === 'step' && step ? [(+step.ahead || 0.4) + STAND.near[0] + dx, +step.height || 0.2, 0] : [STAND.near[0] + dx, 0, 0];
       };
       for (const k of keys) {
         const c = { t: Math.max(0.02, +k.t) };
         if (k.hold) c.flat = true;
         if (k.stand) Object.assign(c, JSON.parse(JSON.stringify(standK)));
-        if (body && k.pose) { const p = presetOf(k.pose); if (p) { const bx = (k.x !== undefined ? +k.x : curX) + p.dx; Object.assign(c, JSON.parse(JSON.stringify(p.f))); c.x = bx; if (!k.footNear) c._fN = [p.near[0] + bx, p.near[1], p.near[2]]; if (!k.footFar) c._fF = [p.far[0] + bx, p.far[1], p.far[2]]; lastCrouch = 0; lastY = 0; } }
+        if (body && k.pose) { const p = presetOf(k.pose); if (p) { const bx = (k.x !== undefined ? +k.x : curX - sitBack) + p.dx + p.back; sitBack = p.back; Object.assign(c, JSON.parse(JSON.stringify(p.f))); c.x = bx; if (!k.footNear) c._fN = [p.near[0] + bx, p.near[1], p.near[2]]; if (!k.footFar) c._fF = [p.far[0] + bx, p.far[1], p.far[2]]; lastCrouch = 0; lastY = 0; } }
         if (k.turn !== undefined) c.turn = clamp(+k.turn, -1, 1);
         for (const f of ['lean', 'bend', 'twist', 'head', 'neck', 'tilt']) if (k[f] !== undefined) c[f] = +k[f];
         if (def.upright && c.lean !== undefined) c.lean -= def.upright * (skin.body && +skin.body.hunch || 0);   // a stooped person straightens a little
@@ -6880,11 +6881,11 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
         if (body && (k.crouch !== undefined || k.y !== undefined)) {   // pelvis height: crouch lowers it, y raises the whole body (a step, a ledge)
           if (k.crouch !== undefined) lastCrouch = clamp(+k.crouch, 0, 1);
           if (k.y !== undefined) lastY = +k.y;
-          c.h = 0.975 - 0.45 * lastCrouch + lastY;
+          c.h = STAND.h - 0.45 * lastCrouch + lastY;
         }
         if (body && k.rise !== undefined) {   // up on the toes: heels lift (the toes stay planted), pelvis rises
           const r = clamp(+k.rise, 0, 1);
-          c.h = 0.975 + 0.06 * r;
+          c.h = STAND.h + 0.06 * r;
           if (!k.footNear) c._fN = [STAND.near[0], 0, -32 * r];
           if (!k.footFar) c._fF = [STAND.far[0], 0, -32 * r];
         }
@@ -7005,7 +7006,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       if (body && Array.isArray(def.air)) {
         const a0 = def.air[0] + later, a1 = def.air[1] + later;
         if (!out.some(c => c.t > a1 && c.t <= a1 + 0.2 && c.squash)) {
-          out.push({ t: a1 + 0.08, squash: [1.07, 0.93], h: 0.975 - 0.45 * 0.25 }, { t: a1 + 0.3, squash: [1, 1], h: 0.975 });
+          out.push({ t: a1 + 0.08, squash: [1.07, 0.93], h: STAND.h - 0.45 * 0.25 }, { t: a1 + 0.3, squash: [1, 1], h: STAND.h });
           out.sort((p, q) => p.t - q.t);
         }
       }
@@ -7063,7 +7064,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       const E = rebase(entry), end = t0 + TURN, v0 = viewAt(t0);
       return { t0, end, at(t) {
         const u = clamp((t - t0) / TURN, 0, 1), b = Math.sin(Math.PI * u), S = cloneS(E.S), up = S.ry > A + 0.7 * L;
-        if (up) { S.ry -= 0.012 * L * b; SIDES.forEach((s, i) => { const w = clamp((u - (i ? 0.42 : 0.08)) / 0.46, 0, 1), h = Math.sin(Math.PI * w); S.feet[s].y += 0.075 * L * h; S.feet[s].a -= 10 * D2R * h; }); }
+        if (up) { S.ry -= 0.004 * L * b; SIDES.forEach((s, i) => { const w = clamp((u - (i ? 0.42 : 0.08)) / 0.46, 0, 1), h = Math.sin(Math.PI * w); S.feet[s].y += 0.018 * L * h; S.feet[s].a -= 3 * D2R * h; }); }
         S.lean += 0.03 * b;
         const view = !flip || u >= 1 ? 0 : u < 0.5 ? lerp(v0, 1, smooth(2 * u)) : 1 - smooth(2 * u - 1);
         return mkState(S, E.x, flip && u >= 0.5 ? -E.facing : E.facing, { view, life: u >= 1 ? smooth((t - end) / 0.6) : 0 });
@@ -7262,7 +7263,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
             const fs = Sentry.feet[stance], gs = G.feet[stance];
             St.feet[stance] = { x: gs.x, y: lerp(fs.y, gs.y, w), a: lerp(fs.a, gs.a, w) };
             const fo = Sentry.feet[other], go = G.feet[other], wy = smooth(w * 1.8), wx = smooth((w - 0.3) / 0.7);
-            St.feet[other] = { x: lerp(fo.x, go.x, wx), y: lerp(fo.y, go.y, wy), a: lerp(fo.a, go.a, wy) };
+            const up = 0.05 * L * smooth((w - 0.12) / 0.22) * (1 - smooth((w - 0.55) / 0.45));   // clear of the floor before it moves (the feet start level)
+            St.feet[other] = { x: lerp(fo.x, go.x, wx), y: lerp(fo.y, go.y, wy) + up, a: lerp(fo.a, go.a, wy) };
             if (w < 0.5) St.hands = Object.assign({}, Sentry.hands);
             const b = Math.sin(Math.PI * w);
             if (!startP) { St.lean += (spec.startLean || 0) * D2R * b; St.ry -= (spec.startDip || 0) * L * b; }
@@ -7986,15 +7988,21 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       const free = freeAt(t);
       if (free <= 0) return null;
       const pxm = k / 0.3286;
-      let best = null;
+      const all = [];
       for (const q of env.hear()) {
         const on = smooth((t - q.t - 0.1) / 0.45) * (1 - smooth((t - q.t - q.dur - 0.5) / 0.6));
         if (on <= 0) continue;
         const p = q.at(t), dx = (p.x - st.x) * st.facing / pxm;   // metres ahead of me
         const w = free * on * smooth((dx - 0.1) / 0.3) * (1 - smooth((Math.abs(dx) - 3.5) / 1));
-        if (w > 0.001 && (!best || w > best.w)) best = { w, q, p, dx };
+        if (w > 0) all.push(hearOne(t, st, pxm, { w, q, p, dx }));
       }
-      if (!best) return null;
+      if (!all.length) return null;
+      // blend from one speaker to the next: switching at once made the listener jump sideways
+      const sum = all.reduce((a, o) => a + o.w, 0), out = { w: Math.min(1, sum), th: all.reduce((a, o) => a + o.w * o.th, 0) / sum };
+      for (const n of ['nod', 'brow', 'blink', 'smile', 'wide', 'sway', 'tilt']) out[n] = all.reduce((a, o) => a + o[n], 0) / Math.max(1, sum);
+      return out;
+    }
+    function hearOne(t, st, pxm, best) {
       const { w, q, p, dx } = best, at0 = q.t + 0.35 + 1.2 * chance('start' + q.t);   // each listener starts in its own time
       let nod = 0, brow = 0, blink = 0, smile = 0, wide = 0, next = at0;
       // a nod on a stressed word or a phrase end, two or three in five seconds

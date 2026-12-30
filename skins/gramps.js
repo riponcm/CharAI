@@ -1,5 +1,5 @@
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
-// skins/gramps.js - Gramps, stooped, cheerful and forgetful: bald crown, white sides, glasses, brown jacket, mustard scarf.
+// skins/gramps.js - Gramps, cheerful and forgetful: bald crown, white sides, glasses, brown jacket, mustard scarf.
 (function (root, factory) {
   const skin = factory();
   if (typeof module === 'object' && module.exports) module.exports = skin;
@@ -8,7 +8,7 @@
   'use strict';
   return {
     name: 'gramps', look: 'v2',
-    body: { height: 1.64, weight: 0.4, belly: 0.3, hunch: 0.55, head: 1.12, legs: 0.93 },
+    body: { height: 1.64, weight: 0.4, belly: 0.3, hunch: 0.25, head: 1.12, legs: 0.93 },
     motion: { weight: 0.5, energy: 0.45, age: 'elder' },
     skin: '#e9a684',
     face: {

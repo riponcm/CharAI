@@ -22,7 +22,7 @@
     ] },
   // two v2 people: the hand lies on top of the shoulder, or on the crown of a child's head
   v2: {
-    face: 0.2, hats: 0.2, arms: 0.78, kneel: 0.4, kneelAt: 0.3,
+    face: 0.2, hats: 0.2, arms: 0.78, body: -0.25, kneel: 0.4, kneelAt: 0.3,
     a: {
       upright: 22,
       split: [0.72, 1.25],

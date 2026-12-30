@@ -22,6 +22,8 @@ reviewed it line by line.
 - The popular cast has no scenes of its own yet. Its characters were checked in still pictures (standing, walking and a few
   gestures), not in moving video.
 - The 206 scene clips were recorded before shoulders were joined to the body, so people in them show the older shoulders.
+- Those clips, the films and the moving pictures in the readme were also recorded before people stood upright: in them people stand and walk
+  with bent knees and the head pushed forward. The library pictures show the new posture.
 - The scene clips with clapping were recorded before the clap was redrawn: in them the palms hardly open.
 - `ready`, `swing` and `sweep` are new. They were checked in still pictures and by measuring every frame, not by watching video. Swinging a
   staff or a scythe needs a lot of room above the head: leave space in the picture. Sweeping with a sword looks odd; use a broom.

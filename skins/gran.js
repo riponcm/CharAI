@@ -1,5 +1,5 @@
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
-// skins/gran.js - Gran, a small stooped old lady: lilac dress, plum shawl, dark beret, round glasses, cane.
+// skins/gran.js - Gran, a small old lady: lilac dress, plum shawl, dark beret, round glasses, cane.
 (function (root, factory) {
   const skin = factory();
   if (typeof module === 'object' && module.exports) module.exports = skin;
@@ -8,7 +8,7 @@
   'use strict';
   return {
     name: 'gran', look: 'v2',
-    body: { height: 1.5, weight: 0.4, belly: 0.15, bust: 0.1, hunch: 0.45, head: 1.08 },
+    body: { height: 1.5, weight: 0.4, belly: 0.15, bust: 0.1, hunch: 0.22, head: 1.08 },
     motion: { weight: 0.55, energy: 0.35, age: 'elder' },
     skin: '#eebb9a',
     face: {

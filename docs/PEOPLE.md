@@ -44,7 +44,7 @@ Want a simple line figure instead? See [STICK.md](STICK.md).
 | `height` | 0.7 to 2.2 | metres. Below about 1.45 the head grows and the legs shorten, as in a child: 1.0 is about 4 years, 1.2 about 7, 1.4 about 11 |
 | `weight` | 0 to 1 | 0 slim, 0.2 average, 0.5 stout, 1 very heavy with a big belly. For stout without a paunch add `belly: 0` |
 | `head` `legs` `arms` `neck` `shoulders` `hips` `hands` `feet` | about 0.85 to 1.15 | multipliers, 1 = normal. Change one or two, not all: `legs`, `neck` and `head` share the same height |
-| `muscle` `belly` `bust` `hunch` | 0 to 1 | extra on top; `belly` follows `weight` if you leave it out; `hunch` rounds the back and pushes the head forward: 0.4 old, 1 very bent |
+| `muscle` `belly` `bust` `hunch` | 0 to 1 | extra on top; `belly` follows `weight` if you leave it out; `hunch` rounds the back and pushes the head forward. Leave it at 0 for most people; 0.2 old, 0.4 very old, 1 a hunched monster. Everyone stands upright by default: ear, shoulder, hip, knee and ankle on one line |
 
 `motion` changes how they move: `weight` 0 to 1 (light or heavy steps), `energy` 0 to 1, `age` `child`, `adult` or `elder` (for a teenager write `adult` with `energy: 0.8`).
 

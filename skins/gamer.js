@@ -8,7 +8,7 @@
   'use strict';
   return {
     name: 'gamer', look: 'v2',
-    body: { height: 1.70, weight: 0.05, hunch: 0.3, head: 1.05, neck: 0.95 },
+    body: { height: 1.70, weight: 0.05, hunch: 0.15, head: 1.05, neck: 0.95 },
     motion: { weight: 0.3, energy: 0.3, age: 'adult' },
     skin: '#f0c3a0',
     face: { eyes: { color: 'green', w: 0.22, h: 0.24 }, nose: 14, jaw: 0.52, bags: true, smile: 0.25, freckles: true, brow: { t: 8, c: '#5a3620' } },

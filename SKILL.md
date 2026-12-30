@@ -30,7 +30,7 @@ It works if the second prints `OK:` and the third writes the PNG. Sheet, look, c
 
 ## Cast
 
-Use any by name, no copying. People (`actor Mia = skin mia at 500`): mia child in a yellow raincoat, tess schoolgirl with pigtails, ren small girl in dungarees, finn red-haired boy, kai boy with a red scarf, toddler three-year-old, tot baby toddler, pia sporty girl, teen lanky boy, skye girl with headphones, zuri woman in dungarees, nora practical woman, vera tall elegant woman, tallwoman dreamy giantess, duchess haughty lady, rosa big woman in a gown, athlete sprinter, titan huge strongman, bigman shy big man, baker chef, bram bearded sailor, captain old sea captain, otto tall stooped man, gramps cheerful grandpa, gran small old lady, oldman old man with a cane, mannequin plain base.
+Use any by name, no copying. People (`actor Mia = skin mia at 500`): mia child in a yellow raincoat, tess schoolgirl with pigtails, ren small girl in dungarees, finn red-haired boy, kai boy with a red scarf, toddler three-year-old, tot baby toddler, pia sporty girl, teen lanky boy, skye girl with headphones, zuri woman in dungarees, nora practical woman, vera tall elegant woman, tallwoman dreamy giantess, duchess haughty lady, rosa big woman in a gown, athlete sprinter, titan huge strongman, bigman shy big man, baker chef, bram bearded sailor, captain old sea captain, otto tall lean old man, gramps cheerful grandpa, gran small old lady, oldman old man with a cane, mannequin plain base.
 
 Animals (`puppet Rex = dog at 300`): dog terrier, cat black cat, tiger striped, lion maned, bear brown, deer stag, zebra striped, camel blanketed, lamb woolly, elephant grey-blue, monkey chestnut, eagle flying, bird songbird, frog green, snake honey-coloured.
 
@@ -211,7 +211,7 @@ To vary someone who exists, write only the differences: `{ name: 'ada2', extends
 | adult | `{ height: 1.72, weight: 0.2 }` | `{ weight: 0.4, energy: 0.6, age: 'adult' }` |
 | heavy adult | `{ height: 1.8, weight: 0.9 }` | `{ weight: 0.9, energy: 0.35, age: 'adult' }` |
 | tall thin | `{ height: 1.95, weight: 0.02 }` | `{ weight: 0.1, energy: 0.5, age: 'adult' }` |
-| elder | `{ height: 1.64, weight: 0.3, hunch: 0.45 }` | `{ weight: 0.5, energy: 0.3, age: 'elder' }` |
+| elder | `{ height: 1.64, weight: 0.3, hunch: 0.2 }` | `{ weight: 0.5, energy: 0.3, age: 'elder' }` |
 
 `height` is metres (0.7 to 2.2); `weight` 0 to 1. Other `body` fields: `head legs arms neck shoulders hips hands feet` (about 0.85 to 1.15, 1 = normal), `muscle belly bust hunch` (0 to 1).
 

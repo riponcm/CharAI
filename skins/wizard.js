@@ -8,7 +8,7 @@
   'use strict';
   return {
     name: 'wizard', look: 'v2',
-    body: { height: 1.75, weight: 0.12, hunch: 0.35 },
+    body: { height: 1.75, weight: 0.12, hunch: 0.18 },
     motion: { weight: 0.45, energy: 0.3, age: 'elder' },
     skin: '#e6b093',
     face: { eyes: { color: 'blue', w: 0.18, h: 0.21 }, nose: 26, cheek: 0.9, wrinkles: true, smile: 0.4, beard: 'long', moustache: 'big', beardColor: '#f4f2ec', brow: { t: 13, c: '#f4f2ec' } },
