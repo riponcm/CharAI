@@ -18,20 +18,29 @@ Your AI agent describes a person or an animal in one small file. You direct it w
 
 ## The films that set the look
 
-<p align="center">
-  <a href="https://charai.dev/watch/the-firefly.html"><img src="https://charai.dev/media/the-firefly.webp" width="100%" alt="The Firefly: a girl above a city at dusk reaches for a firefly, a cat springs onto her head, and the firefly lands on her nose"></a>
-</p>
+<table>
+<tr>
+<td width="50%"><a href="https://charai.dev/watch/the-firefly.html"><img src="https://charai.dev/media/the-firefly.webp" width="100%" alt="The Firefly: a girl above a city at dusk reaches for a firefly, a cat springs onto her head, and the firefly lands on her nose"></a></td>
+<td width="50%"><a href="https://charai.dev/playground/"><img src="https://charai.dev/media/rooftop-party.webp" width="100%" alt="Rooftop party: Mia, Kai, Gran, the knight and a robot dance under string lights on a rooftop at dusk while a cat watches from the wall"></a></td>
+</tr>
+<tr>
+<td align="center"><b>The Firefly</b>: the film where Mia began</td>
+<td align="center"><b>Rooftop party</b>: same roof, now with friends. <a href="https://charai.dev/playground/">Make them dance yourself</a></td>
+</tr>
+</table>
 
 <table>
 <tr>
 <td width="56%"><a href="https://charai.dev/watch/natural-walk.html"><img src="https://charai.dev/media/natural-walk.webp" width="100%" alt="Natural walk: bare feet on sand, then a man walking and breaking into a run along a beach"></a></td>
 <td>
 
-Claude Opus 5.6 drew both films in code, with no image or video model.
+Claude Opus 5.6 drew The Firefly and Natural walk in code, with no image or video model.
 
 **[The Firefly](https://charai.dev/watch/the-firefly.html)** gave every character its style, and its girl became `mia`. **[Natural walk](https://charai.dev/watch/natural-walk.html)** gave every person their feet, hands and walk.
 
-The scenery and lighting were drawn for these two films only. CharAI animates the characters; the scenery is yours.
+In **Rooftop party**, five characters from the library do the engine's own dances: `dance()`, `disco()`, `twist()` and `armsup()`. They keep the same beat, and each one moves a little differently.
+
+The scenery and lighting were drawn for these films only. CharAI animates the characters; the scenery is yours.
 
 </td>
 </tr>

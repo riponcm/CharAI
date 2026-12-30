@@ -29,6 +29,11 @@ it), `explain(for=0)` (both hands: offer palms up, size, set down, turn over), `
 
 `stumble()` catches a toe, takes two quick steps and wobbles; one foot is always on the ground.
 
+Dance moves share one beat (120 a minute, beat 1 at 0.5 s after the line starts) and one tempo on every
+body. Write `for=4` (or 8, 12) and start the next move exactly that many seconds later: `0.5 Mia: dance(for=4)`,
+`4.5 Mia: disco(for=4)`. Read best after `turn(to=threequarter)`: `dance()` (step-touch groove), `disco()`
+(hand on hip, point up and across), `twist()` (sinks and rises over 8 beats), `armsup()` (hands high, swaying).
+
 ## 2. Moods
 
 `Mia: mood(sad)` or `mood(name=angry, strength=1.5)` colours everything she does until the next
@@ -86,6 +91,8 @@ file must match the file name.
 | `step` | none | body: a step `{ ahead, height }` in leg lengths in front; feet go onto it with `footNear: 'step'` |
 | `wall` | none | a wall this many leg lengths ahead (negative = behind) for the `wall` landmarks |
 | `contact` | false | `true`: the hands touch the head or body on purpose; the keep-out leaves them alone all through |
+| `tempo` | | 'fixed': one tempo for every body and mood (no weight, age or mood timing), so actors stay on a beat |
+| `vary` | 0 | 1: actors are not clones. By name and skin (no random numbers) each one swings, dips and sways a little more or less and trails head and arms up to 0.06 s; about half use the file's `other` keys (a second key list, for starting on the other side) |
 | `from` | | 'any': start from whatever pose the actor is in (else a sitting or lying actor stands first, unless the first key has a `pose`) |
 | `anticipation`, `settle`, `overlap` | 1 | 0..2: the counter-move before the first key, the overshoot after the last, how much head and arms trail |
 | `face` | none | a mood face while it plays (`happy`, `sad`, ...) |

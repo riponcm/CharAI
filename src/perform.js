@@ -280,6 +280,7 @@
         args[a] = val;
       }
       if (!ok) return;
+      if (name === 'say' && given.beats === undefined) delete args.beats;   // beats=0 written means still hands; not written means quiet gestures
       // enumerations and places
       if (name === 'turn' && ['back', 'front', 'threequarter', 'side'].indexOf(args.to) < 0) { D('bad-arg', t, line, `turn: to=${args.to} is not a direction. Use one of: front (face the camera), threequarter, side, back (turn round). To walk somewhere write walk(to=${args.to}).`); args.to = 'back'; }
       else if (name === 'turn' && args.to !== 'back' && !ch.human) D('bad-arg', t, line, `turn(to=${args.to}) only works for people with look: 'v2'; ${skin.name || 'this character'} is drawn from the side.`, 'warning');
@@ -493,6 +494,8 @@
       const lifeAmt = c.life || 0;
       const inW = (w, x) => !!w && w.some(q => x >= q[0] && x <= q[1]);
       let flipX = null;
+      const stays = sd => { if (!c.holds) return false; const q = (c.keys || []).slice().reverse().find(k0 => k0['_tg' + sd] || k0[sd === 'near' ? 'armN' : 'armF']); return !!(q && q['_tg' + sd]); };
+      const kept = { near: stays('near'), far: stays('far') };
       return { t0, end: t0 + (P.cyc ? blendIn : total), clip: P, at(t) {
         const tau = t - t0, tc = clipT(Math.max(0, tau));
         let { S, airborne } = poseAt(tc);
@@ -515,8 +518,10 @@
         // turning round mirrors the body about the planted foot (flipAbout: 'near' | 'far') or the root
         if (flipped && flipX === null) flipX = c.flipAbout === 'near' || c.flipAbout === 'far' ? footAt(c.flipAbout, c.flip, 0).x : rootX(c.flip) * L;
         const life = P.cyc ? lifeAmt : tau > total ? smooth((tau - total) / 0.6) : lifeAmt * smooth(tau / 0.5);
+        const over = !P.cyc && tau > total;
         const st = mkState(S, flipped ? E.x + 2 * E.facing * k * flipX : E.x, flipped ? -E.facing : E.facing, { life, fling: c.fling && tau < total + 0.5 ? c.fling : 1, kind: c === CharClips.idle ? 'idle' : 'clip',
-          aim: c.aim ? { near: inW(c.aim.near, tc), far: inW(c.aim.far, tc) } : null, reach: reachKeys(c, tc) });
+          aim: c.aim ? (over ? { near: kept.near, far: kept.far } : { near: inW(c.aim.near, tc), far: inW(c.aim.far, tc) }) : null, reach: reachKeys(c, tc) });
+        if (over) st.kept = kept;   // talking may take such a hand (docs/SPEECH.md)
         if (fl) st.y = airborne ? lerp(yA, yB, (tc - fl[0]) / (fl[1] - fl[0])) : (tc <= fl[0] ? yA : yB);
         st.airborne = airborne;
         return st;
@@ -530,6 +535,12 @@
         const q = ks[i], spec = q['_tg' + sd];
         if (!spec) continue;
         const d = Math.abs(tc - q.t);
+        // the first target of this hand: the pull rises from nothing, never already there when the action starts
+        if (tc < q.t && !ks.slice(0, i).some(k0 => k0['_tg' + sd])) {
+          const lead = Math.min(q.t, 0.7);
+          if (lead > 0 && tc > q.t - lead) (out = out || []).push({ side: sd, spec, w: smooth((tc - q.t + lead) / lead) });
+          continue;
+        }
         // a hand on a partner stays there until the next key that does not name the same place
         const nx = spec.who !== undefined && tc >= q.t ? ks.slice(i + 1).find(k2 => k2['_tg' + sd] || k2[sd === 'near' ? 'armN' : 'armF']) : null;
         if (nx && nx['_tg' + sd] && nx['_tg' + sd].at === spec.at && tc <= nx.t) (out = out || []).push({ side: sd, spec, w: 1 });
@@ -699,6 +710,20 @@
       return (presetCache[name] = { f, dx: S.rx / L, near: ft('near'), far: ft('far') });
     }
     const BODYF = ['lean', 'bend', 'twist', 'head', 'neck', 'tilt', 'chest', 'squash', 'x', 'h'];
+    // actions whose hands are meant to be fast (the arm speed limit is about double for them)
+    const QUICK = /^(gasp|wave|throw|throwball|punch|slap|clap|tantrum)(\.|$)/;
+    // how much later the first big arm key should come: 0.12 s + 0.16 s per arm length of travel
+    function moreTime(out, def) {
+      const rest = resolveKey(STAND, baseS(), {}).arms, u = pr.upperArm / (pr.upperArm + pr.foreArm);
+      const hand = (a, b) => [u * Math.sin(a) + (1 - u) * Math.sin(a + b), -u * Math.cos(a) - (1 - u) * Math.cos(a + b)];
+      for (const c of out) {
+        if (!(c.t > 1e-6)) continue;
+        let far = 0;
+        for (const [ak, s] of [['armN', 'near'], ['armF', 'far']]) if (c[ak]) { const p = hand(c[ak][0] * D2R, c[ak][1] * D2R), q = hand(rest[s][0], rest[s][1]); far = Math.max(far, Math.hypot(p[0] - q[0], p[1] - q[1])); }
+        if (far > 0.3) return clamp((0.12 + 0.16 * far) * (QUICK.test(def.name || '') ? 0.75 : 1) - c.t, 0, 0.15);
+      }
+      return 0;
+    }
     function actionClip(def, args) {
       if (args && +args.v2 && def.v2) def = v2Role(def, +args.flip && !(ch.human && ch.human.wear.cane));
       const key = def.name + JSON.stringify(args || {});
@@ -711,7 +736,23 @@
       const isRole = /^w+.(a|b)$/.test(def.name || ''), touchesPartner = (def.keys || []).some(q => /partner./.test(JSON.stringify([q.handNear, q.handFar])));
       const roleV = v => def[v] || (v === 'low' && !def.split && isRole && touchesPartner ? { pose: 'heels' } : null);
       const variant = k0 => { const v = sz < (def.split ? def.split[0] : 0.6) ? 'low' : sz > (def.split ? def.split[1] : 1.65) ? 'high' : null; if (!v) return k0; const all = roleV(v) && !k0.pose && !k0.stand ? roleV(v) : null; return all || k0[v] ? Object.assign({}, k0, all || {}, k0[v] || {}) : k0; };
-      const keys = (def.keys || []).map(variant).map(k0 => { const q = {}; for (const f of Object.keys(k0)) if (f !== 'low' && f !== 'high' && !(def.split && /^(arm|hand)Far$/.test(f) && ch.human && ch.human.wear.cane)) q[f] = val(k0[f]); return q; })   // (a hand that holds a walking stick keeps it on the ground)
+      // vary: 1 (dancers are not clones): each actor, by name and skin, swings, dips and sways a little more or less,
+      // lets head and arms arrive a little later, and about half take the file's other: keys (the other side first)
+      const who = v => { let n = 2166136261; for (const c of [env.name || '', skin.name || '', v].join('|')) n = Math.imul(n ^ c.charCodeAt(0), 16777619); n = Math.imul(n ^ (n >>> 16), 0x85ebca6b); n = Math.imul(n ^ (n >>> 13), 0xc2b2ae35); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+      const own = def.vary ? { arm: 0.85 + 0.3 * who('arm'), dip: 0.8 + 0.4 * who('dip'), sway: 0.85 + 0.3 * who('sway'), late: 0.06 * who('late') } : null;
+      let src = (own && def.other && who('lead') < 0.5 ? def.other : def.keys) || [];
+      if (own) {
+        const mid = {}, end = Array.isArray(def.loop) ? def.loop[1] + 0.5 : Infinity;
+        for (const f of ['armNear', 'armFar']) { const a = src.filter(q => q[f]); if (a.length) mid[f] = [0, 1].map(j => a.reduce((s, q) => s + q[f][j], 0) / a.length); }
+        src = src.map(q => {
+          const o = Object.assign({}, q);
+          if (o.crouch !== undefined) o.crouch *= own.dip;
+          for (const f of ['tilt', 'twist']) if (o[f] !== undefined) o[f] *= own.sway;
+          if (q.t >= 0.75 && q.t <= end) for (const f in mid) if (o[f]) o[f] = o[f].map((v, j) => j < 2 ? mid[f][j] + (v - mid[f][j]) * own.arm : v);   // the way in and out stay as written
+          return o;
+        });
+      }
+      const keys = src.map(variant).map(k0 => { const q = {}; for (const f of Object.keys(k0)) if (f !== 'low' && f !== 'high' && !(def.split && /^(arm|hand)Far$/.test(f) && ch.human && ch.human.wear.cane)) q[f] = val(k0[f]); return q; })   // (a hand that holds a walking stick keeps it on the ground)
        .filter(q => isFinite(+q.t)).sort((a, b) => a.t - b.t);
       // time to kneel down first and to get up at the end (v2 pairs, late: seconds)
       if (args && +args.late && def.split && keys.length) { const l = +args.late, z = keys[keys.length - 1]; for (const q of keys) q.t = +q.t + l * Math.min(1, q.t / 0.3); z.t += l; }
@@ -826,6 +867,11 @@
         delete c[hk];
       }
       for (const c of out) for (const [wk, ak] of [['_wN', 'armN'], ['_wF', 'armF']]) if (c[wk] !== undefined) { if (c[ak]) c[ak][2] = c[wk]; delete c[wk]; }
+      const later = body && def.tempo !== 'fixed' ? moreTime(out, def) : 0;   // a fixed tempo keeps every key on its beat
+      if (later) {
+        for (const c of out) if (c.t > 1e-6) c.t += later;
+        for (const s of SIDES) { aim[s] = aim[s].map(v => v + later); autoC[s] = autoC[s].map(iv => iv.map(v => v > 1e-6 ? v + later : v)); }
+      }
       // anticipation: a small counter-move before the first key; settle: a small overshoot after the last
       const NUM = ['lean', 'bend', 'twist', 'head', 'neck', 'tilt', 'x', 'h', 'armN', 'armF'];
       const an = def.anticipation === undefined ? 1 : +def.anticipation, se = def.settle === undefined ? 1 : +def.settle;
@@ -853,13 +899,14 @@
         delete fin.flat; delete fin._tgnear; delete fin._tgfar; delete fin._pts;
         out.push(over, fin);
       }
-      const dur = out[out.length - 1].t;
+      let dur = out[out.length - 1].t;
       const ov = def.overlap === undefined ? 1 : +def.overlap;
       const lag = body ? { head: 0.06 * ov, neck: 0.05 * ov, armN: 0.07 * ov, armF: 0.1 * ov } : { armF: 0.05 * ov, head: 0.08 * ov, lean: 0.05 * ov };
+      if (own) for (const f of ['head', 'neck', 'armN', 'armF']) lag[f] = (lag[f] || 0) + own.late;
       const pl = def.planted === undefined ? (def.travel || def.air || def.step ? 'none' : 'both') : def.planted;
       // airborne: the body flies a parabola between air[0] and air[1] (height in leg lengths), and lands with a squash
       if (body && Array.isArray(def.air)) {
-        const [a0, a1] = def.air;
+        const a0 = def.air[0] + later, a1 = def.air[1] + later;
         if (!out.some(c => c.t > a1 && c.t <= a1 + 0.2 && c.squash)) {
           out.push({ t: a1 + 0.08, squash: [1.07, 0.93], h: 0.975 - 0.45 * 0.25 }, { t: a1 + 0.3, squash: [1, 1], h: 0.975 });
           out.sort((p, q) => p.t - q.t);
@@ -869,15 +916,16 @@
       if (body && def.travel && !keys.some(k => k.x !== undefined)) for (const c of out) c.x = def.travel * c.t / dur;
       // aim windows: while a hand goes to (or stays at) a landmark, the keep-out leaves it alone
       const win = ts => { const w = []; ts.forEach((t, i) => w.push([t - 0.3, (i + 1 < ts.length && ts[i + 1] - t < 0.8 ? ts[i + 1] : t) + 0.25])); return w; };
-      const userLast = keys.length ? Math.max(...keys.map(q => +q.t)) : dur;
-      const loop = loopAll ? [0, dur] : def.loop === true ? [Math.min(+keys[0].t, userLast - 0.05), userLast] : typeof def.loop === 'function' ? def.loop(args || {}) : (Array.isArray(def.loop) ? def.loop : null);
+      const userLast = keys.length ? Math.max(...keys.map(q => +q.t)) + later : dur;
+      const loop = loopAll ? [0, dur] : def.loop === true ? [Math.min(+keys[0].t + later, userLast - 0.05), userLast] : (l => l && l.map(v => v + later))(typeof def.loop === 'function' ? def.loop(args || {}) : (Array.isArray(def.loop) ? def.loop : null));
       // contact: hands may touch the head and body on purpose for the whole action (no keep-out)
       const ct = def.contact ? [[-1, dur + 1]] : null;
       // start: the action eases out of whatever the actor was doing (sitting, kneeling...) over its first key
-      const bIn = def.blendIn !== undefined ? def.blendIn : (body ? clamp(keys.length ? +keys[0].t : 0.15, 0.15, 0.6) : 0.15);
+      const bIn = def.blendIn !== undefined ? def.blendIn : (body ? clamp(keys.length ? +keys[0].t + later : 0.15, 0.15, 0.6) : 0.15);
       const clip = { dur, keys: out, lag, contacts, blendIn: bIn, loop, life: loopAll ? 0.2 : 0,
         aim: { near: ct || win(aim.near), far: ct || win(aim.far) }, name: def.name };
       if (def.split) clip.v2 = 1;
+      if (def.end === 'hold') clip.holds = 1;
       if (body && Array.isArray(def.air)) { clip.flight = def.air.slice(); clip.height = def.height === undefined ? 0.4 : +def.height; }
       if (!actCache.has(def)) actCache.set(def, new Map());
       actCache.get(def).set(key, clip);
@@ -1251,9 +1299,10 @@
         const AP = prepClip(actionClip(spec.user, ev.args));
         let times = ev.args.times;
         if (AP.c.loop && !AP.cyc && +ev.args.for > 0) times = Math.max(1, Math.round((+ev.args.for - (AP.dur - (AP.c.loop[1] - AP.c.loop[0]))) / (AP.c.loop[1] - AP.c.loop[0])));
-        // the two roles of a paired action share one clock (docs/PAIRS.md): no weight or mood tempo
+        // the two roles of a paired action share one clock (docs/PAIRS.md), and tempo: 'fixed' keeps every body on the
+        // same beat: no weight or mood tempo
         const paired = /^\w+\.(a|b)$/.test(u.name || '');
-        list.push(clipSeg(t, c, pv, AP, { times, ts: paired ? 1 / Math.max(0.2, Math.min(5, +ev.args.speed || 1)) : TS * (1 + moodVec(ev.t).tempo), upper }));
+        list.push(clipSeg(t, c, pv, AP, { times, ts: paired || u.tempo === 'fixed' ? 1 / Math.max(0.2, Math.min(5, +ev.args.speed || 1)) : TS * (1 + moodVec(ev.t).tempo), upper }));
       } else if (spec.clip && prepClip(spec.clip)) {
         let t = ev.t, c = cur, pv = prevSeg;
         ({ t, cur: c } = maybeGetUp(list, t, c));
@@ -1360,7 +1409,12 @@
       }
       const cname = typeof spec.clip === 'function' ? spec.clip(ev.args) : spec.clip;
       const clipP = spec.user ? prepClip(actionClip(spec.user, ev.args)) : (cname ? prepClip(cname) : null);
-      const keys = clipP ? [] : (spec.keys || []);
+      let keys = clipP ? [] : (spec.keys || []);
+      if (keys[0] && keys[0].armN) {
+        const a = keys[0].armN, far = Math.min(2, Math.abs(a[0] * D2R) * 0.6 + Math.abs(a[1] * D2R) * 0.25);
+        const more = clamp((0.12 + 0.16 * far) * (QUICK.test(ev.name || '') ? 0.75 : 1) - keys[0].dur, 0, 0.15);
+        if (more > 0) keys = [Object.assign({}, keys[0], { dur: keys[0].dur + more })].concat(keys.slice(1));
+      }
       if (clipP && clipP.c.loop && !clipP.cyc && +ev.args.for > 0) ev.args.times = Math.max(1, Math.round((+ev.args.for - (clipP.dur - (clipP.c.loop[1] - clipP.c.loop[0]))) / (clipP.c.loop[1] - clipP.c.loop[0])));   // for= seconds instead of times=
       const loopX = clipP && clipP.c.loop && !clipP.cyc ? (Math.max(1, Math.round(+ev.args.times || 1)) - 1) * (clipP.c.loop[1] - clipP.c.loop[0]) : 0;
       const kdur = clipP ? (clipP.dur + loopX) * TS : keys.reduce((s, q) => s + q.dur, 0);
@@ -1430,16 +1484,33 @@
       calm: { amp: 0.55, gap: 0.55, rest: [0.1, 1.5], hand: 'cup', nod: 0.08, brow: 0.45, lid: 0.97, open: 0.95, lean: 0.015, breath: 1, gaze: 1, shift: 1 },
       excited: { amp: 1.35, gap: 0.34, rest: [0.55, 1.9], hand: 'open', both: 1, nod: 0.13, brow: 1.3, lid: 1.14, open: 1.25, lean: -0.035, breath: 1.6, gaze: 0.25, shift: 1.4, rise: 0.022 },
       whisper: { amp: 0, gap: 0.6, nod: 0.05, brow: 0.4, lid: 0.94, open: 0.45, lean: 0.15, neck: 0.12, breath: 0.6, gaze: 0, dart: 1, shift: 0.3, mouthHand: [1.4, 1.95] },
+      // conv: a line with no style: one small stroke a phrase. vary: no two strokes alike; mix: the far hand joins some
+      conv: { amp: 1, conv: 1, turn: 0, gap: 0.6, nod: 0.1, brow: 0.35, lid: 1, open: 1, lean: 0.005, breath: 0.7, gaze: 0.6, shift: 0.6 },
+      chat: { amp: 1, vary: 1, mix: 1, gap: 0.46, rest: [0.3, 1.45], hand: 'open', nod: 0.11, brow: 0.6, lid: 1.04, open: 1.08, lean: 0.01, breath: 0.9, gaze: 0.6, shift: 1 },
+      explain: { amp: 1.1, vary: 1, both: 1, gap: 0.5, rest: [0.55, 1.4], hand: 'open', nod: 0.1, brow: 0.6, lid: 1.02, open: 1.05, lean: 0.02, breath: 1, gaze: 0.5, shift: 0.8 },
+      angry: { amp: 1.2, vary: 1, mix: 1, chop: 1, gap: 0.4, rest: [0.55, 1.45], hand: 'fist', nod: 0.17, brow: -1, lid: 0.82, open: 1.2, lean: 0.09, breath: 1.5, gaze: 0.05, shift: 0.7 },
       firm: { amp: 1.15, gap: 0.42, rest: [0.46, 1.5], hand: 'flat', chop: 1, nod: 0.15, brow: -0.7, lid: 0.86, open: 1.08, lean: 0.045, breath: 1.2, gaze: 0.2, shift: 0.6 },
     };
     for (const e of evs.filter(q => q.channel === 'say')) {
       const a = e.args, nv = a.visemes ? String(a.visemes).split(/[\s,]+/).filter(Boolean).length : 0;
       const dur = +a.for > 0 ? +a.for : nv ? nv * 0.4 : (CharSpeech ? CharSpeech.estimate(a.text) : 1);
       const cs = CharSpeech ? CharSpeech.cues(a, dur, env.tracks || (typeof globalThis !== 'undefined' && globalThis.CharTracks) || {}) : [];
-      const sty = TALK[a.style] ? a.style : (+a.beats > 0 ? 'beats' : 'plain'), TS0 = TALK[sty];
+      const sty = TALK[a.style] ? a.style : (+a.beats > 0 ? 'beats' : (a.beats === undefined ? 'conv' : 'plain')), TS0 = TALK[sty];
       const ph = CharSpeech && CharSpeech.phrases ? CharSpeech.phrases(cs).map(p => [e.t + p[0], e.t + p[1]]) : [[e.t, e.t + dur]];
       const bt = TS0.amp > 0 && CharSpeech && CharSpeech.beatTimes ? CharSpeech.beatTimes(cs, TS0.gap).map(q => e.t + q) : [];
-      says.push({ t: e.t, dur, cues: cs, beats: +a.beats > 0, style: sty, T: TS0, ph: ph.length ? ph : [[e.t, e.t + dur]], bt });
+      const strokes = [];
+      if (TS0.conv && CharSpeech && CharSpeech.beatTimes) {
+        const stress = CharSpeech.beatTimes(cs, 0.9).map(q => e.t + q);
+        let side = 'far', shape = Math.floor(chance('talk' + e.t) * 3);
+        ph.forEach((p, i) => {
+          const b = stress.find(v => v >= p[0] - 0.05 && v <= p[1]);
+          if (b === undefined || (strokes.length && b - strokes[strokes.length - 1].b < 0.9)) return;
+          side = side === 'near' && chance('side' + e.t + '.' + i) < 0.4 ? 'far' : 'near';
+          shape = (shape + 1 + Math.floor(chance('shape' + e.t + '.' + i) * 2)) % 3;
+          strokes.push({ b, side, shape, size: (strokes.length % 2 ? 0.7 : 0.95) + 0.2 * chance('size' + e.t + '.' + i) });
+        });
+      }
+      says.push({ strokes, t: e.t, dur, cues: cs, beats: +a.beats > 0, style: sty, T: TS0, ph: ph.length ? ph : [[e.t, e.t + dur]], bt });
       endOf[e.i] = e.t + dur;
     }
     for (let i = 0; i + 1 < says.length; i++) says[i].dur = Math.min(says[i].dur, says[i + 1].t - says[i].t);
@@ -1463,9 +1534,16 @@
       if (!T.mouthHand) for (let i = 0; i + 1 < q.ph.length; i++) { const g0 = q.ph[i][1], g1 = q.ph[i + 1][0]; if (g1 - g0 > 0.45 && t > g0 && t < g1) E *= 1 - 0.5 * Math.sin(Math.PI * (t - g0) / (g1 - g0)); }
       const sw = T.chop ? 0.055 : 0.075;
       let p = 0, pf = 0;
-      for (const b of q.bt) {
-        const d = t - b, df = d - 0.035;
-        if (d > -0.4 && d < 0.4) p += 0.45 * Math.exp(-Math.pow((d + 0.17) / 0.08, 2)) - Math.exp(-Math.pow((d - 0.01) / sw, 2)) + 0.18 * Math.exp(-Math.pow((d - 0.2) / 0.09, 2));
+      // vary: each beat has its own size, height and hand; in between, one eases into the next
+      const own = i => ({ s: (i % 2 ? 0.6 : 1.1) + 0.35 * chance('bs' + q.t + '.' + i), sh: 0.22 * (chance('bh' + q.t + '.' + i) - 0.5) + (i % 2 ? -0.07 : 0.07), el: 0.5 * (chance('be' + q.t + '.' + i) - 0.5), far: i % 2 && chance('bf' + q.t + '.' + i) < 0.7 ? 1 : 0.15 });
+      let v = null;
+      if (T.vary && q.bt.length) {
+        v = own(0);
+        for (let i = 1; i < q.bt.length; i++) { const u = smooth((t - q.bt[i - 1] - 0.12) / Math.max(0.15, q.bt[i] - q.bt[i - 1] - 0.2)); if (u > 0) { const n = own(i); for (const f in v) v[f] += (n[f] - v[f]) * u; } }
+      }
+      for (let bi = 0; bi < q.bt.length; bi++) {
+        const b = q.bt[bi], d = t - b, df = d - 0.035, bs = v ? own(bi).s : 1;
+        if (d > -0.4 && d < 0.4) p += bs * 0.45 * Math.exp(-Math.pow((d + 0.17) / 0.08, 2)) - bs * Math.exp(-Math.pow((d - 0.01) / sw, 2)) + bs * 0.18 * Math.exp(-Math.pow((d - 0.2) / 0.09, 2));
         if (df > -0.4 && df < 0.4) pf += 0.45 * Math.exp(-Math.pow((df + 0.17) / 0.08, 2)) - Math.exp(-Math.pow((df - 0.01) / sw, 2)) + 0.18 * Math.exp(-Math.pow((df - 0.2) / 0.09, 2));
       }
       // breath: an in-breath just before each phrase (bigger before the first)
@@ -1478,7 +1556,7 @@
       // gaze: away while a phrase is being formed, back to the listener for its stressed words
       let gz = 0;
       for (const ph of q.ph) { const L0 = ph[1] - ph[0]; if (L0 < 0.7) continue; const u = (t - ph[0] + 0.15) / Math.min(1.1, 0.55 * L0); if (u > 0 && u < 1) gz = Math.max(gz, Math.sin(Math.PI * u)); }
-      return { q, T, E, p, pf, br, sh, gz, end };
+      return { q, T, E, p, pf, br, sh, gz, end, v };
     }
     // ---- face parameters (brows, lids, smile) blended between face/mood lines over 0.35 s ----
     const FP = CharPoses.faceParams || {};
@@ -1671,8 +1749,12 @@
         for (const r of rk) if (r.side === sd && (!best || r.w > best.w)) best = r;
         if (!best || best.w <= 0) continue;
         if (best.spec.who) contacts.push({ side: sd, at: best.spec.at.slice(8), dx: +best.spec.dx || 0, dy: +best.spec.dy || 0, who: best.spec.who, w: best.w });
-        const tg = targetOf(S, sd, best.spec), a = tg && armTo(S, sd, tg);
-        if (a) { S.arms[sd][0] = lerp(S.arms[sd][0], a[0], best.w); S.arms[sd][1] = lerp(S.arms[sd][1], a[1], best.w); }
+        // between two keys the hand is shared by both targets, so it never hops from one to the other
+        // (the nearer key counts far more: at a key the hand is on its own target)
+        let tx = 0, ty = 0, tw = 0;
+        for (const r of rk) if (r.side === sd && r.w > 0) { const p = targetOf(S, sd, r.spec); if (p) { const q = Math.pow(r.w / (1.002 - r.w), 1.5); tx += p[0] * q; ty += p[1] * q; tw += q; } }
+        const a = tw > 0 && armTo(S, sd, [tx / tw, ty / tw]);
+        if (a) { S.arms[sd][0] = lerp(S.arms[sd][0], a[0] < -Math.PI / 2 ? a[0] + TAU : a[0], best.w); S.arms[sd][1] = lerp(S.arms[sd][1], a[1], best.w); }
       }
       // arm offsets that would pull a hand off its landmark apply only to free arms: the belly clearance
       // and the mood's shoulders and elbows
@@ -1699,14 +1781,33 @@
         S.lean += T.lean * smooth(inLine); S.neck += (T.neck || 0) * smooth(inLine); S.head += (T.neck || 0) * 0.5 * smooth(inLine);
         if (T.turn !== 0) S.faceTurn = (S.faceTurn || 0) + 0.22 * TK.gz * T.gaze; S.head -= 0.06 * TK.gz * T.gaze;
         if (T.rise) S.ry += T.rise * L * Math.max(0, -TK.p) * TK.E * ms;
-        if (T.amp > 0 && !busy) {
-          const A = T.amp * ms, sides = T.both ? SIDES : ['near'];
+        if (T.conv && !busy) {
+          // quiet talk: the hand comes up for a stressed word, taps down on it and goes back to rest
+          const SHAPES = [[0.28, 1.4, 0.2], [0.5, 1.05, 0.35], [0.14, 1.75, -0.05]];
+          for (const sd of SIDES) {
+            if (aimS[sd] || (S.aim[sd] && !(st.kept && st.kept[sd])) || holdArm === sd || holds.some(h => h.t0 <= t && t < h.end && h.how === 'front')) continue;
+            let sum = 0, top = 0, a0 = 0, a1 = 0, a2 = 0;
+            for (const k0 of TK.q.strokes) {
+              const d = t - k0.b;
+              if (k0.side !== sd || d < -0.55 || d > 1) continue;
+              const w = smooth((d + 0.55) / 0.48) * (1 - smooth((d - 0.25) / 0.75)), sz = k0.size * Math.min(1.2, ms), q0 = SHAPES[k0.shape];
+              const tap = 0.14 * Math.exp(-Math.pow((d + 0.16) / 0.09, 2)) - 0.2 * Math.exp(-Math.pow((d - 0.01) / 0.08, 2));
+              sum += w; top = Math.max(top, w); a0 += w * q0[0] * sz; a1 += w * (q0[1] * sz + tap); a2 += w * q0[2];
+            }
+            if (sum <= 1e-4) continue;
+            S.arms[sd][0] = lerp(S.arms[sd][0], a0 / sum - (sd === 'far' ? 0.06 : 0), top);
+            S.arms[sd][1] = lerp(S.arms[sd][1], a1 / sum, top);
+            S.arms[sd][2] = lerp(S.arms[sd][2], a2 / sum, top);
+            if (top > 0.45) S.hands[sd] = 'open';
+          }
+        } else if (T.amp > 0 && !busy) {
+          const A = T.amp * ms, sides = T.both || T.mix ? SIDES : ['near'];
           for (const sd of sides) {
-            if (aimS[sd] || S.aim[sd] || holdArm === sd || (holds.some(h => h.t0 <= t && t < h.end && h.how === 'front'))) continue;
-            const far = sd === 'far', pp = far ? TK.pf : TK.p, E = TK.E * (far ? 0.85 : 1), r = T.rest;
+            if (aimS[sd] || (S.aim[sd] && !(st.kept && st.kept[sd])) || holdArm === sd || (holds.some(h => h.t0 <= t && t < h.end && h.how === 'front'))) continue;
+            const far = sd === 'far', pp = far ? TK.pf : TK.p, E = TK.E * (far ? 0.85 : 1) * (far && T.mix && TK.v ? TK.v.far : 1), r = T.rest, v = TK.v || { sh: 0, el: 0 }, vs = far ? -1 : 1;
             const w0 = clamp(E, 0, 1);
-            S.arms[sd][0] = lerp(S.arms[sd][0], r[0] - (far ? 0.08 : 0) + 0.12 * A * pp, w0);
-            S.arms[sd][1] = lerp(S.arms[sd][1], r[1] + 0.32 * A * pp, w0);
+            S.arms[sd][0] = lerp(S.arms[sd][0], r[0] - (far ? 0.08 : 0) + vs * v.sh + 0.12 * A * pp, w0);
+            S.arms[sd][1] = lerp(S.arms[sd][1], r[1] + vs * v.el + 0.32 * A * pp, w0);
             S.arms[sd][2] = lerp(S.arms[sd][2], (T.chop ? -0.1 : 0.15) + 0.25 * A * pp, w0);
             if (E > 0.45) S.hands[sd] = T.hand;
           }
@@ -1770,7 +1871,7 @@
     // An idle person with look 'v2' who faces a near speaker listens by itself: looks over, nods now and then on a
     // stressed word or a phrase end, lifts the brows, shifts the weight. env.hear() gives the others' lines.
     // Everything is a function of name and time, so a frame is the same whenever it is asked for.
-    const chance = v => { let n = 2166136261; for (const c of String(env.name || skin.name || '') + '|' + v) n = Math.imul(n ^ c.charCodeAt(0), 16777619) >>> 0; return hash(n % 100003); };
+    function chance(v) { let n = 2166136261; for (const c of String(env.name || skin.name || '') + '|' + v) n = Math.imul(n ^ c.charCodeAt(0), 16777619) >>> 0; return hash(n % 100003); }
     // 0 while a scripted line of this actor runs, easing out before it and back in after it (faces and looks aside)
     function freeAt(t) {
       let w = 1;
@@ -1879,7 +1980,7 @@
         chains[name] = { p: W(b.p), a: spec.seg.map((_, i) => wa(b.angle + curl * i)) };
       }
       return { t, f, cx: st.x / k, pel: W(sol.joints.root), chains, lean: S.lean, fling: st.fling || 1,
-        tgt: [S.arms.near[0], S.arms.near[1], S.arms.far[0], S.arms.far[1], S.head, 0, 0, 0] };
+        tgt: (a => [a[0], a[1], a[3], a[4], S.head, 0, 0, 0])(limArm(Math.round(t * 60))) };
     }
     // each segment is a damped pendulum hanging from the end of the one before: a spring pulls it to
     // its rest direction (in the bone's frame), gravity, wind and air drag push it, and the pivot's
@@ -2100,18 +2201,92 @@
     // wrist trails the forearm's swing and overshoots as it stops (a damped spring), and leads it a
     // touch as a move starts. Values on a 1/60 s grid, cached, so sampling stays a pure function of t.
     const handCache = new Map();
-    function handInfo(n) {
+    // the arms and hands of grid frame n (1/60 s), before the speed limit
+    function rec(n) {
       let r = handCache.get(n);
       if (r) return r;
       const c = core(n / 60), S = c.S, cp = ch.parts || {}, hn = Object.assign({}, S.hands);
       if (cp.holdNear && hn.near === 'relaxed') hn.near = 'grip';
       if (cp.holdFar && hn.far === 'relaxed') hn.far = 'grip';
       if (c.held && (hn[c.held.side] === 'relaxed' || hn[c.held.side] === 'open')) hn[c.held.side] = 'grip';   // the hand closes on the prop
-      r = { hn, fa: { near: S.arms.near[0] + S.arms.near[1] - S.lean, far: S.arms.far[0] + S.arms.far[1] - S.lean }, aim: S.aim || {} };
+      if (ch.body) clearArms(c.st, S);
+      const quick = evs.some(e => QUICK.test(e.name || '') && n / 60 >= e.t - 0.1 && n / 60 <= (endOf[e.i] !== undefined ? endOf[e.i] : e.t) + 0.1);
+      r = { hn, a: [...S.arms.near.slice(0, 3), ...S.arms.far.slice(0, 3)], gait: !!c.st.gait, quick, lean: S.lean, aim: S.aim || {} };
       if (handCache.size > 6000) handCache.clear();
       handCache.set(n, r);
       return r;
     }
+    // ---- arms never jump (random access, no delay) ----
+    // Each arm angle is held to a top speed per 1/60 s by the middle of its two speed-limited envelopes
+    // over a window on both sides: a jump becomes a ramp centred on it, motion already under the limit
+    // is left exactly as it was. Walking and running are not limited.
+    const SPEED = [[0.066, 0.1, 0.16], [0.125, 0.16, 0.25]], REACH = 30;
+    const stepMax = (p, q, j) => p.gait && q.gait ? 10 : SPEED[p.quick || q.quick ? 1 : 0][j % 3];
+    const memo = fn => { const m = new Map(); return n => { let v = m.get(n); if (!v) { if (m.size > 6000) m.clear(); m.set(n, v = fn(n)); } return v; }; };
+    const near2pi = (v, ref) => ref + wrapA(v - ref);
+    const envArm = memo(n => {
+      const c = rec(n), out = c.a.slice();
+      for (let j = 0; j < 6; j++) {
+        let hi = c.a[j], lo = c.a[j];
+        for (const dir of [-1, 1]) {
+          let prev = c, u = c.a[j], cum = 0;
+          for (let i = 1; i <= REACH && cum < TAU; i++) {
+            const q = rec(n + dir * i);
+            u = near2pi(q.a[j], u); cum += stepMax(prev, q, j); prev = q;
+            hi = Math.max(hi, u - cum); lo = Math.min(lo, u + cum);
+          }
+        }
+        out[j] = (hi + lo) / 2;
+      }
+      return out;
+    });
+    // round the corners of the ramps (only where the limit was at work)
+    const softArm = memo(n => {
+      const y = envArm(n), out = y.slice();
+      for (let j = 0; j < 6; j++) {
+        let sum = 0, wt = 0, off = 0;
+        for (let i = -4; i <= 4; i++) {
+          const v = near2pi(envArm(n + i)[j], y[j]), w = 5 - Math.abs(i);
+          sum += v * w; wt += w; off = Math.max(off, Math.abs(wrapA(v - rec(n + i).a[j])));
+        }
+        out[j] = y[j] + (sum / wt - y[j]) * clamp(off / 0.05, 0, 1);
+      }
+      return out;
+    });
+    // while an arm travels the upper arm leads by two frames and the forearm follows two behind
+    const limArm = memo(n => {
+      const c = rec(n), out = softArm(n).slice();
+      if (!c.gait) for (const b of [0, 3]) {
+        if (c.aim[b ? 'far' : 'near']) continue;   // a hand sent to a landmark, prop or partner keeps its keys' timing
+        const p = softArm(n - 6), q = softArm(n + 6);
+        const mv = smooth((Math.abs(wrapA(q[b] - p[b])) + Math.abs(q[b + 1] - p[b + 1]) - 0.15) / 0.7);
+        if (mv <= 0) continue;
+        for (const [j, lead] of [[b, 1.6], [b + 1, -1.6]]) {
+          const at = n + lead * mv, i = Math.floor(at), v0 = near2pi(softArm(i)[j], out[j]), v1 = near2pi(softArm(i + 1)[j], v0);
+          out[j] = v0 + (v1 - v0) * (at - i);
+        }
+      }
+      for (let j = 0; j < 6; j++) if (Math.abs(wrapA(out[j] - c.a[j])) < 1e-6) out[j] = c.a[j];
+      return out;
+    });
+    // the limited arms at time t, or null where the limit changes nothing
+    function limitedArms(t) {
+      const x = t * 60, n = Math.abs(x - Math.round(x)) < 1e-6 ? Math.round(x) : Math.floor(x), u = x - n;
+      const a = limArm(n), b = u > 0 ? limArm(n + 1) : a;
+      if (a === null || (a.every((v, j) => v === rec(n).a[j]) && (u <= 0 || b.every((v, j) => v === rec(n + 1).a[j])))) return null;
+      return a.map((v, j) => v + wrapA(b[j] - v) * u);
+    }
+    // a hand on a landmark wobbles a quarter as much, eased in so the arm does not snap when the aim begins
+    function springGain(t, side) {
+      const n = Math.round(t * 60);
+      let a = 0, q = 0;
+      for (let i = -9; i <= 9; i++) { const r = rec(n + i); if (r.aim[side]) a++; if (r.quick) q++; }
+      return (1 - 0.75 * a / 19) * (1 - 0.6 * q / 19);   // and less in quick actions, where the springs would add a jolt
+    }
+    const handInfo = memo(n => {
+      const r = rec(n), a = limArm(n);
+      return { hn: r.hn, aim: r.aim, fa: { near: a[0] + a[1] - r.lean, far: a[3] + a[4] - r.lean } };
+    });
     const WSPR = (() => { const w = [], om = TAU * 3.2, z = 0.45, od = om * Math.sqrt(1 - z * z); let tot = 0;
       for (let i = 0; i <= 18; i++) { const tau = i / 60, v = Math.exp(-z * om * tau) * Math.sin(od * tau + 0.35); w.push(v); tot += v; }
       return w.map(v => v / tot); })();
@@ -2146,11 +2321,20 @@
       const sim = useSim ? simOffsets(t, st.facing) : null;
       if (sim) {
         const o = sim.off, ka = SPR.arms, kh = SPR.head, kt = SPR.torso;
-        const kn = ka * (S.aim && S.aim.near ? 0.25 : 1), kf = ka * (S.aim && S.aim.far ? 0.25 : 1);   // a hand on a landmark barely wobbles
+        const kn = ka * springGain(t, 'near'), kf = ka * springGain(t, 'far');   // a hand on a landmark barely wobbles
         S.arms.near[0] += o[0] * kn; S.arms.near[1] += o[1] * kn; S.arms.far[0] += o[2] * kf; S.arms.far[1] += o[3] * kf;
         S.head += o[4] * kh; S.bend = (S.bend || 0) + o[5] * kt; S.chest = (S.chest || 1) * (1 + o[6] * kt);
       }
       if (ch.body) clearArms(st, S);
+      const lim = limitedArms(t);
+      if (lim) {
+        const o = sim && sim.off, ka = SPR.arms;
+        SIDES.forEach((s, i) => {
+          const g = ka * springGain(t, s);
+          S.arms[s][0] = lim[3 * i] + (o ? o[2 * i] * g : 0); S.arms[s][1] = lim[3 * i + 1] + (o ? o[2 * i + 1] * g : 0); S.arms[s][2] = lim[3 * i + 2];
+        });
+        if (ch.body) clearArms(st, S);
+      }
       const cane = CANE ? caneAt(t, st, S) : null;
       const pose = poseOf(Object.assign({}, st, { S }));
       if (sim && sim.off[7]) pose.skirtSway = sim.off[7];
@@ -2219,6 +2403,7 @@
     return {
       // for tests and tools: where an action's hand targets are (rig coords) and when (s from its start)
       // where a landmark is on the body at time t (rig coords, root at x = 0), as hand targets see it
+      _dbg(n) { return { r: rec(n).a, l: limArm(n), q: rec(n).quick, g: rec(n).gait }; },
       _actionClip(name, args) { const sp = specOf(name); return sp && sp.user ? actionClip(sp.user, Object.assign({}, sp.args, args || {})) : null; },
       landmarkAt(t, side, spec) { const c = core(t); return targetOf(c.S, side, spec); },
       // a landmark of this body in a sample, in stage px (for the partner's hands: docs/PAIRS.md)

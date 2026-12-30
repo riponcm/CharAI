@@ -93,13 +93,13 @@
       ] },
 
     // stop from a run: brace (heel digs in, lean back), slide, stop, overshoot forward, step, settle
-    skid: { dur: 1.35, blendIn: 0.14, fling: 1,
+    skid: { dur: 1.35, blendIn: 0.3, fling: 1,
       lag: { head: 0.06, neck: 0.05, armN: 0.07, armF: 0.1 },
       contacts: { near: [[0.55, 1.35]], far: [[0.55, 0.86], [1.06, 1.35]] },
       keys: [
         { t: 0, x: 0, h: 0.9, lean: 14, bend: 4, near: [0.25, 0.05, 0], far: [-0.3, 0.1, 0], armN: [40, 80, 0], armF: [-40, 80, 0], hands: 'fist' },
-        { t: 0.1, x: 0.38, h: 0.82, lean: -18, bend: -10, chest: 0.92, head: 6, near: [0.5, 0, 24], far: [-0.15, 0, -10], armN: [70, 40, 0], armF: [50, 50, 0], hands: 'open', mouth: 'o' },
-        { t: 0.35, x: 0.95, h: 0.78, lean: -24, bend: -12, chest: 0.9, head: 8, near: [0.5, 0, 26], far: [-0.12, 0, -8], armN: [96, 30, 0], armF: [80, 36, 0] },
+        { t: 0.16, x: 0.38, h: 0.82, lean: -18, bend: -10, chest: 0.92, head: 6, near: [0.5, 0, 24], far: [-0.15, 0, -10], armN: [58, 56, 0], armF: [40, 64, 0], hands: 'open', mouth: 'o' },
+        { t: 0.38, x: 0.95, h: 0.78, lean: -24, bend: -12, chest: 0.9, head: 8, near: [0.5, 0, 26], far: [-0.12, 0, -8], armN: [78, 40, 0], armF: [64, 46, 0] },
         { t: 0.55, flat: true, x: 1.12, h: 0.84, lean: -8, bend: -4, near: [0.42, 0, 0], far: [-0.1, 0, 0], armN: [62, 30, 0], armF: [50, 34, 0] },
         { t: 0.76, x: 1.24, h: 0.9, lean: 19, bend: 13, chest: 1.04, neck: -6, head: -10, armN: [74, 62, 0], armF: [58, 68, 0], mouth: 'open' },
         { t: 0.96, x: 1.29, far: [-0.18, 0.12, 0] },

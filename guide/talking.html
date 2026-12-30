@@ -105,7 +105,7 @@ only; sound is added at render time (section 5).</p>
 <div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Call</th><th scope="col">Channel</th><th scope="col">Meaning</th></tr></thead><tbody>
 <tr><td><code>face(mood, strength=1)</code></td><td>face</td><td>brows, lids, smile and the face swaps of a mood, blended over 0.35 s. Moods: neutral, happy, excited, sad, angry, scared, surprised, determined, tired, proud, shy. strength 0..2</td></tr>
 <tr><td><code>mood(name, strength=1)</code></td><td>mood</td><td>the body's mood (<a href="actions.html"><code>docs/ACTIONS.md</code></a>); it also sets the face, unless a later <code>face</code> line changes it</td></tr>
-<tr><td><code>say(&quot;text&quot;, for=0, track=&quot;&quot;, words=&quot;&quot;, beats=0, style=&quot;&quot;)</code></td><td>say</td><td>speak a line. <code>for</code> = seconds (0 = estimated, about 4.5 syllables a second plus pauses). <code>beats=1</code> adds beat gestures of the near hand; <code>style=calm|excited|whisper|firm</code> makes the body talk in that manner (section 1b)</td></tr>
+<tr><td><code>say(&quot;text&quot;, for=0, track=&quot;&quot;, words=&quot;&quot;, beats=0, style=&quot;&quot;)</code></td><td>say</td><td>speak a line. <code>for</code> = seconds (0 = estimated, about 4.5 syllables a second plus pauses). <code>beats=1</code> adds beat gestures of the near hand; <code>style=calm|excited|whisper|firm|chat|explain|angry</code> makes the body talk in that manner (section 1b)</td></tr>
 </tbody></table></div>
 <p>Speech runs beside everything else: an actor can walk, wave or sit while talking. A new <code>say</code>
 cuts the previous one. Automatic life is always on: blinks (also on every face change), small
@@ -123,7 +123,10 @@ lift; bigger before the first); the weight settles to the other side at each phr
 the listener while a phrase forms and come back for its stressed words; head nods and brow lifts
 mark stressed syllables. <code>style=</code> sets the manner (<code>style</code> wins over <code>beats</code>):</p>
 <div class="s-table" tabindex="0"><table><thead><tr><th scope="col">style</th><th scope="col">hands</th><th scope="col">face and body</th></tr></thead><tbody>
-<tr><td>(none)</td><td>none (<code>beats=1</code>: near hand, small)</td><td>breath, gaze, weight shift, nods</td></tr>
+<tr><td>(none)</td><td>one small stroke a phrase on a stressed word, near hand mostly, far hand sometimes, rest between (<code>beats=0</code> written: still; <code>beats=1</code>: near hand, small)</td><td>breath, gaze, weight shift, nods</td></tr>
+<tr><td><code>chat</code></td><td>open palm, mixed hands, no two strokes alike</td><td>friendly, soft brows, weight shifts</td></tr>
+<tr><td><code>explain</code></td><td>both hands in front of the chest, wider strokes</td><td>gaze partly on the listener</td></tr>
+<tr><td><code>angry</code></td><td>fists, firm down-strokes</td><td>leans in, brows knit, lids narrow, deep breath</td></tr>
 <tr><td><code>calm</code></td><td>near hand low at the belly, cupped palm up; small down-strokes on stressed syllables at least 0.55 s apart</td><td>gaze leaves and returns, soft brows</td></tr>
 <tr><td><code>excited</code></td><td>both hands up at the chest, open; big strokes at least 0.34 s apart; rises on each stroke</td><td>brows high on stress, lids wide, mouth opens wider, deep breath, leans back</td></tr>
 <tr><td><code>whisper</code></td><td>near hand beside the mouth, flat, on the listener's side</td><td>leans in, neck forward, mouth half open, eyes dart</td></tr>

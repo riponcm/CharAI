@@ -102,3 +102,34 @@ test('an action started while sitting keeps the sit and plays its upper body', (
   const sat = A.sample(2.0).pose.root[1];
   for (let t = 2.2; t < 4; t += 0.1) assert.ok(A.sample(t).pose.root[1] < sat + 0.15 * L, `stays seated at ${t.toFixed(1)}`);
 });
+
+// the dances (docs/ACTIONS.md: tempo, vary)
+const dance = (act, name, body) => {
+  const P = CharScript.parse(`film "t" 30s\nstage width=5000 ground=600 scale=60\nactor ${name} = skin ${body} at 800\n0.4 ${name}: ${act}\n`);
+  return { P, A: CharStage.compile(P, lib).actors[0] };
+};
+const poseAt = (A, t) => JSON.stringify(A.perf.sample(t).pose);
+const DANCES = ['dance', 'disco', 'twist', 'armsup'];
+
+test('dances last what for= says, on a toddler and a big man alike (one tempo)', () => {
+  const tempo = b => CharStage.compile(CharScript.parse(`film "t" 9s\nactor A = skin ${b} at 500\n`), lib).actors[0].perf.timeScale;
+  assert.notStrictEqual(tempo('classic-tot'), tempo('classic-titan'), 'these two bodies have different tempos of their own');
+  for (const act of DANCES) {
+    let last = null;
+    for (const secs of [4, 8, 12]) {
+      const ends = ['classic-tot', 'classic-titan'].map(b => dance(`${act}(for=${secs})`, 'A', b).P.statements.find(s => s.kind === 'actor').end - 0.4);
+      assert.strictEqual(ends[0].toFixed(3), ends[1].toFixed(3), `${act}: one length on both bodies`);
+      assert.ok(ends[0] >= secs && ends[0] < secs + 2, `${act}(for=${secs}) lasts ${ends[0].toFixed(2)}`);   // the way back to standing comes after
+      if (last !== null) assert.ok(Math.abs(ends[0] - last - 4) < 1e-6, `${act}: 4 more seconds of for= are 4 more seconds of dancing`);
+      last = ends[0];
+    }
+  }
+});
+
+test('dancers are not clones: two actors differ, the same actor twice is identical', () => {
+  for (const act of DANCES) {
+    const frames = name => { const { A } = dance(`${act}(for=8)`, name, 'classic-vera'); return [2.2, 3.1, 4.6, 6.3].map(t => poseAt(A, t)); };
+    assert.deepStrictEqual(frames('Kai'), frames('Kai'), `${act}: the same every time`);
+    assert.notDeepStrictEqual(frames('Kai'), frames('Mia'), `${act}: two actors differ`);
+  }
+});

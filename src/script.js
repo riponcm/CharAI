@@ -67,7 +67,7 @@
     blow: { channel: 'blow', args: { amount: 0.3, over: 1, from: 'right' }, doc: 'a steady wind from now on, reached over `over` s; amount 0 = calm' },
   };
   const LEVELS = ['head', 'chin', 'chest', 'waist', 'hip', 'thigh', 'knee', 'feet'];
-  const ENUMS = { 'frame.top': LEVELS, 'frame.bottom': LEVELS, 'fade.dir': ['in', 'out'], 'show.at': ['bottom', 'top'], 'gust.from': ['left', 'right'], 'blow.from': ['left', 'right'], 'walk.gait': ['', 'normal', 'stroll', 'hurry', 'trudge', 'carry'], 'enter.gait': ['', 'normal', 'stroll', 'hurry', 'trudge', 'carry'], 'say.style': ['', 'calm', 'excited', 'whisper', 'firm'] };
+  const ENUMS = { 'frame.top': LEVELS, 'frame.bottom': LEVELS, 'fade.dir': ['in', 'out'], 'show.at': ['bottom', 'top'], 'gust.from': ['left', 'right'], 'blow.from': ['left', 'right'], 'walk.gait': ['', 'normal', 'stroll', 'hurry', 'trudge', 'carry'], 'enter.gait': ['', 'normal', 'stroll', 'hurry', 'trudge', 'carry'], 'say.style': ['', 'calm', 'excited', 'whisper', 'firm', 'chat', 'explain', 'angry'] };
   const PLACE_KEYS = { to: 1, at: 1, from: 1, target: 1, by: 1, on: 1 };   // keys that accept names of places or things
   const LOOK_WORDS = ['up', 'down', 'front', 'back', 'left', 'right'];
 
@@ -175,6 +175,7 @@
       args[k] = g.v; out[k] = g.v;
     }
     for (const k of ['on', 'prop']) if (k in given && !(k in schema.args) && given[k].kind !== 'bad') { args[k] = given[k].v; out[k] = given[k].v; }
+    if (raw.name === 'say' && !('beats' in given)) delete args.beats;   // not written: quiet gestures; beats=0 keeps the hands still
     return { args, given: out, errs };
   }
 

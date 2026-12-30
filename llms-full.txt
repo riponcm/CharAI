@@ -30,20 +30,29 @@ Your AI agent describes a person or an animal in one small file. You direct it w
 
 ## The films that set the look
 
-<p align="center">
-  <a href="https://charai.dev/watch/the-firefly.html"><img src="https://charai.dev/media/the-firefly.webp" width="100%" alt="The Firefly: a girl above a city at dusk reaches for a firefly, a cat springs onto her head, and the firefly lands on her nose"></a>
-</p>
+<table>
+<tr>
+<td width="50%"><a href="https://charai.dev/watch/the-firefly.html"><img src="https://charai.dev/media/the-firefly.webp" width="100%" alt="The Firefly: a girl above a city at dusk reaches for a firefly, a cat springs onto her head, and the firefly lands on her nose"></a></td>
+<td width="50%"><a href="https://charai.dev/playground/"><img src="https://charai.dev/media/rooftop-party.webp" width="100%" alt="Rooftop party: Mia, Kai, Gran, the knight and a robot dance under string lights on a rooftop at dusk while a cat watches from the wall"></a></td>
+</tr>
+<tr>
+<td align="center"><b>The Firefly</b>: the film where Mia began</td>
+<td align="center"><b>Rooftop party</b>: same roof, now with friends. <a href="https://charai.dev/playground/">Make them dance yourself</a></td>
+</tr>
+</table>
 
 <table>
 <tr>
 <td width="56%"><a href="https://charai.dev/watch/natural-walk.html"><img src="https://charai.dev/media/natural-walk.webp" width="100%" alt="Natural walk: bare feet on sand, then a man walking and breaking into a run along a beach"></a></td>
 <td>
 
-Claude Opus 5.6 drew both films in code, with no image or video model.
+Claude Opus 5.6 drew The Firefly and Natural walk in code, with no image or video model.
 
 **[The Firefly](https://charai.dev/watch/the-firefly.html)** gave every character its style, and its girl became `mia`. **[Natural walk](https://charai.dev/watch/natural-walk.html)** gave every person their feet, hands and walk.
 
-The scenery and lighting were drawn for these two films only. CharAI animates the characters; the scenery is yours.
+In **Rooftop party**, five characters from the library do the engine's own dances: `dance()`, `disco()`, `twist()` and `armsup()`. They keep the same beat, and each one moves a little differently.
+
+The scenery and lighting were drawn for these films only. CharAI animates the characters; the scenery is yours.
 
 </td>
 </tr>
@@ -682,7 +691,7 @@ Calls on one line start together and use different channels. Actor channels: `bo
 | --- | --- |
 | moving | `walk(to, speed=1, gait=stroll\|hurry\|trudge\|carry)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` (other way) `turn(to=front\|threequarter\|side)` `bounce(times=3)` |
 | poses | `idle()` `stand()` `kneel()` `crouch()` `sit(on=0)` `recoil()` |
-| gestures | `wave(hand=near\|far\|both)` `hi()` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `jumpjoy()` `bow()` `shrug()` `clap(times=4, beat=0.34)` `dance()` `skip()` `thumbsup()` `namaste()` `bless(for=2)` `meditate()` (sits cross-legged) `playflute(for=3)` `salute()` `think()` `yawn()` `cry()` `gasp()` `laugh()` `facepalm()` `armscrossed()` `handsonhips()` `count(n=3)` `explain(for)` `beckon()` `dismiss()` `shakehead()` `tantrum()` `stumble()` `tripfall()` (all files in `actions/`) |
+| gestures | `wave(hand=near\|far\|both)` `hi()` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `jumpjoy()` `bow()` `shrug()` `clap(times=4, beat=0.34)` `dance()` `disco()` `twist()` `armsup()` (the four dances: write `for=4`, `8`, `12`; one beat is 0.5 s) `skip()` `thumbsup()` `namaste()` `bless(for=2)` `meditate()` (sits cross-legged) `playflute(for=3)` `salute()` `think()` `yawn()` `cry()` `gasp()` `laugh()` `facepalm()` `armscrossed()` `handsonhips()` `count(n=3)` `explain(for)` `beckon()` `dismiss()` `shakehead()` `tantrum()` `stumble()` `tripfall()` (all files in `actions/`) |
 | with a thing in `wear.hold` | `ready(for=2)` `swing(times=1, hands=2)` (the blow lands after 0.7 to 1.2 s, later for the heavy and old) `sweep(for=3)` (a broom): both hands on the sword, axe, staff or broom; `dribble(for=3)` a basketball; `throwball()` a football, baseball or basketball; `playtrumpet(for=3)` |
 | feelings | `mood(name, strength=1)` neutral happy sad angry scared tired proud shy; `face(mood, strength=1)` adds excited surprised determined |
 | face, speech | `look(at=front)` a name or up down front back; `nod()`; `say("text", for=0, beats=0, style=calm\|excited\|whisper\|firm)` |
@@ -2998,6 +3007,11 @@ it), `explain(for=0)` (both hands: offer palms up, size, set down, turn over), `
 
 `stumble()` catches a toe, takes two quick steps and wobbles; one foot is always on the ground.
 
+Dance moves share one beat (120 a minute, beat 1 at 0.5 s after the line starts) and one tempo on every
+body. Write `for=4` (or 8, 12) and start the next move exactly that many seconds later: `0.5 Mia: dance(for=4)`,
+`4.5 Mia: disco(for=4)`. Read best after `turn(to=threequarter)`: `dance()` (step-touch groove), `disco()`
+(hand on hip, point up and across), `twist()` (sinks and rises over 8 beats), `armsup()` (hands high, swaying).
+
 ## 2. Moods
 
 `Mia: mood(sad)` or `mood(name=angry, strength=1.5)` colours everything she does until the next
@@ -3055,6 +3069,8 @@ file must match the file name.
 | `step` | none | body: a step `{ ahead, height }` in leg lengths in front; feet go onto it with `footNear: 'step'` |
 | `wall` | none | a wall this many leg lengths ahead (negative = behind) for the `wall` landmarks |
 | `contact` | false | `true`: the hands touch the head or body on purpose; the keep-out leaves them alone all through |
+| `tempo` | | 'fixed': one tempo for every body and mood (no weight, age or mood timing), so actors stay on a beat |
+| `vary` | 0 | 1: actors are not clones. By name and skin (no random numbers) each one swings, dips and sways a little more or less and trails head and arms up to 0.06 s; about half use the file's `other` keys (a second key list, for starting on the other side) |
 | `from` | | 'any': start from whatever pose the actor is in (else a sitting or lying actor stands first, unless the first key has a `pose`) |
 | `anticipation`, `settle`, `overlap` | 1 | 0..2: the counter-move before the first key, the overshoot after the last, how much head and arms trail |
 | `face` | none | a mood face while it plays (`happy`, `sad`, ...) |
@@ -3180,7 +3196,7 @@ only; sound is added at render time (section 5).
 | --- | --- | --- |
 | `face(mood, strength=1)` | face | brows, lids, smile and the face swaps of a mood, blended over 0.35 s. Moods: neutral, happy, excited, sad, angry, scared, surprised, determined, tired, proud, shy. strength 0..2 |
 | `mood(name, strength=1)` | mood | the body's mood (`docs/ACTIONS.md`); it also sets the face, unless a later `face` line changes it |
-| `say("text", for=0, track="", words="", beats=0, style="")` | say | speak a line. `for` = seconds (0 = estimated, about 4.5 syllables a second plus pauses). `beats=1` adds beat gestures of the near hand; `style=calm\|excited\|whisper\|firm` makes the body talk in that manner (section 1b) |
+| `say("text", for=0, track="", words="", beats=0, style="")` | say | speak a line. `for` = seconds (0 = estimated, about 4.5 syllables a second plus pauses). `beats=1` adds beat gestures of the near hand; `style=calm\|excited\|whisper\|firm\|chat\|explain\|angry` makes the body talk in that manner (section 1b) |
 
 Speech runs beside everything else: an actor can walk, wave or sit while talking. A new `say`
 cuts the previous one. Automatic life is always on: blinks (also on every face change), small
@@ -3205,7 +3221,10 @@ mark stressed syllables. `style=` sets the manner (`style` wins over `beats`):
 
 | style | hands | face and body |
 | --- | --- | --- |
-| (none) | none (`beats=1`: near hand, small) | breath, gaze, weight shift, nods |
+| (none) | one small stroke a phrase on a stressed word, near hand mostly, far hand sometimes, rest between (`beats=0` written: still; `beats=1`: near hand, small) | breath, gaze, weight shift, nods |
+| `chat` | open palm, mixed hands, no two strokes alike | friendly, soft brows, weight shifts |
+| `explain` | both hands in front of the chest, wider strokes | gaze partly on the listener |
+| `angry` | fists, firm down-strokes | leans in, brows knit, lids narrow, deep breath |
 | `calm` | near hand low at the belly, cupped palm up; small down-strokes on stressed syllables at least 0.55 s apart | gaze leaves and returns, soft brows |
 | `excited` | both hands up at the chest, open; big strokes at least 0.34 s apart; rises on each stroke | brows high on stress, lids wide, mouth opens wider, deep breath, leans back |
 | `whisper` | near hand beside the mouth, flat, on the listener's side | leans in, neck forward, mouth half open, eyes dart |

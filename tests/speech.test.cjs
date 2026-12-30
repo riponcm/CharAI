@@ -52,6 +52,18 @@ test('a skin with only an open and a closed mouth still talks; the mannequin dra
   assert.ok(mouths.size >= 8, 'nine distinct mouth shapes from numbers');
 });
 
+test('talking moves the hands again after a contact action (gasp)', () => {
+  require('../actions/gasp.js');
+  const travel = style => {
+    const P = CharPerform.compile(mannequin, [{ t: 0, action: 'gasp', args: {} }, { t: 5, action: 'say', args: Object.assign({ text: 'I told you this would happen, and nobody listened to me.' }, style) }], { ground: 500, x: 300, scale: 60 });
+    let prev, sum = 0;
+    for (let t = 5; t < 8; t += 1 / 30) { const a = P.sample(t).pose.arms.near, v = [a.shoulder, a.elbow]; if (prev) sum += Math.abs(v[0] - prev[0]) + Math.abs(v[1] - prev[1]); prev = v; }
+    return sum;
+  };
+  for (const a of [{}, { beats: 1 }, { style: 'calm' }]) assert.ok(travel(a) > 1, JSON.stringify(a) + ' ' + travel(a));
+  assert.ok(travel({ beats: 0 }) < travel({}), 'beats=0 keeps the hands still');
+});
+
 test('speech: deterministic, nods on stress, rests after the line', () => {
   const evs = [{ t: 0.3, action: 'face', args: { mood: 'happy' } }, { t: 0.4, action: 'say', args: { text: 'Good morning, little one!', for: 1.8 } }];
   const A = CharPerform.compile(mannequin, evs, { ground: 500, x: 300, scale: 60 }), B = CharPerform.compile(mannequin, evs, { ground: 500, x: 300, scale: 60 });

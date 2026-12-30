@@ -9,7 +9,7 @@ only; sound is added at render time (section 5).
 | --- | --- | --- |
 | `face(mood, strength=1)` | face | brows, lids, smile and the face swaps of a mood, blended over 0.35 s. Moods: neutral, happy, excited, sad, angry, scared, surprised, determined, tired, proud, shy. strength 0..2 |
 | `mood(name, strength=1)` | mood | the body's mood (`docs/ACTIONS.md`); it also sets the face, unless a later `face` line changes it |
-| `say("text", for=0, track="", words="", beats=0, style="")` | say | speak a line. `for` = seconds (0 = estimated, about 4.5 syllables a second plus pauses). `beats=1` adds beat gestures of the near hand; `style=calm\|excited\|whisper\|firm` makes the body talk in that manner (section 1b) |
+| `say("text", for=0, track="", words="", beats=0, style="")` | say | speak a line. `for` = seconds (0 = estimated, about 4.5 syllables a second plus pauses). `beats=1` adds beat gestures of the near hand; `style=calm\|excited\|whisper\|firm\|chat\|explain\|angry` makes the body talk in that manner (section 1b) |
 
 Speech runs beside everything else: an actor can walk, wave or sit while talking. A new `say`
 cuts the previous one. Automatic life is always on: blinks (also on every face change), small
@@ -34,7 +34,10 @@ mark stressed syllables. `style=` sets the manner (`style` wins over `beats`):
 
 | style | hands | face and body |
 | --- | --- | --- |
-| (none) | none (`beats=1`: near hand, small) | breath, gaze, weight shift, nods |
+| (none) | one small stroke a phrase on a stressed word, near hand mostly, far hand sometimes, rest between (`beats=0` written: still; `beats=1`: near hand, small) | breath, gaze, weight shift, nods |
+| `chat` | open palm, mixed hands, no two strokes alike | friendly, soft brows, weight shifts |
+| `explain` | both hands in front of the chest, wider strokes | gaze partly on the listener |
+| `angry` | fists, firm down-strokes | leans in, brows knit, lids narrow, deep breath |
 | `calm` | near hand low at the belly, cupped palm up; small down-strokes on stressed syllables at least 0.55 s apart | gaze leaves and returns, soft brows |
 | `excited` | both hands up at the chest, open; big strokes at least 0.34 s apart; rises on each stroke | brows high on stress, lids wide, mouth opens wider, deep breath, leans back |
 | `whisper` | near hand beside the mouth, flat, on the listener's side | leans in, neck forward, mouth half open, eyes dart |

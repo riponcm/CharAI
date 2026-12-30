@@ -122,6 +122,10 @@ it), <code>explain(for=0)</code> (both hands: offer palms up, size, set down, tu
 (point, then beckon with the same raised hand), <code>beckon(times=3)</code> (palm up, fingers curl),
 <code>dismiss()</code> (a backhand flick), <code>shakehead(times=3)</code>.</p>
 <p><code>stumble()</code> catches a toe, takes two quick steps and wobbles; one foot is always on the ground.</p>
+<p>Dance moves share one beat (120 a minute, beat 1 at 0.5 s after the line starts) and one tempo on every
+body. Write <code>for=4</code> (or 8, 12) and start the next move exactly that many seconds later: <code>0.5 Mia: dance(for=4)</code>,
+<code>4.5 Mia: disco(for=4)</code>. Read best after <code>turn(to=threequarter)</code>: <code>dance()</code> (step-touch groove), <code>disco()</code>
+(hand on hip, point up and across), <code>twist()</code> (sinks and rises over 8 beats), <code>armsup()</code> (hands high, swaying).</p>
 <h2 id="2-moods">2. Moods</h2>
 <p><code>Mia: mood(sad)</code> or <code>mood(name=angry, strength=1.5)</code> colours everything she does until the next
 <code>mood</code> line: posture, head, arms, step length and tempo, arm swing, action speed, face. It
@@ -166,6 +170,8 @@ file must match the file name.</p>
 <tr><td><code>step</code></td><td>none</td><td>body: a step <code>{ ahead, height }</code> in leg lengths in front; feet go onto it with <code>footNear: 'step'</code></td></tr>
 <tr><td><code>wall</code></td><td>none</td><td>a wall this many leg lengths ahead (negative = behind) for the <code>wall</code> landmarks</td></tr>
 <tr><td><code>contact</code></td><td>false</td><td><code>true</code>: the hands touch the head or body on purpose; the keep-out leaves them alone all through</td></tr>
+<tr><td><code>tempo</code></td><td></td><td>'fixed': one tempo for every body and mood (no weight, age or mood timing), so actors stay on a beat</td></tr>
+<tr><td><code>vary</code></td><td>0</td><td>1: actors are not clones. By name and skin (no random numbers) each one swings, dips and sways a little more or less and trails head and arms up to 0.06 s; about half use the file's <code>other</code> keys (a second key list, for starting on the other side)</td></tr>
 <tr><td><code>from</code></td><td></td><td>'any': start from whatever pose the actor is in (else a sitting or lying actor stands first, unless the first key has a <code>pose</code>)</td></tr>
 <tr><td><code>anticipation</code>, <code>settle</code>, <code>overlap</code></td><td>1</td><td>0..2: the counter-move before the first key, the overshoot after the last, how much head and arms trail</td></tr>
 <tr><td><code>face</code></td><td>none</td><td>a mood face while it plays (<code>happy</code>, <code>sad</code>, ...)</td></tr>
