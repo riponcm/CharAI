@@ -1,0 +1,64 @@
+{
+ "name": "mara",
+ "note": "a ship captain in a long red coat",
+ "stance": "hip",
+ "lean": 1,
+ "body": {
+  "age": "adult",
+  "height": 1.76,
+  "weight": 0.24
+ },
+ "manner": {
+  "energy": 0.6,
+  "weight": 0.55
+ },
+ "skin": "#d99a72",
+ "face": {
+  "cheek": 0.98,
+  "jaw": 1.02,
+  "chin": 1.05,
+  "chinW": 0.95,
+  "freckles": true,
+  "eyes": {
+   "color": "grey",
+   "lashes": true,
+   "lid": 0.06
+  },
+  "nose": {
+   "l": 1.08,
+   "w": 0.95
+  },
+  "lips": "#a8463f",
+  "brow": {
+   "t": 1.15
+  },
+  "lines": 0.15
+ },
+ "hair": {
+  "style": "ponytail",
+  "color": "#7a3a20",
+  "ties": "#2f3f63"
+ },
+ "wear": {
+  "shirt": {
+   "color": "#efe4cc",
+   "sleeves": "long",
+   "collar": "open"
+  },
+  "coat": {
+   "color": "#7d2a34",
+   "length": 1.35,
+   "buttons": "#d9b45a",
+   "trim": "#d9b45a"
+  },
+  "sash": "#2c5a6a",
+  "trousers": {
+   "color": "#3a3440",
+   "length": "long"
+  },
+  "shoes": {
+   "style": "boot",
+   "color": "#3d2a28"
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "name": "emil",
+ "note": "an old clockmaker with a long white beard",
+ "stance": "clasp",
+ "lean": 1,
+ "body": {
+  "age": "old",
+  "height": 1.68,
+  "weight": 0.26,
+  "hunch": 0.1
+ },
+ "manner": {
+  "energy": 0.25,
+  "weight": 0.4
+ },
+ "skin": "#e0a885",
+ "face": {
+  "beard": "#e4ded6",
+  "beardCut": "long",
+  "lines": 1,
+  "glasses": "#3a2c2a",
+  "eyes": {
+   "color": "blue",
+   "size": 0.9,
+   "lid": 0.14
+  },
+  "nose": {
+   "w": 1.15,
+   "l": 1.12
+  },
+  "brow": {
+   "t": 1.4
+  },
+  "blush": 0.9
+ },
+ "hair": {
+  "style": "crop",
+  "color": "#dcd6cf",
+  "hat": {
+   "style": "flatcap",
+   "color": "#6f6a52"
+  }
+ },
+ "wear": {
+  "shirt": {
+   "color": "#e8dcc0",
+   "sleeves": "long",
+   "collar": "open"
+  },
+  "coat": {
+   "color": "#5a4636",
+   "length": 0,
+   "sleeveless": true,
+   "buttons": "#d0a24a"
+  },
+  "trousers": {
+   "color": "#4a5048",
+   "length": "long"
+  },
+  "shoes": {
+   "style": "shoe",
+   "color": "#3f2c28"
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "name": "meera",
+ "note": "a teacher in a teal sari",
+ "stance": "clasp",
+ "lean": 0,
+ "body": {
+  "age": "adult",
+  "height": 1.63,
+  "weight": 0.28
+ },
+ "manner": {
+  "energy": 0.5,
+  "weight": 0.4
+ },
+ "skin": "#b87a50",
+ "face": {
+  "cheek": 1.03,
+  "jaw": 0.93,
+  "chinW": 0.88,
+  "bindi": "#b3202c",
+  "earring": "#e2b03c",
+  "eyes": {
+   "color": "brown",
+   "size": 1.1,
+   "lashes": true
+  },
+  "nose": {
+   "w": 0.92,
+   "l": 0.92
+  },
+  "lips": "#a63d3d",
+  "brow": {
+   "t": 1.15
+  }
+ },
+ "hair": {
+  "style": "braid",
+  "color": "#21161a",
+  "ties": "#e0a030"
+ },
+ "wear": {
+  "shirt": {
+   "color": "#c8553a",
+   "sleeves": "short"
+  },
+  "skirt": {
+   "color": "#1f7a78",
+   "length": 1.8,
+   "trim": "#e2b03c"
+  },
+  "drape": {
+   "color": "#1f7a78",
+   "trim": "#e2b03c"
+  },
+  "shoes": {
+   "style": "shoe",
+   "color": "#7a4a33"
+  }
+ }
+}

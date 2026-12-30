@@ -1,0 +1,64 @@
+{
+ "name": "finn",
+ "note": "a lighthouse keeper in a yellow coat",
+ "stance": "hang",
+ "lean": 0,
+ "body": {
+  "age": "adult",
+  "height": 1.8,
+  "weight": 0.5,
+  "belly": 0.3
+ },
+ "manner": {
+  "energy": 0.35,
+  "weight": 0.75
+ },
+ "skin": "#e3a57e",
+ "face": {
+  "cheek": 1.06,
+  "jaw": 1.1,
+  "lines": 0.55,
+  "beard": "#8d8378",
+  "beardCut": "full",
+  "eyes": {
+   "color": "blue",
+   "size": 0.92
+  },
+  "nose": {
+   "w": 1.35,
+   "red": true
+  },
+  "brow": {
+   "t": 1.4
+  }
+ },
+ "hair": {
+  "style": "crop",
+  "color": "#8d8378",
+  "hat": {
+   "style": "beanie",
+   "color": "#b5432c"
+  }
+ },
+ "wear": {
+  "shirt": {
+   "color": "#2f4a5c",
+   "sleeves": "long",
+   "knit": true
+  },
+  "coat": {
+   "color": "#d9a02e",
+   "length": 1,
+   "pockets": true,
+   "buttons": "#3a2c2a"
+  },
+  "trousers": {
+   "color": "#4a4a52",
+   "length": "long"
+  },
+  "shoes": {
+   "style": "boot",
+   "color": "#2f4038"
+  }
+ }
+}

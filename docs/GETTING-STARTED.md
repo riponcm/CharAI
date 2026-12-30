@@ -12,7 +12,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set src src-human src-extra skins extras actions scenes tools examples films dist docs/cases
+   git sparse-checkout set src src-human src-extra src-painted skins extras actions scenes tools examples films dist docs/cases
    ```
    This leaves out the gallery videos and pictures, so it downloads about 5 MB instead of well over 100. To get everything later, run `git sparse-checkout disable` in the folder. To update, run `git pull`.
 
@@ -35,7 +35,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI CharAI
    cd CharAI
-   git sparse-checkout set src src-human src-extra skins extras actions scenes tools examples films dist docs/cases
+   git sparse-checkout set src src-human src-extra src-painted skins extras actions scenes tools examples films dist docs/cases
    npm install
    ```
 2. Check and render the smallest film:

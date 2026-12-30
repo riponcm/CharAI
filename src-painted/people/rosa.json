@@ -1,0 +1,61 @@
+{
+ "name": "rosa",
+ "note": "a dancer in a spotted dress",
+ "lean": 1,
+ "body": {
+  "age": "adult",
+  "height": 1.68,
+  "weight": 0.22
+ },
+ "manner": {
+  "energy": 0.85,
+  "weight": 0.25
+ },
+ "skin": "#a3683f",
+ "face": {
+  "cheek": 1.02,
+  "jaw": 0.9,
+  "chin": 0.95,
+  "chinW": 0.85,
+  "earring": "#c9372c",
+  "eyes": {
+   "color": "green",
+   "size": 1.12,
+   "lashes": true
+  },
+  "nose": {
+   "w": 1.02,
+   "l": 0.9
+  },
+  "mouth": {
+   "w": 1.1
+  },
+  "lips": "#b8342f",
+  "brow": {
+   "t": 1.1
+  }
+ },
+ "hair": {
+  "style": "curly",
+  "color": "#3a2018",
+  "size": 1.28
+ },
+ "wear": {
+  "shirt": {
+   "color": "#c23b2e",
+   "sleeves": "short"
+  },
+  "skirt": {
+   "color": "#c23b2e",
+   "length": 1.2,
+   "bodice": true,
+   "dots": "#fbeccb",
+   "wide": 1.15
+  },
+  "belt": "#3a2622",
+  "shoes": {
+   "style": "shoe",
+   "color": "#3a2622"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+film "Tea time" 11.6s
+actor Raj = painted raj at 0
+actor Meera = painted meera at 370 facing left
+actor Tilda = painted tilda at 1080 facing left
+0    Raj: face(happy), turn(to=threequarter)
+0    Meera: turn(to=threequarter), face(happy)
+0    Tilda: walk(to=720)
+1.4  Raj: say("Hot tea, fresh from the pot!")
+3.2  Tilda: turn(to=threequarter), face(happy)
+4.2  Tilda: wave()
+4.8  Raj: wave()
+6.4  Meera: nod()
+7.4  Tilda: dance(for=4)
+7.8  Raj: dance(for=3.6)

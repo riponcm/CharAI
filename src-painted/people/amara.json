@@ -1,0 +1,79 @@
+{
+ "name": "amara",
+ "note": "a healer in a purple dress and orange headwrap",
+ "stance": "clasp",
+ "lean": 0,
+ "body": {
+  "age": "adult",
+  "height": 1.74,
+  "weight": 0.45
+ },
+ "manner": {
+  "energy": 0.4,
+  "weight": 0.6
+ },
+ "skin": "#6b4030",
+ "face": {
+  "cheek": 1.08,
+  "jaw": 1.02,
+  "chinW": 1.05,
+  "earring": "#e2b03c",
+  "eyes": {
+   "color": "brown",
+   "size": 1.04,
+   "lashes": true
+  },
+  "nose": {
+   "w": 1.25,
+   "l": 0.95
+  },
+  "mouth": {
+   "w": 1.08
+  },
+  "lips": "#8d3a35",
+  "lines": 0.25
+ },
+ "hair": {
+  "style": "curly",
+  "color": "#1d1416",
+  "size": 0.9,
+  "hat": {
+   "style": "headwrap",
+   "color": "#d2662c",
+   "band": "#f0c65a"
+  }
+ },
+ "wear": {
+  "shirt": {
+   "color": "#5a2f6b",
+   "sleeves": "long"
+  },
+  "skirt": {
+   "color": "#5a2f6b",
+   "length": 1.75,
+   "bodice": true,
+   "bands": [
+    [
+     0.7,
+     "#f0c65a",
+     14
+    ],
+    [
+     0.78,
+     "#d2662c",
+     10
+    ],
+    [
+     0.9,
+     "#f0c65a",
+     14
+    ]
+   ]
+  },
+  "sash": "#d2662c",
+  "shoes": {
+   "style": "shoe",
+   "color": "#4a3028"
+  }
+ }
+}

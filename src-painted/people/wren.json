@@ -1,0 +1,55 @@
+{
+ "name": "wren", "note": "a young map-maker who travels on foot",
+ "stance": "strap",
+ "body": {
+  "age": "teen",
+  "height": 1.69,
+  "weight": 0.12
+ },
+ "manner": {
+  "energy": 0.6,
+  "weight": 0.35
+ },
+ "skin": "#c67a52",
+ "face": {
+  "freckles": true,
+  "eyes": {
+   "color": "green"
+  }
+ },
+ "hair": {
+  "style": "swept",
+  "color": "#4a2520",
+  "streak": "#c98f56"
+ },
+ "wear": {
+  "shirt": {
+   "color": "#e3d3b0",
+   "sleeves": "rolled"
+  },
+  "skirt": {
+   "color": "#3f6a5c",
+   "length": 0.62,
+   "hem": "torn",
+   "bodice": true,
+   "laces": true
+  },
+  "trousers": {
+   "color": "#4a3a35",
+   "length": "knee"
+  },
+  "wraps": "#a3947f",
+  "shoes": {
+   "style": "boot",
+   "color": "#74482f"
+  },
+  "belt": "#5d3826",
+  "buckle": "compass",
+  "strap": "#6d432b",
+  "bracer": "#6d432b",
+  "bag": true,
+  "map": true,
+  "cloak": "#363743",
+  "cowl": "#b5432c"
+ }
+}

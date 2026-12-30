@@ -1,0 +1,64 @@
+{
+ "name": "leo",
+ "note": "a boy of 8 who climbs every tree",
+ "lean": 1,
+ "body": {
+  "age": "child",
+  "height": 1.24,
+  "weight": 0.14,
+  "head": 1.12
+ },
+ "manner": {
+  "energy": 0.9,
+  "weight": 0.15
+ },
+ "skin": "#d99c6c",
+ "face": {
+  "cheek": 0.98,
+  "jaw": 0.95,
+  "chin": 0.86,
+  "gap": true,
+  "freckles": true,
+  "eyes": {
+   "color": "green",
+   "size": 1.16,
+   "y": 8
+  },
+  "nose": {
+   "w": 0.88,
+   "l": 0.65,
+   "y": 4
+  },
+  "mouth": {
+   "w": 0.95,
+   "y": 2
+  },
+  "brow": {
+   "t": 0.9,
+   "y": -2
+  }
+ },
+ "hair": {
+  "style": "messy",
+  "color": "#9a5a2a"
+ },
+ "wear": {
+  "shirt": {
+   "color": "#e6d8b4",
+   "sleeves": "short",
+   "stripes": "#c9503a"
+  },
+  "trousers": {
+   "color": "#4f6a4a",
+   "length": "knee"
+  },
+  "socks": {
+   "color": "#e8dcc0",
+   "length": 0.4
+  },
+  "shoes": {
+   "style": "shoe",
+   "color": "#7a4a30"
+  }
+ }
+}

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://charai.dev/</loc></url>
+  <url><loc>https://charai.dev/painted/</loc></url>
   <url><loc>https://charai.dev/guide/</loc></url>
   <url><loc>https://charai.dev/guide/claude-code.html</loc></url>
   <url><loc>https://charai.dev/guide/getting-started.html</loc></url>
@@ -11,6 +12,7 @@
   <url><loc>https://charai.dev/guide/props.html</loc></url>
   <url><loc>https://charai.dev/guide/long-films.html</loc></url>
   <url><loc>https://charai.dev/guide/make-a-person.html</loc></url>
+  <url><loc>https://charai.dev/guide/painted-people.html</loc></url>
   <url><loc>https://charai.dev/guide/make-a-stick-figure.html</loc></url>
   <url><loc>https://charai.dev/guide/make-an-animal.html</loc></url>
   <url><loc>https://charai.dev/guide/your-own-page.html</loc></url>

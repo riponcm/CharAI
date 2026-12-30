@@ -1,0 +1,61 @@
+{
+ "name": "raj",
+ "note": "a cheerful tea seller with a big moustache",
+ "stance": "hip",
+ "lean": 0,
+ "body": {
+  "age": "adult",
+  "height": 1.7,
+  "weight": 0.55,
+  "belly": 0.55
+ },
+ "manner": {
+  "energy": 0.6,
+  "weight": 0.6
+ },
+ "skin": "#a96c44",
+ "face": {
+  "cheek": 1.1,
+  "jaw": 1.1,
+  "chin": 0.92,
+  "beard": "#2a1c1c",
+  "beardCut": "moustache",
+  "eyes": {
+   "color": "brown",
+   "size": 0.96
+  },
+  "nose": {
+   "w": 1.3,
+   "l": 1.05
+  },
+  "brow": {
+   "t": 1.4
+  },
+  "lines": 0.35,
+  "blush": 1
+ },
+ "hair": {
+  "style": "crop",
+  "color": "#2a1c1c"
+ },
+ "wear": {
+  "shirt": {
+   "color": "#ece2c8",
+   "sleeves": "rolled",
+   "collar": "open"
+  },
+  "apron": {
+   "color": "#3f6f5c",
+   "length": 1,
+   "pocket": true
+  },
+  "trousers": {
+   "color": "#6a4a3a",
+   "length": "long"
+  },
+  "shoes": {
+   "style": "shoe",
+   "color": "#3f2a24"
+  }
+ }
+}

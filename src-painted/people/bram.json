@@ -1,0 +1,14 @@
+{
+ "name": "bram", "note": "a big baker with a ginger beard",
+ "body": { "age": "adult", "height": 1.84, "weight": 0.85, "belly": 0.8, "head": 1.13
+ },
+ "manner": { "energy": 0.4, "weight": 0.85
+ },
+ "skin": "#dc9b76",
+ "face": { "cheek": 1.1, "jaw": 1.12, "chin": 1, "chinW": 1.12, "temple": 1.07, "fore": 1.17, "blush": 1.5, "eyes": { "color": "blue", "size": 0.86, "y": 0 }, "nose": { "w": 1.5, "l": 1.08, "y": 2, "red": true }, "mouth": { "w": 1.02, "y": 2 }, "brow": { "t": 1.35, "y": 2 }, "beard": "#b0522a", "lines": 0.35, "crown": 1.12
+ },
+ "hair": { "style": "bald", "color": "#a34a27"
+ },
+ "wear": { "shirt": { "color": "#5b7f98", "sleeves": "rolled", "collar": "open" }, "trousers": { "color": "#4b4148", "length": "long" }, "shoes": { "style": "boot", "color": "#4d3a34" }, "apron": { "color": "#a8764a", "length": 0.95, "pocket": true }
+ }
+}

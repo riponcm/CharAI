@@ -16,6 +16,7 @@
 - [docs/CHARACTERS.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md): Character library: 204 people and 31 animals and creatures free to reuse and customise.
 - [docs/CLASSIC.md](https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md): The classic (v1) characters, used as classic-<name>.
 - [docs/PEOPLE.md](https://github.com/riponcm/CharAI/blob/main/docs/PEOPLE.md): Make a new-look person: one data file of sizes, colours and clothes by name.
+- [docs/PAINTED.md](https://github.com/riponcm/CharAI/blob/main/docs/PAINTED.md): Painted people: a second style with natural proportions. Use the 16 ready people or write a new one as a small JSON file.
 - [docs/STICK.md](https://github.com/riponcm/CharAI/blob/main/docs/STICK.md): Make a stick figure: the same bones and actions, drawn with simple lines.
 - [docs/ANIMALS-V2.md](https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-V2.md): Make a new-look animal: copy the nearest file, change numbers and colours.
 - [docs/CHARACTER.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTER.md): Classic format: draw a character as one skin file of numbers plus a few SVG paths.
@@ -90,6 +91,7 @@
 
 - [CharAI: 2D character animation engine and AI agent skill](https://charai.dev/): Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. 235 characters, 206 scenes.
 - [CharAI playground: click an action and watch it act](https://charai.dev/playground/): Try CharAI in your browser. Pick one of 235 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.
+- [Painted people: natural 2D characters drawn by code](https://charai.dev/painted/): Sixteen painted people with natural proportions, drawn live by code. Pick one, make them walk, talk and dance, change the text file, and save a picture or video.
 - [CharAI characters: 235 people, animals and creatures to use](https://charai.dev/gallery/characters.html): 235 free 2D characters: 204 people and 31 animals and creatures, from knights and Hindu gods to dragons. Copy a script line or a prompt for your agent.
 - [CharAI scenes: 206 short films to copy and change](https://charai.dev/gallery/scenes.html): 206 CharAI scenes, each a small text script of 5 seconds or less with its clip. Copy the script, or a ready prompt for your AI agent.
 
@@ -107,6 +109,7 @@
 - [Make a 2D cartoon character](https://charai.dev/guide/make-a-person.html): Design a 2D cartoon person in one small file: body sizes, face, hair, hats, clothes, shoes and colours, then check the file and look at the picture.
 - [Make a stick figure animation](https://charai.dev/guide/make-a-stick-figure.html): Make an animated stick figure in one small file: classic line, solid black or big-eyed cartoon, with hair, hats, clothes and every CharAI action.
 - [Make a 2D cartoon animal](https://charai.dev/guide/make-an-animal.html): Make a new cartoon animal by copying the nearest one and changing sizes, colours and head shape, with every field and the faults you may see.
+- [Natural 2D people for animation](https://charai.dev/guide/painted-people.html): Use the painted CharAI people in a film, or draw your own: a small text file for body, face, hair and clothes, a checker, and commands for pictures and video.
 - [Objects characters can hold](https://charai.dev/guide/props.html): How props work in CharAI: draw an object once, then pick it up, carry it, sit on it, knock on it, hand it over or throw it from a script line.
 - [Lip sync for 2D characters](https://charai.dev/guide/talking.html): Make a 2D character talk with one script line: moods on the face, gesture styles, listeners, timing from text or audio tracks, and nine mouth shapes.
 - [Animate hugs and handshakes](https://charai.dev/guide/two-characters.html): How one script line drives two characters: hug, handshake, high five, give and throw, how hands find the partner, and how long each action takes.

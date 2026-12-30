@@ -78,6 +78,18 @@ Most AI animation draws the character again for every clip, and you pay for it a
 
 <sub>**Things to try:** pick a character, give it a name and click its actions · add a second one and click hug · turn a person to the camera · pair a tiger with a deer and click chase · type in the script box and the film replays · click "Copy share link" to send your scene to someone, or "Download video" to save it as an MP4.</sub>
 
+## New: painted people
+
+<a href="https://charai.dev/painted/"><img src="https://charai.dev/painted/lineup.webp" width="100%" alt="Sixteen painted people standing on a country path: a baker, a ship captain, a lighthouse keeper, a musician, a postwoman, children and more"></a>
+
+A second style with natural proportions, painted light and folded cloth. Every person is still one small text file, and the same scripts make them walk, talk and dance.
+
+**[Try them live](https://charai.dev/painted/)**: pick one, click an action, change the clothes or the whole file, and save a picture or a video.
+
+<img src="https://charai.dev/painted/painted-people.webp" width="100%" alt="Painted people in motion: a postwoman walks up to a tea seller, he waves, and they talk">
+
+An AI agent can write a new one from a sentence. How, and what they cannot do yet (hugs, holding things, a back view): [`docs/PAINTED.md`](docs/PAINTED.md).
+
 ## Get started in three steps
 
 Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpeg for MP4.
@@ -88,7 +100,7 @@ Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpe
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set src src-human src-extra skins extras actions tools examples scenes films dist docs/cases
+   git sparse-checkout set src src-human src-extra src-painted skins extras actions tools examples scenes films dist docs/cases
    npm install
    ```
 2. Start Claude Code in that project.

@@ -1,0 +1,78 @@
+{
+ "name": "amos",
+ "note": "an old farmer of 70, thin, weathered, kind and stubborn",
+ "stance": "belt",
+ "body": {
+  "age": "old",
+  "height": 1.76,
+  "weight": 0.14,
+  "hunch": 0.08,
+  "hands": 1.07
+ },
+ "manner": {
+  "energy": 0.25,
+  "weight": 0.6
+ },
+ "skin": "#b0714a",
+ "face": {
+  "cheek": 0.89,
+  "jaw": 1.08,
+  "chin": 1.15,
+  "chinW": 1.12,
+  "temple": 0.93,
+  "fore": 1.08,
+  "lines": 1,
+  "eyes": {
+   "color": "blue",
+   "size": 0.84,
+   "lid": 0.2,
+   "gap": -1
+  },
+  "nose": {
+   "w": 1.2,
+   "l": 1.2,
+   "y": 2,
+   "red": true
+  },
+  "mouth": {
+   "w": 0.95,
+   "y": 2
+  },
+  "brow": {
+   "t": 1.45,
+   "y": 3
+  },
+  "beard": "#d8d0c6",
+  "beardCut": "moustache"
+ },
+ "hair": {
+  "style": "crop",
+  "color": "#cfc6bc",
+  "hat": {
+   "style": "straw",
+   "color": "#d2ae62",
+   "band": "#7a4a2e"
+  }
+ },
+ "wear": {
+  "shirt": {
+   "color": "#cdbb98",
+   "sleeves": "rolled"
+  },
+  "coat": {
+   "color": "#5f6b45",
+   "length": 0,
+   "sleeveless": true,
+   "buttons": "#3f2f26"
+  },
+  "trousers": {
+   "color": "#6e5440",
+   "length": "long"
+  },
+  "belt": "#3f2a22",
+  "shoes": {
+   "style": "boot",
+   "color": "#40302a"
+  }
+ }
+}

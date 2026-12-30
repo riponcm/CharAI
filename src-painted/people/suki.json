@@ -1,0 +1,75 @@
+{
+ "name": "suki",
+ "note": "a schoolgirl of 10, neat and curious",
+ "stance": "hang",
+ "lean": 0,
+ "body": {
+  "age": "child",
+  "height": 1.36,
+  "weight": 0.2,
+  "head": 1.1
+ },
+ "manner": {
+  "energy": 0.75,
+  "weight": 0.2
+ },
+ "skin": "#edbb94",
+ "face": {
+  "cheek": 1.05,
+  "chin": 0.88,
+  "eyes": {
+   "color": "brown",
+   "size": 1.15,
+   "y": 7
+  },
+  "nose": {
+   "w": 0.8,
+   "l": 0.7,
+   "y": 3
+  },
+  "mouth": {
+   "w": 0.85,
+   "y": 2
+  },
+  "brow": {
+   "t": 0.7
+  },
+  "blush": 1.2
+ },
+ "hair": {
+  "style": "bob",
+  "color": "#241a22"
+ },
+ "wear": {
+  "shirt": {
+   "color": "#f2ecdf",
+   "sleeves": "long",
+   "collar": "round"
+  },
+  "tie": "#a3342f",
+  "coat": {
+   "color": "#2f3f63",
+   "length": 0.1,
+   "buttons": "#d9b45a"
+  },
+  "skirt": {
+   "color": "#7b2f3a",
+   "length": 0.85,
+   "bands": [
+    [
+     0.85,
+     "#d9b45a",
+     8
+    ]
+   ]
+  },
+  "socks": {
+   "color": "#f2ecdf",
+   "length": 0.7
+  },
+  "shoes": {
+   "style": "shoe",
+   "color": "#2c2226"
+  }
+ }
+}

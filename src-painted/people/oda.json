@@ -1,0 +1,73 @@
+{
+ "name": "oda", "note": "a woman of 72 who sells apples",
+ "stance": "clasp",
+ "body": {
+  "age": "old",
+  "height": 1.52,
+  "weight": 0.38,
+  "belly": 0.2,
+  "hunch": 0.12,
+  "head": 1.12
+ },
+ "manner": {
+  "energy": 0.35,
+  "weight": 0.55
+ },
+ "skin": "#cf9570",
+ "face": {
+  "cheek": 1.0,
+  "jaw": 1.04,
+  "chin": 0.95,
+  "chinW": 1.0,
+  "temple": 0.97,
+  "lines": 1,
+  "eyes": {
+   "color": "grey",
+   "size": 0.94,
+   "y": 2,
+   "lid": 0.17
+  },
+  "nose": {
+   "w": 1.16,
+   "l": 1.12,
+   "y": 3
+  },
+  "mouth": {
+   "w": 0.92,
+   "y": 0
+  },
+  "brow": {
+   "t": 0.72,
+   "y": 0
+  },
+  "lips": "#a8514b"
+ },
+ "hair": {
+  "style": "bun",
+  "color": "#d3cbc6"
+ },
+ "wear": {
+  "shirt": {
+   "color": "#8a6d84",
+   "sleeves": "long"
+  },
+  "skirt": {
+   "color": "#574a68",
+   "length": 1.74,
+   "bodice": true,
+   "trim": "#b79a6a"
+  },
+  "shoes": {
+   "style": "shoe",
+   "color": "#4a3634"
+  },
+  "socks": {
+   "color": "#7d6a6e",
+   "length": 1
+  },
+  "shawl": {
+   "color": "#c0862f",
+   "trim": "#7f3a34"
+  }
+ }
+}

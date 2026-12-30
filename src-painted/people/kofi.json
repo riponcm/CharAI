@@ -1,0 +1,66 @@
+{
+ "name": "kofi",
+ "note": "a young musician, tall and easy-going",
+ "stance": "hip",
+ "lean": 1,
+ "body": {
+  "age": "adult",
+  "height": 1.86,
+  "weight": 0.18,
+  "legs": 1.03
+ },
+ "manner": {
+  "energy": 0.6,
+  "weight": 0.3
+ },
+ "skin": "#77493a",
+ "face": {
+  "cheek": 0.95,
+  "jaw": 0.95,
+  "chin": 1.08,
+  "beard": "#1d1416",
+  "beardCut": "stubble",
+  "eyes": {
+   "color": "brown",
+   "size": 0.98,
+   "lid": 0.08
+  },
+  "nose": {
+   "w": 1.3
+  },
+  "mouth": {
+   "w": 1.08
+  },
+  "brow": {
+   "t": 1.2
+  },
+  "lips": "#8a4a42"
+ },
+ "hair": {
+  "style": "locs",
+  "color": "#2a1a1b"
+ },
+ "wear": {
+  "shirt": {
+   "color": "#e3cfa4",
+   "sleeves": "rolled",
+   "collar": "open"
+  },
+  "coat": {
+   "color": "#b5532f",
+   "length": 0,
+   "sleeveless": true,
+   "trim": "#f0c65a",
+   "lapel": false
+  },
+  "trousers": {
+   "color": "#39465c",
+   "length": "long"
+  },
+  "belt": "#5a3a2a",
+  "shoes": {
+   "style": "shoe",
+   "color": "#5a3a2c"
+  }
+ }
+}

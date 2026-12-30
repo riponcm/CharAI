@@ -39,6 +39,15 @@ reviewed it line by line.
 - They draw more slowly than classic ones. Measured live on a test machine with an RTX 4060 laptop-class GPU:
   about 65 frames a second with one, 29 with two, 22 with three. Rendered video is not affected.
 
+## Painted people
+
+- There is no back view. Between two views the head melts into the other drawing for a few frames.
+- Hugs, handshakes, holding, carrying and props are not built. Painted and normal characters cannot share a script.
+- Some hand gestures miss their place, for example `cry`, `scratchhead`, `salute`, `knock` and `think`. The guide lists the
+  actions that were looked at.
+- In side view a waving arm covers the face, and a long coat stays stiff when its owner kneels.
+- One person takes about 10 ms to paint, so a page with many of them is slow. Video is not affected.
+
 ## Faults in classic characters
 
 - **A hand can jump** in one frame when an arm has to get out of the way of the body or head. It was not found in the new-look characters that were measured.

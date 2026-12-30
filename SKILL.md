@@ -24,6 +24,7 @@ It works if the second prints `OK:` and the third writes the PNG. Sheet, look, c
 | "a film of a girl waving", "two friends hug", "a dog trots in" | Start from a scene, then Write a film |
 | "a longer story", "keep the same character" | One character, a long film |
 | "a fat chef", "a grandmother with a cane" | Draw a character (or use one from the cast) |
+| "natural", "painted", "less cartoon" people | Painted people |
 | "an otter", "a grey cat" | A new animal (look in the cast first) |
 | "make him do a cartwheel" | Add an action (`ls actions/` first) |
 | "put it on my page", "MP4", "transparent video" | Embed or export |
@@ -225,6 +226,16 @@ Wardrobe (all of `skin`, `face`, `hair`, `hat`, `wear`, `shoes` in `docs/PEOPLE.
 
 Pick three or four colours, one of them bright, and one signature item. Do not draw hands or feet. The older hand-drawn format (SVG paths, `extends: 'classic-mannequin'`): `docs/CHARACTER.md`.
 
+## Painted people
+
+A second style with natural proportions and painted light. Use it when the user wants people who look less like a cartoon, and the film has one to four people who walk, talk, gesture, dance or sit. Not for hugs, props, carrying, animals or crowds: use the normal cast there.
+
+- Ready: `wren pip bram oda tilda amos kofi suki mara emil meera finn rosa leo raj amara` (`src-painted/people/*.json`).
+- In the script write `actor Raj = painted raj at 0`. 300 units are one metre. Turn people to `threequarter` or `front` before a wave.
+- New person: one JSON file. Read `docs/PAINTED.md`, copy the nearest file, then `node tools/painted.cjs check mine.json` and `node tools/painted.cjs look out.png mine.json`. Look at the hands, the standing pose and the face, change the file, look again.
+- Film: `node tools/painted.cjs shot out.png film.char 2.5`, then `node tools/painted.cjs render film.char out.mp4` (`--people=<folder>` for your own files).
+- Painted and normal characters cannot share one script.
+
 ## A new animal
 
 One data file per animal; the engine already moves it. Shortest path (`docs/ANIMALS-V2.md`, "Which to copy"):
@@ -316,12 +327,13 @@ Warnings do not fail the check. `camera wants x=5000 but stops at x=760` means t
 - People turn between side, three-quarter and front; there is no back view and no walking toward the camera. Animals are side view except short turns.
 - Flat cartoon characters; believable, not simulated, physics. No scenery beyond the one `hillside` set.
 - Not built: walking hand in hand, carrying a child, three or more people in one action, contact between animals.
+- Painted people: no back view, no touching or holding, no animals.
 - Speech is text-driven, not polished. Details: `docs/KNOWN-ISSUES.md`.
 
 ## Where to read more
 
 - `docs/SCENES.md`: the ready scenes. `docs/AUTHORING.md`: exact argument, camera and set rules.
-- `docs/PEOPLE.md`, `docs/ANIMALS-V2.md`: new characters. `docs/STICK.md`: stick figures (`stick: {}` in a person's file). `docs/CHARACTERS.md`: pictures of the cast; `docs/CLASSIC.md`: the classic ones.
+- `docs/PEOPLE.md`, `docs/ANIMALS-V2.md`: new characters. `docs/PAINTED.md`: painted people. `docs/STICK.md`: stick figures (`stick: {}` in a person's file). `docs/CHARACTERS.md`: pictures of the cast; `docs/CLASSIC.md`: the classic ones.
 - `docs/ACTIONS.md`, `docs/PAIRS.md`, `docs/PROPS.md`, `docs/SPEECH.md` (`docs/VOICE-WINDOWS.md` for a voice track on Windows).
 - `docs/cases/README.md`: 30 classic motion cases (walks, hands, talking, animals).
 - `docs/HOSTS.md`: web pages and video. `docs/KNOWN-ISSUES.md`: something looks wrong. `examples/README.md`: one runnable file per idea.

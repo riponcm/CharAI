@@ -67,6 +67,12 @@ exports.build = () => {
 <div class="cast">${groups.map(o => `<a href="gallery/characters.html#${o.g}"><b>${o.t}</b><img src="${o.src}" alt="${o.alt}" loading="lazy"></a>`).join('\n')}</div>
 </section>
 
+<section class="s-sec" aria-labelledby="h-painted">
+<h2 id="h-painted">New: painted people</h2>
+<p>A second style with natural proportions and painted light. Sixteen people, each one small text file, and the same scripts make them walk, talk and dance.</p>
+<a href="painted/"><img src="painted/lineup.webp" width="2000" height="760" loading="lazy" alt="Sixteen painted people standing on a country path" style="display:block;width:100%;height:auto;border-radius:14px;margin:18px 0"></a>
+<div class="s-btns"><a class="s-btn main" href="painted/">Try the painted people</a><a class="s-btn" href="guide/painted-people.html">Read the guide</a></div>
+</section>
 <section class="s-sec" aria-labelledby="h-does">
 <h2 id="h-does">What the engine does for you</h2>
 <div class="feat">${R.features.map(f => pic(f.name, f.alt, 420, 260)).join('\n')}</div>
