@@ -1,0 +1,26 @@
+// Armies: many blurred copies of the cast behind (or in front of) the actors, like a film lens. Load after action.js and the cast.
+// Every step of a movement is drawn once, blurred, and then stamped again and again, so hundreds of people cost almost nothing.
+let CLONING = 0; const CLONES = new Map(), BOX = [-700, -1180, 1500, 1330];                       // the space round one person, feet at 0,0
+function paintClone(draw, q, blur, haze, cut) {
+  const w = Math.ceil(BOX[2] * q), h = Math.ceil(BOX[3] * q), a = document.createElement('canvas'), b = document.createElement('canvas'), g0 = g, L0 = L; a.width = b.width = w; a.height = b.height = h;
+  g = a.getContext('2d'); g.scale(q, q); g.translate(-BOX[0], -BOX[1]); L = 7; if (cut) { g.beginPath(); g.rect(BOX[0], BOX[1], BOX[2], -BOX[1] - cut); g.clip(); } CLONING++; try { draw(); } finally { CLONING--; const c = g; g = g0; L = L0; c.setTransform(1, 0, 0, 1, 0, 0); if (haze) { c.globalCompositeOperation = 'source-atop'; c.globalAlpha = haze[1]; c.fillStyle = haze[0]; c.fillRect(0, 0, w, h); } }
+  const c = b.getContext('2d'); c.filter = blur ? `blur(${blur}px)` : 'none'; c.drawImage(a, 0, 0); return b; }
+const HANDS = C => C === CAST.asura2 ? 'both' : C === CAST.asura3 || C === CAST.deva2 ? 'left' : 'right', isGod = C => C === CAST.deva1 || C === CAST.deva2 || C === CAST.deva3, wp = (n, C) => armed(n, C === CAST.asura2 ? 'mace' : 'sword', HANDS(C), isGod(C)), wArm = p => p.armN.item ? 'armN' : 'armF';   // some fight with the right hand, some with the left, some with both
+const DEEDS = {   // n pictures for one round of `per` seconds
+  charge: { n: 16, run: 'charge', o: C => ({ hold: wp('guard', C) }) }, flee: { n: 16, run: 'flee', o: () => ({}) },
+  fight: { n: 48, per: 3, draw(C, t) { const v = t % 1.5; act(C, t < 1.5 ? [[0, wp('guard', C)], [.2, wp('windup', C), .3, 'io'], [.62, wp('strike', C), .16, 'out'], [1.02, wp('guard', C), .4, 'io']] : [[0, wp('guard', C)], [.4, wp('block', C), .24, 'io'], [1.02, wp('guard', C), .4, 'io']], v, { ones: 1, x: 0, y: 0, blink: 0 }); } },
+  cheer: { n: 20, per: 1.5, draw(C, t) { const u = .5 - .5 * Math.cos(t / 1.5 * 6.283); act(C, [[0, wp('raise', C)]], 1, { ones: 1, x: 0, y: 0, blink: 0, add: p => { const n = wArm(p); p[n] = { ...p[n], w: [p[n].w[0], p[n].w[1] + 70 * u] }; return p; } }); } },
+  ready: { n: 24, per: 2, draw(C, t) { const u = Math.sin(t * Math.PI); act(C, [[0, wp('guard', C)]], 1, { ones: 1, x: 0, y: 0, blink: 0, add: p => { p.hip = [p.hip[0] + 7 * u, p.hip[1] + 5 * u * u]; p.neck = [p.neck[0] + 12 * u, p.neck[1] + 5 * u * u]; const n = wArm(p); p[n] = { ...p[n], w: [p[n].w[0] + 14 * u, p[n].w[1] - 10 * u] }; return p; } }); } },
+  watch: { n: 1, per: 1, draw(C) { act(C, [[0, ['stand', { head: { yaw: .7 } }]]], 1, { ones: 1, x: 0, y: 0, blink: 0 }); } },
+  cower: { n: 1, per: 1, draw(C) { act(C, [[0, 'cower']], 1, { ones: 1, x: 0, y: 0, blink: 0 }); } },
+  pray: { n: 1, per: 1, draw(C) { act(C, [[0, ['namaste', { legN: POSES.kneel.legN, legF: POSES.kneel.legF, hip: POSES.kneel.hip, neck: [2, -376], bend: 10, pleat: 0, tailBack: 1, sash: -60, head: { yaw: .6, pitch: .2, eye: { shut: 1 }, mouth: 'smile' } }]]], 1, { ones: 1, x: 0, y: 0, blink: 0 }); } } };
+const runOf = (C, m) => planRun(C, 9000, m);
+function clone(C, deed, t, q, blur, haze, cut) { const D = DEEDS[deed], per = D.run ? runOf(C, D.run).tau * 2 : D.per, k = Math.floor(((t % per + per) % per) / per * D.n) % D.n, key = [C.title, deed, k, q, blur, haze, cut].join('|'); let c = CLONES.get(key); if (c) return c;
+  c = paintClone(() => { const u = k / D.n * per; if (!D.run) return D.draw(C, u); const P = runOf(C, D.run), T = P.mid[6] + u, list = [['run', 9000, D.run, D.o(C)]], x = P.s(T) * props(C).scale; g.save(); g.translate(-x, 0); live(C, 0, list, T, { blink: 0, shadow: 0 }); g.restore(); }, q, blur, haze, cut); CLONES.set(key, c); return c; }
+const speedOf = (C, m, size) => { const P = runOf(C, m); return P.V * props(C).scale * size; };
+// one person of the army: feet at x, y in the world
+function stamp(C, deed, t, x, y, size, flip, o = {}) { const c = clone(C, deed, t, o.q || .3, o.blur ?? 1.6, o.haze, o.cut); g.save(); g.translate(x, y); g.scale(flip ? -size : size, size); if (o.a != null) g.globalAlpha *= o.a; if (!o.cut) { g.fillStyle = 'rgba(70,50,60,.16)'; g.beginPath(); g.ellipse(0, 6, 150, 22, 0, 0, 6.3); g.fill(); } g.drawImage(c, BOX[0], BOX[1], BOX[2], BOX[3]); g.restore(); }
+// a rank of `n` people from x0, one every `gap`. deed(i) or a name. arrive = they come running and are in place at about that second
+function rank(cast, t, { x0, gap, n, y, size, flip = 0, deed = 'fight', arrive, seed = 0, ...o }) { const sg = flip ? -1 : 1; for (let i = n - 1; i >= 0; i--) { const r = k => { const v = Math.sin((i + 1) * 127.1 + seed * 311.7 + k * 74.7) * 43758.5; return v - Math.floor(v); }, C = cast[Math.floor(r(1) * cast.length)], x = x0 - sg * (i * gap + r(2) * gap * .5), yy = y + (r(3) - .5) * 26, ph = r(4) * 3, d = typeof deed === 'function' ? deed(i, r(5)) : deed;
+  if (arrive != null) { const T = arrive + r(6) * .5 + i * .05; if (t < T) { stamp(C, 'charge', t + ph, x - sg * speedOf(C, 'charge', size) * (T - t), yy, size, flip, o); continue; } }
+  stamp(C, d, t + ph, x, yy, size, flip, o); } }

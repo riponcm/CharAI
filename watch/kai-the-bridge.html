@@ -23,6 +23,8 @@
 .cast li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--card)}
 .facts{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px;max-width:52em}.facts dt{color:var(--second)}.facts dd{margin:0}
 .scripts{max-width:52em}.scripts summary{cursor:pointer;font-weight:500;padding:12px 0;border-top:1px solid var(--line)}
+.sheets{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}.sheets li:first-child{grid-column:1/-1}
+.sheets a{display:block;color:inherit;text-decoration:none}.sheets img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.sheets span{display:block;padding:8px 2px 0;font-weight:500}.sheets a:hover span{text-decoration:underline}
 .pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media (max-width:520px){.facts{grid-template-columns:minmax(0,1fr);gap:2px}.facts dd{margin-bottom:10px}}
 </style></head>
@@ -31,7 +33,7 @@
 <header class="s-head"><div class="s-in">
 <a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
 <button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
-<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../painted/">Painted</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/" aria-current="page">Films</a><a href="../guide/">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../cartoon/">Cartoon</a><a href="../painted/">Painted</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/" aria-current="page">Films</a><a href="../guide/">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
 </div></header>
 <main id="main" class="s-main">
 <nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../watch/">Films</a> / <span aria-current="page">Kai: the bridge</span></nav>
@@ -39,6 +41,7 @@
 <video class="player" controls playsinline preload="metadata" poster="../site/img/film-kai-the-bridge.jpg" width="1280" height="720" src="../media/kai-the-bridge.mp4" aria-label="Kai: the bridge"><a href="../media/kai-the-bridge.mp4">Download the film</a></video>
 <div class="about"><p>At dawn Kai sets out on a new road and finds the bridge broken. A lamb calls from the other side. Kai hesitates, then jumps the gap and kneels beside the lamb. The last card reads: Brave is being scared, and going anyway.</p></div>
 <section class="s-sec" aria-labelledby="h-cast"><h2 id="h-cast">Cast</h2><ul class="cast"><li><a href="../gallery/classic-characters.html#classic-kai">Kai</a></li><li>The lamb</li></ul></section>
+
 <section class="s-sec" aria-labelledby="h-how"><h2 id="h-how">How it was made</h2>
 <dl class="facts"><dt>Length</dt><dd>30 seconds</dd><dt>Picture</dt><dd>1280 x 720</dd><dt>Sound</dt><dd>No sound</dd><dt>Look</dt><dd>Version 1 (classic)</dd><dt>Added</dt><dd>25 November 2026</dd><dt>Made by</dt><dd>Claude Sonnet: 203,205 tokens and 10.9 minutes. This was part of a measured test, made with an earlier version of the engine.</dd><dt>Scripts</dt><dd>Not published for this film</dd></dl></section>
 
@@ -48,7 +51,7 @@
 <div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
 <div class="s-ground"><div class="s-in"><div class="s-cols">
 <div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
-<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../painted/">Painted people</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../cartoon/">Cartoon style</a></li><li><a href="../painted/">Painted people</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
 <div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
 <div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
 </div><div class="s-legal"><span>Engine: Apache 2.0. Characters: CC BY 4.0, <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit required</a>.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>

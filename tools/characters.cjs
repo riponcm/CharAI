@@ -441,6 +441,12 @@ code { font-size:.9em; background:var(--raised); padding:0 4px; border-radius:4p
 const ldOf = o => [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: o.title, description: o.meta, url: shell.url(o.file), isPartOf: { '@id': shell.SITE + '#site' },
   mainEntity: { '@type': 'ItemList', itemListElement: o.list.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.title === i.name ? cap(i.name.replace('classic-', '')) : i.title, url: shell.url(o.file) + '#' + i.name })) } }];
 
+// the cartoon style has its own drawing code (src-cartoon/): its cards show the character sheets
+const TOON = require('./site/cartoon-data.cjs'), toonCard = (n, t, d, pic) => `<article class="card" data-toon="${n}"><a class="pic" href="../site/img/sheets/cartoon-${pic}.webp"><img src="../site/img/sheets/cartoon-${pic}-small.webp" width="760" height="434" loading="lazy" alt="${esc(t)}: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>${esc(t)}</h3><p>${esc(d)}</p>\n<pre class="use" tabindex="0">${esc(`actor ${n[0].toUpperCase() + n.slice(1)} = cartoon ${n} at 0`)}</pre>\n<div class="btns"><a href="../cartoon/#${n}">Try ${esc(t)} live</a></div></div></article>`;
+const toons = `<section aria-labelledby="h-cartoon"><h2 id="cartoon"><span id="h-cartoon">New: the cartoon style</span> (${TOON.PEOPLE.length + TOON.ANIMALS.length})</h2>
+<p>A style of its own, with bigger faces and livelier hands. Choose a sheet to see it in full size, or <a href="../cartoon/">play with them live</a>. These characters use <code>char-cartoon.js</code>, so they cannot share a script with the characters below. <a href="../guide/cartoon-style.html">How to use them</a>.</p>
+<div class="grid">\n${TOON.PEOPLE.map(([n, t, d]) => toonCard(n, t, d, n)).join('\n')}\n${TOON.ANIMALS.map(([n, t, d]) => toonCard(n, t, d, 'animals')).join('\n')}\n</div></section>`;
 const body = o => `<div class="s-top">
   <h1>${o.h1}</h1>
   <p class="s-lead">${o.lead}</p>
@@ -448,6 +454,7 @@ const body = o => `<div class="s-top">
   <div class="tools">${groupsOf(o.list).map(([g, t]) => `<a href="#${g}">${t}</a>`).join('')}${o.links}</div>
   <div class="find" role="search"><label for="find">Find a character</label><input type="search" id="find" placeholder="dragon, Krishna, red cape" autocomplete="off"><span id="found" role="status">${o.list.length} characters</span></div>
 </div>
+${o.toons || ''}
 ${groupsOf(o.list).map(([g, t]) => `<section aria-labelledby="h-${g}"><h2 id="${g}"><span id="h-${g}">${t}</span> (${by(g, o.list).length})</h2>\n<div class="grid">\n${by(g, o.list).map(card).join('\n')}\n</div></section>`).join('\n')}
 <p class="note">${o.foot} The characters are under CC BY 4.0: a video that shows them needs the <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit line</a> in its description.</p>`;
 
@@ -512,13 +519,13 @@ const page = o => shell.page({ file: o.file, active: 'characters', title: o.titl
      Each card embeds the character's whole file; "Copy prompt to customise" builds a prompt for an AI agent from it. -->
 `);
 const BLOB = 'https://github.com/riponcm/CharAI/blob/main/';
-write('gallery/characters.html', page({ file: 'gallery/characters.html', list: items, h1: 'Character library',
+write('gallery/characters.html', page({ file: 'gallery/characters.html', list: items, toons, h1: 'Character library',
   title: `CharAI characters: ${items.length} people, animals and creatures to use`,
   meta: `${items.length} free 2D characters: ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures, from knights and Hindu gods to dragons. Copy a script line or a prompt for your agent.`,
   lead: `${items.length} characters made with CharAI, a 2D character animation engine: ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures, in the new look. They are free to use in any film, by name, with one credit line in the video's description (CC BY 4.0). The characters from v1 are kept on the <a href="classic-characters.html">classic characters</a> page.`,
   steps: '<li>Pick a character. The picture shows it in three to six poses.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li>',
   
-  links: `<a href="classic-characters.html">Classic (v1)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/CHARACTERS.md">Catalogue on GitHub</a>`,
+  links: `<a href="#cartoon">Cartoon style</a><a href="classic-characters.html">Classic (v1)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/CHARACTERS.md">Catalogue on GitHub</a>`,
   foot: `People are skins in <code>skins/</code>: write <code>actor Name = skin &lt;name&gt; at 500</code> in any film. Animals are puppets in <code>extras/puppets/</code>: <code>puppet Rex = dog at 300</code>. How to customise one, with tested recipes: <a href="${BLOB}docs/CHARACTERS.md">docs/CHARACTERS.md</a>.` }));
 write('gallery/classic-characters.html', page({ file: 'gallery/classic-characters.html', crumbs: [['Characters', 'gallery/characters.html'], ['Classic characters']], list: classic, h1: 'Classic characters (v1)',
   title: `CharAI classic characters: the ${classic.length} characters from v1`,

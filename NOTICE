@@ -8,8 +8,10 @@ under the Apache License, Version 2.0. See the LICENSE file.
 An app, website or tool that includes it must keep LICENSE and this notice.
 
 THE CHARACTERS: Creative Commons Attribution 4.0 International (CC BY 4.0)
-The character files in skins/ and extras/puppets/, and the pictures and clips
-of those characters, are licensed under CC BY 4.0. See LICENSE-CHARACTERS or
+The character files in skins/, extras/puppets/, src-painted/people/ and
+src-cartoon/people/, the cartoon animals and beings, the character sheets in
+site/img/sheets/, and the pictures and clips of all these characters are
+licensed under CC BY 4.0. See LICENSE-CHARACTERS or
 https://creativecommons.org/licenses/by/4.0/
 Commercial use is free. Credit is required, also for a changed character.
 
@@ -29,10 +31,14 @@ characters. They are Apache 2.0, like the engine.
 
 NOT COVERED BY THESE LICENSES
 The story films media/the-universe-in-his-mouth.mp4, media/dhuk-dhuk.mp4,
-media/the-last-bit-of-pencil.mp4 and media/the-wrong-end.mp4, and their poster
-pictures (site/img/film-the-universe-in-his-mouth*.jpg,
-site/img/film-dhuk-dhuk*.jpg, site/img/film-the-last-bit-of-pencil*.jpg and
-site/img/film-the-wrong-end*.jpg). Copyright 2026 riponcm, all rights reserved.
+media/the-last-bit-of-pencil.mp4, media/the-wrong-end.mp4,
+media/why-is-shivas-throat-blue.mp4, media/the-butter-pot.mp4 and
+media/the-shy-calf.mp4, and their poster pictures
+(site/img/film-the-universe-in-his-mouth*.jpg, site/img/film-dhuk-dhuk*.jpg,
+site/img/film-the-last-bit-of-pencil*.jpg, site/img/film-the-wrong-end*.jpg,
+site/img/film-why-is-shivas-throat-blue*.jpg, site/img/film-the-butter-pot*.jpg
+and site/img/film-the-shy-calf*.jpg). Copyright 2026 riponcm, all rights
+reserved.
 You can link to their pages. The library characters in them keep their own
 license.
 

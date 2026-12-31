@@ -1,0 +1,17 @@
+film "Good morning" 13s
+place courtyard
+actor R = cartoon radha at 520 facing left
+actor K = cartoon krishna at -560
+actor C = cartoon calf at -900
+
+0     K: walk(to=60, mood=happy)
+0.4   C: walk(to=-420)
+3.6   K: wave(face=laugh), say("Good morning, Radha!")
+4.4   R: wave(face=happy)
+6     R: say("Did you eat my butter?"), hips(face=cross)
+6.4   camera: close(K)
+8     K: shrug(face=worried), say("It was the calf.")
+10.2  camera: all()
+10.3  C: look()
+10.6  R: bellylaugh()
+10.8  K: giggle()

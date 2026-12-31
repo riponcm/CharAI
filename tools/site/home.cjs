@@ -43,6 +43,13 @@ exports.build = () => {
 <div class="s-btns"><a class="s-btn" href="watch/the-firefly.html">Watch in full HD</a><a class="s-btn" href="gallery/characters.html#mia">Meet Mia</a></div></div>
 </section>
 
+<section class="s-sec" aria-labelledby="h-cartoon">
+<h2 id="h-cartoon">New: the cartoon style</h2>
+<p>Bigger faces, livelier hands and a natural walk. 17 people and 5 animals act in their own places, from a short script or a sentence to your AI agent.</p>
+<a href="watch/meet-the-cartoon-style.html"><img src="cartoon/cartoon-style.webp" width="960" height="540" loading="lazy" alt="The cartoon style in motion: people walk, laugh, fight and dance in one place after another" style="display:block;width:100%;height:auto;border-radius:14px;margin:18px 0"></a>
+<div class="s-btns"><a class="s-btn main" href="cartoon/">Try it live</a><a class="s-btn" href="watch/">Watch the films</a><a class="s-btn" href="gallery/characters.html#cartoon">See the characters</a><a class="s-btn" href="guide/cartoon-style.html">Read the guide</a></div>
+</section>
+
 <section class="s-sec once" aria-labelledby="h-once">
 <div><h2 id="h-once">One character, every scene</h2>
 <p class="s-lead">Most AI animation draws the character again for every clip, and you pay for it again each time. Here you make a character once and keep it.</p></div>
@@ -68,7 +75,7 @@ exports.build = () => {
 </section>
 
 <section class="s-sec" aria-labelledby="h-painted">
-<h2 id="h-painted">New: painted people</h2>
+<h2 id="h-painted">Painted people</h2>
 <p>A second style with natural proportions and painted light. Sixteen people, each one small text file, and the same scripts make them walk, talk and dance.</p>
 <a href="painted/"><img src="painted/lineup.webp" width="2000" height="760" loading="lazy" alt="Sixteen painted people standing on a country path" style="display:block;width:100%;height:auto;border-radius:14px;margin:18px 0"></a>
 <div class="s-btns"><a class="s-btn main" href="painted/">Try the painted people</a><a class="s-btn" href="guide/painted-people.html">Read the guide</a></div>

@@ -28,6 +28,29 @@ Your AI agent describes a person or an animal in one small file. You direct it w
 
 **[Try it in your browser](https://charai.dev/playground/)** · **[Watch the films](https://charai.dev/watch/)** · **[Read the guide](https://charai.dev/guide/)** · **[Get started](#get-started-in-three-steps)**
 
+## New: the cartoon style
+
+<a href="https://charai.dev/watch/meet-the-cartoon-style.html"><img src="https://charai.dev/cartoon/cartoon-style.webp" width="100%" alt="The cartoon style in motion: Juno walks in and waves, seven people walk in their own way, faces change on the beat, and a short script turns into a scene"></a>
+
+Big faces, lively hands and planned footsteps: 17 people and 5 animals, each one drawn by a small file. You write who does what, and they walk, talk, laugh, fight and dance.
+
+**[Watch it with music](https://charai.dev/watch/meet-the-cartoon-style.html)** · **[Try it live](https://charai.dev/cartoon/)** · **[See every character sheet](https://charai.dev/gallery/characters.html#cartoon)** · **[How to use it](docs/CARTOON.md)**
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/why-is-shivas-throat-blue.html"><img src="https://charai.dev/site/img/film-why-is-shivas-throat-blue.jpg" width="100%" alt="Why Is Shiva's Throat Blue?"></a><br><b><a href="https://charai.dev/watch/why-is-shivas-throat-blue.html">Why Is Shiva's Throat Blue?</a></b><br>98 seconds, with voices</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/the-butter-pot.html"><img src="https://charai.dev/site/img/film-the-butter-pot.jpg" width="100%" alt="The Butter Pot"></a><br><b><a href="https://charai.dev/watch/the-butter-pot.html">The Butter Pot</a></b><br>48 seconds, no words needed</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/the-shy-calf.html"><img src="https://charai.dev/site/img/film-the-shy-calf.jpg" width="100%" alt="The Shy Calf"></a><br><b><a href="https://charai.dev/watch/the-shy-calf.html">The Shy Calf</a></b><br>50 seconds, no words needed</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/how-people-walk.html"><img src="https://charai.dev/site/img/film-how-people-walk.jpg" width="100%" alt="How people walk"></a><br><b><a href="https://charai.dev/watch/how-people-walk.html">How people walk</a></b><br>One walk, five moods</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/juno-goes-dancing.html"><img src="https://charai.dev/site/img/film-juno-goes-dancing.jpg" width="100%" alt="Juno goes dancing"></a><br><b><a href="https://charai.dev/watch/juno-goes-dancing.html">Juno goes dancing</a></b><br>A walk, a run and a disco</td>
+<td width="33%" valign="top"><a href="https://charai.dev/gallery/characters.html#cartoon"><img src="https://charai.dev/cartoon/lineup.jpg" width="100%" alt="Ten of the cartoon characters standing together in a village"></a><br><b><a href="https://charai.dev/gallery/characters.html#cartoon">Meet the characters</a></b><br>Sheets with faces, hands and colours</td>
+</tr>
+</table>
+
+CharAI has four looks: the normal one below, this cartoon style, [painted people](#painted-people) and the [classic characters](docs/CLASSIC.md) from version 1.
+
 ## The films that set the look
 
 <table>
@@ -90,11 +113,11 @@ Most AI animation draws the character again for every clip, and you pay for it a
 
 <sub>**Things to try:** pick a character, give it a name and click its actions · add a second one and click hug · turn a person to the camera · pair a tiger with a deer and click chase · type in the script box and the film replays · click "Copy share link" to send your scene to someone, or "Download video" to save it as an MP4.</sub>
 
-## New: painted people
+## Painted people
 
 <a href="https://charai.dev/painted/"><img src="https://charai.dev/painted/lineup.webp" width="100%" alt="Sixteen painted people standing on a country path: a baker, a ship captain, a lighthouse keeper, a musician, a postwoman, children and more"></a>
 
-A second style with natural proportions, painted light and folded cloth. Every person is still one small text file, and the same scripts make them walk, talk and dance.
+A style with natural proportions, painted light and folded cloth. Every person is still one small text file, and the same scripts make them walk, talk and dance.
 
 **[Try them live](https://charai.dev/painted/)**: pick one, click an action, change the clothes or the whole file, and save a picture or a video.
 
@@ -112,7 +135,7 @@ Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpe
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set src src-human src-extra src-painted skins extras actions tools examples scenes films dist docs/cases
+   git sparse-checkout set src src-human src-extra src-painted src-cartoon skins extras actions tools examples scenes films dist docs/cases
    npm install
    ```
 2. Start Claude Code in that project.
@@ -473,7 +496,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set src src-human src-extra src-painted skins extras actions scenes tools examples films dist docs/cases
+   git sparse-checkout set src src-human src-extra src-painted src-cartoon skins extras actions scenes tools examples films dist docs/cases
    ```
    This leaves out the gallery videos and pictures, so it downloads about 5 MB instead of well over 100. To get everything later, run `git sparse-checkout disable` in the folder. To update, run `git pull`.
 
@@ -496,7 +519,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI CharAI
    cd CharAI
-   git sparse-checkout set src src-human src-extra src-painted skins extras actions scenes tools examples films dist docs/cases
+   git sparse-checkout set src src-human src-extra src-painted src-cartoon skins extras actions scenes tools examples films dist docs/cases
    npm install
    ```
 2. Check and render the smallest film:
@@ -608,6 +631,7 @@ It works if the second prints `OK:` and the third writes the PNG. Sheet, look, c
 | "a film of a girl waving", "two friends hug", "a dog trots in" | Start from a scene, then Write a film |
 | "a longer story", "keep the same character" | One character, a long film |
 | "a fat chef", "a grandmother with a cane" | Draw a character (or use one from the cast) |
+| "cartoon", "funny", "big expressions", Krishna or Shiva stories in the film look | Cartoon style |
 | "natural", "painted", "less cartoon" people | Painted people |
 | "an otter", "a grey cat" | A new animal (look in the cast first) |
 | "make him do a cartwheel" | Add an action (`ls actions/` first) |
@@ -810,6 +834,17 @@ Wardrobe (all of `skin`, `face`, `hair`, `hat`, `wear`, `shoes` in `docs/PEOPLE.
 
 Pick three or four colours, one of them bright, and one signature item. Do not draw hands or feet. The older hand-drawn format (SVG paths, `extends: 'classic-mannequin'`): `docs/CHARACTER.md`.
 
+## Cartoon style
+
+Big faces, lively hands and planned footsteps, for stories where people act. It has its own file (`dist/char-cartoon.js`), its own script words and its own places:
+
+- Ready people: `krishna radha balram yashoda shiva parvati ganesha kartikeya juno indra deva1 deva2 deva3 asuraking asura1 asura2 asura3`. Animals: `calf cow nandi peacock mouse`.
+- Script: `film "Name" 12s`, `place courtyard evening`, `actor K = cartoon krishna at 0`, then `0.2 K: walk(to=400, mood=happy)`, `3 K: say("Hello!"), explain()`. 0 is the middle and the picture is 1920 wide. `node tools/cartoon.cjs list` prints every place, action, face, walk and thing to hold.
+- Film: `node tools/cartoon.cjs check film.char`, then `node tools/cartoon.cjs shot out.png film.char 1 4 8`, look at the hands and faces, then `node tools/cartoon.cjs render film.char out.mp4` (`--fps=48` when the camera follows a walk).
+- New person: read `docs/CARTOON.md`, write one small `.js` file, then `node tools/cartoon.cjs look out.png mine.js`.
+- Sacred characters: keep them warm and dignified. Never put them in jokes about religion, adverts or contests between religions.
+- Cartoon characters cannot share a script with normal or painted characters.
+
 ## Painted people
 
 A second style with natural proportions and painted light. Use it when the user wants people who look less like a cartoon, and the film has one to four people who walk, talk, gesture, dance or sit. Not for hugs, props, carrying, animals or crowds: use the normal cast there.
@@ -911,13 +946,14 @@ Warnings do not fail the check. `camera wants x=5000 but stops at x=760` means t
 - People turn between side, three-quarter and front; there is no back view and no walking toward the camera. Animals are side view except short turns.
 - Flat cartoon characters; believable, not simulated, physics. No scenery beyond the one `hillside` set.
 - Not built: walking hand in hand, carrying a child, three or more people in one action, contact between animals.
+- Cartoon style: no back view, no hugs or handshakes in a script, flat ground only.
 - Painted people: no back view, no touching or holding, no animals.
 - Speech is text-driven, not polished. Details: `docs/KNOWN-ISSUES.md`.
 
 ## Where to read more
 
 - `docs/SCENES.md`: the ready scenes. `docs/AUTHORING.md`: exact argument, camera and set rules.
-- `docs/PEOPLE.md`, `docs/ANIMALS-V2.md`: new characters. `docs/PAINTED.md`: painted people. `docs/STICK.md`: stick figures (`stick: {}` in a person's file). `docs/CHARACTERS.md`: pictures of the cast; `docs/CLASSIC.md`: the classic ones.
+- `docs/PEOPLE.md`, `docs/ANIMALS-V2.md`: new characters. `docs/CARTOON.md`: the cartoon style. `docs/PAINTED.md`: painted people. `docs/STICK.md`: stick figures (`stick: {}` in a person's file). `docs/CHARACTERS.md`: pictures of the cast; `docs/CLASSIC.md`: the classic ones.
 - `docs/ACTIONS.md`, `docs/PAIRS.md`, `docs/PROPS.md`, `docs/SPEECH.md` (`docs/VOICE-WINDOWS.md` for a voice track on Windows).
 - `docs/cases/README.md`: 30 classic motion cases (walks, hands, talking, animals).
 - `docs/HOSTS.md`: web pages and video. `docs/KNOWN-ISSUES.md`: something looks wrong. `examples/README.md`: one runnable file per idea.
@@ -1675,13 +1711,141 @@ Hands and feet are the same for everybody on purpose; only their size changes. D
 
 
 ========================================
+FILE: docs/CARTOON.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/CARTOON.md
+========================================
+
+# The cartoon style
+
+Big expressive faces, clean dark outlines and lively hands. One small file describes a person; the engine draws every pose, plans every footstep and keeps the hands natural. You write what happens, in a short script.
+
+Ready to use: 17 people and 5 animals.
+
+- People: `krishna` `radha` `balram` `yashoda` `shiva` `parvati` `ganesha` `kartikeya` `juno` `indra` `deva1` `deva2` `deva3` `asuraking` `asura1` `asura2` `asura3`
+- Animals: `calf` `cow` `nandi` `peacock` `mouse`
+
+Try them on the [cartoon page](https://charai.dev/cartoon/), and see every one on its [character sheet](https://charai.dev/gallery/characters.html#cartoon).
+
+The style has its own file, `dist/char-cartoon.js`, and does not need `char.js`. For this reason cartoon characters cannot share a script with the normal or the painted characters.
+
+## Write a scene
+```
+film "Good morning" 12s
+place grove
+actor Krishna = cartoon krishna at -700
+actor Radha = cartoon radha at 420 facing left
+actor Calf = cartoon calf at 760 facing left
+
+0.2  Krishna: walk(to=60, mood=happy)
+2.6  Radha: wave(face=laugh)
+4.6  Krishna: wave(face=laugh)
+6.2  Krishna: say("Good morning! Shall I play for you?"), explain()
+9    Radha: cheer()
+9.2  Calf: look()
+9.4  Krishna: playflute()
+```
+```
+node tools/cartoon.cjs check morning.char
+node tools/cartoon.cjs shot morning.png morning.char 1 5 10
+node tools/cartoon.cjs render morning.char morning.mp4
+```
+`check` names every mistake and suggests the right word. `shot` draws one or more moments. Options for `render`: `--fps=48` for long walks and moving cameras, `--size=1080x1920`, `--from=2 --to=6`, `--captions=no`, `--audio=sound.wav`, `--people=<folder>` for your own people. The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.
+
+### The lines
+| Line | What it does |
+| --- | --- |
+| `film "Name" 12s` | the name and the length |
+| `place courtyard evening` | `grove` `river` `courtyard` `kailash` (snow mountain) `svarga` (heaven) `ocean` `sea` `beach` `deep` (under the sea), then `day`, `evening` or `night` |
+| `actor K = cartoon krishna at 0 facing left size 1.1` | puts somebody on the stage. 0 is the middle, the picture is 1920 wide |
+| `2 K: walk(to=400, mood=sad)` | at second 2. Several actions can stand on one line, with commas |
+| `4 K: say("Hello!", for=2)` | shows the words and moves the lips. There is no voice; add a sound file with `--audio` |
+| `0 camera: follow(K)` | also `close(K)`, `at(300, zoom=1.2)`, `all()`. Add `cut=1` to jump there. Without a camera line, everyone stays in the picture |
+
+### Walking and running
+`walk(to=...)` and `run(to=...)` plan the first step, the rhythm and the last step that closes the feet. A person turns round with two small steps when the way changes. Planted feet do not slide.
+
+- Moods for `walk`: `calm` `happy` `proud` `sad` `tired` `angry` `hurry` `shy` `old` `sneak`
+- Moods for `run`: `run` `charge` `flee`
+- `turn(to=left)` turns without walking.
+
+### Actions
+`stand` `wave` `namaste` `hips` `crossed` `think` `shrug` `explain` `listen` `point` `call` `lookfar` `whisper` `giggle` `bellylaugh` `cheer` `tada` `surprised` `startle` `cower` `weep` `scold` `clasp` `heart` `bow` `bless` `sit` `squat` `kneel` `meditate` `doze` `jump` `dance` `reachup` `carry` `stroke` `offer` `giveboth` `receive` `eat` `drink` `hold` `holdup` `playflute` `lowerflute` `sitflute` `sittalk` `tribhanga` `sneak` `guard` `windup` `strike` `block` `stagger` `beaten` `raise` `fists`
+
+- Short gestures, such as `wave`, go back to standing by themselves. The others stay until the next action. `for=3` sets the time, `over=.6` makes the change slower.
+- `face=laugh` gives the action another face; `face(sad)` changes only the face. Faces: `calm` `happy` `laugh` `joy` `shy` `love` `surprised` `shocked` `sad` `cry` `angry` `cross` `worried` `sleepy` `asleep` `proud` `sly` `talk`
+- `item=` puts a thing in the hand: `flute` `pot` `butter` `flower` `plough` `trishul` `lotus` `axe` `modak` `vel` `mace` `sword` `shield` `vajra` `cup`. Example: `drink(item=cup)`.
+- `guard`, `windup`, `strike`, `block`, `stagger` and `raise` take a weapon and a hand: `strike(item=mace, hand=both)`. Use `right`, `left` or `both`, and mix them between fighters.
+- Animals know `walk(to=...)`, `look()`, `sleep()` and `stand()`.
+
+`node tools/cartoon.cjs list` prints every word.
+
+## On a web page
+```js
+const film = CharCartoon.film(script, { width: 1280, height: 720 });
+film.draw(canvas, 2.5);   // draws the moment 2.5 s
+```
+`film.duration`, `film.problems` (mistakes), `film.notes` (things that may surprise you) and `film.says` (who speaks when) are ready at once. The same time always gives the same picture, so a video tool can ask for any frame. `CharCartoon.kit` holds the drawing functions for people who write code.
+
+## Draw a new person
+Write one file, `lena.js`. The file name and the name after `CAST.` are the same, small letters only.
+```js
+CAST.lena = {
+  title: 'Lena the baker',
+  prop: { leg: 1.28, torso: 1.1, arm: 1.16, head: .95, wide: 1.08, belly: .4, neck: 6 },
+  skin: { c: '#E3A878', d: '#B97445' },
+  hair: { style: 'tied', c: '#7A3B1E', l: '#A85F35' }, tops: ['bun'], ear: 'hoop', earc: '#F6B62F',
+  face: { round: .5, eye: 1, lash: 1, brow: .8, nose: 1.05, lip: '#A33B3B', blush: .5 },
+  feet: 'shoe', shoe: { c: '#7B4B32', sole: '#F2E3C6' },
+  upper: { kind: 'top', c: '#5C8FBF', fold: '#416C96', band: '#F4E7CC', sleeve: 1 },
+  lower: { kind: 'skirt', c: '#F1E4CB', fold: '#CDB792', band: '#C4553B', band2: '#F1E4CB', belt: '#C4553B', flare: 40, long: .25 },
+  sash: { c: '#C4553B', fold: '#963C28', tail: 0 },
+  gait: { step: .55, tau: .6, amp: 16, dip: 5 }
+};
+```
+```
+node tools/cartoon.cjs check lena.js
+node tools/cartoon.cjs look lena.png lena.js
+```
+`look` draws three views, a wave, a greeting, sitting, two steps and the face. Look at the hands, the standing pose and the face, change the file, and look again. Then put the file in a folder and use it: `actor Lena = cartoon lena at 0`, with `--people=<folder>`.
+
+- **Sizes (`prop`).** 1 is a child of about seven. Woman: `leg` 1.3, `torso` 1.08, `arm` 1.16, `head` .94, `limb` .92, `neck` 8. Man: `leg` 1.34, `torso` 1.18, `arm` 1.24, `head` .95, `hand` 1.1, `wide` 1.24, `limb` 1.12, `foot` 1.12, `neck` 6. Strong: `wide` 1.4, `limb` 1.3. `belly` goes from 0 to 2, `scale` changes the whole person. Heads stay large: that is the style.
+- **Colours.** `c` is the colour, `d` or `fold` a darker, warmer one for lines, `l` a lighter one for strands of hair.
+- **Face.** `round` cheeks 0 to 1, `eye` size, `lash` 0 to 2, `brow` thickness, `nose` 1 small to 1.4, `lip`, `blush` 0 to 1, `iris: ['#4A2614', '#7C4A22']`.
+- **Hair.** `curls` or `tied`, with `tops`: `bun`, `puff` or `peacock`. The other characters bring their own hair, for example `radha` (parting and braid) or `indra`.
+- **Clothes.** `upper`: leave it out for a bare chest, or `kind: 'top'` or `'choli'`. `sleeve`: 0 none, .55 above the elbow, 1 to the elbow, 1.62 below it, 1.95 to the wrist. `lower`: `kind` `'trousers'`, `'skirt'` or `'dhoti'`. `sash` is the cloth round the waist.
+- **Way of walking (`gait`).** `step` length, `tau` seconds for one step, `amp` arm swing, `dip` how much the body sinks, `sway`, `lean`. Children: quick and bouncy. Heavy people: short steps and `sway` 12.
+
+A new hairstyle, jewel or animal head is a drawing function in the same file. `src-cartoon/people/radha.js` is a complete example.
+
+## What makes it look natural
+- An empty hand follows the line of its arm, with curled fingers. The engine does this. Do not give both people the same gesture side by side.
+- Eating, drinking, giving and blessing use the right hand.
+- Let people feel first and move after it: a pause of half a second before a change of mood.
+- The camera follows and never leads.
+- Many of these characters are sacred to people. Keep them warm and dignified, and show the result to someone who practises that religion before you publish it.
+
+## Not possible yet
+- No back view, and no full side view of the body. Animals are drawn from the side.
+- Hugs, handshakes and pulling a rope cannot be written in a script. The films do them in code.
+- Everyone walks on flat ground, and people do not step around each other.
+- Long skirts stay a little stiff when somebody runs.
+
+## Credit
+The code is under Apache 2.0. The 22 characters and their sheets are under CC BY 4.0: a video that shows them needs this line in its description.
+```
+Characters: CharAI by riponcm, https://github.com/riponcm/CharAI (CC BY 4.0)
+```
+A person you write yourself belongs to you. The story films keep all rights; see [NOTICE](../NOTICE).
+
+
+========================================
 FILE: docs/PAINTED.md
 URL: https://github.com/riponcm/CharAI/blob/main/docs/PAINTED.md
 ========================================
 
 # Painted people
 
-A second drawing style: natural proportions, painted light and folded cloth. One person is one small text file. You only describe the person. The painter draws the body, face, hair, clothes, light and folds, and the engine makes them move. You never write drawing code.
+A drawing style of its own: natural proportions, painted light and folded cloth. One person is one small text file. You only describe the person. The painter draws the body, face, hair, clothes, light and folds, and the engine makes them move. You never write drawing code.
 
 Sixteen people are ready to use: `wren`, `pip`, `bram`, `oda`, `tilda`, `amos`, `kofi`, `suki`, `mara`, `emil`, `meera`, `finn`, `rosa`, `leo`, `raj` and `amara`. Their files are in `src-painted/people/`. Try them, and your own, on the [painted people page](https://charai.dev/painted/).
 
@@ -4632,6 +4796,16 @@ reviewed it line by line.
 - New-look and classic characters can share a film, but they were not judged side by side.
 - They draw more slowly than classic ones. Measured live on a test machine with an RTX 4060 laptop-class GPU:
   about 65 frames a second with one, 29 with two, 22 with three. Rendered video is not affected.
+
+## Cartoon style
+
+- The body is drawn from the front and slightly from the side. There is no back view and no full side view, and animals are
+  drawn only from the side.
+- Hugs, handshakes, carrying each other and pulling a rope cannot be written in a script. The films do them in code.
+- Everyone walks on flat ground, and people do not step around each other.
+- Long skirts stay a little stiff in a run. When Ganesha raises a front hand, it comes close to the arm with the axe.
+- Lips move from the letters of the line, not from a recorded voice.
+- A tall video shows only the middle of the picture.
 
 ## Painted people
 

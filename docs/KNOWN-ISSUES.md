@@ -39,6 +39,16 @@ reviewed it line by line.
 - They draw more slowly than classic ones. Measured live on a test machine with an RTX 4060 laptop-class GPU:
   about 65 frames a second with one, 29 with two, 22 with three. Rendered video is not affected.
 
+## Cartoon style
+
+- The body is drawn from the front and slightly from the side. There is no back view and no full side view, and animals are
+  drawn only from the side.
+- Hugs, handshakes, carrying each other and pulling a rope cannot be written in a script. The films do them in code.
+- Everyone walks on flat ground, and people do not step around each other.
+- Long skirts stay a little stiff in a run. When Ganesha raises a front hand, it comes close to the arm with the axe.
+- Lips move from the letters of the line, not from a recorded voice.
+- A tall video shows only the middle of the picture.
+
 ## Painted people
 
 - There is no back view. Between two views the head melts into the other drawing for a few frames.

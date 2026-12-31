@@ -39,9 +39,22 @@ Characters animated by the engine; places, music and sounds made for the film. 1
 | Clip | Shows | Duration | Size |
 | --- | --- | --- | --- |
 | `the-universe-in-his-mouth.mp4` | Little Krishna, the mud, and what his mother Yashoda saw | 52 s | 18.3 MB |
+| `why-is-shivas-throat-blue.mp4` | The churning of the ocean, told to little Krishna at bedtime; with voices | 98 s | 39.0 MB |
+| `the-butter-pot.mp4` | Krishna steals butter, Radha catches him, and the calf gets the blame; no spoken words | 48 s | 10.5 MB |
+| `the-shy-calf.mp4` | A shy calf runs away with Krishna's flute; no spoken words | 50 s | 8.7 MB |
 | `dhuk-dhuk.mp4` | A shy student in Bangladesh, a red flower and a song on a flute; no spoken words | 90 s | 32.3 MB |
 | `the-last-bit-of-pencil.mp4` | The Pencil S01E01: Max draws a friend, and the pencil breaks before her smile; no spoken words | 38 s | 12.6 MB |
 | `the-wrong-end.mp4` | The Pencil S01E02: the eraser wipes his smile away, and Rita draws a new one; no spoken words | 30 s | 13.7 MB |
+
+## The cartoon style
+
+Drawn by `dist/char-cartoon.js` and its film code, 1920x1080, H.264, with music and sounds made in code. The characters are under CC BY 4.0.
+
+| Clip | Shows | Duration | Size |
+| --- | --- | --- | --- |
+| `meet-the-cartoon-style.mp4` | The new look: walks, faces, hands, a script that becomes a scene, and everybody together | 38 s | 12.6 MB |
+| `how-people-walk.mp4` | A walk in five moods, then two families | 33 s | 8.9 MB |
+| `juno-goes-dancing.mp4` | A walk, a run and a disco dance | 14 s | 2.0 MB |
 
 ## The films that set the look
 

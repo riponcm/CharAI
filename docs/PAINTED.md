@@ -1,6 +1,6 @@
 # Painted people
 
-A second drawing style: natural proportions, painted light and folded cloth. One person is one small text file. You only describe the person. The painter draws the body, face, hair, clothes, light and folds, and the engine makes them move. You never write drawing code.
+A drawing style of its own: natural proportions, painted light and folded cloth. One person is one small text file. You only describe the person. The painter draws the body, face, hair, clothes, light and folds, and the engine makes them move. You never write drawing code.
 
 Sixteen people are ready to use: `wren`, `pip`, `bram`, `oda`, `tilda`, `amos`, `kofi`, `suki`, `mara`, `emil`, `meera`, `finn`, `rosa`, `leo`, `raj` and `amara`. Their files are in `src-painted/people/`. Try them, and your own, on the [painted people page](https://charai.dev/painted/).
 

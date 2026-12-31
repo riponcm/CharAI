@@ -16,6 +16,29 @@ Your AI agent describes a person or an animal in one small file. You direct it w
 
 **[Try it in your browser](https://charai.dev/playground/)** · **[Watch the films](https://charai.dev/watch/)** · **[Read the guide](https://charai.dev/guide/)** · **[Get started](#get-started-in-three-steps)**
 
+## New: the cartoon style
+
+<a href="https://charai.dev/watch/meet-the-cartoon-style.html"><img src="https://charai.dev/cartoon/cartoon-style.webp" width="100%" alt="The cartoon style in motion: Juno walks in and waves, seven people walk in their own way, faces change on the beat, and a short script turns into a scene"></a>
+
+Big faces, lively hands and planned footsteps: 17 people and 5 animals, each one drawn by a small file. You write who does what, and they walk, talk, laugh, fight and dance.
+
+**[Watch it with music](https://charai.dev/watch/meet-the-cartoon-style.html)** · **[Try it live](https://charai.dev/cartoon/)** · **[See every character sheet](https://charai.dev/gallery/characters.html#cartoon)** · **[How to use it](docs/CARTOON.md)**
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/why-is-shivas-throat-blue.html"><img src="https://charai.dev/site/img/film-why-is-shivas-throat-blue.jpg" width="100%" alt="Why Is Shiva's Throat Blue?"></a><br><b><a href="https://charai.dev/watch/why-is-shivas-throat-blue.html">Why Is Shiva's Throat Blue?</a></b><br>98 seconds, with voices</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/the-butter-pot.html"><img src="https://charai.dev/site/img/film-the-butter-pot.jpg" width="100%" alt="The Butter Pot"></a><br><b><a href="https://charai.dev/watch/the-butter-pot.html">The Butter Pot</a></b><br>48 seconds, no words needed</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/the-shy-calf.html"><img src="https://charai.dev/site/img/film-the-shy-calf.jpg" width="100%" alt="The Shy Calf"></a><br><b><a href="https://charai.dev/watch/the-shy-calf.html">The Shy Calf</a></b><br>50 seconds, no words needed</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/how-people-walk.html"><img src="https://charai.dev/site/img/film-how-people-walk.jpg" width="100%" alt="How people walk"></a><br><b><a href="https://charai.dev/watch/how-people-walk.html">How people walk</a></b><br>One walk, five moods</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/juno-goes-dancing.html"><img src="https://charai.dev/site/img/film-juno-goes-dancing.jpg" width="100%" alt="Juno goes dancing"></a><br><b><a href="https://charai.dev/watch/juno-goes-dancing.html">Juno goes dancing</a></b><br>A walk, a run and a disco</td>
+<td width="33%" valign="top"><a href="https://charai.dev/gallery/characters.html#cartoon"><img src="https://charai.dev/cartoon/lineup.jpg" width="100%" alt="Ten of the cartoon characters standing together in a village"></a><br><b><a href="https://charai.dev/gallery/characters.html#cartoon">Meet the characters</a></b><br>Sheets with faces, hands and colours</td>
+</tr>
+</table>
+
+CharAI has four looks: the normal one below, this cartoon style, [painted people](#painted-people) and the [classic characters](docs/CLASSIC.md) from version 1.
+
 ## The films that set the look
 
 <table>
@@ -78,11 +101,11 @@ Most AI animation draws the character again for every clip, and you pay for it a
 
 <sub>**Things to try:** pick a character, give it a name and click its actions · add a second one and click hug · turn a person to the camera · pair a tiger with a deer and click chase · type in the script box and the film replays · click "Copy share link" to send your scene to someone, or "Download video" to save it as an MP4.</sub>
 
-## New: painted people
+## Painted people
 
 <a href="https://charai.dev/painted/"><img src="https://charai.dev/painted/lineup.webp" width="100%" alt="Sixteen painted people standing on a country path: a baker, a ship captain, a lighthouse keeper, a musician, a postwoman, children and more"></a>
 
-A second style with natural proportions, painted light and folded cloth. Every person is still one small text file, and the same scripts make them walk, talk and dance.
+A style with natural proportions, painted light and folded cloth. Every person is still one small text file, and the same scripts make them walk, talk and dance.
 
 **[Try them live](https://charai.dev/painted/)**: pick one, click an action, change the clothes or the whole file, and save a picture or a video.
 
@@ -100,7 +123,7 @@ Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpe
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set src src-human src-extra src-painted skins extras actions tools examples scenes films dist docs/cases
+   git sparse-checkout set src src-human src-extra src-painted src-cartoon skins extras actions tools examples scenes films dist docs/cases
    npm install
    ```
 2. Start Claude Code in that project.

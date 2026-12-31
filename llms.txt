@@ -16,6 +16,7 @@
 - [docs/CHARACTERS.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md): Character library: 204 people and 31 animals and creatures free to reuse and customise.
 - [docs/CLASSIC.md](https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md): The classic (v1) characters, used as classic-<name>.
 - [docs/PEOPLE.md](https://github.com/riponcm/CharAI/blob/main/docs/PEOPLE.md): Make a new-look person: one data file of sizes, colours and clothes by name.
+- [docs/CARTOON.md](https://github.com/riponcm/CharAI/blob/main/docs/CARTOON.md): The cartoon style: 17 people and 5 animals with big expressions, a short script language, and how to write a new person.
 - [docs/PAINTED.md](https://github.com/riponcm/CharAI/blob/main/docs/PAINTED.md): Painted people: a second style with natural proportions. Use the 16 ready people or write a new one as a small JSON file.
 - [docs/STICK.md](https://github.com/riponcm/CharAI/blob/main/docs/STICK.md): Make a stick figure: the same bones and actions, drawn with simple lines.
 - [docs/ANIMALS-V2.md](https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-V2.md): Make a new-look animal: copy the nearest file, change numbers and colours.
@@ -91,6 +92,7 @@
 
 - [CharAI: 2D character animation engine and AI agent skill](https://charai.dev/): Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. 235 characters, 206 scenes.
 - [CharAI playground: click an action and watch it act](https://charai.dev/playground/): Try CharAI in your browser. Pick one of 235 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.
+- [Cartoon style: expressive 2D characters drawn by code](https://charai.dev/cartoon/): 17 people and 5 animals with big expressions, drawn live by code. Pick one, make them walk, talk, dance and laugh, edit the script, and save a picture or a video.
 - [Painted people: natural 2D characters drawn by code](https://charai.dev/painted/): Sixteen painted people with natural proportions, drawn live by code. Pick one, make them walk, talk and dance, change the text file, and save a picture or video.
 - [CharAI characters: 235 people, animals and creatures to use](https://charai.dev/gallery/characters.html): 235 free 2D characters: 204 people and 31 animals and creatures, from knights and Hindu gods to dragons. Copy a script line or a prompt for your agent.
 - [CharAI scenes: 206 short films to copy and change](https://charai.dev/gallery/scenes.html): 206 CharAI scenes, each a small text script of 5 seconds or less with its clip. Copy the script, or a ready prompt for your AI agent.
@@ -99,6 +101,7 @@
 
 - [2D character animation guide](https://charai.dev/guide/): The CharAI guide: install the Claude Code skill, write animation scripts, design people and animals, embed them in a page and see measured costs.
 - [Character actions and moods](https://charai.dev/guide/actions.html): The list of CharAI character actions, moods and walking styles, and how to write a new action as a few key poses that fit every body shape.
+- [Make a 2D cartoon with AI and code](https://charai.dev/guide/cartoon-style.html): Make a 2D cartoon from a short script: 22 ready characters, ten walks, over fifty actions and many faces, plus how to draw your own person and render a video.
 - [Animation script syntax (.char)](https://charai.dev/guide/char-script.html): How to write a .char animation script: header lines, timing, actor and animal calls, camera moves, captions, sets and the commands that check it.
 - [2D animation with Claude Code](https://charai.dev/guide/claude-code.html): Install CharAI as a Claude Code skill, ask for a character or a film, change one line, keep the character for later, and fix a step that fails.
 - [CharAI vs hand-coded animation](https://charai.dev/guide/comparison.html): CharAI compared with an AI agent that hand-codes each animation: tokens, time, code size and looks, and when you should and should not use it.
@@ -120,18 +123,24 @@
 - [2D animated short films made with CharAI](https://charai.dev/watch/): Short 2D animated films made in code by AI agents, most with the CharAI engine. Watch each one, see its cast and read the scripts that are published.
 - [Dhuk Dhuk (ধুক ধুক), a short 2D animated film](https://charai.dev/watch/dhuk-dhuk.html): Dhuk Dhuk, a 90-second 2D animated love story without words: a shy student on a campus in Bangladesh, a red flower and a song on a flute.
 - [First Jump, a short 2D animated film](https://charai.dev/watch/first-jump.html): First Jump, a 30-second silhouette film from a measured test that CharAI lost on cost and looks. Four children and one first jump.
+- [How people walk, a short 2D animated film](https://charai.dev/watch/how-people-walk.html): How people walk, a 33-second 2D animation study: a walk in five moods, planned footstep by footstep in code, then two families.
+- [Juno goes dancing, a short 2D animated film](https://charai.dev/watch/juno-goes-dancing.html): Juno goes dancing, a 14-second 2D cartoon: a walk, a run and a disco dance with strong poses, drawn by code.
 - [Kai: the bridge, a short 2D animated film](https://charai.dev/watch/kai-the-bridge.html): Kai, episode 1: a 30-second 2D animated film about a broken bridge and a lamb on the other side. Made by an AI agent with CharAI version 1.
 - [Kai: the cave, a short 2D animated film](https://charai.dev/watch/kai-the-cave.html): Kai, episode 2: a 30-second 2D animated film in which a boy finds a hurt bear in a dark cave. Made by an AI agent with CharAI version 1.
+- [Meet the cartoon style, a short 2D animated film](https://charai.dev/watch/meet-the-cartoon-style.html): Meet the cartoon style: a 38-second video of the new CharAI look, with 17 people and 5 animals drawn, moved and set to music by code.
 - [Mia and Rex, a one-minute 2D animated film](https://charai.dev/watch/mia-and-rex.html): Watch Mia and Rex, a one-minute 2D animated film in 12 scenes: a girl loses her dog and finds him again. The scene scripts are included.
 - [Natural walk, a short 2D animated film](https://charai.dev/watch/natural-walk.html): Natural walk, a 5-second 2D animation study drawn in code by Claude Opus 5.6: bare feet on sand, a natural walk and a run.
 - [Fresh loaf, a short 2D animated film](https://charai.dev/watch/talk-voice.html): A voiced 2D animated talking scene, 21 seconds long: a baker and a customer, lip sync, speech bubbles and close-ups. Script included.
+- [The Butter Pot, a short 2D animated film](https://charai.dev/watch/the-butter-pot.html): The Butter Pot, a 48-second 2D cartoon without words: little Krishna steals butter, Radha catches him, and the calf gets the blame.
 - [The Firefly, a short 2D animated film](https://charai.dev/watch/the-firefly.html): The Firefly, an 11-second 2D animated film drawn in code by Claude Opus 5.6: a girl, a cat and a firefly above a city at dusk.
 - [The Pencil S01E01: The Last Bit of Pencil](https://charai.dev/watch/the-last-bit-of-pencil.html): The Last Bit of Pencil, a 38-second 2D animated stick-figure film without words: episode 1 of The Pencil. A boy draws a friend, and the pencil breaks before her smile.
+- [The Shy Calf, a short 2D animated film](https://charai.dev/watch/the-shy-calf.html): The Shy Calf, a 50-second 2D cartoon without words: a shy calf takes Krishna's flute in Vrindavan, and learns to trust him.
 - [The Universe in His Mouth, a 2D animated film](https://charai.dev/watch/the-universe-in-his-mouth.html): The Universe in His Mouth, a 52-second 2D animated film with voices and music: little Krishna, the mud, and what his mother Yashoda saw.
 - [The Pencil S01E02: The Wrong End](https://charai.dev/watch/the-wrong-end.html): The Wrong End, a 30-second 2D animated stick-figure film without words, episode 2 of The Pencil: an eraser, a lost smile and a crooked new one.
 - [The toddler and the captain, a 2D animated film](https://charai.dev/watch/toddler-and-captain.html): A 20-second 2D animated scene: a toddler trips and cries, and an old captain cheers him up. Watch it and read the whole script.
 - [Together, a short 2D animated film](https://charai.dev/watch/together.html): A 20-second 2D animated scene with characters that touch: a hug, a loaf of bread handed over, a shove and a fist bump. Script included.
 - [CharAI trailer, 2D animation engine](https://charai.dev/watch/trailer.html): The CharAI trailer in 38 seconds: a character file, a short script, walking, hugging and flying, and a wall of ready 2D animation scenes.
+- [Why Is Shiva's Throat Blue? A 2D animated film](https://charai.dev/watch/why-is-shivas-throat-blue.html): Why Is Shiva's Throat Blue? A 98-second 2D animated film with voices and music: the churning of the ocean, told to little Krishna at bedtime.
 
 ## Optional
 

@@ -47,16 +47,108 @@ code { font-size:.9em; background:var(--raised); padding:0 4px; border-radius:4p
 <header class="s-head"><div class="s-in">
 <a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
 <button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
-<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html" aria-current="page">Characters</a><a href="../painted/">Painted</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html" aria-current="page">Characters</a><a href="../cartoon/">Cartoon</a><a href="../painted/">Painted</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
 </div></header>
 <main id="main" class="s-main">
 <div class="s-top">
   <h1>Character library</h1>
   <p class="s-lead">235 characters made with CharAI, a 2D character animation engine: 204 people and 31 animals and creatures, in the new look. They are free to use in any film, by name, with one credit line in the video's description (CC BY 4.0). The characters from v1 are kept on the <a href="classic-characters.html">classic characters</a> page.</p>
   <ol class="steps"><li>Pick a character. The picture shows it in three to six poses.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li></ol>
-  <div class="tools"><a href="#people">People</a><a href="#heroes">Heroes and adventure</a><a href="#games">Anime and games</a><a href="#fairytale">Fairy tales</a><a href="#spooky">Spooky</a><a href="#space">Space and future</a><a href="#legends">Old legends</a><a href="#everyday">Everyday people</a><a href="#india">People of India</a><a href="#hindu">Hindu gods and epic heroes</a><a href="#usalegends">American legends</a><a href="#storybook">American storybooks</a><a href="#history">People from American history</a><a href="#america">Everyday America</a><a href="#viral">Heroes and mysteries</a><a href="#stick">Stick people</a><a href="#stickjobs">Stick jobs and heroes</a><a href="#toon">Solid figures and big-eyed cartoons</a><a href="#four">Four-legged animals</a><a href="#other">Other animals</a><a href="#creatures">Creatures</a><a href="classic-characters.html">Classic (v1)</a><a href="index.html">Gallery</a><a href="https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md">Catalogue on GitHub</a></div>
+  <div class="tools"><a href="#people">People</a><a href="#heroes">Heroes and adventure</a><a href="#games">Anime and games</a><a href="#fairytale">Fairy tales</a><a href="#spooky">Spooky</a><a href="#space">Space and future</a><a href="#legends">Old legends</a><a href="#everyday">Everyday people</a><a href="#india">People of India</a><a href="#hindu">Hindu gods and epic heroes</a><a href="#usalegends">American legends</a><a href="#storybook">American storybooks</a><a href="#history">People from American history</a><a href="#america">Everyday America</a><a href="#viral">Heroes and mysteries</a><a href="#stick">Stick people</a><a href="#stickjobs">Stick jobs and heroes</a><a href="#toon">Solid figures and big-eyed cartoons</a><a href="#four">Four-legged animals</a><a href="#other">Other animals</a><a href="#creatures">Creatures</a><a href="#cartoon">Cartoon style</a><a href="classic-characters.html">Classic (v1)</a><a href="index.html">Gallery</a><a href="https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md">Catalogue on GitHub</a></div>
   <div class="find" role="search"><label for="find">Find a character</label><input type="search" id="find" placeholder="dragon, Krishna, red cape" autocomplete="off"><span id="found" role="status">235 characters</span></div>
 </div>
+<section aria-labelledby="h-cartoon"><h2 id="cartoon"><span id="h-cartoon">New: the cartoon style</span> (22)</h2>
+<p>A style of its own, with bigger faces and livelier hands. Choose a sheet to see it in full size, or <a href="../cartoon/">play with them live</a>. These characters use <code>char-cartoon.js</code>, so they cannot share a script with the characters below. <a href="../guide/cartoon-style.html">How to use them</a>.</p>
+<div class="grid">
+<article class="card" data-toon="krishna"><a class="pic" href="../site/img/sheets/cartoon-krishna.webp"><img src="../site/img/sheets/cartoon-krishna-small.webp" width="760" height="434" loading="lazy" alt="Little Krishna: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Little Krishna</h3><p>A cheerful boy with a peacock feather and a flute.</p>
+<pre class="use" tabindex="0">actor Krishna = cartoon krishna at 0</pre>
+<div class="btns"><a href="../cartoon/#krishna">Try Little Krishna live</a></div></div></article>
+<article class="card" data-toon="radha"><a class="pic" href="../site/img/sheets/cartoon-radha.webp"><img src="../site/img/sheets/cartoon-radha-small.webp" width="760" height="434" loading="lazy" alt="Little Radha: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Little Radha</h3><p>Krishna’s friend, with a long braid, white flowers and a yellow scarf.</p>
+<pre class="use" tabindex="0">actor Radha = cartoon radha at 0</pre>
+<div class="btns"><a href="../cartoon/#radha">Try Little Radha live</a></div></div></article>
+<article class="card" data-toon="balram"><a class="pic" href="../site/img/sheets/cartoon-balram.webp"><img src="../site/img/sheets/cartoon-balram-small.webp" width="760" height="434" loading="lazy" alt="Young Balram: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Young Balram</h3><p>Krishna’s strong elder brother, with curly hair and a blue dhoti.</p>
+<pre class="use" tabindex="0">actor Balram = cartoon balram at 0</pre>
+<div class="btns"><a href="../cartoon/#balram">Try Young Balram live</a></div></div></article>
+<article class="card" data-toon="yashoda"><a class="pic" href="../site/img/sheets/cartoon-yashoda.webp"><img src="../site/img/sheets/cartoon-yashoda-small.webp" width="760" height="434" loading="lazy" alt="Yashoda: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Yashoda</h3><p>Krishna’s mother, in a yellow and wine-red sari.</p>
+<pre class="use" tabindex="0">actor Yashoda = cartoon yashoda at 0</pre>
+<div class="btns"><a href="../cartoon/#yashoda">Try Yashoda live</a></div></div></article>
+<article class="card" data-toon="shiva"><a class="pic" href="../site/img/sheets/cartoon-shiva.webp"><img src="../site/img/sheets/cartoon-shiva-small.webp" width="760" height="434" loading="lazy" alt="Shiva: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Shiva</h3><p>Calm and broad, with matted hair, the moon, the river, his snake and a tiger skin.</p>
+<pre class="use" tabindex="0">actor Shiva = cartoon shiva at 0</pre>
+<div class="btns"><a href="../cartoon/#shiva">Try Shiva live</a></div></div></article>
+<article class="card" data-toon="parvati"><a class="pic" href="../site/img/sheets/cartoon-parvati.webp"><img src="../site/img/sheets/cartoon-parvati-small.webp" width="760" height="434" loading="lazy" alt="Parvati: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Parvati</h3><p>Shiva’s wife, in a green sari and a small crown.</p>
+<pre class="use" tabindex="0">actor Parvati = cartoon parvati at 0</pre>
+<div class="btns"><a href="../cartoon/#parvati">Try Parvati live</a></div></div></article>
+<article class="card" data-toon="ganesha"><a class="pic" href="../site/img/sheets/cartoon-ganesha.webp"><img src="../site/img/sheets/cartoon-ganesha-small.webp" width="760" height="434" loading="lazy" alt="Little Ganesha: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Little Ganesha</h3><p>The elephant-headed boy with four arms, a lotus and an axe.</p>
+<pre class="use" tabindex="0">actor Ganesha = cartoon ganesha at 0</pre>
+<div class="btns"><a href="../cartoon/#ganesha">Try Little Ganesha live</a></div></div></article>
+<article class="card" data-toon="kartikeya"><a class="pic" href="../site/img/sheets/cartoon-kartikeya.webp"><img src="../site/img/sheets/cartoon-kartikeya-small.webp" width="760" height="434" loading="lazy" alt="Young Kartikeya: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Young Kartikeya</h3><p>Ganesha’s brother, a young warrior in teal and red.</p>
+<pre class="use" tabindex="0">actor Kartikeya = cartoon kartikeya at 0</pre>
+<div class="btns"><a href="../cartoon/#kartikeya">Try Young Kartikeya live</a></div></div></article>
+<article class="card" data-toon="juno"><a class="pic" href="../site/img/sheets/cartoon-juno.webp"><img src="../site/img/sheets/cartoon-juno-small.webp" width="760" height="434" loading="lazy" alt="Juno: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Juno</h3><p>A girl of today in a yellow sweater, with a big hair puff and white sneakers.</p>
+<pre class="use" tabindex="0">actor Juno = cartoon juno at 0</pre>
+<div class="btns"><a href="../cartoon/#juno">Try Juno live</a></div></div></article>
+<article class="card" data-toon="indra"><a class="pic" href="../site/img/sheets/cartoon-indra.webp"><img src="../site/img/sheets/cartoon-indra-small.webp" width="760" height="434" loading="lazy" alt="Indra: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Indra</h3><p>King of the gods, with a golden crown and a blue sash.</p>
+<pre class="use" tabindex="0">actor Indra = cartoon indra at 0</pre>
+<div class="btns"><a href="../cartoon/#indra">Try Indra live</a></div></div></article>
+<article class="card" data-toon="deva1"><a class="pic" href="../site/img/sheets/cartoon-deva1.webp"><img src="../site/img/sheets/cartoon-deva1-small.webp" width="760" height="434" loading="lazy" alt="God of the court, orange: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>God of the court, orange</h3><p>A soldier of heaven in an orange dhoti.</p>
+<pre class="use" tabindex="0">actor Deva1 = cartoon deva1 at 0</pre>
+<div class="btns"><a href="../cartoon/#deva1">Try God of the court, orange live</a></div></div></article>
+<article class="card" data-toon="deva2"><a class="pic" href="../site/img/sheets/cartoon-deva2.webp"><img src="../site/img/sheets/cartoon-deva2-small.webp" width="760" height="434" loading="lazy" alt="Goddess of the court: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Goddess of the court</h3><p>A soldier of heaven in a green sari.</p>
+<pre class="use" tabindex="0">actor Deva2 = cartoon deva2 at 0</pre>
+<div class="btns"><a href="../cartoon/#deva2">Try Goddess of the court live</a></div></div></article>
+<article class="card" data-toon="deva3"><a class="pic" href="../site/img/sheets/cartoon-deva3.webp"><img src="../site/img/sheets/cartoon-deva3-small.webp" width="760" height="434" loading="lazy" alt="God of the court, rose: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>God of the court, rose</h3><p>A bearded soldier of heaven in rose and teal.</p>
+<pre class="use" tabindex="0">actor Deva3 = cartoon deva3 at 0</pre>
+<div class="btns"><a href="../cartoon/#deva3">Try God of the court, rose live</a></div></div></article>
+<article class="card" data-toon="asuraking"><a class="pic" href="../site/img/sheets/cartoon-asuraking.webp"><img src="../site/img/sheets/cartoon-asuraking-small.webp" width="760" height="434" loading="lazy" alt="King of the asuras: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>King of the asuras</h3><p>A huge purple king with horns, fangs and a mace.</p>
+<pre class="use" tabindex="0">actor Asuraking = cartoon asuraking at 0</pre>
+<div class="btns"><a href="../cartoon/#asuraking">Try King of the asuras live</a></div></div></article>
+<article class="card" data-toon="asura1"><a class="pic" href="../site/img/sheets/cartoon-asura1.webp"><img src="../site/img/sheets/cartoon-asura1-small.webp" width="760" height="434" loading="lazy" alt="Asura soldier, teal: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Asura soldier, teal</h3><p>A teal asura with bronze shoulder plates.</p>
+<pre class="use" tabindex="0">actor Asura1 = cartoon asura1 at 0</pre>
+<div class="btns"><a href="../cartoon/#asura1">Try Asura soldier, teal live</a></div></div></article>
+<article class="card" data-toon="asura2"><a class="pic" href="../site/img/sheets/cartoon-asura2.webp"><img src="../site/img/sheets/cartoon-asura2-small.webp" width="760" height="434" loading="lazy" alt="Asura soldier, red: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Asura soldier, red</h3><p>A red asura with a full beard and crossed belts.</p>
+<pre class="use" tabindex="0">actor Asura2 = cartoon asura2 at 0</pre>
+<div class="btns"><a href="../cartoon/#asura2">Try Asura soldier, red live</a></div></div></article>
+<article class="card" data-toon="asura3"><a class="pic" href="../site/img/sheets/cartoon-asura3.webp"><img src="../site/img/sheets/cartoon-asura3-small.webp" width="760" height="434" loading="lazy" alt="Asura soldier, violet: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Asura soldier, violet</h3><p>A violet asura with curled horns.</p>
+<pre class="use" tabindex="0">actor Asura3 = cartoon asura3 at 0</pre>
+<div class="btns"><a href="../cartoon/#asura3">Try Asura soldier, violet live</a></div></div></article>
+<article class="card" data-toon="calf"><a class="pic" href="../site/img/sheets/cartoon-animals.webp"><img src="../site/img/sheets/cartoon-animals-small.webp" width="760" height="434" loading="lazy" alt="Calf: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Calf</h3><p>A white calf with big ears.</p>
+<pre class="use" tabindex="0">actor Calf = cartoon calf at 0</pre>
+<div class="btns"><a href="../cartoon/#calf">Try Calf live</a></div></div></article>
+<article class="card" data-toon="cow"><a class="pic" href="../site/img/sheets/cartoon-animals.webp"><img src="../site/img/sheets/cartoon-animals-small.webp" width="760" height="434" loading="lazy" alt="Cow: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Cow</h3><p>A cow with a red collar and a bell.</p>
+<pre class="use" tabindex="0">actor Cow = cartoon cow at 0</pre>
+<div class="btns"><a href="../cartoon/#cow">Try Cow live</a></div></div></article>
+<article class="card" data-toon="nandi"><a class="pic" href="../site/img/sheets/cartoon-animals.webp"><img src="../site/img/sheets/cartoon-animals-small.webp" width="760" height="434" loading="lazy" alt="Nandi: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Nandi</h3><p>Shiva’s white bull, with bells and a red saddle cloth.</p>
+<pre class="use" tabindex="0">actor Nandi = cartoon nandi at 0</pre>
+<div class="btns"><a href="../cartoon/#nandi">Try Nandi live</a></div></div></article>
+<article class="card" data-toon="peacock"><a class="pic" href="../site/img/sheets/cartoon-animals.webp"><img src="../site/img/sheets/cartoon-animals-small.webp" width="760" height="434" loading="lazy" alt="Peacock: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Peacock</h3><p>A blue peacock with a long tail.</p>
+<pre class="use" tabindex="0">actor Peacock = cartoon peacock at 0</pre>
+<div class="btns"><a href="../cartoon/#peacock">Try Peacock live</a></div></div></article>
+<article class="card" data-toon="mouse"><a class="pic" href="../site/img/sheets/cartoon-animals.webp"><img src="../site/img/sheets/cartoon-animals-small.webp" width="760" height="434" loading="lazy" alt="Mouse: character sheet" style="aspect-ratio:7/4"></a>
+<div class="cap"><h3>Mouse</h3><p>Ganesha’s small mouse with a red saddle.</p>
+<pre class="use" tabindex="0">actor Mouse = cartoon mouse at 0</pre>
+<div class="btns"><a href="../cartoon/#mouse">Try Mouse live</a></div></div></article>
+</div></section>
 <section aria-labelledby="h-people"><h2 id="people"><span id="h-people">People</span> (27)</h2>
 <div class="grid">
 <article class="card" id="kai" data-name="kai" data-file="skins/kai.js" data-kind="v2" data-doc="docs/PEOPLE.md" data-use="actor Kai = skin kai at 500" data-can="Speaking mouths: yes" data-kb="1.3">
@@ -8404,7 +8496,7 @@ code { font-size:.9em; background:var(--raised); padding:0 4px; border-radius:4p
 <div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
 <div class="s-ground"><div class="s-in"><div class="s-cols">
 <div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
-<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../painted/">Painted people</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../cartoon/">Cartoon style</a></li><li><a href="../painted/">Painted people</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
 <div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
 <div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
 </div><div class="s-legal"><span>Engine: Apache 2.0. Characters: CC BY 4.0, <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit required</a>.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>

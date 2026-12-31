@@ -22,6 +22,7 @@ const sections = [
     ['docs/CHARACTERS.md', 'Character library: 204 people and 31 animals and creatures free to reuse and customise.'],
     ['docs/CLASSIC.md', 'The classic (v1) characters, used as classic-<name>.'],
     ['docs/PEOPLE.md', 'Make a new-look person: one data file of sizes, colours and clothes by name.'],
+    ['docs/CARTOON.md', 'The cartoon style: 17 people and 5 animals with big expressions, a short script language, and how to write a new person.'],
     ['docs/PAINTED.md', 'Painted people: a second style with natural proportions. Use the 16 ready people or write a new one as a small JSON file.'],
     ['docs/STICK.md', 'Make a stick figure: the same bones and actions, drawn with simple lines.'],
     ['docs/ANIMALS-V2.md', 'Make a new-look animal: copy the nearest file, change numbers and colours.'],
@@ -64,7 +65,7 @@ if (caseNotes.length) sections.push(['Motion cases', caseNotes.map(f => ['docs/c
 const WEB = 'https://charai.dev/', un = t => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const web = f => { const h = read(f), t = un(h.match(/<title>([^<]*)/)[1]).replace(/ \| CharAI( guide)?$/, ''), d = un(h.match(/name="description" content="([^"]*)/)[1]); return [f, d, t, WEB + f.replace(/(^|\/)index\.html$/, '$1')]; };
 const pagesIn = d => exists(d) ? fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')).sort((x, y) => (y === 'index.html') - (x === 'index.html') || x.localeCompare(y)).map(f => web(d + '/' + f)) : [];
-sections.push(['Website', ['index.html', 'playground/index.html', 'painted/index.html', 'gallery/characters.html', 'gallery/scenes.html'].map(web)]);
+sections.push(['Website', ['index.html', 'playground/index.html', 'cartoon/index.html', 'painted/index.html', 'gallery/characters.html', 'gallery/scenes.html'].map(web)]);
 sections.push(['Website: guide', pagesIn('guide')]);
 sections.push(['Website: films', pagesIn('watch')]);
 sections.push(['Optional', ['gallery/index.html', 'gallery/classic.html', 'gallery/classic-characters.html', 'gallery/cases.html'].map(web)]);
@@ -78,7 +79,7 @@ for (const [title, items] of sections) {
 }
 fs.writeFileSync(path.join(root, 'llms.txt'), idx.trim() + '\n');
 
-const order = ['README.md', 'docs/GETTING-STARTED.md', 'SKILL.md', 'CONTRIBUTING.md', 'AGENTS.md', 'docs/SCENES.md', 'docs/PEOPLE.md', 'docs/PAINTED.md', 'docs/ANIMALS-V2.md', 'docs/CHARACTER.md', 'docs/RIG.md', 'docs/AUTHORING.md', 'docs/ACTIONS.md',
+const order = ['README.md', 'docs/GETTING-STARTED.md', 'SKILL.md', 'CONTRIBUTING.md', 'AGENTS.md', 'docs/SCENES.md', 'docs/PEOPLE.md', 'docs/CARTOON.md', 'docs/PAINTED.md', 'docs/ANIMALS-V2.md', 'docs/CHARACTER.md', 'docs/RIG.md', 'docs/AUTHORING.md', 'docs/ACTIONS.md',
   'docs/SPEECH.md', 'docs/cases/README.md', 'docs/ANIMALS.md', 'docs/ANIMALS-OTHER.md', 'docs/ANIMALS-MORE.md', 'docs/PAIRS.md', 'docs/PROPS.md', 'docs/HOSTS.md', 'docs/VOICE-WINDOWS.md', 'docs/COMPARISON.md', 'docs/EVIDENCE.md', 'docs/KNOWN-ISSUES.md', 'examples/README.md', 'examples/hello.char']
   .filter(exists);
 for (const f of caseNotes) order.push('docs/cases/' + f);

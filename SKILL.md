@@ -24,6 +24,7 @@ It works if the second prints `OK:` and the third writes the PNG. Sheet, look, c
 | "a film of a girl waving", "two friends hug", "a dog trots in" | Start from a scene, then Write a film |
 | "a longer story", "keep the same character" | One character, a long film |
 | "a fat chef", "a grandmother with a cane" | Draw a character (or use one from the cast) |
+| "cartoon", "funny", "big expressions", Krishna or Shiva stories in the film look | Cartoon style |
 | "natural", "painted", "less cartoon" people | Painted people |
 | "an otter", "a grey cat" | A new animal (look in the cast first) |
 | "make him do a cartwheel" | Add an action (`ls actions/` first) |
@@ -226,6 +227,17 @@ Wardrobe (all of `skin`, `face`, `hair`, `hat`, `wear`, `shoes` in `docs/PEOPLE.
 
 Pick three or four colours, one of them bright, and one signature item. Do not draw hands or feet. The older hand-drawn format (SVG paths, `extends: 'classic-mannequin'`): `docs/CHARACTER.md`.
 
+## Cartoon style
+
+Big faces, lively hands and planned footsteps, for stories where people act. It has its own file (`dist/char-cartoon.js`), its own script words and its own places:
+
+- Ready people: `krishna radha balram yashoda shiva parvati ganesha kartikeya juno indra deva1 deva2 deva3 asuraking asura1 asura2 asura3`. Animals: `calf cow nandi peacock mouse`.
+- Script: `film "Name" 12s`, `place courtyard evening`, `actor K = cartoon krishna at 0`, then `0.2 K: walk(to=400, mood=happy)`, `3 K: say("Hello!"), explain()`. 0 is the middle and the picture is 1920 wide. `node tools/cartoon.cjs list` prints every place, action, face, walk and thing to hold.
+- Film: `node tools/cartoon.cjs check film.char`, then `node tools/cartoon.cjs shot out.png film.char 1 4 8`, look at the hands and faces, then `node tools/cartoon.cjs render film.char out.mp4` (`--fps=48` when the camera follows a walk).
+- New person: read `docs/CARTOON.md`, write one small `.js` file, then `node tools/cartoon.cjs look out.png mine.js`.
+- Sacred characters: keep them warm and dignified. Never put them in jokes about religion, adverts or contests between religions.
+- Cartoon characters cannot share a script with normal or painted characters.
+
 ## Painted people
 
 A second style with natural proportions and painted light. Use it when the user wants people who look less like a cartoon, and the film has one to four people who walk, talk, gesture, dance or sit. Not for hugs, props, carrying, animals or crowds: use the normal cast there.
@@ -327,13 +339,14 @@ Warnings do not fail the check. `camera wants x=5000 but stops at x=760` means t
 - People turn between side, three-quarter and front; there is no back view and no walking toward the camera. Animals are side view except short turns.
 - Flat cartoon characters; believable, not simulated, physics. No scenery beyond the one `hillside` set.
 - Not built: walking hand in hand, carrying a child, three or more people in one action, contact between animals.
+- Cartoon style: no back view, no hugs or handshakes in a script, flat ground only.
 - Painted people: no back view, no touching or holding, no animals.
 - Speech is text-driven, not polished. Details: `docs/KNOWN-ISSUES.md`.
 
 ## Where to read more
 
 - `docs/SCENES.md`: the ready scenes. `docs/AUTHORING.md`: exact argument, camera and set rules.
-- `docs/PEOPLE.md`, `docs/ANIMALS-V2.md`: new characters. `docs/PAINTED.md`: painted people. `docs/STICK.md`: stick figures (`stick: {}` in a person's file). `docs/CHARACTERS.md`: pictures of the cast; `docs/CLASSIC.md`: the classic ones.
+- `docs/PEOPLE.md`, `docs/ANIMALS-V2.md`: new characters. `docs/CARTOON.md`: the cartoon style. `docs/PAINTED.md`: painted people. `docs/STICK.md`: stick figures (`stick: {}` in a person's file). `docs/CHARACTERS.md`: pictures of the cast; `docs/CLASSIC.md`: the classic ones.
 - `docs/ACTIONS.md`, `docs/PAIRS.md`, `docs/PROPS.md`, `docs/SPEECH.md` (`docs/VOICE-WINDOWS.md` for a voice track on Windows).
 - `docs/cases/README.md`: 30 classic motion cases (walks, hands, talking, animals).
 - `docs/HOSTS.md`: web pages and video. `docs/KNOWN-ISSUES.md`: something looks wrong. `examples/README.md`: one runnable file per idea.

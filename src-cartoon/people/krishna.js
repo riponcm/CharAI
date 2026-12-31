@@ -1,0 +1,2 @@
+CAST.krishna = { title: 'Little Krishna', prop: {}, gait: { step: .62, tau: 0.52, amp: 25, dip: 10, lift: 32, sway: 5 }, skin: { c: '#6F98DB', d: '#4F77BE' }, hair: { style: 'curls', c: '#171522', l: '#37344C' }, tops: ['peacock', 'bun'], marks: ['urdhva'], ear: 'hoop', face: {},
+  lower: { kind: 'dhoti', c: '#FDC02F', fold: '#D9971C', hem: '#D99A2B' }, sash: { c: '#F05150', fold: '#B93238' }, wrist: ['#F6B62F'], ankle: '#F6B62F' };
