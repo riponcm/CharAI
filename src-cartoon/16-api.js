@@ -1,7 +1,7 @@
 // Films from a script: CharCartoon.film(text) reads the lines, plans every footstep, and draws any moment.
 const cap_ = s => s[0].toUpperCase() + s.slice(1);
 const LIGHTS = { day: 0, evening: .8, night: 2 }, WEAPONS = ['guard', 'windup', 'strike', 'block', 'stagger', 'raise'], HIDDEN = /^(seat|\w+(R|2))$/;
-const ACTIONS = () => Object.keys(POSES).filter(n => !HIDDEN.test(n)).sort(), OTHERS = ['walk', 'run', 'turn', 'face', 'say'], CAMERA = ['at', 'follow', 'close', 'all'];
+const ACTIONS = () => Object.keys(POSES).filter(n => !HIDDEN.test(n)).sort(), OTHERS = ['walk', 'run', 'turn', 'face', 'say', 'motion'], CAMERA = ['at', 'follow', 'close', 'all'];
 const near_ = (w, list) => { const d = (a, b) => { const m = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = m[0]; m[0] = i; for (let j = 1; j <= b.length; j++) { const q = m[j]; m[j] = Math.min(m[j] + 1, m[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = q; } } return m[b.length]; }; const s = list.map(x => [d(String(w).toLowerCase(), x.toLowerCase()), x]).sort((a, b) => a[0] - b[0])[0]; return s && s[0] <= 2 ? ` Did you mean "${s[1]}"?` : ''; };
 // "wave(face=laugh), say("Hi, you!", for=2)" -> [{ name, args: { 0: ..., face: ... } }]
 function calls_(text) { const out = []; let i = 0; const ws = () => { while (/[\s,]/.test(text[i] || '')) i++; };
@@ -21,6 +21,19 @@ function parse_(text) { const f = { title: '', duration: 0, place: 'grove', ligh
         if ((k === 'walk' || k === 'run') && !num(A.to)) { bad(n, `${k}() needs a place to go to, for example ${k}(to=600)`); continue; } if (!a.pet && k === 'walk' && A.mood !== undefined && !known(n, 'walk', A.mood, Object.keys(GAIT))) continue; if (!a.pet && k === 'run' && A.mood !== undefined && !known(n, 'run', A.mood, Object.keys(RUNS))) continue;
         if (k === 'turn' && !['left', 'right'].includes(A.to)) { bad(n, 'turn(to=left) or turn(to=right)'); continue; } if (k === 'say' && typeof (A.text ?? A[0]) !== 'string') { bad(n, 'say("...") needs words in quotes'); continue; }
         const fc = k === 'face' ? A[0] ?? A.to : A.face; if (fc !== undefined && !known(n, 'face', fc, Object.keys(FACES))) continue; if (A.item !== undefined && !known(n, 'thing to hold', A.item, Object.keys(HELD))) continue; if (A.hold !== undefined && !known(n, 'action', A.hold, ACTIONS())) continue; if (A.hand !== undefined && !known(n, 'hand', A.hand, ['right', 'left', 'both'])) continue;
+        if (k === 'motion') {
+          const opts = { action: A[0] ?? A.action ?? 'explain' };
+          for (const name of ['intensity', 'view', 'emotion', 'speed', 'distance', 'fps', 'handFPS', 'faceFPS', 'spread']) if (name in A) opts[name] = A[name];
+          if (A.for !== undefined) opts.duration = A.for;
+          if (A.shape !== undefined) opts.hand = A.shape;
+          if (A.lock !== undefined) opts.locks = String(A.lock).split('+');
+          if (A.tx !== undefined || A.ty !== undefined) opts.target = [A.tx, A.ty];
+          if (A.easeIn !== undefined || A.easeOut !== undefined) opts.curve = [A.easeIn ?? 0, A.easeOut ?? 1];
+          if (A.curl !== undefined) opts.fingerCurl = String(A.curl).split('/').map(Number);
+          for (const name of ['secondary','correctives']) if (name in A) opts[name] = A[name] !== 0;
+          try { MotionLab.check(opts); } catch(e) { bad(n, e.message); continue; }
+          c.motion = opts;
+        }
         a.cues.push(c); } return; }
     bad(n, `cannot read this line: ${s.slice(0, 60)}`); });
   if (!f.duration) f.problems.unshift('line 1: a film starts with its name and length, for example: film "Hello" 8s'); if (!f.actors.length && !(f.lost || []).length) f.problems.push('there is no actor, for example: actor K = cartoon krishna at 0'); return f; }
@@ -39,6 +52,16 @@ function plan_(a, C, end, warn) { const parts = [], says = []; let x = a.x, dir 
     if (k === 'say') { const text = A.text ?? A[0], d = +(A.for || sayTime(text)); says.push({ t: s, d, text, m: letters_(text, d) }); if (s + d > end + .05) warn(c.line, `${a.id} is still speaking when the film ends; it needs ${(s + d).toFixed(1)} s`); continue; }
     if (s < t - .001) { if (k === 'face') { fc = A[0] ?? A.to; continue; } warn(c.line, `${a.id} is still busy until ${t.toFixed(1)} s, so ${k}() starts then`); s = t; }
     if (k === 'face') { fc = A[0] ?? A.to; const q = Array.isArray(prev) ? prev : [typeof prev === 'string' ? prev : 'stand']; put(s, [prev.feet ? 'stand' : q[0], fc, q[2] || null], .25); continue; }
+    if (k === 'motion') {
+      const clip = MotionLab.create({ ...c.motion, character: a.who });
+      parts.push({ what: 'motion', t: s, T: clip.duration, clip, x, dir, prev });
+      t = s + clip.duration;
+      x += dir * clip.sample(clip.duration).x * a.size;
+      prev = clip.rest;
+      held = undefined;
+      if (t > end + .05) warn(c.line, a.id + ' is still moving when the film ends. It needs ' + t.toFixed(2) + ' s');
+      continue;
+    }
     if (k === 'turn') { const to = A.to === 'left' ? -1 : 1; if (to !== dir) { t = turn(s, to); put(t, faced('stand'), .3); } continue; }
     if (k === 'walk' || k === 'run') { const to = A.to, d = to < x ? -1 : 1; if (Math.abs(to - x) < 12) continue; const mood = A.mood || (k === 'run' ? 'run' : undefined); if (A.face) fc = A.face; if (d !== dir) s = turn(s, d, mood); const P = planWalk(C, Math.abs(to - x) / a.size, mood); parts.push({ what: 'go', t: s, T: P.T, x, dir, P, prev, with: A.face || (mood ? undefined : fc) || undefined, hold: A.hold }); t = s + P.T; prev = P; held = A.hold; x = to; if (!A.face && mood && mood !== 'calm') { const g = gaitOf(C, mood).face; if (g) fc = g; } put(t, A.hold ? [A.hold, fc, null] : faced('stand'), .4); if (t > end + .05) warn(c.line, `${a.id} is still on the way when the film ends; it needs ${t.toFixed(1)} s`); continue; }
     const mine = FEELS.includes(k) && !A.face; if (mine) fc = null; put(s, mine || A.face ? pose_(c, dir) : faced(pose_(c, dir)), +(A.over || .42)); t = Math.max(t, s);
@@ -50,7 +73,7 @@ function petPlan_(a, warn, end) { const go = [], keys = [[0, {}]]; let x = a.x, 
 // speed up and slow down softly, so the feet start and stop with the body
 const trot_ = (v, T) => { const r = Math.min(.35, T / 3), k = 1 / (T - r); return v <= 0 ? 0 : v >= T ? 1 : v < r ? k * v * v / (2 * r) : v > T - r ? 1 - k * (T - v) ** 2 / (2 * r) : k * (v - r / 2); };
 const petAt_ = (P, a, t) => { let q = null; for (const s of P.go) if (t >= s.t) q = s; if (!q) return { x: a.x, dir: a.dir, d: 0, stand: 1 }; const v = t - q.t, u = trot_(v, q.T), D = Math.abs(q.to - q.x); return { x: q.x + (q.to - q.x) * u, dir: q.dir, d: q.d + D * u, stand: 1 - clamp(Math.min(v, q.T - v) / .3) }; };
-const placeAt_ = (C, parts, size, t) => { let i = 0; while (i < parts.length - 1 && t >= parts[i + 1].t) i++; const q = parts[i]; return q.what === 'go' ? q.x + q.dir * walkPose(C, q.P, Math.min(q.T, Math.max(0, t - q.t)), q).x * size : q.x; };
+const placeAt_ = (C, parts, size, t) => { let i = 0; while (i < parts.length - 1 && t >= parts[i + 1].t) i++; const q = parts[i]; if (q.what === 'motion') return q.x + q.dir * q.clip.sample(t - q.t).x * size; return q.what === 'go' ? q.x + q.dir * walkPose(C, q.P, Math.min(q.T, Math.max(0, t - q.t)), q).x * size : q.x; };
 function film_(text, o = {}) { const f = parse_(text), W = o.width || 1280, H = o.height || Math.round(W * 9 / 16), notes = [], warn = (n, m) => notes.push(`line ${n}: ${m}`); if (o.place && PLACES[o.place]) f.place = o.place; if (o.light !== undefined) f.light = LIGHTS[o.light] ?? +o.light;
   for (const a of f.actors) { a.C = CAST[a.who]; Object.assign(a, a.pet ? petPlan_(a, warn, f.duration) : plan_(a, a.C, f.duration, warn)); a.at = t => a.pet ? petAt_(a, a, t).x : placeAt_(a.C, a.parts, a.size, t); const B = a.pet ? null : props(a.C); a.tall = a.pet ? 300 : -fit(a.C, POSES.stand).neck[1] * B.scale * a.size + 300 * B.head * B.scale * a.size; if (!a.pet && a.cues.some(c => ['windup', 'raise', 'holdup', 'strike', 'cheer', 'reachup'].includes(c.name))) a.tall += 110 * B.scale * a.size; a.headY = a.pet ? -180 : -a.tall + 200 * B.head * B.scale * a.size; }
   for (const c of f.cues) if (c.name === 'at' && c.args.y === undefined) { const z = clamp(+(c.args.zoom || 1), .5, 2), a = f.actors.find(a => 970 / z < a.tall - 60 && Math.abs(a.at(c.t) - +(c.args.x ?? c.args[0])) < 960 / z); if (a) warn(c.line, `zoom=${z} cuts off the head of ${a.id}; use zoom=${(970 / a.tall).toFixed(2)} or less, or close(${a.id})`); }

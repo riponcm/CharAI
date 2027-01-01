@@ -57,6 +57,24 @@ function liveParts(C, x0, list, o = {}) { const out = []; let x = x0, dir = o.fl
 const liveTime = (C, x0, list, o) => liveParts(C, x0, list, o).end;
 function live(C, x0, list, t, o = {}) { const parts = o.parts || liveParts(C, x0, list, o); let i = 0; while (i < parts.length - 1 && t >= parts[i + 1].t) i++; const q = parts[i], u = Math.max(0, t - q.t), B = props(C), base = { ...o, flip: q.dir < 0 };
   const was = () => q.prev.feet ? walkPose(C, q.prev, q.prev.T, q).p : fit(C, pose(q.prev));
+  if (q.what === 'motion') {
+    const frame = q.clip.sample(u), at = q.x + q.dir * frame.x * (o.size || 1);
+    // Keep the previous view on the cut, even if the next clip turns to
+    // profile. Both poses are fitted. Preserve the new stride's contacts.
+    const from = parts[i - 1], blend = Math.min(.22, .14 * q.T);
+    if (from?.what === 'motion' && u < blend && from.clip.rest === q.clip.rest) {
+      const old = from.clip.sample(from.T).p;
+      const e = E.io(u / blend), next = frame.p;
+      frame.p = mixP(old, next, e);
+      if (q.clip.travel) {
+        frame.p.legN = next.legN;
+        frame.p.legF = next.legF;
+      }
+    }
+    const p = o.add ? o.add(frame.p, t) : frame.p;
+    show(C, p, { ...base, x: at });
+    return { ...frame, x: at, part: q };
+  }
   if (q.what === 'go') { const w = walkPose(C, q.P, u, q); let p = w.p; if (u < .36 && !q.prev.feet) { const e = E.io(u / .36), a = was(); p = { ...mixP(a, p, e), legN: p.legN, legF: p.legF }; } if ((t + .2 + (o.ph || 0) + 290) % 2.9 < .11 && p.head.eye.shut < .5) p.head = V(p.head, { eye: { shut: 1 } }); if (o.add) p = o.add(p, t); const at = q.x + q.dir * w.x * (o.size || 1); show(C, p, { ...base, x: at }); return { ...w, x: at, part: q }; }
   if (q.what === 'turn') { const a = was(), mood = h => ({ eye: { ...EYE, ...h.eye, px: 0, py: 0 }, brow: h.brow, mouth: h.mouth, tears: h.tears || 0 }), had = mood(a.head), nf = q.wear || (gaitOf(C, q.next).face), gets = nf ? mood(face(nf).head) : mood(POSES.stand.head), half = u < .32, half0 = d => V(POSES.stand, { hip: [0, -372], neck: [2 * d, -636], head: { yaw: -.6 * d }, legN: { a: [-48, -65], foot: { w: d > 0 ? .92 : .8 } }, legF: { a: [48, -65], foot: { w: d > 0 ? .8 : .92 } } }), look = V(half0(1), { head: had }), mir = V(half0(-1), { head: had }), step = (p, v) => { const k = Math.sin(Math.PI * clamp(v / .28)), n = half ? 'legN' : 'legF'; p[n] = { ...p[n], a: [p[n].a[0], p[n].a[1] - 20 * k], k: undefined }; const m = half ? 'legF' : 'legN'; p[m] = { ...p[m], k: undefined }; p.hip = [p.hip[0] + (half ? 5 : -5) * k, p.hip[1]]; p.neck = [p.neck[0] + (half ? 7 : -7) * k, p.neck[1]]; return p; }; act(C, half ? [[0, a], [0, look, .3, 'io']] : [[0, mir], [0, V(POSES.stand, { head: gets }), .3, 'io']], half ? u : u - .32, { ...base, add: step, ones: 1, x: q.x, flip: half ? q.dir < 0 : q.dir > 0 }); return { x: q.x, part: q }; }
   const nm = Array.isArray(q.pose) ? q.pose[0] : q.pose, add = nm === 'wave' ? (p, v) => { const k = E.io(clamp((v - .3) / .2)) * osc(v - .3, 2.1, 1), a = p.armF.w[1] < p.armN.w[1] ? 'armF' : 'armN'; p[a] = { ...p[a], w: [p[a].w[0] + 15 * k, p[a].w[1]], turn: p[a].turn + 9 * k, abs: p[a].abs + 9 * k }; return o.add ? o.add(p, v) : p; } : o.add;

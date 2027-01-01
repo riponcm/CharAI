@@ -52,6 +52,8 @@ node tools/cartoon.cjs render morning.char morning.mp4
 - `turn(to=left)` turns without walking.
 
 ### Actions
+
+Use `motion` for the experimental full-body clips. See [Motion Lab](../motion-lab/README.md) for timing, controls and a sample film.
 `stand` `wave` `namaste` `hips` `crossed` `think` `shrug` `explain` `listen` `point` `call` `lookfar` `whisper` `giggle` `bellylaugh` `cheer` `tada` `surprised` `startle` `cower` `weep` `scold` `clasp` `heart` `bow` `bless` `sit` `squat` `kneel` `meditate` `doze` `jump` `dance` `reachup` `carry` `stroke` `offer` `giveboth` `receive` `eat` `drink` `hold` `holdup` `playflute` `lowerflute` `sitflute` `sittalk` `sitexplain` `tribhanga` `sneak` `guard` `windup` `strike` `block` `stagger` `beaten` `raise` `fists`
 
 - Short gestures, such as `wave`, go back to standing by themselves. The others stay until the next action. `for=3` sets the time, `over=.6` makes the change slower.

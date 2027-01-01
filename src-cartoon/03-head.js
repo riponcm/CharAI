@@ -31,23 +31,23 @@ function headBase(h, C) { const y = clamp(h.yaw || 0, -1, 1), s = y < 0 ? -1 : 1
 function headBack(h, w, C) { if (HEADS[C.head]) { HEADS[C.head].back && HEADS[C.head].back({ ...headBase(h, C), w }); return; } const q = { ...headBase(h, C), w }; for (const t of C.tops || []) TOPS[t].back && TOPS[t].back(q); const H = HAIRS[C.hair.style]; H.back && H.back(q); }
 function headFront(h, w, C) {
   const q = { ...headBase(h, C), w }, { X, F, k, s, fy, f } = q; if (HEADS[C.head]) return HEADS[C.head].front(q);
-  const J = h.jaw || 0, E = h.eye || {}, fw = f.w || 1, fh = f.h || 1, rd = 1 + .25 * (f.round || 0), nk = f.neck || 0, lipc = f.lip || INK;
+  const profile = h.profile || 0, J = h.jaw || 0, E = h.eye || {}, fw = f.w || 1, fh = f.h || 1, rd = 1 + .25 * (f.round || 0), nk = f.neck || 0, lipc = f.lip || INK;
   const ear = (x, sc, far) => { if (f.noear) return; shape(ell(X(x), 30 + fy * .3, 23 * sc, 29), SK); ink([[X(x + 8 * sc), 17], [X(x - 7 * sc), 16], [X(x - 9 * sc), 30], [X(x - 1 * sc), 39]], 3.6, SKD, .3, .3); const e = EARS[C.ear || 'none']; if (e) e(X(x + 3 * sc) + (h.ring || 0), 66 + fy * .3, C, far); };
   if (k < .45) ear(86 * fw - 30 * k, 1 - k, 1);
   const lo = (x, y) => [X((x * fw * rd) + F * (x < -40 ? .94 : x < -10 ? .85 : x < 10 ? .72 : x < 40 ? .8 : .9)), y];
-  const face = blob([[X(-72 * fw + F), -36], [X(-73 * fw + F), 16], lo(-60, 56 * fh), lo(-30, 84 * fh + J * .7), lo(0, 96 * fh + J), lo(32, 86 * fh + J * .8), lo(61, 54 * fh), [X(71 * fw + F * .9), 18], [X(70 * fw + F * .98), -12], [X(70 * fw + F), -50], [X(40 + F), -100], [X(-40 + F), -100]]);
+  const face = blob([[X(-72 * fw + F), -36], [X(-73 * fw + F), 16], lo(-60, 56 * fh), lo(-30, 84 * fh + J * .7), [X(F * .72 + 19 * profile * fw * rd), 96 * fh + J], [X((32 + 23 * profile) * fw * rd + F * .8), 86 * fh + J * .8], lo(61 + 4 * profile, 54 * fh), ...(profile ? [[X(71 * fw + F * .9 + 19 * profile), 35 + fy * 1.2]] : []), [X(71 * fw + F * .9), 18], [X(70 * fw + F * .98), -12], [X(70 * fw + F), -50], [X(40 + F), -100], [X(-40 + F), -100]]);
   shape(face, SK); ear(-86 * fw + 38 * k, 1);
   q.face = face; const c = q.c = 93 * k, far = 1 - .46 * k, gap = 33 * (f.gap || 1), ey = (f.ey || 0), eN = [X(-gap + c * .95), 4 + ey + fy * 1.6], eF = [X(gap + c * 1.02), 1 + ey + fy * 1.6], big = (E.big || 1) * (f.eye || 1);
   g.save(); g.globalAlpha *= f.blush ?? .28; fill(ell(X(-46 + c * .9), 44 + fy, 15, 8), f.blushc || '#C7538F'); fill(ell(X(44 + c * .8), 42 + fy, 12 * far, 8), f.blushc || '#C7538F'); g.restore();
   for (const m of C.marks || []) MARKS[m].under && MARKS[m].under(q);
-  eyeDraw(eN[0], eN[1], 26 * big, 25 * big, E, -s, f); eyeDraw(eF[0], eF[1], 26 * far * big, 25 * big, { ...E, ...(h.eye2 || {}) }, s, f);
+  eyeDraw(eN[0], eN[1], 26 * big * (1 - .17 * profile), 25 * big, E, -s, f); if (profile) { g.save(); g.globalAlpha *= 1 - profile; } eyeDraw(eF[0], eF[1], 26 * far * big, 25 * big, { ...E, ...(h.eye2 || {}) }, s, f); if (profile) g.restore();
   const bt = f.brow || 1, bc = f.browc || (HAIR === '#FFFFFF' ? '#8b8b96' : INK), B = h.brow || {}, br = (p, sd, z, b) => { const u = -43 - (b.up || 0) * 13, a = (b.ang || 0) * 13; fill(tube([[p[0] + sd * 31 * z, p[1] + u + 6 - a, 2.4 * bt], [p[0] + sd * 10 * z, p[1] + u - 5, 6.4 * bt], [p[0] - sd * 19 * z, p[1] + u - 3 + a, 5.2 * bt]]), bc); };
-  br(eN, -s, 1, B); br(eF, s, far, { ...B, ...(h.brow2 || {}) });
-  const nx = X(4 + c * 1.12), ny = 34 + fy * 1.7, ns = f.nose || 1; ink([[nx - X(7 * ns), ny + 2 - 5 * (ns - 1)], [nx + X(1 * ns), ny + 5], [nx + X(7 * ns), ny - 1]], 4.4, INK, .3, .3); if (ns > 1.25) ink([[nx + X(5), ny - 22], [nx + X(10), ny - 8]], 3.2, SKD, .2, .3);
-  q.mouth = [X(c * .92) + (h.mx || 0), 60 * (fh * .5 + .5) + fy * 1.1 + J * .3]; const bd = BEARDS[C.beard]; if (bd) bd(q);
-  if (h.mouth !== 'none') place(q.mouth[0], q.mouth[1], 0, s * (1 - .14 * k) * (h.ms || 1), h.ms || 1, () => (MOUTHS[h.mouth || 'smile'])(lipc));
+  br(eN, -s, 1, B); if (profile) { g.save(); g.globalAlpha *= 1 - profile; } br(eF, s, far, { ...B, ...(h.brow2 || {}) }); if (profile) g.restore();
+  const nx = X(4 + c * 1.12 + 16 * profile), ny = 34 + fy * 1.7, ns = f.nose || 1; ink([[nx - X(7 * ns), ny + 2 - 5 * (ns - 1)], [nx + X(1 * ns), ny + 5], [nx + X(7 * ns), ny - 1]], 4.4, INK, .3, .3); if (ns > 1.25) ink([[nx + X(5), ny - 22], [nx + X(10), ny - 8]], 3.2, SKD, .2, .3);
+  q.mouth = [X(c * .92 + 9 * profile) + (h.mx || 0), 60 * (fh * .5 + .5) + fy * 1.1 + J * .3]; const bd = BEARDS[C.beard]; if (bd) bd(q);
+  if (h.mouth !== 'none') place(q.mouth[0], q.mouth[1], 0, s * (1 - .14 * k - .27 * profile) * (h.ms || 1), h.ms || 1, () => (MOUTHS[h.mouth || 'smile'])(lipc));
   if (bd && bd.over) bd.over(q);
-  if (h.tears > .01) for (const [p, r] of [[eN, 1], [eF, far]]) { const l = h.tears; shape(tube([[p[0] - s * 4, p[1] + 24, 3.5], [p[0] - s * 7, p[1] + 24 + 34 * l, 7 * r]]), '#CFEBFF', 2.4); }
+  if (h.tears > .01) for (const [p, r] of [[eN, 1], [eF, far]]) { if (profile && p === eF) continue; const l = h.tears; shape(tube([[p[0] - s * 4, p[1] + 24, 3.5], [p[0] - s * 7, p[1] + 24 + 34 * l, 7 * r]]), '#CFEBFF', 2.4); }
   q.brow = [X(c * .97), -52 + fy * 1.3]; for (const m of C.marks || []) MARKS[m].over && place(...q.brow, X(.05 * k), 1 - .22 * k, 1, () => MARKS[m].over(q));
   const H = HAIRS[C.hair.style]; H.front && H.front(q); for (const t of C.tops || []) TOPS[t].front && TOPS[t].front(q);
 }

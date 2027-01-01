@@ -1,0 +1,13 @@
+film "Over here" 10s
+place grove day
+actor J = cartoon juno at -480
+actor K = cartoon krishna at 520 facing left
+0 camera: at(0, zoom=0.88, cut=1)
+0 J: motion(wave, emotion=happy, view=0.42, for=2.4, fps=30)
+0 K: motion(listen, emotion=surprised, for=2.4, fps=30)
+2.4 J: motion(point, emotion=confident, tx=365, ty=-545, view=0.5, for=2.2, fps=30)
+2.4 K: motion(surprise, for=2.2, fps=30)
+4.6 J: motion(run, distance=620, view=0.9, for=2.5, fps=30)
+4.6 K: motion(cheer, emotion=happy, for=2.5, fps=30)
+7.1 J: motion(namaste, view=0.45, for=2.9, fps=30)
+7.1 K: motion(bow, emotion=happy, for=2.9, fps=30)

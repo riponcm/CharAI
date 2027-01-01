@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Inspector | CharAI Cartoon</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i></i> CharAI <span>Cartoon</span></strong><span>Motion Inspector</span><small>Local preview</small></header>
+<main>
+<section class="work">
+<div class="stage">
+<div class="tools">
+<select id="mode" aria-label="Comparison"><option value="compare">Compare poses</option><option value="new">Motion only</option><option value="ref">Reference video</option></select>
+<label><input id="bones" type="checkbox"> Rig</label>
+<label><input id="paths" type="checkbox"> Arcs</label>
+<label><input id="onion" type="checkbox"> Onion skin</label>
+<label><input id="labels" type="checkbox"> Labels</label>
+<label><input id="mirror" type="checkbox"> Flip</label>
+</div>
+<div id="viewport"><canvas id="stage" width="1560" height="820"></canvas><video id="video" muted playsinline hidden></video></div>
+<div class="row" id="file" hidden><input type="file" accept="video/*" id="videoFile"><label>Start at <input type="number" id="offset" step=".05" min="0" value="0"> s</label><span id="videoStatus"></span></div>
+<div class="player">
+<div class="row"><button id="back" title="Previous frame">|&lt;</button><button id="play">Pause</button><button id="next" title="Next frame">&gt;|</button>
+<output id="time"></output><b id="phase"></b>
+<select id="speed" aria-label="Playback speed"><option>.1x</option><option>.25x</option><option>.5x</option><option selected>1x</option><option>1.5x</option><option>2x</option></select>
+</div>
+<input type="range" id="scrub" aria-label="Timeline" min="0" max="1" step=".0001" value="0">
+<div id="keys"></div>
+</div>
+</div>
+<article class="panel">
+<div class="row"><h2>Joint analysis</h2><select id="joint" aria-label="Joint"><option value="farElbow">Far elbow</option><option value="nearElbow">Near elbow</option><option value="nearKnee">Near knee</option><option value="farKnee">Far knee</option></select><button id="export">Save report</button></div>
+<div id="stats"></div>
+<canvas id="graph" width="1220" height="116" title="Joint speed across the clip"></canvas>
+<div id="flags"></div>
+</article>
+</section>
+<aside class="panel">
+<div class="row"><h2>Performance</h2><button id="reset">Reset</button></div>
+<div class="pair">
+<label>Character<select id="character"></select></label><label>Action<select id="action"></select></label>
+<label>Emotion<select id="emotion"></select></label><label>Frame rate<select id="fps"></select></label>
+</div>
+<div id="sliders"></div>
+<div id="gesture">
+<details><summary>Timing curve</summary>
+<canvas id="curve" width="480" height="144"></canvas>
+<div id="easing"></div>
+<div class="pair"><label>Hand rate<select id="handFPS"></select></label><label>Face rate<select id="faceFPS"></select></label></div>
+</details>
+<details><summary>Hands and target</summary>
+<label>Hand shape<select id="hand"></select></label>
+<div id="handSliders"></div>
+<label><input type="checkbox" id="manual"> Override finger curl</label>
+<div id="fingerSliders" hidden></div>
+<label><input type="checkbox" id="target"> Aim pointing hand</label>
+<div id="targetSliders" hidden></div>
+</details>
+<details><summary>Hold body parts</summary><div id="locks"></div></details>
+</div>
+<details open><summary>Rig settings</summary>
+<div class="tools"><label><input type="checkbox" id="secondary" checked> Follow-through</label>
+<label><input type="checkbox" id="correctives" checked> Joint contours</label></div>
+</details>
+<details><summary>Reference film</summary><p>Choose a local video for side-by-side scrubbing. Files stay on this computer.</p><button id="reference">Choose video</button></details>
+<button id="save">Save Cartoon script</button>
+<p>Space plays or pauses. Arrow keys step a frame. Select a pose marker or review flag to inspect it.</p>
+</aside>
+</main>
+<footer>Characters: CharAI by <a href="https://github.com/riponcm/CharAI">riponcm</a> (CC BY 4.0). Experimental motion branch.</footer>
+<script src="../dist/char-cartoon.js"></script><script src="inspect.js"></script><script src="app.js"></script>
+</html>

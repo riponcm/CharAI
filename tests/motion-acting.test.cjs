@@ -1,0 +1,95 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { bundle } = require('../tools/cartoon-build.cjs');
+
+// Sampling requires no canvas. A few character outlines are built on load.
+const mod = { exports: {} };
+new Function('module', 'globalThis', 'Path2D', bundle())(mod, {}, class {
+  moveTo() {} lineTo() {} closePath() {}
+});
+const { CAST, MotionAct: A, POSES, H, fit, props } = mod.exports.kit;
+const juno = CAST.juno;
+
+test('each gesture fits the whole cast and returns to its start drawing', () => {
+  for (const C of Object.values(CAST)) for (const action of A.actions) {
+    const d = A.duration(action);
+    assert.deepEqual(A.sample(C, action, 0), A.sample(C, action, d));
+    for (const u of [.13, .32, .5, .88]) {
+      const p = A.sample(C, action, d * u);
+      assert.equal(p.fitted, 1);
+      for (const v of [p.neck, p.hip, p.armN.w, p.armF.w, p.legN.a, p.legF.a])
+        assert.ok(v.every(Number.isFinite), action + ' on ' + C.title);
+    }
+  }
+});
+
+test('retiming preserves poses, accents, ease controls and exact seated rest', () => {
+  const action = 'sitexplain', o = { duration: 4 };
+  const keys = A.keys(action, o);
+  assert.equal(keys.at(-1).t, 4);
+  assert.deepEqual(A.sample(juno, action, 0), fit(juno, POSES.sit));
+  const at = t => A.sample(juno, action, t, o);
+  assert.deepEqual(at(.52), A.sample(juno, action, .26, { duration: 2 }));
+  assert.notDeepEqual(at(.52).armN.w, A.sample(juno, action, .52, { ...o, ease: x => x ** 3 }).armN.w);
+  const peak = at(keys[2].t), settled = at(keys[3].t);
+  assert.ok(peak.armN.w[1] < settled.armN.w[1]);
+  assert.deepEqual(peak.armF, at(0).armF);
+  assert.equal(A.sample(juno, 'wave', 1, { intensity: 0 }).name, 'stand');
+});
+
+test('hands use separate finger chains, trail the wrist and do not mutate drawings', () => {
+  const wave = (hand, extra) => A.sample(juno, 'wave', 1.5, { hand, ...extra }).armF.hand;
+  const shapes = A.hands.map(name => JSON.stringify(wave(name)));
+  assert.ok(new Set(shapes).size >= 35);
+  const h = wave('two', { fingerCurl: [1, 0, 1, 0, 1], spread: 0 });
+  assert.equal(h.fan, 0);
+  assert.deepEqual(h.f, [H.palm.f[0], H.fist.f[1], H.palm.f[2], H.fist.f[3]]);
+  const early = A.sample(juno, 'wave', A.keys('wave')[2].t, { hand: 'fist' });
+  const ratio = i => (early.armF.hand.f[i][0] - H.rest.f[i][0]) / (H.fist.f[i][0] - H.rest.f[i][0]);
+  assert.ok(ratio(0) > ratio(3));
+  wave('point').f[0][0] = -1000;
+  assert.deepEqual(wave('point'), H.point);
+  const rest = A.sample(juno, 'wave', 0);
+  rest.armF.hand.th[0][0] = -1000;
+  assert.notEqual(H.rest.th[0][0], -1000);
+});
+
+test('emotion changes timing and posture, locks preserve selected channels', () => {
+  const f = (emotion, locks) => A.sample(juno, 'cheer', 1.6, { emotion, locks });
+  const base = fit(juno, POSES.stand);
+  assert.ok(A.keys('cheer', { emotion: 'angry' })[2].t < A.keys('cheer', { emotion: 'sad' })[2].t);
+  assert.notDeepEqual(f('angry').head.brow, f('sad').head.brow);
+  assert.notDeepEqual(f('angry').neck, f('sad').neck);
+  const locked = f('happy', ['legs', 'torso', 'head', 'near']);
+  for (const key of ['legF', 'legN', 'hip', 'neck', 'head', 'armN']) assert.deepEqual(locked[key], base[key]);
+  assert.notDeepEqual(locked.armF, base.armF);
+});
+
+test('point tracks a local target and a cup retains its cradle during a sip', () => {
+  const point = y => A.sample(juno, 'point', 1.5, { target: [400, y] }).armF;
+  assert.ok(point(-820).abs < 0 && point(-450).abs > 0);
+  for (const C of Object.values(CAST)) {
+    for (const t of [0, .4, 1.6, 2.7, 3.2]) {
+      const a = A.sample(C, 'drink', t, { hand: 'open', spread: 2 }).armF;
+      assert.equal(a.grip, 'cradle');
+      assert.equal(a.item, 'cup');
+      assert.deepEqual(a.hand, H.offer);
+      assert.ok(a.abs < -90);
+      if (t === 1.6) assert.equal(a.sip, 1);
+    }
+  }
+});
+
+test('the far elbow reverses through extension without jumping sides', () => {
+  const B = props(juno);
+  let last = -1, crossed = false;
+  for (let n = 0; n <= 180; n++) {
+    const p = A.sample(juno, 'wave', n / 180), a = p.armF;
+    assert.ok(Math.abs(a.dir - last) < .35);
+    if (Math.abs(a.dir) < .1) crossed = true;
+    assert.ok(Math.abs(a.w[0]) < 350 * B.arm);
+    last = a.dir;
+  }
+  assert.ok(crossed);
+  assert.equal(last, 1);
+});

@@ -1,0 +1,85 @@
+# Motion Inspector for CharAI Cartoon
+
+Open [index.html](index.html) in Chrome or Edge from this checkout. The preview reads the bundled Cartoon renderer directly. It runs locally without a server. Existing scenes only opt in when they use `motion()`.
+
+## First review
+
+1. Start with Juno waving. Slow playback to 0.25x. Pause, step through the lift, then turn on Rig and Arcs. Watch the shoulder lead the wrist and the fingers finish opening.
+2. Choose Shiva, sitexplain and calm. Choose a video under Reference film, then set the start time to the beginning of the reference gesture. The two views share elapsed time. The video stays local and muted. Start time is manual. The player does no automatic tracing or pose extraction.
+3. Try Krishna running in profile. Watch contact, compression, push-off and flight. The camera follows the actor and the ground ticks move. Arcs are relative to the moving character. Foot drift is measured in world space.
+4. Try Radha jumping. Pause at loading, takeoff, apex, landing and recovery. Change the action speed to choose how long the movement takes. Playback speed only changes how you watch it.
+5. Set the body to 12 fps and the hands and face to 24 fps for stepped timing. At 24 fps output, 12 fps holds each body drawing for two frames. Use 30 or 60 fps to see finer changes. The timeline steps at the body rate. The Timing curve controls the rise and fall of gesture weights.
+6. Save Cartoon script to reuse the clip in a film. Save report gives the measured joint samples, motion settings and review flags in JSON.
+
+The left side uses the existing Cartoon drawings with a simple rest, pose, rest sequence. For a run or walk it uses the original gait planner, retimed to the same duration. Related poses stand in for new gestures such as clap. The right side uses the new motion sequence. Compare timing, silhouettes and contacts. The two sides can have different step counts.
+
+## Author a film
+
+See [Over here](../src-cartoon/motion.char) for a ten second scene with Juno and Krishna.
+
+```text
+film "Look up" 6s
+place grove day
+actor J = cartoon juno at -400
+0 J: motion(point, emotion=confident, tx=330, ty=-760, intensity=0.9, for=2, fps=30)
+0.45 J: say("Look up!", for=1)
+2 J: motion(run, distance=800, view=0.92, for=2.5, fps=30)
+4.5 J: motion(jump, distance=140, for=1.5, fps=30)
+```
+
+The clip starts at the cue time. The actor is busy until it ends. Speech can overlap. Adjacent motion cues with the same resting pose ease between views. Treat a change between seated, standing or holding a prop as a separate transition or a cut. The system does not invent a pickup, sit-down or handoff.
+
+| Control | Meaning |
+| --- | --- |
+| `for`, `speed` | Natural seconds override and rate multiplier. A 4 second clip at speed 2 plays in 2 seconds. |
+| `fps`, `handFPS`, `faceFPS` | Discrete exposures at 12, 24, 30, 48, 60 or 120. Script default 120. The inspector starts at 30. Hand and face rates apply to gestures. Choose a compatible output rate when rendering. |
+| `view` | 0 front, 0.5 three-quarter, 1 profile. Positive direction follows actor facing. |
+| `emotion`, `intensity` | calm, happy, sad, angry, nervous, confident or surprised. Intensity runs from 0 to 1. |
+| `distance` | Forward travel in local stage units before actor size and facing. Walk and run default to 1300, jump to 360. |
+| `tx`, `ty` | Aim a pointing hand in fitted actor coordinates. Origin is the ground below the actor, forward is positive X and up is negative Y. |
+| `shape`, `spread`, `curl` | Active hand preset, spread 0 to 2 and per-digit curl from thumb to little finger, e.g. `curl=0.7/0/1/1/1`. A prop grip has priority. |
+| `lock` | Keep selected gesture channels at rest, e.g. `lock=legs+far`. Other choices are near, torso and head. IK may still adjust a connected joint. |
+| `easeIn`, `easeOut` | Vertical coordinates of the two cubic control points, each from 0 to 1. The time coordinates are 1/3 and 2/3. |
+| `secondary`, `correctives` | Set to 0 to disable the extra rig follow-through or contour pass. The original authored movement remains. |
+
+## Embed or extend
+
+```js
+const clip = CharCartoon.motion.create({
+  character: 'juno', action: 'wave', emotion: 'happy',
+  duration: 3, fps: 24, handFPS: 48, view: .45
+});
+const frame = clip.draw(ctx, 1.25, { x: 450, y: 800, size: .7 });
+console.log(frame.joints.farWrist, clip.keys);
+```
+
+Use `CharCartoon.motion.actions`, `.hands`, `.emotions` and `CharCartoon.people()` to list choices. Sample any time with `clip.sample(seconds)`. Sampling uses a deterministic clock with up to 120 samples per second by default. It evaluates each requested exposure directly, including 48 fps, so seeking does not depend on earlier frames. There is no physics simulation to warm up.
+
+The action and emotion select a timing plan in [17-acting](../src-cartoon/17-acting.js) or [19-stride](../src-cartoon/19-stride.js). [20-motion](../src-cartoon/20-motion.js) selects timed channels and passes the fitted pose through [18-rig](../src-cartoon/18-rig.js). [04-body](../src-cartoon/04-body.js) solves elbows and knees, draws the contours and reports the joints. The inspector uses the same joint solver for analysis, skipping paint operations.
+
+## Review checks and limits
+
+The speed plot measures the selected elbow or knee in scaled actor coordinates per second, excluding root travel. Peak wrist speed uses both arms. Each foot pivot is reconstructed from the final ankle, angle, shoe width and character scale. The readout shows maximum displacement between adjacent samples in the same support phase. There is no measurement during flight or across heel-to-toe changes.
+
+Flags mark non-finite positions, large angle changes, elbow or knee reversals, a wrist moving over 100 reference pixels per sample, reach clipping, approximate face overlap or more than one world pixel of support drift. Click a flag to seek. Checks use at most 60 samples per second and 721 samples per clip in the inspector. Fast movements and low frame rates can trigger intentional changes. The checks cannot judge acting quality, every silhouette, fabric intersection or precise lip contact.
+
+The rig projects existing art. Feet keep their authored directions in a standing turn. Head contacts preserve the authored head angle. Ganesha has a separate head drawing and a cup may need a custom mouth offset. Planted pivots assume a flat floor. There is no general collision solver, terrain solver, full back view or arbitrary two-person prop transfer.
+
+## Reproduce locally
+
+Run these from the repository root with Node, the project dependencies and a Chromium browser. Video export uses FFmpeg.
+
+```sh
+node tools/cartoon-build.cjs
+node tools/site.cjs
+node tools/cartoon.cjs check src-cartoon/motion.char
+node tools/cartoon.cjs render src-cartoon/motion.char ../review/motion-lab/over-here.mp4 --size=1280x720 --fps=30
+node tools/motion-review.cjs ../review/motion-lab
+node --test tests/motion-*.cjs
+node --test tests/*.cjs
+node tools/site.cjs --check
+```
+
+The browser review writes screenshots and a pose sheet, draws five samples of each action on every Cartoon person and measures default clips for the full cast at 30 fps. The review output belongs outside the engine. For a future PR, review the motion modules and tests first, then the script and renderer integration, then the inspector and generated site. Keep personal reference files outside the PR.
+
+Characters: CharAI by riponcm, https://github.com/riponcm/CharAI (CC BY 4.0). The motion and projected drawings here are adaptations.
