@@ -34,7 +34,9 @@ function hand3(o, ang, h, { roll = 180, pitch = 0, side = 1, size = 1, arm, tips
   const X = [c * cp, s * cp, sp], y0 = [-s * side, c * side, 0], z0 = [-c * sp, -s * sp, cp], Y = y0.map((v, i) => v * cr_ + z0[i] * sr), Z = z0.map((v, i) => v * cr_ - y0[i] * sr);
   const P = (x, y, z) => [0, 1, 2].map(i => (i < 2 ? o[i] : 0) + size * (x * X[i] + y * Y[i] + z * Z[i])), R = (q, r) => [q[0], q[1], r * size], up = Z[2];
   const fs = FIN.map(([kx, ky, a, b, d, r, fan], i) => { let q = 0, x = kx, y = ky, z = 0; const u = fan * h.fan * RAD, W = [P(x, y, z)]; [a, b, d].forEach((l, j) => { q += h.f[i][j] * RAD; x += l * Math.cos(q) * Math.cos(u); y += l * Math.cos(q) * Math.sin(u); z += l * Math.sin(q); W.push(P(x, y, z)); });
-    const rs = [r * 1.05, r * 1.02, r * .97, r * .86], seg = (m, n) => sausage(W.slice(m, n + 1).map((v, k) => R(v, rs[m + k]))), fold = h.f[i][0] > 58, dep = (m, n) => W.slice(m, n + 1).reduce((t, v) => t + v[2], 0) / (n - m + 1);
+    // Taper extended fingers, keeping the base and curled knuckles full.
+    const taper = (h.taper || 0) * clamp(1 - h.f[i][0] / 55);
+    const rs = [r * 1.05, r * (1.02 - .08*taper), r * (.97 - .12*taper), r * (.86 - .14*taper)], seg = (m, n) => sausage(W.slice(m, n + 1).map((v, k) => R(v, rs[m + k]))), fold = h.f[i][0] > 58, dep = (m, n) => W.slice(m, n + 1).reduce((t, v) => t + v[2], 0) / (n - m + 1);
     return { i, r, W, parts: fold ? [{ p: seg(0, 1), z: dep(0, 1), root: 1 }, { p: seg(1, 3), z: dep(1, 3) }] : [{ p: seg(0, 3), z: dep(1, 3), root: 1 }] }; });
   if (tips) { for (const f of fs.slice().sort((a, b) => a.W[2][2] - b.W[2][2])) { const p = sausage([mix3(f.W[0], f.W[1], .72), f.W[1], f.W[2], f.W[3]].map((v, k) => R(v, f.r * [1, 1.02, .97, .88][k]))); line(p, 2 * L); fill(p, SK); } return; }
   const tw_ = h.th.map(v => P(...v)), tr = [15, 12.4, 11, 9.4], T = sausage(tw_.map((v, k) => R(v, tr[k]))), tz = (tw_[1][2] + tw_[2][2] + tw_[3][2]) / 3;
@@ -60,18 +62,23 @@ function contactHand(o, ang, size, arm, thing, contact) {
   const sy = Math.cos(ang) < 0 ? -1 : 1;
   const local = f => place(o[0], o[1], ang, size, size * sy, f);
   const fingers = contact.chains.map(sausage);
-  const palm = blob([[-2,-13],[12,-11],[26,-2],[42,4],[57,6],[65,11],[57,19],[38,22],[14,16],[-2,13]]);
-  const draw = p => { line(p, 1.25 * L); fill(p, SK); };
+  const drop = contact.drop || 0, amount = contact.amount ?? 1;
+  const palm = blob([[-2,-13],[12,-11],[26,-2 + drop*.3],[42,4 + drop],[57,6 + drop],
+    [65,11 + drop],[57,19 + drop],[38,22 + drop*.8],[14,16],[-2,13]]);
+  const draw = p => { line(p, 1.1 * L); fill(p, SK); };
   if (arm) { line(arm, 2 * L); fill(arm, SK); }
-  local(() => { draw(fingers[1]); draw(fingers[2]); });
-  if (thing) {
+  if (!contact.frontOnly) local(() => { draw(fingers[1]); draw(fingers[2]); });
+  if (thing && !contact.hideItem && !contact.staged) {
     const [x,y] = contact.origin, c = Math.cos(ang), s = Math.sin(ang);
-    place(o[0] + size * (x*c - sy*y*s), o[1] + size * (x*s + sy*y*c), 0, size, size, thing);
+    const scale = size * (contact.itemScale ?? 1);
+    place(o[0] + size * (x*c - sy*y*s), o[1] + size * (x*s + sy*y*c), 0,
+      contact.mirrorItem ? -scale : scale, scale, thing);
   }
   local(() => {
-    draw(fingers[3]); draw(fingers[4]); draw(palm); draw(fingers[0]);
-    fill(tube([[-3,0,12],[9,1,12],[25,7,10],[46,12,8]]), SK);
-    ink([[20,3],[24,-2],[30,-4]], 2.7, SKD, .2, .5);
+    draw(palm); draw(fingers[3]); draw(fingers[4]); draw(fingers[0]);
+    fill(tube([[-3,0,12],[9,1,12],[25,7+drop*.35,10],[48,12+drop,8]]), SK);
+    const crease = 5 * (1 - amount);
+    ink([[19,5],[22,-1],[30+crease,-4]], 2.4, SKD, .2, .5);
   });
 }
 function cradle(o, ang, { size = 1, arm, thing, open = 0, flat = 0, contact }) {

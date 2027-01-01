@@ -75,7 +75,7 @@ const MotionSequence = (() => {
   function connect(parts) {
     for (let i=1; i<parts.length; i++) {
       const a = parts[i-1], b = parts[i];
-      if (a.what !== 'motion' || b.what !== 'motion' || Math.abs(a.t+a.T-b.t) > .001) continue;
+      if (a.pair || b.pair || a.what !== 'motion' || b.what !== 'motion' || Math.abs(a.t+a.T-b.t) > .001) continue;
       a.exit = b.enter = link(a.clip,b.clip);
     }
     return parts;

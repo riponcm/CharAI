@@ -36,6 +36,7 @@ function parse_(text) { const f = { title: '', duration: 0, place: 'grove', ligh
         }
         a.cues.push(c); } return; }
     bad(n, `cannot read this line: ${s.slice(0, 60)}`); });
+  MotionTransfer.prepare(f,bad);
   if (!f.duration) f.problems.unshift('line 1: a film starts with its name and length, for example: film "Hello" 8s'); if (!f.actors.length && !(f.lost || []).length) f.problems.push('there is no actor, for example: actor K = cartoon krishna at 0'); return f; }
 // mouth shapes from the letters, when there is no recorded voice
 function letters_(s, dur) { const M = [], S = { a: 'ah', e: 'ee', i: 'ee', o: 'oh', u: 'oo', y: 'ee', m: 'mbp', b: 'mbp', p: 'mbp', f: 'fv', v: 'fv', l: 'l', w: 'wq', q: 'wq', ' ': 0, ',': 'rest', '.': 'rest', '?': 'rest', '!': 'rest' }, c = [...s.toLowerCase()], n = c.length || 1; let last = ''; c.forEach((x, i) => { const v = S[x]; if (v && v !== last && (!M.length || i / n * dur - M[M.length - 1].t > .07)) { M.push({ t: i / n * dur, v }); last = v; } }); M.push({ t: dur - .06, v: 'rest' }); return { dur, mouth: M }; }
@@ -54,7 +55,7 @@ function plan_(a, C, end, warn) { const parts = [], says = []; let x = a.x, dir 
     if (k === 'face') { fc = A[0] ?? A.to; const q = Array.isArray(prev) ? prev : [typeof prev === 'string' ? prev : 'stand']; put(s, [prev.feet ? 'stand' : q[0], fc, q[2] || null], .25); continue; }
     if (k === 'motion') {
       const clip = MotionLab.create({ ...c.motion, character: a.who });
-      parts.push({ what: 'motion', t: s, T: clip.duration, clip, x, dir, prev });
+      parts.push({ what: 'motion', t: s, T: clip.duration, clip, x, dir, prev, pair:c.pair });
       t = s + clip.duration;
       x += dir * clip.sample(clip.duration).x * a.size;
       prev = clip.rest;
@@ -76,6 +77,7 @@ const petAt_ = (P, a, t) => { let q = null; for (const s of P.go) if (t >= s.t) 
 const placeAt_ = (C, parts, size, t) => { let i = 0; while (i < parts.length - 1 && t >= parts[i + 1].t) i++; const q = parts[i]; if (q.what === 'motion') return q.x + q.dir * q.clip.sample(t - q.t).x * size; return q.what === 'go' ? q.x + q.dir * walkPose(C, q.P, Math.min(q.T, Math.max(0, t - q.t)), q).x * size : q.x; };
 function film_(text, o = {}) { const f = parse_(text), W = o.width || 1280, H = o.height || Math.round(W * 9 / 16), notes = [], warn = (n, m) => notes.push(`line ${n}: ${m}`); if (o.place && PLACES[o.place]) f.place = o.place; if (o.light !== undefined) f.light = LIGHTS[o.light] ?? +o.light;
   for (const a of f.actors) { a.C = CAST[a.who]; Object.assign(a, a.pet ? petPlan_(a, warn, f.duration) : plan_(a, a.C, f.duration, warn)); a.at = t => a.pet ? petAt_(a, a, t).x : placeAt_(a.C, a.parts, a.size, t); const B = a.pet ? null : props(a.C); a.tall = a.pet ? 300 : -fit(a.C, POSES.stand).neck[1] * B.scale * a.size + 300 * B.head * B.scale * a.size; if (!a.pet && a.cues.some(c => ['windup', 'raise', 'holdup', 'strike', 'cheer', 'reachup'].includes(c.name))) a.tall += 110 * B.scale * a.size; a.headY = a.pet ? -180 : -a.tall + 200 * B.head * B.scale * a.size; }
+  const transfers = MotionTransfer.bind(f,(n,m)=>f.problems.push('line '+n+': '+m));
   for (const c of f.cues) if (c.name === 'at' && c.args.y === undefined) { const z = clamp(+(c.args.zoom || 1), .5, 2), a = f.actors.find(a => 970 / z < a.tall - 60 && Math.abs(a.at(c.t) - +(c.args.x ?? c.args[0])) < 960 / z); if (a) warn(c.line, `zoom=${z} cuts off the head of ${a.id}; use zoom=${(970 / a.tall).toFixed(2)} or less, or close(${a.id})`); }
   // the camera: a spring that follows the action and never leads it
   const wide = z => ({ z, y: -430 / z }), aim = (c, t) => { const A = c && c.args; if (c && c.name === 'at') { const w = wide(clamp(+(A.zoom || 1), .5, 2)); return { x: +(A.x ?? A[0]), ...w, ...(A.y !== undefined ? { y: +A.y } : {}) }; }
@@ -84,11 +86,18 @@ function film_(text, o = {}) { const f = parse_(text), W = o.width || 1280, H = 
   const cams = f.cues.slice().sort((a, b) => a.t - b.t); let track = null; const HZ = 60, camera = t => { if (!track) { track = []; let p = aim(cams[0] && cams[0].t <= 0 ? cams[0] : null, 0), v = { x: 0, y: 0, z: 0 }; const n = Math.ceil((f.duration || 1) * HZ) + 1; for (let i = 0; i < n; i++) { const t = i / HZ; let c = null; for (const q of cams) if (t >= q.t) c = q; const a = aim(c, t), k = 5.2, cut = c && c.args.cut && t - c.t < 1 / HZ; track.push({ ...p }); for (const j of ['x', 'y', 'z']) { if (cut) { p[j] = a[j]; v[j] = 0; } v[j] += (k * k * (a[j] - p[j]) - 2 * k * v[j]) / HZ; p[j] += v[j] / HZ; } } } const i = clamp(t * HZ, 0, track.length - 1), a = track[Math.floor(i)], b = track[Math.min(track.length - 1, Math.ceil(i))], u = i % 1; return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), z: lerp(a.z, b.z, u) }; };
   const words = t => { for (const a of f.actors) for (const s of a.says || []) if (t >= s.t && t < s.t + s.d) return s; return null; };
   function paint(t) { const cam = camera(t), wet = f.place === 'sea'; scenery(f.place, cam, t, { light: f.light, world: () => { L = 5.5; if (f.place === 'courtyard' && PLACES.courtyard.pot) PLACES.courtyard.pot(.02 * Math.sin(t * 1.3));
+      const exchange = MotionTransfer.sampleAll(transfers,t);
+      // Both hands are painted behind the shared prop. Restore foreground
+      // fingers inside its outline without switching the actors' layer order.
+      for (const {frame} of exchange) {
+        frame.from.p.armF.contact.staged = frame.to.p.armF.contact.staged = true;
+      }
       f.actors.forEach((a, i) => { const ph = i * 1.7; if (a.pet) { const p = petAt_(a, a, t); beast(a.who, a.keys, t, { x: p.x, flip: p.dir < 0, size: a.size, walk: p.d, stand: p.stand }); return; }
-        const q = a.parts.filter(q => t >= q.t).pop(), nm = q && q.what === 'do' && (Array.isArray(q.pose) ? q.pose[0] : q.pose), s = a.says.find(s => t >= s.t && t < s.t + s.d); live(a.C, a.x, null, t, { parts: a.parts, ph, size: a.size, add: p => { if (ADDS[nm]) ADDS[nm](p, t - q.t); if (s) { SPEAK.script = s.m; speak(p, 'script', t - s.t); } return p; } }); });
+        const q = a.parts.filter(q => t >= q.t).pop(), nm = q && q.what === 'do' && (Array.isArray(q.pose) ? q.pose[0] : q.pose), s = a.says.find(s => t >= s.t && t < s.t + s.d); live(a.C, a.x, null, t, { parts: a.parts, ph, size: a.size, exchange: q?.transfer && exchange.find(e=>e.pair===q.transfer)?.frame, add: p => { if (ADDS[nm]) ADDS[nm](p, t - q.t); if (s) { SPEAK.script = s.m; speak(p, 'script', t - s.t); } return p; } }); });
+      for (const {pair,frame} of exchange) pair.paint(frame);
       if (wet) EPIC.wade(t, cam, f.light, f.actors.map(a => [a.at(t), 110])); } });
     const s = o.captions === false ? null : words(t); if (s) { g.setTransform(1, 0, 0, 1, 0, 0); g.font = '600 46px "Trebuchet MS", "Segoe UI", sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; const rows = ['']; for (const w of s.text.split(' ')) { const r = rows[rows.length - 1]; if (r && g.measureText(r + ' ' + w).width > 1300) rows.push(w); else rows[rows.length - 1] = r ? r + ' ' + w : w; } rows.forEach((r, i) => { const y = 1030 - (rows.length - 1 - i) * 58; g.lineWidth = 11; g.strokeStyle = 'rgba(28,20,34,.9)'; g.strokeText(r, 960, y); g.fillStyle = '#FFF6E2'; g.fillText(r, 960, y); }); g.textAlign = 'left'; } }
-  let page; return { title: f.title, duration: f.duration || 1, place: f.place, problems: f.problems, notes, people: f.actors.map(a => ({ id: a.id, who: a.who })), says: f.actors.flatMap(a => (a.says || []).map(s => ({ who: a.id, t: s.t, for: s.d, text: s.text }))).sort((a, b) => a.t - b.t), at: (id, t) => f.actors.find(a => a.id === id).at(t), camera,
+  let page; return { title: f.title, duration: f.duration || 1, place: f.place, problems: f.problems, notes, people: f.actors.map(a => ({ id: a.id, who: a.who })), says: f.actors.flatMap(a => (a.says || []).map(s => ({ who: a.id, t: s.t, for: s.d, text: s.text }))).sort((a, b) => a.t - b.t), at: (id, t) => f.actors.find(a => a.id === id).at(t), camera, transfers: t=>MotionTransfer.report(transfers,t),
     draw(canvas, t) { page = page || document.createElement('canvas'); if (page.width !== 1920) { page.width = 1920; page.height = 1080; } const g0 = g, L0 = L; g = page.getContext('2d'); try { paint(clamp(+t || 0, 0, f.duration || 1)); } finally { g = g0; L = L0; } if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } const x = canvas.getContext('2d'), k = Math.max(W / 1920, H / 1080); x.imageSmoothingQuality = 'high'; x.drawImage(page, (W - 1920 * k) / 2, (H - 1080 * k) / 2, 1920 * k, 1080 * k); } }; }
 // names every mistake in a person's file
 function checkPerson(name, C) { const m = [], P = `${name}: `, hex = /^#[0-9a-f]{6}$/i, one = (w, v, list) => { if (!list.includes(v)) m.push(`${P}${w} "${v}" does not exist.${near_(v, list)} Choose from: ${list.join(', ')}`); }; if (!/^[a-z]\w*$/.test(name)) m.push(`${P}the name must be small letters and numbers`); if (!C || typeof C !== 'object') return [...m, `${P}this is not a character`]; if (!C.title) m.push(`${P}title is missing`);

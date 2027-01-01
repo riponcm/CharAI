@@ -126,6 +126,31 @@ const MotionAct = (() => {
     };
   }
 
+  // Open silhouettes need daylight between the thumb and index. On a
+  // wave each finger also catches up with the palm at a different time.
+  function gestureFingers(hand, action, amount, rhythm, force, o) {
+    // A hand chosen by the animator retains its own spacing and articulation.
+    if (o.hand || o.fingerCurl || o.spread != null) return;
+    hand.taper = amount;
+    if (action === 'wave' || action === 'surprise') {
+      const cycles = action === 'wave' ? 3 : 1;
+      hand.fan = clamp(hand.fan + .28*force*rhythm(cycles,.12),0,3.4);
+      hand.f.forEach((row,i) => {
+        const lag = force * rhythm(cycles,.09 + i*.045);
+        row[0] += lag*(2 + i);
+        row[1] += lag*(3 + i);
+      });
+    }
+    if (action === 'explain' || action === 'shrug' || action === 'reach') {
+      hand.th = mixP(hand.th,H.open.th,(action === 'reach' ? .36 : .86)*amount);
+      hand.fan += amount * (action === 'reach' ? .36 : .77);
+      hand.f.forEach((row,i) => {
+        row[0] += amount*(i-1)*3.1;
+        row[1] += amount*i*2;
+      });
+    }
+  }
+
   const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
   const rotate = ([x, y], r, scale = 1) => [
     scale * (x * Math.cos(r) - y * Math.sin(r)), scale * (x * Math.sin(r) + y * Math.cos(r))
@@ -133,7 +158,7 @@ const MotionAct = (() => {
   // Transform the solid into palm space and seat its lowest support point
   // on the slope of the palm. Pad targets lie on the actual hull. Front
   // fingers project over its surface, while the back two hug the outline.
-  function grip(a) {
+  function grip(a, amount = 1, itemScale = 1) {
     const profile = GRIP_PROFILE[a.item], open = a.open || 0;
     const flip = Math.cos(a.abs * RAD) < 0 ? -1 : 1;
     const theta = flip * ((a.ia - a.abs) * RAD + (flip < 0 ? Math.PI : 0));
@@ -145,13 +170,18 @@ const MotionAct = (() => {
     const surface = v => add(origin, turn(v));
     const pads = [], chains = [], depths = [], radii = [8.2, 6.4, 6.8, 7, 6.2];
     const bases = [[4,-4,11],[55,2,7],[54,6,7.4],[48,11,8],[42,13,8]];
-    const angles = [177 - 22*open, 22 + 22*open, 39 + 18*open, 53 + 17*open, 73 + 11*open];
+    const angles = [174 - 14*open, 7 + 14*open, 26 + 13*open, 40 + 14*open, 65 + 10*open];
     const cupSides = [[0,.59],[5,.39],[5,.18],[5,.26],[5,.04]];
+    // In a transfer the prop has one world size. Keep the same palm anchor
+    // while the lower fingers conform to the effective radius in this hand.
+    const drop = radius ? radius * (itemScale - 1) : 0;
+    const released = [[38,-24],[92,-7],[99,5],[91,15],[78,24]];
+    const peel = [.14,.08,.02,0,.06];
     for (let i = 0; i < 5; i++) {
       let point, normal;
       if (radius) {
         normal = rotate([1,0], angles[i] * RAD);
-        point = normal.map(v => v * radius);
+        point = normal.map(v => v * radius * itemScale);
       } else {
         const [k, t] = cupSides[i], v = profile.body[k], w = profile.body[k+1];
         point = mix(v,w,t);
@@ -167,15 +197,27 @@ const MotionAct = (() => {
       normal[0] *= scale;
       if (radius) { point[1] *= scale; normal[1] *= scale; }
       const pad = surface(point), n = turn(normal), r = radii[i];
-      const tip = add(pad, n.map(v => v * r));
-      const base = bases[i], mid = mix(base,tip,.52);
-      mid[0] += i ? 7 : -2;
-      mid[1] += i ? 4 : -6;
+      const closed = add(pad, n.map(v => v * r));
+      const curl = smooth(amount,peel[i],.85 + peel[i]);
+      const free = released[i];
+      if (i) free[1] += drop;
+      const tip = mix(free,closed,curl);
+      // Extend outward before curling upward. The index and middle pass
+      // behind the fruit, the lower fingers and thumb come toward us.
+      const arc = 4 * curl * (1 - curl);
+      tip[0] += arc * (i ? 6 : -12);
+      tip[1] += arc * (i ? 3 : -5);
+      const base = bases[i];
+      if (i) base[1] += drop;
+      const mid = mix(base,tip,.52);
+      mid[0] += i ? 7*curl : -2;
+      mid[1] += i ? 2 + 2*curl : -6;
       pads.push(pad);
-      depths.push(r * depth);
+      depths.push(r * depth * curl);
       chains.push([base,[...mid,(r + base[2]) / 2],[...tip,r]]);
     }
-    return { origin, pads, depths, chains, rim: profile.rim ? surface([flip * profile.rim[0],profile.rim[1]]) : surface([0,-radius]) };
+    return { origin, pads, depths, chains, drop,
+      rim: profile.rim ? surface([flip * profile.rim[0],profile.rim[1]]) : surface([0,-radius*itemScale]) };
   }
 
   function mouth(C, h, B, at, ta) {
@@ -215,32 +257,46 @@ const MotionAct = (() => {
 
   // Repeat after the rig/face passes when the head is sampled on a different
   // exposure. Recompute from the uncorrected wrist to avoid accumulating drift.
-  function resolveContacts(C, p, o = {}) {
+  function resolveContacts(C, p, o = {}, transfer = false) {
     const a = p.armF;
     if (!a?.carry || !GRIP_PROFILE[a.item]) return p;
     const B = props(C), h = p.head, { at, ta } = headAt(p.neck,h,B);
     const angle = a.abs * RAD, sign = Math.cos(angle) < 0 ? -1 : 1;
-    const offset = ([x,y]) => rotate([x,sign*y],angle,B.hand);
-    const geom = grip(a), center = offset(geom.origin), rim = offset(geom.rim);
+    const hand = B.hand * (p.rig ? a.depth ?? 1 : 1);
+    const offset = ([x,y]) => rotate([x,sign*y],angle,hand);
+    const { hideItem = false, mirrorItem = false, itemScale = 1, amount = 1 } = a.contact || {};
+    const geom = grip(a,amount,itemScale), center = offset(geom.origin), rim = offset(geom.rim);
     const lip = a.item === 'cup' ? mouth(C,h,B,at,ta) : null;
-    const raw = a.contact?.raw || a.w, sip = a.sip || 0;
+    const raw = transfer ? a.w.slice() : a.contact?.raw || a.w, sip = a.sip || 0;
     const w = lip ? mix(raw, sub(lip,rim),sip) : raw.slice();
     const measure = () => clearance(C,p,a,B,at,w,add(w,center),add(w,rim));
-    const locked = o.locks?.includes('far');
+    const locked = transfer || o.locks?.includes('far');
     const correction = locked ? 0 : Math.max(0, 12*B.hand - measure()) * (1 - sip);
     w[0] += correction;
-    a.w = w;
+    if (!transfer) a.w = w;
     const toWorld = v => add(w,offset(v));
     const pads = geom.pads.map(toWorld);
     const errors = geom.chains.map((chain,i) => {
       const tip = chain[chain.length - 1];
-      return Math.abs(Math.hypot(...sub(toWorld(tip),pads[i]),geom.depths[i]*B.hand) - tip[2]*B.hand);
+      return Math.abs(Math.hypot(...sub(toWorld(tip),pads[i]),geom.depths[i]*hand) - tip[2]*hand);
     });
     a.contact = { item:a.item, raw, origin:geom.origin, chains:geom.chains, center:add(w,center),
-      pads, lip, rim:add(w,rim), padDepths:geom.depths.map(z => z*B.hand),
+      pads, lip, rim:add(w,rim), padDepths:geom.depths.map(z => z*hand),
+      hideItem, mirrorItem, itemScale, amount, drop:geom.drop,
       engaged:!!lip && sip === 1, gap:Math.max(...errors),
       clearance:measure(), correction };
     return p;
+  }
+
+  // The transfer solves both wrists against one world-space prop. Never
+  // reapply reach or collision corrections after those wrists have met.
+  function orangeContact(C, p, amount = 1) {
+    const a = p.armF;
+    a.item = 'orange'; a.grip = 'cradle'; a.carry = 1;
+    a.aw = 1; a.ia ??= 0; a.sip = 0;
+    a.contact = { ...a.contact, amount:clamp(amount) };
+    resolveContacts(C,p,{},true);
+    return a.contact;
   }
 
   function sample(C, action, t, o = {}) {
@@ -352,6 +408,7 @@ const MotionAct = (() => {
         z.w[1] += B.arm * (8 * turn - 12 * force * accentBeat);
       }
       z.hand = articulate(a.hand, configureHand(b.hand, o), delay => weight(lag + delay));
+      gestureFingers(z.hand, action, follow, rhythm, force, o);
       z.w[1] -= B.arm * accent * force * accentBeat;
       if (action === 'wave' || (action === 'scold' && !nearArm)) {
         z.w[0] += B.arm * force * 32 * rhythm(3);
@@ -370,5 +427,5 @@ const MotionAct = (() => {
     }
     return resolveContacts(C,p,o);
   }
-  return { actions: Object.keys(actions), hands: Object.keys(hands), emotions: Object.keys(emotions), sample, keys, duration, resolveContacts };
+  return { actions: Object.keys(actions), hands: Object.keys(hands), emotions: Object.keys(emotions), sample, keys, duration, resolveContacts, orangeContact };
 })();

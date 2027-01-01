@@ -73,7 +73,9 @@ function hand3(o, ang, h, { roll = 180, pitch = 0, side = 1, size = 1, arm, tips
   const X = [c * cp, s * cp, sp], y0 = [-s * side, c * side, 0], z0 = [-c * sp, -s * sp, cp], Y = y0.map((v, i) => v * cr_ + z0[i] * sr), Z = z0.map((v, i) => v * cr_ - y0[i] * sr);
   const P = (x, y, z) => [0, 1, 2].map(i => (i < 2 ? o[i] : 0) + size * (x * X[i] + y * Y[i] + z * Z[i])), R = (q, r) => [q[0], q[1], r * size], up = Z[2];
   const fs = FIN.map(([kx, ky, a, b, d, r, fan], i) => { let q = 0, x = kx, y = ky, z = 0; const u = fan * h.fan * RAD, W = [P(x, y, z)]; [a, b, d].forEach((l, j) => { q += h.f[i][j] * RAD; x += l * Math.cos(q) * Math.cos(u); y += l * Math.cos(q) * Math.sin(u); z += l * Math.sin(q); W.push(P(x, y, z)); });
-    const rs = [r * 1.05, r * 1.02, r * .97, r * .86], seg = (m, n) => sausage(W.slice(m, n + 1).map((v, k) => R(v, rs[m + k]))), fold = h.f[i][0] > 58, dep = (m, n) => W.slice(m, n + 1).reduce((t, v) => t + v[2], 0) / (n - m + 1);
+    // Taper extended fingers, keeping the base and curled knuckles full.
+    const taper = (h.taper || 0) * clamp(1 - h.f[i][0] / 55);
+    const rs = [r * 1.05, r * (1.02 - .08*taper), r * (.97 - .12*taper), r * (.86 - .14*taper)], seg = (m, n) => sausage(W.slice(m, n + 1).map((v, k) => R(v, rs[m + k]))), fold = h.f[i][0] > 58, dep = (m, n) => W.slice(m, n + 1).reduce((t, v) => t + v[2], 0) / (n - m + 1);
     return { i, r, W, parts: fold ? [{ p: seg(0, 1), z: dep(0, 1), root: 1 }, { p: seg(1, 3), z: dep(1, 3) }] : [{ p: seg(0, 3), z: dep(1, 3), root: 1 }] }; });
   if (tips) { for (const f of fs.slice().sort((a, b) => a.W[2][2] - b.W[2][2])) { const p = sausage([mix3(f.W[0], f.W[1], .72), f.W[1], f.W[2], f.W[3]].map((v, k) => R(v, f.r * [1, 1.02, .97, .88][k]))); line(p, 2 * L); fill(p, SK); } return; }
   const tw_ = h.th.map(v => P(...v)), tr = [15, 12.4, 11, 9.4], T = sausage(tw_.map((v, k) => R(v, tr[k]))), tz = (tw_[1][2] + tw_[2][2] + tw_[3][2]) / 3;
@@ -99,18 +101,23 @@ function contactHand(o, ang, size, arm, thing, contact) {
   const sy = Math.cos(ang) < 0 ? -1 : 1;
   const local = f => place(o[0], o[1], ang, size, size * sy, f);
   const fingers = contact.chains.map(sausage);
-  const palm = blob([[-2,-13],[12,-11],[26,-2],[42,4],[57,6],[65,11],[57,19],[38,22],[14,16],[-2,13]]);
-  const draw = p => { line(p, 1.25 * L); fill(p, SK); };
+  const drop = contact.drop || 0, amount = contact.amount ?? 1;
+  const palm = blob([[-2,-13],[12,-11],[26,-2 + drop*.3],[42,4 + drop],[57,6 + drop],
+    [65,11 + drop],[57,19 + drop],[38,22 + drop*.8],[14,16],[-2,13]]);
+  const draw = p => { line(p, 1.1 * L); fill(p, SK); };
   if (arm) { line(arm, 2 * L); fill(arm, SK); }
-  local(() => { draw(fingers[1]); draw(fingers[2]); });
-  if (thing) {
+  if (!contact.frontOnly) local(() => { draw(fingers[1]); draw(fingers[2]); });
+  if (thing && !contact.hideItem && !contact.staged) {
     const [x,y] = contact.origin, c = Math.cos(ang), s = Math.sin(ang);
-    place(o[0] + size * (x*c - sy*y*s), o[1] + size * (x*s + sy*y*c), 0, size, size, thing);
+    const scale = size * (contact.itemScale ?? 1);
+    place(o[0] + size * (x*c - sy*y*s), o[1] + size * (x*s + sy*y*c), 0,
+      contact.mirrorItem ? -scale : scale, scale, thing);
   }
   local(() => {
-    draw(fingers[3]); draw(fingers[4]); draw(palm); draw(fingers[0]);
-    fill(tube([[-3,0,12],[9,1,12],[25,7,10],[46,12,8]]), SK);
-    ink([[20,3],[24,-2],[30,-4]], 2.7, SKD, .2, .5);
+    draw(palm); draw(fingers[3]); draw(fingers[4]); draw(fingers[0]);
+    fill(tube([[-3,0,12],[9,1,12],[25,7+drop*.35,10],[48,12+drop,8]]), SK);
+    const crease = 5 * (1 - amount);
+    ink([[19,5],[22,-1],[30+crease,-4]], 2.4, SKD, .2, .5);
   });
 }
 function cradle(o, ang, { size = 1, arm, thing, open = 0, flat = 0, contact }) {
@@ -320,12 +327,13 @@ function shin(R, q) { const f = q.foot || {}, fx = (f.dir || 1) * (f.w ?? 1), fw
 const legAt = q => { const V = sub(q.k, q.h), l = len(V) || 1, n = [-V[1] / l, V[0] / l]; return (t, o) => [q.h[0] + V[0] * t + n[0] * o, q.h[1] + V[1] * t + n[1] * o]; };
 LOWERS.dhoti = {
   leg(R, q) { const m = R.m, cov = q.cov ?? .16, e = mix(q.k, q.a, cov); if (q.sit) { const z = new Path2D(tube([[...q.h, 60 * m], [...mix(q.h, q.k, .5), 64 * m], [...q.k, 57 * m]])); z.addPath(tube([[...q.k, 56 * m], [...mix(q.k, e, .5), 52 * m], [...e, 42 * m]])); return z; }
+    if (R.cloth) return MotionCloth.dhoti(R, q, e);
     const T = tube([[...q.h, 62 * m], [...mix(q.h, q.k, .5), 72 * m], [...mix(q.h, q.k, .86), 66 * m], [...e, 50 * m]], { flat1: 1 }), z = new Path2D(T); z.addPath(ell(e[0], e[1], 50 * m, 17, T.dir - Math.PI / 2)); return Object.assign(z, { hem: T.hem, dir: T.dir }); },
   hem(R, T, q) { const c = R.C.lower, at = legAt(q); if (q.sit) { inside(T, null, () => { ink([at(.35, -50), at(.72, -22), at(1.02, 34)], 3.6, c.fold, .1, .2); ink([at(.15, -30), at(.5, 6), at(.8, 48)], 3.6, c.fold, .1, .2); }); return; }
     const e = [Math.cos(T.dir), Math.sin(T.dir)], u = i => T.hem.map(v => v.map((z, n) => z - e[n] * i)), a = u(6), md = (r, i) => mix(...r, .5).map((v, n) => v + e[n] * i); inside(T, null, () => { line(curve([a[0], md(a, 24), a[1]]), 50, c.hem || c.fold); const z = u(31); line(curve([z[0], md(z, 24), z[1]]), 3.8); for (const [t0, t1] of [[.02, .55], [.30, .80]]) ink([at(t0, -46), at((t0 + t1) / 2 + .10, -8), at(t1, 52)], 3.6, c.fold, .1, .2); }); },
   far(R) { const q = R.G.legF; shin(R, q); const T = this.leg(R, q); shape(T, R.C.lower.c); this.hem(R, T, q); },
   near(R) { const { Q, C } = R, q = R.G.legN; shin(R, q); const T = this.leg(R, q), hb = blob([Q(-64, .10), Q(-74, -.10), Q(-44, -.26), Q(20, -.26), Q(68, -.12), Q(64, .10)]); line(T, 2 * L); fill(hb, C.lower.c); fill(T, C.lower.c); this.hem(R, T, q); },
-  front(R) { if (!R.p.pleat) return; const { Q, C } = R, T = tube([[...Q(20, .02), 20], [...Q(14, -.40), 21], [...Q(8, -.76), 23]], { flat1: 1 }); shape(T, C.lower.c, 3.8); ink([Q(22, 0), Q(17, -.4), Q(12, -.7)], 3.4, C.lower.fold, .3, .2); } };
+  front(R) { if (!R.p.pleat) return; if (R.cloth) return MotionCloth.pleat(R); const { Q, C } = R, T = tube([[...Q(20, .02), 20], [...Q(14, -.40), 21], [...Q(8, -.76), 23]], { flat1: 1 }); shape(T, C.lower.c, 3.8); ink([Q(22, 0), Q(17, -.4), Q(12, -.7)], 3.4, C.lower.fold, .3, .2); } };
 LOWERS.trousers = {
   leg(R, q) { const m = R.m, e = mix(q.k, q.a, q.sit ? .8 : .82); if (R.p.rig?.correctives && !q.sit) return MotionRig.trousers(q, e, m); if (q.sit) { const z = new Path2D(tube([[...q.h, 48 * m], [...mix(q.h, q.k, .55), 45 * m], [...q.k, 41 * m]])), y = tube([[...q.k, 41 * m], [...mix(q.k, e, .5), 38 * m], [...e, 36 * m]], { flat1: 1 }); z.addPath(y); return Object.assign(z, { hem: y.hem, dir: y.dir }); } return tube([[...q.h, 46 * m], [...mix(q.h, q.k, .55), 43 * m], [...q.k, 37 * m], [...mix(q.k, q.a, .45), 36 * m], [...e, 37 * m]], { flat1: 1 }); },
   one(R, q, c) { shin(R, q); const T = this.leg(R, q); if (!q.foot?.hide || q.sit) shape(T, c); if (T.hem) { const d = [Math.cos(T.dir), Math.sin(T.dir)], h = T.hem.map(v => v.map((z, i) => z - d[i] * 13)); ink([h[0], mix(...h, .5).map((z, i) => z + d[i] * 4), h[1]], 3.4, R.C.lower.fold, 1, 1); } return T; },
@@ -335,15 +343,15 @@ LOWERS.trousers = {
 LOWERS.skirt = {
   path(R) { const { Q, G, C, m } = R, c = C.lower, s = [G.legN, G.legF], sit = s.some(q => q.sit), z = [[...Q(-58, .24), 8], [...Q(58, .24), 8], [...Q(-60, 0), 16 * m], [...Q(60, 0), 16 * m]]; R.sitting = sit;
     if (sit) for (const q of s) { z.push([...q.k, 50 * m], [...mix(q.k, q.a, Math.min(1, (q.cov ?? .5) + .28)), 40 * m]); }
-    else { const y = Math.max(...s.map(q => q.a[1])) + 14 - 150 * (c.long || 0) * R.B.leg, x0 = Math.min(...s.map(q => q.a[0])), x1 = Math.max(...s.map(q => q.a[0])), fl = (c.flare ?? 62) * R.B.wide, lag = -(R.sash || 0) * .6; R.hem = [[x0 - fl + lag, y - 6], [(x0 + x1) / 2 + lag * 1.1, y + 8], [x1 + fl + lag, y - 6]]; for (const q of s) for (const [u, w] of [[.62, .5], [1, .42], [1.3, .3]]) { const on = mix(q.h, [lerp(q.h[0], q.a[0], .5) * .4 + q.a[0] * .6, q.a[1]], u * .5), kn = u <= 1 ? mix(q.h, q.k, u) : mix(q.k, q.a, u - 1); z.push([...mix(on, kn, w), 34 * m]); } z.push([...R.hem[0], 9], [...R.hem[1], 9], [...R.hem[2], 9]); }
+    else { const y = Math.max(...s.map(q => q.a[1])) + 14 - 150 * (c.long || 0) * R.B.leg, x0 = Math.min(...s.map(q => q.a[0])), x1 = Math.max(...s.map(q => q.a[0])), fl = (c.flare ?? 62) * R.B.wide, lag = R.cloth ? 0 : -(R.sash || 0) * .6; R.hem = [[x0 - fl + lag, y - 6], [(x0 + x1) / 2 + lag * 1.1, y + 8], [x1 + fl + lag, y - 6]]; if (R.cloth) R.hem = MotionCloth.skirtHem(R, R.hem); for (const q of s) for (const [u, w] of [[.62, .5], [1, .42], [1.3, .3]]) { const on = mix(q.h, [lerp(q.h[0], q.a[0], .5) * .4 + q.a[0] * .6, q.a[1]], u * .5), kn = u <= 1 ? mix(q.h, q.k, u) : mix(q.k, q.a, u - 1); z.push([...mix(on, kn, w), 34 * m]); } z.push([...R.hem[0], 9], [...R.hem[1], 9], [...R.hem[2], 9]); }
     return wrapC(z); },
   far(R) { const c = R.C.lower, T = this.path(R), { Q, G } = R, low = q => R.sitting ? q : { ...q, k: mix(q.k, q.a, .55) }; shin(R, low(G.legF)); shin(R, low(G.legN)); shape(T, c.c); inside(T, null, () => {
     if (R.sitting) { const a = G.legN, b = G.legF; for (const [q, o] of [[a, -1], [b, 1]]) { ink([Q(o * 26, .12), mix(Q(o * 40, .05), q.k, .55), [q.k[0] - o * 4, q.k[1] + 18]], 3.8, c.fold, .1, .2); ink([Q(o * 6, .08), mix(Q(o * 10, 0), q.k, .5).map((v, i) => v + (i ? 26 : 0)), [mix(a.k, b.k, o < 0 ? .3 : .7)[0], -14]], 3.8, c.fold, .1, .2); } if (c.band) { g.save(); g.beginPath(); g.rect(-900, -34, 1800, 60); g.clip(); line(T, 30, c.band); if (c.band2) line(T, 9, c.band2); g.restore(); } return; }
-    const h = R.hem, n = c.pleats ?? 5; for (let i = 0; i < n; i++) { const u = (i + 1) / (n + 1), e = [lerp(h[0][0], h[2][0], u), h[1][1]], a = Q(lerp(-48, 48, u), .16); ink([a, [lerp(a[0], e[0], .5) - (R.sash || 0) * .12, lerp(a[1], e[1], .5)], e], 4, c.fold, .1, .5); }
+    const h = R.hem, n = c.pleats ?? 5; for (let i = 0; i < n; i++) { const u = (i + 1) / (n + 1), e = [lerp(h[0][0], h[2][0], u), h[1][1]], a = Q(lerp(-48, 48, u), .16); if (R.cloth) MotionCloth.skirtFold(R, u, a); else ink([a, [lerp(a[0], e[0], .5) - (R.sash || 0) * .12, lerp(a[1], e[1], .5)], e], 4, c.fold, .1, .5); }
     if (c.band) { const b = d => curve([[h[0][0] - 20, h[0][1] - d], [h[1][0], h[1][1] - d + 2], [h[2][0] + 20, h[2][1] - d]]); line(b(8), 34, c.band); if (c.band2) line(b(30), 6, c.band2); } }); },
   near() {}, front() {} };
 const shirt = (Q, k, hem, L0 = 0) => blob([Q(-24, 1.02), Q(-60 * k, .98), Q(-77 * k, .86), Q(-70 * k, .68), Q(-65 * k, .36), Q(-70 * k, .04), Q(-72 * k, hem), Q(0, hem - .03), Q(72 * k, hem), Q(70 * k, .04), Q(65 * k, .36), Q(70 * k, .68), Q(77 * k, .86), Q(60 * k, .98), Q(24, 1.02), Q(0, .95 + L0)]);
-UPPERS.top = { draw(R) { const { Q, C } = R, u = C.upper, T = R.shirt; fill(T, u.c); inside(T, null, () => { if (u.band) { const b = v => curve([Q(-90, v), Q(0, v - .03), Q(90, v)]); line(b((u.hem ?? -.1) + .03), 26, u.band); } ink([Q(-60, .62), Q(-36, .56), Q(-20, .58)], 3.6, u.fold, .1, .2); ink([Q(60, .40), Q(38, .30), Q(10, .30)], 3.6, u.fold, .1, .2); }); if (u.collar !== 0) { const z = [Q(-25, 1.02), Q(-13, .955), Q(3, .935), Q(17, .955), Q(26, 1.02)]; line(curve(z), 19); line(curve(z), 9.5, u.collar || u.band || u.c); } } };
+UPPERS.top = { draw(R) { const { Q, C } = R, u = C.upper, T = R.shirt; fill(T, u.c); inside(T, null, () => { if (R.cloth) return MotionCloth.shirtFolds(R); if (u.band) { const b = v => curve([Q(-90, v), Q(0, v - .03), Q(90, v)]); line(b((u.hem ?? -.1) + .03), 26, u.band); } ink([Q(-60, .62), Q(-36, .56), Q(-20, .58)], 3.6, u.fold, .1, .2); ink([Q(60, .40), Q(38, .30), Q(10, .30)], 3.6, u.fold, .1, .2); }); if (u.collar !== 0) { const z = [Q(-25, 1.02), Q(-13, .955), Q(3, .935), Q(17, .955), Q(26, 1.02)]; line(curve(z), 19); line(curve(z), 9.5, u.collar || u.band || u.c); } } };
 // short blouse: covers the chest only
 UPPERS.choli = { draw(R) { const { Q, C } = R, u = C.upper; inside(R.torso, null, () => { const b = blob([Q(-90, 1.2), Q(-90, .52), Q(-40, .485), Q(0, .50), Q(40, .485), Q(90, .52), Q(90, 1.2)]); fill(b, u.c); line(curve([Q(-90, .53), Q(-34, .495), Q(0, .505), Q(34, .495), Q(90, .53)]), 13, u.band || u.fold); line(curve([Q(-90, .505), Q(-34, .47), Q(0, .48), Q(34, .47), Q(90, .505)]), 4); fill(blob([Q(-32, 1.1), Q(-26, .92), Q(0, .82), Q(26, .92), Q(32, 1.1)]), SK); line(curve([Q(-33, 1.1), Q(-26, .92), Q(0, .82), Q(26, .92), Q(33, 1.1)]), 3.8); }); } };
 // ---- arms
@@ -361,7 +369,7 @@ function item(R, a) { const it = a.item; if (!it || !HELD[it]) return; const c =
 function sleevePath(R, a) { const u = R.C.upper; if (!u || !u.sleeve) return a.T; if (R.p.rig?.correctives) return MotionRig.armPath(a, R.m, u); const m = R.m, f = u.sleeve, e = f <= 1 ? mix(a.s, a.e, f) : mix(a.e, a.w, f - 1), pf = u.puff || 0, pts = f <= 1 ? [[...a.s, 33 * m], [...mix(a.s, a.e, f * .5), (31 + pf) * m], [...e, (30 + (u.cuff || 0)) * m]] : [[...a.s, 33 * m], [...mix(a.s, a.e, .55), (31 + pf) * m], [...a.e, 29.5 * m], [...mix(a.e, a.w, (f - 1) * .55), (28 + pf * .5) * m], [...e, (26 + (u.cuff || 0)) * m]]; return tube(pts, { flat1: 1 }); }
 function sleeve(R, a, lined) { const u = R.C.upper; if (!u || !u.sleeve) return; const m = R.m, f = u.sleeve, T = a.sl || sleevePath(R, a);
   inside(null, lined ? ell(a.s[0], a.s[1], 47 * m) : null, () => line(T, 2 * L)); fill(T, u.c); const d = [Math.cos(T.dir), Math.sin(T.dir)], h = T.hem.map(v => v.map((z, i) => z - d[i] * 6)); inside(T, null, () => { if (u.band) line(curve([h[0], mix(...h, .5).map((z, i) => z + d[i] * 5), h[1]]), 14, u.band); else ink([h[0].map((z, i) => z - d[i] * 7), mix(...h, .5).map((z, i) => z - d[i] * 3), h[1].map((z, i) => z - d[i] * 7)], 3.4, u.fold, 1, 1); if (f > 1 && !R.p.rig?.correctives) ink([mix(a.e, a.s, .1).map((z, i) => z - d[i] * 4), a.e, mix(a.e, a.w, .06)], 3.4, u.fold, .2, .2); }); }
-function bodySash(R) { const { Q, C, p } = R, S = C.sash; if (!S) return null; return { tail() { if (S.tail === 0) return; const b = Q(p.tailBack ? -52 : 66, .20), sw = R.sash, li = Math.abs(sw) * .35; for (const [o, L1, r] of [[18, 178, 24], [-6, 158, 22]]) { const T = tube([[b[0], b[1], 11], [b[0] + o * .5 + sw * .45, b[1] + (L1 - li) * .45, r * .8], [b[0] + o + sw * 1.15, b[1] + L1 - li * 2.2, r]], { flat1: 1 }); shape(T, S.c); ink([[b[0], b[1] + 14], [b[0] + o * .5 + sw * .45, b[1] + (L1 - li) * .5], [b[0] + o * .9 + sw * 1.05, b[1] + L1 * .92 - li * 2.1]], 3.2, S.fold, .2, .2); } },
+function bodySash(R) { const { Q, C, p } = R, S = C.sash; if (!S) return null; if (R.cloth) return MotionCloth.sash(R); return { tail() { if (S.tail === 0) return; const b = Q(p.tailBack ? -52 : 66, .20), sw = R.sash, li = Math.abs(sw) * .35; for (const [o, L1, r] of [[18, 178, 24], [-6, 158, 22]]) { const T = tube([[b[0], b[1], 11], [b[0] + o * .5 + sw * .45, b[1] + (L1 - li) * .45, r * .8], [b[0] + o + sw * 1.15, b[1] + L1 - li * 2.2, r]], { flat1: 1 }); shape(T, S.c); ink([[b[0], b[1] + 14], [b[0] + o * .5 + sw * .45, b[1] + (L1 - li) * .5], [b[0] + o * .9 + sw * 1.05, b[1] + L1 * .92 - li * 2.1]], 3.2, S.fold, .2, .2); } },
   belt() { const z = R.belly, sb = blob([Q(-62 - z, .33), Q(0, .29), Q(62 + z, .33), Q(68 + z, .16), Q(68, -.03), Q(0, -.08), Q(-72, -.05), Q(-68 - z, .16)]); shape(sb, S.c); inside(sb, null, () => { ink([Q(-70 - z, .20), Q(0, .15), Q(64 + z, .24)], 3.4, S.fold, .2, .2); ink([Q(-70, .05), Q(0, .04), Q(64, .20)], 3.4, S.fold, .2, .2); }); },
   knot() { if (S.tail === 0) return; const k = Q(64 + z0(R), .22); shape(ell(k[0], k[1], 21, 22), S.c); ink([[k[0] - 9, k[1] - 8], [k[0] + 2, k[1] - 2], [k[0] + 7, k[1] + 9]], 3.2, S.fold, .2, .2); } }; }
 const z0 = R => R.belly;
@@ -376,8 +384,9 @@ function person(C, p0, measureOnly = false) { const p = fit(C, p0), B = props(C)
   for (const n of ['armN', 'armF']) { const a = { ...p[n] }, nr = n === 'armN'; if (a.gw) a.w = mix(a.w, onF(a.gu, a.gv), a.gw); a.side = nr ? 1 : -1; a.hs = p.rig ? B.hand * (a.depth ?? 1) : B.hand; a.s = p.rig?.[n] || Q(nr ? -55 + (p.tw || 0) : 55 - (p.tw || 0), .88 + (a.lift || 0)); if (a.join && A.armN) { const q = A.armN, u = (q.ia || 0) * RAD, b = q.abs * RAD, i = (q.io ?? 44) * q.hs, z = (a.abs || 0) * RAD; a.w = [q.w[0] + Math.cos(b) * i + Math.cos(u) * a.join * a.hs - Math.cos(z) * 44 * a.hs, q.w[1] + Math.sin(b) * i + Math.sin(u) * a.join * a.hs - Math.sin(z) * 44 * a.hs]; } if (p.rig) MotionRig.reach(a, l1, l2); const v = sub(a.w, a.s), D = len(v), M = l1 * a.l1 + l2 * a.l2 - 1; a.short = Math.max(0, D - M); if (D > M) a.w = [a.s[0] + v[0] / D * M, a.s[1] + v[1] / D * M]; a.e = ik(a.s, a.w, l1 * a.l1, l2 * a.l2, a.dir ?? (nr ? 1 : -1)); wristLaw(a); if (!measureOnly) a.T = p.rig?.correctives ? MotionRig.armPath(a, m) : armTube(a, m); A[n] = a; }
   for (const n of ['legN', 'legF']) { const q = { ...p[n] }; q.h = p.rig?.[n] || Q(n === 'legN' ? -34 : 34, -.06); q.k = q.k || ik(q.h, q.a, 150 * B.leg, 140 * B.leg, q.dir ?? -1); G[n] = q; }
   if (measureOnly) { p.out = { A, G, at, fl, H, N }; return; }
+  if (p.rig?.correctives) R.cloth = MotionCloth.solve(R);
   R.torso = blob([Q(-30, 1.03), Q(-60, .98 + (A.armN.lift || 0)), Q(-76, .86), Q(-68 - belly * .3, .70), Q(-60 - belly, .36), Q(-66 - belly * .8, .05), Q(0, 0), Q(66 + belly * .8, .05), Q(60 + belly, .36), Q(66 + belly * .3, .70), Q(76, .86), Q(60, .98 + (A.armF.lift || 0)), Q(30, 1.03)]);
-  const U = C.upper && UPPERS[C.upper.kind], X = (C.extras || []).map(e => EXTRAS[e.kind || e]).filter(Boolean), ex = f => (C.extras || []).forEach(e => { const E0 = EXTRAS[e.kind || e]; if (E0 && E0[f]) E0[f](R, e); }); if (U && C.upper.kind !== 'choli') R.shirt = shirt((u, v) => Q(u + Math.sign(u) * belly * Math.max(0, 1 - Math.abs(v - .3) * 1.6), v), 1.02, C.upper.hem ?? -.1);
+  const U = C.upper && UPPERS[C.upper.kind], X = (C.extras || []).map(e => EXTRAS[e.kind || e]).filter(Boolean), ex = f => (C.extras || []).forEach(e => { const E0 = EXTRAS[e.kind || e]; if (E0 && E0[f]) E0[f](R, e); }); if (U && C.upper.kind !== 'choli') R.shirt = shirt((u, v) => R.cloth ? MotionCloth.shirtPoint(R, u, v) : Q(u + Math.sign(u) * belly * Math.max(0, 1 - Math.abs(v - .3) * 1.6), v), 1.02, C.upper.hem ?? -.1);
   const low = LOWERS[C.lower.kind], S = bodySash(R), skirt = C.lower.kind === 'skirt';
   R.inHead = inHead; ex('behind'); inHead(() => headBack(h, w, C));
   const over = a => { inside(null, ell(a.s[0], a.s[1], 42 * m), () => line(a.T, 2 * L)); fill(a.T, SK); }, arm = (a, lined) => { if (lined) over(a); else shape(a.T, SK); if (p.rig?.correctives && !(C.upper?.sleeve > 1)) MotionRig.crease(a, m); ex0(a); sleeve(R, a, lined); if (p.rig?.correctives && C.upper?.sleeve && a.sl) MotionRig.crease(a, m, C.upper); if (a.grip) hands(R, a); else if (Math.cos(a.roll * RAD) < .2) { hands0(a); item(R, a); hands(R, a); } else { hands(R, a); if (a.item) { item(R, a); if (a.tips !== 0) hands(R, a, 1); } } };
@@ -606,7 +615,7 @@ const liveTime = (C, x0, list, o) => liveParts(C, x0, list, o).end;
 function live(C, x0, list, t, o = {}) { const parts = o.parts || liveParts(C, x0, list, o); let i = 0; while (i < parts.length - 1 && t >= parts[i + 1].t) i++; const q = parts[i], u = Math.max(0, t - q.t), B = props(C), base = { ...o, flip: q.dir < 0 };
   const was = () => q.prev.feet ? walkPose(C, q.prev, q.prev.T, q).p : fit(C, pose(q.prev));
   if (q.what === 'motion') {
-    const frame = MotionSequence.frame(q,u), at = q.x + q.dir * frame.x * (o.size || 1);
+    const frame = q.transfer ? (o.exchange || q.transfer.sample(u))[q.role] : MotionSequence.frame(q,u), at = q.x + q.dir * frame.x * (o.size || 1);
     const p = o.add ? o.add(frame.p, t) : frame.p;
     show(C, p, { ...base, x: at });
     return { ...frame, x: at, part: q };
@@ -2219,6 +2228,7 @@ function parse_(text) { const f = { title: '', duration: 0, place: 'grove', ligh
         }
         a.cues.push(c); } return; }
     bad(n, `cannot read this line: ${s.slice(0, 60)}`); });
+  MotionTransfer.prepare(f,bad);
   if (!f.duration) f.problems.unshift('line 1: a film starts with its name and length, for example: film "Hello" 8s'); if (!f.actors.length && !(f.lost || []).length) f.problems.push('there is no actor, for example: actor K = cartoon krishna at 0'); return f; }
 // mouth shapes from the letters, when there is no recorded voice
 function letters_(s, dur) { const M = [], S = { a: 'ah', e: 'ee', i: 'ee', o: 'oh', u: 'oo', y: 'ee', m: 'mbp', b: 'mbp', p: 'mbp', f: 'fv', v: 'fv', l: 'l', w: 'wq', q: 'wq', ' ': 0, ',': 'rest', '.': 'rest', '?': 'rest', '!': 'rest' }, c = [...s.toLowerCase()], n = c.length || 1; let last = ''; c.forEach((x, i) => { const v = S[x]; if (v && v !== last && (!M.length || i / n * dur - M[M.length - 1].t > .07)) { M.push({ t: i / n * dur, v }); last = v; } }); M.push({ t: dur - .06, v: 'rest' }); return { dur, mouth: M }; }
@@ -2237,7 +2247,7 @@ function plan_(a, C, end, warn) { const parts = [], says = []; let x = a.x, dir 
     if (k === 'face') { fc = A[0] ?? A.to; const q = Array.isArray(prev) ? prev : [typeof prev === 'string' ? prev : 'stand']; put(s, [prev.feet ? 'stand' : q[0], fc, q[2] || null], .25); continue; }
     if (k === 'motion') {
       const clip = MotionLab.create({ ...c.motion, character: a.who });
-      parts.push({ what: 'motion', t: s, T: clip.duration, clip, x, dir, prev });
+      parts.push({ what: 'motion', t: s, T: clip.duration, clip, x, dir, prev, pair:c.pair });
       t = s + clip.duration;
       x += dir * clip.sample(clip.duration).x * a.size;
       prev = clip.rest;
@@ -2259,6 +2269,7 @@ const petAt_ = (P, a, t) => { let q = null; for (const s of P.go) if (t >= s.t) 
 const placeAt_ = (C, parts, size, t) => { let i = 0; while (i < parts.length - 1 && t >= parts[i + 1].t) i++; const q = parts[i]; if (q.what === 'motion') return q.x + q.dir * q.clip.sample(t - q.t).x * size; return q.what === 'go' ? q.x + q.dir * walkPose(C, q.P, Math.min(q.T, Math.max(0, t - q.t)), q).x * size : q.x; };
 function film_(text, o = {}) { const f = parse_(text), W = o.width || 1280, H = o.height || Math.round(W * 9 / 16), notes = [], warn = (n, m) => notes.push(`line ${n}: ${m}`); if (o.place && PLACES[o.place]) f.place = o.place; if (o.light !== undefined) f.light = LIGHTS[o.light] ?? +o.light;
   for (const a of f.actors) { a.C = CAST[a.who]; Object.assign(a, a.pet ? petPlan_(a, warn, f.duration) : plan_(a, a.C, f.duration, warn)); a.at = t => a.pet ? petAt_(a, a, t).x : placeAt_(a.C, a.parts, a.size, t); const B = a.pet ? null : props(a.C); a.tall = a.pet ? 300 : -fit(a.C, POSES.stand).neck[1] * B.scale * a.size + 300 * B.head * B.scale * a.size; if (!a.pet && a.cues.some(c => ['windup', 'raise', 'holdup', 'strike', 'cheer', 'reachup'].includes(c.name))) a.tall += 110 * B.scale * a.size; a.headY = a.pet ? -180 : -a.tall + 200 * B.head * B.scale * a.size; }
+  const transfers = MotionTransfer.bind(f,(n,m)=>f.problems.push('line '+n+': '+m));
   for (const c of f.cues) if (c.name === 'at' && c.args.y === undefined) { const z = clamp(+(c.args.zoom || 1), .5, 2), a = f.actors.find(a => 970 / z < a.tall - 60 && Math.abs(a.at(c.t) - +(c.args.x ?? c.args[0])) < 960 / z); if (a) warn(c.line, `zoom=${z} cuts off the head of ${a.id}; use zoom=${(970 / a.tall).toFixed(2)} or less, or close(${a.id})`); }
   // the camera: a spring that follows the action and never leads it
   const wide = z => ({ z, y: -430 / z }), aim = (c, t) => { const A = c && c.args; if (c && c.name === 'at') { const w = wide(clamp(+(A.zoom || 1), .5, 2)); return { x: +(A.x ?? A[0]), ...w, ...(A.y !== undefined ? { y: +A.y } : {}) }; }
@@ -2267,11 +2278,18 @@ function film_(text, o = {}) { const f = parse_(text), W = o.width || 1280, H = 
   const cams = f.cues.slice().sort((a, b) => a.t - b.t); let track = null; const HZ = 60, camera = t => { if (!track) { track = []; let p = aim(cams[0] && cams[0].t <= 0 ? cams[0] : null, 0), v = { x: 0, y: 0, z: 0 }; const n = Math.ceil((f.duration || 1) * HZ) + 1; for (let i = 0; i < n; i++) { const t = i / HZ; let c = null; for (const q of cams) if (t >= q.t) c = q; const a = aim(c, t), k = 5.2, cut = c && c.args.cut && t - c.t < 1 / HZ; track.push({ ...p }); for (const j of ['x', 'y', 'z']) { if (cut) { p[j] = a[j]; v[j] = 0; } v[j] += (k * k * (a[j] - p[j]) - 2 * k * v[j]) / HZ; p[j] += v[j] / HZ; } } } const i = clamp(t * HZ, 0, track.length - 1), a = track[Math.floor(i)], b = track[Math.min(track.length - 1, Math.ceil(i))], u = i % 1; return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), z: lerp(a.z, b.z, u) }; };
   const words = t => { for (const a of f.actors) for (const s of a.says || []) if (t >= s.t && t < s.t + s.d) return s; return null; };
   function paint(t) { const cam = camera(t), wet = f.place === 'sea'; scenery(f.place, cam, t, { light: f.light, world: () => { L = 5.5; if (f.place === 'courtyard' && PLACES.courtyard.pot) PLACES.courtyard.pot(.02 * Math.sin(t * 1.3));
+      const exchange = MotionTransfer.sampleAll(transfers,t);
+      // Both hands are painted behind the shared prop. Restore foreground
+      // fingers inside its outline without switching the actors' layer order.
+      for (const {frame} of exchange) {
+        frame.from.p.armF.contact.staged = frame.to.p.armF.contact.staged = true;
+      }
       f.actors.forEach((a, i) => { const ph = i * 1.7; if (a.pet) { const p = petAt_(a, a, t); beast(a.who, a.keys, t, { x: p.x, flip: p.dir < 0, size: a.size, walk: p.d, stand: p.stand }); return; }
-        const q = a.parts.filter(q => t >= q.t).pop(), nm = q && q.what === 'do' && (Array.isArray(q.pose) ? q.pose[0] : q.pose), s = a.says.find(s => t >= s.t && t < s.t + s.d); live(a.C, a.x, null, t, { parts: a.parts, ph, size: a.size, add: p => { if (ADDS[nm]) ADDS[nm](p, t - q.t); if (s) { SPEAK.script = s.m; speak(p, 'script', t - s.t); } return p; } }); });
+        const q = a.parts.filter(q => t >= q.t).pop(), nm = q && q.what === 'do' && (Array.isArray(q.pose) ? q.pose[0] : q.pose), s = a.says.find(s => t >= s.t && t < s.t + s.d); live(a.C, a.x, null, t, { parts: a.parts, ph, size: a.size, exchange: q?.transfer && exchange.find(e=>e.pair===q.transfer)?.frame, add: p => { if (ADDS[nm]) ADDS[nm](p, t - q.t); if (s) { SPEAK.script = s.m; speak(p, 'script', t - s.t); } return p; } }); });
+      for (const {pair,frame} of exchange) pair.paint(frame);
       if (wet) EPIC.wade(t, cam, f.light, f.actors.map(a => [a.at(t), 110])); } });
     const s = o.captions === false ? null : words(t); if (s) { g.setTransform(1, 0, 0, 1, 0, 0); g.font = '600 46px "Trebuchet MS", "Segoe UI", sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; const rows = ['']; for (const w of s.text.split(' ')) { const r = rows[rows.length - 1]; if (r && g.measureText(r + ' ' + w).width > 1300) rows.push(w); else rows[rows.length - 1] = r ? r + ' ' + w : w; } rows.forEach((r, i) => { const y = 1030 - (rows.length - 1 - i) * 58; g.lineWidth = 11; g.strokeStyle = 'rgba(28,20,34,.9)'; g.strokeText(r, 960, y); g.fillStyle = '#FFF6E2'; g.fillText(r, 960, y); }); g.textAlign = 'left'; } }
-  let page; return { title: f.title, duration: f.duration || 1, place: f.place, problems: f.problems, notes, people: f.actors.map(a => ({ id: a.id, who: a.who })), says: f.actors.flatMap(a => (a.says || []).map(s => ({ who: a.id, t: s.t, for: s.d, text: s.text }))).sort((a, b) => a.t - b.t), at: (id, t) => f.actors.find(a => a.id === id).at(t), camera,
+  let page; return { title: f.title, duration: f.duration || 1, place: f.place, problems: f.problems, notes, people: f.actors.map(a => ({ id: a.id, who: a.who })), says: f.actors.flatMap(a => (a.says || []).map(s => ({ who: a.id, t: s.t, for: s.d, text: s.text }))).sort((a, b) => a.t - b.t), at: (id, t) => f.actors.find(a => a.id === id).at(t), camera, transfers: t=>MotionTransfer.report(transfers,t),
     draw(canvas, t) { page = page || document.createElement('canvas'); if (page.width !== 1920) { page.width = 1920; page.height = 1080; } const g0 = g, L0 = L; g = page.getContext('2d'); try { paint(clamp(+t || 0, 0, f.duration || 1)); } finally { g = g0; L = L0; } if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } const x = canvas.getContext('2d'), k = Math.max(W / 1920, H / 1080); x.imageSmoothingQuality = 'high'; x.drawImage(page, (W - 1920 * k) / 2, (H - 1080 * k) / 2, 1920 * k, 1080 * k); } }; }
 // names every mistake in a person's file
 function checkPerson(name, C) { const m = [], P = `${name}: `, hex = /^#[0-9a-f]{6}$/i, one = (w, v, list) => { if (!list.includes(v)) m.push(`${P}${w} "${v}" does not exist.${near_(v, list)} Choose from: ${list.join(', ')}`); }; if (!/^[a-z]\w*$/.test(name)) m.push(`${P}the name must be small letters and numbers`); if (!C || typeof C !== 'object') return [...m, `${P}this is not a character`]; if (!C.title) m.push(`${P}title is missing`);
@@ -2407,6 +2425,31 @@ const MotionAct = (() => {
     };
   }
 
+  // Open silhouettes need daylight between the thumb and index. On a
+  // wave each finger also catches up with the palm at a different time.
+  function gestureFingers(hand, action, amount, rhythm, force, o) {
+    // A hand chosen by the animator retains its own spacing and articulation.
+    if (o.hand || o.fingerCurl || o.spread != null) return;
+    hand.taper = amount;
+    if (action === 'wave' || action === 'surprise') {
+      const cycles = action === 'wave' ? 3 : 1;
+      hand.fan = clamp(hand.fan + .28*force*rhythm(cycles,.12),0,3.4);
+      hand.f.forEach((row,i) => {
+        const lag = force * rhythm(cycles,.09 + i*.045);
+        row[0] += lag*(2 + i);
+        row[1] += lag*(3 + i);
+      });
+    }
+    if (action === 'explain' || action === 'shrug' || action === 'reach') {
+      hand.th = mixP(hand.th,H.open.th,(action === 'reach' ? .36 : .86)*amount);
+      hand.fan += amount * (action === 'reach' ? .36 : .77);
+      hand.f.forEach((row,i) => {
+        row[0] += amount*(i-1)*3.1;
+        row[1] += amount*i*2;
+      });
+    }
+  }
+
   const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
   const rotate = ([x, y], r, scale = 1) => [
     scale * (x * Math.cos(r) - y * Math.sin(r)), scale * (x * Math.sin(r) + y * Math.cos(r))
@@ -2414,7 +2457,7 @@ const MotionAct = (() => {
   // Transform the solid into palm space and seat its lowest support point
   // on the slope of the palm. Pad targets lie on the actual hull. Front
   // fingers project over its surface, while the back two hug the outline.
-  function grip(a) {
+  function grip(a, amount = 1, itemScale = 1) {
     const profile = GRIP_PROFILE[a.item], open = a.open || 0;
     const flip = Math.cos(a.abs * RAD) < 0 ? -1 : 1;
     const theta = flip * ((a.ia - a.abs) * RAD + (flip < 0 ? Math.PI : 0));
@@ -2426,13 +2469,18 @@ const MotionAct = (() => {
     const surface = v => add(origin, turn(v));
     const pads = [], chains = [], depths = [], radii = [8.2, 6.4, 6.8, 7, 6.2];
     const bases = [[4,-4,11],[55,2,7],[54,6,7.4],[48,11,8],[42,13,8]];
-    const angles = [177 - 22*open, 22 + 22*open, 39 + 18*open, 53 + 17*open, 73 + 11*open];
+    const angles = [174 - 14*open, 7 + 14*open, 26 + 13*open, 40 + 14*open, 65 + 10*open];
     const cupSides = [[0,.59],[5,.39],[5,.18],[5,.26],[5,.04]];
+    // In a transfer the prop has one world size. Keep the same palm anchor
+    // while the lower fingers conform to the effective radius in this hand.
+    const drop = radius ? radius * (itemScale - 1) : 0;
+    const released = [[38,-24],[92,-7],[99,5],[91,15],[78,24]];
+    const peel = [.14,.08,.02,0,.06];
     for (let i = 0; i < 5; i++) {
       let point, normal;
       if (radius) {
         normal = rotate([1,0], angles[i] * RAD);
-        point = normal.map(v => v * radius);
+        point = normal.map(v => v * radius * itemScale);
       } else {
         const [k, t] = cupSides[i], v = profile.body[k], w = profile.body[k+1];
         point = mix(v,w,t);
@@ -2448,15 +2496,27 @@ const MotionAct = (() => {
       normal[0] *= scale;
       if (radius) { point[1] *= scale; normal[1] *= scale; }
       const pad = surface(point), n = turn(normal), r = radii[i];
-      const tip = add(pad, n.map(v => v * r));
-      const base = bases[i], mid = mix(base,tip,.52);
-      mid[0] += i ? 7 : -2;
-      mid[1] += i ? 4 : -6;
+      const closed = add(pad, n.map(v => v * r));
+      const curl = smooth(amount,peel[i],.85 + peel[i]);
+      const free = released[i];
+      if (i) free[1] += drop;
+      const tip = mix(free,closed,curl);
+      // Extend outward before curling upward. The index and middle pass
+      // behind the fruit, the lower fingers and thumb come toward us.
+      const arc = 4 * curl * (1 - curl);
+      tip[0] += arc * (i ? 6 : -12);
+      tip[1] += arc * (i ? 3 : -5);
+      const base = bases[i];
+      if (i) base[1] += drop;
+      const mid = mix(base,tip,.52);
+      mid[0] += i ? 7*curl : -2;
+      mid[1] += i ? 2 + 2*curl : -6;
       pads.push(pad);
-      depths.push(r * depth);
+      depths.push(r * depth * curl);
       chains.push([base,[...mid,(r + base[2]) / 2],[...tip,r]]);
     }
-    return { origin, pads, depths, chains, rim: profile.rim ? surface([flip * profile.rim[0],profile.rim[1]]) : surface([0,-radius]) };
+    return { origin, pads, depths, chains, drop,
+      rim: profile.rim ? surface([flip * profile.rim[0],profile.rim[1]]) : surface([0,-radius*itemScale]) };
   }
 
   function mouth(C, h, B, at, ta) {
@@ -2496,32 +2556,46 @@ const MotionAct = (() => {
 
   // Repeat after the rig/face passes when the head is sampled on a different
   // exposure. Recompute from the uncorrected wrist to avoid accumulating drift.
-  function resolveContacts(C, p, o = {}) {
+  function resolveContacts(C, p, o = {}, transfer = false) {
     const a = p.armF;
     if (!a?.carry || !GRIP_PROFILE[a.item]) return p;
     const B = props(C), h = p.head, { at, ta } = headAt(p.neck,h,B);
     const angle = a.abs * RAD, sign = Math.cos(angle) < 0 ? -1 : 1;
-    const offset = ([x,y]) => rotate([x,sign*y],angle,B.hand);
-    const geom = grip(a), center = offset(geom.origin), rim = offset(geom.rim);
+    const hand = B.hand * (p.rig ? a.depth ?? 1 : 1);
+    const offset = ([x,y]) => rotate([x,sign*y],angle,hand);
+    const { hideItem = false, mirrorItem = false, itemScale = 1, amount = 1 } = a.contact || {};
+    const geom = grip(a,amount,itemScale), center = offset(geom.origin), rim = offset(geom.rim);
     const lip = a.item === 'cup' ? mouth(C,h,B,at,ta) : null;
-    const raw = a.contact?.raw || a.w, sip = a.sip || 0;
+    const raw = transfer ? a.w.slice() : a.contact?.raw || a.w, sip = a.sip || 0;
     const w = lip ? mix(raw, sub(lip,rim),sip) : raw.slice();
     const measure = () => clearance(C,p,a,B,at,w,add(w,center),add(w,rim));
-    const locked = o.locks?.includes('far');
+    const locked = transfer || o.locks?.includes('far');
     const correction = locked ? 0 : Math.max(0, 12*B.hand - measure()) * (1 - sip);
     w[0] += correction;
-    a.w = w;
+    if (!transfer) a.w = w;
     const toWorld = v => add(w,offset(v));
     const pads = geom.pads.map(toWorld);
     const errors = geom.chains.map((chain,i) => {
       const tip = chain[chain.length - 1];
-      return Math.abs(Math.hypot(...sub(toWorld(tip),pads[i]),geom.depths[i]*B.hand) - tip[2]*B.hand);
+      return Math.abs(Math.hypot(...sub(toWorld(tip),pads[i]),geom.depths[i]*hand) - tip[2]*hand);
     });
     a.contact = { item:a.item, raw, origin:geom.origin, chains:geom.chains, center:add(w,center),
-      pads, lip, rim:add(w,rim), padDepths:geom.depths.map(z => z*B.hand),
+      pads, lip, rim:add(w,rim), padDepths:geom.depths.map(z => z*hand),
+      hideItem, mirrorItem, itemScale, amount, drop:geom.drop,
       engaged:!!lip && sip === 1, gap:Math.max(...errors),
       clearance:measure(), correction };
     return p;
+  }
+
+  // The transfer solves both wrists against one world-space prop. Never
+  // reapply reach or collision corrections after those wrists have met.
+  function orangeContact(C, p, amount = 1) {
+    const a = p.armF;
+    a.item = 'orange'; a.grip = 'cradle'; a.carry = 1;
+    a.aw = 1; a.ia ??= 0; a.sip = 0;
+    a.contact = { ...a.contact, amount:clamp(amount) };
+    resolveContacts(C,p,{},true);
+    return a.contact;
   }
 
   function sample(C, action, t, o = {}) {
@@ -2633,6 +2707,7 @@ const MotionAct = (() => {
         z.w[1] += B.arm * (8 * turn - 12 * force * accentBeat);
       }
       z.hand = articulate(a.hand, configureHand(b.hand, o), delay => weight(lag + delay));
+      gestureFingers(z.hand, action, follow, rhythm, force, o);
       z.w[1] -= B.arm * accent * force * accentBeat;
       if (action === 'wave' || (action === 'scold' && !nearArm)) {
         z.w[0] += B.arm * force * 32 * rhythm(3);
@@ -2651,7 +2726,7 @@ const MotionAct = (() => {
     }
     return resolveContacts(C,p,o);
   }
-  return { actions: Object.keys(actions), hands: Object.keys(hands), emotions: Object.keys(emotions), sample, keys, duration, resolveContacts };
+  return { actions: Object.keys(actions), hands: Object.keys(hands), emotions: Object.keys(emotions), sample, keys, duration, resolveContacts, orangeContact };
 })();
 
 // ---- src-cartoon/18-rig.js ----
@@ -2665,10 +2740,22 @@ const MotionRig = (() => {
   // is the projected cross section of an ellipse, not the joint separation.
   function trunkAt(p, B) {
     const r = p.rig, Q = trunk(p.hip, p.neck, p.bend, B.wide);
-    return (u, v) => {
-      const t = clamp(v), ribs = E.io(t);
-      return Q(u * lerp(r.waist, r.chest, ribs) + r.curve * 10 * t * (1 - t) * (2 * t - 1), v);
+    const span = Math.max(1, len(sub(p.neck, p.hip)));
+    const ribs = v => E.io(clamp((v - .06) / .8));
+    const project = (u, v) => {
+      const t = clamp(v), w = ribs(t);
+      const roll = lerp(r.hipRoll, r.ribRoll, w);
+      const bend = r.curve * 10 * t * (1 - t) * (2 * t - 1);
+      return Q(u * lerp(r.waist, r.chest, w) + bend, v + u * B.wide * roll / span);
     };
+    // Outline coordinates stay on the silhouette. Front-facing details
+    // travel round the elliptical rib cage and compress on the far side.
+    project.surface = (u, v) => {
+      const w = ribs(v), angle = Math.PI * .5 * lerp(r.pelvisTurn, r.turn, w);
+      const drift = 51 * Math.sin(angle) * lerp(.85, 1, w);
+      return project(u + drift * Math.max(0, 1 - Math.abs(u) / 74), v);
+    };
+    return project;
   }
 
   function apply(C, source, t = 0, o = {}) {
@@ -2678,12 +2765,10 @@ const MotionRig = (() => {
     const touch = p.fl?.lip || p.armF.sip || /^(drink|think|listen|whisper|playflute|sitflute)$/.test(o.action || p.name);
     const head = !locks.includes('head') && !touch;
     const v = clamp(o.view ?? .5), yaw = Math.PI * .5 * v;
-    const side = Math.sin(yaw), spread = Math.cos(yaw);
+    const side = Math.sin(yaw);
     const power = clamp(o.intensity ?? 1), moving = traveling ? 0 : power;
     const rig = p.rig = {
-      waist: body ? Math.hypot(spread, .86 * side) : 1,
-      chest: body ? Math.hypot(spread, .73 * side) : 1,
-      curve: 0, correctives: o.correctives !== false
+      curve: 0, correctives: o.correctives !== false, secondary: o.secondary !== false
     };
     const Q0 = trunk(p.hip, p.neck, p.bend || 0, B.wide);
     const arms = ['armN', 'armF'].map((key, i) => {
@@ -2692,11 +2777,34 @@ const MotionRig = (() => {
       const locked = locks.includes(i ? 'far' : 'near');
       const up = E.io(clamp(.78 - (a.w[1] - old[1]) / (205 * B.arm)));
       const reach = clamp((a.w[0] - old[0]) / (180 * B.arm), -1, 1);
-      return { key, sign, locked, old, y, up, reach };
+      const lift = E.io(clamp((189 - (a.w[1] - old[1]) / B.arm) / 139));
+      const effort = locked ? 0 : lift * (.35 + .65 * Math.abs(reach));
+      return { key, sign, locked, old, y, up, reach, effort };
     });
     const [n, f] = arms;
     const drive = moving * (n.up * n.reach + f.up * f.reach);
     const tilt = moving * (f.up - n.up);
+    // Yaw uses quarter turns (0 front, .5 three-quarter, 1 profile). The
+    // stride's signed shoulder travel already contains its attack and brake.
+    // Convert that travel to a turn once, instead of adding it a second time.
+    const stride = clamp((p.tw || 0) / 13, -1, 1);
+    const lead = n.effort * (1 + .52 * n.reach) - f.effort * (1 - .52 * f.reach);
+    // With the hips planted, leave room for the near elbow to tuck below
+    // the ribs. The hand can still cross the chest without moving the seat.
+    const intent = traveling ? .155 * stride : (seated ? .068 : .19) * lead;
+    const swing = body ? clamp(power * intent + (o.turn ?? 0), -.35, .35) : 0;
+    rig.turn = body ? v + swing : 0;
+    rig.pelvisTurn = !body || !lower ? 0 : v - swing * (traveling ? .6 : .34);
+    rig.twist = rig.turn - rig.pelvisTurn;
+    const chestAngle = Math.PI * .5 * rig.turn, hipAngle = Math.PI * .5 * rig.pelvisTurn;
+    const chestSide = Math.sin(chestAngle), hipSide = Math.sin(hipAngle);
+    const shoulderSpan = Math.cos(chestAngle), hipSpan = Math.cos(hipAngle);
+    rig.waist = Math.hypot(hipSpan, .86 * hipSide);
+    rig.chest = Math.hypot(shoulderSpan, .73 * chestSide);
+    rig.ribRoll = body ? .23 * swing + .046 * tilt : 0;
+    rig.hipRoll = lower && body ? -.15 * swing + .035 * tilt : 0;
+    rig.shoulderDepth = 55 * chestSide * B.wide;
+    rig.hipDepth = 34 * hipSide * B.wide;
     // Breathing and follow through are functions of time, never frame deltas.
     // For a cyclic stride the caller can supply a normalized phase.
     const wave = traveling ? (o.phase ?? 0) * 4 * Math.PI : t * 2.18;
@@ -2706,7 +2814,7 @@ const MotionRig = (() => {
       if (lower && !traveling) p.hip = shift(p.hip, (-6 * drive + 3 * tilt) * B.wide, 0);
       if (head) p.neck = shift(p.neck, (9 * drive + 3 * tilt) * B.torso, -2.6 * inhale * B.torso);
       p.bend = (p.bend || 0) + (4 * drive - 3 * tilt) * B.torso;
-      rig.curve = -4 * drive + 4 * tilt + .8 * inhale;
+      rig.curve = -4 * drive + 4 * tilt + .8 * inhale + 23 * swing;
     }
     if (head) {
       const h = p.head = { ...p.head };
@@ -2722,12 +2830,12 @@ const MotionRig = (() => {
     const Q = trunkAt(p, B);
     for (const { key, sign, locked, old, y, up, reach } of arms) {
       const leg = sign < 0 ? 'legN' : 'legF';
-      rig[leg] = lower ? Q(sign * (34 * lerp(1, .25, 1 - spread) / rig.waist), -.06 + sign * .009 * tilt)
+      rig[leg] = lower && body ? Q(sign * 34 * lerp(.25, 1, hipSpan) / rig.waist, -.06 + sign * .009 * tilt)
         : Q0(sign * 34, -.06);
       if (locked) { rig[key] = old; continue; }
       const a = p[key] = { ...p[key] };
       const rise = body ? moving * .042 * up : 0;
-      const u = sign * (55 * lerp(.12, 1, spread) - (p.tw || 0)) / rig.chest;
+      const u = sign * 55 * lerp(.12, 1, shoulderSpan) / rig.chest;
       const S = rig[key] = body ? Q(u + 9 * moving * reach * up, y + rise) : old;
       // Solve once to find the upper arm elevation. A high wrist with the
       // elbow tucked in moves the clavicle much less than an overhead reach.
@@ -2755,7 +2863,7 @@ const MotionRig = (() => {
           S[0] += .45 * clear;
           a.w[0] += clear;
         }
-        a.depth = 1 - sign * side * .045 * free;
+        a.depth = 1 - sign * chestSide * .045 * free;
         if (!traveling && rig.correctives) {
           const shorten = .09 * up * side * (1 - Math.abs(reach)) * power * free;
           a.l1 *= 1 - shorten * .55;
@@ -3414,7 +3522,7 @@ const MotionSequence = (() => {
   function connect(parts) {
     for (let i=1; i<parts.length; i++) {
       const a = parts[i-1], b = parts[i];
-      if (a.what !== 'motion' || b.what !== 'motion' || Math.abs(a.t+a.T-b.t) > .001) continue;
+      if (a.pair || b.pair || a.what !== 'motion' || b.what !== 'motion' || Math.abs(a.t+a.T-b.t) > .001) continue;
       a.exit = b.enter = link(a.clip,b.clip);
     }
     return parts;
@@ -3457,9 +3565,351 @@ const MotionSequence = (() => {
   return { connect, frame, create };
 })();
 
+// ---- src-cartoon/23-cloth.js ----
+// Fabric follows the solved skeleton. Derive each drawing from the current
+// pose and its delayed sash and wind channels so seeking is deterministic.
+const MotionCloth = (() => {
+  function solve(R) {
+    const { A, G, B, H, N, p } = R;
+    const load = a => {
+      const raised = clamp(1 - (a.e[1] - a.s[1]) / (108 * B.arm));
+      const reach = clamp(Math.abs(a.w[0] - a.s[0]) / (208 * B.arm));
+      return clamp(.55 * raised + .40 * reach + 3 * (a.lift || 0));
+    };
+    const near = load(A.armN), far = load(A.armF);
+    const lean = clamp((N[0] - H[0]) / (100 * B.torso), -1, 1);
+    const twist = clamp((p.rig.twist || 0) + (p.tw || 0) / 30, -1, 1);
+    const lag = p.rig.secondary === false ? 0 : clamp((R.sash + .45 * R.w) / 65, -1.6, 1.6);
+    const bend = clamp((p.bend || 0) / (12 * B.torso), -1, 1);
+    const compression = clamp(1 - len(sub(N, H)) / (266 * B.torso), 0, .28);
+    const strain = clamp(.62 * lean + .42 * (far - near) + .3 * twist + .2 * bend, -1, 1);
+    const step = clamp((G.legN.k[0] - G.legF.k[0]) / (225 * B.leg), -1, 1);
+    const sway = clamp(lag - .35 * lean - .21 * twist, -1.75, 1.75);
+    return { near, far, lean, twist, lag, bend, compression, strain, step, sway };
+  }
+  function shirtPoint(R, x, y) {
+    const { Q, belly, cloth: c } = R;
+    const side = x < 0 ? -1 : 1, load = x < 0 ? c.near : c.far;
+    const edge = clamp(Math.abs(x) / 68), hem = clamp(1 - y / .56);
+    const give = Math.sin(Math.PI * clamp(y + .1));
+    const tension = (load + .5 * Math.max(0, -side * c.strain)) * edge;
+    const dx = side * (belly * clamp(1 - Math.abs(y - .3) * 1.6) +
+      hem * (4 + 5 * tension) * edge + 3 * c.compression * give);
+    const dy = .04 * tension * (1 - give) + hem * (.017 * c.sway * x / 72 - .012 * give);
+    return Q(x + dx + 5 * c.sway * hem, y + dy);
+  }
+  function shirtFolds(R) {
+    const { Q, C, cloth: c } = R, u = C.upper, hem = u.hem ?? -.1;
+    if (u.band) {
+      const band = [-90, -48, 0, 48, 90].map(x => shirtPoint(R, x, hem + .035 - .028 * (1 - (x / 90) ** 2)));
+      line(curve(band), 25, u.band);
+    }
+    for (const side of [-1, 1]) {
+      const pull = side < 0 ? c.near : c.far;
+      const strain = side * c.strain, force = clamp(.45 + .48 * pull + .42 * strain);
+      const y = .285 + .095 * side + .15 * pull + .07 * strain;
+      const a = Q(side * 76, y), b = Q(side * (39 - 7 * pull), y - .079 - .13 * force);
+      const tip = Q(side * (26 - 12 * force), y - .086 - .105 * force);
+      ink([a, b, tip], 2.8 + 2.8 * force, u.fold || INK, .16, .04);
+      if (pull > .08) {
+        ink([Q(side * 74, .73 + .05 * pull), Q(side * 49, .64), Q(side * 19, .61 - .09 * pull)],
+          4.4 * pull, u.fold || INK, .25, .12);
+      }
+    }
+    // A narrow underside runs toward the side where the cloth gathers.
+    const s = c.strain;
+    ink([Q(-56, .076 - .05 * s), Q(-10, .051), Q(33, .074 + .05 * s)], 3.8, u.fold || INK, .09, .08);
+  }
+
+  // A loose cuff can travel slightly across the lower leg. The knee and
+  // ankle remain fixed and the overlap always covers the shin.
+  function dhoti(R, q, e) {
+    const { cloth: c, m, B } = R;
+    const flex = clamp(1 - len(sub(q.a, q.h)) / (290 * B.leg));
+    const drift = clamp(10 * c.sway + (q === R.G.legN ? 6 : -6) * c.step, -13, 13);
+    const waist = mix(q.h, q.k, .42), knee = mix(q.h, q.k, .82);
+    const end = [e[0] + drift * m, e[1] - 12 * flex * m];
+    const T = tube([[...q.h, 62 * m], [waist[0] + .22 * drift, waist[1], (71 + 8 * flex) * m],
+      [knee[0] + .6 * drift, knee[1], (66 + 9 * flex) * m], [...end, 50 * m]], { flat1: 1 });
+    const out = new Path2D(T); out.addPath(ell(...end, 50 * m, 17, T.dir - Math.PI / 2));
+    return Object.assign(out, { hem: T.hem, dir: T.dir });
+  }
+  function pleat(R) {
+    const { Q, C, cloth: c, p, G } = R;
+    const show = clamp(p.pleat), start = (Q.surface || Q)(10, .02);
+    const knees = mix(G.legN.k, G.legF.k, .5);
+    const y = lerp(start[1], knees[1] + 51 * R.m, show);
+    if (y < start[1] + 29 * R.m || G.legN.sit) return;
+    const x = lerp(start[0], knees[0], .32) + 19 * c.sway + 17 * c.step;
+    const mid = [lerp(start[0], x, .5) - 9 * c.twist, lerp(start[1], y, .5)];
+    const T = tube([[...start, 18], [...mid, 20], [x, y, 22]], { flat1: 1 });
+    shape(T, C.lower.c, 3.5);
+    ink([start, [mid[0] + 5, mid[1]], [x + 4, y - 7]], 4, C.lower.fold, .15, .1);
+  }
+
+  function skirtHem(R, hem) {
+    const c = R.cloth, lift = Math.abs(c.sway) * 11, split = c.step * 10;
+    return hem.map(([x, y], i) => {
+      const s = i - 1, wave = 1 - Math.abs(s);
+      return [x + (23 + wave * 7) * c.sway + s * lift,
+        y + s * (split + 9 * c.sway) - lift + wave * (3 + 4 * c.twist)];
+    });
+  }
+  function skirtFold(R, u, a) {
+    const { hem: h, cloth: c, C } = R, v = 2 * u - 1;
+    const x = lerp(h[0][0], h[2][0], u) + Math.sin(u * Math.PI) * c.sway * 7;
+    const y = lerp(h[1][1], h[v < 0 ? 0 : 2][1], v * v);
+    const b = mix(a, [x, y], .54);
+    b[0] += (12 * c.step * v - 16 * c.sway + 9 * c.twist) * R.B.wide;
+    ink([a, b, [x, y]], 4.4 + 2 * v * c.strain, C.lower.fold, .12, .4);
+  }
+
+  function sash(R) {
+    const { Q, C, p, cloth: c, belly, m } = R, S = C.sash;
+    const root = Q(62 + belly, .206 + .026 * c.strain);
+    const waist = (x, y) => Q(x, y + .025 * c.strain * x / 68 + .008 * c.lag);
+    function belt() {
+      const z = belly, b = blob([waist(-62 - z, .33), waist(-11 * c.twist, .28), waist(62 + z, .33),
+        waist(68 + z, .16), waist(68, -.03), waist(-8 * c.sway, -.08), waist(-72, -.05), waist(-68 - z, .16)]);
+      shape(b, S.c);
+      inside(b, null, () => {
+        ink([waist(-70 - z, .22), waist(-8, .15 + .03 * c.twist), root], 4.3, S.fold, .22, .12);
+        ink([waist(-70, .05), waist(1, .018), waist(33, .068), root], 4.5, S.fold, .20, .3);
+      });
+    }
+    function tail() {
+      if (S.tail === 0) return;
+      const b = p.tailBack ? Q(-52, .2) : root;
+      for (const [bias, length, width] of [[.13, 178, 24], [-.075, 153, 21]]) {
+        // Build a hanging ribbon as three links of fixed length. Its free
+        // end responds more strongly to the delayed cloth channel.
+        const free = p.legN.sit ? Math.min(length * m, Math.max(24, -b[1] - 30 * m)) : length * m;
+        const points = [[...b, 12 * m]];
+        for (let i = 1; i <= 3; i++) {
+          const a = bias + c.sway * (.12 + .24 * i) - .18 * c.lean * (3 - i);
+          const [x, y] = points[i - 1], d = free / 3;
+          points.push([x + Math.sin(a) * d, y + Math.cos(a) * d, (width - (3 - i) * 3) * m]);
+        }
+        const T = tube(points, { flat1: 1 });
+        shape(T, S.c);
+        ink(points.map(([x, y], i) => [x + 3 * i * bias, y - i * 3]), 4, S.fold, .2, .15);
+      }
+    }
+    function knot() {
+      if (S.tail === 0) return;
+      const [x, y] = root;
+      shape(ell(x, y, 21 * m, 22 * m, c.strain * .44), S.c);
+      ink([[x - 10, y - 8], [x + 2, y - 2 + c.lag], [x + 8, y + 10]], 3.6, S.fold, .2, .2);
+    }
+    return { tail, belt, knot };
+  }
+  return { solve, shirtPoint, shirtFolds, dhoti, pleat, skirtHem, skirtFold, sash };
+})();
+
+// ---- src-cartoon/24-transfer.js ----
+// A paired cue uses one world path and one exposure clock. No ownership state
+// survives a sample, so a seek across the exchange works in both directions.
+const MotionTransfer = (() => {
+  const smooth = (t,a,b) => E.io(clamp((t-a)/(b-a)));
+  const pulse = (u,a,b,c,d) => smooth(u,a,b)*(1-smooth(u,c,d));
+  const phases = [[0,'Notice'],[.13,'Offer'],[.28,'Reach'],[.46,'Contact'],
+    [.5,'Secure'],[.54,'Release'],[.59,'Withdraw'],[.76,'Lift'],[.9,'Settle']];
+
+  function prepare(f, bad) {
+    for (const actor of f.actors) for (const cue of actor.cues) {
+      if (cue.motion?.action !== 'give' || cue.args.to == null) continue;
+      const target = f.actors.find(a=>a.id === cue.args.to);
+      if (!target || target === actor || target.pet) {
+        bad(cue.line,'give needs a different Cartoon person as its recipient');
+        continue;
+      }
+      const other = target.cues.find(c=>Math.abs(c.t-cue.t)<.001 && c.name !== 'say');
+      if (cue.pair || (other && (other.pair || other.motion?.action !== 'reach'))) {
+        bad(cue.line,target.id+' already has another action at the exchange');
+        continue;
+      }
+      const receive = other || {name:'motion',args:{},t:cue.t,line:cue.line,motion:{action:'reach'}};
+      if (!other) target.cues.push(receive);
+      const options = cue.motion;
+      const seconds = MotionAct.duration('give',options)/(options.speed || 1);
+      if (other && receive.motion.duration && Math.abs(receive.motion.duration/(receive.motion.speed || 1)-seconds)>.001) {
+        bad(cue.line,'The offer and reach must have matching durations');
+        continue;
+      }
+      // Inherit the giver's clock when the reach is implicit.
+      Object.assign(receive.motion,{duration:options.duration ?? 3.2,speed:options.speed ?? 1,fps:options.fps ?? 120});
+      if ([cue,receive].some(c=>c.motion.locks?.includes('far'))) {
+        bad(cue.line,'The far hand must be free to pass the orange');
+        continue;
+      }
+      const pair = {giver:actor.id,receiver:target.id,line:cue.line};
+      cue.pair = receive.pair = pair;
+    }
+  }
+
+  function participant(actor, q) {
+    const C = actor.C, B = props(C), scale = B.scale*actor.size;
+    return {id:actor.id, C, B, scale, q,
+      local: p => [(p[0]-q.x)*q.dir/scale,p[1]/scale],
+      world: p => [q.x+q.dir*p[0]*scale,p[1]*scale] };
+  }
+
+  function plan(giver, receiver) {
+    const a = giver.q, b = receiver.q;
+    const distance = (b.x-a.x)*a.dir;
+    if (distance <= 0 || a.dir === b.dir) throw Error('Face the two actors toward each other to pass the orange');
+    const span = v=>v.scale*(204*v.B.arm+52*v.B.hand+26*v.B.wide);
+    const fraction = distance/(span(giver)+span(receiver));
+    if (fraction < .7 || fraction > 1.035) throw Error('Move the two actors to a reachable separation, about '+Math.round(.95*(span(giver)+span(receiver)))+' stage units');
+    const middle = lerp(a.x,b.x,span(giver)/(span(giver)+span(receiver)));
+    const height = v => v.world(v.q.clip.sample(0).p.rig.armF)[1]+62*v.B.arm*v.scale;
+    // The taller actor spends more of the arm span reaching downward.
+    // Shift the meeting point toward that shoulder before solving the wrists.
+    const x = middle + .22*a.dir*(height(giver)-height(receiver));
+    const y = (height(giver)+height(receiver))*.5;
+    if (Math.abs(height(giver)-height(receiver)) > .33*distance) throw Error('The two hands are too far apart vertically. Adjust actor size.');
+    const hand = giver.scale*giver.B.hand;
+    const at = (v,dx,dy)=>v.world([dx*v.B.arm,fit(v.C,POSES.stand).neck[1]+dy*v.B.arm]);
+    const home = at(giver,163,121), gift = at(receiver,161,92);
+    function path(u) {
+      const extend = smooth(u,.13,.465), take = smooth(u,.59,.83);
+      const pos = mix(mix(home,[x,y],extend),gift,take);
+      // A short shared dip marks loading the receiving palm. A lifted
+      // inspection of the fruit follows before it settles into the cradle.
+      pos[1] += hand*(15*pulse(u,.04,.13,.13,.23)-23*Math.sin(Math.PI*extend)
+        +9*pulse(u,.46,.53,.54,.63)-42*pulse(u,.7,.82,.84,.99));
+      return pos;
+    }
+
+    function poseAt(v,u,t,center) {
+      const giving = v === giver, {C,B,q} = v;
+      const reach = giving ? pulse(u,.085,.39,.6,.86) : pulse(u,.22,.44,.61,.86);
+      const linked = giving ? 1-smooth(u,.59,.825) : smooth(u,.24,.46);
+      const close = giving ? 1-smooth(u,.54,.59) : smooth(u,.46,.52);
+      const own = giving === (u+1e-9 < .54);
+      const options = q.clip.options;
+      const focus = pulse(u,giving ? .05 : .16,giving ? .2 : .33,.7,.92);
+      const o = { ...options, action:'give', duration:q.T, progress:u,
+        view:clamp((options.view ?? .5)+.135*focus), turn:.10*reach, locomotion:false };
+      const k = giving ? .47*smooth(u,.08,.4)+.53*smooth(u,.61,.88)
+        : .47*smooth(u,.2,.45)+.53*smooth(u,.63,.92);
+      const p = MotionAct.sample(C,'give',k*q.T,o);
+      const nod = giving ? pulse(u,.585,.68,.68,.79) : pulse(u,.74,.83,.84,.95);
+      // Arm leading from the shoulder, followed by a smaller shift of weight.
+      p.hip[0] += B.leg*(6*reach-3*nod);
+      p.neck[0] += B.torso*(19*reach+6*nod);
+      p.neck[1] += B.torso*(5*reach+8*nod);
+      p.bend += 5*reach;
+      p.head.tilt += 4*nod-2*reach;
+      // The spare hands have different jobs. Krishna relaxes his hand
+      // toward his hip. Juno lifts hers to her heart in thanks.
+      const spare = giving ? smooth(u,.6,.86) : smooth(u,.62,.81);
+      const rest = fit(C,POSES.stand).armN;
+      const finish = fit(C,giving ? POSES.hips : POSES.heart).armN;
+      if (!o.locks?.includes('near')) {
+        p.armN = mixP(rest,finish,spare);
+        p.armN.w[0] += B.arm*(giving ? 21*reach : 14*Math.sin(Math.PI*spare));
+        p.armN.w[1] -= B.arm*(giving ? 11*reach : 9*Math.sin(Math.PI*spare));
+        p.armN.abs = finish.abs;
+      }
+      const posed = MotionRig.apply(C,p,t,o);
+      const r = MotionExpression.apply(C,posed,t,o);
+      const h = r.head, a = r.armF;
+      h.eye = { ...h.eye, px:.62-.3*focus, py:.04+.49*focus };
+      // The underlying give pose is sampled on a warped clock. Schedule
+      // blinks on the real beat so neither actor blinks during shared contact.
+      const blink = giving ? .68 : .168;
+      h.eye.shut = 0;
+      h.eye.lid = pulse(t,blink*q.T-.056,blink*q.T,blink*q.T+.042,blink*q.T+.125);
+      h.mouth = (!giving && u>.74 && u<.91) ? 'laugh' : 'smile';
+      const empty = giving ? [116*B.arm,r.hip[1]-58*B.arm] : [108*B.arm,r.hip[1]-47*B.arm];
+      a.open = reach;
+      a.abs = lerp(giving ? 34 : 55,-6,linked) + (giving ? 1 : -1)*7*reach - (giving ? 0 : 7*nod);
+      a.aw = 1; a.ia = 0; a.depth = 1;
+      a.contact = {hideItem:!own, mirrorItem:!giving, itemScale:hand/(v.scale*B.hand)};
+      // Solve the palm in world space, then recompute each pad from the
+      // final wrist. The orange is drawn only inside the owner's hand.
+      const grip = MotionAct.orangeContact(C,r,close);
+      const target = sub(v.local(center),sub(grip.center,a.w));
+      a.w = mix(empty,target,linked);
+      a.w[1] += 27*B.arm*Math.sin(Math.PI*linked);
+      if (linked < 1) {
+        const offset = sub(a.w,r.rig.armF), d = len(offset);
+        if (d > 208*B.arm) a.w = mix(r.rig.armF,a.w,208*B.arm/d);
+      }
+      MotionAct.orangeContact(C,r,close);
+      return {p:r,x:0,center:v.world(a.contact.center),owner:own,grip:close,linked,
+        reach:len(sub(a.w,r.rig.armF))/(210*B.arm)};
+    }
+
+    function sample(seconds) {
+      const fps = a.clip.options.fps;
+      const t = seconds>=a.T ? a.T : Math.floor(Math.max(0,seconds)*fps+1e-7)/fps;
+      const u = t/a.T, center = path(u);
+      const phase = phases.findLast(([start])=>u+1e-9>=start)[1];
+      const from = poseAt(giver,u,t,center), to = poseAt(receiver,u,t,center);
+      return {t,phase,center,owner:from.owner?giver.id:receiver.id,from,to};
+    }
+    function paint(frame) {
+      const prev = [SK, SKD, L], [cx,cy] = frame.center;
+      const radius = GRIP_PROFILE.orange.radius*hand;
+      g.save();
+      try {
+        L = 5.5*hand;
+        place(cx,cy,0,hand*a.dir,hand,()=>HELD.orange());
+        g.clip(ell(cx,cy,radius+1.8*hand,radius+1.8*hand));
+        for (const [v,h] of [[giver,frame.from],[receiver,frame.to]]) {
+          const arm = h.p.armF;
+          SK = v.C.skin.c; SKD = v.C.skin.d;
+          place(v.q.x,0,0,v.scale*v.q.dir,v.scale,()=>{
+            L = 5.5;
+            contactHand(arm.w,arm.abs*RAD,v.B.hand,null,null,{...arm.contact,frontOnly:true});
+          });
+        }
+      } finally { g.restore(); [SK,SKD,L] = prev; }
+    }
+    for (const fraction of [.47,.53,.58]) {
+      const frame = sample(fraction*a.T);
+      if (Math.max(frame.from.reach,frame.to.reach)>1.01) throw Error('The shared grip is out of reach. Move the actors closer.');
+    }
+    return {sample,paint,start:a.t,end:a.t+a.T,giver:giver.id,receiver:receiver.id};
+  }
+  function bind(f, bad) {
+    const pairs=[];
+    for (const actor of f.actors) for (const q of actor.parts || []) {
+      if (!q.pair || q.pair.giver!==actor.id) continue;
+      const target = f.actors.find(a=>a.id===q.pair.receiver);
+      const b = target.parts.find(p=>p.pair===q.pair);
+      if (!b || Math.abs(q.t-b.t)>.001) {
+        bad(q.pair.line,'Both actors must be available at the start of the transfer');
+        continue;
+      }
+      try {
+        const pair = plan(participant(actor,q),participant(target,b));
+        q.transfer = b.transfer = pair;
+        q.role='from'; b.role='to';
+        pair.until = Math.min(...[actor,target].map(a=>a.parts.find(c=>c.t>q.t)?.t ?? Infinity));
+        pairs.push(pair);
+      } catch(e) { bad(q.pair.line,e.message); }
+    }
+    return pairs;
+  }
+  function sampleAll(pairs,t) {
+    return pairs.filter(p=>p.start<=t && t<p.until).map(pair=>({pair,frame:pair.sample(t-pair.start)}));
+  }
+  function report(pairs,t) {
+    return sampleAll(pairs,t).map(({pair,frame})=>{
+      const {phase,center,owner,from,to}=frame;
+      const grasp = h=>({center:h.center,grip:h.grip,linked:h.linked,reach:h.reach,draws:!h.p.armF.contact.hideItem});
+      return {item:'orange',giver:pair.giver,receiver:pair.receiver,phase,center,owner,from:grasp(from),to:grasp(to)};
+    });
+  }
+  return {prepare,bind,sampleAll,report};
+})();
+
 const API = { film: film_, motion: MotionLab, check: checkPerson, add: (name, C) => { const m = checkPerson(name, C); if (m.length) throw Error(m.join('\n')); CAST[name] = C; },
   people: () => Object.fromEntries(Object.entries(CAST).map(([n, C]) => [n, C.title])), config: n => CAST[n], animals: () => Object.keys(BEASTS), places: () => Object.keys(PLACES), actions: () => [...OTHERS, ...ACTIONS()], faces: () => Object.keys(FACES), walks: () => Object.keys(GAIT), runs: () => Object.keys(RUNS), things: () => Object.keys(HELD),
   // everything a hand-made shot or a new part needs
-  kit: { MotionExpression, MotionAct, MotionRig, MotionStride, CAST, HAIRS, TOPS, MARKS, BEARDS, EARS, HEADS, LOWERS, UPPERS, EXTRAS, HELD, POSES, FACES, GAIT, RUNS, H, V, E, INK, SHIVA, EPIC, BEASTS, PLACES, PKIT, addPlace, scenery, act, go, show, live, liveParts, liveTime, beast, armed, pullPose, speak, SPEAK, rank, stamp, person, props, fit, pose, face, walkPose, planWalk, checkGait, blob, tube, ell, poly, curve, shape, fill, line, ink, inside, place, mix, lerp, clamp, on: ctx => { g = ctx; L = 5.5; } } };
+  kit: { MotionCloth, MotionExpression, MotionAct, MotionRig, MotionStride, CAST, HAIRS, TOPS, MARKS, BEARDS, EARS, HEADS, LOWERS, UPPERS, EXTRAS, HELD, POSES, FACES, GAIT, RUNS, H, V, E, INK, SHIVA, EPIC, BEASTS, PLACES, PKIT, addPlace, scenery, act, go, show, live, liveParts, liveTime, beast, armed, pullPose, speak, SPEAK, rank, stamp, person, props, fit, pose, face, walkPose, planWalk, checkGait, blob, tube, ell, poly, curve, shape, fill, line, ink, inside, place, mix, lerp, clamp, on: ctx => { g = ctx; L = 5.5; } } };
 root.CharCartoon = API; if (typeof module === 'object' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : self);

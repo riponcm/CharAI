@@ -19,6 +19,26 @@ Set Action to wave and Then play to point. The left panel runs the two clips sep
 
 Choose drink or give to inspect the cup or orange. The Rig overlay marks five pad contacts and the rim or top of the fruit. Joint analysis reports the largest pad gap, modeled body clearance and, during a sip, the distance from rim to lip. These are local geometric distances. A clean measurement cannot rule out an unwanted overlap in the final artwork.
 
+## Pass an orange
+
+[An orange for Juno](../src-cartoon/orange.char) is a six-second example. Put two Cartoon people on the same floor, facing each other. Name the recipient on the giver's cue.
+
+```text
+film "An orange for Juno" 6s
+place river day
+actor K = cartoon krishna at -270
+actor J = cartoon juno at 270 facing left
+0 K: motion(give, to=J, for=6, fps=30)
+```
+
+The planner reserves the other person's reach for the same interval. An explicit `0 J: motion(reach, for=6)` can supply the receiver's view and expression. The giver sets the exposure clock. The pair must be free at the same time, within arm's reach and able to use their far hands. Speech can overlap.
+
+[24-transfer](../src-cartoon/24-transfer.js) gives the fruit a single path in stage coordinates. The empty hand moves under it before the fingers close. After a shared grip, the giver opens their fingers and the receiver lifts the orange. Foreground fingers are drawn over a single fruit so its leaf and highlight stay on the same side. The recipient holds the final pose until another action replaces it. To continue, author the next prop pose or cut to the next shot. Other actions do not maintain a persistent inventory.
+
+Use `film.transfers(seconds)` to inspect active exchanges, the current owner ID, the world-space center and both palm targets. The first frame with Juno as owner in the example is frame 98 counting from zero. This paired action is available in Cartoon films. The inspector's single-character give still previews an offer.
+
+[18-rig](../src-cartoon/18-rig.js) projects the rib cage and pelvis separately. [23-cloth](../src-cartoon/23-cloth.js) derives shirt tension, hems and drape from the arm, leg and trunk angles. Folds are stylized drawings and do not simulate fabric collisions. The new hand shapes use staggered curls and fan angles while keeping explicit hand overrides.
+
 ## Author a film
 
 See [Snack break](../src-cartoon/snack.char) for connected gestures, a run and a cut to a drink and an orange. See [Over here](../src-cartoon/motion.char) for a ten second scene with Juno and Krishna.
@@ -33,7 +53,7 @@ actor J = cartoon juno at -400
 4.5 J: motion(jump, distance=140, for=1.5, fps=30)
 ```
 
-The clip starts at the cue time. The actor is busy until it ends. Speech can overlap. Adjacent motion cues with a compatible start pose and prop connect across the beat. The eyes lead the shoulders, the fingers trail the wrist, and the feet keep their scheduled contacts. Leave a gap between cues for a rest. Treat a change between seated, standing or holding a prop as a separate transition or a cut. The system does not invent a pickup, sit-down or handoff.
+The clip starts at the cue time. The actor is busy until it ends. Speech can overlap. Adjacent motion cues with a compatible start pose and prop connect across the beat. The eyes lead the shoulders, the fingers trail the wrist, and the feet keep their scheduled contacts. Leave a gap between cues for a rest. Treat a change between seated, standing or holding a prop as a separate transition or a cut. Use an explicit paired cue for an orange handoff. The system does not invent a pickup or sit-down.
 
 | Control | Meaning |
 | --- | --- |
@@ -72,7 +92,7 @@ The speed plot measures the selected elbow or knee in scaled actor coordinates p
 
 Flags mark non-finite positions, large angle changes, elbow or knee reversals, a wrist moving over 100 reference pixels per sample, reach clipping, approximate face overlap or more than one world pixel of support drift. Click a flag to seek. Checks use at most 60 samples per second and 721 samples per clip in the inspector. Fast movements and low frame rates can trigger intentional changes. The checks cannot judge acting quality, every silhouette, fabric intersection or precise lip contact.
 
-The expression pass customizes each face and turns the features into profile. The rig projects existing art. Feet keep their authored directions in a standing turn. Head contacts preserve the authored head angle. Ganesha has a separate head drawing and mouth offset. Cup and orange grips use shape-specific finger arcs and clearance checks. Giving keeps the orange in the giver’s hand. Planted pivots assume a flat floor. There is no general collision solver, terrain solver, full back view or arbitrary two-person prop transfer.
+The expression pass customizes each face and turns the features into profile. The rig projects existing art. Feet keep their authored directions in a standing turn. Head contacts preserve the authored head angle. Ganesha has a separate head drawing and mouth offset. Cup and orange grips use shape-specific finger arcs and clearance checks. A solo give keeps the orange in the giver’s hand. Planted pivots assume a flat floor. There is no general collision solver, terrain solver, full back view or arbitrary two-person prop transfer.
 
 ## Reproduce locally
 
@@ -82,6 +102,8 @@ Run these from the repository root with Node, the project dependencies and a Chr
 node tools/cartoon-build.cjs
 node tools/site.cjs
 node tools/cartoon.cjs check src-cartoon/motion.char
+node tools/cartoon.cjs render src-cartoon/orange.char ../review/orange/orange.mp4 --size=1280x720 --fps=30
+node tools/motion-transfer-review.cjs ../review/orange
 node tools/cartoon.cjs render src-cartoon/motion.char ../review/motion-lab/over-here.mp4 --size=1280x720 --fps=30
 node tools/motion-review.cjs ../review/motion-lab
 node tools/cartoon.cjs render src-cartoon/snack.char ../review/motion-lab/snack.mp4 --size=1280x720 --fps=30

@@ -1,0 +1,12 @@
+film "An orange for Juno" 6s
+place river day
+actor K = cartoon krishna at -270
+actor J = cartoon juno at 270 facing left
+0 camera: at(0, zoom=0.88, y=-454, cut=1)
+0 K: motion(give, to=J, emotion=happy, intensity=0.86, view=0.54, for=6, fps=30)
+0 J: motion(reach, emotion=happy, intensity=0.8, view=0.56, for=6, fps=30)
+0.42 K: say("Juno, this one's for you!", for=1.8)
+1.7 camera: at(0, zoom=1.38, y=-625)
+2.45 camera: at(0, zoom=1.57, y=-636, cut=1)
+3.82 camera: at(0, zoom=1.14, y=-584, cut=1)
+4.28 J: say("Thank you, Krishna!", for=1.32)

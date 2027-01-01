@@ -8,10 +8,22 @@ const MotionRig = (() => {
   // is the projected cross section of an ellipse, not the joint separation.
   function trunkAt(p, B) {
     const r = p.rig, Q = trunk(p.hip, p.neck, p.bend, B.wide);
-    return (u, v) => {
-      const t = clamp(v), ribs = E.io(t);
-      return Q(u * lerp(r.waist, r.chest, ribs) + r.curve * 10 * t * (1 - t) * (2 * t - 1), v);
+    const span = Math.max(1, len(sub(p.neck, p.hip)));
+    const ribs = v => E.io(clamp((v - .06) / .8));
+    const project = (u, v) => {
+      const t = clamp(v), w = ribs(t);
+      const roll = lerp(r.hipRoll, r.ribRoll, w);
+      const bend = r.curve * 10 * t * (1 - t) * (2 * t - 1);
+      return Q(u * lerp(r.waist, r.chest, w) + bend, v + u * B.wide * roll / span);
     };
+    // Outline coordinates stay on the silhouette. Front-facing details
+    // travel round the elliptical rib cage and compress on the far side.
+    project.surface = (u, v) => {
+      const w = ribs(v), angle = Math.PI * .5 * lerp(r.pelvisTurn, r.turn, w);
+      const drift = 51 * Math.sin(angle) * lerp(.85, 1, w);
+      return project(u + drift * Math.max(0, 1 - Math.abs(u) / 74), v);
+    };
+    return project;
   }
 
   function apply(C, source, t = 0, o = {}) {
@@ -21,12 +33,10 @@ const MotionRig = (() => {
     const touch = p.fl?.lip || p.armF.sip || /^(drink|think|listen|whisper|playflute|sitflute)$/.test(o.action || p.name);
     const head = !locks.includes('head') && !touch;
     const v = clamp(o.view ?? .5), yaw = Math.PI * .5 * v;
-    const side = Math.sin(yaw), spread = Math.cos(yaw);
+    const side = Math.sin(yaw);
     const power = clamp(o.intensity ?? 1), moving = traveling ? 0 : power;
     const rig = p.rig = {
-      waist: body ? Math.hypot(spread, .86 * side) : 1,
-      chest: body ? Math.hypot(spread, .73 * side) : 1,
-      curve: 0, correctives: o.correctives !== false
+      curve: 0, correctives: o.correctives !== false, secondary: o.secondary !== false
     };
     const Q0 = trunk(p.hip, p.neck, p.bend || 0, B.wide);
     const arms = ['armN', 'armF'].map((key, i) => {
@@ -35,11 +45,34 @@ const MotionRig = (() => {
       const locked = locks.includes(i ? 'far' : 'near');
       const up = E.io(clamp(.78 - (a.w[1] - old[1]) / (205 * B.arm)));
       const reach = clamp((a.w[0] - old[0]) / (180 * B.arm), -1, 1);
-      return { key, sign, locked, old, y, up, reach };
+      const lift = E.io(clamp((189 - (a.w[1] - old[1]) / B.arm) / 139));
+      const effort = locked ? 0 : lift * (.35 + .65 * Math.abs(reach));
+      return { key, sign, locked, old, y, up, reach, effort };
     });
     const [n, f] = arms;
     const drive = moving * (n.up * n.reach + f.up * f.reach);
     const tilt = moving * (f.up - n.up);
+    // Yaw uses quarter turns (0 front, .5 three-quarter, 1 profile). The
+    // stride's signed shoulder travel already contains its attack and brake.
+    // Convert that travel to a turn once, instead of adding it a second time.
+    const stride = clamp((p.tw || 0) / 13, -1, 1);
+    const lead = n.effort * (1 + .52 * n.reach) - f.effort * (1 - .52 * f.reach);
+    // With the hips planted, leave room for the near elbow to tuck below
+    // the ribs. The hand can still cross the chest without moving the seat.
+    const intent = traveling ? .155 * stride : (seated ? .068 : .19) * lead;
+    const swing = body ? clamp(power * intent + (o.turn ?? 0), -.35, .35) : 0;
+    rig.turn = body ? v + swing : 0;
+    rig.pelvisTurn = !body || !lower ? 0 : v - swing * (traveling ? .6 : .34);
+    rig.twist = rig.turn - rig.pelvisTurn;
+    const chestAngle = Math.PI * .5 * rig.turn, hipAngle = Math.PI * .5 * rig.pelvisTurn;
+    const chestSide = Math.sin(chestAngle), hipSide = Math.sin(hipAngle);
+    const shoulderSpan = Math.cos(chestAngle), hipSpan = Math.cos(hipAngle);
+    rig.waist = Math.hypot(hipSpan, .86 * hipSide);
+    rig.chest = Math.hypot(shoulderSpan, .73 * chestSide);
+    rig.ribRoll = body ? .23 * swing + .046 * tilt : 0;
+    rig.hipRoll = lower && body ? -.15 * swing + .035 * tilt : 0;
+    rig.shoulderDepth = 55 * chestSide * B.wide;
+    rig.hipDepth = 34 * hipSide * B.wide;
     // Breathing and follow through are functions of time, never frame deltas.
     // For a cyclic stride the caller can supply a normalized phase.
     const wave = traveling ? (o.phase ?? 0) * 4 * Math.PI : t * 2.18;
@@ -49,7 +82,7 @@ const MotionRig = (() => {
       if (lower && !traveling) p.hip = shift(p.hip, (-6 * drive + 3 * tilt) * B.wide, 0);
       if (head) p.neck = shift(p.neck, (9 * drive + 3 * tilt) * B.torso, -2.6 * inhale * B.torso);
       p.bend = (p.bend || 0) + (4 * drive - 3 * tilt) * B.torso;
-      rig.curve = -4 * drive + 4 * tilt + .8 * inhale;
+      rig.curve = -4 * drive + 4 * tilt + .8 * inhale + 23 * swing;
     }
     if (head) {
       const h = p.head = { ...p.head };
@@ -65,12 +98,12 @@ const MotionRig = (() => {
     const Q = trunkAt(p, B);
     for (const { key, sign, locked, old, y, up, reach } of arms) {
       const leg = sign < 0 ? 'legN' : 'legF';
-      rig[leg] = lower ? Q(sign * (34 * lerp(1, .25, 1 - spread) / rig.waist), -.06 + sign * .009 * tilt)
+      rig[leg] = lower && body ? Q(sign * 34 * lerp(.25, 1, hipSpan) / rig.waist, -.06 + sign * .009 * tilt)
         : Q0(sign * 34, -.06);
       if (locked) { rig[key] = old; continue; }
       const a = p[key] = { ...p[key] };
       const rise = body ? moving * .042 * up : 0;
-      const u = sign * (55 * lerp(.12, 1, spread) - (p.tw || 0)) / rig.chest;
+      const u = sign * 55 * lerp(.12, 1, shoulderSpan) / rig.chest;
       const S = rig[key] = body ? Q(u + 9 * moving * reach * up, y + rise) : old;
       // Solve once to find the upper arm elevation. A high wrist with the
       // elbow tucked in moves the clavicle much less than an overhead reach.
@@ -98,7 +131,7 @@ const MotionRig = (() => {
           S[0] += .45 * clear;
           a.w[0] += clear;
         }
-        a.depth = 1 - sign * side * .045 * free;
+        a.depth = 1 - sign * chestSide * .045 * free;
         if (!traveling && rig.correctives) {
           const shorten = .09 * up * side * (1 - Math.abs(reach)) * power * free;
           a.l1 *= 1 - shorten * .55;

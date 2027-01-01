@@ -58,7 +58,7 @@ const liveTime = (C, x0, list, o) => liveParts(C, x0, list, o).end;
 function live(C, x0, list, t, o = {}) { const parts = o.parts || liveParts(C, x0, list, o); let i = 0; while (i < parts.length - 1 && t >= parts[i + 1].t) i++; const q = parts[i], u = Math.max(0, t - q.t), B = props(C), base = { ...o, flip: q.dir < 0 };
   const was = () => q.prev.feet ? walkPose(C, q.prev, q.prev.T, q).p : fit(C, pose(q.prev));
   if (q.what === 'motion') {
-    const frame = MotionSequence.frame(q,u), at = q.x + q.dir * frame.x * (o.size || 1);
+    const frame = q.transfer ? (o.exchange || q.transfer.sample(u))[q.role] : MotionSequence.frame(q,u), at = q.x + q.dir * frame.x * (o.size || 1);
     const p = o.add ? o.add(frame.p, t) : frame.p;
     show(C, p, { ...base, x: at });
     return { ...frame, x: at, part: q };

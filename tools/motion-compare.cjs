@@ -32,6 +32,28 @@ async function main() {
       window.study = ()=>{
         const sheet = canvas(1360,1020), c=sheet.getContext('2d');
         c.fillStyle='#f3f6fa'; c.fillRect(0,0,1360,1020);
+        const T=films[1].duration;
+        if (films[1].transfers?.(T*.5).length) {
+          const labels=['Offer','Both hands','Release','Receiver holds it'];
+          for(let i=0;i<2;i++) {
+            const y=44+i*464;
+            if(i){ c.fillStyle='#e4f5ee'; c.fillRect(0,y,1360,466); }
+            title(c,i?'New motion':'Previous motion',20,y+32,23,i?'#007169':'#536279');
+            [.31,.53,.635,.83].forEach((u,k)=>{
+              const t=T*u, f=films[i];
+              f.draw(buffer,t);
+              const {x,y:cy,z}=f.camera(t);
+              const [px,py]=films[1].transfers(t)[0].center;
+              const w=z*256, h=z*295;
+              const sx=Math.max(0,Math.min(960-w,480+(px-x)*z/2-w/2));
+              const sy=Math.max(0,Math.min(540-h,270+(py-cy)*z/2-h/2));
+              c.drawImage(buffer,sx,sy,w,h,k*340+3,y+50,334,385);
+              if (!i) title(c,labels[k],k*340+20,30,19);
+            });
+          }
+          title(c,credit,22,1002,16);
+          return sheet.toDataURL().split(',')[1];
+        }
         const poses=[
           ['Profile','krishna','run',.43,.98,'confident'],
           ['Bent elbow','juno','wave',.4,.44,'happy'],

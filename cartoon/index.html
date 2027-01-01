@@ -114,7 +114,7 @@
   const copy = async (s, b) => { const was = b.dataset.t || (b.dataset.t = b.textContent); try { await navigator.clipboard.writeText(s); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Could not copy'; } setTimeout(() => b.textContent = was, 1600); };
   function choose(b) { press($('#who'), b); state.name = b.dataset.n; state.pet = !!b.dataset.pet; all('button', $('#acts')).forEach(x => x.disabled = state.pet); $('#sheet').href = `../site/img/sheets/cartoon-${state.pet ? 'animals' : state.name}.webp`; if (state.pet) state.label = 'Walk'; say.textContent = state.pet ? 'Animals walk, look and sleep. Pick a person for the other actions.' : ''; write(); }
   say.textContent = 'Loading the characters.';
-  load('../dist/char-cartoon.js?v=20bae6f8').then(() => {
+  load('../dist/char-cartoon.js?v=904736f8').then(() => {
     say.textContent = ''; const want = location.hash.slice(1); choose($(`#who [data-n="${/^\w+$/.test(want) ? want : 'krishna'}"]`) || $('#who button')); requestAnimationFrame(frame);
     const go = () => { paused = false; $('#pause').textContent = 'Pause'; $('#pause').setAttribute('aria-pressed', false); };
     $('#who').onclick = e => { const b = e.target.closest('button'); if (!b || busy) return; choose(b); history.replaceState(null, '', '#' + b.dataset.n); };
