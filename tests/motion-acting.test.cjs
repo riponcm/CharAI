@@ -74,7 +74,8 @@ test('point tracks a local target and a cup retains its cradle during a sip', ()
       assert.equal(a.grip, 'cradle');
       assert.equal(a.item, 'cup');
       assert.deepEqual(a.hand, H.offer);
-      assert.ok(a.abs < -90);
+      if (t === 0 || t === 3.2) assert.ok(a.abs > -45 && a.abs < 0);
+      if (a.sip === 1) assert.ok(a.abs < -90);
       if (t === 1.6) assert.equal(a.sip, 1);
     }
   }
@@ -92,6 +93,30 @@ test('the far elbow reverses through extension without jumping sides', () => {
   }
   assert.ok(crossed);
   assert.equal(last, 1);
+});
+
+test('Cup lift and supporting palm follow the forearm through a turn',()=>{
+  const ctx={save(){},restore(){},rotate(){},translate(){},scale(){}};
+  for(const character of Object.keys(CAST)) for(const view of [0,49/90,1]) {
+    for(const action of ['drink','give']) {
+      const clip=mod.exports.motion.create({character,view,action,fps:30});
+      let last;
+      for(let i=0;i<=96;i++) {
+        const {p}=clip.draw(ctx,i/30,{measureOnly:true});
+        const a=p.out.A[action==='drink'?'armF':'armN'];
+        const axis=Math.atan2(a.w[1]-a.e[1],a.w[0]-a.e[0]);
+        const bend=Math.acos(Math.cos(axis-a.abs*Math.PI/180))*180/Math.PI;
+        assert.ok(bend<55,[character,action,view,i,bend].join(' '));
+        if(action==='give' && i===45) assert.ok(a.roll>45 && a.roll<100 && a.abs<15);
+        if(action==='drink'){
+          if(a.sip===1) assert.ok(bend<35);
+          const thumb=a.contact.pads[0];
+          if(last) assert.ok(Math.hypot(thumb[0]-last[0],thumb[1]-last[1])<46*clip.B.arm);
+          last=thumb;
+        }
+      }
+    }
+  }
 });
 
 test('grip geometry follows the drawn cup rim and orange surface on every body', () => {

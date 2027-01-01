@@ -59,7 +59,7 @@ const lerp2 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
 // turn behind the object, the thumb and lower fingers pass in front. Draw
 // the forearm before the prop, even when the wrist folds back toward it.
 function contactHand(o, ang, size, arm, thing, contact) {
-  const sy = Math.cos(ang) < 0 ? -1 : 1;
+  const sy = contact.item !== 'cup' && Math.cos(ang) < 0 ? -1 : 1;
   const local = f => place(o[0], o[1], ang, size, size * sy, f);
   const fingers = contact.chains.map(sausage);
   const drop = contact.drop || 0, amount = contact.amount ?? 1;
@@ -67,7 +67,9 @@ function contactHand(o, ang, size, arm, thing, contact) {
     [65,11 + drop],[57,19 + drop],[38,22 + drop*.8],[14,16],[-2,13]]);
   const draw = p => { line(p, 1.1 * L); fill(p, SK); };
   if (arm) { line(arm, 2 * L); fill(arm, SK); }
-  if (!contact.frontOnly) local(() => { draw(fingers[1]); draw(fingers[2]); });
+  if (!contact.frontOnly) local(() => {
+    if (contact.item==='cup') draw(blob([[-2,-12],[17,-17],[40,-17],[56,-8],[53,11],[20,12],[-2,12]]));
+    draw(fingers[1]); draw(fingers[2]); });
   if (thing && !contact.hideItem && !contact.staged) {
     const [x,y] = contact.origin, c = Math.cos(ang), s = Math.sin(ang);
     const scale = size * (contact.itemScale ?? 1);

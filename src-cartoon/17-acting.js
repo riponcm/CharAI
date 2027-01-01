@@ -160,7 +160,7 @@ const MotionAct = (() => {
   // fingers project over its surface, while the back two hug the outline.
   function grip(a, amount = 1, itemScale = 1) {
     const profile = GRIP_PROFILE[a.item], open = a.open || 0;
-    const flip = Math.cos(a.abs * RAD) < 0 ? -1 : 1;
+    const flip = a.item !== 'cup' && Math.cos(a.abs * RAD) < 0 ? -1 : 1;
     const theta = flip * ((a.ia - a.abs) * RAD + (flip < 0 ? Math.PI : 0));
     const radius = profile.radius, turn = v => rotate(v, theta);
     const x = 50 + 6 * open;
@@ -237,7 +237,7 @@ const MotionAct = (() => {
   // so a clear wrist alone cannot pull the elbow through the ribs.
   function clearance(C, p, a, B, at, wrist, center, rim) {
     const s = p.rig?.armF || shoulder(p,'F',B);
-    const elbow = ik(s,wrist,106*B.arm*a.l1,104*B.arm*a.l2,a.dir);
+    const elbow = a.cupElbow || ik(s,wrist,106*B.arm*a.l1,104*B.arm*a.l2,a.dir);
     const torso = trunk(p.hip,p.neck,p.bend,B.wide);
     const chest = ([x,y], r) => {
       const f = clamp((y - p.hip[1]) / (p.neck[1] - p.hip[1]));
@@ -266,14 +266,30 @@ const MotionAct = (() => {
     const a = p.armF;
     if (!a?.carry || !GRIP_PROFILE[a.item]) return p;
     const B = props(C), h = p.head, { at, ta } = headAt(p.neck,h,B);
-    const angle = a.abs * RAD, sign = Math.cos(angle) < 0 ? -1 : 1;
+    const lip = a.item === 'cup' ? mouth(C,h,B,at,ta) : null;
+    // A forward mouth needs less wrist flexion than a recessed one.
+    // Recompute from the authored angle on every contact solve.
+    if (lip && a.sip && p.rig && !o.locks?.includes('far')) {
+      const reach = (lip[0]-p.rig.armF[0])/B.arm;
+      a.abs = (a.liftAngle ??= a.abs) + 21*a.sip*smooth(reach,-30,40);
+    }
+    const angle = a.abs * RAD, sign = a.item !== 'cup' && Math.cos(angle) < 0 ? -1 : 1;
     const hand = B.hand * (p.rig ? a.depth ?? 1 : 1);
     const offset = ([x,y]) => rotate([x,sign*y],angle,hand);
     const { hideItem = false, mirrorItem = false, itemScale = 1, amount = 1 } = a.contact || {};
     const geom = grip(a,amount,itemScale), center = offset(geom.origin), rim = offset(geom.rim);
-    const lip = a.item === 'cup' ? mouth(C,h,B,at,ta) : null;
     const raw = transfer ? a.w.slice() : a.contact?.raw || a.w, sip = a.sip || 0;
     const w = lip ? mix(raw, sub(lip,rim),sip) : raw.slice();
+    // A folded arm points partly into the scene. When wrist and shoulder
+    // coincide in projection, use the grip direction to keep the elbow out.
+    if (lip && sip && p.rig && !o.locks?.includes('far')) {
+      const s = p.rig.armF;
+      const dx = clamp(w[0]-s[0]+34*B.arm,0,87*B.arm);
+      const dy = Math.min(90*B.arm,Math.sqrt((106*B.arm)**2-dx*dx));
+      const e = [s[0]+dx,s[1]+dy];
+      const base = ik(s,w,106*B.arm*a.l1,104*B.arm*a.l2,a.dir);
+      a.cupElbow = mix(base,e,smooth(sip,0,.74));
+    }
     const measure = () => clearance(C,p,a,B,at,w,add(w,center),add(w,rim));
     const locked = transfer || o.locks?.includes('far');
     const correction = locked ? 0 : Math.max(0, 12*B.hand - measure()) * (1 - sip);
@@ -311,7 +327,7 @@ const MotionAct = (() => {
     const seated = action === 'sitexplain', cup = action === 'drink', give = action === 'give';
     const B = props(C), locked = part => o.locks?.includes(part);
     const start = fit(C, seated ? POSES.sit : cup || give
-      ? V(POSES.hold, { armF: { w: cup ? [214, -558] : [156, -504], abs: cup ? -174 : -8,
+      ? V(POSES.hold, { armF: { w: cup ? [145, -522] : [156, -504], abs: cup ? -16 : -8,
         item:cup ? 'cup' : 'orange', sip:0, open:0, carry:1 } }) : POSES.stand);
     const rest = mixP(start, start, 0);
     if (!power || u === 0 || u === 1) return resolveContacts(C,rest,o);
@@ -329,7 +345,7 @@ const MotionAct = (() => {
     const offset = shift * body;
     const target = V(POSES[drawing], {});
     if (cup || give) target.armF = { ...target.armF, grip:'cradle', item:cup ? 'cup' : 'orange',
-      abs:cup ? -168 : -3, ia:0, sip:0, open:0, carry:1 };
+      abs:cup ? -120 : -3, ia:0, sip:0, open:0, carry:1 };
     if (action === 'reach') target.armF = { ...target.armF, hand: hands.cradle, roll: -53, abs: -7 };
     if (action === 'clap') target.head = V(POSES.stand.head, FACES.happy);
     if (o.emotion && o.emotion !== 'calm' && !cup)
@@ -385,9 +401,17 @@ const MotionAct = (() => {
       }
       const z = p[key] = mixP(a, b, travel);
       z.gesture = travel;
+      // The spare palm cups upward underneath the offering wrist.
+      if (give && nearArm) {
+        z.w[1] += 17*B.arm*travel;
+        z.w[0] -= 22*B.arm*travel;
+        z.free = 1-travel;
+      }
       const follow = weight(lag + .012);
       z.roll = lerp(a.roll, near(b.roll * RAD, a.roll * RAD) / RAD, follow);
+      if (give && nearArm) z.roll = lerp(a.roll,76,follow);
       z.abs = lerp(a.aw ? a.abs : b.abs, b.abs, follow);
+      if (give && nearArm) z.abs += 10*follow;
       z.aw = lerp(a.aw, b.aw, follow);
       z.lift += (windup * .016 + .026 * weight(-prep * .4)) * power;
       if (a.dir !== b.dir) {
@@ -400,6 +424,10 @@ const MotionAct = (() => {
         // Start tilting just before contact. Keep the rim clear on retreat
         // until the wrist has actually moved away from the mouth.
         z.ia = cup ? -24 * smooth(w,.55,1) : 0;
+        if (cup) {
+          z.abs = lerp(a.abs,b.abs,smooth(w,0,.96));
+          z.l2 *= 1 - .18*smooth(w,.45,1);
+        }
         z.sip = cup ? smooth(w, .62, 1) : 0;
         z.open = give ? weight(.032) : 0;
         continue;

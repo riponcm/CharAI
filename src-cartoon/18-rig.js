@@ -34,6 +34,7 @@ const MotionRig = (() => {
   // whereas a forward swing is most visible there. Preserve the result as
   // screen coordinates instead of solving full-length IK a second time.
   function project(a, rig, B) {
+    if (a.cupElbow && a.item==='cup') a.e = a.cupElbow;
     const q = a.projection;
     if (!q || !rig || a.grip || a.join || a.item || a.gw) return;
     const side = -a.side, yaw = rig.view * Math.PI / 2;
@@ -298,8 +299,10 @@ const MotionRig = (() => {
       const active = clamp(a.gesture ?? a.tied ?? 0);
       const raised = ['surprise','cheer'].includes(o.action);
       const paired = ['namaste','clap','bow'].includes(o.action) && !n.locked && !f.locked;
-      a.projection = { idle:1-active, open:open ? active : 0,
-        raised:raised ? active : 0, paired:paired ? active*side : 0, sway:a.sway || 0,
+      const profile = E.io(clamp((v-.56)/.44));
+      const wave = o.action==='wave' ? profile : 1;
+      a.projection = { idle:(1-active)*wave, open:open ? active : 0,
+        raised:raised ? active : 0, paired:paired ? active*profile : 0, sway:a.sway || 0,
         behind:!['whisper','think','namaste','clap','bow'].includes(o.action) };
     }
     return p;
