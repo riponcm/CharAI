@@ -52,7 +52,7 @@ node tools/cartoon.cjs render morning.char morning.mp4
 - `turn(to=left)` turns without walking.
 
 ### Actions
-`stand` `wave` `namaste` `hips` `crossed` `think` `shrug` `explain` `listen` `point` `call` `lookfar` `whisper` `giggle` `bellylaugh` `cheer` `tada` `surprised` `startle` `cower` `weep` `scold` `clasp` `heart` `bow` `bless` `sit` `squat` `kneel` `meditate` `doze` `jump` `dance` `reachup` `carry` `stroke` `offer` `giveboth` `receive` `eat` `drink` `hold` `holdup` `playflute` `lowerflute` `sitflute` `sittalk` `tribhanga` `sneak` `guard` `windup` `strike` `block` `stagger` `beaten` `raise` `fists`
+`stand` `wave` `namaste` `hips` `crossed` `think` `shrug` `explain` `listen` `point` `call` `lookfar` `whisper` `giggle` `bellylaugh` `cheer` `tada` `surprised` `startle` `cower` `weep` `scold` `clasp` `heart` `bow` `bless` `sit` `squat` `kneel` `meditate` `doze` `jump` `dance` `reachup` `carry` `stroke` `offer` `giveboth` `receive` `eat` `drink` `hold` `holdup` `playflute` `lowerflute` `sitflute` `sittalk` `sitexplain` `tribhanga` `sneak` `guard` `windup` `strike` `block` `stagger` `beaten` `raise` `fists`
 
 - Short gestures, such as `wave`, go back to standing by themselves. The others stay until the next action. `for=3` sets the time, `over=.6` makes the change slower.
 - `face=laugh` gives the action another face; `face(sad)` changes only the face. Faces: `calm` `happy` `laugh` `joy` `shy` `love` `surprised` `shocked` `sad` `cry` `angry` `cross` `worried` `sleepy` `asleep` `proud` `sly` `talk`
@@ -61,6 +61,18 @@ node tools/cartoon.cjs render morning.char morning.mp4
 - Animals know `walk(to=...)`, `look()`, `sleep()` and `stand()`.
 
 `node tools/cartoon.cjs list` prints every word.
+
+### A seated explanation
+
+Start in `sit()` and use `sitexplain()` to raise the near hand across the chest while the other hand stays on its knee. The fingers follow the wrist, then the hand settles as the speaker blinks. Use `over=` for the lift and settle together (default 0.42 seconds). With `for=`, the hand returns to the knee after that many seconds from the start of the gesture. Otherwise it stays up until the next pose. Use `sittalk()` for an open palm on the far side.
+
+```
+0    S: sit()
+0.8  S: sitexplain(for=2.6)
+1.23 S: say("One small kindness can change a day.", for=2.1)
+```
+
+Render the [complete scene](../src-cartoon/seated.char) with `node tools/cartoon.cjs render src-cartoon/seated.char seated.mp4 --from=0.1 --fps=30 --size=1080x1080`. This starts after the initial change to sitting.
 
 ## On a web page
 ```js

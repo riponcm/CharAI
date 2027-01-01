@@ -393,6 +393,11 @@ def('squat', 'stand', { pleat: 0, tailBack: 1, sash: -50, hip: [-52, -150], neck
 def('stroke', 'kneel', { head: { ...FACES.love, eye: { ...EYE, shut: 1 }, yaw: .68, pitch: .4, tilt: 9 }, armF: { w: [150, -236], roll: 200, hand: H.drape, aw: 1, abs: 14, l2: 1 } }, 'kneels and strokes an animal');
 def('meditate', 'sit', { neck: [0, -344], head: { yaw: .15, pitch: .2, tilt: 0, mouth: 'smile', eye: { shut: 1 } }, armN: { on: ['onkneeN', 24, -20], hand: H.soft, roll: 330, abs: 152, dir: 1 }, armF: { on: ['onkneeF', -24, -20], hand: H.soft, roll: 30, abs: 28, aw: 1, turn: 0, dir: -1, l2: .9 } }, 'sits still with closed eyes, palms up');
 def('sittalk', 'sit', { head: { ...FACES.talk, eye: EYE, yaw: .55 }, armF: { on: undefined, ...A2([176, -244], -34, 24, 'offer', { dir: 1, l2: 1, top: 1 }) } }, 'sits and talks');
+def('sitexplain', 'sit', {
+  head: { yaw: .62, tilt: 2, eye: { px: .45, py: .22 }, brow: { up: .32 } },
+  armN: { on: undefined, w: [113, -350], abs: -7, roll: 229, l2: 1, turn: 0,
+    hand: { ...H.easy, f: [[3, 13, 8], [16, 33, 21], [28, 44, 25], [38, 57, 34]], fan: 1.15 } }
+}, 'seated, making a gentle point with the near hand');
 def('doze', 'sit', { neck: [-14, -330], head: { ...FACES.asleep, eye: { ...EYE, shut: 1 }, yaw: .4, pitch: .5, tilt: 14 } }, 'falls asleep sitting');
 def('seat', 'stand', { pleat: 0, tailBack: 1, sash: -40, hip: [-34, -172], neck: [-30, -436], armN: A1(['onkneeN', -52, 8], 18, 212, 'drape', { dir: 1, l2: .95 }), armF: A1(['onkneeF', -20, 6], 24, 212, 'drape', { dir: -1, l2: .95, top: 1 }), legN: { k: [82, -196], a: [92, -64], cov: .3, sit: 1, foot: { dir: 1, w: 1, rot: 0 } }, legF: { k: [118, -190], a: [136, -68], cov: .3, sit: 1, foot: { rot: 0 } } }, 'sits on a stone, seat at y -100');
 HELD.pot = () => { const p = blob([[-46, -74], [-78, -30], [-84, 16], [-54, 60], [0, 72], [54, 60], [84, 16], [78, -30], [46, -74]]); shape(p, '#C9703F'); inside(p, null, () => { line(curve([[-90, -22], [0, -8], [90, -22]]), 15, '#F3E3C3'); fill(blob([[40, -60], [90, -20], [90, 50], [30, 74], [62, 20]]), '#A85830'); }); shape(tube([[-46, -76, 13], [0, -72, 14], [46, -76, 13]]), '#D98351', 4.6); };
@@ -413,9 +418,46 @@ const osc = (t, f, a = 1, ph = 0) => a * Math.sin(t * f * 6.283 + ph), tw = t =>
 // a pose: 'wave' | ['wave', 'laugh'] | ['wave', 'laugh', { changes }] | a pose object
 const pose = q => { const l = Array.isArray(q) ? q : [q]; let p = typeof l[0] === 'string' ? POSES[l[0]] : l[0]; if (!p) throw new Error('no pose called ' + l[0]); for (const x of l.slice(1)) if (x) p = V(p, typeof x === 'string' ? face(x) : x); return p; };
 const alive = (a, b, t, ph) => { const v = sub(a.w, b.w), d = sub(a.w, a.s || [0, -300]), l = len(d) || 1, side = (v[0] * -d[1] + v[1] * d[0]) / l, k = clamp(a.tap || 0), f = a.hand.f.map((j, i) => { const up = k * [13, 0, 12, 14][i] * E.io(clamp((Math.sin(t * 6.283 * 1.35 + (i > 1 ? 2.6 : 0) + ph * 1.7) - .1) / .6)), br = (1 - k) * 3 * osc(t, .4, 1, ph - i * .5); return [j[0] - up + br, j[1] - up * .8 + br, j[2]]; }), wob = osc(t, .38, 1.6, ph) - clamp(side * .22, -20, 20) * (1 - (a.aw || 0)); return { ...a, hand: { ...a.hand, f }, turn: a.turn + wob, abs: a.abs + wob * .6 }; };
+// Work between fitted wrists so the gesture starts and ends on this person's knee.
+// The wrist sweeps forward before rising. Fingers trail the lift and the hand settles
+// just below its high point. The return takes the same arc without a second accent.
+function seatedGesture(p, rest, raised, phase, lifting) {
+  const a = rest.armN, b = raised.armN;
+  const t = lifting ? phase : 1 - phase;
+  const reach = E.io(clamp(t / (lifting ? .56 : 1)));
+  const height = lifting
+    ? (t < .52 ? 1.10 * E.io(t / .52) : 1 + .10 * E.io((1 - t) / .48))
+    : E.io(t);
+  const sweep = reach + .12 * Math.sin(Math.PI * reach);
+  const arm = mixP(a, b, reach);
+  arm.w = [lerp(a.w[0], b.w[0], sweep), lerp(a.w[1], b.w[1], height)];
+  const follow = E.io(clamp((t - .13) / (lifting ? .49 : .87)));
+  arm.abs = lerp(a.abs, b.abs, follow);
+  arm.roll = lerp(a.roll, b.roll, follow);
+  arm.hand = mixP(a.hand, b.hand, follow);
+  p.armN = arm;
+}
 // keys: [[time, pose, length of the move, 'snap' | 'io' | 'out']]. o: x, y, flip, add(pose, t) before fitting, shadow
 function act(C, keys, t, o = {}) {
-  t = o.ones ? t : tw(t); const fitted = keys.map(k => fit(C, pose(k[1]))), at = u => { let p = fitted[0]; for (let i = 1; i < keys.length; i++) { const [s, , d = .35, e = 'snap'] = keys[i]; if (u >= s) p = mixP(p, fitted[i], u >= s + d ? 1 : E[e]((u - s) / d)); } p = V(p, {}); return o.add ? o.add(p, u) : p; };
+  t = o.ones ? t : tw(t);
+  const fitted = keys.map(k => fit(C, pose(k[1]))), at = u => {
+    let p = fitted[0];
+    for (let i = 1; i < keys.length; i++) {
+      const [s, , d = .35, e = 'snap'] = keys[i];
+      if (u < s) continue;
+      const from = p, to = fitted[i], phase = u >= s + d ? 1 : (u - s) / d;
+      p = mixP(from, to, phase === 1 ? 1 : E[e](phase));
+      if (phase < 1 && from.name === 'sit' && to.name === 'sitexplain') {
+        seatedGesture(p, from, to, phase, true);
+        const sincePeak = (phase - .57) * d;
+        if (o.blink !== 0 && sincePeak >= 0 && sincePeak < Math.min(.15, .34 * d)) p.head.eye.shut = 1;
+      }
+      if (phase < 1 && from.name === 'sitexplain' && to.name === 'sit')
+        seatedGesture(p, to, from, phase, false);
+    }
+    p = V(p, {});
+    return o.add ? o.add(p, u) : p;
+  };
   const p = at(t), q = at(Math.max(0, t - .125)), hx = z => z.neck[0] + Math.sin((z.head.tilt || 0) * RAD) * 200, lag = clamp((hx(q) - hx(p)) * .55, -34, 34) + (o.lag || 0), ph = o.ph || 0;
   p.neck = [p.neck[0], p.neck[1] + osc(t, .38, 2.2, ph)]; p.wind = (p.wind || 0) + lag + osc(t, .45, 5, ph) + osc(t, .77, 3, 1 + ph); p.sash = (p.sash || 0) + lag * 1.1 + osc(t, .5, 7, ph);
   if (o.blink !== 0 && p.head.eye.shut < .5 && (t + .2 + ph + 290) % 2.9 < .11) p.head = V(p.head, { eye: { shut: 1 } });
@@ -2083,7 +2125,7 @@ function plan_(a, C, end, warn) { const parts = [], says = []; let x = a.x, dir 
     if (k === 'turn') { const to = A.to === 'left' ? -1 : 1; if (to !== dir) { t = turn(s, to); put(t, faced('stand'), .3); } continue; }
     if (k === 'walk' || k === 'run') { const to = A.to, d = to < x ? -1 : 1; if (Math.abs(to - x) < 12) continue; const mood = A.mood || (k === 'run' ? 'run' : undefined); if (A.face) fc = A.face; if (d !== dir) s = turn(s, d, mood); const P = planWalk(C, Math.abs(to - x) / a.size, mood); parts.push({ what: 'go', t: s, T: P.T, x, dir, P, prev, with: A.face || (mood ? undefined : fc) || undefined, hold: A.hold }); t = s + P.T; prev = P; held = A.hold; x = to; if (!A.face && mood && mood !== 'calm') { const g = gaitOf(C, mood).face; if (g) fc = g; } put(t, A.hold ? [A.hold, fc, null] : faced('stand'), .4); if (t > end + .05) warn(c.line, `${a.id} is still on the way when the film ends; it needs ${t.toFixed(1)} s`); continue; }
     const mine = FEELS.includes(k) && !A.face; if (mine) fc = null; put(s, mine || A.face ? pose_(c, dir) : faced(pose_(c, dir)), +(A.over || .42)); t = Math.max(t, s);
-    const d = +(A.for || SHORT[k] || 0), then = cues.slice(i + 1).find(q => q.name !== 'say'); if (d && (!then || then.t > s + d + .1)) { put(s + d, faced('stand'), .42); } }
+    const d = +(A.for || SHORT[k] || 0), then = cues.slice(i + 1).find(q => q.name !== 'say'); if (d && (!then || then.t > s + d + .1)) { put(s + d, faced(k === 'sitexplain' ? 'sit' : 'stand'), .42); } }
   return { parts, says }; }
 const ADDS = { dance: (p, v) => { const b = Math.abs(Math.sin(v * 5)), s = Math.sin(v * 5); p.neck = [p.neck[0] + 10 * s, p.neck[1] + 10 * b]; p.hip = [p.hip[0] - 6 * s, p.hip[1] + 6 * b]; }, bellylaugh: (p, v) => { p.neck = [p.neck[0], p.neck[1] + 7 * Math.sin(v * 20)]; }, cheer: (p, v) => { const b = Math.max(0, v - .4) && Math.abs(Math.sin(v * 5.5)); p.neck = [p.neck[0], p.neck[1] - 7 * b]; } };
 const PETS = { look: { head: { ear: .35, eye: { size: 1.05, px: .5, py: -.2 } } }, sleep: { head: { eye: { shut: 1 }, ear: -.3 } }, stand: {} };

@@ -35,6 +35,11 @@ def('squat', 'stand', { pleat: 0, tailBack: 1, sash: -50, hip: [-52, -150], neck
 def('stroke', 'kneel', { head: { ...FACES.love, eye: { ...EYE, shut: 1 }, yaw: .68, pitch: .4, tilt: 9 }, armF: { w: [150, -236], roll: 200, hand: H.drape, aw: 1, abs: 14, l2: 1 } }, 'kneels and strokes an animal');
 def('meditate', 'sit', { neck: [0, -344], head: { yaw: .15, pitch: .2, tilt: 0, mouth: 'smile', eye: { shut: 1 } }, armN: { on: ['onkneeN', 24, -20], hand: H.soft, roll: 330, abs: 152, dir: 1 }, armF: { on: ['onkneeF', -24, -20], hand: H.soft, roll: 30, abs: 28, aw: 1, turn: 0, dir: -1, l2: .9 } }, 'sits still with closed eyes, palms up');
 def('sittalk', 'sit', { head: { ...FACES.talk, eye: EYE, yaw: .55 }, armF: { on: undefined, ...A2([176, -244], -34, 24, 'offer', { dir: 1, l2: 1, top: 1 }) } }, 'sits and talks');
+def('sitexplain', 'sit', {
+  head: { yaw: .62, tilt: 2, eye: { px: .45, py: .22 }, brow: { up: .32 } },
+  armN: { on: undefined, w: [113, -350], abs: -7, roll: 229, l2: 1, turn: 0,
+    hand: { ...H.easy, f: [[3, 13, 8], [16, 33, 21], [28, 44, 25], [38, 57, 34]], fan: 1.15 } }
+}, 'seated, making a gentle point with the near hand');
 def('doze', 'sit', { neck: [-14, -330], head: { ...FACES.asleep, eye: { ...EYE, shut: 1 }, yaw: .4, pitch: .5, tilt: 14 } }, 'falls asleep sitting');
 def('seat', 'stand', { pleat: 0, tailBack: 1, sash: -40, hip: [-34, -172], neck: [-30, -436], armN: A1(['onkneeN', -52, 8], 18, 212, 'drape', { dir: 1, l2: .95 }), armF: A1(['onkneeF', -20, 6], 24, 212, 'drape', { dir: -1, l2: .95, top: 1 }), legN: { k: [82, -196], a: [92, -64], cov: .3, sit: 1, foot: { dir: 1, w: 1, rot: 0 } }, legF: { k: [118, -190], a: [136, -68], cov: .3, sit: 1, foot: { rot: 0 } } }, 'sits on a stone, seat at y -100');
 HELD.pot = () => { const p = blob([[-46, -74], [-78, -30], [-84, 16], [-54, 60], [0, 72], [54, 60], [84, 16], [78, -30], [46, -74]]); shape(p, '#C9703F'); inside(p, null, () => { line(curve([[-90, -22], [0, -8], [90, -22]]), 15, '#F3E3C3'); fill(blob([[40, -60], [90, -20], [90, 50], [30, 74], [62, 20]]), '#A85830'); }); shape(tube([[-46, -76, 13], [0, -72, 14], [46, -76, 13]]), '#D98351', 4.6); };

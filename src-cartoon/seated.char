@@ -1,0 +1,8 @@
+film "One small kindness" 4.4s
+place kailash day
+actor S = cartoon shiva at 0
+0 camera: at(35, zoom=1.16, y=-373, cut=1)
+0 S: sit(over=0.01)
+0.8 S: sitexplain()
+1.23 S: say("One small kindness can change a day.", for=2.1)
+3.38 S: sit(over=0.35)

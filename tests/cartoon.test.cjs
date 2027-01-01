@@ -46,6 +46,47 @@ test('cartoon: a planted foot stays where it is, in every walk, for a child, a w
   }
 });
 
+test('cartoon: sitexplain leads with the wrist, settles and returns to the knee', () => {
+  const K = C.kit;
+  K.on(canvas().getContext('2d'));
+  const keys = [[0, 'sit'], [0, 'sitexplain', .42, 'io'], [2, 'sit', .35, 'io']];
+  for (const n of ['shiva', 'juno', 'yashoda', 'asuraking']) {
+    const at = (t, o = {}) => K.act(K.CAST[n], keys, t, { ones: 1, ...o });
+    const rest = at(0), early = at(.05), peak = at(.22), held = at(1), down = at(2.4);
+    const wrist = p => p.out.A.armN.w;
+    assert.ok(wrist(early)[0] > wrist(rest)[0], n);
+    assert.strictEqual(early.armN.roll, rest.armN.roll);
+    assert.ok(wrist(peak)[1] < wrist(held)[1] && wrist(held)[1] < wrist(rest)[1], n);
+    assert.strictEqual(at(.3).head.eye.shut, 1);
+    assert.strictEqual(at(.3, { blink: 0 }).head.eye.shut, 0);
+    assert.strictEqual(held.head.eye.shut, 0);
+    // Breathing moves the shoulder. Compare with the same instant of ordinary sitting
+    // because the reach limit can move the solved wrist on shorter arms.
+    const sitting = t => K.act(K.CAST[n], [[0, 'sit']], t, { ones: 1 });
+    for (const t of [.05, .22, 1, 2.15, 2.4]) {
+      const p = at(t);
+      assert.deepStrictEqual(p.armF.w, rest.armF.w, n);
+      assert.deepStrictEqual(p.out.A.armF.w, sitting(t).out.A.armF.w, n);
+      assert.deepStrictEqual(p.hip, rest.hip, n);
+      assert.deepStrictEqual(p.legN.k, rest.legN.k, n);
+    }
+    assert.deepStrictEqual(wrist(down), wrist(sitting(2.4)), n);
+    assert.deepStrictEqual(wrist(at(.22, { flip: true })), wrist(peak), n);
+    assert.deepStrictEqual(at(.22).out.A.armN.w, wrist(peak), n);
+  }
+});
+
+test('cartoon: seated example and timed gesture work with speech and facing left', () => {
+  const example = C.film(fs.readFileSync(path.join(root, 'src-cartoon/seated.char'), 'utf8'));
+  const timed = one('0 A: sit()\n1 A: sitexplain(for=2, over=.6), say("Hello", for=1)', 'actor A = cartoon shiva at 0 facing left');
+  for (const f of [example, timed]) {
+    assert.deepStrictEqual([...f.problems, ...f.notes], []);
+    assert.strictEqual(f.says.length, 1);
+    const c = canvas();
+    for (const t of [1.15, 1.4, 3.2, 3.9, 1.15]) f.draw(c, t);
+  }
+});
+
 test('cartoon: people arrive where the script sends them, and the same time gives the same place', () => {
   const f = one('0 A: walk(to=500, mood=happy)\n6 A: turn(to=left)');
   assert.ok(Math.abs(f.at('A', 8.9) - 500) < 3); assert.strictEqual(f.at('A', 1.3), f.at('A', 1.3)); assert.ok(f.at('A', 1.3) > 0 && f.at('A', 1.3) < 500);
