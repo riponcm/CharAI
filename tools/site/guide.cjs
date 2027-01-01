@@ -277,7 +277,7 @@ ${failures}
 
 ## What it cannot do
 
-People turn between side, three-quarter and front. There is no back view, no walking toward the camera, no scenery beyond one hillside set and no 3D. See [known issues](KNOWN-ISSUES.md).`,
+New-look people turn between side, three-quarter, front and back, and walk away from the camera and toward it. There is no scenery beyond one hillside set and no 3D. See [known issues](KNOWN-ISSUES.md).`,
   ];
   // one Markdown document, so heading ids are counted once; the HTML parts are put back afterwards
   const raw = [];

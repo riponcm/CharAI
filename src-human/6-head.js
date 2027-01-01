@@ -2,7 +2,7 @@
 const HAIRC = c => ({ fill: c, shade: mixC(mulC(c, 0.55), '#20123a', 0.35), shade2: mixC(mulC(c, 0.62), '#2a1840', 0.30), rim: mixC(c, '#ffb877', lum(c) > 0.7 ? 0.35 : 0.75), line: mixC(mulC(c, 0.5), '#1a1030', 0.4), glint: rgba(mixC(c, '#bfe0f0', 0.5), 0.5) });
 const HX = (x, y) => [x * 100, y * 100];
 function hairKit(h, st) {
-  const B = ball(h.yaw, h.pitch || 0, 100), s = Math.sin(h.yaw * D), sway = h.sway || 0, H = HAIRC(st.color || '#4a2c22'), cl = l => clamp(l, -88 - h.yaw, 88 - h.yaw), q = (l, a, r = 1.08) => { const p = B(cl(l), a, r); return [p[0], p[1]]; };
+  const B0 = ball(h.yaw, h.pitch || 0, 100), B = HB ? (l, a, r) => { const p = B0(l, a, r); return p[2] < -0.3 ? [NaN, NaN, p[2]] : p; } : B0, s = Math.sin(h.yaw * D), sway = h.sway || 0, H = HAIRC(st.color || '#4a2c22'), cl = HB ? l => { const a = ((l + h.yaw + 180) % 360 + 360) % 360 - 180; return Math.abs(a) > 100 ? NaN : clamp(a, -88, 88) - h.yaw; } : l => clamp(l, -88 - h.yaw, 88 - h.yaw), q = (l, a, r = 1.08) => { const p = B(cl(l), a, r); return [p[0], p[1]]; };
   const lock = (r, tip, lat, w, k = 0.45, rr = 1.08) => { const S = sway * k, t = q(tip, lat, rr); return curve([q(r - w, 64, 1.1), q(lerp(r - w, tip - w * 0.55, 0.62), lerp(62, lat, 0.62), rr + 0.03), [t[0] + S * 0.5, t[1], 1], q(lerp(r + w, tip + w * 0.75, 0.6), lerp(62, lat, 0.6), rr + 0.03), q(r + w, 64, 1.1)]); };
   const cap = (lat = 40, side = -0.02) => curve([HX(-1.10, side), HX(-1.06, -0.52), HX(-0.66, -1.02), HX(0.02, -1.19), HX(0.68, -1.0), HX(1.05 - 0.03 * s, -0.5), HX(1.05 - 0.07 * s, -0.12), ...[70, 46, 20, -8, -36, -62].map(l => q(l, lat, 1.05))]);
   const side = (l, d, w, len = 93) => { const a = B(cl(l), 34, 1.09), b = B(cl(l + d), -8, 1.11), x = b[0] + sway * 0.35, S = sway * 0.8; len = Math.max(len, b[1] + w * 0.9); return curve([[a[0] - w, a[1]], [x - w * 0.95, b[1]], [x - w * 0.6 + S * 0.6, len * 0.67], [x + w * 0.15 + S, len, 1], [x + w * 0.62 + S * 0.5, len * 0.54], [x + w * 0.7, b[1]], [a[0] + w, a[1] - 4]]); };
@@ -49,6 +49,7 @@ function mouthOn(m, h, st, lw) {   // smile -1..1, open 0..1, wide, round, teeth
 }
 // st = skin.face, hr = skin.hair, hat = skin.hat
 function drawHead(h, st, hr, hat, part) {
+  if (REAR && Math.cos(h.yaw * D) < -0.09) { if (part === 'front') { const was = HB; HB = 1; try { headBehind(h, st, hr, hat); } finally { HB = was; } } return; }   // 6-back.js
   if (hat) hr = dvPress(hatHair(hr, hat), hat);   // costume hats (6-costume.js) may cover or press the hair
   if (hat && TUCKED[hat.type] && !hr.fringe && !['bob', 'long', 'wavy', 'braid'].includes(hr.style)) hr = Object.assign({}, hr, { fringe: 'none' }); const k = hairKit(h, hr), Hs = HAIR[hr.style] || HAIR.short, B = k.B, s = k.s, P2 = (l, a, r = 1) => { const v = B(l, a, r); return [v[0], v[1]]; }, line = rgba(mixC(C.skinD, '#40101e', 0.3), 0.8);
   // a hat slides down with a bowed head: hair above its band stays inside it

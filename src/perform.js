@@ -269,6 +269,7 @@
         const def = spec.args[a];
         let val = given[a];
         if (val === undefined || val === null || val === '') {
+          if (def === null && a === 'to' && (given.view === 'back' || given.view === 'front')) continue;   // straight away from the camera or toward it: no place needed
           if (def === null) { D('missing-arg', t, line, `${name} needs ${a}=..., for example ${name}(${a}=${a === 'prop' ? 'lantern' : 400}).`); ok = false; }
           else args[a] = def;
           continue;
@@ -282,8 +283,12 @@
       if (!ok) return;
       if (name === 'say' && given.beats === undefined) delete args.beats;   // beats=0 written means still hands; not written means quiet gestures
       // enumerations and places
-      if (name === 'turn' && ['back', 'front', 'threequarter', 'side'].indexOf(args.to) < 0) { D('bad-arg', t, line, `turn: to=${args.to} is not a direction. Use one of: front (face the camera), threequarter, side, back (turn round). To walk somewhere write walk(to=${args.to}).`); args.to = 'back'; }
-      else if (name === 'turn' && args.to !== 'back' && !ch.human) D('bad-arg', t, line, `turn(to=${args.to}) only works for people with look: 'v2'; ${skin.name || 'this character'} is drawn from the side.`, 'warning');
+      if (name === 'turn' && ['round', 'back', 'backquarter', 'front', 'threequarter', 'side'].indexOf(args.to) < 0) { D('bad-arg', t, line, `turn: to=${args.to} is not a direction. Use one of: front (face the camera), threequarter, side, backquarter, back (show the back), round (face the other way). To walk somewhere write walk(to=${args.to}).`); args.to = 'round'; }
+      else if (name === 'turn' && args.to !== 'back' && args.to !== 'round' && !ch.human) D('bad-arg', t, line, `turn(to=${args.to}) only works for people with look: 'v2'; ${skin.name || 'this character'} is drawn from the side.`, 'warning');
+      if (name === 'turn' && !ch.human && args.to === 'back') args.to = 'round';
+      if (args.view && (name === 'walk' || name === 'run')) { const bad = !ch.human ? `only works for people with look: 'v2'; ${skin.name || 'this character'} is drawn from the side.` : !['back', 'backquarter', 'front'].includes(args.view) ? 'is not valid. Use back (away from the camera), backquarter (away at an angle) or front (toward the camera).' : '';
+        if (bad) { D('bad-arg', t, line, `${name}: view=${args.view} ${bad}`, args.to === undefined ? 'error' : 'warning'); args.view = ''; if (args.to === undefined) return; } else if (args.end === 'skid') { D('bad-arg', t, line, `${name}: end=skid is only for the usual side view, so it is left out with view=${args.view}.`, 'warning'); args.end = 'stop'; } }
+      else if (+args.far && (name === 'walk' || name === 'run')) D('bad-arg', t, line, `${name}: far=${args.far} (metres) works together with view=back or view=front.`, 'warning');
       const enumOf = { name: Object.keys(CharPoses.moodMotion || {}), mood: Object.keys(MOODS), how: ['up', 'front', 'side', 'pinch'], hand: ['near', 'far', 'both'], from: ['left', 'right'], end: ['stop', 'skid'] };
       for (const a of Object.keys(enumOf)) if (a in args && enumOf[a].indexOf(args[a]) < 0) {
         // a misspelt mood or face name is an error: the film would show the wrong feeling (or none)
@@ -294,7 +299,7 @@
         } else D('bad-arg', t, line, `${name}: ${a}=${args[a]} is not valid. Use one of: ${enumOf[a].join(', ')}.`, 'warning');
         args[a] = spec.args[a] !== null ? spec.args[a] : enumOf[a][0];
       }
-      for (const a of ['to', 'at']) if (a in args) {
+      for (const a of ['to', 'at']) if (a in args && args[a] !== undefined) {
         if (name === 'turn' || (name === 'look' && LOOK_WORDS[args[a]])) continue;
         if (!resolvePlace(args[a], t)) {
           const an = env.anchors ? Object.keys(env.anchors) : [];
@@ -964,18 +969,41 @@
     // a person of the new look really turns: through the front view, one foot after the other
     const TURN = 0.62;
     function stepRound(t0, entry, flip) {
-      const E = rebase(entry), end = t0 + TURN, v0 = viewAt(t0);
+      const E = rebase(entry), v0 = viewAt(t0), T = flip ? TURN : turnTime(t0), end = t0 + T, mid = v0 < 0 ? -1 : 1;   // someone seen from behind turns round through the back view
       return { t0, end, at(t) {
-        const u = clamp((t - t0) / TURN, 0, 1), b = Math.sin(Math.PI * u), S = cloneS(E.S), up = S.ry > A + 0.7 * L;
+        const u = clamp((t - t0) / T, 0, 1), b = Math.sin(Math.PI * u), S = cloneS(E.S), up = S.ry > A + 0.7 * L;
         if (up) { S.ry -= 0.004 * L * b; SIDES.forEach((s, i) => { const w = clamp((u - (i ? 0.42 : 0.08)) / 0.46, 0, 1), h = Math.sin(Math.PI * w); S.feet[s].y += 0.018 * L * h; S.feet[s].a -= 3 * D2R * h; }); }
         S.lean += 0.03 * b;
-        const view = !flip || u >= 1 ? 0 : u < 0.5 ? lerp(v0, 1, smooth(2 * u)) : 1 - smooth(2 * u - 1);
+        const view = !flip || u >= 1 ? 0 : u < 0.5 ? lerp(v0, mid, smooth(2 * u)) : mid * (1 - smooth(2 * u - 1));
         return mkState(S, E.x, flip && u >= 0.5 ? -E.facing : E.facing, { view, life: u >= 1 ? smooth((t - end) / 0.6) : 0 });
       } };
     }
     // how far the person is turned to the camera: 0 = the usual view, 1 = facing it. turn(to=front) holds until they move off.
-    const VIEWS = { front: 1, threequarter: 0.45, side: 0 };
-    const viewEvs = !ch.human ? [] : evs.filter(e => e.name === 'turn' ? 1 : e.args && (e.args.with || (e.channel === 'body' && e.args.to !== undefined && e.args.to !== null))).map(e => ({ t: e.name === 'turn' && !VIEWS.hasOwnProperty(e.args.to) ? e.t + TURN / 2 : e.t, d: e.name === 'turn' ? (VIEWS.hasOwnProperty(e.args.to) ? TURN : TURN / 2) : 0.4, v: e.name === 'turn' ? VIEWS[e.args.to] || 0 : 0 }));
+    // Below 0 the back is turned to the camera: -0.45 at an angle, -1 straight from behind (docs/PEOPLE.md, "Seen from behind").
+    const VIEWS = { front: 1, threequarter: 0.45, side: 0, backquarter: -0.45, back: -1 };
+    const viewEvs = !ch.human ? [] : evs.filter(e => e.name === 'turn' ? 1 : e.args && (e.args.with || (e.channel === 'body' && e.args.to !== undefined && e.args.to !== null) || e.args.view)).map(e => ({ t: e.name === 'turn' && !VIEWS.hasOwnProperty(e.args.to) ? e.t + TURN / 2 : e.t, d: e.name === 'turn' ? (VIEWS.hasOwnProperty(e.args.to) ? TURN : TURN / 2) : 0.4, v: e.name === 'turn' ? VIEWS[e.args.to] || 0 : VIEWS[e.args.view] || 0 }));
+    { let v = 0; for (const e of viewEvs) { if ((e.v < 0 || v < 0) && e.d !== TURN / 2) e.d = Math.max(e.d, 0.4 + 0.35 * Math.abs(e.v - v)); v = e.v; } }   // showing the back takes a little longer
+    const turnTime = t => { const e = viewEvs.find(q => q.t === t); return e ? Math.max(TURN, e.d) : TURN; };
+    const viewOf = (t, st) => { const v = viewAt(t), w = st.view || 0; return v < 0 && w <= 0 ? Math.min(v, w) : Math.max(v, w); };
+    const putView = (pose, v) => { if (v > 0.001) pose.view = v; else if (v < -0.001) pose.back = -v; };
+    // ---- walking in depth. st.z = metres farther from the camera than the line the people stand on; the camera is DCAM metres
+    // in front of that line and EYE above the floor: people get smaller and their feet rise toward the horizon of the scenery (env.horizon, px on the page).
+    const DCAM = 8, PXM = k / 0.3286, EYE = ch.human && isFinite(env.horizon) ? clamp((groundAt(env.x) - env.horizon) / PXM, 0.1, 6) : 0.9, shrink = z => DCAM / (DCAM + z);
+    // the same walk as from the side, along a line of its own; `list` covers the way from x0 to xe there
+    function inDepth(list, ev, cur, prev) {
+      const vw = ev.args.view, early = list[0].early && prev ? prev.at(list[0].t0) : cur, z0 = early.z || 0, X0 = early.x, last = list[list.length - 1], a = list[0].at(list[0].t0).x, way = last.at(last.end).x - a || 1, P = ev.depth;
+      for (const s of list) { const at = s.at; s.at = t => { const st = at(t), u = (st.x - a) / way; st.z = P.z(u, z0); st.x = P.x(u, z0, X0); st.y = groundAt(st.x); st.slope = true; return st; }; }
+      void vw; return list;
+    }
+    // how far, and where: { way: px to walk, z(u), x(u) }
+    function depthWay(ev, cur) {
+      const vw = ev.args.view, z0 = cur.z || 0, far = Math.abs(+ev.args.far || 0), run = ev.name === 'run', to = ev.args.to === undefined ? cur.x : resolvePlace(ev.args.to, ev.t)[0], dx = to - cur.x;
+      if (vw === 'backquarter') { const side = 0.70, deep = 0.82, dir = Math.sign(dx) || cur.facing, z1 = (DCAM + z0) * Math.exp(Math.abs(dx) * deep / (side * PXM * DCAM)) - DCAM; return { dir, way: (z1 - z0) / deep * PXM, z: (u, z) => z + (z1 - z0) * u, x: (u, z, x) => x + (Math.log((DCAM + z + (z1 - z0) * u) / (DCAM + z)) / Math.log((DCAM + z1) / (DCAM + z0)) || 0) * (to - x) }; }
+      const d = vw === 'back' ? far || Math.max(run ? 6 : 3, Math.abs(dx) / PXM * 2) : -Math.max(0, Math.min(far || (z0 > 0.3 ? z0 : 2), z0 + 4.5)), full = Math.hypot(d, dx / PXM);
+      return { dir: cur.facing, way: full * PXM, z: (u, z) => z + d * u, x: (u, z, x) => x + (to - x) * u };
+    }
+    // everything else that happens away from the line: the same movement, smaller on the page
+    function atDepth(list, cur) { const z = cur.z, q = shrink(z), X0 = cur.x; for (const s of list) { const at = s.at; s.at = t => { const st = at(t), g0 = groundAt(st.x), x = X0 + (st.x - X0) * q; st.y = groundAt(x) + (st.y - g0) * q; st.x = x; st.z = z; st.slope = true; return st; }; } return list; }
     function viewAt(t) { let v = 0; for (const e of viewEvs) { if (e.t > t) break; v = lerp(v, e.v, smooth((t - e.t) / e.d)); } return v; }
     // gestures that say where the arms go in depth: cross (folded), hips, out (open wide), in (at the face), clap, two (both hands on a thing).
     // `depth` may also be a function (seconds since the start, args, length) => gestures, for hands that keep moving
@@ -1149,7 +1177,7 @@
       const bi = cv ? 0 : spec.blendIn || 0, tg0 = t, tEnd = t + T + settle;
       const Sentry = E.S;
       const S1 = params.stride * L * sq;
-      list.push({ t0: tg0, end: tEnd, gait: true, early: !!cv, carry: skidP || g ? null : { cut, phase: tt => phase(tt - tg0), gaitS, rate, duty: d, S: S1 }, at(tt) {
+      list.push({ t0: tg0, end: tEnd, gait: true, early: !!cv, carry: skidP || g ? null : { cut, phase: tt => phase(tt - tg0), gaitS, rate, duty: d, S: S1, run: p.run || 0 }, at(tt) {
         const tau = tt - tg0;
         let St;
         if (mix && tau < mix.T) St = mix(tau);
@@ -1177,7 +1205,7 @@
           St = trans(gEnd, standS, u, 'back');
           St.lean += (spec.stopLean || 0) * D2R * Math.sin(Math.PI * u) * (1 - 0.5 * u);
         }
-        return mkState(St, E.x, E.facing, { life: tau > T + settle ? smooth((tau - T - settle) / 0.6) : 0, gait: tau <= T, gaitKind: spec.gait });
+        return mkState(St, E.x, E.facing, { life: tau > T + settle ? smooth((tau - T - settle) / 0.6) : 0, gait: tau <= T, gaitKind: spec.gait, pace: ch.human ? { ahead: (q, late) => gaitS(phase(clamp(tau - late, 0, skidP ? Infinity : T)) + q), ph: phase(Math.min(tau, skidP ? Infinity : T)), run: cv ? lerp(cv.run, p.run || 0, smooth(tau / 0.7)) : p.run || 0, duty: d, w: Math.min(cv ? 1 : smooth(tau / 0.4), smooth((T - tau) / 0.35)) } : undefined });
       } });
       if (skidP) {
         const gs = list[list.length - 1];
@@ -1274,8 +1302,13 @@
       const cur = bodyAt(ev.t), prevSeg = segAt(ev.t);
       const spec = ev.spec;
       let list = [];
-      if (ev.name === 'walk' || ev.name === 'run' || ev.name === 'sneak') {
-        list = gaitSegs(spec, ev.t, cur, resolvePlace(ev.args.to, ev.t)[0], ev.args.speed, ev.args.steps, ev.args.end, prevSeg, ev.args);
+      const away = ch.human && cur.z ? shrink(cur.z) : 1, goal = () => { const x = resolvePlace(ev.args.to, ev.t)[0]; return away === 1 ? x : cur.x + (x - cur.x) / away; };
+      if ((ev.name === 'walk' || ev.name === 'run') && ev.args.view) {
+        ev.depth = depthWay(ev, cur);
+        list = gaitSegs(spec, ev.t, cur, cur.x + ev.depth.dir * ev.depth.way, ev.args.speed, ev.args.steps, ev.args.end, prevSeg, ev.args);
+        if (list.length) inDepth(list, ev, cur, prevSeg);
+      } else if (ev.name === 'walk' || ev.name === 'run' || ev.name === 'sneak') {
+        list = gaitSegs(spec, ev.t, cur, goal(), ev.args.speed, ev.args.steps, ev.args.end, prevSeg, ev.args);
       } else if (ev.name === 'enter') {
         const fx = offX(ev.args.from);
         const st = Object.assign({}, cur, { x: fx, facing: ev.args.from === 'right' ? -1 : 1 });
@@ -1284,8 +1317,8 @@
         if (!list.length) list = [{ t0: ev.t, end: ev.t, at: () => mkState(st.S, fx, st.facing) }];
       } else if (ev.name === 'jump') {
         const useClip = spec.clip && prepClip(spec.clip) && ev.args.pose !== 'leap' && !gridAt(ev.t);
-        list = useClip ? jumpClipSegs(spec, ev.t, cur, resolvePlace(ev.args.to, ev.t)[0], ev.args.height, prevSeg)
-          : jumpSegs(spec, ev.t, cur, resolvePlace(ev.args.to, ev.t)[0], ev.args.height, ev.args.pose);
+        list = useClip ? jumpClipSegs(spec, ev.t, cur, goal(), ev.args.height, prevSeg)
+          : jumpSegs(spec, ev.t, cur, goal(), ev.args.height, ev.args.pose);
       } else if (ev.name === 'turn') {
         list = [ch.human && VIEWS.hasOwnProperty(ev.args.to) ? stepRound(ev.t, cur, 0) : turnSeg(ev.t, cur, prevSeg)];
       } else if (spec.user) {
@@ -1314,6 +1347,7 @@
         list = [keyedSeg(ev.t, cur, spec.keys || [STAND], ev.args, { loop: spec.loop })];
       }
       if (!list.length) list = [keyedSeg(ev.t, cur, [Object.assign({}, STAND, { x: null, near: null, far: null, dur: 0.3 })], {})];
+      if (away !== 1 && !ev.depth) atDepth(list, cur);
       // the first sub-segment starts at the event time
       if (!list[0].early) list[0].t0 = ev.t;
       for (const s of list) segs.push(s);
@@ -1387,7 +1421,7 @@
         at = [shT[0] + (w0[0] - s0[0]) * MET, shT[1] + (w0[1] - s0[1]) * MET];
       }
       const c = [at[0] + G.off[0], Math.max(G.h / 2, at[1] + G.off[1])];
-      return { c, size: [G.w, G.h, G.d], tilt: clamp((Math.atan2(up[0], up[1])) / D2R * 0.5, -10, 10) * q, view: pose.view || 0 };
+      return { c, size: [G.w, G.h, G.d], tilt: clamp((Math.atan2(up[0], up[1])) / D2R * 0.5, -10, 10) * q, view: pose.view || (pose.back ? -pose.back : 0) };
     }
 
     // persistent hold layer + transient gestures (each new gesture blends over the previous one)
@@ -1658,6 +1692,7 @@
         for (const s of SIDES) if (mv.fist > 0.5 && S.hands[s] === 'relaxed') S.hands[s] = 'fist';
       }
       const aimS = { near: false, far: false }, gestReach = [];
+      if (st.pace) st.pace.arms = { near: S.arms.near.slice(), far: S.arms.far.slice() };   // what the walk alone does with the arms
       // ---- arms layers ----
       const add = { lean: 0, head: 0, twist: 0, h: 0, neck: 0, bend: 0, turn: 0 };
       let heldInfo = null;
@@ -2321,11 +2356,23 @@
       }
       return { fing, wrist };
     }
+    // A walk away from the camera or toward it: what a view from behind or from the front has to show of the step.
+    // arms: how far each hand is swung forward (-1 back .. 1 forward); over: the foot that carries the weight (1 near, -1 far);
+    // free: how much of each arm still follows the walk and is not busy with something else; w: eased in and out with the walk.
+    function strideOf(st, S, busyArm) {
+      const q = st.pace; if (!q || !(q.w > 0) || !q.arms) return null;
+      const a = TAU * q.ph, early = 0.25 * q.run, c = -Math.cos(a + TAU * early - 0.12), free = SIDES.map((s, i) => s === busyArm || busyArm === 'both' ? 0 : q.free[i]);
+      // running, the hands follow the thighs, which lead the feet by a quarter of the cycle: seen from behind or from the front that shows
+      if (early) { const g = q.w * Math.min(1, 2 * q.run), A = q.ahead(0, 0.055).arms, B = q.ahead(early, 0), C = B.arms; S.twist += (B.twist - q.ahead(0, 0).twist) * g;   // 0.055 s: how late the loose arms are
+         SIDES.forEach((s, i) => { for (const j of [0, 1]) S.arms[s][j] += (C[s][j] - A[s][j]) * g * free[i] * (AGE === 1 ? 0.5 : 1); }); }
+      return { w: q.w, run: q.run, arms: [c, -c], over: Math.cos(a - Math.PI * q.duty), free };
+    }
     function sample(t) {
       t = Number(t);
       if (!isFinite(t)) t = 0;
       const c = core(t);
       const st = c.st, S = c.S;
+      if (st.pace && st.pace.arms) { const q = st.pace; q.free = SIDES.map(s => 1 - smooth((Math.abs(wrapA(S.arms[s][0] - q.arms[s][0])) + Math.abs(wrapA(S.arms[s][1] - q.arms[s][1])) - 0.6) / 0.6)); }
       const sim = useSim ? simOffsets(t, st.facing) : null;
       if (sim) {
         const o = sim.off, ka = SPR.arms, kh = SPR.head, kt = SPR.torso;
@@ -2344,6 +2391,7 @@
         if (ch.body) clearArms(st, S);
       }
       const cane = CANE ? caneAt(t, st, S) : null;
+      const stride = st.slope ? strideOf(st, S, c.carry ? 'both' : cane ? 'near' : c.held && c.held.side) : null;
       const pose = poseOf(Object.assign({}, st, { S }));
       if (sim && sim.off[7]) pose.skirtSway = sim.off[7];
       if (cane) pose.cane = cane;
@@ -2377,7 +2425,7 @@
       if (hd) { pose.fingers = hd.fing; for (const s of SIDES) pose.arms[s].wrist += hd.wrist[s]; }
       pose.squash = S.squash.slice();
       let box = null;
-      if (c.carry) { if (ch.human) { const v = Math.max(viewAt(t), st.view || 0); if (v > 0.001) pose.view = v; } box = carryPose(pose, st, c.carry); }
+      if (c.carry) { if (ch.human) putView(pose, viewOf(t, st)); box = carryPose(pose, st, c.carry); }
       const chains = {};
       if (sim && simNames.length) {
         const sol = CharRig.solve(ch, pose);
@@ -2402,8 +2450,10 @@
         held = { prop: c.held.prop, how: c.held.how, joint: sp, angle: tilt, handAngle: hd, hand: side, flip: st.facing };
         if (c.held.carry && box) held.carry = box;
       }
-      if (ch.human) { const v = Math.max(viewAt(t), st.view || 0); if (v > 0.001) pose.view = v; let gs = gestAt(t); const tk = says.length ? talkAt(t) : null; if (tk && tk.E > 0.002 && tk.T.amp + (tk.T.mouthHand ? 1 : 0) > 0) { gs = gs || {}; if (tk.T.mouthHand) gs.mouth = smooth(clamp(1.5 * tk.E - 0.3, 0, 1)); else { let q = 0; for (const e of evs) if ((e.channel === 'arms' || e.spec.user) && t > e.t - 0.3 && t < endOf[e.i] + 0.3) q = Math.max(q, Math.min(smooth((t - e.t + 0.3) / 0.3), smooth((endOf[e.i] + 0.3 - t) / 0.3))); gs.clear = clamp(tk.E * 2, 0, 1) * (1 - q); } } if (gs) pose.gest = gs; }
-      return { time: t, x: st.x, y: st.y, facing: st.facing, pose, swaps, held, scale: k, height: H * k, offstage: !!st.offstage, mood: moodAt(t), airborne: !!st.airborne, resting: pose.root[1] < (Math.abs(pose.spineLean || 0) > 0.9 ? 5 : 1.3) * pr.radius.hip,   // resting: the seat or the belly carries the weight
+      if (ch.human) { putView(pose, viewOf(t, st)); let gs = gestAt(t); const tk = says.length ? talkAt(t) : null; if (tk && tk.E > 0.002 && tk.T.amp + (tk.T.mouthHand ? 1 : 0) > 0) { gs = gs || {}; if (tk.T.mouthHand) gs.mouth = smooth(clamp(1.5 * tk.E - 0.3, 0, 1)); else { let q = 0; for (const e of evs) if ((e.channel === 'arms' || e.spec.user) && t > e.t - 0.3 && t < endOf[e.i] + 0.3) q = Math.max(q, Math.min(smooth((t - e.t + 0.3) / 0.3), smooth((endOf[e.i] + 0.3 - t) / 0.3))); gs.clear = clamp(tk.E * 2, 0, 1) * (1 - q); } } if (gs) pose.gest = gs; }
+      const q = st.z ? shrink(st.z) : 1, y = st.z ? st.y - (1 - q) * EYE * PXM : st.y;   // smaller and higher on the page with every metre
+      if (held && st.z) held.joint = [st.x + (held.joint[0] - st.x) * q, y + (held.joint[1] - st.y) * q];
+      return { ...(st.slope || pose.back ? { z: st.z || 0, slope: EYE / (DCAM + (st.z || 0)), eye: EYE, lift: st.y - y, stride } : null), time: t, x: st.x, y, facing: st.facing, pose, swaps, held, scale: k * q, height: H * k * q, offstage: !!st.offstage, mood: moodAt(t), airborne: !!st.airborne, resting: pose.root[1] < (Math.abs(pose.spineLean || 0) > 0.9 ? 5 : 1.3) * pr.radius.hip,   // resting: the seat or the belly carries the weight
        
         contacts: c.contacts && c.contacts.length ? c.contacts : null };
     }
@@ -2450,7 +2500,7 @@
       // this actor's spoken lines (stressed syllables, phrase ends) and where it is, for the listeners
       lines: () => says.map(q => ({ t: q.t, dur: q.dur, ends: q.ph.map(p => Math.min(p[1], q.t + q.dur)),
         stress: CharSpeech && CharSpeech.beatTimes ? CharSpeech.beatTimes(q.cues, 0.45).map(v => q.t + v) : [] })),
-      place(t) { const st = bodyAt(t); return { x: st.x, y: st.y, h: H * k, offstage: !!st.offstage }; },
+      place(t) { const st = bodyAt(t), q = st.z ? shrink(st.z) : 1; return { x: st.x, y: st.z ? st.y - (1 - q) * EYE * PXM : st.y, h: H * k * q, offstage: !!st.offstage }; },
       sample,
       end(i) { return endOf[i] !== undefined ? endOf[i] : (events && events[i] && isFinite(+events[i].t) ? +events[i].t : 0); },
       diagnostics,

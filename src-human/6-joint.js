@@ -13,7 +13,7 @@ function joined(a, i, all, low, r, trunk, paint, to = 2) {
   g.save(); g.clip({ d: HUGE + J }, 'evenodd'); form(all, line); g.restore();
   g.save(); trunk.forEach(outside); form(all, line); g.restore();
   form(all, { fill: paint.fill, lw: 0, sh: 0 }); if (paint.details) paint.details();
-  const inner = (i === 1) !== (LX < 0), rim = () => form(all, { fill: 'rgba(0,0,0,0)', lw: 0, sh: 0, rim: paint.rim, rw: (paint.rw || 3.4) * WEIGHT });   // inner: the side toward the trunk is the shaded one
+  const inner = (i === (REAR ? 0 : 1)) !== (LX < 0), rim = () => form(all, { fill: 'rgba(0,0,0,0)', lw: 0, sh: 0, rim: paint.rim, rw: (paint.rw || 3.4) * WEIGHT });   // inner: the side toward the trunk is the shaded one
   const taper = inner || hang < 0.45;   // a raised arm is shaded underneath, where it meets the trunk
   g.save(); if (taper) clipTo(all); else { const o = LX < 0 ? -1 : 1, x0 = s0[0] + o * r[0] * 0.2 * cam.s, x1 = s0[0] + o * R * 1.6; g.clip({ d: HUGE + poly([[x0, s0[1] - R * 1.6], [x1, s0[1] - R * 1.6], [x1, Math.max(end[1], s0[1] + R)], [x0, Math.max(end[1], s0[1] + R)]]) }, 'evenodd'); }
   if (paint.details) { form(all, { fill: paint.fill, lw: 0, sh: 0 }); paint.details(); }   // skin shade multiplies, so it needs the skin inside the same clip
@@ -44,10 +44,15 @@ function bareChestLines(X, S, T) { const c = rgba(C.skinD, 0.55), w = S.rib.w, q
   for (const s of [1, -1]) { stroke([pt(X.front(1.0, s * 0.022 * q, 0.004)), pt(X.front(0.985, s * S.shW * 0.42, 0.004)), pt(X.front(1.01, s * S.shW * 0.80, 0.004))], k, c, 0.05);
     stroke([pt(X.front(0.70, s * w * 1.55, 0.004)), pt(X.front(0.61, s * w * 1.05, 0.004)), pt(X.front(0.60, s * w * 0.55, 0.004)), pt(X.front(0.635, s * w * 0.12, 0.004))], k * 1.1, c, 0.05); }
   g.restore(); }
+// the back: the spine, the edges of the shoulder blades and two small lines at the waist
+function bareBackLines(X, S, T) { const c = rgba(C.skinD, 0.5), w = S.rib.w, k = LW() * 0.95, E = (u, z) => pt(X.front(u, z, 0.004)); g.save(); clipTo(X.torso());
+  stroke([E(0.90, 0), E(0.6, 0), E(0.34, 0), E(0.12, 0)], k * 1.1, c, 0.05);
+  for (const s of [1, -1]) { stroke([E(0.90, s * w * 0.75), E(0.78, s * w * 0.55), E(0.68, s * w * 0.80), E(0.66, s * w * 1.25)], k, c, 0.05); stroke([E(0.16, s * w * 0.55), E(0.10, s * w * 0.42), E(0.05, s * w * 0.45)], k * 0.9, c, 0.05); }
+  g.restore(); }
 function bareArm(a, i, B) {
   const t = B.arm, z = Math.sqrt(t), F = handFrame(a.hel || a.el, a.wr, i, { turn: a.hand.turn + (a.turn || 0), flex: a.hand.flex, dev: a.dev || 0 }), hd = hand3(F, a.hand, B.hand), at = L => sw(L.map(([u, r]) => R4(at3(a.sh, a.el, u), r * t)), 18);
   const fore = sw([R4(a.el, 0.037 * t), R4(at3(a.el, a.wr, 0.26), 0.041 * t), R4(at3(a.el, a.wr, 0.7), 0.030 * z), R4(a.wr, 0.0245 * z)], 16), up = [[0.46, 0.0455], [0.66, 0.0455], [0.88, 0.038], [1, 0.037]];
-  joined(a, i, [at([[0, 0.050], [0.24, 0.0535], ...up]), fore, ...hd.all], [shadeTop(a, u => (u < 0.24 ? 0.0535 : u < 0.66 ? 0.0455 : 0.038) * t), fore, ...hd.all], [0.0535 * t, 0.0455 * t], B.bare, { fill: C.skin, details: () => hd.details(), shade: P => tint(P, 0.020), rim: C.rim });
+  joined(a, i, [at([[0, 0.050], [0.24, 0.0535], ...up]), fore, ...hd.all], [shadeTop(a, u => (u < 0.24 ? 0.0535 : u < 0.66 ? 0.0455 : 0.038) * t), fore, ...hd.all], [0.0535 * t, 0.0455 * t], B.bare, { fill: C.skin, details: () => (B.stub || hd.details()), shade: P => tint(P, 0.020), rim: C.rim });
   return F;
 }
 // ---------- sleeves: r = the sleeve's radii, to = its length, c = its cloth, trunk = the garment it is sewn to

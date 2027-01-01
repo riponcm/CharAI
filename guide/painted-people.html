@@ -114,8 +114,31 @@ actor Tilda = painted tilda at 900 facing left
 <span class="s-k">5</span>    <span class="s-n">Raj</span>: say(<span class="s-s">&quot;Hot tea, fresh from the pot!&quot;</span>)</code></pre><button type="button" class="s-copy">Copy</button></div>
 <div class="s-code"><pre tabindex="0"><code>node tools/painted.cjs render tea.char tea.mp4
 node tools/painted.cjs shot tea.png tea.char 2.6</code></pre><button type="button" class="s-copy">Copy</button></div>
-<p>Add <code>--people=&lt;folder&gt;</code> to use your own files, <code>--size=1080x1920</code> for a tall video, <code>--background=none|paper|#rrggbb</code> instead of the hills, and <code>--fps=30</code>.</p>
+<p>Add <code>--people=&lt;folder&gt;</code> to use your own files, <code>--size=1080x1920</code> for a tall video, <code>--background=none|paper|#rrggbb</code> instead of the hills, and <code>--fps=30</code>. <code>--blur</code> adds the motion blur of a film camera to <code>render</code> (see <a href="char-script.html"><code>docs/AUTHORING.md</code></a>).</p>
 <p>These actions were looked at on several bodies: <code>walk</code> <code>run</code> <code>turn</code> <code>wave</code> <code>hi</code> <code>nod</code> <code>shakehead</code> <code>clap</code> <code>cheer</code> <code>dance</code> <code>disco</code> <code>twist</code> <code>armsup</code> <code>jumpjoy</code> <code>yawn</code> <code>shrug</code> <code>sigh</code> <code>handsonhips</code> <code>bow</code> <code>lookaround</code> <code>explain</code> <code>stomp</code> <code>stepback</code> <code>gasp</code> <code>fistpump</code> <code>crouch</code> <code>sit(on=130)</code> <code>say</code> <code>face</code>. Others run, but a hand may miss its place, so look at the picture first. <code>sit(on=130)</code> is a seat 43 cm high; a tree stump is drawn under the person. Turn a person to <code>threequarter</code> or <code>front</code> before they wave.</p>
+<h3 id="from-behind">From behind</h3>
+<p>People can turn their back to the camera, stay like that, turn round again, and walk away.</p>
+<div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;Goodbye&quot;</span> 11s
+actor Mara = painted mara at 0
+<span class="s-k">0</span>    <span class="s-n">Mara</span>: turn(to=threequarter), wave()
+<span class="s-k">3.5</span>  <span class="s-n">Mara</span>: turn(to=back)
+<span class="s-k">5</span>    <span class="s-n">Mara</span>: walk(view=back, far=3)
+<span class="s-k">9</span>    <span class="s-n">Mara</span>: turn(to=front)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Write</th><th scope="col">You see</th></tr></thead><tbody>
+<tr><td><code>turn(to=back)</code></td><td>the back. It holds until the next <code>turn</code>, or a walk or run without <code>view</code></td></tr>
+<tr><td><code>turn(to=backquarter)</code></td><td>the back and a little of the side; good for somebody who looks at something far away</td></tr>
+<tr><td><code>turn(to=front)</code>, <code>turn(to=side)</code> and so on</td><td>they turn round again, in small steps</td></tr>
+<tr><td><code>walk(view=back, far=3)</code>, <code>run(view=back, far=8)</code></td><td>they go away from the camera and get smaller; <code>far</code> is metres</td></tr>
+<tr><td><code>walk(view=front, far=3)</code>, <code>run(view=front, far=8)</code></td><td>they come back toward the camera and get bigger</td></tr>
+<tr><td><code>walk(to=900, view=backquarter)</code></td><td>they go away and to the side</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>turn()</code> with nothing inside still means: face the other way, left or right.</li>
+<li><code>view=back</code> and <code>view=front</code> go into the picture and out of it, not across it. Add <code>to=</code> if they should also drift to another place on the page. They stay at the distance they reached: <code>view=front</code> brings them back.</li>
+<li>The arms swing against the legs, and the hips and shoulders tilt with each step. Nothing to write for it. A busy hand does not swing.</li>
+<li>Nobody has a face from behind. Turn them round before they speak.</li>
+<li>Look at a person from behind: <code>node tools/painted.cjs look out.png tilda --back</code>.</li>
+</ul>
 <p>In a web page, load <code>dist/char.js</code>, then <code>dist/char-painted.js</code>:</p>
 <div class="s-code"><pre tabindex="0"><code>const film = CharPainted.film(script, { width: 1280, height: 720 });
 film.draw(canvas, 2.5);   // paints the moment 2.5 s; film.duration, film.problems</code></pre><button type="button" class="s-copy">Copy</button></div>
@@ -126,7 +149,7 @@ film.draw(canvas, 2.5);   // paints the moment 2.5 s; film.duration, film.proble
 <li>Write <code>&lt;name&gt;.json</code>. The file name and <code>&quot;name&quot;</code> are the same, lower-case letters only.</li>
 <li>Run <code>node tools/painted.cjs check &lt;name&gt;.json</code>. It names every mistake and lists the words that are allowed. Fix until it says <code>ok</code>.</li>
 <li>Run <code>node tools/painted.cjs look out.png &lt;name&gt;.json</code> and look at the picture: side, three-quarter, front, a wave, two steps and the face up close. Add names to compare: <code>node tools/painted.cjs look out.png mine.json tilda amos</code>.</li>
-<li>Go through the checklist at the end, change the file, look again. Two or three rounds are normal.</li>
+<li>Go through the checklist at the end, change the file, look again. Two or three rounds are normal. Then look once with <code>--back</code>.</li>
 </ol>
 <h2 id="a-complete-example">A complete example</h2>
 <div class="s-code"><pre tabindex="0"><code>{ &quot;name&quot;: &quot;oda&quot;, &quot;note&quot;: &quot;a woman of 72 who sells apples&quot;,
@@ -213,7 +236,7 @@ film.draw(canvas, 2.5);   // paints the moment 2.5 s; film.duration, film.proble
 <h2 id="checklist">Checklist</h2>
 <ul>
 <li>Can you tell the age and the job from the outline alone?</li>
-<li>Same person from all three sides? Hair, hat and beard must agree.</li>
+<li>Same person from all sides, also from behind? Hair, hat and beard must agree.</li>
 <li>Is the face different from the people in <code>src-painted/people/</code>?</li>
 <li>Do they stand straight: ear, shoulder, hip and ankle on one line?</li>
 <li>Are both hands visible and free of the clothes? Is any body part showing through cloth?</li>
@@ -221,7 +244,7 @@ film.draw(canvas, 2.5);   // paints the moment 2.5 s; film.duration, film.proble
 </ul>
 <h2 id="know-the-limits">Know the limits</h2>
 <ul>
-<li>Side, three-quarter and front views only: no back view. Between two views the head melts into the other drawing for a few frames.</li>
+<li>Between two views the head melts into the other drawing for a few frames.</li>
 <li>Two people touching, holding and carrying are not built.</li>
 <li>Painting takes longer than the normal drawing: one or two people run smoothly in a page, a crowd is for video.</li>
 <li>There is no word for mood. The film sets it: <code>face(happy)</code>, <code>face(proud)</code>, <code>face(sad)</code>.</li>

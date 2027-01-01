@@ -1,6 +1,6 @@
 ---
 name: charai
-description: Animate 2D cartoon people and animals from a text script. Use when the user wants to animate a character or animal (dog, cat, bird, tiger, elephant, snake), make a short film or cartoon of people walking, running, talking, turning to the camera, hugging, waving or carrying a box, two characters acting together, lip sync a line, write or fix a .char file, design a character (a fat chef, a child, an elder, an animal), add an action such as a cartwheel, render to MP4, transparent WebM, ProRes, PNG frames or animated SVG, or put characters over Remotion, HyperFrames or a web page. Deterministic engine, Node only. Draws characters only; no scenery, no 3D, no back view.
+description: Animate 2D cartoon people and animals from a text script. Use when the user wants to animate a character or animal (dog, cat, bird, tiger, elephant, snake), make a short film or cartoon of people walking, running, talking, turning to the camera, hugging, waving or carrying a box, two characters acting together, lip sync a line, write or fix a .char file, design a character (a fat chef, a child, an elder, an animal), add an action such as a cartwheel, render to MP4, transparent WebM, ProRes, PNG frames or animated SVG, or put characters over Remotion, HyperFrames or a web page. Deterministic engine, Node only. Draws characters only; no scenery, no 3D.
 ---
 
 # CharAI
@@ -74,7 +74,7 @@ Copy it to `films/<name>/film.char`, change cast, places and times, then check a
 1. Make `films/<name>/film.char`: header, then timed lines. Start from a scene or `examples/skill-demo.char`. Only a character you draw yourself goes in `films/<name>/skins/` or `puppets/`.
 2. Check: `node tools/check.cjs films/<name> --timeline`. Success: `OK: 0 errors`. Fix every ERROR, read every WARNING. `--timeline` prints real end times.
 3. Look: `node tools/sheet.cjs films/<name> sheet.png --n=12`, open it. Every actor visible, nobody inside another.
-4. Render: `node tools/render.cjs films/<name> out.mp4 --fps=24 --bg=warm` (`--bg` paints a plain backdrop; without it the background of the MP4 is dark; `--scale=1.5` gives 1920x1080).
+4. Render: `node tools/render.cjs films/<name> out.mp4 --fps=24 --bg=warm` (`--bg` paints a plain backdrop; without it the background of the MP4 is dark; `--scale=1.5` gives 1920x1080; `--blur` adds film motion blur for running, fights and dances, three to five times slower).
 
 `examples/skill-demo.char`:
 
@@ -119,7 +119,7 @@ Calls on one line start together and use different channels. Actor channels: `bo
 
 | Group | Calls (required arguments first) |
 | --- | --- |
-| moving | `walk(to, speed=1, gait=stroll\|hurry\|trudge\|carry)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` (other way) `turn(to=front\|threequarter\|side)` `bounce(times=3)` |
+| moving | `walk(to, speed=1, gait=stroll\|hurry\|trudge\|carry)` `run(to, speed=1, end=stop\|skid)` `sneak(to)` `enter(from=left)` `jump(to, height=1)` `turn()` (other way) `turn(to=front\|threequarter\|side\|backquarter\|back)` `walk(view=back, far=4)` (away from the camera; `view=front` toward it, also on `run`) `bounce(times=3)` |
 | poses | `idle()` `stand()` `kneel()` `crouch()` `sit(on=0)` `recoil()` |
 | gestures | `wave(hand=near\|far\|both)` `hi()` `point(at, for=1.5)` `reach(at, for=1.2)` `cheer()` `jumpjoy()` `bow()` `shrug()` `clap(times=4, beat=0.34)` `dance()` `disco()` `twist()` `armsup()` (the four dances: write `for=4`, `8`, `12`; one beat is 0.5 s) `skip()` `thumbsup()` `namaste()` `bless(for=2)` `meditate()` (sits cross-legged) `playflute(for=3)` `salute()` `think()` `yawn()` `cry()` `gasp()` `laugh()` `facepalm()` `armscrossed()` `handsonhips()` `count(n=3)` `explain(for)` `beckon()` `dismiss()` `shakehead()` `tantrum()` `stumble()` `tripfall()` (all files in `actions/`) |
 | with a thing in `wear.hold` | `ready(for=2)` `swing(times=1, hands=2)` (the blow lands after 0.7 to 1.2 s, later for the heavy and old) `sweep(for=3)` (a broom): both hands on the sword, axe, staff or broom; `dribble(for=3)` a basketball; `throwball()` a football, baseball or basketball; `playtrumpet(for=3)` |
@@ -233,7 +233,7 @@ Big faces, lively hands and planned footsteps, for stories where people act. It 
 
 - Ready people: `krishna radha balram yashoda shiva parvati ganesha kartikeya juno indra deva1 deva2 deva3 asuraking asura1 asura2 asura3`. Animals: `calf cow nandi peacock mouse`.
 - Script: `film "Name" 12s`, `place courtyard evening`, `actor K = cartoon krishna at 0`, then `0.2 K: walk(to=400, mood=happy)`, `3 K: say("Hello!"), explain()`. 0 is the middle and the picture is 1920 wide. `node tools/cartoon.cjs list` prints every place, action, face, walk and thing to hold.
-- Film: `node tools/cartoon.cjs check film.char`, then `node tools/cartoon.cjs shot out.png film.char 1 4 8`, look at the hands and faces, then `node tools/cartoon.cjs render film.char out.mp4` (`--fps=48` when the camera follows a walk).
+- Film: `node tools/cartoon.cjs check film.char`, then `node tools/cartoon.cjs shot out.png film.char 1 4 8`, look at the hands and faces, then `node tools/cartoon.cjs render film.char out.mp4` (`--fps=48` when the camera follows a walk, `--blur` for film motion blur).
 - New person: read `docs/CARTOON.md`, write one small `.js` file, then `node tools/cartoon.cjs look out.png mine.js`.
 - Sacred characters: keep them warm and dignified. Never put them in jokes about religion, adverts or contests between religions.
 - Cartoon characters cannot share a script with normal or painted characters.
@@ -243,9 +243,9 @@ Big faces, lively hands and planned footsteps, for stories where people act. It 
 A second style with natural proportions and painted light. Use it when the user wants people who look less like a cartoon, and the film has one to four people who walk, talk, gesture, dance or sit. Not for hugs, props, carrying, animals or crowds: use the normal cast there.
 
 - Ready: `wren pip bram oda tilda amos kofi suki mara emil meera finn rosa leo raj amara` (`src-painted/people/*.json`).
-- In the script write `actor Raj = painted raj at 0`. 300 units are one metre. Turn people to `threequarter` or `front` before a wave.
+- In the script write `actor Raj = painted raj at 0`. 300 units are one metre. Turn people to `threequarter` or `front` before a wave. From behind: `turn(to=back)`, `turn(to=backquarter)`, `walk(view=back, far=3)` and back with `view=front` (metres).
 - New person: one JSON file. Read `docs/PAINTED.md`, copy the nearest file, then `node tools/painted.cjs check mine.json` and `node tools/painted.cjs look out.png mine.json`. Look at the hands, the standing pose and the face, change the file, look again.
-- Film: `node tools/painted.cjs shot out.png film.char 2.5`, then `node tools/painted.cjs render film.char out.mp4` (`--people=<folder>` for your own files).
+- Film: `node tools/painted.cjs shot out.png film.char 2.5`, then `node tools/painted.cjs render film.char out.mp4` (`--people=<folder>` for your own files, `--blur` for film motion blur).
 - Painted and normal characters cannot share one script.
 
 ## A new animal
@@ -290,7 +290,7 @@ Hand shapes for `hands:` relaxed open flat cup curl fist grip point pinch thumb 
 | --- | --- |
 | Web page | `node tools/build.cjs`, then `<script src="dist/char.js"></script><char-stage width="1280" height="720" skins="skins/kai.js" autoplay loop><script type="text/plain">film "x" 4s ...</script></char-stage>` |
 | Page-owned clock | `const m = Char.mount(el, { script, skins: CharSkins, width: 1280, height: 720 }); m.seek(t);` (load `dist/char.js` and the skin files first) |
-| MP4 | `node tools/render.cjs films/<name> out.mp4 --fps=24` (`--audio=voice.wav` adds sound) |
+| MP4 | `node tools/render.cjs films/<name> out.mp4 --fps=24` (`--audio=voice.wav` adds sound, `--blur` adds film motion blur) |
 | Transparent WebM | `node tools/export.cjs films/<name> out.webm --format=webm --fps=30` |
 | ProRes 4444 | `node tools/export.cjs films/<name> out.mov --format=mov` |
 | PNG sequence | `node tools/export.cjs films/<name> frames --format=png` |
@@ -336,7 +336,7 @@ Warnings do not fail the check. `camera wants x=5000 but stops at x=760` means t
 
 ## Limits
 
-- People turn between side, three-quarter and front; there is no back view and no walking toward the camera. Animals are side view except short turns.
+- New-look people turn to every side, also their back, and walk away from and toward the camera (`docs/PEOPLE.md`, "Seen from behind"). Classic characters are side view; animals are side view except short turns.
 - Flat cartoon characters; believable, not simulated, physics. No scenery beyond the one `hillside` set.
 - Not built: walking hand in hand, carrying a child, three or more people in one action, contact between animals.
 - Cartoon style: no back view, no hugs or handshakes in a script, flat ground only.

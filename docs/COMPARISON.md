@@ -16,7 +16,7 @@
 | Changing one moment afterwards | prompt again and regenerate; the rest may change too | edit one script line and render again; the same script always gives the same frames, so only what follows from your edit changes |
 | A scenery-rich one-off film (30-second silhouette, Opus) | 318,987 tokens, 24.7 minutes, and the better-looking film | 391,611 tokens, 35.7 minutes: CharAI lost |
 | Scenery, lighting, painted styles | whatever the agent or style library draws | none: characters only, the host supplies scenery |
-| Views and 3D | anything the agent can code | people turn between side, three-quarter and front; no back view, no 3D |
+| Views and 3D | anything the agent can code | new-look people turn between side, three-quarter, front and back; no 3D |
 
 These are single runs. The baseline's setup is not counted. The one-time cost of building the engine is on the evidence page and is not in these rows. The 5.9 to 6.3 KB is script plus new actions for episode 2 (2,349 + 3,551 and 2,054 + 4,264 bytes); the 28.6 to 29.1 KB is the baseline's animation code for the same episode.
 

@@ -400,7 +400,7 @@ If CharAI saved you a redraw, press **Star** at the top of this page. It is how 
 | Two 30-second episodes, Claude Opus | 532,368 tokens, 39 minutes | **477,333 tokens, 33 minutes** |
 | Changing one moment | regenerate; the rest may change | edit one line; only what follows from it changes |
 | A scenery-rich one-off film (silhouette, Opus) | **318,987 tokens, better-looking** | 391,611 tokens: CharAI lost |
-| Views and 3D | anything the agent can code | side, three-quarter and front; no back view, no 3D |
+| Views and 3D | anything the agent can code | side, three-quarter, front and back; no 3D |
 
 So use it when characters come back: series, explainers, stories, games. For a single film that is mostly scenery, it is not the cheaper way. The baseline's setup and the engine's own build cost are not counted. More: [`docs/COMPARISON.md`](docs/COMPARISON.md) and [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
 
@@ -434,7 +434,7 @@ It was built with Claude Code. For v1, Claude Fable 5.2 was architect, Claude Op
 No. A person is a list of choices: age, size, face, hair, clothes, colours. Motion comes from the engine's actions, which are a few key poses each.
 
 **What can't it do?**
-No back view, no walking toward the camera, no scenery, no 3D. Walking hand in hand and carrying a child are not built. Known faults: [`docs/KNOWN-ISSUES.md`](docs/KNOWN-ISSUES.md). Agents wrote all of the code; no person has reviewed it line by line.
+No scenery, no 3D. Walking hand in hand and carrying a child are not built. Known faults: [`docs/KNOWN-ISSUES.md`](docs/KNOWN-ISSUES.md). Agents wrote all of the code; no person has reviewed it line by line.
 
 **What licence is it under?**
 The engine is under the Apache License 2.0. The ready-made characters are under CC BY 4.0. It has no runtime dependencies.

@@ -103,11 +103,25 @@
 reviewed it line by line.</p>
 <h2 id="not-built">Not built</h2>
 <ul>
-<li><strong>Views.</strong> People turn between side, three-quarter and front. There is no back view and no walking toward the
-camera. Animals are side view apart from short turns.</li>
+<li><strong>Views.</strong> New-look people turn between side, three-quarter, front, back and back at an angle, and walk away from the
+camera and toward it. Classic characters are side view only, and animals are side view apart from short turns.</li>
 <li><strong>Actions between characters:</strong> walking hand in hand, lifting and carrying a child, pushing or pulling a heavy
 object, three or more people in one action, contact between animals (a chase never catches).</li>
 <li><strong>One airborne phase per action.</strong> A double hop needs two actions.</li>
+</ul>
+<h2 id="seen-from-behind">Seen from behind</h2>
+<ul>
+<li>Not every costume has a back of its own. Still wrong or too simple: the skeleton shows the same ribs as from the front;
+the armour of Anubis and the Monkey King repeats its front lines; Brahma's side faces do not turn; a strap corner of
+Zeus sticks out beside his neck; a very wide sleeve (the wizard) looks like a ball at a bent elbow.</li>
+<li>In the middle of a turn from the side to the back the head changes from one drawing to the other in one frame.</li>
+<li>In a run toward the camera the hand that swings back goes behind the body in one frame. At an angle
+(<code>view=backquarter</code>) the hips and shoulders tilt less than straight from behind.</li>
+<li>Painted: when Amara runs away, a large dark inside of her skirt shows.</li>
+<li>Hugs, handshakes and other actions with a partner go back to the side view and expect both people at the same distance.</li>
+<li><code>sneak</code>, <code>enter</code> and <code>jump</code> have no <code>view=</code>. <code>end=skid</code> is left out when <code>view=</code> is used.</li>
+<li>Scenery does not know about distance. On a hill or in front of a near wall people who walk far away can look as if they
+float; set the horizon or keep <code>far</code> small.</li>
 </ul>
 <h2 id="new-look-people-and-animals">New-look people and animals</h2>
 <ul>
@@ -203,6 +217,7 @@ assumed).</li>
 </article>
 <aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
 <li><a href="#not-built">Not built</a></li>
+<li><a href="#seen-from-behind">Seen from behind</a></li>
 <li><a href="#new-look-people-and-animals">New-look people and animals</a></li>
 <li><a href="#cartoon-style">Cartoon style</a></li>
 <li><a href="#painted-people">Painted people</a></li>

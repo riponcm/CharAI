@@ -5,11 +5,25 @@ reviewed it line by line.
 
 ## Not built
 
-- **Views.** People turn between side, three-quarter and front. There is no back view and no walking toward the
-  camera. Animals are side view apart from short turns.
+- **Views.** New-look people turn between side, three-quarter, front, back and back at an angle, and walk away from the
+  camera and toward it. Classic characters are side view only, and animals are side view apart from short turns.
 - **Actions between characters:** walking hand in hand, lifting and carrying a child, pushing or pulling a heavy
   object, three or more people in one action, contact between animals (a chase never catches).
 - **One airborne phase per action.** A double hop needs two actions.
+
+## Seen from behind
+
+- Not every costume has a back of its own. Still wrong or too simple: the skeleton shows the same ribs as from the front;
+  the armour of Anubis and the Monkey King repeats its front lines; Brahma's side faces do not turn; a strap corner of
+  Zeus sticks out beside his neck; a very wide sleeve (the wizard) looks like a ball at a bent elbow.
+- In the middle of a turn from the side to the back the head changes from one drawing to the other in one frame.
+- In a run toward the camera the hand that swings back goes behind the body in one frame. At an angle
+  (`view=backquarter`) the hips and shoulders tilt less than straight from behind.
+- Painted: when Amara runs away, a large dark inside of her skirt shows.
+- Hugs, handshakes and other actions with a partner go back to the side view and expect both people at the same distance.
+- `sneak`, `enter` and `jump` have no `view=`. `end=skid` is left out when `view=` is used.
+- Scenery does not know about distance. On a hill or in front of a near wall people who walk far away can look as if they
+  float; set the horizon or keep `far` small.
 
 ## New-look people and animals
 

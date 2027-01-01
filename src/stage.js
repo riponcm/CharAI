@@ -283,6 +283,7 @@
     const W = set.width || FW, H = set.height || FH;
     const ground = typeof set.ground === 'function' ? (x => set.ground(x)) : (() => (set.ground === undefined ? H - 120 : set.ground));
     const actorScale = set.actorScale || 62;
+    const horizon = (P.stage && P.stage.horizon) || set.horizon;   // px from the top; people who walk away rise toward it
     const anchors = {};
     for (const k of Object.keys(set.anchors || {})) {
       const v = set.anchors[k];
@@ -379,7 +380,7 @@
       let skin = skinOf(a.skin);
       if (skin && set.silhouette) skin = Object.assign({}, skin, { silhouette: set.silhouette });   // a silhouette set draws every figure in one colour
       const start = placeOf(a.at) || [200, ground(200)];
-      const env = { ground, anchors, scale: actorScale * a.scale, x: start[0], facing: a.facing, width: W, height: H,
+      const env = { ground, anchors, scale: actorScale * a.scale, x: start[0], facing: a.facing, width: W, height: H, horizon,
         grid: w => { const G = gridAt(a.name, toReal(w)); return G ? G.g : 0; },
         wind: w => windAt(toReal(w)), carry: {} };   // beat grid step (s) at world time w, 0 = none
       // two-handed props a v2 person holds against the belly (docs/PROPS.md), with their scale=
@@ -985,16 +986,19 @@
       let last = null;
       for (const hh of R.holds) if (hh.t1 <= t && hh.attach < hh.t1) last = hh;
       if (last) {   // dropped: falls from the hand to the ground under it
-        const hp = handOf(last.A, isV2(last.A) ? sampleActor(last.A, toReal(last.t1 - 1e-3)) : last.A.perf.sample(last.t1 - 1e-3));
-        const gy = ground(hp[0]) - base[1], u = clamp((t - last.t1) / 0.35, 0, 1);
+        const sl = isV2(last.A) ? sampleActor(last.A, toReal(last.t1 - 1e-3)) : last.A.perf.sample(last.t1 - 1e-3), hp = handOf(last.A, sl);
+        const gy = floorAt(hp[0], sl) - base[1] * sizeOf(last.A, sl), u = clamp((t - last.t1) / 0.35, 0, 1);
         return [hp[0], lerp(hp[1], gy, u * u)];
       }
       return R.rest ? [R.rest[0], R.rest[1] - base[1]] : null;
     }
     // a box carried by a v2 person is drawn in space: centre (stage px), px per metre, facing, size, view
+    const TH0 = Math.asin(0.58), boxTurn = v => v < 0 ? lerp(TH0, -Math.PI / 2, 1 - Math.pow(1 + Math.max(-1, v), 2.13)) : lerp(TH0, Math.PI / 2, clamp(v, 0, 1));   // as setView and setBack in src-human/5-wear.js
+    const sizeOf = (A, smp) => smp && smp.slope ? smp.scale / A.env.scale : 1;   // smaller when farther away (walk(view=back))
+    const floorAt = (x, smp) => ground(x) - ((smp && smp.lift) || 0);
     function boxAt(A, smp, c) {
-      const m = A.perf.carryBox(c.name).m, f = smp.facing || 1, sq = (smp.pose && smp.pose.squash) || [1, 1];
-      const a0 = Math.asin(0.58), kF = Math.cos(lerp(a0, Math.PI / 2, clamp(c.view, 0, 1))) / Math.cos(a0);   // turned to the camera, forward is depth
+      const m = A.perf.carryBox(c.name).m * sizeOf(A, smp), f = smp.facing || 1, sq = (smp.pose && smp.pose.squash) || [1, 1];
+      const a = boxTurn(c.view), kF = a <= 0 && a > -TH0 ? 1 : Math.cos(a) / Math.cos(TH0);   // turned to the camera, forward is depth
       return { at: [smp.x + f * c.c[0] * kF * m * sq[0], smp.y - c.c[1] * m * sq[1]], m, facing: f, size: c.size, tilt: c.tilt, view: c.view };
     }
     function carryState(R, t, w, h) {
@@ -1009,7 +1013,8 @@
           const s = last.A.perf.sample(last.t1 - 1e-3), from = s.held && s.held.carry ? boxAt(last.A, s, Object.assign({ name: R.name }, s.held.carry)) : null;
           if (!from) return null;
           const u = clamp((w - last.t1) / 0.3, 0, 1);
-          x = from.at[0]; y = lerp(from.at[1], ground(x) - lift, u * u); facing = from.facing;
+          x = from.at[0]; y = lerp(from.at[1], floorAt(x, s) - lift * sizeOf(last.A, s), u * u); facing = from.facing;
+          if (s.slope) return { at: [x, y], m: from.m, facing, size: info.size, tilt: from.tilt * (1 - u), view: from.view };
         } else {
           if (!R.rest) return null;
           x = R.rest[0]; y = R.rest[1] - lift; facing = R.holds[0] ? (R.holds[0].A.perf.sample(R.holds[0].attach).facing || 1) : 1;
@@ -1043,11 +1048,12 @@
         } else swing = (smp.held && smp.held.angle) || 0;   // degrees in stage space
         const u = (w - h.attach) / 0.2, from = u < 1 ? looseAt(R, h.attach) : null;
         if (from) { const e = smooth(u); hp = [lerp(from[0], hp[0], e), lerp(from[1], hp[1], e)]; swing *= e; }   // picked up, not teleported
-        if (R.def && R.def.grips && R.def.grips.near) { const f = smp.facing || 1, sz = R.decl.scale || 1, g = R.def.grips.near; hp = [hp[0] - f * g[0] * sz, hp[1] - g[1] * sz]; swing = 0; }   // two-handed: the near hand on its grip
-        return { held: true, at: hp, swing };
+        if (R.def && R.def.grips && R.def.grips.near) { const f = smp.facing || 1, sz = (R.decl.scale || 1) * sizeOf(h.A, smp), g = R.def.grips.near; hp = [hp[0] - f * g[0] * sz, hp[1] - g[1] * sz]; swing = 0; }   // two-handed: the near hand on its grip
+        return { held: true, at: hp, swing, k: sizeOf(h.A, smp) };
       }
       const p = looseAt(R, w);
-      return p ? { held: false, at: p, swing: 0 } : null;
+      const last = p && R.holds.filter(q => q.t1 <= w && q.attach < q.t1).pop();
+      return p ? { held: false, at: p, swing: 0, k: last ? sizeOf(last.A, last.A.perf.sample(last.t1 - 1e-3)) : 1 } : null;
     }
 
     // ----- camera -----
@@ -1324,11 +1330,11 @@
       if (!st) return '';
       const tr = st.at, ang = st.swing;
       if (st.box) {   // in space, seen by the same camera as the person (src/body.js: 35 degrees round, 6 down)
-        const b = st.box, v = clamp(b.view, 0, 1), a0 = Math.asin(0.58), a = lerp(a0, Math.PI / 2, v), sP = Math.sin(a), cP = Math.cos(a), kF = cP / Math.cos(a0), sT = Math.sin(Math.PI / 30), cT = Math.cos(Math.PI / 30);
-        const iso = (x, y, z) => [b.facing * (x * kF - z * sP) * b.m, (-y * cT + z * cP * sT) * b.m];
+        const b = st.box, a = boxTurn(b.view), away = a < 0, sP = Math.sin(Math.abs(a)), cP = Math.cos(a), kF = away && a > -TH0 ? 1 : cP / Math.cos(TH0), bf = away ? -b.facing : b.facing, sT = Math.sin(Math.PI / 30), cT = Math.cos(Math.PI / 30);
+        const iso = (x, y, z) => [bf * (x * kF - z * sP) * b.m, (-y * cT + z * cP * sT) * b.m];
         return `<g transform="translate(${fx(tr[0])} ${fx(tr[1])}) rotate(${fx(b.facing * b.tilt)})">${R.def.draw(t, { held: !!st.held, swing: 0, iso, size: b.size })}</g>`;
       }
-      const sz = R.decl.scale || 1;
+      const sz = (R.decl.scale || 1) * (st.k || 1);
       const body = R.def.draw(t, { held: !!st.held, swing: ang });
       if (R.def.glow) {
         const g = R.def.glow, a = ang * Math.PI / 180, gx = g.at[0] * Math.cos(a) - g.at[1] * Math.sin(a), gy = g.at[0] * Math.sin(a) + g.at[1] * Math.cos(a);
@@ -1352,7 +1358,8 @@
     }
 
     const CharRig0 = () => dep('CharRig', './rig.js');
-    function frame(tIn) {
+    // part (for motion blur, tools/blur.cjs): 'scene' leaves out captions, cards and fades, 'words' draws only those ('' when there are none)
+    function frame(tIn, part) {
       const t = clamp(+tIn || 0, 0, duration);
       const cam = camera(t), ctx = ctxOf(t);
       const parts = [];
@@ -1385,6 +1392,8 @@
       const glows = [];
       const world = [];
       const items = actors.map(A => ({ line: A.decl.line, A })).concat(puppets.map(U => ({ line: U.decl.line, U }))).sort((a, b) => a.line - b.line);
+      const zOf = it => (it.A && smps.get(it.A).z) || 0;
+      if (items.some(zOf)) items.sort((a, b) => zOf(b) - zOf(a) || a.line - b.line);   // who is farther away is drawn first
       const heldNow = {};
       const boxOf = new Map();   // actor -> a box in (or just under) their hands, drawn between body and near arm
       for (const R of props) {
@@ -1426,6 +1435,8 @@
           continue;
         }
         const at = v => `<g transform="translate(${fx(smp.x)} ${fx(smp.y)})">${v}</g>`, box = boxOf.get(A), cut = box && splitArms(drawActor(A, smp));
+        const behind = smp.pose && smp.pose.back > 0.2;   // seen from behind, what the hands hold is on the other side of the body
+        if (behind) { for (const R of props) if ((heldNow[R.name] && smp.held && smp.held.prop === R.name) || R === box) world.push(drawProp(R, t, glows)); world.push(at(drawActor(A, smp))); continue; }
         if (cut) world.push(at(cut[0]), drawProp(box, t, glows), at(cut[1]));
         else world.push(at(drawActor(A, smp)));
         for (const R of props) if ((heldNow[R.name] && smp.held && smp.held.prop === R.name && !(cut && R === box)) || (!cut && R === box && !heldNow[R.name])) world.push(drawProp(R, t, glows));
@@ -1441,10 +1452,13 @@
         });
         parts.push('</g>');
       }
+      if (part === 'scene') return parts.join('') + '</g></svg>';
+      const scene = parts.length;
       for (const s of activeCaptions(t)) { s.tNow = t; parts.push(drawCaption(s, cam)); }
       parts.push(drawCard(t));
       const fa = fadeAt(t);
       if (fa > 0.001) parts.push(`<rect x="-10" y="-10" width="${FW + 20}" height="${FH + 20}" fill="#000" opacity="${fx(fa)}"/>`);
+      if (part === 'words') { const w = parts.slice(scene).join(''); return w && parts[0].replace('#000', 'transparent') + parts[1] + '</defs>' + w + '</svg>'; }
       parts.push('</g></svg>');
       return parts.join('');
     }
@@ -1458,6 +1472,7 @@
       })),
       puppets: puppets.map(U => ({ name: U.name, pos: t => pupPos(U, toWorld(t)), def: U.def })),
       toWorld, toReal, contacts,
+      cuts: [...new Set([...posMoves, ...zoomMoves, ...frames].filter(m => !(m.over > 0)).map(m => m.t))].sort((a, b) => a - b).map(t => [t, t]),   // the moments the camera jumps
       statements: P.statements,
     };
   }

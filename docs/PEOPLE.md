@@ -156,12 +156,40 @@ Actions: `dribble(for=3)` with a `basketball`, `throwball()` with a football, ba
 
 Size on screen: a person is about `height` x `scale` x 3 pixels tall (hat extra), so someone 1.7 m tall at `stage ... scale=80` is about 410 px. `stage width=1280 ground=610 scale=80` suits most adults, `scale=95` a child.
 
-These people understand the whole script language, and three things the classic characters do not:
+These people understand the whole script language, and a few things the classic characters do not:
 
 - `turn(to=front)` faces the camera, `turn(to=threequarter)` goes half way, `turn(to=side)` comes back. Clapping, folded arms, hands on hips, singing and waving read best from the front. Bowing, pointing and looking around read best from the side.
-- There is no back view, and nobody walks toward the camera.
+- `turn(to=back)` shows the back, `turn(to=backquarter)` the back at an angle. See "Seen from behind" below.
 - `walk(to=1300)` followed by `+0 ... run(to=3000)` speeds up in mid-stride.
 - Hair, capes, aprons and skirts swing by themselves.
+
+### Seen from behind
+
+```
+1.0  Nora: turn(to=back)                  # the back of the head, the back of the clothes, heels, no face
++1.5 Nora: walk(view=back, far=4)         # walks straight away from the camera, 4 metres
++0.5 Nora: turn(to=front)                 # far away, she turns round to us
++1   Nora: run(view=front, far=4)         # and comes back
++0.5 Nora: walk(to=1400, view=backquarter)  # away at an angle, to a place
+```
+
+| Write | What happens |
+| --- | --- |
+| `turn(to=back)`, `turn(to=backquarter)` | she shows her back and stays like that until the next `turn`, walk, run or action with a partner. `turn(to=front)`, `threequarter` and `side` come back |
+| `turn()` or `turn(to=round)` | face the other way, as always. Classic characters also do this for `turn(to=back)` |
+| `walk(view=back, far=4)`, `run(view=back, far=8)` | straight away from the camera. `far` is the distance in metres (left out: 3 for a walk, 6 for a run). `to` is not needed; with it she also drifts sideways to that place |
+| `walk(view=front, far=4)`, `run(view=front)` | toward the camera: back to the line where people stand, or up to 4.5 metres in front of it |
+| `walk(to=900, view=backquarter)` | away and to the side at once; `to` is needed |
+
+The speed is the usual one (a walk about 1.3 metres a second), the steps are the usual steps, and the feet do not slide. She gets smaller with the distance and her feet rise toward the horizon. Whatever she does next happens at that distance, until she walks back with `view=front`. A person farther away is drawn behind the others.
+
+The body moves as in life: each hand swings against the leg of its side, the forward hand is higher, the hip over the standing foot goes up, the shoulders tilt the other way, and the weight moves a little over that foot. A hand that is busy (it waves, carries something or leans on a stick) does not join in; the other one still swings.
+
+**The horizon must fit your picture.** Without help it is 0.9 metres above the floor. If your scenery has its own, give it in pixels from the top: `stage ground=600 scale=100 horizon=430`, or `horizon` in a set file. If people seem to climb into the air, the horizon is too high for the scenery.
+
+Holding the view also works with the other actions: `wave`, `sit`, `clap` and so on are drawn from behind too. What the hands do in front of the body is then hidden by the body, as in life.
+
+**Your own people need nothing new.** Hair styles, hats, collars, hoods, capes, bags, robes, skirts, aprons, numbers on shirts and tails all have a back. If a costume has a part with no back of its own, the plain cloth shows there instead. To look at someone: `node tools/look.cjs out.png nora idle:1 --view=back`.
 
 An action file in `actions/` can say where its hands go in depth with `depth: { ... }`, each 0 to 1: `cross` (folded arms), `hips`, `in` (hands meet in the middle), `out` (spread), `face` (hands on the cheeks), `top` (the crown of the head), `palms` (hands pressed flat together, fingers up), `off` (a raised hand stays beside the face instead of covering it).
 

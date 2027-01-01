@@ -30,6 +30,8 @@ transparent, the ground is flat and there is no scenery. Optional header line, a
 stage width=2400 ground=600 scale=68    # world width px, ground y px, px per head height (these are the defaults)
 ```
 
+`horizon=430` (px from the top) says where the floor would end far away; people who walk away from the camera rise toward it.
+
 Anchors `left`, `center`, `right` (x 200, 640, 1080) exist; plain numbers work too. With a
 `set` line nothing changes. See `films/bare-test/film.char`.
 A move `to=` (walk, run, sneak, jump), by number, anchor or name, must land between 0 and the stage
@@ -54,11 +56,35 @@ node tools/check.cjs films/<name> [--timeline]   # errors + motion problems; wri
 node tools/sheet.cjs films/<name> sheet.png --n=12   # one PNG of 12 evenly spaced frames with timestamps
 node tools/sheet.cjs films/<name> jump.png --n=12 --from=5.6 --to=7.4   # a close strip of one action
 node tools/render.cjs films/<name> out.mp4 --fps=24  # 1280x720 MP4 (about 1.4 s per second of film)
+node tools/render.cjs films/<name> out.mp4 --blur    # the same with the motion blur of a film camera
 ```
 
 Work in this loop: write the script, `check` until it says `OK`, look at one `sheet`, fix, then
 `render`. `--timeline` prints when every line starts and ends, useful for `+` times. Every
 message names the line to change and what to write. Open `index.html` in a browser to play.
+
+## Motion blur
+
+`--blur` gives an exported video the soft smear of a film camera. It works the same in all styles:
+
+```
+node tools/render.cjs films/<name> out.mp4 --blur
+node tools/painted.cjs render film.char out.mp4 --blur
+node tools/cartoon.cjs render film.char out.mp4 --blur
+```
+
+- `--blur` keeps the shutter open for half of every frame (180 degrees, the normal film look). `--blur=90` is half as strong; any angle from 5 to 360 works. Without the option the video is exactly the same as before.
+- Use it for running, fights, dancing and fast cameras. Leave it out for calm talking scenes: it changes little there.
+- Every frame is the average of several moments inside the open shutter, in linear light. The number follows from the movement: it doubles (5, 9, 17, 33, 65) until more moments make no visible difference. A slow hand needs 5, a runner about 17. A frame in which nothing moves is not touched.
+- Captions, speech bubbles, title cards and fades stay sharp. They are laid over the smear.
+- Two pictures are never blended across a camera cut: the shutter closes at the cut. The same happens when a drawing is exchanged at once, for example in a blink: the frame keeps the longer side only. If something else moves much more in the same moment, a tiny exchange such as a mouth shape can still blend for one frame.
+- It takes about three to five times as long (a fast 5 second clip: about 30 to 60 seconds instead of 8 to 12). Three browser pages work side by side; `--pages=1` uses less of the computer, `--pages=4` can be faster.
+
+How each style gives its in-between moments (`tools/blur.cjs`):
+
+- **Classic and Modern** move continuously, so any moment can be drawn.
+- **Painted** people are solved 60 times a second and a normal frame shows the nearest of those poses. With blur a pose between two of them is mixed from the joints, not from the pictures.
+- **Cartoon** people, the camera and walking feet already move on ones. What is held on twos (12 drawings a second) is the acting of the animals: head, tail, breath. Averaging two held drawings would show two heads. So the shutter opens on the drawing that the frame holds and moves on from there on ones, for the time it is open. A new held drawing never begins inside the shutter, and the next frame starts again from its own drawing, so the film keeps its rhythm on twos.
 
 ## Example (`films/demo`)
 
@@ -143,7 +169,7 @@ the body), **face**, **look**. Required arguments have no `=`.
 
 | Channel | Call | Notes |
 | --- | --- | --- |
-| body | `walk(to, speed=1, gait=)` | speed 0.5..2; `gait=stroll\|hurry\|trudge\|carry`. `walk` then `+0 ... run` speeds up with no stop (new-look people) |
+| body | `walk(to, speed=1, gait=)` | speed 0.5..2; `gait=stroll\|hurry\|trudge\|carry`. `walk` then `+0 ... run` speeds up with no stop (new-look people). `view=back` walks away from the camera, `view=front` toward it, `view=backquarter` away at an angle; `far=` is the distance in metres. The same words work on `run` |
 | body | `run(to, speed=1, end=stop)` | a pumping run (speed 0.5..2.5, see Speeds below); starts with an anticipation beat; `end=skid` arrives at full speed and skids to a stop at `to` |
 | body | `sneak(to, speed=1)` | tiptoe, crouched |
 | body | `enter(from=left, speed=1)` | walk in from off screen to the `at` place |
@@ -151,7 +177,7 @@ the body), **face**, **look**. Required arguments have no `=`.
 | body | `skid()` | stop from a run on the spot: brace, slide, overshoot, settle (`run(..., end=skid)` is usually better) |
 | body | `bounce(times=3)` | bounce on the toes, `times` bobs |
 | body | `turn()` | face the other way: a quick dip and hop-pivot on the back foot, the feet re-planted under her (0.48 s) |
-| body | `turn(to=front)` | new-look people only: turn to face the camera (0.62 s). `threequarter` = half way, `side` = back to the usual view. Any later walk, or an action with a partner, goes back to the side view by itself. There is no back view |
+| body | `turn(to=front)` | new-look people only: turn to face the camera (0.62 s). `threequarter` = half way, `side` = back to the usual view, `back` and `backquarter` = show the back ([PEOPLE.md](PEOPLE.md), "Seen from behind"). Any later walk, or an action with a partner, goes back to the side view by itself. |
 | body | `stand()`, `idle()` | idle = standing with life (weight shifts, a glance, breathing); holds until the next body line |
 | body | `kneel()`, `crouch()`, `recoil()` | recoil = flinch and step back in fear |
 | body | `sit(on=0)` | on = seat height in px |

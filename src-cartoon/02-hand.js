@@ -22,16 +22,20 @@ const H = {   // bend of the three joints of each finger, how far they fan out, 
   fist: { f: [[66, 90, 46], [70, 92, 48], [73, 93, 50], [76, 92, 50]], fan: .1, th: [[10, 13, 6], [28, 24, 20], [44, 17, 33], [52, 3, 36]] },
   point: { f: [[2, 7, 4], [66, 90, 48], [71, 92, 50], [75, 92, 50]], fan: .2, th: [[10, 13, 6], [28, 25, 19], [45, 17, 32], [56, 5, 35]] },
   offer: { f: [[6, 11, 8], [9, 14, 10], [12, 17, 12], [16, 21, 14]], fan: .5, th: [[10, 12, 4], [28, 28, 11], [44, 36, 17], [57, 39, 20]] } };
-function wrapC(cs) {                                                                  // the skin stretched round a set of circles
-  const p = []; for (const [x, y, r] of cs) for (let k = 0; k < 20; k++) p.push([x + Math.cos(k * .31416) * r, y + Math.sin(k * .31416) * r]);
-  p.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const c = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = q => { const h = []; for (const v of q) { while (h.length > 1 && c(h[h.length - 2], h[h.length - 1], v) <= 0) h.pop(); h.push(v); } h.pop(); return h; };
-  return poly([...half(p), ...half(p.slice().reverse())]);
-}
-const sausage = pts => { const c = sample(pts, false, 5), p = new Path2D(); for (let i = 1; i < c.length; i++) p.addPath(wrapC([c[i - 1], c[i]])); return p; };   // round everywhere, also when it points at us
+const C20 = Float64Array.from({ length: 20 }, (_, k) => Math.cos(k * .31416)), S20 = Float64Array.from({ length: 20 }, (_, k) => Math.sin(k * .31416));
+const circle20 = (n, q) => { const x = q[0], y = q[1], r = q[2]; for (let k = 0; k < 20; k++) { HX[n + k] = x + C20[k] * r; HY[n + k] = y + S20[k] * r; } return n + 20; };
+function wrapC(cs) { let n = 0; for (const q of cs) n = circle20(n, q); return hullTo(new Path2D(), n); }   // the skin stretched round a set of circles
+// the same with two straight sides and two arcs, for DET
+const roundTo = (p, a, b) => { let x = b[0] - a[0], y = b[1] - a[1], d = Math.sqrt(x * x + y * y), r = a[2], R_ = b[2]; if (d <= Math.abs(r - R_) + 1e-6) { const q = r > R_ ? a : b, n = Math.ceil(Math.PI * 2 / arcs(q[2])); for (let k = 0; k < n; k++) { const t = Math.PI * 2 * k / n, u = q[0] + Math.cos(t) * q[2], v = q[1] + Math.sin(t) * q[2]; if (k) p.lineTo(u, v); else p.moveTo(u, v); } p.closePath(); return; }
+  const g0 = Math.atan2(y, x), h = Math.acos((r - R_) / d); let first = 1; const arc = (q, s, w) => { const n = Math.max(1, Math.ceil(w / arcs(q[2]))); for (let k = 0; k <= n; k++) { const t = s + w * k / n, u = q[0] + Math.cos(t) * q[2], v = q[1] + Math.sin(t) * q[2]; if (first) { p.moveTo(u, v); first = 0; } else p.lineTo(u, v); } }; arc(a, g0 + h, 2 * (Math.PI - h)); arc(b, g0 - h, 2 * h); p.closePath(); };
+const sausageD = pts => { const p = new Path2D(), N = pts.length; let w = pts[0]; for (let i = 0; i < N - 1; i++) { const a = pts[i ? i - 1 : 0], b = pts[i], c = pts[i + 1], d = pts[i + 2 < N ? i + 2 : N - 1], m = [0, 1, 2].map(j => [2 * b[j], c[j] - a[j], 2 * a[j] - 5 * b[j] + 4 * c[j] - d[j], 3 * b[j] - a[j] - 3 * c[j] + d[j]]), n = segs(m[0][2], m[0][3], m[1][2], m[1][3], 5); for (let k = 1; k <= n; k++) { const t = k / n, v = k === n ? c : m.map(q => .5 * (q[0] + t * (q[1] + t * (q[2] + t * q[3])))); roundTo(p, w, v); w = v; } } return p; };
+const sausage = pts => { if (DET && pts.length > 1) return sausageD(pts); const c = sample(pts, false, 5), p = new Path2D(); for (let i = 1; i < c.length; i++) hullTo(p, circle20(circle20(0, c[i - 1]), c[i])); return p; };   // round everywhere, also when it points at us
 // o = wrist, ang = where the fingers go on screen (radians), pitch and roll in degrees, side 1 = his right hand, -1 = his left; arm = the forearm tube
-function hand3(o, ang, h, { roll = 180, pitch = 0, side = 1, size = 1, arm, tips }) {
+// frame = [X, Y, Z]: the directions of the fingers, the thumb and the palm in space, for the rig (src-cartoon/rig/), instead of ang, roll and pitch. Without it nothing changes
+function hand3(o, ang, h, { roll = 180, pitch = 0, side = 1, size = 1, arm, tips, frame }) {
   const c = Math.cos(ang), s = Math.sin(ang), cp = Math.cos(pitch * RAD), sp = Math.sin(pitch * RAD), cr_ = Math.cos(roll * RAD), sr = Math.sin(roll * RAD);
   const X = [c * cp, s * cp, sp], y0 = [-s * side, c * side, 0], z0 = [-c * sp, -s * sp, cp], Y = y0.map((v, i) => v * cr_ + z0[i] * sr), Z = z0.map((v, i) => v * cr_ - y0[i] * sr);
+  if (frame) [X, Y, Z].forEach((v, j) => { for (let i = 0; i < 3; i++) v[i] = frame[j][i]; });
   const P = (x, y, z) => [0, 1, 2].map(i => (i < 2 ? o[i] : 0) + size * (x * X[i] + y * Y[i] + z * Z[i])), R = (q, r) => [q[0], q[1], r * size], up = Z[2];
   const fs = FIN.map(([kx, ky, a, b, d, r, fan], i) => { let q = 0, x = kx, y = ky, z = 0; const u = fan * h.fan * RAD, W = [P(x, y, z)]; [a, b, d].forEach((l, j) => { q += h.f[i][j] * RAD; x += l * Math.cos(q) * Math.cos(u); y += l * Math.cos(q) * Math.sin(u); z += l * Math.sin(q); W.push(P(x, y, z)); });
     const rs = [r * 1.05, r * 1.02, r * .97, r * .86], seg = (m, n) => sausage(W.slice(m, n + 1).map((v, k) => R(v, rs[m + k]))), fold = h.f[i][0] > 58, dep = (m, n) => W.slice(m, n + 1).reduce((t, v) => t + v[2], 0) / (n - m + 1);
@@ -41,7 +45,7 @@ function hand3(o, ang, h, { roll = 180, pitch = 0, side = 1, size = 1, arm, tips
   const palm = wrapC([R(P(2, 0, 0), 14), R(P(20, 11, 1), 16), R(P(20, -9, 1), 15), ...FIN.map(([x, y, , , , r]) => R(P(x - 5, y * .94, 0), r * 1.03))]), mid = P(32, 0, 0)[2];
   const all = [arm, palm, T, ...fs.flatMap(f => f.parts.map(p => p.p))].filter(Boolean); under(all);
   const items = fs.flatMap(f => f.parts.map(p => ({ ...p, f }))).concat({ p: T, z: tz, th: 1, root: 1 }).sort((a, b) => a.z - b.z), W2 = 1.35 * L;
-  const put = q => { line(q.p, W2); fill(q.p, SK); }, base = () => { if (arm) fill(arm, SK); fill(palm, SK); };
+  const put = q => { if (frame && q.th) { const k = R(tw_[0], 1); inside(null, ell(k[0], k[1], 20 * size), () => line(q.p, W2)); } else line(q.p, W2); fill(q.p, SK); }, base = () => { if (arm) fill(arm, SK); fill(palm, SK); };
   const melt = q => { if (!q.root) return; if (q.th) fill(tube([R(P(8, 6, 2), 13), R(tw_[0], 14.6), R(mix3(tw_[0], tw_[1], .55), 12.9)]), SK); else { const [kx, ky] = FIN[q.f.i]; fill(tube([R(P(kx - 16, ky * .9, 0), 9.5), R(q.f.W[0], q.f.r * 1.02), R(mix3(q.f.W[0], q.f.W[1], .3), q.f.r * 1.0)]), SK); } };
   const back = items.filter(q => q.z <= mid), front = items.filter(q => q.z > mid); back.forEach(put); base(); back.forEach(q => up < .2 || q.th ? melt(q) : 0);
   if (up > .7 && h.f[1][0] < 30) { const a = clamp((up - .7) * 4), l = q => ink(q.map(v => P(...v)), 3.4 * size, SKD, .2, .2); g.save(); g.globalAlpha *= a; l([[22, 8, 14], [36, 5, 14], [44, -8, 12]]); l([[46, 20, 11], [42, 6, 12], [47, -12, 11]]); g.restore(); }

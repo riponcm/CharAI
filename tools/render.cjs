@@ -2,6 +2,7 @@
 // Usage: node tools/render.cjs <film dir | file.char> <out.mp4> [--fps=24] [--from=0] [--to=<end>] [--pages=1]
 // --bg=warm (or a #rrggbb sky colour) paints a plain backdrop with a ground line under the characters, for gallery clips.
 // --marks adds pebbles and hills that move with the camera. --scale=1.5 renders at 1920x1080.
+// --blur adds the motion blur of a film camera (180 degree shutter; --blur=90 is shorter), see tools/blur.cjs.
 // --crf=<n> sets the H.264 quality (default 18). Without --bg the film looks as before.
 // Uses the same headless browser setup as tools/shot.cjs; all frames come from one browser session
 // and are piped straight into ffmpeg as JPEG images.
@@ -70,9 +71,10 @@ function setupBackdrop(bg, marks) {
     far.style.cssText = 'position:fixed;left:0;right:0;height:220px;z-index:0;background-repeat:repeat-x;background-size:900px 220px;background-image:' + uri(900, 220, '<path d="M0 220V130C100 200 220 60 330 120C420 170 500 150 580 100C680 40 800 60 900 130V220Z" fill="#e9d2ae"/>').replace(/"/g, "'").replace(/%27/g, '%27');
     document.body.insertBefore(far, d);
   }
+  d.className = 'backdrop'; if (far) far.className = 'backdrop';
   const orig = window.seek;
-  window.seek = function (t) {
-    orig(t);
+  window.seek = function (t) { orig(t); window.backdrop(t); };
+  window.backdrop = function (t) {
     const f = window.film.film, cam = f.camera(Math.max(0, Math.min(f.duration, +t || 0)));
     const gy = f.toScreen([640, f.ground(640)], cam)[1] * innerHeight / 720;
     d.style.top = Math.min(innerHeight, Math.max(0, gy)) + 'px';
@@ -87,21 +89,25 @@ if (require.main === module) (async () => {
   const pos = args.filter(a => !a.startsWith('--'));
   const opt = Object.fromEntries(args.filter(a => a.startsWith('--')).map(a => { const m = a.match(/^--([^=]+)(?:=(.*))?$/); return [m[1], m[2] ?? true]; }));
   const [dir, out] = pos;
-  if (!dir || !out) { console.error('usage: node tools/render.cjs <film dir | file.char> <out.mp4> [--fps=24] [--from=0] [--to=<end>] [--pages=1] [--bg=warm|#rrggbb] [--crf=18]'); process.exit(2); }
-  const fps = +(opt.fps || 24), pages = Math.max(1, +(opt.pages || 1));
+  if (!dir || !out) { console.error('usage: node tools/render.cjs <film dir | file.char> <out.mp4> [--fps=24] [--from=0] [--to=<end>] [--pages=1] [--bg=warm|#rrggbb] [--blur[=180]] [--crf=18]'); process.exit(2); }
+  const fps = +(opt.fps || 24), blur = require('./blur.cjs'); let shut = 0;
+  try { shut = blur.angle(opt.blur) / 360 / fps; } catch (e) { console.error(e.message); process.exit(2); }
+  const pages = Math.max(1, +(opt.pages || (shut ? 3 : 1)));
   const started = Date.now();
   const b = build(dir);
-  const browser = await launch();
+  const browsers = [await launch()];   // one browser a page: Chrome takes no picture of a tab that is not in front
   let ff;
   try {
     const tabs = [];
     const errors = [];
     for (let i = 0; i < pages; i++) {
-      const p = await browser.newPage();
+      if (i) browsers.push(await launch());
+      const p = await browsers[i].newPage();
       p.on('pageerror', e => errors.push(String(e)));
       await p.setViewport({ width: 1280, height: 720, deviceScaleFactor: +(opt.scale || 1) });
       await p.goto(url.pathToFileURL(b.out).href + '?static=1', { waitUntil: 'load' });
       if (opt.bg) await p.evaluate(setupBackdrop, String(opt.bg), !!opt.marks);
+      if (shut) await p.evaluate(blur.inPage);
       tabs.push(p);
     }
     const dur = await tabs[0].evaluate(() => window.duration || 0);
@@ -121,7 +127,11 @@ if (require.main === module) (async () => {
     const write = buf => new Promise(r => { if (!ff.stdin.write(buf)) ff.stdin.once('drain', r); else r(); });
     async function flush() { while (ready.has(next)) { const buf = ready.get(next); ready.delete(next); next++; await write(buf); } }
     let flushing = Promise.resolve();
-    await Promise.all(tabs.map(async p => {
+    let said = '';
+    if (shut) {
+      const cuts = await tabs[0].evaluate(() => window.film.film.cuts);
+      said = await blur.run(tabs, N, async (p, i) => { const t = from + i / fps, moments = await p.evaluate((t, len) => window.BLUR.onPage(t, len), t, blur.open(t, shut, cuts)); return { moments, jpeg: Buffer.from(await p.screenshot({ type: 'jpeg', quality: 92 })) }; }, write);
+    } else await Promise.all(tabs.map(async p => {
       while (taken < N) {
         const i = taken++;
         await p.evaluate(tt => window.seek(tt), from + i / fps);
@@ -135,10 +145,11 @@ if (require.main === module) (async () => {
     await done;
     const secs = (Date.now() - started) / 1000;
     console.log(`\rwrote ${out}: ${N} frames, ${(N / fps).toFixed(2)}s at ${fps} fps, 1280x720, in ${secs.toFixed(1)}s`, errors.length ? '\nPAGE ERRORS:\n' + errors.join('\n') : '');
+    if (said) console.log(said);
     const credit = require('./credit.cjs').message(b.out); if (credit) console.log(credit);
     if (errors.length) process.exitCode = 1;
   } catch (e) {
     if (ff) ff.kill();
     console.error('render failed: ' + e.message); process.exitCode = 1;
-  } finally { await browser.close(); }
+  } finally { await Promise.all(browsers.map(b => b.close())); }
 })();

@@ -5,6 +5,8 @@
 //   ground(x)       y of the ground surface at x (px, y grows downward). A number also works.
 //   anchors         named places: x, or [x, y] for a spot off the ground (a branch, a ledge)
 //   actorScale      px per head height for actors (68 makes a ~3-head child ~200 px tall)
+//   horizon         optional, px from the top: where the floor would end far away. People who walk away from the
+//                   camera (walk(view=back)) get smaller and rise toward it. Low hills = a low horizon.
 //   camera          { x: start centre }. Optional focusY fixes the height the camera centres on when
 //                   zoomed; by default it follows the ground under the camera.
 //   palette + variants   colours; `set hillside dusk` merges variants.dusk over palette
@@ -37,7 +39,7 @@
   }
 
   const set = {
-    name: 'hillside', width: W, height: H, ground, actorScale: 68,
+    name: 'hillside', width: W, height: H, ground, actorScale: 68, horizon: 470,
     camera: { x: 640 },
     anchors: {
       left: 150, path: 480, center: 800, hilltop: 1250, tree: 1640,

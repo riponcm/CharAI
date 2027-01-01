@@ -19,13 +19,13 @@ const hatGem = (k, x, y, r, c) => { hatForm(k, [ell(x, y, r, r * 1.15)], c, { sh
 const hatStar = (x, y, r, col, a = 0, ink = 0) => { const P = []; for (let i = 0; i < 10; i++) { const t = a + i * Math.PI / 5 - Math.PI / 2, z = i & 1 ? r * 0.48 : r; P.push([x + Math.cos(t) * z, y + Math.sin(t) * z, 1]); } const p = curve(P); if (ink) { g.lineJoin = 'round'; g.lineWidth = ink; g.strokeStyle = INK; g.stroke(p); } g.fillStyle = col; g.fill(p); };
 // a row of points on the head ball: a band that wraps round with the head
 const hatRow = (k, lat, a, b, r = 1.08, n = 6) => Array.from({ length: n + 1 }, (_, i) => k.q(lerp(a, b, i / n), lat, r));
-const hatBand = (k, lat, half, c, o = {}, r = 1.08) => { const lo = hatRow(k, lat - half, -100, 100, r), hi = hatRow(k, lat + half, -100, 100, r).reverse(); lo[0] = [...lo[0], 1]; lo[lo.length - 1] = [...lo[lo.length - 1], 1]; hi[0] = [...hi[0], 1]; hi[hi.length - 1] = [...hi[hi.length - 1], 1]; hatPart(k, [...lo, ...hi], c, { sh: 5, ...o }); };
+const hatBand = (k, lat, half, c, o = {}, r = 1.08) => { const e0 = HB ? -k.h.yaw - 88 : -100, e1 = HB ? 88 - k.h.yaw : 100, lo = hatRow(k, lat - half, e0, e1, r), hi = hatRow(k, lat + half, e0, e1, r).reverse(); lo[0] = [...lo[0], 1]; lo[lo.length - 1] = [...lo[lo.length - 1], 1]; hi[0] = [...hi[0], 1]; hi[hi.length - 1] = [...hi[hi.length - 1], 1]; hatPart(k, [...lo, ...hi], c, { sh: 5, ...o }); };
 // two shapes for the two views, blended
 const hatMix = (side, front) => side.map((p, i) => [lerp(p[0], front[i][0], VW), lerp(p[1], front[i][1], VW), p[2] || 0]);
 // the face opening of anything that wraps the head
 const hatOpening = (top, bottom, L = lerp(-60, -86, VW), R = lerp(101, 86, VW)) => { const c = (L + R) / 2, w = (R - L) / 2; return curve([[c, top], [c + w * 0.74, top + 20], [R, 4], [c + w * 0.9, bottom * 0.64], [c + w * 0.42, bottom * 0.95], [c, bottom], [c - w * 0.42, bottom * 0.95], [c - w * 0.9, bottom * 0.64], [L, 4], [c - w * 0.74, top + 20]]); };
-const hatAround = (open, fn) => { g.save(); g.clip({ d: HUGE + open.d }, 'evenodd'); fn(); g.restore(); };
-const hatEdge = (open, w, col = INK) => { g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = col; g.stroke(open); };
+const hatAround = (open, fn) => { if (HB) return fn(); g.save(); g.clip({ d: HUGE + open.d }, 'evenodd'); fn(); g.restore(); };
+const hatEdge = (open, w, col = INK) => { if (HB) return; g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = col; g.stroke(open); };
 const hatBig = k => k.st.style === 'afro' || k.st.style === 'curly' ? 1 : 0;
 // a brim: one flat lens, a little lower at the front
 const hatBrim = (k, c, w, y, up = 0, thick = 20) => hatPart(k, [[-w, y - up], [-w * 0.6, y - thick - 4], [0, y - thick - 12], [w * 0.62, y - thick - 4], [w + 8, y - up - 2], [w * 0.66, y + thick * 0.35], [0, y + thick * 0.55], [-w * 0.66, y + thick * 0.3]], c, { sh: 12 });
@@ -35,7 +35,7 @@ HATBACK.hood = (k, w) => { const c = fabric(w.color || '#4a3a5e'), p = clamp(w.p
 const hoodDrape = (k, w, st) => { const c = fabric(w.color || '#4a3a5e'), S = k.sway * 0.4, fold = rgba(c[2], 0.8);
   hatPart(k, hatMix([[-104, 100], [-40, 132], [20, 138], [74, 104], [118, 136], [140 + S, 180], [84, 196], [34, 180], [-22, 212], [-84, 188], [-152 + S, 190], [-130, 144]], [[-96, 102], [-42, 130], [42, 130], [96, 102], [132, 146], [154 + S, 184], [92, 198], [34, 182], [-32, 204], [-92, 188], [-154 + S, 184], [-132, 146]]), c, { sh: 18 });
   stroke([[lerp(-84, -86, VW), 128], [lerp(-108, -112, VW), 176]], 6, fold, 0.05); stroke([[lerp(84, 88, VW), 130], [lerp(104, 114, VW), 176]], 5, fold, 0.05); stroke([[-14, 150], [-28, 192]], 5, fold, 0.05);
-  if (st && st.beard && st.beard !== 'stubble' && BEARDS[st.beard]) { const x = lerp(16, 0, VW), L = lerp(-64, -88, VW), R = lerp(104, 88, VW); g.save(); g.clip(curve([[L + 20, 70], [x - 26, 58], [x + 26, 58], [R - 18, 70], [R - 4, 112], [x + 62, 250], [x - 62, 250], [L + 4, 112]])); BEARDS[st.beard](k, HAIRC(st.beardColor || k.st.color || '#5a3420'), k.h); g.restore(); } };
+  if (st && !HB && st.beard && st.beard !== 'stubble' && BEARDS[st.beard]) { const x = lerp(16, 0, VW), L = lerp(-64, -88, VW), R = lerp(104, 88, VW); g.save(); g.clip(curve([[L + 20, 70], [x - 26, 58], [x + 26, 58], [R - 18, 70], [R - 4, 112], [x + 62, 250], [x - 62, 250], [L + 4, 112]])); BEARDS[st.beard](k, HAIRC(st.beardColor || k.st.color || '#5a3420'), k.h); g.restore(); } };
 // for 7-body.js, after the near arm: what a hat lays over the shoulder
 const hatOver = (h, st, hr, hat) => { if (hat && hat.type === 'hood') hoodDrape(hairKit(h, hatHair(hr, hat)), hat, st); };
 // the hair inside a glass helmet stays inside the glass
@@ -69,7 +69,7 @@ Object.assign(HATS, {
       stroke([[L, -46], [lerp(-96, -106, VW), -34], [lerp(-118, -114, VW), 6], [lerp(-120, -108, VW), 52]], 7.5, fold, 0.05); stroke([[-46, -130], [lerp(-88, -62, VW), -112], [lerp(-112, -92, VW), -80]], 4.4, rgba(c[2], 0.55), 0.05); });
     // one soft lip of cloth, thick beside the cheeks and thin at its ends, crossing under the chin
     const lip = w.trim || mixC(c[0], '#ffe6b4', 0.14);
-    for (const pts of [[...left, [x + 12, 126]], [...right, [x - 14, 130]]]) { stroke(pts, 23, INK, 0.3); stroke(pts, 14, lip, 0.22); }
+    if (!HB) for (const pts of [[...left, [x + 12, 126]], [...right, [x - 14, 130]]]) { stroke(pts, 23, INK, 0.3); stroke(pts, 14, lip, 0.22); }
     hoodDrape(k, w, st); },
 
   horned(k, w) { const c = w.color || '#8d9bb0', band = w.band || '#8a5a34', horn = w.trim || '#f4e6c4';

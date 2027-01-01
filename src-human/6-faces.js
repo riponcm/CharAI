@@ -44,12 +44,12 @@ function fxSideEars(k, st, pass) {   // pass 'back' draws the ear round the far 
   for (const sd of [1, -1]) { const v = k.B(sd * 92, -6, 1.02), behind = v[2] < -0.2; if (behind === (pass === 'back') && v[2] > -0.62) fxPointEar(k, st, v, sd); }
 }
 function fxTopEar(k, st, sd) {
-  const t = st.ears, c = st.earColor || k.H.fill, bunny = t === 'bunny', v = bunny ? k.B(sd * lerp(sd > 0 ? 38 : 50, 68, VW), 70, 1.04) : k.B(sd * lerp(sd > 0 ? 62 : 74, 68, VW), 52, 0.98), x = v[0], y = v[1] + 6;
+  const t = st.ears, c = st.earColor || k.H.fill, bunny = t === 'bunny', Bk = HB ? ball(k.h.yaw, k.h.pitch || 0, 100) : k.B, v = bunny ? Bk(sd * lerp(sd > 0 ? 38 : 50, 68, VW), 70, 1.04) : Bk(sd * lerp(sd > 0 ? 62 : 74, 68, VW), 52, 0.98), x = v[0], y = v[1] + 6;
   const L = bunny ? 122 : t === 'fox' ? 104 : t === 'wolf' ? 98 : 88, W = bunny ? 21 : t === 'fox' ? 38 : 33, lean = bunny ? Math.atan2(x, 130) - (sd < 0 ? 0.18 : -0.04) + k.sway * 0.003 : Math.atan2(x, -y) * 0.95;
   const d = [Math.sin(lean), -Math.cos(lean)], n = [-d[1], d[0]], at = (u, a, q) => [x + n[0] * u + d[0] * a, y + n[1] * u + d[1] * a, q || 0];
   const out = bunny ? [at(-W * 0.7, -6), at(-W, L * 0.5), at(-W * 0.78, L * 0.9), at(0, L + 4), at(W * 0.78, L * 0.9), at(W, L * 0.5), at(W * 0.7, -6)] : [at(-W, -10), at(-W * 0.88, L * 0.42), at(0, L, 1), at(W * 0.88, L * 0.42), at(W, -10), at(0, -20)];
   const P = curve(out); fxForm(k, [P], c, { sh: 10 });
-  g.save(); g.clip(P);
+  if (HB) return; g.save(); g.clip(P);
   fxFill(st.earInner || mixC(c, '#ffb4a8', 0.62), curve(bunny ? [at(-W * 0.4, 14), at(-W * 0.52, L * 0.55), at(0, L * 0.9), at(W * 0.52, L * 0.55), at(W * 0.4, 14)] : [at(-W * 0.54, 2), at(-W * 0.42, L * 0.4), at(0, L * 0.74, 1), at(W * 0.42, L * 0.4), at(W * 0.54, 2)]));
   if (t === 'fox') fxFill(mulC(c, 0.42), curve([at(-W, L * 0.64), at(0, L * 0.74), at(W, L * 0.64), at(W, L * 1.3), at(-W, L * 1.3)]));
   g.restore();
@@ -250,6 +250,7 @@ const HEADS = {
     fxForm(k, [jaw], c, { ...T, sh: 10 });
     if (op > 0.05) fxFill('#3a1c3c', curve([[mx - 44, 66], [mx, 62], [mx + 44, 66], [mx + 38, 84 + drop], [mx, 90 + drop], [mx - 38, 84 + drop]]));
     fxForm(k, [curve([HX(0, -1.12), HX(-0.76, -0.86), HX(-1.08, -0.2), HX(-0.98, 0.3), [(-0.7 + 0.3 * s) * 100, 46], [mx - 54, 62], [mx - 46, 78], [mx, 80], [mx + 46, 78], [mx + 54, 62], [(0.78 + 0.22 * s) * 100, 46], HX(1.02 - 0.03 * s, 0.14), HX(1.04 - 0.02 * s, -0.3), HX(0.76, -0.86)])], c, { ...T, sh: 24, rw: 4.4 });
+    if (HB) { const L = rgba('#7a5a7a', 0.6); stroke([[-8, -108], [2, -84], [-7, -66], [3, -46], [-3, -30]], 3.8, L, 0.1); stroke([[-82, -2], [-52, -18], [-26, -14], [-3, -30], [24, -14], [52, -18], [84, -2]], 3.8, L, 0.1); return; }
     const teeth = (y, hh, dy) => { const sm = (h.smile || 0) * 7; for (let i = -2; i <= 2; i++) { const x = mx + i * 17, yy = y - sm * (i * i) / 4 + dy; fxShape(k, [[x - 7.6, yy, 1], [x + 7.6, yy, 1], [x + 7, yy + hh], [x, yy + hh + 3], [x - 7, yy + hh]], '#fffaf0', 0.45); } };
     teeth(66, 13, 0); teeth(96, -13, drop * 0.92 - 2);
     const n = k.B(0, -19, 1.04); fxFill('#3a2448', curve([[n[0], n[1] - 7], [n[0] + 6, n[1] - 12], [n[0] + 13, n[1] - 3], [n[0], n[1] + 14, 1], [n[0] - 13, n[1] - 3], [n[0] - 6, n[1] - 12]]));
@@ -270,6 +271,7 @@ const HEADS = {
     fxForm(k, [curve([[10, -110], [40, -134], [74, -126], [60, -112], [72, -98], [40, -100]])], '#5fa04a', { sh: 6 });
     fxForm(k, [curve([[0, -100], [-48, -113], [-96, -86], [-120, -22], [-112, 50], [-72, 96], [-28, 104], [0, 97], [28, 104], [72, 96], [112, 50], [120, -22], [96, -86], [48, -113]])], c, { ...T, sh: 26, rw: 4.6 });
     for (const [a, b] of [[-48, -88], [48, -88], [-4, -22], [-2, 24]]) { const x = a + 14 * s; stroke(Math.abs(a) > 20 ? [[x * 0.8, -103], [x * 1.6, -46], [x * 1.75, 24], [x, 92]] : [[b * 0.5 + 10 * s, -98], [b * 0.8 + 12 * s, -74], [b * 0.7 + 14 * s, -56]], 4.6, rgba(dark, 0.45), 0.05); }
+    if (HB) { stroke([[2, -98], [-4, -40], [-4, 30], [0, 94]], 4.6, rgba(dark, 0.45), 0.05); fxDot('rgba(255,250,210,.55)', 58, -76, 16, 8, 0.6); return; }
     for (const a of [-1, 1]) stroke([[a * 4 + mx * 0.5, 82], [a * 8 + mx * 0.4, 96]], 4, rgba(dark, 0.45), 0.1);
     const carve = (pts, fill) => { const P = curve(pts); fxLine(P, 12, dark); fxLine(P, 3.4, INK); fxFill(fill, P); return P; };
     fxEyes(k, h, st.eyes, (p, sd, z, o) => { const w = 27 * z ** 0.7, x = p[0], y = p[1] + 2, open = 1 - o.blink, H = 30 * (1 + 0.12 * o.wide) * Math.max(0.08, open);

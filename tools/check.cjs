@@ -125,7 +125,7 @@ function check(filmDir, opts) {
       if (!j) { sink.push(0); float.push(0); slide.push(0); continue; }
       let sk = 0, gap = Infinity;
       for (const side of ['near', 'far']) {
-        const f = j.feet[side], mx = (f.heel[0] + f.toe[0]) / 2, gy = film.ground(mx);
+        const f = j.feet[side], mx = (f.heel[0] + f.toe[0]) / 2, gy = film.ground(mx) - (smp.lift || 0);   // lift: the floor is higher on the page for someone farther away
         sk = Math.max(sk, f.low - gy);
         gap = Math.min(gap, gy - f.low);
       }
@@ -134,7 +134,7 @@ function check(filmDir, opts) {
       let sl = 0;
       // turning round swaps heel and toe of a planted foot in side view: compare the ankle then
       const turned = prev && prevFacing !== smp.facing;
-      if (prev) for (const side of ['near', 'far']) for (const k of (turned ? ['ankle'] : ['heel', 'toe'])) {
+      if (prev && !smp.slope) for (const side of ['near', 'far']) for (const k of (turned ? ['ankle'] : ['heel', 'toe'])) {
         const a = k === 'ankle' ? [prev.feet[side].ankle[0], prev.feet[side].heel[1]] : prev.feet[side][k];
         const c = k === 'ankle' ? [j.feet[side].ankle[0], j.feet[side].heel[1]] : j.feet[side][k];
         const onA = Math.abs(a[1] - film.ground(a[0])) < 0.5, onC = Math.abs(c[1] - film.ground(c[0])) < 0.5;   // planted = within half a pixel; a heel still landing may travel

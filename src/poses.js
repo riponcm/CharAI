@@ -53,15 +53,15 @@
 
   const actions = {
     // ------------------------------------------------------------------ moves (code in perform.js)
-    walk: { channel: 'body', moves: true, args: { to: null, speed: 1, steps: 0, gait: '', stride: 0, cadence: 0, swing: 0, bounce: 0, lean: 0 }, doc: 'walk to x or an anchor; speed 0.5..2; steps = exact number of steps (0 = automatic); gait = stroll|hurry|trudge|carry; stride, cadence, swing, bounce = multipliers, lean = degrees',
+    walk: { channel: 'body', moves: true, args: { to: null, speed: 1, steps: 0, gait: '', stride: 0, cadence: 0, swing: 0, bounce: 0, lean: 0, view: '', far: 0 }, doc: 'walk to x or an anchor; speed 0.5..2; steps = exact number of steps (0 = automatic); gait = stroll|hurry|trudge|carry; stride, cadence, swing, bounce = multipliers, lean = degrees; view = back (straight away from the camera) | backquarter | front (toward it), far = how many metres; to is not needed with view=back or front (new-style people)',
       gait: 'walk', params: { cadence: 1.02 }, blendIn: 0.3, accel: 0.32, settle: 0.36, startLean: -3, stopLean: 5 },
-    run: { channel: 'body', moves: true, args: { to: null, speed: 1, steps: 0, end: 'stop' }, doc: 'run to x or an anchor; steps = exact number of steps (0 = automatic); end = stop | skid (arrive at full speed and skid to a stop at the target)',
+    run: { channel: 'body', moves: true, args: { to: null, speed: 1, steps: 0, end: 'stop', view: '', far: 0 }, doc: 'run to x or an anchor; steps = exact number of steps (0 = automatic); end = stop | skid (arrive at full speed and skid to a stop at the target); view = back | backquarter | front and far = metres, as in walk',
       gait: 'run', start: 'runStart', cycle: 'runCycle', params: { stride: 3.0, cadence: 1.43, duty: 0.26 }, blendIn: 0.26, accel: 0.42, settle: 0.5, startLean: -7, stopLean: 12, startDip: 0.05 },
     sneak: { channel: 'body', moves: true, args: { to: null, speed: 1 }, doc: 'tiptoe, crouched, to x or an anchor',
       gait: 'sneak', blendIn: 0.45, accel: 0.45, settle: 0.5, startLean: 4, stopLean: 3 },
     enter: { channel: 'body', moves: true, args: { from: 'left', speed: 1, gait: '', stride: 0, cadence: 0, swing: 0, bounce: 0, lean: 0 }, doc: 'walk in from off screen (left|right) to her place',
       gait: 'walk', params: { cadence: 1.02 }, blendIn: 0.0, accel: 0.25, settle: 0.42, startLean: 0, stopLean: 5 },
-    turn: { channel: 'body', args: { to: 'back' }, doc: 'turn round to face the other way; to=front faces the camera, to=threequarter half way, to=side goes back (new-style people)', dur: 0.34, clip: 'turn' },
+    turn: { channel: 'body', args: { to: 'round' }, doc: 'turn round to face the other way; to=front faces the camera, to=threequarter half way, to=backquarter and to=back show the back, to=side goes back to the usual view (new-style people)', dur: 0.34, clip: 'turn' },
     // ---- clip actions (data in clips.js) ----
     bounce: { channel: 'body', args: { times: 3 }, doc: 'bounce on the toes, times = number of bobs', clip: 'bounce' },
     skid: { channel: 'body', args: {}, doc: 'skid to a stop (best straight after a run: run(to=x, end=skid) does it at the target)', clip: 'skid' },

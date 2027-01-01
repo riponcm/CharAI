@@ -177,7 +177,7 @@ function feetAt(D, d, stand) { const [S, st, lift, off] = D.gait, o = {};
   for (const k in off) { const c = D.stand[k]; if (d === undefined) { o[k] = { ...c, rot: 0, down: 1 }; continue; } const f = foot(d, off[k], S, st, lift), x = c.x + f.x, y = c.y + f.y, v = E.io(clamp((stand || 0) * 1.6 - ((k[1] || k) === 'n' ? .6 : 0)));
     o[k] = { x: lerp(x, c.x, v), y: lerp(y, c.y, v) - .4 * lift * Math.sin(Math.PI * v) * Math.min(1, Math.abs(x - c.x) / 30), rot: f.rot * (1 - v), down: v === 0 ? f.down : v === 1 ? 1 : 0 }; }
   return o; }
-function beast(name, keys, t, o = {}) { const D = DEF[name]; if (!D) throw new Error('no animal called ' + name); t = tw(t);
+function beast(name, keys, t, o = {}) { const D = DEF[name]; if (!D) throw new Error('no animal called ' + name); t = o.hold === undefined ? tw(t) : tw(o.hold) + t - o.hold;   // hold: see draw() in 16-api.js
   const K = (keys && keys.length ? keys : [[0, {}]]).map(k => [k[0], V(D.rest, k[1] || {}), k[2], k[3]]);
   const at = u => { let p = K[0][1]; for (let i = 1; i < K.length; i++) { const [s, q, d = .35, e = 'snap'] = K[i]; if (u >= s) p = mixP(p, q, u >= s + d ? 1 : E[e]((u - s) / d)); } return V(p, {}); };
   const p = at(t), q = at(Math.max(0, t - .125)), ph = D.ph, size = o.size || 1, d = o.walk === undefined ? undefined : o.walk / size, going = d === undefined ? 0 : 1 - clamp(o.stand || 0);

@@ -30,8 +30,8 @@ function makeFilm(script, o) {
   // a tree stump under everybody who sits on something: sit(on=130) is a seat 43 cm high (seats: false leaves it out)
   const seats = o.seats === false ? [] : C.filter(p => new RegExp('\\b' + p.who.actor + '\\s*:.*\\bsit\\(\\s*on\\s*=').test(c.text)).flatMap(p => { const L = []; let i = 0; while (i < p.T.length) { if (p.T[i].rest < .5) { i++; continue; } let j = i; while (j < p.T.length && p.T[j].rest >= .5) j++; const m = p.T.slice(i, j).reduce((a, b) => b.rest > a.rest ? b : a), last = L[L.length - 1], s = { x: px(p, m) + m.facing * m.root[0] * Math.cos(m.psi * D), h: m.root[1] - m.wy - .095 * p.who.m.k, r: 175 * p.who.m.k, p }; if (s.h > .18 && (!last || Math.abs(last.x - s.x) > .2)) L.push(s); i = j; } return L; });
   let memo = {}, key = {}, used = {}, primed = false; 
-  function paint(ctx, t, s) {
-    const keep = [X, CV, A, MEMO, KEY, USED]; X = own(ctx); CV = ctx.canvas; MEMO = memo; KEY = key; USED = used; PAL = null;
+  function paint(ctx, t, s, between) {
+    const keep = [X, CV, A, MEMO, KEY, USED, BETWEEN]; BETWEEN = !!between; X = own(ctx); CV = ctx.canvas; MEMO = memo; KEY = key; USED = used; PAL = null;
     try {
       X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, CV.width, CV.height); X.setTransform(s, 0, 0, s, 0, 0);
       const near = u => px(lead, lead.row(u)), cam = o.camera ? o.camera(t) : lead ? { x: W / 2 + ([-.4, -.2, 0, .2, .4].reduce((a, d) => a + near(t + d), 0) / 5 - at0) * zoom, y: H / 2, z: 1 } : null; view(50);
@@ -40,16 +40,18 @@ function makeFilm(script, o) {
         X.save(); X.scale(b, b); X.drawImage(strips.far, 0, -400 + g, Math.max(w, 1200), 1700); for (let x = 60 - MID - ((shift / 2) % MID + MID) % MID; x < w; x += MID) X.drawImage(strips.mid, x, 560 + g, MID, 500); X.restore(); }
       if (cam) { X.translate(W / 2, H / 2); X.scale(cam.z || 1, cam.z || 1); X.translate(-cam.x, -cam.y); }
       if (back === 'hills') { const b = H / 1080, w = Math.round(PATH); X.save(); X.scale(b, b); const from = (cam ? cam.x - W / (cam.z || 1) / 2 : 0) / b, to = (cam ? cam.x + W / (cam.z || 1) / 2 : W) / b; for (let x = -300 + w * Math.floor((from + 300) / w); x < to; x += w) X.drawImage(strips.path, x, 860 + feet / b - 985, w + 1, 570); X.restore(); }
-      for (const q of seats) stump(W / 2 + (q.x - at0) * zoom, feet - 6 * K / .56, q.h, q.r, K);
+      const turned = q => q.p.row(t).psi < 0;   // somebody who sits with their back to us: the seat hides the legs, so it is painted after them
+      for (const q of seats) if (!turned(q)) stump(W / 2 + (q.x - at0) * zoom, feet - 6 * K / .56, q.h, q.r, K);
       C.map((p, i) => { const r = p.row(t); return { p, r, x: W / 2 + (px(p, r) - at0) * zoom, y: feet + r.gy * zoom + (i % 2) * 12 * K / .56 }; }).sort((a, b) => a.y - b.y).forEach(({ p, r, x, y }) => {
-        const m = 350 * K / .5; if (!cam && (x < -m || x > W + m)) return; A = p; seed = 7; view(r.psi); X.save(); X.translate(x, y); X.scale(K * (r.facing < 0 ? -1 : 1), K); X.translate(-600, -GY); figure(Math.min(t, p.dur)); X.restore(); });
-    } finally { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; PAL = null; [X, CV, A, MEMO, KEY, USED] = keep; }
+        const m = 350 * K / .5; if (!cam && (x < -m || x > W + m)) return; A = p; seed = 7; view(r.psi); const mine = seats.filter(q => q.p === p && turned(q)), M = mine.length && X.getTransform(); p.seat = M ? () => { const old = [sc, call, ids, PAL]; X.save(); X.setTransform(M); for (const q of mine) stump(W / 2 + (q.x - at0) * zoom, feet - 6 * K / .56, q.h, q.r, K); X.restore(); [sc, call, ids, PAL] = old; } : null; X.save(); X.translate(x, y); X.scale(K * r.gs * (r.facing < 0 ? -1 : 1), K * r.gs); X.translate(-600, -GY); figure(Math.min(t, p.dur)); X.restore(); });
+    } finally { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; PAL = null; [X, CV, A, MEMO, KEY, USED, BETWEEN] = keep; }
   }
   return { duration: run ? run.duration : 0, problems: notes, width: W, height: H, people: C.map(p => ({ actor: p.who.actor, person: p.who.from })),
     // paints the moment t (seconds). target: a canvas (it is sized for you) or a 2D context. scale 2 paints at double size.
-    draw(target, t, scale) { const cv = target.getContext ? target : target.canvas, s = scale || 1; if (target.getContext) { const w = Math.round(W * s), h = Math.round(H * s); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } } const ctx = target.getContext ? target.getContext('2d') : target;
+    // between: for motion blur (tools/blur.cjs), also show the movement between two of the 60 solved poses a second
+    draw(target, t, scale, between) { const cv = target.getContext ? target : target.canvas, s = scale || 1; if (target.getContext) { const w = Math.round(W * s), h = Math.round(H * s); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } } const ctx = target.getContext ? target.getContext('2d') : target;
       // the first look at a pose fixes how many points an edge has: take that look in the same order every time, so a frame is the same however you reach it
-      if (!primed) { primed = true; const c0 = document.createElement('canvas'); c0.width = c0.height = 8; for (let i = 0, d = run ? run.duration : 0, n = Math.min(16, Math.ceil(d)); i <= n; i++) paint(c0.getContext('2d'), d * i / (n || 1), 8 / W); } paint(ctx, Math.max(0, Math.min(t, run ? run.duration : 0)), s); return cv; },
+      if (!primed) { primed = true; const c0 = document.createElement('canvas'); c0.width = c0.height = 8; for (let i = 0, d = run ? run.duration : 0, n = Math.min(16, Math.ceil(d)); i <= n; i++) paint(c0.getContext('2d'), d * i / (n || 1), 8 / W); } paint(ctx, Math.max(0, Math.min(t, run ? run.duration : 0)), s, between); return cv; },
     // the solved joints of one actor in metres, for tests and for tools that want to attach something
-    joints(actor, t) { const p = C.find(q => q.who.actor === actor); if (!p) return null; const q = p.pose(t), r = p.row(t); return { x: px(p, r), turn: r.psi, head: q.head, legs: q.legs.map(l => ({ hip: l.hip, knee: l.knee, ankle: l.ank })), arms: q.arms.map(a => ({ shoulder: a.sh, elbow: a.el, wrist: a.wr })), size: { height: p.who.m.H, head: p.who.m.hs } }; } };
+    joints(actor, t) { const p = C.find(q => q.who.actor === actor); if (!p) return null; const q = p.pose(t), r = p.row(t); return { x: px(p, r), turn: r.psi, scale: r.gs, rise: r.gy, head: q.head, legs: q.legs.map(l => ({ hip: l.hip, knee: l.knee, ankle: l.ank })), arms: q.arms.map(a => ({ shoulder: a.sh, elbow: a.el, wrist: a.wr })), size: { height: p.who.m.H, head: p.who.m.hs } }; } };
 }

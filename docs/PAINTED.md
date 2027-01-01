@@ -22,9 +22,34 @@ actor Tilda = painted tilda at 900 facing left
 node tools/painted.cjs render tea.char tea.mp4
 node tools/painted.cjs shot tea.png tea.char 2.6
 ```
-Add `--people=<folder>` to use your own files, `--size=1080x1920` for a tall video, `--background=none|paper|#rrggbb` instead of the hills, and `--fps=30`.
+Add `--people=<folder>` to use your own files, `--size=1080x1920` for a tall video, `--background=none|paper|#rrggbb` instead of the hills, and `--fps=30`. `--blur` adds the motion blur of a film camera to `render` (see `docs/AUTHORING.md`).
 
 These actions were looked at on several bodies: `walk` `run` `turn` `wave` `hi` `nod` `shakehead` `clap` `cheer` `dance` `disco` `twist` `armsup` `jumpjoy` `yawn` `shrug` `sigh` `handsonhips` `bow` `lookaround` `explain` `stomp` `stepback` `gasp` `fistpump` `crouch` `sit(on=130)` `say` `face`. Others run, but a hand may miss its place, so look at the picture first. `sit(on=130)` is a seat 43 cm high; a tree stump is drawn under the person. Turn a person to `threequarter` or `front` before they wave.
+
+### From behind
+People can turn their back to the camera, stay like that, turn round again, and walk away.
+```
+film "Goodbye" 11s
+actor Mara = painted mara at 0
+0    Mara: turn(to=threequarter), wave()
+3.5  Mara: turn(to=back)
+5    Mara: walk(view=back, far=3)
+9    Mara: turn(to=front)
+```
+| Write | You see |
+| --- | --- |
+| `turn(to=back)` | the back. It holds until the next `turn`, or a walk or run without `view` |
+| `turn(to=backquarter)` | the back and a little of the side; good for somebody who looks at something far away |
+| `turn(to=front)`, `turn(to=side)` and so on | they turn round again, in small steps |
+| `walk(view=back, far=3)`, `run(view=back, far=8)` | they go away from the camera and get smaller; `far` is metres |
+| `walk(view=front, far=3)`, `run(view=front, far=8)` | they come back toward the camera and get bigger |
+| `walk(to=900, view=backquarter)` | they go away and to the side |
+
+- `turn()` with nothing inside still means: face the other way, left or right.
+- `view=back` and `view=front` go into the picture and out of it, not across it. Add `to=` if they should also drift to another place on the page. They stay at the distance they reached: `view=front` brings them back.
+- The arms swing against the legs, and the hips and shoulders tilt with each step. Nothing to write for it. A busy hand does not swing.
+- Nobody has a face from behind. Turn them round before they speak.
+- Look at a person from behind: `node tools/painted.cjs look out.png tilda --back`.
 
 In a web page, load `dist/char.js`, then `dist/char-painted.js`:
 ```js
@@ -38,7 +63,7 @@ Options: `background` 'hills', 'paper', 'none' or a colour; `people: { mine: {..
 2. Write `<name>.json`. The file name and `"name"` are the same, lower-case letters only.
 3. Run `node tools/painted.cjs check <name>.json`. It names every mistake and lists the words that are allowed. Fix until it says `ok`.
 4. Run `node tools/painted.cjs look out.png <name>.json` and look at the picture: side, three-quarter, front, a wave, two steps and the face up close. Add names to compare: `node tools/painted.cjs look out.png mine.json tilda amos`.
-5. Go through the checklist at the end, change the file, look again. Two or three rounds are normal.
+5. Go through the checklist at the end, change the file, look again. Two or three rounds are normal. Then look once with `--back`.
 
 ## A complete example
 ```json
@@ -137,14 +162,14 @@ Must have: `shirt`, `shoes`, and `trousers` or `skirt`.
 
 ## Checklist
 - Can you tell the age and the job from the outline alone?
-- Same person from all three sides? Hair, hat and beard must agree.
+- Same person from all sides, also from behind? Hair, hat and beard must agree.
 - Is the face different from the people in `src-painted/people/`?
 - Do they stand straight: ear, shoulder, hip and ankle on one line?
 - Are both hands visible and free of the clothes? Is any body part showing through cloth?
 - Original only: no famous people and no characters from films, games or books.
 
 ## Know the limits
-- Side, three-quarter and front views only: no back view. Between two views the head melts into the other drawing for a few frames.
+- Between two views the head melts into the other drawing for a few frames.
 - Two people touching, holding and carrying are not built.
 - Painting takes longer than the normal drawing: one or two people run smoothly in a page, a crowd is for video.
 - There is no word for mood. The film sets it: `face(happy)`, `face(proud)`, `face(sad)`.

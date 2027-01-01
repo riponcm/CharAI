@@ -221,13 +221,31 @@ Where only a name is given below (<code>belt</code>, <code>scarf</code>, <code>a
 <p>Actions: <code>dribble(for=3)</code> with a <code>basketball</code>, <code>throwball()</code> with a football, baseball or basketball, <code>playtrumpet(for=3)</code> with a <code>trumpet</code>. Real people from history deserve care: draw them warm and dignified, not as caricatures, and do not invent quotes for them.</p>
 <h2 id="in-a-script">In a script</h2>
 <p>Size on screen: a person is about <code>height</code> x <code>scale</code> x 3 pixels tall (hat extra), so someone 1.7 m tall at <code>stage ... scale=80</code> is about 410 px. <code>stage width=1280 ground=610 scale=80</code> suits most adults, <code>scale=95</code> a child.</p>
-<p>These people understand the whole script language, and three things the classic characters do not:</p>
+<p>These people understand the whole script language, and a few things the classic characters do not:</p>
 <ul>
 <li><code>turn(to=front)</code> faces the camera, <code>turn(to=threequarter)</code> goes half way, <code>turn(to=side)</code> comes back. Clapping, folded arms, hands on hips, singing and waving read best from the front. Bowing, pointing and looking around read best from the side.</li>
-<li>There is no back view, and nobody walks toward the camera.</li>
+<li><code>turn(to=back)</code> shows the back, <code>turn(to=backquarter)</code> the back at an angle. See &quot;Seen from behind&quot; below.</li>
 <li><code>walk(to=1300)</code> followed by <code>+0 ... run(to=3000)</code> speeds up in mid-stride.</li>
 <li>Hair, capes, aprons and skirts swing by themselves.</li>
 </ul>
+<h3 id="seen-from-behind">Seen from behind</h3>
+<div class="s-code"><pre tabindex="0"><code><span class="s-k">1.0</span>  <span class="s-n">Nora</span>: turn(to=back)                  # the back of the head, the back of the clothes, heels, no face
+<span class="s-k">+1.5</span> <span class="s-n">Nora</span>: walk(view=back, far=4)         # walks straight away from the camera, 4 metres
+<span class="s-k">+0.5</span> <span class="s-n">Nora</span>: turn(to=front)                 # far away, she turns round to us
+<span class="s-k">+1</span>   <span class="s-n">Nora</span>: run(view=front, far=4)         # and comes back
+<span class="s-k">+0.5</span> <span class="s-n">Nora</span>: walk(to=1400, view=backquarter)  # away at an angle, to a place</code></pre><button type="button" class="s-copy">Copy</button></div>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Write</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><td><code>turn(to=back)</code>, <code>turn(to=backquarter)</code></td><td>she shows her back and stays like that until the next <code>turn</code>, walk, run or action with a partner. <code>turn(to=front)</code>, <code>threequarter</code> and <code>side</code> come back</td></tr>
+<tr><td><code>turn()</code> or <code>turn(to=round)</code></td><td>face the other way, as always. Classic characters also do this for <code>turn(to=back)</code></td></tr>
+<tr><td><code>walk(view=back, far=4)</code>, <code>run(view=back, far=8)</code></td><td>straight away from the camera. <code>far</code> is the distance in metres (left out: 3 for a walk, 6 for a run). <code>to</code> is not needed; with it she also drifts sideways to that place</td></tr>
+<tr><td><code>walk(view=front, far=4)</code>, <code>run(view=front)</code></td><td>toward the camera: back to the line where people stand, or up to 4.5 metres in front of it</td></tr>
+<tr><td><code>walk(to=900, view=backquarter)</code></td><td>away and to the side at once; <code>to</code> is needed</td></tr>
+</tbody></table></div>
+<p>The speed is the usual one (a walk about 1.3 metres a second), the steps are the usual steps, and the feet do not slide. She gets smaller with the distance and her feet rise toward the horizon. Whatever she does next happens at that distance, until she walks back with <code>view=front</code>. A person farther away is drawn behind the others.</p>
+<p>The body moves as in life: each hand swings against the leg of its side, the forward hand is higher, the hip over the standing foot goes up, the shoulders tilt the other way, and the weight moves a little over that foot. A hand that is busy (it waves, carries something or leans on a stick) does not join in; the other one still swings.</p>
+<p><strong>The horizon must fit your picture.</strong> Without help it is 0.9 metres above the floor. If your scenery has its own, give it in pixels from the top: <code>stage ground=600 scale=100 horizon=430</code>, or <code>horizon</code> in a set file. If people seem to climb into the air, the horizon is too high for the scenery.</p>
+<p>Holding the view also works with the other actions: <code>wave</code>, <code>sit</code>, <code>clap</code> and so on are drawn from behind too. What the hands do in front of the body is then hidden by the body, as in life.</p>
+<p><strong>Your own people need nothing new.</strong> Hair styles, hats, collars, hoods, capes, bags, robes, skirts, aprons, numbers on shirts and tails all have a back. If a costume has a part with no back of its own, the plain cloth shows there instead. To look at someone: <code>node tools/look.cjs out.png nora idle:1 --view=back</code>.</p>
 <p>An action file in <code>actions/</code> can say where its hands go in depth with <code>depth: { ... }</code>, each 0 to 1: <code>cross</code> (folded arms), <code>hips</code>, <code>in</code> (hands meet in the middle), <code>out</code> (spread), <code>face</code> (hands on the cheeks), <code>top</code> (the crown of the head), <code>palms</code> (hands pressed flat together, fingers up), <code>off</code> (a raised hand stays beside the face instead of covering it).</p>
 <h2 id="clapping-and-holding-with-both-hands">Clapping, and holding with both hands</h2>
 <p><code>clap(times=4, beat=0.34)</code>: the palms open and meet. Give each person in a crowd another <code>beat</code> (0.28 to 0.42) and start, or they

@@ -57,6 +57,25 @@ test('painted: everybody can be painted from all three views, walking and sittin
   for (const n of names) for (const [lines, t] of [['', 1], ['0 A: turn(to=threequarter)\n1.5 A: wave()', 2.7], ['0 A: turn(to=front), face(happy)', 2], ['0 A: walk(to=900)', 1.3], ['0 A: turn(to=threequarter)\n1.5 A: sit(on=130)', 4]]) { const f = solo(n, lines, { background: 'none' }); assert.deepStrictEqual(f.problems, [], n); strokes = 0; f.draw(canvas(), t); assert.ok(strokes > 100, `${n}: only ${strokes} strokes`); }
 });
 
+test('painted: everybody can be painted from behind, standing, walking, running, waving and sitting', () => {
+  for (const n of names) for (const [lines, t] of [['0 A: turn(to=back)', 2], ['0 A: turn(to=backquarter)', 2], ['0 A: turn(to=back)', .6], ['0 A: turn(to=back)\n1.5 A: wave()', 2.7], ['0 A: turn(to=back)\n1.5 A: walk(view=back, far=2)', 2.6], ['0 A: walk(to=600, view=backquarter)', 1.5], ['0 A: walk(view=back, far=3)\n+0 A: walk(view=front, far=3)', 7], ['0 A: turn(to=back)\n1.5 A: run(view=back, far=6)', 2.4], ['0 A: turn(to=back)\n1.5 A: sit(on=130)', 4]]) { const f = solo(n, lines, { background: 'none' }); assert.deepStrictEqual(f.problems, [], n); strokes = 0; f.draw(canvas(), t); assert.ok(strokes > 90, `${n}: only ${strokes} strokes`); }
+});
+
+test('painted: turn(to=back) holds the back, turns round again, and turn() alone still faces the other way', () => {
+  const f = solo('tilda', '0 A: turn(to=back)\n3 A: turn(to=backquarter)\n5 A: turn(to=front)'); assert.deepStrictEqual(f.problems, []); const at = t => Math.round(f.joints('A', t).turn);
+  assert.deepStrictEqual([at(2), at(2.9), at(4.8), at(7)], [-90, -90, -50, 90]);
+  const g = solo('tilda', '0 A: turn()'); assert.strictEqual(Math.round(g.joints('A', 2).turn), 10); assert.deepStrictEqual(g.problems, []);
+  assert.strictEqual(Math.round(solo('tilda', '0 A: turn(to=back)\n2 A: walk(to=600)').joints('A', 4).turn), 10, 'a normal walk shows the side again');
+  assert.match(solo('tilda', '0 A: walk(to=600, view=behind)').problems[0], /view=behind is not valid.*Use back/); assert.match(solo('tilda', '0 A: turn(to=behind)').problems[0], /to=behind is not a direction/);
+});
+
+test('painted: somebody who walks away gets smaller on the spot, at a walking pace, and their feet do not slide', () => {
+  for (const n of ['raj', 'pip', 'oda', 'rosa']) { const f = solo(n, '0 A: turn(to=back)\n1.5 A: turn(to=front)\n3 A: turn(to=back)\n4.5 A: walk(view=back, far=2)'); assert.deepStrictEqual(f.problems, []); const far = j => 8 / j.scale - 8; let a = f.joints('A', 0), fast = 0;
+    for (let t = 1 / 60; t < 9; t += 1 / 60) { const b = f.joints('A', t); b.arms.forEach((o, i) => assert.ok(len(o.wrist, a.arms[i].wrist) < .085, `${n}: a hand jumps at ${t.toFixed(2)} s`)); assert.ok(len(b.head, a.head) < .03, `${n}: the head jumps at ${t.toFixed(2)} s`); fast = Math.max(fast, (far(b) - far(a)) * 60);
+      b.legs.forEach((l, i) => { const p = a.legs[i]; assert.ok(len(l.knee, p.knee) < .075, `${n}: a knee jumps at ${t.toFixed(2)} s`); if (t > 4.6 && l.ankle[1] < .1 && Math.abs(l.ankle[1] - p.ankle[1]) < .0008) assert.ok(Math.abs(far(b) + l.ankle[0] - far(a) - p.ankle[0]) < .004, `${n}: a foot slides at ${t.toFixed(2)} s`); }); a = b; }
+    assert.ok(Math.abs(a.scale - .8) < .01, `${n}: two metres away is a fifth smaller, not ${a.scale.toFixed(2)}`); assert.ok(a.rise < -.2 && Math.abs(a.x) < .01, n + ' walks away, not across'); assert.ok(fast > .7 && fast < 1.6, `${n}: ${fast.toFixed(2)} m/s`); }
+});
+
 test('painted: the page shows everybody, and each of its actions runs', () => {
   const html = fs.readFileSync(path.join(root, 'painted/index.html'), 'utf8'), un = s => s.replace(/&quot;/g, '"');
   assert.deepStrictEqual([...html.matchAll(/data-n="(\w+)"/g)].map(m => m[1]).sort(), names.slice().sort());
@@ -67,10 +86,16 @@ test('painted: the page shows everybody, and each of its actions runs', () => {
 });
 
 test('painted: the guide names real people and working actions, and the command line works', () => {
-  const g = fs.readFileSync(path.join(root, 'docs/PAINTED.md'), 'utf8'), ex = JSON.parse(g.match(/```json\n([\s\S]*?)```/)[1]); assert.deepStrictEqual(P.check(ex), []);
+  const g = norm(fs.readFileSync(path.join(root, 'docs/PAINTED.md'), 'utf8')), ex = JSON.parse(g.match(/```json\n([\s\S]*?)```/)[1]); assert.deepStrictEqual(P.check(ex), []);
   for (const n of names) assert.ok(g.includes('`' + n + '`'), n + ' is not in docs/PAINTED.md');
   const line = g.split('\n').find(l => /^These actions were looked at/.test(l)).split('Others run')[0]; for (const [, a] of line.matchAll(/`(\w+)`/g)) if (!/^(walk|run|turn|say|face)$/.test(a)) assert.deepStrictEqual(solo('kofi', `0 A: ${a}()`).problems, [], a);
-  const film = P.film(g.match(/```\n(film "Tea time"[\s\S]*?)```/)[1]); assert.deepStrictEqual(film.problems, []);
+  for (const [, s] of g.matchAll(/```\n(film "[\s\S]*?)```/g)) assert.deepStrictEqual(P.film(s).problems, []);
   assert.deepStrictEqual(P.film(fs.readFileSync(path.join(root, 'src-painted/example.char'), 'utf8')).problems, []);
   assert.match(execFileSync(process.execPath, ['tools/painted.cjs', 'check', 'src-painted/people/raj.json'], { cwd: root, encoding: 'utf8' }), /raj\.json: ok/);
+});
+
+test('painted: walking away and coming back, the hands swing against the legs and the weight goes over the standing foot', () => {
+  for (const n of ['raj', 'tilda']) for (const view of ['back', 'front']) { const f = solo(n, `0.3 A: walk(view=${view}, far=4)`); let opp = 0, seen = 0, high = 0; const z = [];
+    for (let t = 1.1; t < 2.9; t += 1 / 30) { const j = f.joints('A', t), step = j.legs[0].ankle[0] - j.legs[1].ankle[0], d = j.arms[0].wrist[0] - j.arms[1].wrist[0]; z.push((j.legs[0].hip[2] + j.legs[1].hip[2]) / 2); if (Math.abs(step) > .3) { seen++; if (step * d < 0) opp++; high = Math.max(high, Math.sign(d) * (j.arms[0].wrist[1] - j.arms[1].wrist[1])); } }
+    assert.ok(seen > 5 && opp === seen, `${n} ${view}: ${opp} of ${seen}`); assert.ok(high > .06, `${n} ${view}: the hand in front is higher (${high.toFixed(3)})`); assert.ok(Math.max(...z) > .008 && Math.min(...z) < -.008 && Math.max(...z.map(Math.abs)) < .05, `${n} ${view}: weight ${Math.min(...z).toFixed(3)} ${Math.max(...z).toFixed(3)}`); }
 });

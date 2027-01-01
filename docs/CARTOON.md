@@ -32,7 +32,7 @@ node tools/cartoon.cjs check morning.char
 node tools/cartoon.cjs shot morning.png morning.char 1 5 10
 node tools/cartoon.cjs render morning.char morning.mp4
 ```
-`check` names every mistake and suggests the right word. `shot` draws one or more moments. Options for `render`: `--fps=48` for long walks and moving cameras, `--size=1080x1920`, `--from=2 --to=6`, `--captions=no`, `--audio=sound.wav`, `--people=<folder>` for your own people. The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.
+`check` names every mistake and suggests the right word. `shot` draws one or more moments. Options for `render`: `--fps=48` for long walks and moving cameras, `--size=1080x1920`, `--from=2 --to=6`, `--captions=no`, `--audio=sound.wav`, `--people=<folder>` for your own people, `--blur` for the motion blur of a film camera (see `docs/AUTHORING.md`; drawings held on twos stay on twos). The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.
 
 ### The lines
 | Line | What it does |
@@ -61,6 +61,48 @@ node tools/cartoon.cjs render morning.char morning.mp4
 - Animals know `walk(to=...)`, `look()`, `sleep()` and `stand()`.
 
 `node tools/cartoon.cjs list` prints every word.
+
+## The new body
+Eight new people have a second kind of body: a skeleton with depth, which can be drawn from every side. They can turn their back, run away from the camera and come back, and they breathe and shift their weight when they wait. They follow the same script lines and share a scene with everybody else.
+
+- New people: `ada` `bashir` `gus` `ines` `nila` `pia` `theo` `tomo`
+- The 17 older people have it too, as a choice: `actor J = cartoon juno at 0 rig=new`. Without `rig=new` they are drawn exactly as before.
+
+```
+film "The last bus" 21s
+place courtyard evening
+actor Theo = cartoon theo at -760
+actor Nila = cartoon nila at 620 facing left
+
+0.3  Theo: walk(to=-40)
+4.6  Theo: turn(to=back)
+6.2  Theo: run(view=back, far=7, speed=run)
+6.4  Nila: surprised()
+10   Theo: turn(to=front)
+11.1 Theo: run(view=front, speed=jog)
+12   Nila: sit(on=chair)
+17.5 Theo: say("It was not my bus."), explain()
+19   Nila: drink(item=cup)
+```
+
+| Words | What they do |
+| --- | --- |
+| `turn(to=back)` | also `front`, `side`, `threequarter`, `backquarter`, `left`, `right` |
+| `walk(view=back, far=5)` | walks 5 metres away from the camera and gets smaller. `walk(view=front)` comes back to the line where people stand. Also `backquarter` and `threequarter`, away or near and to the side at once; add `to=300` to choose the place in the picture |
+| `run(to=800, speed=jog)` | `stroll` 0.9, `walk` 1.3, `brisk` 1.8, `jog` 2.5, `run` 3.5, `panic` 5, `sprint` 6.5 metres in a second, or a number. A child is a little slower with the same word |
+| `run(to=1500, end=go)` | runs on without slowing down. `start=go` is already running at the first moment |
+| `love()` `joy()` `anger()` `fear()` `sadness()` `clap()` | a feeling with the whole body, not only the face |
+| `sit(on=chair)` | also `floor` and `cross`; the chair is drawn for you |
+| `hold(item=phone, hand=left)` | more things: `glass` `mug` `phone` `stick` `bag` `book` `key` `ball` `coin` `seed` `lever` |
+| `actor T = cartoon theo at 0 far=4 look=zombie` | `far` starts 4 metres behind the line. `look=zombie` gives grey skin, pale eyes, faded clothes and a dragging walk |
+
+### A crowd
+`crowd People = cartoon 14 at 0 near=1 far=9 going=away speed=panic` fills the street with one line. Everyone gets their own height, colours and rhythm, and two people side by side never do the same thing.
+
+- `going=` is `away`, `toward`, `left`, `right` or `stay`. `width=` is the width in the picture, `near=` and `far=` are metres behind the line, and `from=2` starts the walk at second 2.
+- A crowd that goes `left` or `right` never ends: new people follow from behind, so the street stays full. `for=8` lets them come for 8 seconds, `for=0` sends only the people of the line past once. With `from=` nobody follows, unless you write `for=endless`. Nobody in such a crowd walks so near that he fills the picture.
+- `of=nila,tomo` chooses the people, `seed=5` gives another mix, `look=zombie` works here too. 1 to 60 people; a crowd cannot speak.
+- Each person with the new body takes a little longer to draw than an older one: 6 to 10 ms in a picture 1920 wide, and about 90 ms for fourteen.
 
 ## On a web page
 ```js
@@ -108,7 +150,7 @@ A new hairstyle, jewel or animal head is a drawing function in the same file. `s
 - Many of these characters are sacred to people. Keep them warm and dignified, and show the result to someone who practises that religion before you publish it.
 
 ## Not possible yet
-- No back view, and no full side view of the body. Animals are drawn from the side.
+- No back view, and no full side view, for the older people without `rig=new`. Animals are drawn from the side.
 - Hugs, handshakes and pulling a rope cannot be written in a script. The films do them in code.
 - Everyone walks on flat ground, and people do not step around each other.
 - Long skirts stay a little stiff when somebody runs.

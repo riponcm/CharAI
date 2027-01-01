@@ -124,7 +124,7 @@ actor Calf = cartoon calf at 760 facing left
 <div class="s-code"><pre tabindex="0"><code>node tools/cartoon.cjs check morning.char
 node tools/cartoon.cjs shot morning.png morning.char 1 5 10
 node tools/cartoon.cjs render morning.char morning.mp4</code></pre><button type="button" class="s-copy">Copy</button></div>
-<p><code>check</code> names every mistake and suggests the right word. <code>shot</code> draws one or more moments. Options for <code>render</code>: <code>--fps=48</code> for long walks and moving cameras, <code>--size=1080x1920</code>, <code>--from=2 --to=6</code>, <code>--captions=no</code>, <code>--audio=sound.wav</code>, <code>--people=&lt;folder&gt;</code> for your own people. The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.</p>
+<p><code>check</code> names every mistake and suggests the right word. <code>shot</code> draws one or more moments. Options for <code>render</code>: <code>--fps=48</code> for long walks and moving cameras, <code>--size=1080x1920</code>, <code>--from=2 --to=6</code>, <code>--captions=no</code>, <code>--audio=sound.wav</code>, <code>--people=&lt;folder&gt;</code> for your own people, <code>--blur</code> for the motion blur of a film camera (see <a href="char-script.html"><code>docs/AUTHORING.md</code></a>; drawings held on twos stay on twos). The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.</p>
 <h3 id="the-lines">The lines</h3>
 <div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Line</th><th scope="col">What it does</th></tr></thead><tbody>
 <tr><td><code>film &quot;Name&quot; 12s</code></td><td>the name and the length</td></tr>
@@ -151,6 +151,44 @@ node tools/cartoon.cjs render morning.char morning.mp4</code></pre><button type=
 <li>Animals know <code>walk(to=...)</code>, <code>look()</code>, <code>sleep()</code> and <code>stand()</code>.</li>
 </ul>
 <p><code>node tools/cartoon.cjs list</code> prints every word.</p>
+<h2 id="the-new-body">The new body</h2>
+<p>Eight new people have a second kind of body: a skeleton with depth, which can be drawn from every side. They can turn their back, run away from the camera and come back, and they breathe and shift their weight when they wait. They follow the same script lines and share a scene with everybody else.</p>
+<ul>
+<li>New people: <code>ada</code> <code>bashir</code> <code>gus</code> <code>ines</code> <code>nila</code> <code>pia</code> <code>theo</code> <code>tomo</code></li>
+<li>The 17 older people have it too, as a choice: <code>actor J = cartoon juno at 0 rig=new</code>. Without <code>rig=new</code> they are drawn exactly as before.</li>
+</ul>
+<div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;The last bus&quot;</span> 21s
+place courtyard evening
+actor Theo = cartoon theo at -760
+actor Nila = cartoon nila at 620 facing left
+
+<span class="s-k">0.3</span>  <span class="s-n">Theo</span>: walk(to=-40)
+<span class="s-k">4.6</span>  <span class="s-n">Theo</span>: turn(to=back)
+<span class="s-k">6.2</span>  <span class="s-n">Theo</span>: run(view=back, far=7, speed=run)
+<span class="s-k">6.4</span>  <span class="s-n">Nila</span>: surprised()
+<span class="s-k">10</span>   <span class="s-n">Theo</span>: turn(to=front)
+<span class="s-k">11.1</span> <span class="s-n">Theo</span>: run(view=front, speed=jog)
+<span class="s-k">12</span>   <span class="s-n">Nila</span>: sit(on=chair)
+<span class="s-k">17.5</span> <span class="s-n">Theo</span>: say(<span class="s-s">&quot;It was not my bus.&quot;</span>), explain()
+<span class="s-k">19</span>   <span class="s-n">Nila</span>: drink(item=cup)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Words</th><th scope="col">What they do</th></tr></thead><tbody>
+<tr><td><code>turn(to=back)</code></td><td>also <code>front</code>, <code>side</code>, <code>threequarter</code>, <code>backquarter</code>, <code>left</code>, <code>right</code></td></tr>
+<tr><td><code>walk(view=back, far=5)</code></td><td>walks 5 metres away from the camera and gets smaller. <code>walk(view=front)</code> comes back to the line where people stand. Also <code>backquarter</code> and <code>threequarter</code>, away or near and to the side at once; add <code>to=300</code> to choose the place in the picture</td></tr>
+<tr><td><code>run(to=800, speed=jog)</code></td><td><code>stroll</code> 0.9, <code>walk</code> 1.3, <code>brisk</code> 1.8, <code>jog</code> 2.5, <code>run</code> 3.5, <code>panic</code> 5, <code>sprint</code> 6.5 metres in a second, or a number. A child is a little slower with the same word</td></tr>
+<tr><td><code>run(to=1500, end=go)</code></td><td>runs on without slowing down. <code>start=go</code> is already running at the first moment</td></tr>
+<tr><td><code>love()</code> <code>joy()</code> <code>anger()</code> <code>fear()</code> <code>sadness()</code> <code>clap()</code></td><td>a feeling with the whole body, not only the face</td></tr>
+<tr><td><code>sit(on=chair)</code></td><td>also <code>floor</code> and <code>cross</code>; the chair is drawn for you</td></tr>
+<tr><td><code>hold(item=phone, hand=left)</code></td><td>more things: <code>glass</code> <code>mug</code> <code>phone</code> <code>stick</code> <code>bag</code> <code>book</code> <code>key</code> <code>ball</code> <code>coin</code> <code>seed</code> <code>lever</code></td></tr>
+<tr><td><code>actor T = cartoon theo at 0 far=4 look=zombie</code></td><td><code>far</code> starts 4 metres behind the line. <code>look=zombie</code> gives grey skin, pale eyes, faded clothes and a dragging walk</td></tr>
+</tbody></table></div>
+<h3 id="a-crowd">A crowd</h3>
+<p><code>crowd People = cartoon 14 at 0 near=1 far=9 going=away speed=panic</code> fills the street with one line. Everyone gets their own height, colours and rhythm, and two people side by side never do the same thing.</p>
+<ul>
+<li><code>going=</code> is <code>away</code>, <code>toward</code>, <code>left</code>, <code>right</code> or <code>stay</code>. <code>width=</code> is the width in the picture, <code>near=</code> and <code>far=</code> are metres behind the line, and <code>from=2</code> starts the walk at second 2.</li>
+<li>A crowd that goes <code>left</code> or <code>right</code> never ends: new people follow from behind, so the street stays full. <code>for=8</code> lets them come for 8 seconds, <code>for=0</code> sends only the people of the line past once. With <code>from=</code> nobody follows, unless you write <code>for=endless</code>. Nobody in such a crowd walks so near that he fills the picture.</li>
+<li><code>of=nila,tomo</code> chooses the people, <code>seed=5</code> gives another mix, <code>look=zombie</code> works here too. 1 to 60 people; a crowd cannot speak.</li>
+<li>Each person with the new body takes a little longer to draw than an older one: 6 to 10 ms in a picture 1920 wide, and about 90 ms for fourteen.</li>
+</ul>
 <h2 id="on-a-web-page">On a web page</h2>
 <div class="s-code"><pre tabindex="0"><code>const film = CharCartoon.film(script, { width: 1280, height: 720 });
 film.draw(canvas, 2.5);   // draws the moment 2.5 s</code></pre><button type="button" class="s-copy">Copy</button></div>
@@ -191,7 +229,7 @@ node tools/cartoon.cjs look lena.png lena.js</code></pre><button type="button" c
 </ul>
 <h2 id="not-possible-yet">Not possible yet</h2>
 <ul>
-<li>No back view, and no full side view of the body. Animals are drawn from the side.</li>
+<li>No back view, and no full side view, for the older people without <code>rig=new</code>. Animals are drawn from the side.</li>
 <li>Hugs, handshakes and pulling a rope cannot be written in a script. The films do them in code.</li>
 <li>Everyone walks on flat ground, and people do not step around each other.</li>
 <li>Long skirts stay a little stiff when somebody runs.</li>
@@ -208,6 +246,7 @@ node tools/cartoon.cjs look lena.png lena.js</code></pre><button type="button" c
 </article>
 <aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
 <li><a href="#write-a-scene">Write a scene</a></li>
+<li><a href="#the-new-body">The new body</a></li>
 <li><a href="#on-a-web-page">On a web page</a></li>
 <li><a href="#draw-a-new-person">Draw a new person</a></li>
 <li><a href="#what-makes-it-look-natural">What makes it look natural</a></li>

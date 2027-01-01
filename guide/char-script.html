@@ -118,6 +118,7 @@ folder, or set <code>CHAR_PUPPETEER</code>, or <code>&quot;puppeteer&quot;</code
 <p><strong>Bare stage (characters only).</strong> A film needs no <code>set</code> line. Without one the background is
 transparent, the ground is flat and there is no scenery. Optional header line, all parts optional:</p>
 <div class="s-code"><pre tabindex="0"><code>stage width=2400 ground=600 scale=68    # world width px, ground y px, px per head height (these are the defaults)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p><code>horizon=430</code> (px from the top) says where the floor would end far away; people who walk away from the camera rise toward it.</p>
 <p>Anchors <code>left</code>, <code>center</code>, <code>right</code> (x 200, 640, 1080) exist; plain numbers work too. With a
 <code>set</code> line nothing changes. See <code>films/bare-test/film.char</code>.
 A move <code>to=</code> (walk, run, sneak, jump), by number, anchor or name, must land between 0 and the stage
@@ -133,10 +134,30 @@ behind it (keep the host's ground line at the script's <code>ground=</code>). Se
 <div class="s-code"><pre tabindex="0"><code>node tools/check.cjs films/&lt;name&gt; [--timeline]   # errors + motion problems; writes index.html; exit 1 on errors
 node tools/sheet.cjs films/&lt;name&gt; sheet.png --n=12   # one PNG of 12 evenly spaced frames with timestamps
 node tools/sheet.cjs films/&lt;name&gt; jump.png --n=12 --from=5.6 --to=7.4   # a close strip of one action
-node tools/render.cjs films/&lt;name&gt; out.mp4 --fps=24  # 1280x720 MP4 (about 1.4 s per second of film)</code></pre><button type="button" class="s-copy">Copy</button></div>
+node tools/render.cjs films/&lt;name&gt; out.mp4 --fps=24  # 1280x720 MP4 (about 1.4 s per second of film)
+node tools/render.cjs films/&lt;name&gt; out.mp4 --blur    # the same with the motion blur of a film camera</code></pre><button type="button" class="s-copy">Copy</button></div>
 <p>Work in this loop: write the script, <code>check</code> until it says <code>OK</code>, look at one <code>sheet</code>, fix, then
 <code>render</code>. <code>--timeline</code> prints when every line starts and ends, useful for <code>+</code> times. Every
 message names the line to change and what to write. Open <code>index.html</code> in a browser to play.</p>
+<h2 id="motion-blur">Motion blur</h2>
+<p><code>--blur</code> gives an exported video the soft smear of a film camera. It works the same in all styles:</p>
+<div class="s-code"><pre tabindex="0"><code>node tools/render.cjs films/&lt;name&gt; out.mp4 --blur
+node tools/painted.cjs render film.char out.mp4 --blur
+node tools/cartoon.cjs render film.char out.mp4 --blur</code></pre><button type="button" class="s-copy">Copy</button></div>
+<ul>
+<li><code>--blur</code> keeps the shutter open for half of every frame (180 degrees, the normal film look). <code>--blur=90</code> is half as strong; any angle from 5 to 360 works. Without the option the video is exactly the same as before.</li>
+<li>Use it for running, fights, dancing and fast cameras. Leave it out for calm talking scenes: it changes little there.</li>
+<li>Every frame is the average of several moments inside the open shutter, in linear light. The number follows from the movement: it doubles (5, 9, 17, 33, 65) until more moments make no visible difference. A slow hand needs 5, a runner about 17. A frame in which nothing moves is not touched.</li>
+<li>Captions, speech bubbles, title cards and fades stay sharp. They are laid over the smear.</li>
+<li>Two pictures are never blended across a camera cut: the shutter closes at the cut. The same happens when a drawing is exchanged at once, for example in a blink: the frame keeps the longer side only. If something else moves much more in the same moment, a tiny exchange such as a mouth shape can still blend for one frame.</li>
+<li>It takes about three to five times as long (a fast 5 second clip: about 30 to 60 seconds instead of 8 to 12). Three browser pages work side by side; <code>--pages=1</code> uses less of the computer, <code>--pages=4</code> can be faster.</li>
+</ul>
+<p>How each style gives its in-between moments (<code>tools/blur.cjs</code>):</p>
+<ul>
+<li><strong>Classic and Modern</strong> move continuously, so any moment can be drawn.</li>
+<li><strong>Painted</strong> people are solved 60 times a second and a normal frame shows the nearest of those poses. With blur a pose between two of them is mixed from the joints, not from the pictures.</li>
+<li><strong>Cartoon</strong> people, the camera and walking feet already move on ones. What is held on twos (12 drawings a second) is the acting of the animals: head, tail, breath. Averaging two held drawings would show two heads. So the shutter opens on the drawing that the frame holds and moves on from there on ones, for the time it is open. A new held drawing never begins inside the shutter, and the next frame starts again from its own drawing, so the film keeps its rhythm on twos.</li>
+</ul>
 <h2 id="example-filmsdemo">Example (<code>films/demo</code>)</h2>
 <div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;Lantern Light&quot;</span> 10s
 set hillside dusk
@@ -204,7 +225,7 @@ of the set, or the name of an actor, puppet or prop (where it was placed at the 
 <p>Channels: <strong>body</strong> (one at a time, holds until the next body action), <strong>arms</strong> (gesture over
 the body), <strong>face</strong>, <strong>look</strong>. Required arguments have no <code>=</code>.</p>
 <div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Channel</th><th scope="col">Call</th><th scope="col">Notes</th></tr></thead><tbody>
-<tr><td>body</td><td><code>walk(to, speed=1, gait=)</code></td><td>speed 0.5..2; <code>gait=stroll|hurry|trudge|carry</code>. <code>walk</code> then <code>+0 ... run</code> speeds up with no stop (new-look people)</td></tr>
+<tr><td>body</td><td><code>walk(to, speed=1, gait=)</code></td><td>speed 0.5..2; <code>gait=stroll|hurry|trudge|carry</code>. <code>walk</code> then <code>+0 ... run</code> speeds up with no stop (new-look people). <code>view=back</code> walks away from the camera, <code>view=front</code> toward it, <code>view=backquarter</code> away at an angle; <code>far=</code> is the distance in metres. The same words work on <code>run</code></td></tr>
 <tr><td>body</td><td><code>run(to, speed=1, end=stop)</code></td><td>a pumping run (speed 0.5..2.5, see Speeds below); starts with an anticipation beat; <code>end=skid</code> arrives at full speed and skids to a stop at <code>to</code></td></tr>
 <tr><td>body</td><td><code>sneak(to, speed=1)</code></td><td>tiptoe, crouched</td></tr>
 <tr><td>body</td><td><code>enter(from=left, speed=1)</code></td><td>walk in from off screen to the <code>at</code> place</td></tr>
@@ -212,7 +233,7 @@ the body), <strong>face</strong>, <strong>look</strong>. Required arguments have
 <tr><td>body</td><td><code>skid()</code></td><td>stop from a run on the spot: brace, slide, overshoot, settle (<code>run(..., end=skid)</code> is usually better)</td></tr>
 <tr><td>body</td><td><code>bounce(times=3)</code></td><td>bounce on the toes, <code>times</code> bobs</td></tr>
 <tr><td>body</td><td><code>turn()</code></td><td>face the other way: a quick dip and hop-pivot on the back foot, the feet re-planted under her (0.48 s)</td></tr>
-<tr><td>body</td><td><code>turn(to=front)</code></td><td>new-look people only: turn to face the camera (0.62 s). <code>threequarter</code> = half way, <code>side</code> = back to the usual view. Any later walk, or an action with a partner, goes back to the side view by itself. There is no back view</td></tr>
+<tr><td>body</td><td><code>turn(to=front)</code></td><td>new-look people only: turn to face the camera (0.62 s). <code>threequarter</code> = half way, <code>side</code> = back to the usual view, <code>back</code> and <code>backquarter</code> = show the back (<a href="make-a-person.html">PEOPLE.md</a>, &quot;Seen from behind&quot;). Any later walk, or an action with a partner, goes back to the side view by itself.</td></tr>
 <tr><td>body</td><td><code>stand()</code>, <code>idle()</code></td><td>idle = standing with life (weight shifts, a glance, breathing); holds until the next body line</td></tr>
 <tr><td>body</td><td><code>kneel()</code>, <code>crouch()</code>, <code>recoil()</code></td><td>recoil = flinch and step back in fear</td></tr>
 <tr><td>body</td><td><code>sit(on=0)</code></td><td>on = seat height in px</td></tr>
@@ -433,6 +454,7 @@ settle, the head nods on impacts and the torso squashes and bends against starts
 <aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
 <li><a href="#layout-bare-stage-and-charmount">Layout, bare stage and Char.mount</a></li>
 <li><a href="#commands-run-from-the-engine-folder">Commands (run from the engine folder)</a></li>
+<li><a href="#motion-blur">Motion blur</a></li>
 <li><a href="#example-filmsdemo">Example (<code>films/demo</code>)</a></li>
 <li><a href="#grammar">Grammar</a></li>
 <li><a href="#actors">Actors</a></li>

@@ -27,7 +27,7 @@ First, get it running: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 3. **Look at the picture.** Open the cast sheet, strip or contact sheet and look at every pose before you ask for review. Attach it.
 4. **Original designs only.** No copies of existing characters, brands or artwork, and no tracing. Inspired by is fine; the same as is not.
 5. **Licences.** By opening a pull request you agree your contribution is licensed like the rest of the project: characters under CC BY 4.0, everything else under the Apache License 2.0.
-6. Keep changes small, one idea at a time. Add no runtime dependencies. No scenery, no back view.
+6. Keep changes small, one idea at a time. Add no runtime dependencies. No scenery.
 
 Be kind in discussions: see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). If an AI agent helped you make your contribution, that is welcome (this project was made that way); you are still responsible for looking at the result.
 

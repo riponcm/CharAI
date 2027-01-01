@@ -158,6 +158,7 @@
     for (const k of keys) {
       const def = schema.args[k];
       if (!(k in given)) {
+        if (def === REQ && k === 'to' && given.view && /^(back|front)$/.test(given.view.v)) continue;   // walk(view=back): straight away, no place needed
         if (def === REQ) errs.push(`${raw.name} needs ${k}=... (for example ${raw.name}(${k}=${k === 'text' ? '"..."' : (k === 'prop' ? 'lantern' : (k === 'to' ? '400' : 'x'))})).`);
         else args[k] = def;
         continue;
@@ -205,7 +206,7 @@
       if ((m = s.match(/^stage\b\s*(.*)$/))) {   // bare stage: stage width=2400 ground=600 scale=68
         const st = { line: ln };
         for (const w of m[1].split(/\s+/).filter(Boolean)) {
-          const kv = w.match(/^(width|ground|scale)=(\d+(?:\.\d+)?)$/);
+          const kv = w.match(/^(width|ground|scale|horizon)=(\d+(?:\.\d+)?)$/);
           if (kv) st[kv[1]] = parseFloat(kv[2]); else if (/^listen=(on|off)$/.test(w)) st.listen = w === 'listen=on'; else D('syntax', ln, `unexpected '${w}'. Write: stage width=2400 ground=600 scale=68 (all optional)`);
         }
         P.stage = st;
@@ -458,7 +459,7 @@
           if (okArgs.indexOf(k) < 0) D('bad-arg', st.line, `${p.kind} state '${c.name}' has no argument '${k}'. Valid: ${okArgs.join(', ')}.${sd.travel ? '' : ' Only moving states (' + Object.keys(def.states).filter(n => def.states[n].travel).join(', ') + ') take to=.'}`);
         }
         delete c.args._pos;
-        if (sd.travel && (c.args.to === undefined) && !sd.aim) D('bad-arg', st.line, `${c.name} needs to=<x or anchor>, for example ${p.name}: ${c.name}(to=${anchors[0] || 400}).`);
+        if (sd.travel && (c.args.to === undefined) && !c.args.view && !sd.aim) D('bad-arg', st.line, `${c.name} needs to=<x or anchor>, for example ${p.name}: ${c.name}(to=${anchors[0] || 400}).`);
         place(c.args.to, st.line, `${p.name}: ${c.name} to`);
       }
     }

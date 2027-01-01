@@ -14,10 +14,10 @@ function shoeShape(st, U, P, l, up, h, k) {
 function shoeDetail(st, U, P, l, up, h, c, w, k) {
   const n = -Stride.ANK, W = st.wide || 1, L = len(sub(l.knee, l.ank)), at = t => at3(l.ank, l.knee, clamp(t / L)), rr = t => (lerp(0.040, 0.058, clamp(t / L * 2)) * SHOELEG + 0.006) / k;
   const across = (t, r, col, wd, tilt = 0) => { const p = at(t), side = nrm(cross(up, VIEWD)), front = nrm(cross(side, up)), o = []; for (let i = 0; i <= 8; i++) { const a = (i / 8 - 0.5) * Math.PI; o.push(add(add(add(p, side, Math.sin(a) * r), front, Math.cos(a) * r * 0.45 * (dot(front, VIEWD) < 0 ? -1 : 1)), up, tilt * Math.sin(a))); } ln(o, wd, col, 0.6); };
-  if (st.style === 'cowboy') { flatHeel(P, fabric(mulC(c[0], 0.45))); const st2 = w.stitch || mixC(c[0], '#ffe2ab', 0.7); g.save(); clipTo(U); ln([add(l.ank, up, h + 0.025), add(l.ank, up, h * 0.45), P.put(0.035, 0.005, 0), add(l.ank, up, h * 0.6)], 2.4, st2, 0.5); ln([P.put(0.055, n + 0.085, -0.02), P.toe(0.12, n + 0.06, 0), P.put(0.055, n + 0.03, 0.02)], 2.4, st2, 0.5); g.restore(); }
-  if (st.style === 'curl') { const p = pj(P.toe(0.188, n + 0.106, 0.002)), r = 0.016 * cam.s; cloth([ell(p[0], p[1], r, r)], fabric(w.bell || '#f2c14e'), { sh: 0.006, rw: 2 }); }
-  if (st.style === 'plated') { g.save(); clipTo(U); for (const t of [h * 0.28, h * 0.62, h * 0.9]) across(t, rr(t) * 1.2, INK, 2.4, -0.008); for (const f of [0.055, 0.105]) ln([P.put(f, n + 0.11, -0.035), P.put(f + 0.014, n + 0.085, 0), P.put(f + 0.004, n + 0.02, 0.04)], 2.4, INK, 0.5); g.restore(); const p = pj(add(at(h), up, 0.006)), r = 0.030 * cam.s; cloth([ell(p[0], p[1], r, r * 0.9)], c, { sh: 0.008, rw: 2.4 }); }
-  if (st.style === 'wrap') { const lite = mixC(c[0], '#f4ead8', 0.4); g.save(); clipTo(U); for (let t = 0.02, i = 0; t < h; t += 0.052, i++) across(t, rr(t) * 1.25, lite, 3.4, i & 1 ? 0.022 : -0.022); ln([P.put(0.03, n + 0.10, -0.03), P.put(0.075, n + 0.06, 0.02), P.put(0.06, n + 0.01, 0.045)], 3.4, lite, 0.6); g.restore(); across(h, rr(h) * 1.02, INK, 3); }
+  if (st.style === 'cowboy') { flatHeel(P, fabric(mulC(c[0], 0.45))); const st2 = w.stitch || mixC(c[0], '#ffe2ab', 0.7); if (REAR) return; g.save(); clipTo(U); ln([add(l.ank, up, h + 0.025), add(l.ank, up, h * 0.45), P.put(0.035, 0.005, 0), add(l.ank, up, h * 0.6)], 2.4, st2, 0.5); ln([P.put(0.055, n + 0.085, -0.02), P.toe(0.12, n + 0.06, 0), P.put(0.055, n + 0.03, 0.02)], 2.4, st2, 0.5); g.restore(); }
+  if (st.style === 'curl' && !REAR) { const p = pj(P.toe(0.188, n + 0.106, 0.002)), r = 0.016 * cam.s; cloth([ell(p[0], p[1], r, r)], fabric(w.bell || '#f2c14e'), { sh: 0.006, rw: 2 }); }
+  if (st.style === 'plated') { g.save(); clipTo(U); for (const t of [h * 0.28, h * 0.62, h * 0.9]) across(t, rr(t) * 1.2, INK, 2.4, -0.008); if (!REAR) for (const f of [0.055, 0.105]) ln([P.put(f, n + 0.11, -0.035), P.put(f + 0.014, n + 0.085, 0), P.put(f + 0.004, n + 0.02, 0.04)], 2.4, INK, 0.5); g.restore(); if (REAR) return; const p = pj(add(at(h), up, 0.006)), r = 0.030 * cam.s; cloth([ell(p[0], p[1], r, r * 0.9)], c, { sh: 0.008, rw: 2.4 }); }
+  if (st.style === 'wrap') { const lite = mixC(c[0], '#f4ead8', 0.4); g.save(); clipTo(U); for (let t = 0.02, i = 0; t < h; t += 0.052, i++) across(t, rr(t) * 1.25, lite, 3.4, i & 1 ? 0.022 : -0.022); if (!REAR) ln([P.put(0.03, n + 0.10, -0.03), P.put(0.075, n + 0.06, 0.02), P.put(0.06, n + 0.01, 0.045)], 3.4, lite, 0.6); g.restore(); across(h, rr(h) * 1.02, INK, 3); }
 }
 function flatHeel(P, c) { const o = [], n = -Stride.ANK; for (const [f, u] of [[-0.012, 0.038], [-0.016, -0.004]]) for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; o.push(pt(P.put(f + 0.030 * Math.cos(a), n + u, 0.034 * Math.sin(a)))); } cloth([hullOf(o)], c, { sh: 0.008, rw: 2 }); }
 
@@ -67,7 +67,7 @@ function outfit(X, wear) {
   const obj = (v, d) => v && (typeof v === 'string' ? { color: v } : v === true ? d || {} : v);
   const am = obj(wear.armor), st = am && (am.style || 'plate'), has = p => !!am && (am.parts || PARTS).includes(p), ac = am && fabric(am.color || ARMOUR[st][0]), at_ = am && fabric(am.trim || ARMOUR[st][1]);
   const su = obj(wear.suit), sc = su && fabric(su.color || (top && top.color) || '#eef0f6'), stc = su && fabric(su.trim || '#e8623f');
-  const ro = obj(wear.robe), rc = ro && fabric(ro.color || '#4a3a7a'), rt = ro && ro.trim && fabric(ro.trim), rl = ro ? (ro.length === undefined ? 1.65 : ro.length) : 0, open = ro && ro.open !== false;
+  const ro = obj(wear.robe), rc = ro && fabric(ro.color || '#4a3a7a'), rt = ro && ro.trim && fabric(ro.trim), rl = ro ? (ro.length === undefined ? 1.65 : ro.length) : 0, open = ro && ro.open !== false && !REAR;
   const toga = obj(wear.toga, { color: '#f4f0e6' });
   const Gs = ro ? garments(X, { top: { color: ro.color || '#4a3a7a', sleeves: 1.76, bell: ro.bell === undefined ? (rl > 1.2 ? 1 : 0) : ro.bell, cuff: ro.trim || false, loose: 0.7, collar: 'none' } }) : G;
   const slv = Gs.sleeve, hemAt = Math.max(top && top.length > 0.5 ? top.length : 0, rl, toga ? 1.45 : 0, lg && lg.type === 'skirt' ? lg.length || 1.85 : 0);
@@ -81,9 +81,9 @@ function outfit(X, wear) {
   // ---- drawing on the body
   const E = (u, z, pad) => pt(X.front(u, z, pad === undefined ? PAD : pad)), PAD = 0.010 + (ro ? 0.016 : 0) + (has('chest') ? 0.020 : 0);
   if (ro) X.trunk = () => inflate(0.014); else if (has('chest')) X.hole = true;
-  const zc = k => lerp(S.rib.w * k, 0, VW), px = v => v * cam.s;
+  const zc = k => REAR ? 0 : lerp(S.rib.w * k, 0, VW), px = v => v * cam.s;
   const inflate = e => { const l = (top && top.loose || 0) * 0.03 + e, at = (u, z, r, f) => [R4(T(u, f, z), r + l), R4(T(u, f, -z), r + l)], rib = at(0.64, S.rib.w, S.rib.r, S.rib.f), mid = at(lerp(0.32, 0.50, S.belly), S.waist.w, S.waist.r, S.waist.f), bel = S.belly > 0.05 ? at(lerp(0.26, 0.37, S.belly), S.waist.w * 0.9, S.waist.r * (1 + 0.16 * S.belly), S.waist.f + 0.05 * S.belly) : mid, P = [wrap([...at(0.93, S.shW - S.rS * 0.95, S.rS, 0), ...rib]), wrap([...rib, ...bel]), wrap([...bel, ...mid])]; if (S.belly < 0.3) P.push(wrap([...mid, ...at(-0.01, S.hipW * 0.82, S.rH * 0.96, -0.01)])); if (S.bust) P.push(wrap([...at(0.70, S.rib.w * 0.95, S.rib.r * 0.72, S.rib.f + S.rib.r * 0.34 * S.bust + 0.01), ...rib])); return P; };
-  const ring = (u, pad, a0 = -62, a1 = 152, n = 9) => { const o = []; for (let i = 0; i <= n; i++) { const a = lerp(a0, a1, i / n) - 54.5 * VW, p = X.ring(u, a * D, pad); if (p) o.push(pt(p)); } return o; };
+  const ring = (u, pad, a0 = -62, a1 = 152, n = 9) => { const o = []; for (let i = 0; i <= n; i++) { const a = lerp(a0, a1, i / n) - VA, p = X.ring(u, a * D, pad); if (p) o.push(pt(p)); } return o; };
   const strap = (P, w, col, taper = 0.93) => { if (P.length < 2) return; stroke(P, (w + 7) * q, INK, taper); stroke(P, w * q, col, taper); };
   const dot_ = (p, r, col, edge = 2.6) => { g.fillStyle = INK; g.fill(ell(p[0], p[1], (r + edge) * q, (r + edge) * q)); g.fillStyle = col; g.fill(ell(p[0], p[1], r * q, r * q)); };
   const clipBody = (e, fn) => { g.save(); clipTo(inflate(e)); fn(); g.restore(); };   // nothing strapped round the trunk sticks out past it
@@ -113,24 +113,31 @@ function outfit(X, wear) {
       if (ro.lapel === undefined ? rl <= 1.2 : ro.lapel) { X.lapel = () => { for (const m of [-1, 1]) cloth([curve([[...pt(T(1.08, 0, m * 0.09 * q + zc(0.25))), 1], [...pt(X.front(0.92, m * 0.15 * q + zc(0.25), 0.034)), 1], [...pt(X.front(0.82, m * 0.10 * q + zc(0.25), 0.034)), 1], [...pt(X.front(0.56, m * 0.055 * q + zc(0.25), 0.034)), 1], pt(X.front(0.84, m * 0.05 * q + zc(0.25), 0.034))])], rt || fabric(mixC(rc[0], '#ffffff', 0.22)), { sh: 0.012 }); }; X.lapel(); } }
     else { ln([X.front(0.96, zc(0.25), 0.03), X.front(0.6, zc(0.25), 0.03), X.front(0.2, zc(0.25), 0.03)], 4, rt ? rt[0] : FOLD, 0.6); }
   };
+  // from behind the cloth runs from the covered shoulder down to the other hip
+  const backToga = () => { const tc = fabric(toga.color || '#f4f0e6'), up_ = [pt(T(1.18, -0.02, S.shW * 1.15)), pt(T(1.10, -0.04, S.shW * 0.35)), E(0.84, -S.shW * 0.10), E(0.62, -S.shW * 0.70), E(0.50, -S.shW * 1.3)], a = up_[0], z = up_[4], o = Math.sign(a[0] - z[0]) || 1;
+    g.save(); g.clip({ d: poly([[a[0] + o * 300, a[1] - 20], ...up_, [z[0] - o * 300, z[1] + 20], [z[0] - o * 300, z[1] + 1100], [a[0] + o * 300, a[1] + 1100]]) }); const P = [...inflate(0.012), G.hull(0, 0.05 * S.h, 1.45, 0.022)]; cloth(P, tc, { sh: 0.05, rw: 5 }); clipTo(P);
+    for (const [v, e] of [[0.30, 0.44], [0.0, 0.18], [-0.30, -0.10]]) stroke([pt(T(1.06, -0.04, S.shW * (0.75 + v * 0.3))), E(0.58 + v * 0.4, S.rib.w * 0.2), E(e, -S.waist.w - S.waist.r * 0.8)], 3.6 * q, rgba(tc[2], 0.75), 0.1);
+    for (const x of [-0.6, 0.1, 0.6]) ln([T(-0.1, -S.rH, x * S.hipW), add(at3(onLeg(legs[0], 1.3), onLeg(legs[1], 1.3), 0.5), [-S.rH - flow * 0.05, 0, x * S.hipW * 1.3])], 3.2, rgba(tc[2], 0.7), 0.05); g.restore();
+    g.save(); clipTo([...inflate(0.016), ...shoulderSlope(S, T, arms, 0.08 * S.armT)]); strap(up_, toga.trim ? 13 : 8, toga.trim || mixC(tc[0], '#ffffff', 0.5), 0.9); g.restore(); };
   const togaDraw = () => {
-    const tc = fabric(toga.color || '#f4f0e6'), A = pt(T(1.16, -0.02, S.shW * 1.1)), B = pt(T(1.10, 0.04, S.shW * 0.35)), M = E(0.86, zc(0.25)), C = E(0.66, -S.shW * 0.85), R = pt(T(0.66, S.rib.r + 0.2, -S.shW));
+    if (REAR) return backToga(); const tc = fabric(toga.color || '#f4f0e6'), A = pt(T(1.16, -0.02, S.shW * 1.1)), B = pt(T(1.10, 0.04, S.shW * 0.35)), M = E(0.86, zc(0.25)), C = E(0.66, -S.shW * 0.85), R = pt(T(0.66, S.rib.r + 0.2, -S.shW));
     const P = [...inflate(0.012), G.hull(0, 0.05 * S.h, 1.45, 0.022)];
     g.save(); g.clip({ d: poly([[A[0] - 500, A[1] - 30], A, B, M, C, [R[0] + 120, R[1] - 10], [R[0] + 500, R[1]], [R[0] + 500, R[1] + 900], [A[0] - 500, R[1] + 900]]) });
     cloth(P, tc, { sh: 0.05, rw: 5 });
     for (const [z, u] of [[0.4, 0.34], [-0.3, 0.14], [-0.8, -0.1]]) stroke([A, E(u + 0.28, zc(0.25) + z * 0.5 * S.rib.w), E(u, z * S.rib.w)], 3.6 * q, rgba(tc[2], 0.75), 0.1);
     for (const x of [-0.6, 0.5]) { const l = legs[x < 0 ? 0 : 1]; ln([T(-0.05, S.rH * 0.6, x * S.hipW), add(onLeg(l, 0.8), [S.rH * 0.3, 0, 0]), add(onLeg(l, 1.35), [S.rH * 0.2 - flow * 0.05, 0, 0])], 3.2, rgba(tc[2], 0.75), 0.05); }
     g.restore();
-    const edge = [A, B, M, C]; strap(edge, toga.trim ? 13 : 8, toga.trim || mixC(tc[0], '#ffffff', 0.5), 0.9);
+    if (REAR) return; const edge = [A, B, M, C]; strap(edge, toga.trim ? 13 : 8, toga.trim || mixC(tc[0], '#ffffff', 0.5), 0.9);
     dot_(pt(T(1.10, 0.04, S.shW * 0.62)), 9, '#ffcf6b', 3);
   };
   // ---- kimono front and its wide belt
   const kimono = () => {
     const trim = fabric(kim.trim || '#f4f0e4'), bc = fabric(kim.belt || '#e8623f');
     g.save(); clipTo(inflate(0.012));
-    for (const m of [-1, 1]) strap([pt(T(1.09, -0.01, m * 0.085 * q)), E(0.86, zc(0.3) + m * 0.050 * q, 0.014), E(0.58, zc(0.3) - m * 0.005, 0.014), E(0.24, zc(0.3) - m * 0.095 * q, 0.014)], 17, trim[0], 0.96);
+    if (REAR) X.napeBand(1.05, trim[0], 17); else for (const m of [-1, 1]) strap([pt(T(1.09, -0.01, m * 0.085 * q)), E(0.86, zc(0.3) + m * 0.050 * q, 0.014), E(0.58, zc(0.3) - m * 0.005, 0.014), E(0.24, zc(0.3) - m * 0.095 * q, 0.014)], 17, trim[0], 0.96);
     g.restore();
     clipBody(0.020, () => { strap(ring(0.22, 0.016), 46, bc[0], 0.96); strap(ring(0.22, 0.024), 7, kim.cord || mixC(bc[0], '#ffe2ab', 0.6), 0.96); });
+    if (REAR) { const o = pt(X.front(0.26, 0, 0.03)), w = 52 * q, h = 40 * q; cloth([curve([[o[0] - w * 0.8, o[1] - h * 0.2, 1], [o[0] - w, o[1] + h * 1.9, 1], [o[0] + w, o[1] + h * 1.9, 1], [o[0] + w * 0.8, o[1] - h * 0.2, 1]])], bc, { sh: 0.016 }); cloth([curve([[o[0] - w, o[1] - h, 1], [o[0] + w, o[1] - h, 1], [o[0] + w * 1.1, o[1] + h * 0.7, 1], [o[0] - w * 1.1, o[1] + h * 0.7, 1]])], bc, { sh: 0.02 }); stroke([[o[0] - w * 1.04, o[1]], [o[0], o[1] + 2], [o[0] + w * 1.04, o[1]]], 8 * q, kim.cord || mixC(bc[0], '#ffe2ab', 0.6), 0.95); }
   };
   // ---- armour
   const chestPlate = () => {
@@ -145,12 +152,12 @@ function outfit(X, wear) {
       if (st === 'gold') for (const m of [-1, 1]) strap([E(0.97, c + m * S.rib.w * 1.3, 0.03), E(0.86, c + m * S.rib.w * 0.4, 0.034), E(0.80, c, 0.036)], 7, at_[0], 0.6); }
     if (st === 'lamellar') for (let u = 0.86, i = 0; u > 0.3; u -= 0.135, i++) { const R = ring(u, 0.03, -80, 170, 12); strap(R, 6, at_[0], 0.97); for (let j = 1; j < R.length - 1; j++) { const x = (R[j][0] + R[j + (i & 1 ? 1 : -1)][0]) / 2, y = (R[j][1] + R[j + (i & 1 ? 1 : -1)][1]) / 2; stroke([[x, y + 5 * q], [x + 1, y + 26 * q]], 3.6 * q, INK, 0.7); } }
     if (st === 'leather') { for (const m of [-1, 1]) strap([pt(T(1.12, 0, m * S.shW * 0.7)), E(0.86, c + m * S.rib.w * 0.8, 0.03), E(0.56, c + m * S.rib.w * 0.3, 0.034), E(0.32, c - m * S.rib.w * 0.1, 0.03)], 12, ac[1], 0.9); dot_(E(0.60, c, 0.036), 11, at_[0]); for (const m of [-1, 1]) for (const u of [0.84, 0.66, 0.46]) dot_(E(u, c + m * S.rib.w * 1.15, 0.026), 3, at_[0], 2); }
-    if (st === 'scifi') { const P = [[0.86, -0.9], [0.86, 0.9], [0.66, 0.7], [0.52, 0], [0.66, -0.7]].map(([u, m]) => [...E(u, c + m * S.rib.w, 0.032), 1]); cloth([curve(P)], fabric(mulC(ac[0], 0.78)), { sh: 0.012 }); const m = E(0.69, c, 0.04); dot_(m, 13, at_[0]); g.fillStyle = '#ffffff'; g.fill(ell(m[0] - 3 * q, m[1] - 4 * q, 4 * q, 4 * q)); ln([X.front(0.45, c - S.rib.w * 0.8, 0.03), X.front(0.40, c, 0.034), X.front(0.45, c + S.rib.w * 0.8, 0.03)], 4, at_[0], 0.3); ln([X.front(0.52, c, 0.035), X.front(0.34, c, 0.03)], 3, ac[2], 0.3); }
+    if (st === 'scifi' && !REAR) { const P = [[0.86, -0.9], [0.86, 0.9], [0.66, 0.7], [0.52, 0], [0.66, -0.7]].map(([u, m]) => [...E(u, c + m * S.rib.w, 0.032), 1]); cloth([curve(P)], fabric(mulC(ac[0], 0.78)), { sh: 0.012 }); const m = E(0.69, c, 0.04); dot_(m, 13, at_[0]); g.fillStyle = '#ffffff'; g.fill(ell(m[0] - 3 * q, m[1] - 4 * q, 4 * q, 4 * q)); ln([X.front(0.45, c - S.rib.w * 0.8, 0.03), X.front(0.40, c, 0.034), X.front(0.45, c + S.rib.w * 0.8, 0.03)], 4, at_[0], 0.3); ln([X.front(0.52, c, 0.035), X.front(0.34, c, 0.03)], 3, ac[2], 0.3); }
     g.restore(); g.restore();
     g.save(); clipTo(shell); strap(ring(low + 0.01, 0.03, -80, 170, 12), 9, at_[0]); g.restore();
-    const nk = ring(1.0, 0.026, -45, 135, 8); if (st !== 'leather' && nk.length > 2) strap([-30, 0, 30, 60, 90, 120].map(v => { const t = (v - 54.5 * VW) * D; return pt(T(1.09 - 0.06 * Math.cos(t), 0.082 * q * (1 + 0.5 * S.w) * Math.cos(t), 0.090 * q * (1 + 0.5 * S.w) * Math.sin(t))); }), 15, at_[0], 0.75);
+    const nk = ring(1.0, 0.026, -45, 135, 8); if (st !== 'leather' && nk.length > 2) strap([-30, 0, 30, 60, 90, 120].map(v => { const t = (v - VA) * D; return pt(T(1.09 - 0.06 * Math.cos(t), 0.082 * q * (1 + 0.5 * S.w) * Math.cos(t), 0.090 * q * (1 + 0.5 * S.w) * Math.sin(t))); }), 15, at_[0], 0.75);
   };
-  const beltArmour = () => { const P = ring(0.17, has('chest') ? 0.028 : 0.016); g.save(); clipTo(inflate(has('chest') ? 0.028 : 0.016)); strap(P, 22, st === 'leather' ? ac[1] : at_[0]); g.restore(); const m = X.ring(0.17, -54.5 * VW * D * 0.3 + 0.35 * (1 - VW), 0.036); if (m) { const p = pt(m); if (st === 'scifi') { dot_(p, 9, at_[0]); } else { cloth([curve([[p[0] - 15 * q, p[1] - 17 * q, 1], [p[0] + 15 * q, p[1] - 17 * q, 1], [p[0] + 12 * q, p[1] + 8 * q], [p[0], p[1] + 18 * q, 1], [p[0] - 12 * q, p[1] + 8 * q]])], st === 'leather' ? at_ : ac, { sh: 0.006, rw: 2 }); } } };
+  const beltArmour = () => { const P = ring(0.17, has('chest') ? 0.028 : 0.016); g.save(); clipTo(inflate(has('chest') ? 0.028 : 0.016)); strap(P, 22, st === 'leather' ? ac[1] : at_[0]); g.restore(); if (REAR) return; const m = X.ring(0.17, -VA * D * 0.3 + 0.35 * (1 - VW), 0.036); if (m) { const p = pt(m); if (st === 'scifi') { dot_(p, 9, at_[0]); } else { cloth([curve([[p[0] - 15 * q, p[1] - 17 * q, 1], [p[0] + 15 * q, p[1] - 17 * q, 1], [p[0] + 12 * q, p[1] + 8 * q], [p[0], p[1] + 18 * q, 1], [p[0] - 12 * q, p[1] + 8 * q]])], st === 'leather' ? at_ : ac, { sh: 0.006, rw: 2 }); } } };
   const tasset = i => { const l = legs[i], e = 0.50; if (hemAt > 1) return; const a = onLeg(l, 0.10), b = onLeg(l, e), side = [0, 0, (i ? -1 : 1) * 0.012], c = i && VW < 0.5 ? fabric(mulC(ac[0], 0.85)) : ac;
     if (st === 'gold') { const n = nrm(cross(sub(b, a), VIEWD)), R = legR(0.3) + 0.012; for (const m of [-0.7, 0, 0.7]) cloth([cyl(add(add(a, n, m * R), VIEWD, R), add(add(b, n, m * R * 1.25), VIEWD, R), 0.026 * q, 0.030 * q)], at_, { sh: 0.01, rw: 2.4 }); return; }
     const P = [rod(add(a, side), add(b, side), legR(0.12) + 0.018, legR(e) + 0.028)]; cloth(P, c, { sh: 0.025 });
@@ -170,7 +177,7 @@ function outfit(X, wear) {
     if (st === 'scifi') dot_(pt(add(onArm(a, 1.6), VIEWD, r0)), 5, at_[0]); };
   // ---- space suit
   const suitRing = (i, p, d, r) => { const far = i && VW < 0.5; band(p, d, 0.030 * q, r + 0.010, far ? fabric(mulC(sc[0], 0.86)) : sc, { sh: 0.014, rw: 3 }); band(p, d, 0.009 * q, r + 0.013, far ? fabric(mulC(stc[0], 0.86)) : stc, { sh: 0.006, rw: 2 }); };
-  const suitBox = () => { const c = zc(0.4), box_ = [[0.78, -0.075], [0.78, 0.075], [0.50, 0.07], [0.50, -0.07]].map(([u, m]) => [...E(u, c + m * q * (1 + 0.5 * S.w), PAD + 0.018), 1]); cloth([curve(box_)], fabric(mulC(sc[0], 0.8)), { sh: 0.012 }); [['#e8433f', -0.04], ['#f2c14e', 0], ['#38c070', 0.04]].forEach(([col, m]) => dot_(E(0.70, c + m * q, PAD + 0.026), 5.4, col, 2)); ln([X.front(0.57, c - 0.04 * q, PAD + 0.026), X.front(0.57, c + 0.04 * q, PAD + 0.026)], 5, stc[0], 0.8);
+  const suitBox = () => { if (REAR) return clipBody(0.018, () => strap(ring(0.14, 0.02), 14, stc[0])); const c = zc(0.4), box_ = [[0.78, -0.075], [0.78, 0.075], [0.50, 0.07], [0.50, -0.07]].map(([u, m]) => [...E(u, c + m * q * (1 + 0.5 * S.w), PAD + 0.018), 1]); cloth([curve(box_)], fabric(mulC(sc[0], 0.8)), { sh: 0.012 }); [['#e8433f', -0.04], ['#f2c14e', 0], ['#38c070', 0.04]].forEach(([col, m]) => dot_(E(0.70, c + m * q, PAD + 0.026), 5.4, col, 2)); ln([X.front(0.57, c - 0.04 * q, PAD + 0.026), X.front(0.57, c + 0.04 * q, PAD + 0.026)], 5, stc[0], 0.8);
     strap([E(0.55, c - 0.07 * q, PAD + 0.008), E(0.30, c - S.rib.w * 0.6), E(0.22, -S.waist.w)], 8, sc[1]); clipBody(0.018, () => strap(ring(0.14, 0.02), 14, stc[0])); };
 
   // ---- collars, straps, things hung round the neck
@@ -182,13 +189,13 @@ function outfit(X, wear) {
     const P = o.map(([p]) => { const m = pj(p), r = px(0.058 * q * (1 + 0.3 * S.w)); return curve(spikes(9, 1.18, 0.92, m[0] % 7).map(([x, y], i) => [m[0] + x * r, m[1] + y * r, i & 1 ? 1 : 0])); }); cloth(P, c, { sh: 0.035, rw: 4 }); };
   const highCollar = () => { const c = fabric(wear.highcollar === true ? '#8a2036' : wear.highcollar), R = Math.max(S.shW * 1.15, S.R * 1.02), lift = 0.55 * S.R, V3 = (dy, f, z) => add(T(1.0, f, z), [0, dy, 0]), f = -0.075 * q;
     const P = [[...pt(V3(-0.06, f, R * 0.72)), 1], pt(V3(lift * 0.7, f - 0.05, R * 1.12)), [...pt(V3(lift * 1.55, f - 0.06, R * 1.22)), 1], pt(V3(lift * 0.95, f - 0.075, R * 0.5)), pt(V3(lift * 0.72, f - 0.08, 0)), pt(V3(lift * 0.95, f - 0.075, -R * 0.5)), [...pt(V3(lift * 1.55, f - 0.06, -R * 1.22)), 1], pt(V3(lift * 0.7, f - 0.05, -R * 1.12)), [...pt(V3(-0.06, f, -R * 0.72)), 1]];
-    cloth([curve(P)], c, { sh: 0.04, rw: 4.6 });
+    cloth([curve(P)], c, { sh: 0.04, rw: 4.6 }); if (REAR) return;
     g.save(); clipTo([curve(P)]); const inner = fabric(wear.highcollarLining || mulC(c[0], 0.55)); g.fillStyle = inner[0]; g.fill(curve(P.map(([x, y]) => { const m = pt(V3(0, f - 0.05, 0)); return [lerp(m[0], x, 0.76), lerp(m[1], y, 0.76)]; }))); g.restore(); };
   const sash = () => { const c = fabric(wear.sash), P = ring(0.17, 0.014 + (ro ? 0.02 : 0) + (has('chest') ? 0.012 : 0)), k = X.ring(0.17, (lerp(52, 30, VW)) * D, 0.03 + (ro ? 0.02 : 0)) || T(0.17, 0.1, 0.05);
-    const a = pt(k); for (const [dx, long] of [[-0.03, 0.34], [0.045, 0.27]]) { const m = [a[0] + px(dx * 0.5 - flow * 0.07), a[1] + px(long * S.h * 0.5)], e = [a[0] + px(dx - flow * 0.19), Math.min(-12 * q, a[1] + px(long * S.h * (1 - 0.12 * Math.abs(flow))))], w = px(0.030 * q); cloth([curve([[a[0] - w * 0.5, a[1], 1], [a[0] + w * 0.5, a[1], 1], [m[0] + w, m[1]], [e[0] + w * 1.15, e[1], 1], [e[0] - w * 1.15, e[1] + 10 * q, 1], [m[0] - w, m[1]]])], c, { sh: 0.012 }); }
-    clipBody(0.018 + (ro ? 0.02 : 0) + (has('chest') ? 0.012 : 0), () => { strap(P, 34, c[0], 0.96); stroke(P, 4 * q, rgba(c[2], 0.6), 0.2); }); cloth([ell(a[0], a[1], px(0.034 * q), px(0.030 * q))], c, { sh: 0.01 }); };
+    const a = pt(k); if (!REAR) for (const [dx, long] of [[-0.03, 0.34], [0.045, 0.27]]) { const m = [a[0] + px(dx * 0.5 - flow * 0.07), a[1] + px(long * S.h * 0.5)], e = [a[0] + px(dx - flow * 0.19), Math.min(-12 * q, a[1] + px(long * S.h * (1 - 0.12 * Math.abs(flow))))], w = px(0.030 * q); cloth([curve([[a[0] - w * 0.5, a[1], 1], [a[0] + w * 0.5, a[1], 1], [m[0] + w, m[1]], [e[0] + w * 1.15, e[1], 1], [e[0] - w * 1.15, e[1] + 10 * q, 1], [m[0] - w, m[1]]])], c, { sh: 0.012 }); }
+    clipBody(0.018 + (ro ? 0.02 : 0) + (has('chest') ? 0.012 : 0), () => { strap(P, 34, c[0], 0.96); stroke(P, 4 * q, rgba(c[2], 0.6), 0.2); }); if (!REAR) cloth([ell(a[0], a[1], px(0.034 * q), px(0.030 * q))], c, { sh: 0.01 }); };
   const bandolier = () => { const c = fabric(wear.bandolier), m = zc(0.3), P = [pt(T(1.22, -0.02, S.shW * 0.62)), pt(T(1.04, 0.03, S.shW * 0.55)), E(0.84, m + S.rib.w * 0.7), E(0.56, m), E(0.34, m - S.rib.w * 0.9), E(0.20, -S.waist.w - S.waist.r * 0.5)];
-    g.save(); clipTo(inflate(0.02 + (has('chest') ? 0.012 : 0))); strap(P, 34, c[0], 0.97); for (const u of [1.6, 2.5, 3.4, 4.3]) { const j = Math.floor(u), t = u - j, x = lerp(P[j][0], P[j + 1][0], t), y = lerp(P[j][1], P[j + 1][1], t), a = Math.atan2(P[j + 1][1] - P[j][1], P[j + 1][0] - P[j][0]) - Math.PI / 2, co = Math.cos(a), si = Math.sin(a), Q = [[-13, -18], [13, -18], [14, 17], [-14, 17]].map(([dx, dy]) => [x + (dx * co - dy * si) * q, y + (dx * si + dy * co) * q]); cloth([curve(Q.map(v => [...v, 0]))], fabric(mixC(c[0], '#ffd890', 0.25)), { sh: 0.006, rw: 2 }); dot_([x, y], 3, '#ffcf6b', 2); } g.restore(); };
+    g.save(); clipTo(inflate(0.02 + (has('chest') ? 0.012 : 0))); strap(P, 34, c[0], 0.97); if (!REAR) for (const u of [1.6, 2.5, 3.4, 4.3]) { const j = Math.floor(u), t = u - j, x = lerp(P[j][0], P[j + 1][0], t), y = lerp(P[j][1], P[j + 1][1], t), a = Math.atan2(P[j + 1][1] - P[j][1], P[j + 1][0] - P[j][0]) - Math.PI / 2, co = Math.cos(a), si = Math.sin(a), Q = [[-13, -18], [13, -18], [14, 17], [-14, 17]].map(([dx, dy]) => [x + (dx * co - dy * si) * q, y + (dx * si + dy * co) * q]); cloth([curve(Q.map(v => [...v, 0]))], fabric(mixC(c[0], '#ffd890', 0.25)), { sh: 0.006, rw: 2 }); dot_([x, y], 3, '#ffcf6b', 2); } g.restore(); };
   const chain = (col, low, spread) => { const P = [pt(T(1.08, 0.03, spread)), E(0.90, zc(0.4) + spread * 0.62), E(low, zc(0.4)), E(0.90, zc(0.4) - spread * 0.62), pt(T(1.08, 0.03, -spread))]; strap(P, 6, col, 0.96); return P[2]; };
   const pendant = () => { const p = wear.pendant === true ? {} : typeof wear.pendant === 'string' ? { color: wear.pendant } : wear.pendant, m = chain(p.chain || '#d8a038', 0.66, 0.085 * q), r = px(0.042 * q * (1 + 0.2 * S.w)); if (p.shape && EMBLEMS[p.shape]) symbol(p.shape, m[0], m[1] + r * 0.6, r * lerp(0.85, 1, VW), r, p.color || '#38c0d0', '#2a2438'); else { dot_([m[0], m[1] + r * 0.4], 17, p.color || '#38c0d0', 3.4); g.fillStyle = 'rgba(255,255,255,.75)'; g.fill(ell(m[0] - 5 * q, m[1] + r * 0.4 - 6 * q, 4.6 * q, 4.6 * q)); } };
   const lanyard = () => { const col = wear.lanyard, m = chain(col, 0.52, 0.085 * q), w = px(0.040 * q), h = px(0.056 * q); cloth([curve([[m[0] - w, m[1], 1], [m[0] + w, m[1], 1], [m[0] + w, m[1] + h * 1.8, 1], [m[0] - w, m[1] + h * 1.8, 1]])], fabric('#fbf6ea'), { sh: 0.008, rw: 2 }); g.fillStyle = col; g.fill(ell(m[0], m[1] + h * 0.6, w * 0.42, w * 0.42)); for (const y of [1.15, 1.45]) stroke([[m[0] - w * 0.65, m[1] + h * y], [m[0] + w * 0.65, m[1] + h * y]], 3.4 * q, '#8a86a0', 0.8); };
@@ -217,7 +224,7 @@ function outfit(X, wear) {
     if (open) cloth([G.hull(0, 0.045 * S.h * (1 + (ro.flare === undefined ? 0.4 : ro.flare)), rl, 0.01)], fabric(mulC(rc[0], 0.62)), { sh: 0.03 });
     if (nd) nd.back();
     base.back();
-    if (wear.highcollar) highCollar(); };
+    if (wear.highcollar) { if (REAR) X.nape = highCollar; else highCollar(); } };
   const bell = ro ? (ro.bell === undefined ? (rl > 1.2 ? 1 : 0) : ro.bell) : (top && top.bell) || 0, slc = bell && fabric((ro ? ro.color : top.color) || '#4a3a7a');
   const drape = (i, a) => { if (!bell || slv < 1.3) return; const d = nrm(sub(a.wr, a.el)), down = add([0, -1, 0], d, d[1]), k = len(down); if (k < 0.25) return; const e = onArm(a, Math.min(slv, 1.9) - 0.04), mid_ = onArm(a, 1.3), r = 0.0245 * S.armT + 0.018 + bell * 0.022 * S.armT, hang = nrm(down), drop = k * bell * 0.085 * S.h, low = add(e, hang, r + drop); low[1] = Math.max(low[1], 0.015);
     const P = [...disc(e, d, r), pt(mid_), pt(add(low, d, -0.045 * S.h)), pt(low)]; cloth([hullOf(P)], i && VW < 0.5 ? fabric(mulC(slc[0], 0.9)) : slc, { sh: 0.035 }); const t = ro ? rt : null; if (t) strap([pt(add(e, hang, r * 0.9)), pt(low)], 7, t[0], 0.9); };
@@ -248,10 +255,11 @@ function outfit(X, wear) {
     if (su) suitBox();
     if (has('chest')) chestPlate(); if (has('belt')) beltArmour();
     if (wear.sash) sash(); if (wear.bandolier) bandolier();
+    if (REAR) { if (wear.lanyard) X.napeBand(1.04, wear.lanyard, 6); if (wear.stethoscope) X.napeBand(1.05, '#3a4060', 9); if (wear.pendant) X.napeBand(1.04, wear.pendant.chain || '#d8a038', 5); return; }
     if (top && top.emblem) emblem();
     if (wear.lanyard) lanyard(); if (wear.stethoscope) stetho(); if (wear.pendant) pendant(); if (wear.medal) medal(); if (wear.badge) badge(); };
   G.scarf = () => { base.scarf();
-    if (su) { const P = [-40, -10, 20, 50, 80, 110, 145].map(v => { const t = (v - 54.5 * VW) * D; return pt(T(1.10 - 0.055 * Math.cos(t), 0.10 * q * Math.cos(t), 0.11 * q * (1 + 0.3 * S.w) * Math.sin(t))); }); strap(P, 30, sc[0], 0.8); strap(P, 8, stc[0], 0.8); }
+    if (su) { const P = [-40, -10, 20, 50, 80, 110, 145].map(v => { const t = (v - VA) * D; return pt(T(1.10 - 0.055 * Math.cos(t), 0.10 * q * Math.cos(t), 0.11 * q * (1 + 0.3 * S.w) * Math.sin(t))); }); strap(P, 30, sc[0], 0.8); strap(P, 8, stc[0], 0.8); }
     if (fur) tuft(T(1.02, 0.03, 0), sub(T(0.8, 0, 0), T(1, 0, 0)), 0.082 * q * (1 + 0.5 * S.w), fur, 0.75);
     if (wear.ruff) ruff(); if (wear.furcollar) furCollar(); };
   return amOutfit(X, wear, DV_WEAR.some(k => wear[k]) ? divineWear(X, wear, G, { q, px, E, onLeg, onArm, inflate, ring }) : G, { q, px, E, onLeg, onArm, inflate, ring, armR, legR, strap });

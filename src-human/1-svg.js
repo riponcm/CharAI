@@ -17,19 +17,20 @@ class SvgCtx {
   restore() { if (this.s.open) this.o.push('</g>'.repeat(this.s.open)); this.s = this.st.pop(); }
   grp(a) { this.o.push('<g ' + a + '>'); this.s.open++; }
   translate(x, y) { this.grp(`transform="translate(${F1(x)} ${F1(y)})"`); } scale(x, y) { this.grp(`transform="scale(${x.toFixed(4)} ${y.toFixed(4)})"`); } rotate(a) { this.grp(`transform="rotate(${(a * 180 / Math.PI).toFixed(2)})"`); }
-  clip(p, rule) { const i = this.id(); this.o.push(`<clipPath id="${i}"><path d="${p.d}"${rule === 'evenodd' ? ' clip-rule="evenodd"' : ''}/></clipPath>`); this.grp(`clip-path="url(#${i})"`); }
+  clip(p, rule) { if (HB && p.d.includes('NaN')) p = { d: rule === 'evenodd' ? HUGE : 'M0 0' }; const i = this.id(); this.o.push(`<clipPath id="${i}"><path d="${p.d}"${rule === 'evenodd' ? ' clip-rule="evenodd"' : ''}/></clipPath>`); this.grp(`clip-path="url(#${i})"`); }
   op() { return (this.s.globalAlpha < 1 ? ` opacity="${this.s.globalAlpha.toFixed(2)}"` : '') + (this.s.globalCompositeOperation === 'multiply' ? ' style="mix-blend-mode:multiply"' : ''); }
   paint(v) { if (typeof v === 'string') return v; const i = this.id(); this.o.push(v.kind === 'l' ? `<linearGradient id="${i}" gradientUnits="userSpaceOnUse" x1="${F1(v.a[0])}" y1="${F1(v.a[1])}" x2="${F1(v.a[2])}" y2="${F1(v.a[3])}">` : `<radialGradient id="${i}" gradientUnits="userSpaceOnUse" cx="${F1(v.a[3])}" cy="${F1(v.a[4])}" r="${F1(v.a[5])}">`, ...v.stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`), v.kind === 'l' ? '</linearGradient>' : '</radialGradient>'); return `url(#${i})`; }
   createLinearGradient(...a) { return { kind: 'l', a, stops: [], addColorStop(o, c) { this.stops.push([o, c]); } }; } createRadialGradient(...a) { return { kind: 'r', a, stops: [], addColorStop(o, c) { this.stops.push([o, c]); } }; }
-  fill(p) { const f = this.paint(this.s.fillStyle); this.o.push(`<path d="${p.d}" fill="${f}"${this.op()}/>`); }
-  fillRect(x, y, w, h) { const f = this.paint(this.s.fillStyle); this.o.push(`<rect x="${F1(x)}" y="${F1(y)}" width="${F1(w)}" height="${F1(h)}" fill="${f}"${this.op()}/>`); }
-  stroke(p) { this.o.push(`<path d="${p.d}" fill="none" stroke="${this.s.strokeStyle}" stroke-width="${F1(this.s.lineWidth)}" stroke-linejoin="round" stroke-linecap="round"${this.op()}/>`); }
+  fill(p) { if (HB && p.d.includes('NaN')) return; const f = this.paint(this.s.fillStyle); this.o.push(`<path d="${p.d}" fill="${f}"${this.op()}/>`); }
+  fillRect(x, y, w, h) { if (HB && !(x === x && y === y)) return; const f = this.paint(this.s.fillStyle); this.o.push(`<rect x="${F1(x)}" y="${F1(y)}" width="${F1(w)}" height="${F1(h)}" fill="${f}"${this.op()}/>`); }
+  stroke(p) { if (HB && p.d.includes('NaN')) return; this.o.push(`<path d="${p.d}" fill="none" stroke="${this.s.strokeStyle}" stroke-width="${F1(this.s.lineWidth)}" stroke-linejoin="round" stroke-linecap="round"${this.op()}/>`); }
   toString() { return this.o.join(''); }
 }
 for (const k of ['fillStyle', 'strokeStyle', 'lineWidth', 'globalAlpha', 'globalCompositeOperation', 'lineJoin', 'lineCap', 'filter']) Object.defineProperty(SvgCtx.prototype, k, { get() { return this.s[k]; }, set(v) { this.s[k] = v; } });
 const clear = c => /rgba\([^)]*,\s*0\)$/.test(c || '');
 // same result as kit.js form(): merged ink, fill, then shade and rim as "the form minus itself moved"
 function svgForm(paths, o) {
+  if (HB && !(paths = paths.filter(p => !p.d.includes('NaN'))).length) return;
   const lw = o.lw === undefined ? 3.4 : o.lw, s = o.sh === undefined ? 16 : o.sh, d = paths.map(p => `<path d="${p.d}"/>`).join(''), id = g.id(), P = [], q = LX;
   if (o.shade && s) P.push([o.shade, s * q, -s * 0.55, s * 0.12, 1]); if (o.shade2 && s) P.push([o.shade2, s * 0.42 * q, -s * 0.3, s * 0.3, 0.75]); if (o.rim) P.push([o.rim, -(o.rw || 3.4) * q, (o.rw || 3.4) * 0.55, 0.5, 1]);
   const ghost = clear(o.fill); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of paths) if (p.bb) { x0 = Math.min(x0, p.bb[0]); y0 = Math.min(y0, p.bb[1]); x1 = Math.max(x1, p.bb[2]); y1 = Math.max(y1, p.bb[3]); }

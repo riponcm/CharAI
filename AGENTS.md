@@ -1,6 +1,6 @@
 # AGENTS.md
 
-CharAI is a 2D character animation engine and agent skill. A person or an animal is one small data file, you direct them with a `.char` script, and the engine supplies skeleton, motion, physics, lip sync and contact. Characters only: no scenery. People turn between side, three-quarter and front (no back view); animals are side view. **Read `SKILL.md` first**: it holds the procedures, a complete example film, the grammar and the fixes for common check failures.
+CharAI is a 2D character animation engine and agent skill. A person or an animal is one small data file, you direct them with a `.char` script, and the engine supplies skeleton, motion, physics, lip sync and contact. Characters only: no scenery. New-look people turn between side, three-quarter, front and back; animals are side view. **Read `SKILL.md` first**: it holds the procedures, a complete example film, the grammar and the fixes for common check failures.
 
 ## Four jobs (all in `SKILL.md`)
 
@@ -36,7 +36,7 @@ Sheet, cast, render and export need puppeteer-core (`npm install` only if missin
 ## Rules
 
 - Run the check and the tests before saying a job is done; look at the picture.
-- No scenery, no back view; do not claim untested host support.
+- No scenery; do not claim untested host support.
 - A skin is plain data (`look: 'v2'`); never copy helper code.
 - The engine is Apache 2.0; the character files are CC BY 4.0. A video with a library character needs the credit line in its description, and an app must keep `LICENSE`, `LICENSE-CHARACTERS` and `NOTICE` (`docs/HOSTS.md`).
 - A new library character starts with the comment `MARK` from `tools/credit.cjs`; a test checks it.
