@@ -152,9 +152,11 @@ node tools/cartoon.cjs render morning.char morning.mp4</code></pre><button type=
 </ul>
 <p><code>node tools/cartoon.cjs list</code> prints every word.</p>
 <h2 id="the-new-body">The new body</h2>
-<p>Eight new people have a second kind of body: a skeleton with depth, which can be drawn from every side. They can turn their back, run away from the camera and come back, and they breathe and shift their weight when they wait. They follow the same script lines and share a scene with everybody else.</p>
+<p>28 new people have a second kind of body: a skeleton with depth, which can be drawn from every side. They can turn their back, run away from the camera and come back, and they breathe and shift their weight when they wait. They follow the same script lines and share a scene with everybody else.</p>
 <ul>
 <li>New people: <code>ada</code> <code>bashir</code> <code>gus</code> <code>ines</code> <code>nila</code> <code>pia</code> <code>theo</code> <code>tomo</code></li>
+<li>People from the film The Last Shutter: <code>dani</code> (bike courier) <code>leo</code> (the boy) <code>amara</code> (his mother) <code>yusuf</code> (shopkeeper) <code>grant</code> (officer) <code>moe</code> (cab driver) <code>otis</code> (food cart) <code>jun</code> (with the phone) <code>priya</code> <code>worker</code> (from under the street)</li>
+<li>People of its street: <code>office</code> <code>builder</code> <code>nurse</code> <code>oldman</code> <code>jogger</code> <code>chef</code> <code>tourist</code> <code>headphones</code> <code>business</code> <code>grandma</code></li>
 <li>The 17 older people have it too, as a choice: <code>actor J = cartoon juno at 0 rig=new</code>. Without <code>rig=new</code> they are drawn exactly as before.</li>
 </ul>
 <div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;The last bus&quot;</span> 21s
@@ -186,7 +188,7 @@ actor Nila = cartoon nila at 620 facing left
 <ul>
 <li><code>going=</code> is <code>away</code>, <code>toward</code>, <code>left</code>, <code>right</code> or <code>stay</code>. <code>width=</code> is the width in the picture, <code>near=</code> and <code>far=</code> are metres behind the line, and <code>from=2</code> starts the walk at second 2.</li>
 <li>A crowd that goes <code>left</code> or <code>right</code> never ends: new people follow from behind, so the street stays full. <code>for=8</code> lets them come for 8 seconds, <code>for=0</code> sends only the people of the line past once. With <code>from=</code> nobody follows, unless you write <code>for=endless</code>. Nobody in such a crowd walks so near that he fills the picture.</li>
-<li><code>of=nila,tomo</code> chooses the people, <code>seed=5</code> gives another mix, <code>look=zombie</code> works here too. 1 to 60 people; a crowd cannot speak.</li>
+<li><code>of=nila,tomo</code> chooses the people (without it the first eight are mixed; for a city street write <code>of=office,builder,nurse,oldman,jogger,chef,tourist,headphones,business,grandma</code>), <code>seed=5</code> gives another mix, <code>look=zombie</code> works here too. 1 to 60 people; a crowd cannot speak.</li>
 <li>Each person with the new body takes a little longer to draw than an older one: 6 to 10 ms in a picture 1920 wide, and about 90 ms for fourteen.</li>
 </ul>
 <h2 id="on-a-web-page">On a web page</h2>

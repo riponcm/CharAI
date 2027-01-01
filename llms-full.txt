@@ -1808,9 +1808,11 @@ node tools/cartoon.cjs render morning.char morning.mp4
 `node tools/cartoon.cjs list` prints every word.
 
 ## The new body
-Eight new people have a second kind of body: a skeleton with depth, which can be drawn from every side. They can turn their back, run away from the camera and come back, and they breathe and shift their weight when they wait. They follow the same script lines and share a scene with everybody else.
+28 new people have a second kind of body: a skeleton with depth, which can be drawn from every side. They can turn their back, run away from the camera and come back, and they breathe and shift their weight when they wait. They follow the same script lines and share a scene with everybody else.
 
 - New people: `ada` `bashir` `gus` `ines` `nila` `pia` `theo` `tomo`
+- People from the film The Last Shutter: `dani` (bike courier) `leo` (the boy) `amara` (his mother) `yusuf` (shopkeeper) `grant` (officer) `moe` (cab driver) `otis` (food cart) `jun` (with the phone) `priya` `worker` (from under the street)
+- People of its street: `office` `builder` `nurse` `oldman` `jogger` `chef` `tourist` `headphones` `business` `grandma`
 - The 17 older people have it too, as a choice: `actor J = cartoon juno at 0 rig=new`. Without `rig=new` they are drawn exactly as before.
 
 ```
@@ -1846,7 +1848,7 @@ actor Nila = cartoon nila at 620 facing left
 
 - `going=` is `away`, `toward`, `left`, `right` or `stay`. `width=` is the width in the picture, `near=` and `far=` are metres behind the line, and `from=2` starts the walk at second 2.
 - A crowd that goes `left` or `right` never ends: new people follow from behind, so the street stays full. `for=8` lets them come for 8 seconds, `for=0` sends only the people of the line past once. With `from=` nobody follows, unless you write `for=endless`. Nobody in such a crowd walks so near that he fills the picture.
-- `of=nila,tomo` chooses the people, `seed=5` gives another mix, `look=zombie` works here too. 1 to 60 people; a crowd cannot speak.
+- `of=nila,tomo` chooses the people (without it the first eight are mixed; for a city street write `of=office,builder,nurse,oldman,jogger,chef,tourist,headphones,business,grandma`), `seed=5` gives another mix, `look=zombie` works here too. 1 to 60 people; a crowd cannot speak.
 - Each person with the new body takes a little longer to draw than an older one: 6 to 10 ms in a picture 1920 wide, and about 90 ms for fourteen.
 
 ## On a web page
