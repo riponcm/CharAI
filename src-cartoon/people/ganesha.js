@@ -24,15 +24,15 @@ HEADS.ganesha = {
     // eyes, brows, cheeks
     const far = 1 - .42 * k, big = (E0.big || 1), ex = [X(F * .4 + c * .62) - 49, X(F * .4 + c * .62) + 49], ey = -8 + fy * 1.4, fx = v => s > 0 ? v : v;
     const eN = [s > 0 ? ex[0] : ex[1], ey], eF = [s > 0 ? ex[1] - 6 * k : ex[0] + 6 * k, ey - 2];
-    g.save(); g.globalAlpha *= .34; fill(ell(eN[0] - s * 8, ey + 38, 16, 9), '#E4566A'); fill(ell(eF[0] + s * 4 * far, ey + 36, 13 * far, 9), '#E4566A'); g.restore();
+    g.save(); g.globalAlpha *= .34; fill(ell(eN[0] - s * 8, ey + 38, 16, 9), '#E4566A'); farFeature(h.expression ? h : {}, eF[0], () => fill(ell(eF[0] + s * 4 * far, ey + 36, 13 * far, 9), '#E4566A')); g.restore();
     const f = { lash: 1, iris: ['#4A2614', '#7C4A22'] };
-    eyeDraw(eN[0], eN[1], 20 * big, 21 * big, E0, -s, f); eyeDraw(eF[0], eF[1], 20 * far * big, 21 * big, { ...E0, ...(h.eye2 || {}) }, s, f);
+    eyeDraw(eN[0], eN[1], 20 * big, 21 * big, E0, -s, f); farFeature(h.expression ? h : {}, eF[0], () => eyeDraw(eF[0], eF[1], 20 * far * big, 21 * big, { ...E0, ...(h.eye2 || {}) }, s, f));
     const B = h.brow || {}, br = (p, sd, z, b) => { const u = -34 - (b.up || 0) * 12, a = (b.ang || 0) * 11; fill(tube([[p[0] + sd * 23 * z, p[1] + u + 5 - a, 2.4], [p[0] + sd * 7 * z, p[1] + u - 4, 5], [p[0] - sd * 14 * z, p[1] + u - 2 + a, 4]]), '#7A3D2C'); };
-    br(eN, -s, 1, B); br(eF, s, far, { ...B, ...(h.brow2 || {}) });
+    br(eN, -s, 1, B); farFeature(h.expression ? h : {}, eF[0], () => br(eF, s, far, { ...B, ...(h.brow2 || {}) }));
     // the mouth, beside the trunk
-    const m = [cx - 53, 57 + fy * 1.1 + J * .3];
-    if (h.mouth !== 'none') { const kind = h.mouth || 'smile', big0 = { laugh: .6, gasp: .7, cry: .7, grin: .65, o: .85 }[kind] || .72; place(m[0], m[1], .12, big0, big0, () => MOUTHS[kind]('#7A2438')); }
-    if (h.tears > .01) for (const [p, d] of [[eN, -s], [eF, s]]) shape(tube([[p[0] + d * 6, p[1] + 20, 3], [p[0] + d * 9, p[1] + 20 + 30 * h.tears, 6.5]]), '#CFEBFF', 2.4);
+    const m = [cx - 53 - (h.expression && !h.expression.sip ? 6 : 0), 57 + fy * 1.1 + J * .3];
+    if (h.mouth !== 'none') { const kind = h.mouth || 'smile', big0 = { laugh: .6, gasp: .7, cry: .7, grin: .65, o: .85 }[kind] || .72; place(m[0], m[1], .12, big0 * (h.expression?.width || 1) * (h.expression ? h.ms || 1 : 1), big0, () => MOUTHS[kind]('#7A2438')); }
+    if (h.tears > .01) for (const [p, d] of [[eN, -s], [eF, s]]) if (p === eN || !h.expression || h.expression.far > .5) shape(tube([[p[0] + d * 6, p[1] + 20, 3], [p[0] + d * 9, p[1] + 20 + 30 * h.tears, 6.5]]), '#CFEBFF', 2.4);
     // tilak and crown
     const t = X(F * .5 + c * .5); ink([[t - 12, -82], [t - 10, -56], [t, -46], [t + 10, -56], [t + 12, -82]], 5.4, '#FFF3D6', .7, .7); fill(tube([[t, -80, 3], [t, -62, 6], [t, -54, 3]]), '#D9283C');
     place(X(F * .6), -124, 0, 1, 1, () => { const cr0 = poly([[-52, 16], [-50, -22], [-30, -8], [-20, -44], [0, -30], [20, -44], [30, -8], [50, -22], [52, 16], [0, 4]]); shape(cr0, '#F6B62F', 4.6); shape(ell(0, -44, 14, 17), '#F6B62F', 4); for (const [x, v] of [[-50, -26], [-20, -48], [20, -48], [50, -26], [0, -64]]) shape(ell(x, v, 6), '#FFE08A', 2.8); shape(ell(0, -14, 8, 10), '#D9283C', 3); });

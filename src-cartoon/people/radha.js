@@ -9,11 +9,11 @@ HAIRS.radha = {
     ink([[X(m), -86 + u], [X(m * .8), -114 + u * .5], [X(m * .45 - 4), -134]], 4.2, SKD, .5, .2);
     for (const q of [[[m - 9, -90], [m - 46, -77], [-46 + F * .7, -52], [-76 + F * .6, -20]], [[m - 14, -106], [m - 62, -94], [-66 + F * .4, -62], [-96 + F * .5, -18]], [[m - 20, -122], [m - 72, -114], [-88 + F * .3, -82]], [[m + 10, -90], [44 + F, -76], [62 + F * .9, -50]], [[m * .8 + 10, -112], [58 + F * .7, -100], [86 + F * .6, -64]]]) ink(q.map(([a, b], i) => [X(a), b + (i < 2 ? u : 0)]), 3.2, HAIRL, .1, .1); } };
 // jasmine, maang tikka along the parting, nose ring (all go over the front hair)
-TOPS.radha = { front({ X, k, P, w, fy, c }) { const m = 92 * k, u = 6 * P;
+TOPS.radha = { front({ X, k, P, w, fy, c, h }) { const m = 92 * k, u = 6 * P;
     for (const [x, y, r] of [[-97 + 20 * k, -50, 9], [-108 + 18 * k, -27, 10], [-109 + 19 * k, -2, 9.5], [-103 + 22 * k, 21, 8.5]]) RADHA_FLOWER(X(x) + w * .04, y, r);
     const ty = -71 + fy * 1.3; ink([[X(m * .45 - 4), -134], [X(m * .8), -112 + u * .5], [X(m), ty - 8]], 6.5, GOLD, .8, .9);
     shape(ell(X(m), ty, 9.5 * (1 - .2 * k), 10), GOLD, 3.2); fill(ell(X(m), ty, 4), '#D9324B'); fill(ell(X(m), ty + 13, 3.4), '#FFF6DC');
-    const nx = X(4 + c * 1.12 - 13), ny = 36 + fy * 1.7, r = ell(nx, ny, 4.2, 4.8); line(r, 5.6); line(r, 2.8, GOLD); } };
+    const nx = X(4 + c * 1.12 - 13 + 14 * (h?.expression?.profile || 0)), ny = 36 + fy * 1.7, r = ell(nx, ny, 4.2, 4.8); line(r, 5.6); line(r, 2.8, GOLD); } };
 MARKS.radha = { over() { fill(ell(0, 5, 5.6, 6.6), '#C81E3A'); } };
 EARS.radha = (x, y) => { shape(ell(x, y - 7, 6, 6), GOLD, 3); const p = blob([[x - 12, y + 13], [x - 8, y + 1], [x, y - 3], [x + 8, y + 1], [x + 12, y + 13], [x, y + 15]]); shape(p, GOLD, 3.2); for (const d of [-7, 0, 7]) fill(ell(x + d, y + 19, 3), GOLD); };
 // the odhni and the braid: behind the body. Both hang on the side away from where she looks and never go under the ground

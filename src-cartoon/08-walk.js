@@ -58,19 +58,7 @@ const liveTime = (C, x0, list, o) => liveParts(C, x0, list, o).end;
 function live(C, x0, list, t, o = {}) { const parts = o.parts || liveParts(C, x0, list, o); let i = 0; while (i < parts.length - 1 && t >= parts[i + 1].t) i++; const q = parts[i], u = Math.max(0, t - q.t), B = props(C), base = { ...o, flip: q.dir < 0 };
   const was = () => q.prev.feet ? walkPose(C, q.prev, q.prev.T, q).p : fit(C, pose(q.prev));
   if (q.what === 'motion') {
-    const frame = q.clip.sample(u), at = q.x + q.dir * frame.x * (o.size || 1);
-    // Keep the previous view on the cut, even if the next clip turns to
-    // profile. Both poses are fitted. Preserve the new stride's contacts.
-    const from = parts[i - 1], blend = Math.min(.22, .14 * q.T);
-    if (from?.what === 'motion' && u < blend && from.clip.rest === q.clip.rest) {
-      const old = from.clip.sample(from.T).p;
-      const e = E.io(u / blend), next = frame.p;
-      frame.p = mixP(old, next, e);
-      if (q.clip.travel) {
-        frame.p.legN = next.legN;
-        frame.p.legF = next.legF;
-      }
-    }
+    const frame = MotionSequence.frame(q,u), at = q.x + q.dir * frame.x * (o.size || 1);
     const p = o.add ? o.add(frame.p, t) : frame.p;
     show(C, p, { ...base, x: at });
     return { ...frame, x: at, part: q };

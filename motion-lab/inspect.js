@@ -22,8 +22,8 @@ const MotionReview = (() => {
     const count = Math.min(720, Math.ceil(clip.duration * hz));
     for (let i = 0; i <= count; i++) {
       const t = Math.min(i / Math.min(hz, count/clip.duration), clip.duration);
-      const { joints, reach, contacts, anchors, phase, x } = clip.draw(ctx, t, { shadow:0, measureOnly:true });
-      const f = { t, joints, reach, contacts, anchors, phase, x };
+      const { joints, reach, contacts, anchors, phase, x, contact } = clip.draw(ctx, t, { shadow:0, measureOnly:true });
+      const f = { t, joints, reach, contacts, anchors, phase, x, contact };
       const last = frames[i-1], dt = last ? t-last.t : 0;
       Object.assign(f, measure(f, last, dt, B.scale));
       frames.push(f);
@@ -32,6 +32,11 @@ const MotionReview = (() => {
         if (prev && t - prev.end <= 1.51/hz) { prev.end = t; prev.value = Math.max(value, prev.value); }
         else flags.push({ t, end:t, kind, side, value });
       };
+      if (contact) {
+        if (contact.clearance < -1) flag('Prop overlap','far',-contact.clearance);
+        if (contact.gap > .5) flag('Finger gap', 'far', contact.gap);
+        if (contact.engaged && dist(contact.rim,contact.lip) > 1) flag('Lip gap','far',dist(contact.rim,contact.lip));
+      }
       for (const k in joints) if (!joints[k].every(Number.isFinite)) flag('Invalid joint', k, 1);
       for (const side of sides) {
         const wrist = joints[side+'Wrist'];

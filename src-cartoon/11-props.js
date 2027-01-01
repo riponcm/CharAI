@@ -1,3 +1,19 @@
+// Graspable profiles in the prop's drawing coordinates. The cup matches the
+// original HELD.cup silhouette. An orange is a circle with a decorative stem.
+const GRIP_PROFILE = {
+  cup: { body: [[-29,-52],[-29,-6],[-20,1],[0,4],[20,1],[29,-6],[29,-52]], rim: [-29,-52] },
+  orange: { radius: 30 }
+};
+HELD.orange = () => {
+  const r = GRIP_PROFILE.orange.radius;
+  shape(ell(0, 0, r), '#F99923', 4);
+  inside(ell(0, 0, r - 2), null, () => {
+    fill(blob([[-32,0],[-18,17],[4,21],[23,15],[34,3],[20,36],[-22,38]]), '#DF6225');
+    ink([[-18,-7],[-15,-13],[-8,-17]], 4, '#FFDD80', .7, .8);
+  });
+  shape(blob([[0,-28],[9,-40],[26,-40],[15,-29]]), '#61A241', 3);
+  ink([[2,-24],[0,-30],[-4,-36]], 4, '#6C4221', .75, 1);
+};
 // ---- weapons held in the hand. Drawn at the palm, x along the thing; use `ia` for the angle on screen.
 (() => {
 const gold = '#F2B93A', lit = '#FFE08A', iron = '#5C5058', steel = '#DCE3EE', bronze = '#B0773A';

@@ -72,6 +72,19 @@ const MotionRig = (() => {
       const rise = body ? moving * .042 * up : 0;
       const u = sign * (55 * lerp(.12, 1, spread) - (p.tw || 0)) / rig.chest;
       const S = rig[key] = body ? Q(u + 9 * moving * reach * up, y + rise) : old;
+      // Solve once to find the upper arm elevation. A high wrist with the
+      // elbow tucked in moves the clavicle much less than an overhead reach.
+      // The final IK solve uses this socket and the original contact target.
+      if (body && rig.correctives && !a.gw && !a.join && !a.grip && !a.item) {
+        const hand = traveling ? shift(a.w, S[0] - old[0], S[1] - old[1]) : a.w;
+        const e = ik(S, hand, 106 * a.l1 * B.arm, 104 * a.l2 * B.arm, a.dir ?? -sign);
+        const bone = sub(e, S), d = len(bone) || 1;
+        const axis = sub(p.neck, p.hip), D = len(axis) || 1;
+        const lift = E.io(clamp(.58 + .62 * (bone[0] * axis[0] + bone[1] * axis[1]) / (d * D)));
+        const slide = power * (bone[0] / d) * (2 + 6 * lift) * B.wide;
+        S[0] += slide + 9 * power * lift * axis[0] / D * B.torso;
+        S[1] += 9 * power * lift * axis[1] / D * B.torso;
+      }
       if (!a.grip && !a.join && !a.item && !a.gw && !(o.target && sign > 0)) {
         // Carry a relaxed arm with its socket. Keep the reach of a high
         // gesture in screen space. A runner's swing is entirely shoulder local.
@@ -107,32 +120,132 @@ const MotionRig = (() => {
     }
   }
 
-  // Split contours at hinge joints. A single spline around a folded elbow
-  // turns inside out. Two overlapping, rounded caps keep a solid silhouette.
+  // Local drawing coordinates. Along the bone use fractions of its projected
+  // length, across it use actual thickness. Even a short, foreshortened bone
+  // keeps its full silhouette. Positive offsets lie on the clockwise side.
+  function frame(start, end, m) {
+    const d = sub(end, start), D = len(d) || 1;
+    return (x, y, advance = 0) => shift(start,
+      x * d[0] + m * (advance * d[0] + y * d[1]) / D,
+      x * d[1] + m * (advance * d[1] - y * d[0]) / D);
+  }
+
+  // Two cubic strokes per side. Each side has its own six control values,
+  // allowing an S-shaped outer edge and a compressed inner muscle. Round
+  // caps overlap with matching winding so fill() erases the internal seam.
+  function contour(start, end, m, root, tip, edge, cuff = false) {
+    const p = frame(start, end, m), T = new Path2D();
+    const path = sign => {
+      const [x, a, b, c, d, e] = edge(sign);
+      return [p(0, sign * root), p(x * .36, sign * a), p(x * .68, sign * b), p(x, sign * c),
+        p(x + (1 - x) * .32, sign * d), p(.83 + .17 * x, sign * e), p(1, sign * tip)];
+    };
+    const A = path(1), B = path(-1).reverse();
+    const stroke = z => {
+      T.bezierCurveTo(...z[1], ...z[2], ...z[3]);
+      T.bezierCurveTo(...z[4], ...z[5], ...z[6]);
+    };
+    T.moveTo(...A[0]); stroke(A);
+    if (cuff) T.lineTo(...B[0]);
+    else T.bezierCurveTo(...p(1, tip, 1.26 * tip), ...p(1, -tip, 1.26 * tip), ...B[0]);
+    stroke(B);
+    T.bezierCurveTo(...p(0, -root, -1.32 * root), ...p(0, root, -1.32 * root), ...A[0]);
+    T.closePath();
+    T.hem = [A[6], B[0]];
+    T.dir = Math.atan2(end[1] - start[1], end[0] - start[0]);
+    return T;
+  }
+
+  // Blend continuously through straight rather than switching an elbow or
+  // knee drawing when a gesture reverses its bend.
   function flexion(a, b, c) {
     const u = sub(a, b), v = sub(c, b);
     return clamp(.5 + .5 * (u[0] * v[0] + u[1] * v[1]) / (len(u) * len(v) || 1));
   }
-  function armPath(a, m) {
-    const { s, e, w } = a, k = flexion(s, e, w);
-    const T = tube([[...s, 29 * m], [...mix(s, e, .48), (26 + 3 * k) * m], [...e, 23 * m]]);
-    T.addPath(tube([[...e, 23.5 * m], [...mix(e, w, .32), (22 + 1.5 * k) * m],
-      [...mix(e, w, .78), 16.5 * m], [...w, 13.8 * a.hs]]));
-    return T;
+  function bendSide(a, b, c) {
+    const u = sub(b, a), v = sub(c, b);
+    return clamp(3 * (u[1] * v[0] - u[0] * v[1]) / (len(u) * len(v) || 1), -1, 1);
   }
-  function crease(a, m) {
-    const { s, e, w } = a, k = E.io(clamp((flexion(s, e, w) - .12) / .5));
-    if (!k) return;
-    const u = sub(s, e), v = sub(w, e), D = len(u) || 1, F = len(v) || 1;
-    const p = (x, y) => shift(e, m * (x * u[0] / D + y * v[0] / F), m * (x * u[1] / D + y * v[1] / F));
-    inside(a.T, null, () => ink([p(22, 16), p(12, 17), p(6, 20)], 3.8 * k, SKD));
+  // Round the inside corner between two bones. Intersect their offset edges,
+  // then draw a quadratic tangent to each. Fade the patch away before a
+  // tight fold can carry it past the wrist, cuff, or heel.
+  function fold(T, a, b, c, r) {
+    const u = sub(a, b), v = sub(c, b), U = len(u), V = len(v);
+    const k = flexion(a, b, c);
+    if (k < .035 || k > .97) return;
+    const d = r * Math.sqrt(k / (1 - k));
+    const span = Math.min(r * 1.08 * E.io(clamp((k - .035) / .33)), U * .89 - d, V * .89 - d);
+    if (span <= 0) return;
+    const t = r / (2 * Math.sqrt(k * (1 - k)));
+    const corner = shift(b, t * (u[0] / U + v[0] / V), t * (u[1] / U + v[1] / V));
+    const p = shift(corner, span * u[0] / U, span * u[1] / U);
+    const q = shift(corner, span * v[0] / V, span * v[1] / V);
+    const clockwise = u[0] * v[1] > u[1] * v[0];
+    T.moveTo(...b);
+    T.lineTo(...(clockwise ? p : q));
+    T.quadraticCurveTo(...corner, ...(clockwise ? q : p));
+    T.closePath();
+  }
+  function armPath(a, m, cloth) {
+    const { s, e, w } = a, k = flexion(s, e, w), side = bendSide(s, e, w);
+    const f = cloth?.sleeve, puff = cloth?.puff || 0, cuff = cloth?.cuff || 0;
+    if (f && f <= 1) return contour(s, mix(s, e, f), m, 32, 30 + cuff,
+      () => [.42, 34 + puff, 34 + puff, 33 + puff, 32, 30 + cuff], true);
+    const root = f ? 32 : 29, elbow = f ? 29 : 22;
+    const T = contour(s, e, m, root, elbow, sign => {
+      const biceps = k * (.5 + .5 * side * sign);
+      const bulge = 6 * biceps + puff;
+      return [.46, root + 3, root - 4 + bulge, root - 3 + bulge,
+        root - 2 + bulge, elbow - 3 - 3 * biceps];
+    });
+    const fore = contour(e, f ? mix(e, w, f - 1) : w, m, elbow, f ? 26 + cuff : 13.8 * a.hs / m, sign => {
+      const swell = (.5 - .5 * side * sign) * 3;
+      return f ? [.45, 29, 29 + puff, 28 + puff, 27, 26 + cuff]
+        : [.33, 21, 24 + swell, 23 + swell, 21 + swell, 14];
+    }, !!f);
+    T.addPath(fore);
+    fold(T, s, e, f ? mix(e, w, f - 1) : w, (f ? 27 : 21.5) * m);
+    return Object.assign(T, { hem: fore.hem, dir: fore.dir });
+  }
+
+  function crease(a, m, cloth) {
+    const { s, e, w } = a, side = bendSide(s, e, w);
+    const k = E.io(clamp((flexion(s, e, w) - .055) / .56));
+    const cap = frame(s, e, m), fore = frame(e, w, m);
+    const c = cloth?.fold || SKD, r = cloth ? 32 : 28, inner = a.side * -1;
+    // Deltoid seam tapers back into the chest at the arm socket.
+    inside(cloth ? a.sl : a.T, null, () => {
+      ink([cap(.01, inner * (r - 7)), cap(.20, inner * (r - 6)), cap(.34, inner * r)],
+        3.1 * m, c);
+      if (!k || (cloth && cloth.sleeve <= 1)) return;
+      const z = side * (cloth ? 28 : 22);
+      ink([fore(.25 + .26 * k, z * 1.14), fore(.21, z * .64), fore(.12, z * .12)], 4.5 * k * m, c);
+      if (k > .45) ink([fore(.33, .81 * z), fore(.31, .49 * z), fore(.28, .32 * z)], 5 * (k - .45) * m, c);
+    });
   }
   function trousers(q, e, m) {
-    const { h, k, a } = q, bend = flexion(h, k, a);
-    const T = tube([[...h, 46 * m], [...mix(h, k, .52), 43 * m], [...k, (37 + 3 * bend) * m]]);
-    const calf = tube([[...k, 37 * m], [...mix(k, a, .38), (36 + 2 * bend) * m], [...e, 34 * m]], { flat1: 1 });
+    const { h, k, a } = q, bend = flexion(h, k, a), side = bendSide(h, k, a);
+    const T = contour(h, k, m, 46, 36, sign => {
+      const pull = bend * side * sign;
+      return [.5, 47, 46, 43 - 2 * pull, 40 - 4 * pull, 35 - 4 * pull];
+    });
+    const calf = contour(k, e, m, 36, 32, sign => {
+      const bulge = sign * side * 3;
+      return [.36, 33, 36 + bulge, 36 + bulge, 36 + bulge, 31];
+    }, true);
     T.addPath(calf);
+    fold(T, h, k, e, 34 * m);
     return Object.assign(T, { hem: calf.hem, dir: calf.dir });
+  }
+  function kneeFold(R, q, T) {
+    if (q.sit || !R.p.rig?.correctives) return;
+    const { h, k, a } = q, bend = E.io(clamp((flexion(h, k, a) - .025) / .5));
+    if (!bend) return;
+    const p = frame(k, a, R.m), z = bendSide(h, k, a);
+    inside(T, null, () => {
+      ink([p(.36, 36 * z), p(.18, 19 * z), p(.13, -4 * z)], 5.2 * bend * R.m, R.C.lower.fold);
+      ink([p(.27, 29 * z), p(.31, 17 * z), p(.30, 5 * z)], 3.5 * bend * R.m, R.C.lower.fold);
+    });
   }
   // At the instant the toes cross the camera the drawing must be symmetric.
   // Interpolate only the compressed part of the turn, keeping the sole down.
@@ -153,5 +266,5 @@ const MotionRig = (() => {
       });
     } };
   }
-  return { apply, trunkAt, reach, armPath, crease, trousers, turnFoot };
+  return { apply, trunkAt, reach, armPath, crease, trousers, kneeFold, turnFoot };
 })();

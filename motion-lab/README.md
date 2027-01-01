@@ -11,11 +11,17 @@ Open [index.html](index.html) in Chrome or Edge from this checkout. The preview 
 5. Set the body to 12 fps and the hands and face to 24 fps for stepped timing. At 24 fps output, 12 fps holds each body drawing for two frames. Use 30 or 60 fps to see finer changes. The timeline steps at the body rate. The Timing curve controls the rise and fall of gesture weights.
 6. Save Cartoon script to reuse the clip in a film. Save report gives the measured joint samples, motion settings and review flags in JSON.
 
-The left side uses the existing Cartoon drawings with a simple rest, pose, rest sequence. For a run or walk it uses the original gait planner, retimed to the same duration. Related poses stand in for new gestures such as clap. The right side uses the new motion sequence. Compare timing, silhouettes and contacts. The two sides can have different step counts.
+With a single action selected, the left side uses the existing Cartoon drawings with a simple rest, pose, rest sequence. For a run or walk it uses the original gait planner, retimed to the same duration. Related poses stand in for new gestures such as clap. The right side uses the new motion sequence. Compare timing, silhouettes and contacts. The two sides can have different step counts.
+
+## Compare two gestures
+
+Set Action to wave and Then play to point. The left panel runs the two clips separately. The right panel carries the first pose into the second with a shoulder-relative wrist arc and delayed fingers. Click Transition on the timeline to inspect the difference. Script export saves both cues. Shared speed, expression and intensity carry over. The hand and target settings apply to the first cue.
+
+Choose drink or give to inspect the cup or orange. The Rig overlay marks five pad contacts and the rim or top of the fruit. Joint analysis reports the largest pad gap, modeled body clearance and, during a sip, the distance from rim to lip. These are local geometric distances. A clean measurement cannot rule out an unwanted overlap in the final artwork.
 
 ## Author a film
 
-See [Over here](../src-cartoon/motion.char) for a ten second scene with Juno and Krishna.
+See [Snack break](../src-cartoon/snack.char) for connected gestures, a run and a cut to a drink and an orange. See [Over here](../src-cartoon/motion.char) for a ten second scene with Juno and Krishna.
 
 ```text
 film "Look up" 6s
@@ -27,10 +33,11 @@ actor J = cartoon juno at -400
 4.5 J: motion(jump, distance=140, for=1.5, fps=30)
 ```
 
-The clip starts at the cue time. The actor is busy until it ends. Speech can overlap. Adjacent motion cues with the same resting pose ease between views. Treat a change between seated, standing or holding a prop as a separate transition or a cut. The system does not invent a pickup, sit-down or handoff.
+The clip starts at the cue time. The actor is busy until it ends. Speech can overlap. Adjacent motion cues with a compatible start pose and prop connect across the beat. The eyes lead the shoulders, the fingers trail the wrist, and the feet keep their scheduled contacts. Leave a gap between cues for a rest. Treat a change between seated, standing or holding a prop as a separate transition or a cut. The system does not invent a pickup, sit-down or handoff.
 
 | Control | Meaning |
 | --- | --- |
+| `blend` | Maximum transition duration on each side of the incoming cue, in seconds. Default 0.66. Set to 0 for a cut. |
 | `for`, `speed` | Natural seconds override and rate multiplier. A 4 second clip at speed 2 plays in 2 seconds. |
 | `fps`, `handFPS`, `faceFPS` | Discrete exposures at 12, 24, 30, 48, 60 or 120. Script default 120. The inspector starts at 30. Hand and face rates apply to gestures. Choose a compatible output rate when rendering. |
 | `view` | 0 front, 0.5 three-quarter, 1 profile. Positive direction follows actor facing. |
@@ -53,6 +60,8 @@ const frame = clip.draw(ctx, 1.25, { x: 450, y: 800, size: .7 });
 console.log(frame.joints.farWrist, clip.keys);
 ```
 
+Call `CharCartoon.motion.sequence([{character:'juno', action:'wave'}, {character:'juno', action:'point'}])` to join actions in JavaScript. The returned object uses the clip sampling and drawing methods. Pass `before:true` to draw the sequence without transitions.
+
 Use `CharCartoon.motion.actions`, `.hands`, `.emotions` and `CharCartoon.people()` to list choices. Sample any time with `clip.sample(seconds)`. Sampling uses a deterministic clock with up to 120 samples per second by default. It evaluates each requested exposure directly, including 48 fps, so seeking does not depend on earlier frames. There is no physics simulation to warm up.
 
 The action and emotion select a timing plan in [17-acting](../src-cartoon/17-acting.js) or [19-stride](../src-cartoon/19-stride.js). [20-motion](../src-cartoon/20-motion.js) selects timed channels and passes the fitted pose through [18-rig](../src-cartoon/18-rig.js). [04-body](../src-cartoon/04-body.js) solves elbows and knees, draws the contours and reports the joints. The inspector uses the same joint solver for analysis, skipping paint operations.
@@ -63,7 +72,7 @@ The speed plot measures the selected elbow or knee in scaled actor coordinates p
 
 Flags mark non-finite positions, large angle changes, elbow or knee reversals, a wrist moving over 100 reference pixels per sample, reach clipping, approximate face overlap or more than one world pixel of support drift. Click a flag to seek. Checks use at most 60 samples per second and 721 samples per clip in the inspector. Fast movements and low frame rates can trigger intentional changes. The checks cannot judge acting quality, every silhouette, fabric intersection or precise lip contact.
 
-The rig projects existing art. Feet keep their authored directions in a standing turn. Head contacts preserve the authored head angle. Ganesha has a separate head drawing and a cup may need a custom mouth offset. Planted pivots assume a flat floor. There is no general collision solver, terrain solver, full back view or arbitrary two-person prop transfer.
+The expression pass customizes each face and turns the features into profile. The rig projects existing art. Feet keep their authored directions in a standing turn. Head contacts preserve the authored head angle. Ganesha has a separate head drawing and mouth offset. Cup and orange grips use shape-specific finger arcs and clearance checks. Giving keeps the orange in the giver’s hand. Planted pivots assume a flat floor. There is no general collision solver, terrain solver, full back view or arbitrary two-person prop transfer.
 
 ## Reproduce locally
 
@@ -75,10 +84,13 @@ node tools/site.cjs
 node tools/cartoon.cjs check src-cartoon/motion.char
 node tools/cartoon.cjs render src-cartoon/motion.char ../review/motion-lab/over-here.mp4 --size=1280x720 --fps=30
 node tools/motion-review.cjs ../review/motion-lab
+node tools/cartoon.cjs render src-cartoon/snack.char ../review/motion-lab/snack.mp4 --size=1280x720 --fps=30
 node --test tests/motion-*.cjs
 node --test tests/*.cjs
 node tools/site.cjs --check
 ```
+
+For a revision comparison, save the previous trusted local Cartoon bundle before rebuilding. Run `node tools/motion-compare.cjs previous.js src-cartoon/snack.char ../review/motion-lab --video` to render the exact same film through both engines.
 
 The browser review writes screenshots and a pose sheet, draws five samples of each action on every Cartoon person and measures default clips for the full cast at 30 fps. The review output belongs outside the engine. For a future PR, review the motion modules and tests first, then the script and renderer integration, then the inspector and generated site. Keep personal reference files outside the PR.
 

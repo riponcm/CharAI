@@ -13,13 +13,13 @@ HAIRS.yashoda = {
 TOPS.yashoda = {
   back({ X, k, w }) { const dx = -14 * k, lag = w * .3, hood = blob([[X(dx), -170], [X(100 + dx), -140], [X(134 + 8 * k), -40], [X(128 + 12 * k), 70], [X(142), 150], [X(30), 168], [X(-70 + dx), 176], [X(-164 + dx) + lag, 160], [X(-140 + dx) + lag * .5, 70], [X(-146 + dx), -40], [X(-108 + dx), -136]]);
     shape(hood, '#D99A22'); inside(hood, null, () => { ink([[X(-126 + dx), -30], [X(-122 + dx) + lag * .5, 66], [X(-138 + dx) + lag, 154]], 6, '#B8761A', .2, .4); ink([[X(116), -20], [X(112), 70], [X(128), 146]], 5, '#B8761A', .2, .4); }); },
-  front({ X, F, k, P, w, fy, c }) { const u = 5 * P, f = F * .55, m = 92 * k, n = -10 * k;
+  front({ X, F, k, P, w, fy, c, h }) { const u = 5 * P, f = F * .55, m = 92 * k, n = -10 * k;
     const outer = [[X(-136 + n) + w * .14, 84], [X(-159 + n) + w * .05, -6], [X(-142 + n), -108], [X(-86 + n * .5), -166 + u], [X(2), -186 + u], [X(84 + f * .4), -168 + u], [X(130 + f * .5), -108], [X(139 + f * .6), -30], [X(128 + f * .7), 42], [X(114 + f * .7), 70]];
     const inner = [[X(104 + f * .8), 30], [X(106 + f * .8), -34], [X(92 + f * .8), -92], [X(56 + f), -120 + u], [X(m * .7), -124 + u], [X(-46 + f * .6), -124 + u], [X(-94 + n), -90], [X(-113 + n), -30], [X(-111 + n), 26], [X(-108 + n) + w * .1, 72]];
     const veil = blob([...outer, ...inner]); shape(veil, '#E9AB2B', 4.6);
     const edge = curve(inner.slice().reverse()); inside(veil, null, () => { line(edge, 27, '#9C2A45'); line(edge, 7, '#FFD66B'); for (const [a, b] of [[[-136, -30], [-118, -116]], [[-60, -170], [30, -174]], [[-142, 8], [-128, 66]]]) ink([[X(a[0] + n), a[1]], [X((a[0] + b[0]) / 2 - 8), (a[1] + b[1]) / 2 - 6], [X(b[0]), b[1]]], 4, '#C4861B', .2, .2); });
     line(veil, 4.2);
-    const nx = X(4 + c * 1.12 - 13), ny = 37 + fy * 1.7, r = ell(nx, ny, 4.4, 5); line(r, 5.8); line(r, 3, GOLD); fill(ell(nx, ny - 5, 3), '#FFF6DC'); } };
+    const nx = X(4 + c * 1.12 - 13 + 14 * (h?.expression?.profile || 0)), ny = 37 + fy * 1.7, r = ell(nx, ny, 4.4, 5); line(r, 5.8); line(r, 3, GOLD); fill(ell(nx, ny - 5, 3), '#FFF6DC'); } };
 MARKS.yashoda = { over() { fill(ell(0, 6, 8.4, 9), '#C81E3A'); } };
 EARS.yashoda = (x, y) => { shape(ell(x, y - 7, 6, 6), GOLD, 3); const p = blob([[x - 12, y + 13], [x - 8, y + 1], [x, y - 3], [x + 8, y + 1], [x + 12, y + 13], [x, y + 16]]); shape(p, GOLD, 3.2); for (const d of [-6, 6]) fill(ell(x + d, y + 20, 3.2), GOLD); };
 // the loose end falling down the back, and the sari drawn across the blouse

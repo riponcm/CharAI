@@ -93,3 +93,57 @@ test('the far elbow reverses through extension without jumping sides', () => {
   assert.ok(crossed);
   assert.equal(last, 1);
 });
+
+test('grip geometry follows the drawn cup rim and orange surface on every body', () => {
+  for (const C of Object.values(CAST)) {
+    const B = props(C);
+    for (const action of ['drink', 'give']) {
+      const item = action === 'drink' ? 'cup' : 'orange';
+      for (const t of [0,.5,.96,1.55,2.35,3.2]) {
+        const a = A.sample(C, action, t).armF, c = a.contact;
+        assert.equal(c.item, item);
+        assert.equal(c.pads.length, 5);
+        assert.ok(c.gap < 1e-8);
+        if (item === 'cup') {
+          const u = a.ia*Math.PI/180, x = Math.cos(u), y = Math.sin(u);
+          const rim = [c.center[0] + B.hand*(-29*x + 52*y),
+            c.center[1] + B.hand*(-29*y - 52*x)];
+          assert.ok(Math.hypot(...rim.map((v,i) => v - c.rim[i])) < 1e-8);
+          if (t === 1.55) {
+            assert.equal(c.engaged,true);
+            assert.ok(Math.hypot(...rim.map((v,i) => v - c.lip[i])) < 1e-8);
+          }
+        } else {
+          c.pads.forEach(([x,y],i) => {
+            const r = c.chains[i].at(-1)[2] * B.hand;
+            const z = 30*B.hand * c.padDepths[i] / r;
+            assert.ok(Math.abs(Math.hypot(x-c.center[0],y-c.center[1],z) - 30*B.hand) < 1e-8);
+          });
+        }
+      }
+    }
+  }
+});
+
+test('carried props clear the torso and upper face, including at mixed exposures', () => {
+  for (const character of Object.keys(CAST)) for (const action of ['drink', 'give']) {
+    const clip = mod.exports.motion.create({ character, action, faceFPS:12, handFPS:24, fps:60 });
+    for (let i = 0; i <= 32; i++) {
+      const p = clip.sample(i/10).p, c = p.armF.contact;
+      assert.ok(c.clearance >= 0, [character, action, i, c.clearance].join(' '));
+      if (c.engaged) assert.ok(Math.hypot(...c.rim.map((v,j) => v - c.lip[j])) < 1e-8);
+    }
+  }
+});
+
+test('crowded poses move away from the ribs without drift or violating a far lock', () => {
+  const p = A.sample(juno, 'give', .5);
+  p.armF.contact.raw = [35,p.armF.w[1]];
+  A.resolveContacts(juno,p);
+  const x = p.armF.w[0];
+  assert.ok(x > 35);
+  A.resolveContacts(juno,p);
+  assert.equal(p.armF.w[0],x);
+  A.resolveContacts(juno,p,{locks:['far']});
+  assert.equal(p.armF.w[0],35);
+});

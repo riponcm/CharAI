@@ -6,14 +6,16 @@ function finite(...values) {
   for (const n of values) if (typeof n === 'number') assert.ok(Number.isFinite(n));
 }
 global.Path2D = class {
+  cubics = [];
+  folds = [];
   moveTo(...v) { finite(...v); }
   lineTo(...v) { finite(...v); }
   ellipse(...v) { finite(...v); }
   rect(...v) { finite(...v); }
   arc(...v) { finite(...v); }
-  quadraticCurveTo(...v) { finite(...v); }
-  bezierCurveTo(...v) { finite(...v); }
-  addPath() {}
+  quadraticCurveTo(...v) { finite(...v); this.folds.push(v); }
+  bezierCurveTo(...v) { finite(...v); this.cubics.push(v); }
+  addPath(other) { this.cubics.push(...other.cubics); this.folds.push(...other.folds); }
   closePath() {}
 };
 const kit = new Function('module', bundle() + '\nreturn module.exports.kit;')({ exports: {} });
@@ -79,5 +81,39 @@ test('cartoon rig is seekable, has optional follow through and preserves stride 
       const swing = a => a.w.map((x, i) => x - a.s[i]);
       assert.ok(distance(swing(old.A[k]), swing(next.A[k])) < 1e-6);
     }
+  }
+});
+
+test('cartoon rig lifts the socket with the elbow and leaves disabled contours alone', () => {
+  const C = CAST.juno, p = fit(C, POSES.wave);
+  const enabled = draw(C, MotionRig.apply(C, p, .5, { view: .5 }));
+  const off = draw(C, MotionRig.apply(C, p, .5, { view: .5, correctives: false }));
+  const legacy = draw(C, p);
+  assert.ok(enabled.A.armF.s[1] < off.A.armF.s[1]);
+  assert.ok(enabled.A.armF.T.cubics.length > 0);
+  assert.ok(enabled.A.armF.sl.cubics.length > 0);
+  for (const out of [off, legacy]) {
+    assert.equal(out.A.armF.T.cubics.length, 0);
+    assert.equal(out.A.armF.sl.cubics.length, 0);
+  }
+});
+
+test('cartoon folds round both bend directions without extending beyond the cuff', () => {
+  const s = [0, 0], e = [100, 0];
+  for (const y of [-100, 100]) {
+    const w = [100, y], a = { s, e, w, hs: 1 };
+    const bare = MotionRig.armPath(a, 1);
+    const sleeve = MotionRig.armPath(a, 1, { sleeve: 1.62 });
+    const knee = MotionRig.trousers({ h: s, k: e, a: w }, [100, y * .82], 1);
+    for (const path of [bare, sleeve, knee]) {
+      assert.equal(path.folds.length, 1);
+      const [cx, cy] = path.folds[0];
+      assert.ok(cx > 0 && cx < 100 && cy / y > 0 && cy / y < .62);
+    }
+    for (const point of sleeve.hem) assert.ok(Math.abs(point[1] - y * .62) < 1e-9);
+  }
+  for (const w of [[200, 0], [0, 0], [100, 0]]) {
+    const path = MotionRig.armPath({ s, e, w, hs: 1 }, 1);
+    assert.equal(path.folds.length, 0);
   }
 });

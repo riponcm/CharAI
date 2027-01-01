@@ -31,7 +31,7 @@
 <div class="row"><h2>Joint analysis</h2><select id="joint" aria-label="Joint"><option value="farElbow">Far elbow</option><option value="nearElbow">Near elbow</option><option value="nearKnee">Near knee</option><option value="farKnee">Far knee</option></select><button id="export">Save report</button></div>
 <div id="stats"></div>
 <canvas id="graph" width="1220" height="116" title="Joint speed across the clip"></canvas>
-<div id="flags"></div>
+<p id="contactInfo" hidden></p><div id="flags"></div>
 </article>
 </section>
 <aside class="panel">
@@ -40,6 +40,8 @@
 <label>Character<select id="character"></select></label><label>Action<select id="action"></select></label>
 <label>Emotion<select id="emotion"></select></label><label>Frame rate<select id="fps"></select></label>
 </div>
+<label>Then play<select id="thenAction"></select></label>
+<p id="transitionNote" hidden>Left shows separate clips. Right connects the gestures. Both keep the same beat.</p>
 <div id="sliders"></div>
 <div id="gesture">
 <details><summary>Timing curve</summary>

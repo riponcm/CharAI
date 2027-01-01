@@ -9,7 +9,7 @@ const MotionLab = (() => {
     if (o.emotion != null && !MotionAct.emotions.includes(o.emotion)) throw Error('Unknown emotion ' + o.emotion);
     if (o.hand != null && !MotionAct.hands.includes(o.hand)) throw Error('Unknown hand shape ' + o.hand);
     for (const k of ['fps', 'faceFPS', 'handFPS']) if (o[k] != null && !rates.includes(o[k])) throw Error(k + ' must be one of ' + rates.join(', '));
-    for (const [k, min, max] of [['duration', .1, 600], ['distance', 0, 50000], ['intensity', 0, 1], ['speed', .1, 4], ['view', 0, 1], ['spread', 0, 2]]) {
+    for (const [k, min, max] of [['blend', 0, 3], ['duration', .1, 600], ['distance', 0, 50000], ['intensity', 0, 1], ['speed', .1, 4], ['view', 0, 1], ['spread', 0, 2]]) {
       if (o[k] != null && !(Number.isFinite(o[k]) && o[k] >= min && o[k] <= max)) throw Error(k + ' must be between ' + min + ' and ' + max);
     }
     if (o.locks && (!Array.isArray(o.locks) || o.locks.some(k => !locks.includes(k)))) throw Error('Invalid motion lock');
@@ -45,7 +45,11 @@ const MotionLab = (() => {
         }
         if (faceTime !== u) p.head = MotionAct.sample(C, action, faceTime, o).head;
       }
-      frame.p = MotionRig.apply(C, p, u, { ...o, phase: frame.cycle, progress: u / length });
+      const timed = { ...o, phase: frame.cycle, progress: u / length, duration: length };
+      frame.p = MotionRig.apply(C, p, u, timed);
+      const faceTime = travel ? u : clock(t, o.faceFPS ?? o.fps);
+      frame.p = MotionExpression.apply(C, frame.p, faceTime, { ...timed, progress: faceTime / length });
+      if (!travel) MotionAct.resolveContacts(C, frame.p, timed);
       return frame;
     }
     const rest = action === 'sitexplain' ? 'sit' : action === 'drink' ? 'hold' : 'stand';
@@ -60,7 +64,7 @@ const MotionLab = (() => {
         if (base && (action === 'walk' || action === 'run')) {
           plan ||= planWalk(C, o.distance, action === 'run' ? 'run' : 'calm');
           frame = walkPose(C, plan, f * plan.T);
-        } else if (!base) frame = sample(t);
+        } else if (!base) frame = opts.motionFrame || sample(t);
         const x = frame?.x || 0, origin = opts.follow ? 0 : x;
         const at = { ...opts, x: (opts.x || 0) + (opts.flip ? -1 : 1) * size * origin };
         if (frame) p = opts.measureOnly ? person(C, frame.p, true) : show(C, frame.p, at);
@@ -90,12 +94,13 @@ const MotionLab = (() => {
           }
           reach[side] = a.short;
         }
-        return { joints, reach, anchors, x, phase: frame?.phase || stage(t), contacts: frame?.contacts, p };
+        return { joints, reach, anchors, x, contact: A.armF.contact, phase: frame?.phase || stage(t), contacts: frame?.contacts, p };
       } finally { g = saved; L = width; }
     }
     return { C, B, duration, keys, travel, rest, original, options: o, sample, draw };
   }
   return { create, check, easing, rates, locks,
+    sequence: clips => MotionSequence.create(clips.map(create)),
     get actions() { return [...MotionAct.actions, ...MotionStride.actions]; },
     get hands() { return MotionAct.hands.slice(); }, get emotions() { return MotionAct.emotions.slice(); } };
 })();

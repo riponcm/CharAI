@@ -12,6 +12,14 @@ const choices = (id, list, selected) => {
 };
 choices('character',Object.entries(names),'juno');
 choices('action',M.actions,'wave');
+function chainChoices() {
+  const alone = ['sitexplain','drink','give'], action = $('action').value;
+  const allowed = alone.includes(action) ? [] : M.actions.filter(a=>!alone.includes(a) && a!==action);
+  const next = $('thenAction').value;
+  choices('thenAction',[['','Single action'],...allowed],allowed.includes(next)?next:'');
+  $('thenAction').disabled = !allowed.length;
+}
+chainChoices();
 choices('emotion',M.emotions,'happy');
 choices('hand',[['','Automatic'],...M.hands],'');
 choices('fps',M.rates.map(x=>[x,x+' fps']),30);
@@ -49,6 +57,13 @@ function options() {
   }
   return o;
 }
+function sequenceOptions() {
+  const first = options(), action = $('thenAction').value;
+  if (!action) return [first];
+  const {character, emotion, intensity, speed, fps, secondary, correctives} = first;
+  return [first, { character, action, emotion, intensity, speed, fps, secondary, correctives,
+    view: CharCartoon.kit.MotionStride.actions.includes(action) ? .95 : .48 }];
+}
 function script() {
   const { character, action, hand, locks, curve, fingerCurl, target, ...params } = options();
   if (curve) [params.easeIn, params.easeOut] = curve;
@@ -57,11 +72,18 @@ function script() {
   if (locks?.length) params.lock = locks.join('+');
   if (fingerCurl) params.curl = fingerCurl.join('/');
   const args = Object.entries(params).map(([k,v])=>k+'='+(typeof v === 'boolean'?Number(v):v));
-  const start = -(params.distance || 0)/2 * (on('mirror')?-1:1);
+  const start = -clip.sample(clip.duration).x/2 * (on('mirror')?-1:1);
+  const next = clip.clips?.[1], more = [];
+  if (next) {
+    const offset = Math.round(clip.clips[0].duration*100000)/100000;
+    const q = next.options;
+    more.push(offset+' A: motion('+q.action+', speed='+q.speed+', fps='+q.fps+', view='+q.view+
+      ', emotion='+q.emotion+', intensity='+q.intensity+', secondary='+Number(q.secondary)+', correctives='+Number(q.correctives)+')');
+  }
   return ['film "Motion study" '+(Math.ceil(1000*clip.duration)/1000)+'s','place grove day',
     'actor A = cartoon '+character+' at '+start+' facing '+(on('mirror')?'left':'right'),
-    '0 camera: follow(A, zoom='+(action==='jump'?.68:.84)+', cut=1)',
-    '0 A: motion('+[action,...args].join(', ')+')'].join('\n')+'\n';
+    '0 camera: follow(A, zoom='+([action,next?.options.action].includes('jump')?.68:.84)+', cut=1)',
+    '0 A: motion('+[action,...args].join(', ')+')',...more].join('\n')+'\n';
 }
 function save(name, data) {
   const a = document.createElement('a');
@@ -70,9 +92,12 @@ function save(name, data) {
 }
 function update(reset=false) {
   const f = clip ? t/clip.duration : 0;
-  const o = options(); clip = M.create(o); t = reset ? 0 : clip.duration*f;
-  $('gesture').hidden = clip.travel;
-  $('distance').parentNode.hidden = !clip.travel;
+  const list = sequenceOptions(), o = list[0];
+  clip = list.length === 1 ? M.create(o) : M.sequence(list);
+  $('transitionNote').hidden = !clip.clips;
+  t = reset ? 0 : clip.duration*f;
+  $('gesture').hidden = !!o.distance;
+  $('distance').parentNode.hidden = !o.distance;
   $('fingerSliders').hidden = !on('manual');
   $('target').parentNode.hidden = o.action !== 'point';
   $('targetSliders').hidden = !o.target;
@@ -111,14 +136,16 @@ function stroke(ctx, points, color, width) {
 const chains = [['head','neck','pelvis']];
 for (const s of ['near','far']) chains.push(['neck',s+'Shoulder',s+'Elbow',s+'Wrist'],['pelvis',s+'Hip',s+'Knee',s+'Ankle',s+'Toe']);
 function pane(left, width, before) {
-  const B = clip.B, z = (clip.options.action==='jump' ? 550 : 660)/((-CharCartoon.kit.fit(clip.C,CharCartoon.kit.POSES[clip.rest]).neck[1] + 415*B.head)*B.scale);
+  const B = clip.B, z = ((clip.clips || [clip]).some(c=>c.options.action==='jump') ? 550 : 660)/((-CharCartoon.kit.fit(clip.C,CharCartoon.kit.POSES[clip.rest]).neck[1] + 415*B.head)*B.scale);
   const x = left+width*.49, y = H-68, flip = on('mirror'), scale = B.scale*z, dir = flip ? -1 : 1;
   const opts = { x,y,flip,size:z,before,follow:true,shadow:0 };
   const project = p=>[x+dir*p[0]*scale,y+p[1]*scale];
   g.save(); g.beginPath(); g.rect(left,0,width,H); g.clip();
   g.fillStyle = before ? '#f1f4f8' : '#f0f9f6'; g.fillRect(left,0,width,H);
   g.font = '600 23px Segoe UI'; g.fillStyle = before ? '#536279' : '#007169';
-  g.fillText(before ? 'Original poses   /   '+clip.original : 'Motion   /   '+clip.options.action,left+28,42);
+  const title = clip.clips ? (before ? 'Separate' : 'Connected')+'   /   '+clip.clips.map(c=>c.options.action).join(' + ')
+    : (before ? 'Original poses   /   '+clip.original : 'Motion   /   '+clip.options.action);
+  g.fillText(title,left+28,42);
   stroke(g,[[left,y+1],[left+width,y+1]],'#bacdd0',2);
 
   g.fillStyle = '#14263412'; g.beginPath(); g.ellipse(x,y,170*scale,17*scale,0,0,Math.PI*2); g.fill();
@@ -141,6 +168,17 @@ function pane(left, width, before) {
       for (const chain of chains) stroke(g,chain.map(k=>project(j[k])),'#005bcc',4);
       for (const pt of Object.values(j)) {
         g.beginPath(); g.arc(...project(pt),7,0,Math.PI*2); g.fillStyle='#ef0076'; g.fill();
+      }
+    }
+    const contact = frame.contact;
+    $('contactInfo').hidden = !contact;
+    if (contact) {
+      const rim = contact.engaged ? Math.hypot(...contact.lip.map((n,i)=>n-contact.rim[i])) : null;
+      $('contactInfo').textContent = contact.item+'   /   5 finger pads   /   max gap '+contact.gap.toFixed(2)+' px'+
+        '   /   clearance '+contact.clearance.toFixed(1)+' px'+(rim == null ? '' : '   /   rim to lip '+rim.toFixed(2)+' px');
+      if (on('bones')) for (const pt of [...contact.pads, contact.rim]) {
+        g.beginPath(); g.arc(...project(pt),4.8,0,Math.PI*2);
+        g.fillStyle='#ffca34';g.fill();g.strokeStyle='#674111';g.lineWidth=1.6;g.stroke();
       }
     }
     if (on('labels')) {
@@ -193,11 +231,12 @@ function tick(now) {
 document.querySelector('aside').oninput = e=>{
   const id=e.target.id;
   if (id==='action') {
+    chainChoices();
     const a=$('action').value;
     $('view').value=CharCartoon.kit.MotionStride.actions.includes(a)?.95:.44;
     $('distance').value=a==='jump'?360:1300;
   }
-  update(id==='action');
+  update(id==='action' || id==='thenAction');
 };
 $('play').onclick=toggle; $('back').onclick=()=>step(-1); $('next').onclick=()=>step(1);
 $('scrub').oninput=()=>seek(read('scrub')*clip.duration);
@@ -214,7 +253,7 @@ $('videoFile').onchange=()=>{
 video.onseeked=()=>{ if(!playing) draw(); };
 $('offset').oninput=draw;
 $('save').onclick=()=>save(clip.options.character+'-'+clip.options.action+'.char',script());
-$('export').onclick=()=>{ if(audit) save('motion-report.json',JSON.stringify({options:options(),...audit},null,2)); };
+$('export').onclick=()=>{ if(audit) save('motion-report.json',JSON.stringify({options:options(), sequence:sequenceOptions(),...audit},null,2)); };
 $('reset').onclick=()=>location.reload();
 document.onkeydown=e=>{
   if (['INPUT','SELECT'].includes(e.target.tagName) || (e.target.tagName==='BUTTON' && e.key===' ')) return;

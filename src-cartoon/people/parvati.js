@@ -6,13 +6,13 @@ HAIRS.parvati = {
     shape(cap, HAIR, 2.4);
     for (const q of [[[m - 8, -88], [m - 48, -76], [-52 + F * .7, -46], [-70 + F * .8, 6]], [[m - 16, -108], [m - 68, -92], [-82 + F * .4, -48], [-92 + F * .6, 10]], [[m + 10, -88], [46 + F, -72], [64 + F * .9, -40], [74 + F * .9, 4]], [[m * .8 + 8, -112], [58 + F * .7, -98], [84 + F * .6, -60]]]) ink(q.map(([a, b], i) => [X(a), b + (i < 2 ? u : 0)]), 3.2, HAIRL, .1, .1); } };
 // small gold crown, a string of flowers, the tikka on the parting, a nose stud
-TOPS.parvati = { front({ X, k, w, fy, c }) { const m = 92 * k, u = 6 * fy / 12, gold = '#F6B62F';
+TOPS.parvati = { front({ X, k, w, fy, c, h }) { const m = 92 * k, u = 6 * fy / 12, gold = '#F6B62F';
     const cx = X(m * .45);
     place(cx, -124, 0, 1 - .14 * k, 1, () => { const cr0 = poly([[-48, 8], [-52, -22], [-30, -10], [-20, -40], [-7, -22], [0, -54], [7, -22], [20, -40], [30, -10], [52, -22], [48, 8], [0, 16]]); shape(cr0, gold, 4.4); for (const [x, y] of [[-52, -24], [-20, -42], [0, -56], [20, -42], [52, -24]]) shape(ell(x, y, 5.4), '#FFE08A', 2.6); line(curve([[-46, -2], [0, 6], [46, -2]]), 4); shape(ell(0, -10, 8, 10), '#C81E3A', 3); for (const x of [-27, 27]) shape(ell(x, -4, 4.6), '#1F8A52', 2.4); });
     for (const [x, y, r] of [[-96, -62, 11], [-108, -40, 12], [-113, -15, 11], [-111, 9, 10]]) RADHA_FLOWER(X(x + 22 * k) + w * .04, y, r);
     const ty = -68 + fy * 1.3; ink([[cx, -110], [X(m * .75), -92 + u], [X(m * .94), ty - 8]], 6, gold, .8, .9);
     shape(blob([[X(m * .94), ty - 10], [X(m * .94) + 8, ty + 1], [X(m * .94), ty + 8], [X(m * .94) - 8, ty + 1]]), gold, 3); fill(ell(X(m * .94), ty, 3.6), '#C81E3A');
-    const nx = X(4 + c * 1.12 - 13), ny = 36 + fy * 1.7; shape(ell(nx, ny, 3.6), gold, 2.4); } };
+    const nx = X(4 + c * 1.12 - 13 + 14 * (h?.expression?.profile || 0)), ny = 36 + fy * 1.7; shape(ell(nx, ny, 3.6), gold, 2.4); } };
 MARKS.parvati = { over() { fill(ell(0, 9, 7, 7.4), '#B8132F'); } };
 EARS.parvati = (x, y) => { shape(ell(x, y - 6, 6.6), '#F6B62F', 3); shape(blob([[x - 11, y + 16], [x - 7, y + 3], [x, y], [x + 7, y + 3], [x + 11, y + 16], [x, y + 19]]), '#F6B62F', 3.2); fill(ell(x, y + 10, 3.6), '#C81E3A'); shape(ell(x, y + 25, 4.6), '#FFF6DC', 2.4); };
 EXTRAS.parvatiBehind = { behind(R) { const { Q, B, h, at, ta, w } = R, sw = R.sash, lag = sw * .5 + w * .5, floor = (p, m = 26) => [p[0], Math.min(p[1], -m)], o = (u, v, z = 0) => floor([Q(u, v)[0] + lag * z, Q(u, v)[1]]);

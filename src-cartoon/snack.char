@@ -1,0 +1,20 @@
+film "Snack break" 10s
+place courtyard day
+actor J = cartoon juno at -355
+actor K = cartoon krishna at 970 facing left
+0 camera: at(230, zoom=0.86, y=-450, cut=1)
+0 J: motion(wave, emotion=happy, view=0.46, intensity=0.9, for=2.6, fps=30)
+0 K: motion(run, emotion=confident, view=0.98, distance=640, for=2.6, fps=30)
+1.85 J: say("Over here!", for=0.85)
+2.6 camera: at(-5, zoom=1.27, y=-635, cut=1)
+2.6 J: motion(point, emotion=confident, view=0.84, tx=410, ty=-490, for=1.6, fps=30)
+2.6 K: motion(think, emotion=calm, view=0.65, for=1.6, fps=30)
+3.25 J: say("Snack break?", for=1)
+4.2 J: motion(shrug, emotion=happy, view=0.46, for=1.8, fps=30)
+4.2 K: motion(cheer, emotion=happy, view=0.52, for=1.8, fps=30)
+4.83 K: say("Yes!", for=0.73)
+# A cut introduces both carried props.
+6 camera: at(0, zoom=1.16, y=-590, cut=1)
+6 J: motion(drink, emotion=calm, view=0.54, for=4, fps=30)
+6 K: motion(give, emotion=happy, view=0.56, for=4, fps=30)
+7.85 K: say("An orange too?", for=1.1)

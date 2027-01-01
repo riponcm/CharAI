@@ -53,7 +53,29 @@ const mix3 = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 // o = wrist, ang = where the hand points, size, arm = the forearm tube, thing() draws the object with its bottom at 0,0 and upright
 // flat 0..1 opens the fingers into a flat offering palm (the thing is given, eaten or drunk)
 const lerp2 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
-function cradle(o, ang, { size = 1, arm, thing, open = 0, flat = 0 }) {
+// Motion clips solve the fingertip pads in palm coordinates. Two fingers
+// turn behind the object, the thumb and lower fingers pass in front. Draw
+// the forearm before the prop, even when the wrist folds back toward it.
+function contactHand(o, ang, size, arm, thing, contact) {
+  const sy = Math.cos(ang) < 0 ? -1 : 1;
+  const local = f => place(o[0], o[1], ang, size, size * sy, f);
+  const fingers = contact.chains.map(sausage);
+  const palm = blob([[-2,-13],[12,-11],[26,-2],[42,4],[57,6],[65,11],[57,19],[38,22],[14,16],[-2,13]]);
+  const draw = p => { line(p, 1.25 * L); fill(p, SK); };
+  if (arm) { line(arm, 2 * L); fill(arm, SK); }
+  local(() => { draw(fingers[1]); draw(fingers[2]); });
+  if (thing) {
+    const [x,y] = contact.origin, c = Math.cos(ang), s = Math.sin(ang);
+    place(o[0] + size * (x*c - sy*y*s), o[1] + size * (x*s + sy*y*c), 0, size, size, thing);
+  }
+  local(() => {
+    draw(fingers[3]); draw(fingers[4]); draw(palm); draw(fingers[0]);
+    fill(tube([[-3,0,12],[9,1,12],[25,7,10],[46,12,8]]), SK);
+    ink([[20,3],[24,-2],[30,-4]], 2.7, SKD, .2, .5);
+  });
+}
+function cradle(o, ang, { size = 1, arm, thing, open = 0, flat = 0, contact }) {
+  if (contact?.chains) return contactHand(o, ang, size, arm, thing, contact);
   const sy = Math.cos(ang) < 0 ? -1 : 1, W2 = 1.35 * L, at = f => place(o[0], o[1], ang, size, size * sy, f), w = open;             // open 0..1: wider hand for a bigger thing
   const FL = [[[60, 3, 7], [80, 3, 6.9], [99, -1, 6.2]], [[60, 6, 7.4], [82, 7, 7.2], [103, 4, 6.4]], [[50, 12, 8], [78, 12, 7.4], [100, 10, 6.4]], [[42, 13, 8], [68, 16, 7.4], [88, 16, 6.2]]];
   const F = [[[60, 2, 7], [80 + 5 * w, -8, 6.9], [86 + 8 * w, -21 - 2 * w, 6.4]], [[60, 6, 7.4], [78 + 5 * w, -1, 7.2], [83 + 8 * w, -12.5, 6.8]], [[50, 12, 8], [70 + 4 * w, 6, 7.6], [77 + 7 * w, -4, 7]], [[42, 13, 8], [58 + 3 * w, 9, 7.6], [66 + 5 * w, .5, 7]]].map((f, i) => sausage(f.map((q, j) => q.map((v, k) => lerp(v, FL[i][j][k], flat)))));
