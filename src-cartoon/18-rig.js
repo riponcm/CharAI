@@ -4,6 +4,32 @@ const MotionRig = (() => {
   const shift = (p, dx, dy) => [p[0] + dx, p[1] + dy];
   const contact = a => a.tied || a.gw || a.join || a.item || a.grip;
 
+  // A free hand swings from its shoulder. Sample a signed movement curve
+  // at successive delays (seconds) so scrubbing and playback agree. Build
+  // the wrist target from two rotating bones for the existing IK pass.
+  function followArm(a, socket, hip, B, far, drive, weight = 1) {
+    if (weight <= 0 || contact(a)) return a;
+    const upper = drive(.045), fore = drive(.115), wrist = drive(.18);
+    const tilt = (socket[0] - hip[0]) / B.arm;
+    const breadth = clamp((B.wide - B.arm) * 24 + .26 * (tilt + 30), -6, 10);
+    const alpha = 124 + breadth + 17 * upper;
+    const beta = Math.min(alpha - 14, 104 + breadth + 26 * fore + (far ? 5 : 0));
+    const bone = (pt, angle, length) => shift(pt,
+      Math.cos(angle * RAD) * length * B.arm, Math.sin(angle * RAD) * length * B.arm);
+    const elbow = bone(socket, alpha, 106 * a.l1);
+    const w = bone(elbow, beta, 104 * a.l2);
+    // Keep the fingertips curving towards the thigh on either side.
+    const hand = mixP(H.relax, H.soft, clamp(.32 + .64 * drive(.21)));
+    hand.f = H.rest.f.map((row,i) => {
+      const ease = clamp(.25 + .72 * drive(.22 + i * .018));
+      return mixP(row, H.soft.f[i], ease);
+    });
+    hand.taper = .85 * weight;
+    const pose = { ...a, w, dir:1, hand, aw:1, turn:0,
+      abs:98 + 26 * wrist, roll:(far ? -1 : 1) * (112 - 10 * wrist) };
+    return weight >= 1 ? pose : mixP(a, pose, weight);
+  }
+
   // A second bend control gives the ribs and pelvis opposing curves. Width
   // is the projected cross section of an ellipse, not the joint separation.
   function trunkAt(p, B) {
@@ -146,6 +172,19 @@ const MotionRig = (() => {
           a.l2 *= 1 - shorten;
         }
       }
+    }
+    if (rig.secondary && !traveling && !seated && !locks.includes('near') &&
+        ['reach','wave','point'].includes(o.action) && o.duration && power) {
+      const u = t / o.duration;
+      const [,prep,peak,settle,,release] = MotionAct.keys(o.action,o).map(k=>k.t/o.duration);
+      const ease = (x,a,b) => E.io(clamp((x-a)/(b-a)));
+      const drive = lag => {
+        const x = u - Math.min(lag/o.duration, .08);
+        return power * (ease(x,prep,peak) * (1 - .4*ease(x,peak,settle)) *
+          (1-ease(x,release,.93)) - .14*ease(x,0,prep)*(1-ease(x,prep,peak)));
+      };
+      p.armN = followArm(p.armN,rig.armN,p.hip,B,false,drive,
+        ease(u,0,peak)*(1-ease(u,release,1))*power);
     }
     return p;
   }
@@ -326,5 +365,5 @@ const MotionRig = (() => {
       });
     } };
   }
-  return { apply, trunkAt, reach, armPath, crease, trousers, kneeFold, turnFoot };
+  return { apply, trunkAt, reach, followArm, armPath, crease, trousers, kneeFold, turnFoot };
 })();

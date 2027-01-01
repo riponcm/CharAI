@@ -24,6 +24,45 @@ kit.on(new Proxy({}, { get: (obj, k) => obj[k] ?? (k === 'globalAlpha' ? 1 : fin
 const draw = (C, p) => show(C, p, { shadow: 0 }).out;
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
+test('A free arm follows through at the wrist and fingertips without stretching either bone',()=>{
+  for (const C of Object.values(CAST)) {
+    const B=kit.props(C), p=MotionRig.apply(C,fit(C,POSES.stand));
+    const at = t => {
+      const a = MotionRig.followArm(p.armN,p.rig.armN,p.hip,B,false,
+        delay=>Math.min(1,Math.max(0,(t-delay)*20)));
+      return kit.person(C,{...p,armN:a},true).out.A.armN;
+    };
+    const rest=at(0), elbow=at(.1), wrist=at(.2), fingers=at(.26), open=at(.4);
+    assert.ok(distance(rest.e,elbow.e)>15*B.arm);
+    assert.equal(elbow.roll,rest.roll);
+    assert.notEqual(wrist.roll,rest.roll);
+    assert.deepEqual(wrist.hand.f,rest.hand.f);
+    assert.notDeepEqual(fingers.hand.f[0],rest.hand.f[0]);
+    assert.deepEqual(fingers.hand.f[3],rest.hand.f[3]);
+    for (const a of [rest,elbow,wrist,fingers,open]) {
+      assert.ok(Math.abs(distance(a.s,a.e)-106*B.arm)<1e-6);
+      assert.ok(Math.abs(distance(a.e,a.w)-104*B.arm)<1e-6);
+    }
+    assert.deepEqual(at(0),rest);
+  }
+});
+
+test('The spare arm in solo gestures responds to the beat and respects locks and contact',()=>{
+  const C=CAST.krishna;
+  for(const action of ['wave','reach','point']) {
+    const o={action,duration:3,intensity:.8};
+    const pose=kit.MotionAct.sample(C,action,.9,o);
+    const at=opts=>MotionRig.apply(C,pose,.9,{...o,...opts});
+    const on=at({}),off=at({secondary:false});
+    assert.ok(distance(on.armN.w,off.armN.w)>10);
+    // Keep breathing enabled in both samples when comparing the active arm.
+    assert.deepEqual(on.armF.w,at({locks:['near']}).armF.w);
+    assert.deepEqual(at({locks:['near']}).armN,pose.armN);
+    const held={...pose.armN,item:'cup'};
+    assert.equal(MotionRig.followArm(held,on.rig.armN,on.hip,kit.props(C),false,()=>1),held);
+  }
+});
+
 test('cartoon rig projects all cast members without changing the fitted source or a planted ankle', () => {
   for (const C of Object.values(CAST)) {
     const p = fit(C, POSES.wave), saved = structuredClone(p);

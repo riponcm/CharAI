@@ -2477,6 +2477,7 @@ const MotionAct = (() => {
     // A waiting palm is still slightly cupped. Group the lower digits,
     // with the longest tips rising just above the line of the knuckles.
     const released = [[43,-16],[91,-5],[96,1],[88,7],[76,13]];
+    const rest = [[49,-9],[85,-12],[82,-10],[75,-8],[65,-4]];
     const peel = [.14,.08,.02,0,.06];
     for (let i = 0; i < 5; i++) {
       let point, normal;
@@ -2500,7 +2501,9 @@ const MotionAct = (() => {
       const pad = surface(point), n = turn(normal), r = radii[i];
       const closed = add(pad, n.map(v => v * r));
       const curl = smooth(amount,peel[i],.85 + peel[i]);
-      const free = released[i];
+      // Let the empty hand curl back in, little finger first, after the
+      // object has left the palm. The full grip still uses exact pads.
+      const free = a.relax ? mix(released[i],rest[i],smooth(a.relax,(4-i)*.06,1)) : released[i];
       if (i) free[1] += drop;
       const tip = mix(free,closed,curl);
       // Extend outward before curling upward. The index and middle pass
@@ -2738,6 +2741,32 @@ const MotionRig = (() => {
   const shift = (p, dx, dy) => [p[0] + dx, p[1] + dy];
   const contact = a => a.tied || a.gw || a.join || a.item || a.grip;
 
+  // A free hand swings from its shoulder. Sample a signed movement curve
+  // at successive delays (seconds) so scrubbing and playback agree. Build
+  // the wrist target from two rotating bones for the existing IK pass.
+  function followArm(a, socket, hip, B, far, drive, weight = 1) {
+    if (weight <= 0 || contact(a)) return a;
+    const upper = drive(.045), fore = drive(.115), wrist = drive(.18);
+    const tilt = (socket[0] - hip[0]) / B.arm;
+    const breadth = clamp((B.wide - B.arm) * 24 + .26 * (tilt + 30), -6, 10);
+    const alpha = 124 + breadth + 17 * upper;
+    const beta = Math.min(alpha - 14, 104 + breadth + 26 * fore + (far ? 5 : 0));
+    const bone = (pt, angle, length) => shift(pt,
+      Math.cos(angle * RAD) * length * B.arm, Math.sin(angle * RAD) * length * B.arm);
+    const elbow = bone(socket, alpha, 106 * a.l1);
+    const w = bone(elbow, beta, 104 * a.l2);
+    // Keep the fingertips curving towards the thigh on either side.
+    const hand = mixP(H.relax, H.soft, clamp(.32 + .64 * drive(.21)));
+    hand.f = H.rest.f.map((row,i) => {
+      const ease = clamp(.25 + .72 * drive(.22 + i * .018));
+      return mixP(row, H.soft.f[i], ease);
+    });
+    hand.taper = .85 * weight;
+    const pose = { ...a, w, dir:1, hand, aw:1, turn:0,
+      abs:98 + 26 * wrist, roll:(far ? -1 : 1) * (112 - 10 * wrist) };
+    return weight >= 1 ? pose : mixP(a, pose, weight);
+  }
+
   // A second bend control gives the ribs and pelvis opposing curves. Width
   // is the projected cross section of an ellipse, not the joint separation.
   function trunkAt(p, B) {
@@ -2880,6 +2909,19 @@ const MotionRig = (() => {
           a.l2 *= 1 - shorten;
         }
       }
+    }
+    if (rig.secondary && !traveling && !seated && !locks.includes('near') &&
+        ['reach','wave','point'].includes(o.action) && o.duration && power) {
+      const u = t / o.duration;
+      const [,prep,peak,settle,,release] = MotionAct.keys(o.action,o).map(k=>k.t/o.duration);
+      const ease = (x,a,b) => E.io(clamp((x-a)/(b-a)));
+      const drive = lag => {
+        const x = u - Math.min(lag/o.duration, .08);
+        return power * (ease(x,prep,peak) * (1 - .4*ease(x,peak,settle)) *
+          (1-ease(x,release,.93)) - .14*ease(x,0,prep)*(1-ease(x,prep,peak)));
+      };
+      p.armN = followArm(p.armN,rig.armN,p.hip,B,false,drive,
+        ease(u,0,peak)*(1-ease(u,release,1))*power);
     }
     return p;
   }
@@ -3060,7 +3102,7 @@ const MotionRig = (() => {
       });
     } };
   }
-  return { apply, trunkAt, reach, armPath, crease, trousers, kneeFold, turnFoot };
+  return { apply, trunkAt, reach, followArm, armPath, crease, trousers, kneeFold, turnFoot };
 })();
 
 // ---- src-cartoon/19-stride.js ----
@@ -3822,6 +3864,18 @@ const MotionTransfer = (() => {
       const close = giving ? 1-smooth(u,.54,.59) : smooth(u,.46,.52);
       const own = giving === (u+1e-9 < .54);
       const options = q.clip.options;
+      const strength = options.secondary === false ? 0 : (options.intensity ?? .75);
+      // The free arm checks the lean, follows the load and swings through
+      // once on recovery. Keep the delay proportional on very short shots.
+      const swing = lag => {
+        const x = u - lag * Math.min(1/q.T, .32);
+        return strength * (giving
+          ? -.11*pulse(x,0,.08,.08,.19) + .98*pulse(x,.105,.33,.33,.52)
+            + .57*pulse(x,.36,.55,.59,.71) - .17*pulse(x,.63,.75,.75,.87)
+            + .17*pulse(x,.76,.86,.86,.95)
+          : -.1*pulse(x,.08,.17,.17,.26) + .5*pulse(x,.27,.45,.45,.57)
+            + .23*pulse(x,.49,.55,.57,.7));
+      };
       const focus = pulse(u,giving ? .05 : .16,giving ? .2 : .33,.7,.92);
       const o = { ...options, action:'give', duration:q.T, progress:u,
         view:clamp((options.view ?? .5)+.135*focus), turn:near ? .28 : .10*reach, locomotion:false };
@@ -3830,13 +3884,21 @@ const MotionTransfer = (() => {
       const p = MotionAct.sample(C,'give',k*q.T,o);
       const nod = giving ? pulse(u,.585,.68,.68,.79) : pulse(u,.74,.83,.84,.95);
       // Arm leading from the shoulder, followed by a smaller shift of weight.
-      p.hip[0] += B.leg*(6*reach-3*nod);
-      p.neck[0] += B.torso*(19*reach+6*nod);
       if (!o.locks?.includes('torso')) {
+        p.neck[0] += B.torso*(19*reach+6*nod);
+        p.neck[1] += B.torso*(5*reach+8*nod);
+        p.bend += 5*reach;
         p.neck[0] += B.torso*(near ? 17 : 9)*(1-reach)*(giving ? linked : 1-linked);
+        const lean = strength * (giving ? 1 : .78) * (1-smooth(u,.63,.88));
+        p.neck[0] += B.torso*(21*lean + 12*swing(0));
+        p.neck[1] += B.torso*7*lean;
+        if (!o.locks?.includes('legs')) {
+          p.hip[0] += B.leg*((6+15*strength)*reach-3*nod-9*lean);
+          p.hip[1] += B.leg*(6+5*reach)*strength;
+          p.legN.a[0] -= 43*B.leg*strength;
+          p.legF.a[0] += 29*B.leg*strength;
+        }
       }
-      p.neck[1] += B.torso*(5*reach+8*nod);
-      p.bend += 5*reach;
       p.head.tilt += 4*nod-2*reach;
       // The spare hands have different jobs. Krishna relaxes his hand
       // toward his hip. Juno lifts hers to her heart in thanks.
@@ -3851,6 +3913,14 @@ const MotionTransfer = (() => {
       }
       const posed = MotionRig.apply(C,p,t,o);
       const r = MotionExpression.apply(C,posed,t,o);
+      if (!near && strength && !o.locks?.includes('near')) {
+        const free = MotionRig.followArm(rest,r.rig.armN,r.hip,B,false,swing);
+        // Fold the elbow before bringing the fingertips to the chest.
+        const lift = smooth(u,.56,.81);
+        r.armN = mixP(free,finish,lift);
+        r.armN.w[0] += B.arm * 19 * Math.sin(Math.PI * lift);
+        r.armN.w[1] += B.arm * 17 * Math.sin(Math.PI * lift);
+      }
       const h = r.head, a = r.armF;
       h.eye = { ...h.eye, px:.62-.3*focus, py:.04+.49*focus };
       // The underlying give pose is sampled on a warped clock. Schedule
@@ -3865,8 +3935,14 @@ const MotionTransfer = (() => {
       const shoulder = r.rig[key];
       if (near) shoulder[0] = Math.min(shoulder[0]+(15+12*reach)*B.wide, r.neck[0]+15*B.wide);
       const empty = (giving ? [72,183] : [106,125]).map((n,i)=>shoulder[i]+n*B.arm);
+      if (giving) {
+        const settle = strength*smooth(u,.73,.93);
+        empty[0] -= 24*settle*B.arm;
+        empty[1] += 15*settle*B.arm;
+        a.relax = strength*smooth(u,.72,.9);
+      }
       a.open = reach;
-      a.abs = giving ? lerp(46,-6,linked)+4*reach : -8-reach-7*nod;
+      a.abs = giving ? lerp(46,-6,linked)+4*reach+29*a.relax : -8-reach-7*nod;
       a.aw = 1; a.ia = 0; a.depth = 1;
       a.contact = {hideItem:!own, mirrorItem:!giving, itemScale:hand/(v.scale*B.hand)};
       // Solve the palm in world space, then recompute each pad from the
@@ -3887,10 +3963,8 @@ const MotionTransfer = (() => {
         r.armN = a;
         // Counter-rotate the spare shoulder. Let the elbow trail behind
         // the ribs and the hand hang below it, clear of the waistband.
-        const back = r.rig.armF;
-        back[0] = r.neck[0] - (38+8*reach)*B.wide;
-        r.armF = { ...rest, top:0, aw:1, abs:91, turn:0,
-          w:[r.hip[0]-96*B.wide,back[1]+183*B.arm] };
+        const back = r.rig.armF = MotionRig.trunkAt(r,B)(-66,.83+.03*swing(0));
+        r.armF = MotionRig.followArm({ ...rest,top:0 },back,r.hip,B,true,swing);
       }
       return {p:r,key,x:0,center:v.world(a.contact.center),owner:own,grip:close,linked,
         reach:len(sub(a.w,shoulder))/(210*B.arm)};

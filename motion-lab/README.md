@@ -39,6 +39,8 @@ Use `film.transfers(seconds)` to inspect active exchanges, the current owner ID,
 
 For outward gestures the rig draws the far sleeve behind the chest and shortens the projected forearm when the elbow would fold into the ribs. It keeps the wrist target fixed. This applies to `give`, `reach`, `explain`, `point` and `shrug` with correctives on. Explicit targets and locked arms retain the authored layering.
 
+During the exchange, the free arm swings from the shoulder as the actor leans. The elbow leads the wrist, then the fingers open and settle in sequence. The wrist path comes from the upper arm and forearm angles, scaled to the character’s bone lengths. Solo `reach`, `wave` and `point` also use this follow-through. Adjust `intensity` for a smaller swing or use `secondary=0` to disable the extra motion. These are timed pose curves, so jumping to a frame gives the same result as playing through it.
+
 [18-rig](../src-cartoon/18-rig.js) projects the rib cage and pelvis separately. [23-cloth](../src-cartoon/23-cloth.js) derives shirt tension, hems and drape from the arm, leg and trunk angles. Folds are stylized drawings and do not simulate fabric collisions. The new hand shapes use staggered curls and fan angles while keeping explicit hand overrides.
 
 ## Author a film

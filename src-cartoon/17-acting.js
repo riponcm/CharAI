@@ -178,6 +178,7 @@ const MotionAct = (() => {
     // A waiting palm is still slightly cupped. Group the lower digits,
     // with the longest tips rising just above the line of the knuckles.
     const released = [[43,-16],[91,-5],[96,1],[88,7],[76,13]];
+    const rest = [[49,-9],[85,-12],[82,-10],[75,-8],[65,-4]];
     const peel = [.14,.08,.02,0,.06];
     for (let i = 0; i < 5; i++) {
       let point, normal;
@@ -201,7 +202,9 @@ const MotionAct = (() => {
       const pad = surface(point), n = turn(normal), r = radii[i];
       const closed = add(pad, n.map(v => v * r));
       const curl = smooth(amount,peel[i],.85 + peel[i]);
-      const free = released[i];
+      // Let the empty hand curl back in, little finger first, after the
+      // object has left the palm. The full grip still uses exact pads.
+      const free = a.relax ? mix(released[i],rest[i],smooth(a.relax,(4-i)*.06,1)) : released[i];
       if (i) free[1] += drop;
       const tip = mix(free,closed,curl);
       // Extend outward before curling upward. The index and middle pass
