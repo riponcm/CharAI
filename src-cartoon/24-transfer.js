@@ -53,35 +53,40 @@ const MotionTransfer = (() => {
     const fraction = distance/(span(giver)+span(receiver));
     if (fraction < .7 || fraction > 1.035) throw Error('Move the two actors to a reachable separation, about '+Math.round(.95*(span(giver)+span(receiver)))+' stage units');
     const middle = lerp(a.x,b.x,span(giver)/(span(giver)+span(receiver)));
-    const height = v => v.world(v.q.clip.sample(0).p.rig.armF)[1]+62*v.B.arm*v.scale;
+    const height = v => v.world(v.q.clip.sample(0).p.rig.armF)[1]+47*v.B.arm*v.scale;
     // The taller actor spends more of the arm span reaching downward.
     // Shift the meeting point toward that shoulder before solving the wrists.
     const x = middle + .22*a.dir*(height(giver)-height(receiver));
     const y = (height(giver)+height(receiver))*.5;
     if (Math.abs(height(giver)-height(receiver)) > .33*distance) throw Error('The two hands are too far apart vertically. Adjust actor size.');
     const hand = giver.scale*giver.B.hand;
+    // Stage the offer across the front of the giver. Keep the same arm
+    // throughout the shot. A long reach or a locked pose needs the far arm.
+    let nearOffer = fraction < .99 && !a.clip.options.locks?.length &&
+      a.clip.options.correctives !== false && (a.clip.options.view ?? .5) >= .35;
     const at = (v,dx,dy)=>v.world([dx*v.B.arm,fit(v.C,POSES.stand).neck[1]+dy*v.B.arm]);
-    const home = at(giver,163,121), gift = at(receiver,161,92);
+    const home = at(giver,186,96), gift = at(receiver,184,91);
     function path(u) {
       const extend = smooth(u,.13,.465), take = smooth(u,.59,.83);
       const pos = mix(mix(home,[x,y],extend),gift,take);
       // A short shared dip marks loading the receiving palm. A lifted
       // inspection of the fruit follows before it settles into the cradle.
-      pos[1] += hand*(15*pulse(u,.04,.13,.13,.23)-23*Math.sin(Math.PI*extend)
-        +9*pulse(u,.46,.53,.54,.63)-42*pulse(u,.7,.82,.84,.99));
+      pos[1] += hand*(10*pulse(u,.04,.13,.13,.23)-14*Math.sin(Math.PI*extend)
+        +8*pulse(u,.46,.53,.54,.63)-30*pulse(u,.7,.82,.84,.99));
       return pos;
     }
 
     function poseAt(v,u,t,center) {
       const giving = v === giver, {C,B,q} = v;
+      const near = giving && nearOffer;
       const reach = giving ? pulse(u,.085,.39,.6,.86) : pulse(u,.22,.44,.61,.86);
-      const linked = giving ? 1-smooth(u,.59,.825) : smooth(u,.24,.46);
+      const linked = giving ? 1-smooth(u,.59,.825) : smooth(u,.29,.46);
       const close = giving ? 1-smooth(u,.54,.59) : smooth(u,.46,.52);
       const own = giving === (u+1e-9 < .54);
       const options = q.clip.options;
       const focus = pulse(u,giving ? .05 : .16,giving ? .2 : .33,.7,.92);
       const o = { ...options, action:'give', duration:q.T, progress:u,
-        view:clamp((options.view ?? .5)+.135*focus), turn:.10*reach, locomotion:false };
+        view:clamp((options.view ?? .5)+.135*focus), turn:near ? .28 : .10*reach, locomotion:false };
       const k = giving ? .47*smooth(u,.08,.4)+.53*smooth(u,.61,.88)
         : .47*smooth(u,.2,.45)+.53*smooth(u,.63,.92);
       const p = MotionAct.sample(C,'give',k*q.T,o);
@@ -89,6 +94,9 @@ const MotionTransfer = (() => {
       // Arm leading from the shoulder, followed by a smaller shift of weight.
       p.hip[0] += B.leg*(6*reach-3*nod);
       p.neck[0] += B.torso*(19*reach+6*nod);
+      if (!o.locks?.includes('torso')) {
+        p.neck[0] += B.torso*(near ? 17 : 9)*(1-reach)*(giving ? linked : 1-linked);
+      }
       p.neck[1] += B.torso*(5*reach+8*nod);
       p.bend += 5*reach;
       p.head.tilt += 4*nod-2*reach;
@@ -113,9 +121,14 @@ const MotionTransfer = (() => {
       h.eye.shut = 0;
       h.eye.lid = pulse(t,blink*q.T-.056,blink*q.T,blink*q.T+.042,blink*q.T+.125);
       h.mouth = (!giving && u>.74 && u<.91) ? 'laugh' : 'smile';
-      const empty = giving ? [116*B.arm,r.hip[1]-58*B.arm] : [108*B.arm,r.hip[1]-47*B.arm];
+      // Present the receiving palm before advancing. The released hand
+      // lowers on a separate arc once the other actor has taken the load.
+      const key = near ? 'armN' : 'armF';
+      const shoulder = r.rig[key];
+      if (near) shoulder[0] = Math.min(shoulder[0]+(15+12*reach)*B.wide, r.neck[0]+15*B.wide);
+      const empty = (giving ? [72,183] : [106,125]).map((n,i)=>shoulder[i]+n*B.arm);
       a.open = reach;
-      a.abs = lerp(giving ? 34 : 55,-6,linked) + (giving ? 1 : -1)*7*reach - (giving ? 0 : 7*nod);
+      a.abs = giving ? lerp(46,-6,linked)+4*reach : -8-reach-7*nod;
       a.aw = 1; a.ia = 0; a.depth = 1;
       a.contact = {hideItem:!own, mirrorItem:!giving, itemScale:hand/(v.scale*B.hand)};
       // Solve the palm in world space, then recompute each pad from the
@@ -123,14 +136,26 @@ const MotionTransfer = (() => {
       const grip = MotionAct.orangeContact(C,r,close);
       const target = sub(v.local(center),sub(grip.center,a.w));
       a.w = mix(empty,target,linked);
-      a.w[1] += 27*B.arm*Math.sin(Math.PI*linked);
+      a.w[1] += (giving ? 13 : 12)*B.arm*Math.sin(Math.PI*linked);
       if (linked < 1) {
-        const offset = sub(a.w,r.rig.armF), d = len(offset);
-        if (d > 208*B.arm) a.w = mix(r.rig.armF,a.w,208*B.arm/d);
+        const offset = sub(a.w,shoulder), d = len(offset);
+        if (d > 208*B.arm) a.w = mix(shoulder,a.w,208*B.arm/d);
       }
       MotionAct.orangeContact(C,r,close);
-      return {p:r,x:0,center:v.world(a.contact.center),owner:own,grip:close,linked,
-        reach:len(sub(a.w,r.rig.armF))/(210*B.arm)};
+      if (near) {
+        // The contact solver uses the prop track. Bind it to the visible
+        // arm only once both pads and wrist are final.
+        delete a.elbowEdge;
+        r.armN = a;
+        // Counter-rotate the spare shoulder. Let the elbow trail behind
+        // the ribs and the hand hang below it, clear of the waistband.
+        const back = r.rig.armF;
+        back[0] = r.neck[0] - (38+8*reach)*B.wide;
+        r.armF = { ...rest, top:0, aw:1, abs:91, turn:0,
+          w:[r.hip[0]-96*B.wide,back[1]+183*B.arm] };
+      }
+      return {p:r,key,x:0,center:v.world(a.contact.center),owner:own,grip:close,linked,
+        reach:len(sub(a.w,shoulder))/(210*B.arm)};
     }
 
     function sample(seconds) {
@@ -150,7 +175,7 @@ const MotionTransfer = (() => {
         place(cx,cy,0,hand*a.dir,hand,()=>HELD.orange());
         g.clip(ell(cx,cy,radius+1.8*hand,radius+1.8*hand));
         for (const [v,h] of [[giver,frame.from],[receiver,frame.to]]) {
-          const arm = h.p.armF;
+          const arm = h.p[h.key];
           SK = v.C.skin.c; SKD = v.C.skin.d;
           place(v.q.x,0,0,v.scale*v.q.dir,v.scale,()=>{
             L = 5.5;
@@ -159,10 +184,12 @@ const MotionTransfer = (() => {
         }
       } finally { g.restore(); [SK,SKD,L] = prev; }
     }
-    for (const fraction of [.47,.53,.58]) {
-      const frame = sample(fraction*a.T);
-      if (Math.max(frame.from.reach,frame.to.reach)>1.01) throw Error('The shared grip is out of reach. Move the actors closer.');
-    }
+    const reachable = () => [0,.32,.47,.53,.58,.78,1].every(u=>{
+      const frame = sample(u*a.T);
+      return Math.max(frame.from.reach,frame.to.reach)<=1.01;
+    });
+    if (nearOffer && !reachable()) nearOffer = false;
+    if (!nearOffer && !reachable()) throw Error('The shared grip is out of reach. Move the actors closer.');
     return {sample,paint,start:a.t,end:a.t+a.T,giver:giver.id,receiver:receiver.id};
   }
   function bind(f, bad) {
@@ -191,7 +218,7 @@ const MotionTransfer = (() => {
   function report(pairs,t) {
     return sampleAll(pairs,t).map(({pair,frame})=>{
       const {phase,center,owner,from,to}=frame;
-      const grasp = h=>({center:h.center,grip:h.grip,linked:h.linked,reach:h.reach,draws:!h.p.armF.contact.hideItem});
+      const grasp = h=>({arm:h.key,center:h.center,grip:h.grip,linked:h.linked,reach:h.reach,draws:!h.p[h.key].contact.hideItem});
       return {item:'orange',giver:pair.giver,receiver:pair.receiver,phase,center,owner,from:grasp(from),to:grasp(to)};
     });
   }

@@ -48,6 +48,35 @@ test('Motion automatically schedules the other hand, with mirrored actors and un
   }
 });
 
+test('The offer keeps its camera side from the first frame through release',()=>{
+  const f=C.film(scene);
+  for(let i=0;i<180;i++) {
+    const q=sample(f,i);
+    assert.equal(q.from.arm,'armN');
+    assert.equal(q.to.arm,'armF');
+  }
+  for (const change of ['lock=near','view=0.15']) {
+    const locked=C.film(scene.replace('view=0.54',change));
+    assert.deepEqual(locked.problems,[]);
+    assert.equal(sample(locked,90).from.arm,'armF');
+  }
+});
+
+test('A three-quarter handoff fits the arm length of every Cartoon body',()=>{
+  for(const [name,character] of Object.entries(C.kit.CAST)) {
+    const b=C.kit.props(character);
+    const half=Math.round(.94*b.scale*(204*b.arm+52*b.hand+26*b.wide));
+    const f=C.film(scene.replaceAll('270',half).replace('krishna',name).replace('juno',name));
+    assert.deepEqual(f.problems,[],name);
+    for(const i of [0,45,70,88,96,98,106,129,165,179]) {
+      const q=sample(f,i);
+      assert.ok(q.from.reach <= 1.01 && q.to.reach <= 1.01,name+' frame '+i);
+      assert.equal(q.from.arm,'armN',name);
+      if (i===96) assert.ok(dist(q.from.center,q.to.center)<1e-6,name);
+    }
+  }
+});
+
 test('Invalid exchanges give useful script problems and solo give remains available',()=>{
   for (const bad of [
     scene.replace('to=J','to=K'),scene.replace('to=J','to=nobody'),

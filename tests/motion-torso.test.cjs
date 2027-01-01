@@ -6,6 +6,37 @@ const { motion, kit } = mod.exports;
 const { MotionRig, CAST, fit, POSES, props } = kit;
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, a + ' != ' + b);
 
+test('Forward gestures separate the far sleeve from the chest and keep the receiving palm up',()=>{
+  const ctx = { save(){}, restore(){}, translate(){}, rotate(){}, scale(){} };
+  for (const character of Object.keys(CAST)) {
+    for(const action of ['reach','explain','give','point','shrug']) {
+      const clip = motion.create({ character, action, view:.56, intensity:1 });
+      const f = clip.draw(ctx,clip.duration*.47,{measureOnly:true});
+      const a = f.p.out.A.armF;
+      assert.equal(a.top,0,character+' '+action);
+      assert.ok(a.e[0] > a.s[0] && a.w[0] > a.e[0],character+' '+action);
+      if(action==='reach') {
+        assert.ok(Math.sin(a.roll*Math.PI/180)<0);
+        assert.ok(Math.abs(a.abs)<20);
+      }
+    }
+  }
+});
+
+test('Foreshortening clears a tucked elbow without dragging a planted wrist',()=>{
+  const a = {s:[46,-609],w:[139,-514],dir:1,elbowEdge:73,l1:1,l2:1};
+  MotionRig.reach(a,106,104);
+  assert.deepEqual(a.w,[139,-514]);
+  close(a.l1,1);
+  assert.ok(a.l2>=.64 && a.l2<.75);
+  const raw = fit(CAST.juno, POSES.offer);
+  for(const option of [{locks:['far']},{correctives:false},{target:[200,-550]}]) {
+    const p=MotionRig.apply(CAST.juno,raw,0,{action:'reach',...option});
+    assert.equal(p.armF.top,raw.armF.top);
+    assert.equal(p.armF.elbowEdge,undefined);
+  }
+});
+
 test('front, three-quarter and profile use distinct rib, pelvis and surface projections', () => {
   for (const C of Object.values(CAST)) {
     const pose = fit(C, POSES.stand), B = props(C);

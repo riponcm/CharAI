@@ -90,7 +90,7 @@ function film_(text, o = {}) { const f = parse_(text), W = o.width || 1280, H = 
       // Both hands are painted behind the shared prop. Restore foreground
       // fingers inside its outline without switching the actors' layer order.
       for (const {frame} of exchange) {
-        frame.from.p.armF.contact.staged = frame.to.p.armF.contact.staged = true;
+        for (const h of [frame.from,frame.to]) h.p[h.key].contact.staged = true;
       }
       f.actors.forEach((a, i) => { const ph = i * 1.7; if (a.pet) { const p = petAt_(a, a, t); beast(a.who, a.keys, t, { x: p.x, flip: p.dir < 0, size: a.size, walk: p.d, stand: p.stand }); return; }
         const q = a.parts.filter(q => t >= q.t).pop(), nm = q && q.what === 'do' && (Array.isArray(q.pose) ? q.pose[0] : q.pose), s = a.says.find(s => t >= s.t && t < s.t + s.d); live(a.C, a.x, null, t, { parts: a.parts, ph, size: a.size, exchange: q?.transfer && exchange.find(e=>e.pair===q.transfer)?.frame, add: p => { if (ADDS[nm]) ADDS[nm](p, t - q.t); if (s) { SPEAK.script = s.m; speak(p, 'script', t - s.t); } return p; } }); });

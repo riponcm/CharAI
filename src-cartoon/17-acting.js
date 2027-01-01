@@ -175,7 +175,9 @@ const MotionAct = (() => {
     // In a transfer the prop has one world size. Keep the same palm anchor
     // while the lower fingers conform to the effective radius in this hand.
     const drop = radius ? radius * (itemScale - 1) : 0;
-    const released = [[38,-24],[92,-7],[99,5],[91,15],[78,24]];
+    // A waiting palm is still slightly cupped. Group the lower digits,
+    // with the longest tips rising just above the line of the knuckles.
+    const released = [[43,-16],[91,-5],[96,1],[88,7],[76,13]];
     const peel = [.14,.08,.02,0,.06];
     for (let i = 0; i < 5; i++) {
       let point, normal;
@@ -211,7 +213,7 @@ const MotionAct = (() => {
       if (i) base[1] += drop;
       const mid = mix(base,tip,.52);
       mid[0] += i ? 7*curl : -2;
-      mid[1] += i ? 2 + 2*curl : -6;
+      mid[1] += i ? 7 - 3*curl : -3 - 3*curl;
       pads.push(pad);
       depths.push(r * depth * curl);
       chains.push([base,[...mid,(r + base[2]) / 2],[...tip,r]]);
@@ -325,7 +327,7 @@ const MotionAct = (() => {
     const target = V(POSES[drawing], {});
     if (cup || give) target.armF = { ...target.armF, grip:'cradle', item:cup ? 'cup' : 'orange',
       abs:cup ? -168 : -3, ia:0, sip:0, open:0, carry:1 };
-    if (action === 'reach') target.armF = { ...target.armF, hand: hands.cradle, roll: 160, abs: 2 };
+    if (action === 'reach') target.armF = { ...target.armF, hand: hands.cradle, roll: -53, abs: -7 };
     if (action === 'clap') target.head = V(POSES.stand.head, FACES.happy);
     if (o.emotion && o.emotion !== 'calm' && !cup)
       target.head = V(target.head, V({ eye: EYE }, FACES[mood[0]]));

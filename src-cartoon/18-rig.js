@@ -105,6 +105,14 @@ const MotionRig = (() => {
       const rise = body ? moving * .042 * up : 0;
       const u = sign * 55 * lerp(.12, 1, shoulderSpan) / rig.chest;
       const S = rig[key] = body ? Q(u + 9 * moving * reach * up, y + rise) : old;
+      // On an outward offer the far upper arm passes behind the ribs. Keep
+      // that layer through the windup and return, including the relaxed pose.
+      // Cross-body reaches and face contacts need their authored layer.
+      if (sign > 0 && rig.correctives && !o.target &&
+          ['give', 'reach', 'explain', 'point', 'shrug'].includes(o.action)) {
+        a.top = 0;
+        a.elbowEdge = Q(65 + 12 * B.belly, .5)[0] + 15 * B.limb;
+      }
       // Solve once to find the upper arm elevation. A high wrist with the
       // elbow tucked in moves the clavicle much less than an overhead reach.
       // The final IK solve uses this socket and the original contact target.
@@ -150,6 +158,20 @@ const MotionRig = (() => {
     if (reach > 0 && reach < target) {
       a.l1 *= target / reach;
       a.l2 *= target / reach;
+    }
+    if (a.elbowEdge != null && a.dir > 0 && !a.tied && !a.join && !a.gw) {
+      // A bent forearm can also point towards the camera. Project its
+      // length instead of forcing the elbow back through the chest. Slide
+      // on the upper-arm arc, keeping the wrist and the shoulder fixed.
+      const upper = l1 * a.l1, fore = l2 * a.l2;
+      const e = ik(a.s, a.w, upper, fore, 1);
+      const x = Math.min(a.elbowEdge, a.w[0] - .62 * fore, a.s[0] + .65 * upper);
+      if (e[0] < x && e[1] > a.s[1]) {
+        const y = a.s[1] + Math.sqrt(upper ** 2 - (x - a.s[0]) ** 2);
+        const projected = Math.hypot(a.w[0] - x, a.w[1] - y);
+        const limit = Math.max(.64 * fore, d + 1 - upper);
+        a.l2 = lerp(fore, Math.min(fore, Math.max(projected, limit)), E.io(a.dir)) / l2;
+      }
     }
   }
 
@@ -248,6 +270,11 @@ const MotionRig = (() => {
     const c = cloth?.fold || SKD, r = cloth ? 32 : 28, inner = a.side * -1;
     // Deltoid seam tapers back into the chest at the arm socket.
     inside(cloth ? a.sl : a.T, null, () => {
+      if (a.side === 1 && a.grip === 'cradle') {
+        // Show where the near arm turns over the chest on a bent offer.
+        ink([cap(-.22, 9), cap(-.13, r - 7), cap(.08, r - 2), cap(.32, r - 2)],
+          3.6 * m, INK, .1, .25);
+      }
       ink([cap(.01, inner * (r - 7)), cap(.20, inner * (r - 6)), cap(.34, inner * r)],
         3.1 * m, c);
       if (!k || (cloth && cloth.sleeve <= 1)) return;
