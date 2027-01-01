@@ -133,7 +133,7 @@ const MotionStride = (() => {
       B.arm * (106 * Math.sin(u) + 104 * Math.sin(v)),
       B.arm * (106 * Math.cos(u) + 104 * Math.cos(v))
     ], gain);
-    p[n] = { ...a, lift, w: [S[0] + offset[0], S[1] + offset[1]],
+    p[n] = { ...a, lift, stride:{gain,upper:u,fore:v}, w: [S[0] + offset[0], S[1] + offset[1]],
       dir: lerp(a.dir, 1, gain), turn: lerp(a.turn, turn, gain),
       roll: lerp(a.roll, f ? 48 : 154, gain), hand: mixP(a.hand, H[shape], gain) };
   }

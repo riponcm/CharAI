@@ -7,6 +7,53 @@ new Function('module','globalThis','Path2D',bundle())(mod,{},class{moveTo(){} li
 const C = mod.exports, M = C.motion;
 const distance = (p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
 
+test('A relaxed silhouette narrows with yaw, a stride and a point can clear the hip',()=>{
+  for (const character of Object.keys(C.people())) {
+    const clip=(action,view)=>M.create({character,action,view,fps:30});
+    const at=(c,f)=>c.draw(ctx,c.duration*f,{measureOnly:true}).joints;
+    let previous=Infinity;
+    for(const view of [0,.25,.5,.75,1]) {
+      const c=clip('walk',view), j=at(c,0);
+      const span=Math.abs(j.farWrist[0]-j.nearWrist[0]);
+      assert.ok(span<previous,character+' at '+view);
+      if(view===1) assert.ok(span<32*c.B.wide,character);
+      previous=span;
+    }
+    const c=clip('walk',1);
+    const swing=Array.from({length:31},(_,i)=>{
+      const j=at(c,i/30);
+      return (j.farWrist[0]-j.farShoulder[0])/c.B.arm;
+    });
+    // Step length varies with the actor. The wrist must pass both ways.
+    assert.ok(Math.min(...swing)<-30 && Math.max(...swing)>30,character);
+    const point=at(clip('point',1),.45);
+    assert.ok(point.farWrist[0]>point.farShoulder[0]+100*c.B.arm,character);
+  }
+});
+
+test('A walk into conversation keeps a continuous arm path and addresses the listener',()=>{
+  for (const character of Object.keys(C.people())) {
+    const base={character,fps:30,view:1};
+    const c=M.sequence([{...base,action:'walk',duration:3,distance:740},
+      {...base,action:'explain',duration:2}]);
+    const frame=i=>c.draw(ctx,i/30,{measureOnly:true});
+    const talk=frame(117);
+    const {armN,armF}=talk.p.out.A;
+    assert.ok(armN.w[0]>armN.e[0]+50*c.B.arm,character);
+    assert.ok(Math.abs(armF.w[0]-armF.s[0])<48*c.B.arm,character);
+    assert.equal(armF.top,0);
+    let last=frame(83);
+    for(let i=84;i<=110;i++){
+      const now=frame(i);
+      for(const id of ['nearWrist','farWrist','nearElbow','farElbow']){
+        assert.ok(distance(now.joints[id],last.joints[id])<43*c.B.arm,character+' '+id+' '+i);
+      }
+      last=now;
+    }
+    assert.deepEqual(frame(117).joints,talk.joints);
+  }
+});
+
 test('A wave carries into a point across the cast without a reset or a stretched blink',()=>{
   for (const character of Object.keys(C.people())) {
     const o = { character, fps:30 };

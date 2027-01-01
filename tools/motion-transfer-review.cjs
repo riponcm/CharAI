@@ -60,8 +60,11 @@ async function review(dir) {
         return Math.max(...samples)-Math.min(...samples);
       };
       const lift=span(a=>a.wrist[1]), turn=span(a=>a.angle), curl=span(a=>a.curl);
-      if(lift<30 || turn<12 || curl<5) throw Error('Free hand lost its follow-through');
-      return {summary:{count:frames.length,changes,shared,maxStep,maxGap,lift,turn,curl,seekChecks:stills.size},frames};
+      // In profile a relaxed arm swings mainly along the floor. Check
+      // travel and articulation without demanding a high backward lift.
+      const travel=Math.hypot(span(a=>a.wrist[0]),lift), roll=span(a=>a.roll);
+      if(travel<20 || turn<12 || curl<5 || roll<5) throw Error('Free hand lost its follow-through');
+      return {summary:{count:frames.length,changes,shared,maxStep,maxGap,lift,travel,turn,roll,curl,seekChecks:stills.size},frames};
     },fs.readFileSync(path.resolve(__dirname,'../src-cartoon/orange.char'),'utf8'));
     fs.mkdirSync(dir,{recursive:true});
     fs.writeFileSync(path.join(dir,'transfer.json'),JSON.stringify(result,null,2));

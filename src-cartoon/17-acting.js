@@ -384,6 +384,7 @@ const MotionAct = (() => {
         }
       }
       const z = p[key] = mixP(a, b, travel);
+      z.gesture = travel;
       const follow = weight(lag + .012);
       z.roll = lerp(a.roll, near(b.roll * RAD, a.roll * RAD) / RAD, follow);
       z.abs = lerp(a.aw ? a.abs : b.abs, b.abs, follow);

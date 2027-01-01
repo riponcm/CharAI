@@ -37,7 +37,13 @@ The planner reserves the other person's reach for the same interval. An explicit
 
 Use `film.transfers(seconds)` to inspect active exchanges, the current owner ID, the world-space center and both palm targets. The fields `from.arm` and `to.arm` identify the arm used throughout the shot. At three-quarter views the giver can present the orange with the near arm. The planner falls back to the far arm for long reaches, locked poses and frontal views. The first frame with Juno as owner in the example is frame 98 counting from zero. This paired action is available in Cartoon films. The inspector's single-character give still previews an offer.
 
-For outward gestures the rig draws the far sleeve behind the chest and shortens the projected forearm when the elbow would fold into the ribs. It keeps the wrist target fixed. This applies to `give`, `reach`, `explain`, `point` and `shrug` with correctives on. Explicit targets and locked arms retain the authored layering.
+## Turn a gesture
+
+Try [At the river](../src-cartoon/conversation.char). The walker speaks during the stride, stops to explain and then listens. Change either actor or mirror the blocking to compare silhouettes. In the inspector, pause a walk on its first frame and vary `view` between 0 and 1. At rest the far wrist moves behind the hip. At mid-stride it can pass outside the body again.
+
+The rig projects sideways spread and forward swing separately for the upper arm and forearm. The torso and clothing cover the far arm in the drawing pass. Open gestures turn toward the listener, raised elbows make room for the face, and joined hands move together in front of the chest. Prop grips and explicit wrist targets keep their contact solve. Seated gestures keep their authored support points. For the final projected joints use `clip.draw(ctx, t, {measureOnly:true}).joints`.
+
+The view review renders the pose with and without the far arm in a diagnostic copy of the renderer. It counts pixels that changed across five resting angles and checks profile walking, explaining and pointing in both directions. The counts depend on scale and costume. Use them to detect regressions alongside the drawings.
 
 During the exchange, the free arm swings from the shoulder as the actor leans. The elbow leads the wrist, then the fingers open and settle in sequence. The wrist path comes from the upper arm and forearm angles, scaled to the character’s bone lengths. Solo `reach`, `wave` and `point` also use this follow-through. Adjust `intensity` for a smaller swing or use `secondary=0` to disable the extra motion. These are timed pose curves, so jumping to a frame gives the same result as playing through it.
 
@@ -96,7 +102,7 @@ The speed plot measures the selected elbow or knee in scaled actor coordinates p
 
 Flags mark non-finite positions, large angle changes, elbow or knee reversals, a wrist moving over 100 reference pixels per sample, reach clipping, approximate face overlap or more than one world pixel of support drift. Click a flag to seek. Checks use at most 60 samples per second and 721 samples per clip in the inspector. Fast movements and low frame rates can trigger intentional changes. The checks cannot judge acting quality, every silhouette, fabric intersection or precise lip contact.
 
-The expression pass customizes each face and turns the features into profile. The rig projects existing art. Feet keep their authored directions in a standing turn. Head contacts preserve the authored head angle. Ganesha has a separate head drawing and mouth offset. Cup and orange grips use shape-specific finger arcs and clearance checks. A solo give keeps the orange in the giver’s hand. Planted pivots assume a flat floor. There is no general collision solver, terrain solver, full back view or arbitrary two-person prop transfer.
+The expression pass customizes each face and turns the features into profile. The rig projects existing art. Feet keep their authored directions in a standing turn. Listening, thinking and whispering follow the ear, chin and mouth as the head turns. Drinking and flute contacts keep the authored head angle. Ganesha has a separate head drawing and mouth offset. Cup and orange grips use shape-specific finger arcs and clearance checks. A solo give keeps the orange in the giver’s hand. Planted pivots assume a flat floor. There is no general collision solver, terrain solver, full back view or arbitrary two-person prop transfer.
 
 ## Reproduce locally
 
@@ -106,6 +112,8 @@ Run these from the repository root with Node, the project dependencies and a Chr
 node tools/cartoon-build.cjs
 node tools/site.cjs
 node tools/cartoon.cjs check src-cartoon/motion.char
+node tools/motion-view-review.cjs ../review/views
+node tools/cartoon.cjs render src-cartoon/conversation.char ../review/views/conversation.mp4 --size=1280x720 --fps=30
 node tools/cartoon.cjs render src-cartoon/orange.char ../review/orange/orange.mp4 --size=1280x720 --fps=30
 node tools/motion-transfer-review.cjs ../review/orange
 node tools/cartoon.cjs render src-cartoon/motion.char ../review/motion-lab/over-here.mp4 --size=1280x720 --fps=30

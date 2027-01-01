@@ -120,8 +120,8 @@ const MotionTransfer = (() => {
         }
       }
       p.head.tilt += 4*nod-2*reach;
-      // The spare hands have different jobs. Krishna relaxes his hand
-      // toward his hip. Juno lifts hers to her heart in thanks.
+      // The giver relaxes the spare hand toward the hip. The recipient
+      // lifts theirs to their heart in thanks.
       const spare = giving ? smooth(u,.6,.86) : smooth(u,.62,.81);
       const rest = fit(C,POSES.stand).armN;
       const finish = fit(C,giving ? POSES.hips : POSES.heart).armN;
@@ -138,6 +138,7 @@ const MotionTransfer = (() => {
         // Fold the elbow before bringing the fingertips to the chest.
         const lift = smooth(u,.56,.81);
         r.armN = mixP(free,finish,lift);
+        r.armN.projection = {idle:1-lift,open:0,raised:0,paired:0,sway:free.sway};
         r.armN.w[0] += B.arm * 19 * Math.sin(Math.PI * lift);
         r.armN.w[1] += B.arm * 17 * Math.sin(Math.PI * lift);
       }
@@ -181,10 +182,11 @@ const MotionTransfer = (() => {
         // arm only once both pads and wrist are final.
         delete a.elbowEdge;
         r.armN = a;
-        // Counter-rotate the spare shoulder. Let the elbow trail behind
-        // the ribs and the hand hang below it, clear of the waistband.
-        const back = r.rig.armF = MotionRig.trunkAt(r,B)(-66,.83+.03*swing(0));
+        // Keep the far arm on its own socket. The torso occludes its
+        // projected silhouette as the giver turns towards profile.
+        const back = r.rig.armF;
         r.armF = MotionRig.followArm({ ...rest,top:0 },back,r.hip,B,true,swing);
+        r.armF.projection = {idle:1,open:0,raised:0,paired:0,sway:r.armF.sway,behind:true};
       }
       return {p:r,key,x:0,center:v.world(a.contact.center),owner:own,grip:close,linked,
         reach:len(sub(a.w,shoulder))/(210*B.arm)};

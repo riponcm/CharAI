@@ -25,9 +25,95 @@ const MotionRig = (() => {
       return mixP(row, H.soft.f[i], ease);
     });
     hand.taper = .85 * weight;
-    const pose = { ...a, w, dir:1, hand, aw:1, turn:0,
+    const pose = { ...a, w, dir:1, hand, aw:1, turn:0, sway:fore*weight,
       abs:98 + 26 * wrist, roll:(far ? -1 : 1) * (112 - 10 * wrist) };
     return weight >= 1 ? pose : mixP(a, pose, weight);
+  }
+
+  // Project the two bones separately. Lateral spread disappears in profile,
+  // whereas a forward swing is most visible there. Preserve the result as
+  // screen coordinates instead of solving full-length IK a second time.
+  function project(a, rig, B) {
+    const q = a.projection;
+    if (!q || !rig || a.grip || a.join || a.item || a.gw) return;
+    const side = -a.side, yaw = rig.view * Math.PI / 2;
+    const lateral = side * Math.cos(yaw), ahead = Math.sin(yaw);
+    const limit = (v, length) => {
+      const scale = Math.max(1,len(v)/(length*B.arm));
+      return [v[0]/scale,v[1]/scale];
+    };
+    const bone = (length, spread, angle) => {
+      const across = Math.sin(spread * RAD);
+      const forward = Math.cos(spread * RAD) * Math.sin(angle);
+      return [length*B.arm*(across*lateral + forward*ahead),
+        length*B.arm*Math.cos(spread*RAD)*Math.cos(angle)];
+    };
+    const swing = q.sway || 0, lean = .55*rig.lean;
+    let upper = bone(106, 19, (-8 - 9*swing)*RAD - lean);
+    let fore = bone(104, 9, (12 - 11*swing)*RAD - lean);
+    if (a.stride) {
+      const {gain,upper:u,fore:v} = a.stride;
+      // Let the elbows clear the waist on a head-on stride. A bone
+      // aimed straight at the camera would otherwise collapse to a dot.
+      const plane = E.io(clamp((rig.view-.28)/.58));
+      const pitched = angle => lerp(clamp(angle,-1.03,1.03),angle,plane);
+      upper = mix(upper,bone(106,12,pitched(u)),gain);
+      fore = mix(fore,bone(104,6,pitched(v)),gain);
+    }
+    const amount = q.idle + q.open + q.raised + q.paired;
+    if (q.open > 0) {
+      // Open hands face the listener. At intermediate views the near
+      // forearm points towards the camera and the palm turns upwards.
+      const up = clamp((a.s[1]-a.w[1])/B.arm + 100,-35,80);
+      const elbow = bone(106,15, (side<0 ? 5 : 10)*RAD);
+      const x = 104*B.arm*(lateral*.62 + ahead*.77);
+      const depth = 1-Math.min(1,Math.abs(x)/(90*B.arm));
+      const y = B.arm*(-14 - .43*up - (side<0 ? 11 : 0) - 27*depth);
+      // Let the near hand lead as the shoulders overlap. The other
+      // hand returns towards the ribs instead of pointing backwards.
+      const active = q.open/amount * (side>0 ? 1-.93*ahead**4 : 1);
+      upper = mix(upper,elbow,active);
+      fore = mix(fore,[x,y],active);
+      fore[0] += B.arm*Math.sin(active*Math.PI)*(35*lateral+62*ahead);
+      const palm = Math.atan2(y,x)/RAD;
+      a.abs = lerp(a.abs, palm, amount);
+      a.aw = lerp(a.aw,active,amount);
+      if (side>0) a.hand = mixP(a.hand,H.relax,(q.open-active*amount));
+      a.pitch = (a.pitch || 0) + active*amount*29*depth;
+    }
+    if (q.raised > 0) {
+      // A two-handed reaction opens across the chest in front view.
+      // In profile the elbows come forward and the fists overlap in depth.
+      const k = q.raised/amount;
+      const high = clamp((a.s[1]-a.w[1])/B.arm/112);
+      const across = 75*lateral + 91*ahead;
+      // Lower the elbows during a turn so a fist passes under the chin.
+      const room = E.io(clamp((Math.abs(across)-42*B.head/B.arm)/49));
+      const elbow = [B.arm*across, B.arm*(81 - (32+61*high)*room)];
+      upper = mix(upper,elbow,k);
+      // Rotate through the lift. A straight interpolation can reverse a
+      // bent elbow in one frame when the forearm faces the camera.
+      const target = Math.atan2(-69 - 17*high - 6*side*ahead,
+        51*lateral + (86+side*6)*ahead);
+      const angle = lerp(Math.atan2(fore[1],fore[0]),target+(side<0 ? 2*Math.PI : 0),k);
+      const depth = side<0 ? ahead*Math.sin(k*Math.PI) : 0;
+      const radius = lerp(len(fore),100*B.arm,k)*(1-.64*depth);
+      fore = [radius*Math.cos(angle),radius*Math.sin(angle)];
+      a.abs = lerp(a.abs,near(angle,a.abs*RAD)/RAD,k);
+    }
+    if (q.paired > 0) {
+      // The joined palms share a single plane ahead of the sternum.
+      // Project the gap between them too, including the opening of a clap.
+      const center = rig.palmCenter;
+      const wrist = [center + (a.w[0]-center)*Math.cos(yaw) + 103*ahead*B.arm, a.w[1]];
+      const elbow = ik(a.s,wrist,106*a.l1*B.arm,104*a.l2*B.arm,1);
+      upper = mix(upper,sub(elbow,a.s),q.paired/amount);
+      fore = mix(fore,sub(wrist,elbow),q.paired/amount);
+    }
+    const e = shift(a.s, ...limit(upper,106));
+    a.e = mix(a.e,e,amount);
+    a.w = mix(a.w,shift(e,...limit(fore,104)),amount);
+    if (side>0 && q.behind) a.top=0;
   }
 
   // A second bend control gives the ribs and pelvis opposing curves. Width
@@ -56,13 +142,13 @@ const MotionRig = (() => {
     const B = props(C), p = { ...source }, locks = o.locks || [];
     const traveling = o.locomotion, seated = p.legN.sit || p.legF.sit;
     const body = !locks.includes('torso'), lower = !seated && !locks.includes('legs');
-    const touch = p.fl?.lip || p.armF.sip || /^(drink|think|listen|whisper|playflute|sitflute)$/.test(o.action || p.name);
+    const touch = p.fl?.lip || p.armF.sip || /^(drink|playflute|sitflute)$/.test(o.action || p.name);
     const head = !locks.includes('head') && !touch;
     const v = clamp(o.view ?? .5), yaw = Math.PI * .5 * v;
     const side = Math.sin(yaw);
     const power = clamp(o.intensity ?? 1), moving = traveling ? 0 : power;
     const rig = p.rig = {
-      curve: 0, correctives: o.correctives !== false, secondary: o.secondary !== false
+      view:v, curve: 0, correctives: o.correctives !== false, secondary: o.secondary !== false
     };
     const Q0 = trunk(p.hip, p.neck, p.bend || 0, B.wide);
     const arms = ['armN', 'armF'].map((key, i) => {
@@ -112,7 +198,7 @@ const MotionRig = (() => {
     }
     if (head) {
       const h = p.head = { ...p.head };
-      h.yaw = clamp(v + .48 * ((h.yaw ?? .6) - (traveling ? .74 : .6)), -1, 1);
+      h.yaw = clamp(v + .48 * ((h.yaw ?? .6) - (traveling ? .74 : .6)) * 4*v*(1-v), -1, 1);
       h.profile = E.io(clamp((Math.abs(h.yaw) - .68) / .29));
       h.tilt = (h.tilt || 0) - 1.8 * tilt - .55 * inhale;
       h.ring = (h.ring || 0) + 3.5 * follow * Math.sin(wave - .86) - 2 * tilt;
@@ -121,6 +207,8 @@ const MotionRig = (() => {
       p.wind = (p.wind || 0) + 4 * follow * Math.sin(wave - .62) - 5 * drive;
       p.sash = (p.sash || 0) + 7 * follow * Math.sin(wave - 1.25) - 9 * drive;
     }
+    rig.lean = Math.atan2(p.neck[0]-p.hip[0], p.hip[1]-p.neck[1]);
+    rig.palmCenter = (p.armN.w[0]+p.armF.w[0])/2;
     const Q = trunkAt(p, B);
     for (const { key, sign, locked, old, y, up, reach } of arms) {
       const leg = sign < 0 ? 'legN' : 'legF';
@@ -128,6 +216,15 @@ const MotionRig = (() => {
         : Q0(sign * 34, -.06);
       if (locked) { rig[key] = old; continue; }
       const a = p[key] = { ...p[key] };
+      if (head && a.tied) {
+        const mark = sign < 0 ? (o.action==='listen' && 'earN')
+          : ({think:'chin',whisper:'mouth'})[o.action];
+        if (mark) {
+          const point = pose => anchor(mark,{h:pose.head,...headAt(pose.neck,pose.head,B)},B);
+          const delta = sub(point(p),point(source));
+          a.w = shift(a.w,delta[0]*a.tied,delta[1]*a.tied);
+        }
+      }
       const rise = body ? moving * .042 * up : 0;
       const u = sign * 55 * lerp(.12, 1, shoulderSpan) / rig.chest;
       const S = rig[key] = body ? Q(u + 9 * moving * reach * up, y + rise) : old;
@@ -167,6 +264,14 @@ const MotionRig = (() => {
         }
         a.depth = 1 - sign * chestSide * .045 * free;
         if (!traveling && rig.correctives) {
+          // A raised arm carries the clavicle with it as it nears full
+          // extension. Leave targets, planted wrists and locks untouched.
+          const delta = sub(a.w,S), distance = len(delta);
+          const extra = clamp(distance-209*B.arm,0,25*B.arm)*free;
+          if (body && extra>0) {
+            S[0] += extra*delta[0]/distance;
+            S[1] += extra*delta[1]/distance;
+          }
           const shorten = .09 * up * side * (1 - Math.abs(reach)) * power * free;
           a.l1 *= 1 - shorten * .55;
           a.l2 *= 1 - shorten;
@@ -185,6 +290,17 @@ const MotionRig = (() => {
       };
       p.armN = followArm(p.armN,rig.armN,p.hip,B,false,drive,
         ease(u,0,peak)*(1-ease(u,release,1))*power);
+    }
+    if (body && !seated && o.action) for (const {key,locked} of arms) {
+      const a = p[key];
+      if (locked || a.grip || a.item || a.join || a.gw || (o.target && key==='armF')) continue;
+      const open = ['explain','shrug'].includes(o.action);
+      const active = clamp(a.gesture ?? a.tied ?? 0);
+      const raised = ['surprise','cheer'].includes(o.action);
+      const paired = ['namaste','clap','bow'].includes(o.action) && !n.locked && !f.locked;
+      a.projection = { idle:1-active, open:open ? active : 0,
+        raised:raised ? active : 0, paired:paired ? active*side : 0, sway:a.sway || 0,
+        behind:!['whisper','think','namaste','clap','bow'].includes(o.action) };
     }
     return p;
   }
@@ -365,5 +481,5 @@ const MotionRig = (() => {
       });
     } };
   }
-  return { apply, trunkAt, reach, followArm, armPath, crease, trousers, kneeFold, turnFoot };
+  return { apply, trunkAt, reach, followArm, project, armPath, crease, trousers, kneeFold, turnFoot };
 })();

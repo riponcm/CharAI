@@ -11,6 +11,16 @@ const MotionSequence = (() => {
     const a = left[key], b = right[key], s = p.rig[key];
     const x = sub(a.w, left.rig[key]), y = sub(b.w, right.rig[key]);
     const w = ease(u,.08,.98), lag = ease(u,.16,1), z = p[key] = mixP(a,b,w);
+    // A stride can end partway through a swing. Fade its contribution
+    // to zero when blending into a speaking or reaching gesture.
+    if (a.stride || b.stride) {
+      const still = { ...(a.stride || b.stride), gain:0 };
+      z.stride = mixP(a.stride || still,b.stride || still,w);
+    }
+    if (a.projection || b.projection) {
+      const fixed = {idle:0,open:0,raised:0,paired:0,sway:0,behind:false};
+      z.projection = mixP(a.projection || fixed,b.projection || fixed,w);
+    }
     const angle = (a,b) => lerp(a,near(b*RAD,a*RAD)/RAD,lag);
     z.roll = angle(a.roll,b.roll);
     z.abs = angle(a.abs,b.abs);
