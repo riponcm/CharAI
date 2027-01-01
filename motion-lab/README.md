@@ -96,13 +96,25 @@ Use `CharCartoon.motion.actions`, `.hands`, `.emotions` and `CharCartoon.people(
 
 The action and emotion select a timing plan in [17-acting](../src-cartoon/17-acting.js) or [19-stride](../src-cartoon/19-stride.js). [20-motion](../src-cartoon/20-motion.js) selects timed channels and passes the fitted pose through [18-rig](../src-cartoon/18-rig.js). [04-body](../src-cartoon/04-body.js) solves elbows and knees, draws the contours and reports the joints. The inspector uses the same joint solver for analysis, skipping paint operations.
 
+## Pick up a cup
+
+[The riverside example](../src-cartoon/river.char) combines a walking entrance, greeting, conversation, drink, orange exchange and departure. Camera cuts introduce and remove the drink stand. Use the following cue to include the stand and both parts of the reach.
+
+```text
+4.5 J: motion(drink, pickup=1, view=0.67, for=4, fps=30)
+```
+
+The far hand approaches a cup resting on a small stand. It closes before the cup rises and opens after the cup has returned. The stand belongs to this cue. Leave the far arm free and use a cut when moving to another prop. Omitting `pickup` keeps the cup in the hand throughout.
+
+The conversation controls use the duration, pose and emotion for each gesture. The main beat leads a smaller response if the line lasts long enough. The timing follows the action cue and does not analyze recorded speech.
+
 ## Review checks and limits
 
 The speed plot measures the selected elbow or knee in scaled actor coordinates per second, excluding root travel. Peak wrist speed uses both arms. Each foot pivot is reconstructed from the final ankle, angle, shoe width and character scale. The readout shows maximum displacement between adjacent samples in the same support phase. There is no measurement during flight or across heel-to-toe changes.
 
 Flags mark non-finite positions, large angle changes, elbow or knee reversals, a wrist moving over 100 reference pixels per sample, reach clipping, approximate face overlap or more than one world pixel of support drift. Click a flag to seek. Checks use at most 60 samples per second and 721 samples per clip in the inspector. Fast movements and low frame rates can trigger intentional changes. The checks cannot judge acting quality, every silhouette, fabric intersection or precise lip contact.
 
-The expression pass customizes each face and turns the features into profile. The rig projects existing art. Feet keep their authored directions in a standing turn. Listening, thinking and whispering follow the ear, chin and mouth as the head turns. Drinking and flute contacts keep the authored head angle. Ganesha has a separate head drawing and mouth offset. Cup and orange grips use shape-specific finger arcs and clearance checks. A solo give keeps the orange in the giver’s hand. Planted pivots assume a flat floor. There is no general collision solver, terrain solver, full back view or arbitrary two-person prop transfer.
+The expression pass customizes each face and turns the features into profile. The rig projects existing art. Standing feet pivot around the ankles as the view changes. In a walk the feet follow the step schedule and the stage travel axis stays horizontal. Listening, thinking and whispering follow the ear, chin and mouth as the head turns. Drinking and flute contacts keep the authored head angle. Ganesha has a separate head drawing and mouth offset. Cup and orange grips use shape-specific finger arcs and clearance checks. A solo give keeps the orange in the giver’s hand. Planted pivots assume a flat floor. There is no general collision solver, terrain solver, full back view or arbitrary two-person prop transfer.
 
 ## Reproduce locally
 
@@ -113,6 +125,8 @@ node tools/cartoon-build.cjs
 node tools/site.cjs
 node tools/cartoon.cjs check src-cartoon/motion.char
 node tools/motion-view-review.cjs ../review/views
+node tools/motion-river-review.cjs ../review/river
+node tools/cartoon.cjs render src-cartoon/river.char ../review/river/river.mp4 --size=1280x720 --fps=30
 node tools/cartoon.cjs render src-cartoon/conversation.char ../review/views/conversation.mp4 --size=1280x720 --fps=30
 node tools/cartoon.cjs render src-cartoon/orange.char ../review/orange/orange.mp4 --size=1280x720 --fps=30
 node tools/motion-transfer-review.cjs ../review/orange

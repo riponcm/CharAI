@@ -91,6 +91,75 @@ const MotionAct = (() => {
   const shoulder = (p, side, B) => trunk(p.hip, p.neck, p.bend, B.wide)(
     side === 'N' ? -55 : 55, .88 + p['arm' + side].lift);
 
+  // The body and face can be exposed at different frame rates. Sample
+  // this score independently at each clock, never from the previous frame.
+  // The first beat stresses the main idea. The smaller one adds a thought
+  // on the other hand or acknowledges a speaker during a listening pose.
+  function phrase(C, action, u, o = {}, times) {
+    if (!['explain','sitexplain','shrug','listen','whisper','point'].includes(action)
+        || (action === 'point' && o.target)) return null;
+    const { prep, peak, settle, release, mood, d } = times || timing(action,o);
+    const B = props(C), strength = clamp(o.intensity ?? .75);
+    const mass = clamp((B.torso + B.limb - 1.9) * .85);
+    const gain = strength * (.4 + .6*mood[2]) * (1 - .23*mass);
+    const listening = action === 'listen', question = action === 'shrug';
+    const seated = action === 'sitexplain';
+    const span = release - peak;
+    const answer = peak + span*(listening ? .61 : .49 + .09*mass);
+    // On a short line, leave room for one clean gesture and its release.
+    const second = smooth(span*d,.32,.92) *
+      (action === 'point' ? 0 : question || seated || action === 'whisper' ? .54 : 1);
+    const gather = pulse(u,0,prep*.83,peak*.75);
+    const load = pulse(u,prep*.45,peak*.62,settle);
+    const accent = pulse(u,prep,peak*.83,settle);
+    const hand = pulse(u,peak+.14*span,answer,release-.05*span)*second;
+    const ribs = pulse(u,peak+.06*span,answer-.09*span,release-.12*span)*second;
+    const look = pulse(u,peak+.03*span,answer-.14*span,answer+.13*span)*second;
+    const nod = pulse(u,answer-.15*span,answer+.04*span,release-.04*span)*second;
+    const easeOut = pulse(u,release-.055,release+.035,.965);
+    const bias = listening ? -1 : 1;
+    return {
+      // Pelvis leads the rib cage, then counters it as support changes.
+      hip: gain * (-5*gather + 7*load - 5*ribs),
+      lean: gain * ((question ? -1 : 1)*(-6*gather + 12*accent + 7*ribs) - 4*easeOut),
+      rise: gain * (-4*gather + (question ? 5 : -2)*accent + 3*nod + 3*easeOut),
+      bend: gain * (3*gather - 4*accent + 3*ribs),
+      // Relative clavicle height on the trunk, independent of arm length.
+      near: gain * (.008*gather + (question ? .037 : seated ? .041 : -.017*bias)*load + .054*ribs),
+      far: gain * (.021*gather + (question ? .058 : .049*bias)*load - .022*ribs),
+      tilt: gain * (2.8*gather - 3.8*accent + (listening ? 6 : 3.3)*nod - 2*easeOut),
+      pitch: gain * (-.18*gather + .13*accent + (listening ? .40 : .21)*nod - .10*easeOut),
+      glance: gain*look, syllable: gain*hand,
+      attention: gain*(.65*gather + look),
+      hand: gain*hand, lead: gain*accent
+    };
+  }
+
+  function bodyPhrase(p, B, score, locked, action) {
+    const seated = action === 'sitexplain';
+    const mark = action === 'listen' ? 'earN' : action === 'whisper' ? 'mouth' : null;
+    const contact = () => anchor(mark,{ h:p.head, ...headAt(p.neck,p.head,B) },B);
+    const before = mark && contact();
+    if (!locked('torso')) {
+      if (!locked('legs') && !seated) p.hip[0] += B.leg*score.hip;
+      p.neck[0] += B.torso*score.lean;
+      p.neck[1] += B.torso*score.rise;
+      p.bend += B.torso*score.bend;
+      if (!locked('near')) p.armN.lift += score.near;
+      if (!locked('far') && !seated) p.armF.lift += score.far;
+    }
+    if (!locked('head')) {
+      p.head.tilt += score.tilt;
+      p.head.pitch += score.pitch;
+    }
+    // Follow the moving ear or lips without changing the held hand shape.
+    if (mark && !locked(action === 'listen' ? 'near' : 'far')) {
+      const arm = action === 'listen' ? p.armN : p.armF;
+      const delta = sub(contact(),before);
+      arm.w = arm.w.map((v,i) => v + delta[i]*arm.tied);
+    }
+  }
+
   // Tween a signed bend, not the IK pole. As an elbow changes sides it
   // straightens, then folds on the other side without a one-frame inversion.
   function sweep(a, b, arm, start, end, pivot, B, u) {
@@ -321,7 +390,8 @@ const MotionAct = (() => {
   }
 
   function sample(C, action, t, o = {}) {
-    const { d, spec, mood, prep, peak, settle, release } = timing(action, o);
+    const times = timing(action,o);
+    const { d, spec, mood, prep, peak, settle, release } = times;
     const [drawing, active, , , shift, accent] = spec;
     const u = clamp(t / d), power = clamp(o.intensity ?? .75);
     const seated = action === 'sitexplain', cup = action === 'drink', give = action === 'give';
@@ -331,10 +401,11 @@ const MotionAct = (() => {
         item:cup ? 'cup' : 'orange', sip:0, open:0, carry:1 } }) : POSES.stand);
     const rest = mixP(start, start, 0);
     if (!power || u === 0 || u === 1) return resolveContacts(C,rest,o);
+    const score = phrase(C,action,u,o,times);
 
     const ease = o.ease || E.io;
     const ramp = (a, b) => clamp(ease(clamp((u - a) / (b - a))));
-    const weight = lag => ramp(prep + lag, peak + lag) * (1 - ramp(release + lag, .95 + lag));
+    const weight = lag => ramp(prep + lag, peak + lag) * (1 - ramp(release + lag, Math.min(1,.95 + lag)));
     const windup = pulse(u, 0, prep, peak);
     const accentBeat = pulse(u, prep, peak, settle);
     const hold = smooth(u, peak, settle) * (1 - smooth(u, release - .08, release));
@@ -385,7 +456,7 @@ const MotionAct = (() => {
       }
       const prop = !!(b.item || b.grip || b.join || b.gw);
       const paired = ['clap', 'bow', 'namaste'].includes(action);
-      const lag = active.indexOf(side) && !paired ? .013 : 0;
+      const lag = active.indexOf(side) && !paired ? (action === 'explain' ? .027 : .013) : 0;
       const amplitude = prop || b.tied || o.target ? 1 : 1 - (1 - power) ** 2;
       const w = weight(lag), travel = w * amplitude;
       if (action === 'point' && o.target) {
@@ -448,9 +519,12 @@ const MotionAct = (() => {
         z.w[0] += B.arm * force * 32 * rhythm(3);
         z.abs += force * 42 * rhythm(3, .06);
       } else if (action === 'explain' || seated) {
-        const swing = rhythm(seated ? 1 : 1.5, nearArm ? .36 : 0);
-        z.w[1] -= B.arm * force * (seated ? 4 : 15) * swing;
-        z.abs -= force * 8 * swing;
+        // The second palm answers the first. Each wrist follows the earlier
+        // shoulder accent and settles before the hands come home.
+        const beat = seated ? score.hand*.38
+          : nearArm ? score.hand - .44*score.lead : .65*score.lead - .55*score.hand;
+        z.w[1] -= B.arm*22*beat;
+        z.abs -= 12*beat;
       } else if (action === 'cheer') {
         z.w[1] += B.arm * force * 30 * rhythm(2, nearArm ? .1 : 0);
       } else if (action === 'clap') {
@@ -459,7 +533,8 @@ const MotionAct = (() => {
         z.abs += sign * gap * 25;
       }
     }
+    if (score) bodyPhrase(p,B,score,locked,action);
     return resolveContacts(C,p,o);
   }
-  return { actions: Object.keys(actions), hands: Object.keys(hands), emotions: Object.keys(emotions), sample, keys, duration, resolveContacts, orangeContact };
+  return { actions: Object.keys(actions), hands: Object.keys(hands), emotions: Object.keys(emotions), sample, keys, duration, resolveContacts, orangeContact, phrase };
 })();

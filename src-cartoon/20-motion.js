@@ -5,6 +5,8 @@ const MotionLab = (() => {
   const locks = ['legs', 'torso', 'near', 'far', 'head'];
   function check(o) {
     const action = o.action ?? 'explain';
+    if (o.pickup && (action !== 'drink' || o.locks?.includes('far')))
+      throw Error('pickup requires drink and a free far arm');
     if (![...MotionAct.actions, ...MotionStride.actions].includes(action)) throw Error('Unknown motion ' + action);
     if (o.emotion != null && !MotionAct.emotions.includes(o.emotion)) throw Error('Unknown emotion ' + o.emotion);
     if (o.hand != null && !MotionAct.hands.includes(o.hand)) throw Error('Unknown hand shape ' + o.hand);
@@ -31,14 +33,20 @@ const MotionLab = (() => {
     const length = travel ? MotionStride.duration(C, action, o) : MotionAct.duration(action, o);
     const duration = length / speed;
     const keys = (travel ? MotionStride.keys(C, action, o) : MotionAct.keys(action, o)).map(k => ({ ...k, t: k.t / speed }));
+    if (o.pickup) {
+      for (const k of keys) k.t = .18*duration + .64*k.t;
+      keys.unshift({t:0,label:'Approach'},{t:.14*duration,label:'Grip'});
+      keys.push({t:.86*duration,label:'Release'},{t:duration,label:'Rest'});
+    }
     const stage = t => keys.filter(k => k.t <= t + 1e-7).pop()?.label || 'rest';
     const clock = (t, rate) => t >= duration ? length : Math.floor(Math.max(0, t) * rate + 1e-7) / rate * speed;
-    function sample(t) {
-      const u = clock(t, o.fps);
+    function base(t) {
+      const time = rate => o.pickup ? clamp((clock(t,rate)/length-.18)/.64)*length : clock(t,rate);
+      const u = time(o.fps);
       const frame = travel ? MotionStride.sample(C, action, u, o) : { p: MotionAct.sample(C, action, u, o), x: 0, phase: stage(u / speed) };
       const p = frame.p;
       if (!travel) {
-        const finger = clock(t, o.handFPS ?? o.fps), faceTime = clock(t, o.faceFPS ?? o.fps);
+        const finger = time(o.handFPS ?? o.fps), faceTime = time(o.faceFPS ?? o.fps);
         if (finger !== u) {
           const a = MotionAct.sample(C, action, finger, o);
           for (const k of ['armN','armF']) if (!p[k].item) p[k].hand = a[k].hand;
@@ -47,9 +55,19 @@ const MotionLab = (() => {
       }
       const timed = { ...o, phase: frame.cycle, progress: u / length, duration: length };
       frame.p = MotionRig.apply(C, p, u, timed);
-      const faceTime = travel ? u : clock(t, o.faceFPS ?? o.fps);
+      const faceTime = travel ? u : time(o.faceFPS ?? o.fps);
       frame.p = MotionExpression.apply(C, frame.p, faceTime, { ...timed, progress: faceTime / length });
       if (!travel) MotionAct.resolveContacts(C, frame.p, timed);
+      return frame;
+    }
+    const start = o.pickup && base(0).p.armF.contact.center;
+    function sample(t) {
+      const frame = base(t);
+      if (o.pickup) {
+        const u = clock(t,o.fps)/length;
+        MotionCup.position(frame.p,B,start,u,o.locks);
+        frame.phase = stage(u*duration);
+      }
       return frame;
     }
     const rest = action === 'sitexplain' ? 'sit' : action === 'drink' ? 'hold' : 'stand';

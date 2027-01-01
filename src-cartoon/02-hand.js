@@ -55,14 +55,83 @@ const mix3 = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 // o = wrist, ang = where the hand points, size, arm = the forearm tube, thing() draws the object with its bottom at 0,0 and upright
 // flat 0..1 opens the fingers into a flat offering palm (the thing is given, eaten or drunk)
 const lerp2 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+// Keep authored contacts fixed in palm space. When an arm folds toward the
+// camera its projected forearm can shorten, but the wrist cannot turn back
+// through itself. Free hands follow wristLaw in the body renderer.
+function wristContact(a, p, B) {
+  if (a.gw || a.join || a.grip === 'rope' || a.free === 0) return;
+  const held = a.contact?.chains;
+  const lock = held ? 1 : clamp((a.tied || 0) * (a.aw || 0));
+  if (!lock) return;
+  const paired = p.armN.tied > 0 && p.armF.tied > 0 &&
+    p.armN.abs < -45 && p.armF.abs < -45 && !p.armN.item && !p.armF.item;
+  const profile = E.io(clamp((p.rig.view - .55) / .37));
+  const strength = E.io(clamp((lock - .25) / .75));
+  const axis = (a.abs || 0) * RAD;
+  if (paired && !held) {
+    // The hands come together by the sternum. Lift both wrists by the
+    // same amount so a clap keeps its gap through the view change.
+    const y = Math.min(p.rig.armN[1],p.rig.armF[1]) + (64 - 23*profile) * B.arm;
+    const dy = Math.max(0, (p.armN.w[1]+p.armF.w[1])*.5 - y);
+    a.w = [a.w[0], a.w[1] - dy * strength];
+  }
+  const d = sub(a.w, a.e), D = len(d);
+  const theta = Math.atan2(d[1], d[0]);
+  const bend = near(theta, axis) - axis;
+  const limit = held ? 53 : 49;
+  const blend = paired ? strength : E.io(clamp((Math.abs(bend)/RAD - limit + 6) / 15)) * strength;
+  if (!blend) return;
+  // Use the elbow pole when the old forearm points straight back. Interpolate
+  // vectors, avoiding an angle wrap as the palms separate after a clap.
+  const sign = paired ? lerp(a.side,1,profile) : Math.sign(bend);
+  const angle = axis + sign * limit * RAD;
+  const unit = [Math.cos(angle),Math.sin(angle)];
+  const v = sub(a.w,a.s), dot = v[0]*unit[0]+v[1]*unit[1];
+  const reach = 106*B.arm;
+  const radius = Math.sqrt(Math.max(0,reach*reach - len(v)**2 + dot*dot));
+  const L = clamp(D,Math.max(24*B.arm,dot-radius),Math.min(104*B.arm,Math.max(24*B.arm,dot+radius)));
+  let e = [a.w[0]-unit[0]*L,a.w[1]-unit[1]*L];
+  const span = len(sub(e,a.s));
+  if (span > reach) e = mix(a.s,e,reach/span);
+  a.e = mix(a.e,e,blend);
+  // In an oblique view the folding forearm can pass directly through
+  // the wrist in projection. Sweep the elbow out and back on the way up.
+  if (paired) {
+    const arc = 33 * B.arm * Math.sin(Math.PI * strength);
+    // Choose one elbow pole for the lift. Averaging opposite poles can
+    // collapse the visible forearm when the palms pass the elbows.
+    const left = a.side === 1 || profile > .25;
+    const x = left ? Math.min(a.e[0],a.w[0]-arc) : Math.max(a.e[0],a.w[0]+arc);
+    a.e[0] = lerp(a.e[0],x,E.io(clamp(strength/.3)));
+    const length = len(sub(a.e,a.s));
+    if (length > reach) a.e = mix(a.s,a.e,reach/length);
+  } else if (!held && p.armN.tied > 0 && p.armN.abs > -45 && a.side < 0) {
+    a.e[0] = Math.min(a.e[0],a.w[0] - 43*B.arm*Math.sin(Math.PI*blend));
+  }
+}
+
+// Preserve the solved pad centres and radii exactly. Add a bowed intermediate
+// link before the distal joint so a finger wraps instead of cutting straight
+// through the prop. The empty palm relaxes to its original outline.
+function padPath(chain, i, amount) {
+  const [base, joint, tip] = chain, link = mix3(joint,tip,.51);
+  const d = sub(tip,joint), span = len(d);
+  if (span > 1e-6) {
+    const arc = (i ? 1 : -1) * amount * Math.min(2.8,span*.14);
+    link[0] -= d[1]*arc/span;
+    link[1] += d[0]*arc/span;
+    link[2] *= 1 - .06*amount;
+  }
+  return sausage([base,joint,link,tip]);
+}
 // Motion clips solve the fingertip pads in palm coordinates. Two fingers
 // turn behind the object, the thumb and lower fingers pass in front. Draw
 // the forearm before the prop, even when the wrist folds back toward it.
 function contactHand(o, ang, size, arm, thing, contact) {
   const sy = contact.item !== 'cup' && Math.cos(ang) < 0 ? -1 : 1;
   const local = f => place(o[0], o[1], ang, size, size * sy, f);
-  const fingers = contact.chains.map(sausage);
   const drop = contact.drop || 0, amount = contact.amount ?? 1;
+  const fingers = contact.chains.map((chain,i) => padPath(chain,i,amount));
   const palm = blob([[-2,-13],[12,-11],[26,-2 + drop*.3],[42,4 + drop],[57,6 + drop],
     [65,11 + drop],[57,19 + drop],[38,22 + drop*.8],[14,16],[-2,13]]);
   const draw = p => { line(p, 1.1 * L); fill(p, SK); };
@@ -81,6 +150,13 @@ function contactHand(o, ang, size, arm, thing, contact) {
     fill(tube([[-3,0,12],[9,1,12],[25,7+drop*.35,10],[48,12+drop,8]]), SK);
     const crease = 5 * (1 - amount);
     ink([[19,5],[22,-1],[30+crease,-4]], 2.4, SKD, .2, .5);
+    for (const i of [0,3,4]) {
+      const [base,joint,tip] = contact.chains[i], d = sub(tip,base), span = len(d);
+      if (span < 12 || !amount) continue;
+      const x = -d[1]/span, y = d[0]/span, [u,v,r] = joint;
+      inside(fingers[i],null,() => ink([[u-x*r*.64,v-y*r*.64],
+        [u-y*1.6,v+x*1.6],[u+x*r*.38,v+y*r*.38]], 2.3*amount, SKD));
+    }
   });
 }
 function cradle(o, ang, { size = 1, arm, thing, open = 0, flat = 0, contact }) {

@@ -30,7 +30,7 @@ function parse_(text) { const f = { title: '', duration: 0, place: 'grove', ligh
           if (A.tx !== undefined || A.ty !== undefined) opts.target = [A.tx, A.ty];
           if (A.easeIn !== undefined || A.easeOut !== undefined) opts.curve = [A.easeIn ?? 0, A.easeOut ?? 1];
           if (A.curl !== undefined) opts.fingerCurl = String(A.curl).split('/').map(Number);
-          for (const name of ['secondary','correctives']) if (name in A) opts[name] = A[name] !== 0;
+          for (const name of ['secondary','correctives','pickup']) if (name in A) opts[name] = A[name] !== 0;
           try { MotionLab.check(opts); } catch(e) { bad(n, e.message); continue; }
           c.motion = opts;
         }

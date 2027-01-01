@@ -47,7 +47,7 @@ const MotionSequence = (() => {
   }
   function link(left,right) {
     // An absent item or a change in leg topology requires an authored cut.
-    if (left.C !== right.C || left.rest !== right.rest || item(left) !== item(right) || right.options.blend === 0) return null;
+    if (left.options.pickup || right.options.pickup || left.C !== right.C || left.rest !== right.rest || item(left) !== item(right) || right.options.blend === 0) return null;
     const move = left.travel || right.travel;
     const repeat = item(left) || left.options.action === right.options.action;
     const A = left.duration, B = right.duration;
@@ -68,7 +68,18 @@ const MotionSequence = (() => {
       p.head.eye.lid = raw.p.head.eye.lid;
       p.head.eye.shut = raw.p.head.eye.shut;
       // Borrow the unmodified stride's feet and root even while facing turns.
-      for (const k of ['legN','legF']) p[k] = raw.p[k];
+      for (const k of ['legN','legF']) {
+        p[k] = raw.p[k];
+        if (left.options.view === right.options.view || left.options.locks?.includes('legs') ||
+            right.options.locks?.includes('legs') || p[k].sit || p[k].foot.rot) continue;
+        // Pivot at the planted ankle, one foot at a time. Restore the
+        // incoming foot direction before its first swing begins.
+        const far = k === 'legF', foot = p[k].foot;
+        const turn = ease(u, far ? .03 : .26, far ? .53 : .91);
+        const a = start[k].foot, b = end[k].foot;
+        const w = lerp(a.dir*a.w,b.dir*b.w,turn);
+        p[k] = { ...p[k], foot:{ ...foot, dir:1, w } };
+      }
       if (move) {
         p.hip = raw.p.hip;
         p.rig.legN = raw.p.rig.legN;

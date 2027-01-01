@@ -1,0 +1,27 @@
+film "A riverside break" 15s
+place river day
+actor K = cartoon krishna at -916
+actor J = cartoon juno at 270 facing left
+0 camera: at(-290, zoom=0.89, y=-472, cut=1)
+0 K: motion(walk, distance=646, view=1, for=2.5, fps=30)
+0 J: motion(wave, view=0.62, emotion=happy, for=2.5, fps=30)
+0.62 J: say("Krishna! Over here!", for=1.36)
+1 camera: at(0, zoom=0.94, y=-486)
+2.5 K: motion(explain, view=0.85, emotion=happy, for=2, fps=30)
+2.5 J: motion(listen, view=0.8, for=2, fps=30)
+2.76 K: say("Thirsty after that walk?", for=1.45)
+4.5 camera: at(45, zoom=1.36, y=-649, cut=1)
+4.5 J: motion(drink, pickup=1, view=0.67, for=4, fps=30)
+4.5 K: motion(heart, view=0.82, emotion=happy, for=4, fps=30)
+7.78 J: say("Much better!", for=0.7)
+8.5 camera: at(0, zoom=1.18, y=-594, cut=1)
+8.5 K: motion(give, to=J, emotion=happy, intensity=0.86, view=0.62, for=4, fps=30)
+8.5 J: motion(reach, emotion=happy, intensity=0.8, view=0.72, for=4, fps=30)
+8.86 K: say("An orange for the road?", for=1.34)
+9.8 camera: at(0, zoom=1.57, y=-630)
+11.15 J: say("Thanks, Krishna!", for=1.13)
+11.5 camera: at(0, zoom=0.92, y=-472)
+12.5 K: turn(to=left)
+13.13 K: motion(walk, distance=570, view=1, for=1.87, fps=30)
+13.13 camera: at(-270, zoom=0.88, y=-475)
+13.36 K: say("See you tomorrow!", for=1.25)

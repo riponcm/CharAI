@@ -198,6 +198,21 @@ const MotionTransfer = (() => {
       const u = t/a.T, center = path(u);
       const phase = phases.findLast(([start])=>u+1e-9>=start)[1];
       const from = poseAt(giver,u,t,center), to = poseAt(receiver,u,t,center);
+      // When the giver leaves first the receiver keeps the fruit. Let
+      // the eyes follow the departure, then release the thank-you pose.
+      if (seconds>a.T && receiver.q.clip.options.secondary !== false) {
+        const elapsed=seconds-a.T, p=to.p, locks=b.clip.options.locks || [];
+        if (!locks.includes('head')) {
+          p.head.eye.px+=.26*smooth(elapsed,0,.36);
+          p.head.eye.lid=pulse(elapsed,.38,.47,.49,.6);
+          p.head.tilt+=3*Math.sin(2.6*elapsed)*Math.exp(-elapsed);
+        }
+        if (!locks.includes('near')) {
+          const w=smooth(elapsed,.16,1.18);
+          p.armN=mixP(p.armN,fit(receiver.C,POSES.stand).armN,w);
+          p.armN.projection={idle:w,open:0,paired:0,raised:0,sway:0};
+        }
+      }
       return {t,phase,center,owner:from.owner?giver.id:receiver.id,from,to};
     }
     function paint(frame) {

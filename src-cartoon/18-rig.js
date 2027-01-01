@@ -139,6 +139,55 @@ const MotionRig = (() => {
     return project;
   }
 
+  // Rotate the foot about its fitted ankle. Signed width is the projected
+  // toe direction. The front drawing takes over as the foot faces the lens.
+  // Camera yaw, not the oscillating pelvis, sets the resting toe angles.
+  function stance(p, o) {
+    if (o.view == null || o.locks?.includes('legs') || p.legN.sit || p.legF.sit) return;
+    const yaw = clamp(o.view) * Math.PI / 2;
+    const turnout = .29 * Math.cos(yaw);
+    for (const [key,side] of [['legN',-1],['legF',1]]) {
+      const leg = p[key], f = leg.foot;
+      if (leg.k || f.hide || f.rot) continue;
+      const w = Math.sin(yaw + side * turnout);
+      p[key] = { ...leg, foot:{ ...f, dir:1, w } };
+    }
+  }
+
+  // Keep the planted anchors immobile and move the load between them.
+  // The pelvis leads the reach, with a smaller counter-move at the start.
+  function balance(p, B, o, t, side) {
+    const ease = (a,b,u) => E.io(clamp((u-a)/(b-a)));
+    const u = clamp(o.progress ?? t / o.duration);
+    const power = clamp(o.intensity ?? .75);
+    const r = p.rig;
+    let amount = 0, bend = 0;
+    if (o.locomotion) {
+      amount = p.support ?? 0;
+    } else {
+      stance(p, o);
+      const cue = MotionAct.actions.includes(o.action) && MotionAct.keys(o.action, o);
+      const arrive = cue ? cue[2].t / o.duration : .28;
+      const release = cue ? cue[5].t / o.duration : .72;
+      const prep = arrive * .32;
+      const load = ease(prep,arrive,u) * (1 - ease(release,.97,u));
+      const wind = ease(0,prep,u) * (1 - ease(prep,arrive,u));
+      const drive = ({ give:.72, reach:.92, point:.82, scold:.64, explain:.46,
+        wave:-.48, think:-.58, listen:.53, surprise:-.86, whisper:.48,
+        bless:-.32, heart:-.26, drink:.2 })[o.action] ?? 0;
+      amount = drive * (load - .37 * wind);
+      bend = 4 * wind + (o.action === 'bow' || o.action === 'shrug' ? 6 : 2) * load;
+    }
+    if (o.locks?.includes('torso')) return;
+    const load = amount * power;
+    const span = Math.abs(p.legF.a[0] - p.legN.a[0]);
+    const distance = o.locomotion ? 16 * B.wide * (1 - .86 * side) : Math.min(span * .22, 23 * B.wide);
+    const dx = distance * load;
+    r.support = load;
+    r.hipRoll += .066 * load * (1 - .55 * side);
+    p.hip = shift(p.hip, dx, (bend * power + 3 * Math.abs(load)) * B.leg);
+  }
+
   function apply(C, source, t = 0, o = {}) {
     const B = props(C), p = { ...source }, locks = o.locks || [];
     const traveling = o.locomotion, seated = p.legN.sit || p.legF.sit;
@@ -208,6 +257,7 @@ const MotionRig = (() => {
       p.wind = (p.wind || 0) + 4 * follow * Math.sin(wave - .62) - 5 * drive;
       p.sash = (p.sash || 0) + 7 * follow * Math.sin(wave - 1.25) - 9 * drive;
     }
+    if (lower && o.action && o.duration) balance(p, B, o, t, side);
     rig.lean = Math.atan2(p.neck[0]-p.hip[0], p.hip[1]-p.neck[1]);
     rig.palmCenter = (p.armN.w[0]+p.armF.w[0])/2;
     const Q = trunkAt(p, B);
@@ -478,11 +528,16 @@ const MotionRig = (() => {
           fill(poly([[-70, 52], [140, 52], [140, 80], [-70, 80]]), C.shoe.sole || C.shoe.c);
           line(curve([[-70, 52], [110, 52]]), 3.6);
         } else {
-          g.globalAlpha *= t;
-          S.over(C);
+          // Continue the toe creases through the front drawing. Symmetric
+          // spacing at zero keeps the mirrored halves of the turn aligned.
+          for (const [i,x] of [-30,-10,10,30].entries()) {
+            const u = E.io(t), base = lerp(x, 48 + 13 * i, u);
+            const y = lerp(51, 47 + i * 1.3, u);
+            ink([[base,y],[base+3*u,y+6],[base+2*u,y+13]], 4, INK, .45, .2);
+          }
         }
       });
     } };
   }
-  return { apply, trunkAt, reach, followArm, project, armPath, crease, trousers, kneeFold, turnFoot };
+  return { apply, stance, trunkAt, reach, followArm, project, armPath, crease, trousers, kneeFold, turnFoot };
 })();

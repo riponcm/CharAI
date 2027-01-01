@@ -7,6 +7,7 @@ const MotionStride = (() => {
   function plan(C, action, o) {
     if (!actions.includes(action)) throw Error('No stride called ' + action);
     const B = props(C), st = fit(C, POSES.stand), run = action === 'run', jump = action === 'jump';
+    MotionRig.stance(st, o);
     const D = Math.max(0, o.distance ?? (jump ? 360 : 1300)) / B.scale;
     const strength = clamp(o.intensity ?? .75), mood = o.emotion || 'calm';
     const walk = gaitOf(C, ({ nervous: 'hurry', confident: 'proud', surprised: 'happy' })[mood] || (GAIT[mood] ? mood : 'calm'));
@@ -24,7 +25,12 @@ const MotionStride = (() => {
       return u > end / 2 ? D - x : x;
     }
     const stance = run ? .64 : 1.18;
-    return { B, st, run, jump, D, strength, mood, walk, faceName, L, energy, n, tau, pre, end, natural, T, root, stance };
+    // The feet travel on separate tracks head-on and overlap in profile.
+    // Keep a minimum projected sole length for the heel-to-toe roll.
+    const front = Math.cos((o.view ?? 1) * Math.PI / 2);
+    const lane = (18 + 22 * front * front) * B.wide;
+    const width = 1 - .38 * front * front;
+    return { B, st, run, jump, D, strength, mood, walk, faceName, L, energy, n, tau, pre, end, natural, T, root, stance, lane, width };
   }
   const jumpKeys = [[0, 'Prepare'], [.19, 'Load'], [.31, 'Take-off'], [.51, 'Apex'], [.71, 'Land'], [.79, 'Absorb'], [.91, 'Recover'], [1, 'Settle']];
   const phases = run => run
@@ -65,11 +71,11 @@ const MotionStride = (() => {
     const off = k < 1 ? (f ? (run ? 1.02 : stance) : 0) : k >= n ? Infinity : k + stance;
     function support(at, q) {
       if (at < 1 || at >= n) return planted(P, f, leg.a[0] + (at < 1 ? 0 : D), 0, restWidth);
-      const base = root(at + stance * (run ? .35 : .47)) + (f ? 1 : -1) * 18 * B.wide;
+      const base = root(at + stance * (run ? .35 : .47)) + (f ? 1 : -1) * P.lane;
       const phase = (q - at) / stance;
       const roll = run ? 32 : clamp(walk.roll, 17, 42);
       const strike = run ? 10 : walk.strike;
-      return planted(P, f, base, roll * smooth((phase - .62) / .38) - strike * smooth(1 - phase / .28), 1);
+      return planted(P, f, base, roll * smooth((phase - .62) / .38) - strike * smooth(1 - phase / .28), P.width);
     }
     if (u < off) return support(k, u);
     const a = support(k, off), b = support(k + 2, k + 2);
@@ -154,6 +160,13 @@ const MotionStride = (() => {
     const lean = run ? 43 * energy + walk.lean * .4 - 47 * brake : walk.lean + 5 - 10 * brake;
     const p = torso(P, feet, x, gain, drop, lean, -4 * gain, 13 * swing * gain,
       (run ? 2 : 0) * gain + 1.1 * pace * Math.sin((u - .11) * 2 * Math.PI));
+    // Shift toward the far leg before the near foot leaves the floor.
+    // Change support across contact, then settle into the final two-foot base.
+    const loading = smooth(t / pre) * (1 - smooth((u - .15) / .78));
+    const settle = smooth((u - n + .15) / .38) * (1 - smooth((u - n - .28) / .93));
+    const weight = Math.cos(Math.PI * (u - (run ? .32 : .51)));
+    const rhythm = smooth((u - .15) / .78) * (1 - smooth((u - n + .15) / .38));
+    p.support = loading + (.98 * weight * rhythm + settle) * (run ? .54 : 1);
     for (const f of [0, 1]) {
       const sign = f ? -1 : 1, s = sign * swing;
       const late = -sign * Math.cos((armTime - .14) * Math.PI);

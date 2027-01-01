@@ -36,6 +36,7 @@ const MotionExpression = (() => {
     const h = { ...p.head }, eye = { ...h.eye }, brow = { ...h.brow };
     const u = clamp(o.progress ?? t / d), strength = clamp(o.intensity ?? .75);
     const keys = MotionAct.actions.includes(action) && MotionAct.keys(action, o);
+    const phrase = MotionAct.phrase(C,action,u,o);
     const peak = keys ? keys[2].t / d : .21, release = keys ? keys[5].t / d : .83;
     const lead = pulse(u, 0, peak * .45, release, .95) * strength;
     const hit = pulse(u, peak * .28, peak * .8, peak, peak + .13) * strength;
@@ -51,7 +52,10 @@ const MotionExpression = (() => {
       const [x, y] = gaze[action] || [.36, 0];
       // Eyes find the listener first. A short glance follows the hand, then
       // attention returns to the listener before the arm comes home.
-      const check = pulse(t, peak * d + delay, peak * d + delay + .08, release * d - .23, release * d);
+      // Briefly follow the accent, then reconnect with the listener. On
+      // a long hold avoid staring down at the hand for the entire line.
+      const check = phrase ? phrase.glance
+        : pulse(t, peak * d + delay, peak * d + delay + .08, release * d - .23, release * d);
       const glance = emotion === 'nervous' ? -.63 : action === 'sitexplain' || action === 'explain' ? -.21 : 0;
       const down = emotion === 'sad' ? .36 : action === 'sitexplain' || action === 'explain' ? .21 * check : 0;
       const aim = lerp(x * sign, .61 * sign, profile);
@@ -69,6 +73,17 @@ const MotionExpression = (() => {
     const lift = asymmetry * (action === 'think' || emotion === 'nervous' ? 2 : 1);
     h.brow2 = { ...h.brow2, up: (h.brow2?.up ?? brow.up) - lift * (hit + .5 * settle) };
     brow.up += lift * (.6 * hit + settle);
+    if (phrase) {
+      brow.up += .35*phrase.attention;
+      h.brow2.up += .21*phrase.attention;
+      // The listener's eyes soften slightly as the head nods. Do not
+      // overwrite the mouth drawing, which may be controlled by speech.
+      if (action === 'listen') eye.bot -= .18*phrase.syllable;
+      if (h.mouth === 'talk') {
+        h.jaw = (h.jaw || 0) + 5*phrase.syllable;
+        h.ms = (h.ms || 1)*(1 + .075*phrase.syllable);
+      }
+    }
     if (o.blink !== false && o.blink !== 0 && !alarm) {
       // Ease into the keyed shut drawing and release a little more slowly.
       const start = peak * d + .008 * d, end = peak * d + Math.min(.065 * d, .12);
