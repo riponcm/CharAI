@@ -1,5 +1,7 @@
 # Motion Inspector for CharAI Cartoon
 
+See the [Cartoon motion style guide](../docs/CARTOON-MOTION.md) for walk and run speeds, pose references and the visual review checklist.
+
 Open [index.html](index.html) in Chrome or Edge from this checkout. The preview reads the bundled Cartoon renderer directly. It runs locally without a server. Existing scenes only opt in when they use `motion()`.
 
 ## First review
