@@ -60,8 +60,6 @@ Radius: panels 20, cards 14, buttons 10, badges 8. Accent use: header, star and 
 | `header-light.webp` | 1190.7 KB | 1280x360, 164 frames, looping |
 | `one-character-dark.webp` | 833.6 KB | 1280x548, 75 frames, looping |
 | `one-character-light.webp` | 820.5 KB | 1280x548, 75 frames, looping |
-| `playground-dark.webp` | 216.4 KB | 960x646, 114 frames, looping |
-| `playground-light.webp` | 223.5 KB | 960x646, 114 frames, looping |
 | `star-dark.webp` | 963.8 KB | 1280x300, 100 frames, looping |
 | `star-light.webp` | 1087.7 KB | 1280x300, 100 frames, looping |
 
@@ -75,7 +73,6 @@ Needs Chrome or Edge, puppeteer-core, and ffmpeg with libwebp.
 
 - `node docs/img/src/gfx-build.cjs [header|buttons|cards|contribute|star|all] [--only=<id>]` rebuilds the header (`stories/films/header`), the feature cards (`stories/films/card-*`), the contribute card (`stories/films/header-contribute`) and the star card (`stories/films/card-star`).
 - `node docs/img/src/one-character-card.cjs [light|dark]` builds the "One character. Every scene." card from the clips in `media/scenes/`.
-- `node docs/img/src/playground-card.cjs light|dark` records the playground being used.
 - `node tools/preview.cjs` makes the small moving previews in `media/scenes/`; `node tools/readme.cjs` puts them into the readme.
 - `node tools/webploop.cjs <film or .char> out.webp --from=0 --to=4 --w=420 --h=260 --bg=light` renders any film range as a loop.
 - A loop is seamless when the film starts and ends at the same still pose, or with the character out of frame.

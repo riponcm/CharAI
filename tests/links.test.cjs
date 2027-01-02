@@ -17,3 +17,6 @@ test('every complete script in SKILL.md and the guides has no mistake', () => {
   const C = require('../dist/char-all.js'), E = require('../tools/check.cjs').loadEngine(fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'char-'))); C.others({ global: globalThis, ...E.lib, CharStage: E.CharStage, CharScript: E.CharScript, painted: require('../dist/char-painted.js') });
   for (const f of ['SKILL.md', 'README.md', 'docs/SCRIPT.md', 'docs/CARTOON.md']) for (const m of text(f).matchAll(/```\w*\n(film "[\s\S]*?)```/g)) if (/= cartoon |who\s*=/.test(m[1])) assert.deepStrictEqual(C.film(m[1]).problems, [], f + ': ' + m[1].slice(0, 60));
 });
+test('no private file is in the repository: AI tool settings, project memory, secrets', () => {
+  const all = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n'); assert.deepStrictEqual(all.filter(f => /(^|\/)(\.(claude|projectmem|cursor|codex|vscode|idea)\/|\.env|CLAUDE(\.local)?\.md$|ROADMAP\.md$|RELEASE-CHECKLIST\.md$|SEO-NOTES\.md$)/.test(f)), []);
+});

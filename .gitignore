@@ -14,6 +14,17 @@ stories/films/**/*.png
 # internal working notes, not published
 ROADMAP.md
 RELEASE-CHECKLIST.md
+# settings and memory of AI tools and editors, and secrets: never published
+.claude/
+.projectmem/
+.cursor/
+.codex/
+.vscode/
+.idea/
+CLAUDE.md
+CLAUDE.local.md
+.env
+.env.*
 # stories/scenes/, website/media/, website/gallery/ and docs/img/ are tracked on purpose (nothing above matches them)
 # the gallery clips are the exception to the *.mp4 rule above
 !website/media/*.mp4
