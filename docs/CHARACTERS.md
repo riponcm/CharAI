@@ -4,7 +4,7 @@
 235 characters: 204 people, 10 four-legged animals, 5 other animals, 16 creatures.
 <!-- /characters:count -->
 
-These are the characters in the new look, the one CharAI draws from v2.0.0. People are small data files in `characters/modern/`; animals are puppets in `characters/animals/`. All are free to use and change, also commercially, under CC BY 4.0: put the [credit line](HOSTS.md#credit-charai-in-your-video) in your video's description. You can still draw your own ([PEOPLE.md](other-styles/PEOPLE.md), [ANIMALS-V2.md](other-styles/ANIMALS-V2.md)). The same list, with pictures and two copy buttons per character (the script line, and a ready prompt for your AI agent), is on [`gallery/characters.html`](../website/gallery/characters.html). The characters from v1 are kept: see [Classic characters and motions](other-styles/CLASSIC.md).
+These are the characters in the new look, the one CharAI draws from v2.0.0. People are small data files in `characters/modern/`; animals are puppets in `characters/animals/`. All are free to use and change, also commercially, under CC BY 4.0. For YouTube and every other creator, credit is optional; companies and apps put in the [credit line](HOSTS.md#credit-charai-in-your-video). You can still draw your own ([PEOPLE.md](other-styles/PEOPLE.md), [ANIMALS-V2.md](other-styles/ANIMALS-V2.md)). The same list, with pictures and two copy buttons per character (the script line, and a ready prompt for your AI agent), is on [`gallery/characters.html`](../website/gallery/characters.html). The characters from v1 are kept: see [Classic characters and motions](other-styles/CLASSIC.md).
 
 ## How to use one
 

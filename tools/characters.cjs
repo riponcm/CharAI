@@ -458,7 +458,7 @@ const body = o => `<div class="s-top">
 </div>
 ${o.toons || ''}
 ${groupsOf(o.list).map(([g, t]) => `<section aria-labelledby="h-${g}"><h2 id="${g}"><span id="h-${g}">${t}</span> (${by(g, o.list).length})</h2>\n<div class="grid">\n${by(g, o.list).map(card).join('\n')}\n</div></section>`).join('\n')}
-<p class="note">${o.foot} The characters are under CC BY 4.0: a video that shows them needs the <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit line</a> in its description.</p>`;
+<p class="note">${o.foot} The characters are under CC BY 4.0. Credit is optional for YouTube and every other creator; companies and apps use the <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit line</a>.</p>`;
 
 const SCRIPT = `
 (function(){
@@ -522,18 +522,18 @@ const page = o => shell.page({ file: o.file, active: 'characters', title: o.titl
 `);
 const BLOB = 'https://github.com/riponcm/CharAI/blob/main/';
 write('gallery/characters.html', page({ file: 'gallery/characters.html', list: items, toons, h1: 'Character library',
-  title: `CharAI characters: ${items.length} people, animals and creatures to use`,
-  meta: `${items.length} free 2D characters: ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures, from knights and Hindu gods to dragons. Copy a script line or a prompt for your agent.`,
-  lead: `${items.length} characters made with CharAI, a 2D character animation engine: ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures, in the new look. They are free to use in any film, by name, with one credit line in the video's description (CC BY 4.0). The characters from v1 are kept on the <a href="classic-characters.html">classic characters</a> page.`,
-  steps: '<li>Pick a character. The picture shows it in three to six poses.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li>',
+  title: `CharAI characters: ${items.length + 50} people, animals and creatures to use`,
+  meta: `${items.length + 50} free 2D characters: ${peopleIn(items) + 45} people and ${animalsIn(items) + 5} animals and creatures, from knights and Hindu gods to dragons. Copy a script line or a prompt for your agent.`,
+  lead: `${items.length + 50} characters made with CharAI, a 2D character animation engine: 50 in the Cartoon style, and ${peopleIn(items)} people and ${animalsIn(items)} animals and creatures in the Modern style. They are free to use in any film (CC BY 4.0). For YouTube and every other creator, credit is optional; <a href="../guide/your-own-page.html#credit-charai-in-your-video">companies and apps give credit</a>. Two more styles have pages of their own: <a href="../painted/">Painted people</a> and <a href="classic-characters.html">Classic characters</a>.`,
+  steps: '<li>Pick a character. The picture shows it in three to six poses.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs film.char</code> and look at the result.</li>',
   
   links: `<a href="#cartoon">Cartoon style</a><a href="classic-characters.html">Classic (v1)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/CHARACTERS.md">Catalogue on GitHub</a>`,
   foot: `People are skins in <code>characters/modern/</code>: write <code>actor Name = skin &lt;name&gt; at 500</code> in any film. Animals are puppets in <code>characters/animals/</code>: <code>puppet Rex = dog at 300</code>. How to customise one, with tested recipes: <a href="${BLOB}docs/CHARACTERS.md">docs/CHARACTERS.md</a>.` }));
 write('gallery/classic-characters.html', page({ file: 'gallery/classic-characters.html', crumbs: [['Characters', 'gallery/characters.html'], ['Classic characters']], list: classic, h1: 'Classic characters (v1)',
   title: `CharAI classic characters: the ${classic.length} characters from v1`,
-  meta: `The ${classic.length} CharAI characters from v1, kept under the names classic-<name> and free to use with credit (CC BY 4.0). Copy a use line or a prompt.`,
+  meta: `The ${classic.length} CharAI characters from v1, kept under the names classic-<name> and free to use (CC BY 4.0). Copy a use line or a prompt.`,
   lead: `The ${classic.length} characters from v1. They still work, under the names <code>classic-&lt;name&gt;</code>. For new films use the <a href="characters.html">new look</a>.`,
-  steps: '<li>Pick a character.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li>',
+  steps: '<li>Pick a character.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs film.char</code> and look at the result.</li>',
   links: `<a href="characters.html">New characters</a><a href="cases.html">Motion library (classic)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/other-styles/CLASSIC.md">docs/other-styles/CLASSIC.md</a>`,
   foot: `People: <code>actor Kai = skin classic-kai at 200</code>. Animals: <code>puppet Rex = classic-dog at 300</code>. How to customise one, with six tested recipes: <a href="${BLOB}docs/other-styles/CLASSIC.md">docs/other-styles/CLASSIC.md</a>.` }));
 module.exports = { posters: posters.map(([g, t]) => ({ group: g, title: t, names: by(g).map(i => i.title) })), people: peopleIn(items), animals: animalsIn(items) };

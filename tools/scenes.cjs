@@ -174,7 +174,7 @@ function page(groups, people, animals, total) {
 <div class="s-main">
 <p id="none" hidden>No scene matches. Try another word or choose All.</p>
 ${groups.map(g => `<section aria-labelledby="g-${g.id}"><h2 id="g-${g.id}">${g.title} <span>${g.list.length}</span></h2>\n<div class="grid">\n${g.list.map(r => card(r, g)).join('\n')}\n</div></section>`).join('\n')}
-<p class="note">The scripts are in <code>stories/scenes/</code>; the same list for GitHub is <a href="https://github.com/riponcm/CharAI/blob/main/docs/other-styles/SCENES.md">docs/other-styles/SCENES.md</a>. The scripts are Apache 2.0. The characters are CC BY 4.0: a video that shows them needs the <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit line</a> in its description.</p>
+<p class="note">The scripts are in <code>stories/scenes/</code>; the same list for GitHub is <a href="https://github.com/riponcm/CharAI/blob/main/docs/other-styles/SCENES.md">docs/other-styles/SCENES.md</a>. The scripts are Apache 2.0, and the characters in them CC BY 4.0. Credit is optional for YouTube and every other creator; companies and apps use the <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit line</a>.</p>
 </div>
 ${actions.map(a => `<script type="text/plain" class="action" data-name="${a}">${embed(read(`stories/scenes/actions/${a}.js`))}</script>`).join('\n')}`;
   const script = `

@@ -99,7 +99,7 @@
 - [CharAI playground: make a 2D animated film in your browser](https://charai.dev/playground/): Make a 2D animated film in your browser. Pick from 336 characters in four styles, click actions, feelings and camera moves, change the script and save the video. Free, nothing to install.
 - [Cartoon style: expressive 2D characters drawn by code](https://charai.dev/cartoon/): 45 people and 5 animals with big expressions, drawn live by code and seen from every side. Pick one, make them walk, talk, dance and laugh, edit the script, and save a picture or a video.
 - [Painted people: natural 2D characters drawn by code](https://charai.dev/painted/): Sixteen painted people with natural proportions, drawn live by code. Pick one, make them walk, talk and dance, change the text file, and save a picture or video.
-- [CharAI characters: 235 people, animals and creatures to use](https://charai.dev/gallery/characters.html): 235 free 2D characters: 204 people and 31 animals and creatures, from knights and Hindu gods to dragons. Copy a script line or a prompt for your agent.
+- [CharAI characters: 285 people, animals and creatures to use](https://charai.dev/gallery/characters.html): 285 free 2D characters: 249 people and 36 animals and creatures, from knights and Hindu gods to dragons. Copy a script line or a prompt for your agent.
 - [CharAI scenes: 206 short films to copy and change](https://charai.dev/gallery/scenes.html): 206 CharAI scenes, each a small text script of 5 seconds or less with its clip. Copy the script, or a ready prompt for your AI agent.
 
 ## Website: guide
@@ -156,5 +156,5 @@
 
 - [CharAI gallery: scenes, characters, films and classics](https://charai.dev/gallery/): The CharAI gallery in one place: ready scenes with their scripts, the character library, films, the playground and the classic v1 pages.
 - [CharAI classic gallery: films made with v1.x characters](https://charai.dev/gallery/classic.html): Little films about people made with CharAI v1.x and its classic characters: video clips, three test films and three scenes drawn live in your browser.
-- [CharAI classic characters: the 35 characters from v1](https://charai.dev/gallery/classic-characters.html): The 35 CharAI characters from v1, kept under the names classic-<name> and free to use with credit (CC BY 4.0). Copy a use line or a prompt.
+- [CharAI classic characters: the 35 characters from v1](https://charai.dev/gallery/classic-characters.html): The 35 CharAI characters from v1, kept under the names classic-<name> and free to use (CC BY 4.0). Copy a use line or a prompt.
 - [CharAI classic motion library: 30 clips and scripts](https://charai.dev/gallery/cases.html): Thirty five-second CharAI clips made with the v1.x characters, each with a short recipe and its full .char script. Copy it or a prompt for your agent.
