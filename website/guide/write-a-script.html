@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a 2D animation script | CharAI guide</title>
+<meta name="description" content="The CharAI script language on one page: actors, actions, scenes, feelings, camera, cars and fire, with a complete short film to copy and change.">
+<link rel="canonical" href="https://charai.dev/guide/write-a-script.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="Write a 2D animation script | CharAI guide"><meta property="og:description" content="The CharAI script language on one page: actors, actions, scenes, feelings, camera, cars and fire, with a complete short film to copy and change."><meta property="og:url" content="https://charai.dev/guide/write-a-script.html"><meta property="og:image" content="https://charai.dev/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=78d2b447" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Write a script","description":"The CharAI script language on one page: actors, actions, scenes, feelings, camera, cars and fire, with a complete short film to copy and change.","url":"https://charai.dev/guide/write-a-script.html","inLanguage":"en","isPartOf":{"@id":"https://charai.dev/#site"},"about":{"@id":"https://charai.dev/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://charai.dev/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://charai.dev/guide/"},{"@type":"ListItem","position":3,"name":"Write a script","item":"https://charai.dev/guide/write-a-script.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../cartoon/">Cartoon</a><a href="../painted/">Painted</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">Write a script</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="write-a-script.html" aria-current="page">Write a script</a></li><li><a href="char-script.html">The first script language</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="draw-a-person.html">Draw a person</a></li><li><a href="make-a-person.html">Modern people</a></li><li><a href="cartoon-style.html">The cartoon style</a></li><li><a href="painted-people.html">Painted people</a></li><li><a href="make-a-stick-figure.html">Make a stick figure</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="write-a-script.html" aria-current="page">Write a script</a></li><li><a href="char-script.html">The first script language</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="draw-a-person.html">Draw a person</a></li><li><a href="make-a-person.html">Modern people</a></li><li><a href="cartoon-style.html">The cartoon style</a></li><li><a href="painted-people.html">Painted people</a></li><li><a href="make-a-stick-figure.html">Make a stick figure</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>Write a script</h1>
+<p class="s-lead">A CharAI film is a short text file that says who is there, what they do and when. This page shows the whole language with one complete film, and how to check it and make a video.</p>
+<p>A CharAI film is a text file. You say <strong>who</strong> is there, <strong>what</strong> they do and <strong>when</strong>. The engine plans every step, every hand and every face, and draws the film. This page is the whole language in short; <a href="cartoon-style.html">CARTOON.md</a> explains every word.</p>
+<h2 id="a-complete-film">A complete film</h2>
+<div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;The lost orange&quot;</span>
+place courtyard evening
+
+actor Juno { who = cartoon juno, x = -500, colors { top = red } }
+actor Leo  { who = cartoon leo,  x = 700, facing = left, mood = shy }
+
+action say_hello(words) {
+  wave(emotion=happy)
+  with 0.3 say(words)
+}
+
+scene <span class="s-s">&quot;Courtyard&quot;</span> {
+  <span class="s-k">0.3</span>  <span class="s-n">Juno</span>: walk(to=-160, emotion=curious)
+  then Juno: say_hello(<span class="s-s">&quot;Hi! Are you hungry?&quot;</span>)
+  then Leo: nod(emotion=hopeful)
+  then Leo: walk(to=170)
+  with Juno: hold(item=orange)
+  then Juno: give(item=orange, to=Leo)
+  then Leo: eat(item=orange, emotion=happy)
+  with camera: push(Leo, zoom=1.2, for=2)
+  then Leo: cheer()
+  with Juno: clap(emotion=happy)
+}</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>Save it as <code>orange.char</code>, or paste it in the <a href="../playground/">playground</a>.</p>
+<div class="s-code"><pre tabindex="0"><code>node tools/cartoon.cjs check orange.char                 # names every mistake and the right word
+node tools/cartoon.cjs shot orange.png orange.char 1 5 12   # pictures of three moments: look at them
+node tools/cartoon.cjs render orange.char orange.mp4     # the film</code></pre><button type="button" class="s-copy">Copy</button></div>
+<h2 id="who">Who</h2>
+<div class="s-code"><pre tabindex="0"><code>actor Juno { who = cartoon juno, x = -500, facing = right, mood = calm, colors { top = red, shoes = white } }
+actor Nila = copy Juno { who = cartoon nila, x = 400 }</code></pre><button type="button" class="s-copy">Copy</button></div>
+<ul>
+<li><code>who</code> is a style and a name: <code>cartoon juno</code>, <code>modern knight</code>, <code>painted meera</code>, <code>classic kai</code>, or an animal such as <code>dog</code>. Everybody is listed in <a href="https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md">CHARACTERS.md</a>, and <code>node tools/cartoon.cjs list</code> prints the cartoon people.</li>
+<li><code>x</code> is the place. 0 is the middle, the picture is 1920 wide, and two people who talk stand about 300 to 450 apart.</li>
+<li><code>colors { }</code> knows <code>skin</code> <code>hair</code> <code>eyes</code> <code>top</code> <code>bottom</code> <code>shoes</code>, and what the person wears, such as <code>scarf</code> or <code>apron</code>.</li>
+<li><code>copy</code> takes everything from somebody else, except what you write.</li>
+</ul>
+<h2 id="what">What</h2>
+<div class="s-code"><pre tabindex="0"><code>Juno: wave(emotion=happy, intensity=0.8, style=lively, speed=1.2, for=2, at=Leo)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>emotion=</code></td><td><code>calm</code> <code>kind</code> <code>happy</code> <code>laugh</code> <code>excited</code> <code>proud</code> <code>love</code> <code>shy</code> <code>sad</code> <code>cry</code> <code>tired</code> <code>worried</code> <code>afraid</code> <code>surprised</code> <code>angry</code> <code>cross</code> <code>curious</code> <code>confused</code> <code>bored</code> <code>hopeful</code> <code>cheeky</code> <code>relieved</code> <code>nervous</code> and more</td></tr>
+<tr><td><code>intensity=</code></td><td>0 hardly seen, 0.6 normal, 1 very strong</td></tr>
+<tr><td><code>style=</code></td><td><code>natural</code> <code>soft</code> <code>lively</code> <code>strong</code> <code>formal</code> <code>dramatic</code></td></tr>
+<tr><td><code>speed=</code></td><td>1 is normal. For <code>walk</code> and <code>run</code>: <code>stroll</code> <code>brisk</code> <code>jog</code> <code>run</code> <code>panic</code> <code>sprint</code>, or metres in a second</td></tr>
+<tr><td><code>for=</code></td><td>how many seconds</td></tr>
+<tr><td><code>at=</code></td><td>to whom: a name, <code>camera</code> or a place</td></tr>
+</tbody></table></div>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">To do this</th><th scope="col">Write</th></tr></thead><tbody>
+<tr><td>Go</td><td><code>walk(to=300)</code> <code>run(to=900, speed=panic)</code> <code>jump()</code> <code>turn(to=back)</code> <code>sit(on=chair)</code> <code>kneel()</code> <code>stand()</code></td></tr>
+<tr><td>Talk</td><td><code>say(&quot;Hello!&quot;)</code> <code>explain()</code> <code>listen()</code> <code>whisper()</code> <code>call()</code> <code>nod()</code> <code>shakehead()</code></td></tr>
+<tr><td>Show</td><td><code>point(at=Leo)</code> <code>look(at=Leo)</code> <code>wave()</code> <code>beckon()</code> <code>shrug()</code> <code>think()</code> <code>hips()</code> <code>crossed()</code> <code>sign(ok)</code></td></tr>
+<tr><td>Feel</td><td><code>cheer()</code> <code>clap()</code> <code>dance()</code> <code>startle()</code> <code>cower()</code> <code>weep()</code> <code>joy()</code> <code>anger()</code> <code>fear()</code> <code>emotion(proud)</code></td></tr>
+<tr><td>Use things</td><td><code>give(item=orange, to=Leo)</code> <code>eat(item=apple)</code> <code>drink(item=cup)</code> <code>pickup(item=ball)</code> <code>hold(item=phone)</code> <code>read()</code> <code>phone()</code></td></tr>
+<tr><td>Fight</td><td><code>guard(item=stick)</code> <code>hit(item=stick)</code> <code>strike(item=sword)</code> <code>block()</code> <code>stagger()</code></td></tr>
+<tr><td>Change the look</td><td><code>look = zombie</code> in the actor</td></tr>
+</tbody></table></div>
+<p>Several actions can share a line, with commas: <code>Leo: walk(to=100), say(&quot;Wait!&quot;)</code>.</p>
+<h2 id="when">When</h2>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>2.5</code></td><td>at second 2.5 of the scene</td></tr>
+<tr><td><code>then</code></td><td>when the line before is finished; <code>then 0.5</code> is half a second later</td></tr>
+<tr><td><code>with</code></td><td>together with the line before; <code>with 0.3</code> is a little later</td></tr>
+<tr><td><code>wait(1)</code></td><td>nothing new for one second</td></tr>
+<tr><td><code>repeat(3) { }</code> <code>loop { }</code></td><td>three times; until the scene ends</td></tr>
+<tr><td><code>put Leo at 300 facing left</code></td><td>where somebody stands when this scene begins</td></tr>
+</tbody></table></div>
+<p>Use <code>then</code> and <code>with</code> more than seconds: when you change one action, everything behind it moves too. A film can have many scenes, each with its own <code>place</code>.</p>
+<h2 id="camera-cars-and-fire">Camera, cars and fire</h2>
+<div class="s-code"><pre tabindex="0"><code>thing Cab = taxi at -3000
+thing Van = van at 1500 facing left
+
+scene &quot;Crash&quot; {
+  0    Cab: drive(to=Van, speed=12, start=go, end=crash)
+  then camera: shake(power=1)
+  then Cab: burn()
+  with camera: drone(up, for=4)
+}</code></pre><button type="button" class="s-copy">Copy</button></div>
+<ul>
+<li><strong>Camera:</strong> <code>all()</code> <code>follow(Leo)</code> <code>closeup(Leo)</code> <code>push(Leo)</code> <code>pull()</code> <code>pan(to=Leo)</code> <code>zoom(to=1.6)</code> <code>drone(down)</code> <code>shake()</code>. Without a camera line everybody stays in the picture. <code>cut=1</code> jumps.</li>
+<li><strong>Things:</strong> <code>car</code> <code>taxi</code> <code>van</code> <code>fire</code> <code>smoke</code>, or your own, drawn with <a href="cartoon-style.html#draw-your-own-thing"><code>design { }</code></a>.</li>
+<li><strong>Places:</strong> <code>grove</code> <code>river</code> <code>courtyard</code> <code>kailash</code> <code>svarga</code> <code>ocean</code> <code>sea</code> <code>beach</code> <code>deep</code>, with <code>day</code>, <code>evening</code> or <code>night</code>.</li>
+<li>One metre is 571 units, so a fast car starts far outside the picture.</li>
+</ul>
+<h2 id="before-you-say-it-is-finished">Before you say it is finished</h2>
+<ol>
+<li><code>check</code> says <code>ok</code>, and you have read its notes.</li>
+<li>You looked at pictures of several moments: nobody stands inside somebody else, people face the one they talk to, and every head is in the picture.</li>
+<li>Two people side by side do not make the same gesture at the same moment.</li>
+<li>There is a short pause before a mood changes, and the camera follows the people.</li>
+</ol>
+<p>There is no sound in the engine. Add a sound file with <code>--audio=sound.wav</code>.</p>
+<h2 id="ready-stories-to-change">Ready stories to change</h2>
+<p><a href="https://github.com/riponcm/CharAI/tree/main/stories"><code>stories/</code></a> has films in this language: a chase, a hungry zombie, a taxi on fire, a duel of two kings, and one that shows every feeling. Copy one, change the names and the words, and it is yours. The 206 short scenes in <code>stories/scenes/</code> use the <a href="https://github.com/riponcm/CharAI/blob/main/docs/other-styles/FIRST-SCRIPT.md">first script language</a>.</p>
+<nav class="g-next" aria-label="Previous and next">
+<a href="getting-started.html"><span>Previous</span>Get started</a>
+<a class="n" href="char-script.html"><span>Next</span>The first script language</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/SCRIPT.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#a-complete-film">A complete film</a></li>
+<li><a href="#who">Who</a></li>
+<li><a href="#what">What</a></li>
+<li><a href="#when">When</a></li>
+<li><a href="#camera-cars-and-fire">Camera, cars and fire</a></li>
+<li><a href="#before-you-say-it-is-finished">Before you say it is finished</a></li>
+<li><a href="#ready-stories-to-change">Ready stories to change</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-cartoon.webp" alt="Fifteen CharAI cartoon people side by side: a shopkeeper, children, a bike courier, Krishna, Shiva, Juno, Ganesha and a demon king" width="2400" height="500" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../cartoon/">Cartoon style</a></li><li><a href="../painted/">Painted people</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Engine: Apache 2.0. Characters: CC BY 4.0. Creators: free, credit optional. <a href="../guide/your-own-page.html#credit-charai-in-your-video">Companies and apps: credit required</a>.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>

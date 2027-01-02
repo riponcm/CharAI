@@ -1,43 +1,37 @@
 # AGENTS.md
 
-CharAI is a 2D character animation engine and agent skill. A person or an animal is one small data file, you direct them with a `.char` script, and the engine supplies skeleton, motion, physics, lip sync and contact. Characters only: no scenery. New-look people turn between side, three-quarter, front and back; animals are side view. **Read `SKILL.md` first**: it holds the procedures, a complete example film, the grammar and the fixes for common check failures.
+CharAI is a 2D character animation engine and agent skill. A person is one small data file, a film is a short script, and the engine supplies body, motion, faces, camera, cars and fire. **Using it? Read `SKILL.md` first.** This page is for working on the repository.
 
-## Four jobs (all in `SKILL.md`)
-
-| Job | Deeper reference |
+## Where things are
+| Folder | What is in it |
 | --- | --- |
-| Write a film (`.char` script); copy a ready scene first | `docs/other-styles/SCENES.md`, `docs/other-styles/AUTHORING.md` |
-| Draw a person or animal (data file) | `docs/other-styles/PEOPLE.md`, `docs/other-styles/ANIMALS-V2.md` (classic format: `docs/other-styles/CHARACTER.md`, `docs/other-styles/RIG.md`) |
-| Add an action | `docs/other-styles/ACTIONS.md` |
-| Embed or export | `docs/HOSTS.md` |
-
-Characters to reuse or customise (204 people, 31 animals and creatures) `docs/CHARACTERS.md`, the classic ones `docs/other-styles/CLASSIC.md`; speech `docs/other-styles/SPEECH.md`; pairs `docs/other-styles/PAIRS.md`; props `docs/other-styles/PROPS.md`; animals `docs/other-styles/ANIMALS.md`, `docs/other-styles/ANIMALS-OTHER.md`, `docs/other-styles/ANIMALS-MORE.md`; motion cases `docs/other-styles/cases/README.md`.
+| `characters/` | every ready person and animal, one file each: `cartoon/` `modern/` `painted/` `classic/` `animals/`, and `lena.js`, the file to copy |
+| `stories/` | scripts to copy; `scenes/` `films/` `examples/` use the first script language |
+| `src/` | the engine: `cartoon/` is the style and the script language of today; `core/` `modern/` `painted/` `extra/` are the other styles |
+| `dist/` | the finished engine files, built from `src/` and `characters/`. Never edit them by hand |
+| `docs/` | `SCRIPT.md`, `DRAW-A-PERSON.md` and `CARTOON.md` first; `other-styles/` for the rest |
+| `tools/` | the commands. `paths.cjs` knows where every website address is in the repository |
+| `tests/` | `npm test` |
+| `website/` | charai.dev. Most pages are made by `tools/site.cjs` and say so in their first lines |
 
 ## Commands
-
 ```
-node --test tests/*.cjs                 # test suite
-node tools/check.cjs stories/films/x            # check a film (or a .char file)
-node tools/sheet.cjs stories/films/x s.png      # contact sheet to look at
-node tools/skincheck.cjs characters/modern/x.js     # check a skin
-node tools/cast.cjs characters/modern/x.js x.png    # six-pose picture of a skin
-node tools/look.cjs x.png x stand:0,walk:1.45 --px=300   # chosen moments of a person, close up
-node tools/actioncheck.cjs src/actions/x.js # check an action
-npm run build                           # rebuild dist/char.js after editing src/
-npm run llms                            # regenerate llms.txt and llms-full.txt
-npm run characters                      # regenerate the character pages and tables
-npm run scenes                          # regenerate the scene index and pages from stories/scenes/*.char
-node tools/readme.cjs                   # refresh the scene grids in README.md
-node tools/site.cjs                     # rebuild the website: home, guide, films (watch/films.json), sitemap
+npm test                                         # every test
+npm run build                                    # dist/ again, after a change in src/ or characters/
+node tools/cartoon.cjs check x.char              # check a script, or a person: x.js
+node tools/cartoon.cjs look x.png x.js           # the character sheet of a person
+node tools/cartoon.cjs shot x.png x.char 1 4 8   # pictures of a film
+npm run site                                     # home page, guide, playground, films
+npm run characters                               # gallery pages and tables
+npm run scenes                                   # the scene index and its page
+npm run llms                                     # llms.txt and llms-full.txt
+npm run pages                                    # makes website/ complete, to open it on your computer
 ```
-
-Sheet, cast, render and export need puppeteer-core (`npm install` only if missing).
+`tools/body-lab.html` is a workshop page for the body: any person, any action, any side, with joints and a fault finder.
 
 ## Rules
-
-- Run the check and the tests before saying a job is done; look at the picture.
-- No scenery; do not claim untested host support.
-- A skin is plain data (`look: 'v2'`); never copy helper code.
+- Run the checks and the tests before you say a job is done, and **look at the picture**: hands, feet, faces.
+- New characters and new actions go into the Cartoon style. The other styles keep working as they are; change them only when asked.
+- Old scripts must keep working. `rig=old` must draw exactly as before.
+- No sound in the engine, no runtime dependencies. Do not claim host support that nobody tested.
 - The engine is Apache 2.0; the character files are CC BY 4.0. Credit is optional for creators. A company's video with a library character needs the credit line in its description, and an app must keep `LICENSE`, `LICENSE-CHARACTERS` and `NOTICE` (`docs/HOSTS.md`).
-- A new library character starts with the comment `MARK` from `tools/credit.cjs`; a test checks it.
-- Characters are a library: use one by name, or make a new skin that `extends` it. Add a character to `characters/modern/` or `characters/animals/`, then run `npm run characters`.

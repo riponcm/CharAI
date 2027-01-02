@@ -2,6 +2,8 @@
 
 Big expressive faces, clean dark outlines and lively hands. One small file describes a person; the engine draws every pose, plans every footstep and keeps the hands natural. You write what happens, in a short script.
 
+The whole language on one page: [SCRIPT.md](SCRIPT.md). This guide explains every word.
+
 Ready to use: 45 people and 5 animals.
 
 - Everyday people: `juno` `theo` `nila` `bashir` `ines` `gus` `tomo` `pia` `ada`
@@ -65,7 +67,7 @@ node tools/cartoon.cjs render morning.char morning.mp4
 `node tools/cartoon.cjs list` prints every word.
 
 ## The new body
-28 new people have a second kind of body: a skeleton with depth, which can be drawn from every side. They can turn their back, run away from the camera and come back, and they breathe and shift their weight when they wait. They follow the same script lines and share a scene with everybody else.
+All 45 people have a body with a skeleton with depth, which can be drawn from every side. They can turn their back, run away from the camera and come back, and they breathe and shift their weight when they wait. 
 
 - New people: `ada` `bashir` `gus` `ines` `nila` `pia` `theo` `tomo`
 - People from the film The Last Shutter: `dani` (bike courier) `leo` (the boy) `amara` (his mother) `yusuf` (shopkeeper) `grant` (officer) `moe` (cab driver) `otis` (food cart) `jun` (with the phone) `priya` `worker` (from under the street)
@@ -364,35 +366,11 @@ film.joints("Juno", 2.5);    // where her joints are in the 1920 x 1080 picture:
 `film.duration`, `film.problems` (mistakes), `film.notes` (things that may surprise you) and `film.says` (who speaks when) are ready at once. The same time always gives the same picture, so a video tool can ask for any frame. `CharCartoon.kit` holds the drawing functions for people who write code.
 
 ## Draw a new person
-Write one file, `lena.js`. The file name and the name after `CAST.` are the same, small letters only.
-```js
-CAST.lena = {
-  title: 'Lena the baker',
-  prop: { leg: 1.28, torso: 1.1, arm: 1.16, head: .95, wide: 1.08, belly: .4, neck: 6 },
-  skin: { c: '#E3A878', d: '#B97445' },
-  hair: { style: 'tied', c: '#7A3B1E', l: '#A85F35' }, tops: ['bun'], ear: 'hoop', earc: '#F6B62F',
-  face: { round: .5, eye: 1, lash: 1, brow: .8, nose: 1.05, lip: '#A33B3B', blush: .5 },
-  feet: 'shoe', shoe: { c: '#7B4B32', sole: '#F2E3C6' },
-  upper: { kind: 'top', c: '#5C8FBF', fold: '#416C96', band: '#F4E7CC', sleeve: 1 },
-  lower: { kind: 'skirt', c: '#F1E4CB', fold: '#CDB792', band: '#C4553B', band2: '#F1E4CB', belt: '#C4553B', flare: 40, long: .25 },
-  sash: { c: '#C4553B', fold: '#963C28', tail: 0 },
-  gait: { step: .55, tau: .6, amp: 16, dip: 5 }
-};
-```
+Copy `characters/lena.js`, change a few words, and look at the picture: [DRAW-A-PERSON.md](DRAW-A-PERSON.md) explains every part.
 ```
 node tools/cartoon.cjs check lena.js
 node tools/cartoon.cjs look lena.png lena.js
 ```
-`look` draws three views, a wave, a greeting, sitting, two steps and the face. Look at the hands, the standing pose and the face, change the file, and look again. Then put the file in a folder and use it: `actor Lena = cartoon lena at 0`, with `--people=<folder>`.
-
-- **Sizes (`prop`).** 1 is a child of about seven. Woman: `leg` 1.3, `torso` 1.08, `arm` 1.16, `head` .94, `limb` .92, `neck` 8. Man: `leg` 1.34, `torso` 1.18, `arm` 1.24, `head` .95, `hand` 1.1, `wide` 1.24, `limb` 1.12, `foot` 1.12, `neck` 6. Strong: `wide` 1.4, `limb` 1.3. `belly` goes from 0 to 2, `scale` changes the whole person. Heads stay large: that is the style.
-- **Colours.** `c` is the colour, `d` or `fold` a darker, warmer one for lines, `l` a lighter one for strands of hair.
-- **Face.** `round` cheeks 0 to 1, `eye` size, `lash` 0 to 2, `brow` thickness, `nose` 1 small to 1.4, `lip`, `blush` 0 to 1, `iris: ['#4A2614', '#7C4A22']`.
-- **Hair.** `curls` or `tied`, with `tops`: `bun`, `puff` or `peacock`. The other characters bring their own hair, for example `radha` (parting and braid) or `indra`.
-- **Clothes.** `upper`: leave it out for a bare chest, or `kind: 'top'` or `'choli'`. `sleeve`: 0 none, .55 above the elbow, 1 to the elbow, 1.62 below it, 1.95 to the wrist. `lower`: `kind` `'trousers'`, `'skirt'` or `'dhoti'`. `sash` is the cloth round the waist.
-- **Way of walking (`gait`).** `step` length, `tau` seconds for one step, `amp` arm swing, `dip` how much the body sinks, `sway`, `lean`. Children: quick and bouncy. Heavy people: short steps and `sway` 12.
-
-A new hairstyle, jewel or animal head is a drawing function in the same file. `src/cartoon/first-body/radha.js` is a complete example.
 
 ## What makes it look natural
 - An empty hand follows the line of its arm, with curled fingers. The engine does this. Do not give both people the same gesture side by side.
@@ -408,8 +386,8 @@ A new hairstyle, jewel or animal head is a drawing function in the same file. `s
 - Long skirts stay a little stiff when somebody runs.
 
 ## Credit
-The code is under Apache 2.0. The 22 characters and their sheets are under CC BY 4.0: a video that shows them needs this line in its description.
+The code is under Apache 2.0, the characters and their sheets under CC BY 4.0. For creators, credit is optional. A company or an app that shows our characters needs this line in the description:
 ```
 Characters: CharAI by riponcm, https://github.com/riponcm/CharAI (CC BY 4.0)
 ```
-A person you write yourself belongs to you. The story films keep all rights; see [NOTICE](../NOTICE).
+A person you draw yourself belongs to you. The story films keep all rights; see [NOTICE](../NOTICE).

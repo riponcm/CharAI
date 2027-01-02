@@ -63,9 +63,9 @@ test('cartoon: everybody and every animal can be drawn, in every place, action, 
   for (const w of C.walks()) draw(`film "t" 5s\nactor A = cartoon radha at 0\n0 A: walk(to=300, mood=${w})`, 1.4);
 });
 
-test('cartoon: the guide\'s script, person and lists are right', () => {
+test('cartoon: the guide\'s script and lists are right', () => {
   const md = norm(fs.readFileSync(repo('docs/CARTOON.md'), 'utf8')), f = C.film(/```\n(film [\s\S]*?)```/.exec(md)[1]); assert.deepStrictEqual([...f.problems, ...f.notes], []);
-  const person = new Function('CAST', /```js\n(CAST\.lena[\s\S]*?)```/.exec(md)[1] + ';return CAST.lena')({}); assert.deepStrictEqual(C.check('lena', person), []);
+  for (const n of ['juno', 'shiva']) assert.deepStrictEqual(C.check(n, C.config(n)), []);   // the first body; people for the body of today: tests/own-person.test.cjs
   const list = md.slice(md.indexOf('### Actions'), md.indexOf('- Short gestures')); for (const a of C.actions()) assert.ok(list.includes('`' + a + '`') || ['go', 'love', 'walk', 'run', 'turn', 'face', 'say'].includes(a), `docs/CARTOON.md does not name ${a}`);
 });
 

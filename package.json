@@ -30,13 +30,14 @@
     "url": "https://github.com/riponcm/CharAI/issues"
   },
   "scripts": {
-    "build": "node tools/build.cjs",
+    "build": "node tools/build.cjs && node tools/painted-build.cjs && node tools/cartoon-build.cjs && node tools/all-build.cjs",
     "test": "node --test tests/*.cjs",
     "llms": "node tools/llms.cjs",
     "characters": "node tools/characters.cjs",
     "scenes": "node tools/scenes.cjs",
     "playground": "node tools/playground.cjs",
-    "site": "node tools/site.cjs"
+    "site": "node tools/site.cjs",
+    "pages": "node tools/pages.cjs"
   },
   "devDependencies": {
     "puppeteer-core": "^26.3.0"

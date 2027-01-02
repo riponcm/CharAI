@@ -16,7 +16,11 @@ const PAGES = [
     h1: 'Get started with CharAI', title: 'Get started with 2D animation | CharAI guide',
     desc: 'Three ways to start with CharAI: use the skill in Claude Code, run the engine yourself, or put characters in your own page, with each command.',
     lead: 'This page shows how to install CharAI and make a first result. There are three paths: the Claude Code skill, the engine on its own, and characters in your own page or tool.' },
-  { slug: 'char-script', group: 'Direct', nav: 'The .char script', src: 'docs/other-styles/AUTHORING.md', about: 'Every line of a script: actors, timing, actions, camera and captions.',
+  { slug: 'write-a-script', group: 'Direct', nav: 'Write a script', src: 'docs/SCRIPT.md', about: 'The whole script language on one page: who, what, when, camera, cars and fire.',
+    h1: 'Write a script', title: 'Write a 2D animation script | CharAI guide',
+    desc: 'The CharAI script language on one page: actors, actions, scenes, feelings, camera, cars and fire, with a complete short film to copy and change.',
+    lead: 'A CharAI film is a short text file that says who is there, what they do and when. This page shows the whole language with one complete film, and how to check it and make a video.' },
+  { slug: 'char-script', group: 'Direct', nav: 'The first script language', src: 'docs/other-styles/AUTHORING.md', about: 'Every line of a script: actors, timing, actions, camera and captions.',
     h1: 'Write a .char script', title: 'Animation script syntax (.char) | CharAI guide',
     desc: 'How to write a .char animation script: header lines, timing, actor and animal calls, camera moves, captions, sets and the commands that check it.',
     lead: 'A .char script is a text file that says who is in a film, what they do and when. This page gives its grammar, every actor, puppet and camera call, and the commands that check and render it.' },
@@ -36,17 +40,21 @@ const PAGES = [
     h1: 'Props', title: 'Objects characters can hold | CharAI guide',
     desc: 'How props work in CharAI: draw an object once, then pick it up, carry it, sit on it, knock on it, hand it over or throw it from a script line.',
     lead: 'A prop is an object in one file that characters can pick up, carry, sit on, knock on, hand over or throw. This page gives the fields of that file and the script lines that use it.' },
-  { slug: 'long-films', group: 'Direct', nav: 'Long films', src: 'SKILL.md', about: 'Keep the same character through many short scenes and join them.',
+  { slug: 'long-films', group: 'Direct', nav: 'Long films', src: 'docs/other-styles/FIRST-SCRIPT.md', about: 'Keep the same character through many short scenes and join them.',
     h1: 'One character through a long film', title: 'Keep one character across scenes | CharAI guide',
     desc: 'Keep the same cartoon character through a long video: write short scenes and join them with ffmpeg, or use one script with camera cuts.',
     lead: 'To keep one character through a long film, keep one character file and write the film as many short scenes. This page shows two ways to do it, both tried.' },
-  { slug: 'make-a-person', group: 'Draw', nav: 'Make a person', src: 'docs/other-styles/PEOPLE.md', about: 'One small data file: sizes, face, hair and clothes by name.',
+  { slug: 'draw-a-person', group: 'Draw', nav: 'Draw a person', src: 'docs/DRAW-A-PERSON.md', about: 'Copy one small file, change a few words, and look at the character sheet.',
+    h1: 'Draw a new person', title: 'Draw your own 2D character | CharAI guide',
+    desc: 'Make your own 2D cartoon character from one small text file: body, face, hair, clothes and walk, with a checker and a character sheet from every side.',
+    lead: 'A person in CharAI is one small text file, and the engine draws every pose and side from it. This page shows the file to copy, every part you can change, and how to look at the result.' },
+  { slug: 'make-a-person', group: 'Draw', nav: 'Modern people', src: 'docs/other-styles/PEOPLE.md', about: 'One small data file: sizes, face, hair and clothes by name.',
     h1: 'Make a new person', title: 'Make a 2D cartoon character | CharAI guide',
     desc: 'Design a 2D cartoon person in one small file: body sizes, face, hair, hats, clothes, shoes and colours, then check the file and look at the picture.',
     lead: 'A person in CharAI is one small data file that names sizes, colours, face, hair and clothes. This page shows every field and how to check the result; the engine draws and moves the body.' },
-  { slug: 'cartoon-style', group: 'Draw', nav: 'The cartoon style', src: 'docs/CARTOON.md', about: 'Big expressions, lively hands, planned footsteps, and 22 ready characters.',
+  { slug: 'cartoon-style', group: 'Draw', nav: 'The cartoon style', src: 'docs/CARTOON.md', about: 'Big expressions, lively hands, planned footsteps, and 50 ready characters.',
     h1: 'The cartoon style', title: 'Make a 2D cartoon with AI and code | CharAI guide',
-    desc: 'Make a 2D cartoon from a short script: 22 ready characters, ten walks, over fifty actions and many faces, plus how to draw your own person and render a video.',
+    desc: 'Make a 2D cartoon from a short script: 50 ready characters, ten walks, over fifty actions and many faces, plus how to draw your own person and render a video.',
     lead: 'The cartoon style is a drawing style in CharAI with expressive faces, clean outlines and lively hands. This page shows how to write a scene, how to describe a new person, and what is not possible yet.' },
   { slug: 'painted-people', group: 'Draw', nav: 'Painted people', src: 'docs/other-styles/PAINTED.md', about: 'Natural proportions and painted light, from one small text file.',
     h1: 'Painted people', title: 'Natural 2D people for animation | CharAI guide',
@@ -78,8 +86,8 @@ const PAGES = [
     lead: 'This page lists what is known to be wrong, missing or untested in CharAI. Read it before you plan a film around something unusual.' },
 ].map(p => ({ ...p, file: `guide/${p.slug}.html` }));
 
-// long-films shows one section of SKILL.md, so SKILL.md as a whole stays a GitHub link.
-const BY_SRC = new Map(PAGES.filter(p => p.src && p.src !== 'SKILL.md').map(p => [p.src, p.file]));
+// long-films shows one section of FIRST-SCRIPT.md, so that guide as a whole stays a GitHub link.
+const BY_SRC = new Map(PAGES.filter(p => p.src && p.src !== 'docs/other-styles/FIRST-SCRIPT.md').map(p => [p.src, p.file]));
 const pageOf = f => BY_SRC.get(path.posix.normalize(String(f))) || null;
 
 const read = f => fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n');
@@ -293,11 +301,11 @@ function longFilms() {
 
 ## One character, a long film
 
-${section('SKILL.md', 'One character, a long film')}
+${section('docs/other-styles/FIRST-SCRIPT.md', 'One character, a long film')}
 
 ## A finished example
 
-Mia and Rex is one minute long, with 12 scenes and six characters. [Watch Mia and Rex](${SITE}watch/mia-and-rex.html). Its scripts are in [stories/films/mia-and-rex](stories/films/mia-and-rex).`, 'SKILL.md');
+Mia and Rex is one minute long, with 12 scenes and six characters. [Watch Mia and Rex](${SITE}watch/mia-and-rex.html). Its scripts are in [stories/films/mia-and-rex](stories/films/mia-and-rex).`, 'docs/other-styles/FIRST-SCRIPT.md');
   return { body: html, headings };
 }
 

@@ -1,6 +1,6 @@
 // Builds every readme graphic in docs/img (header SVG, buttons, badges, feature cards, contribute card), light and dark.
 // Usage (from the engine folder):  node docs/img/src/gfx-build.cjs [header|buttons|cards|contribute|star|all] [--only=<slug>]
-// Card and header backdrops are drawn in a headless browser; the characters come from films/header-* and films/card-*
+// Card and header backdrops are drawn in a headless browser; the characters come from stories/films/header-* and stories/films/card-*
 // through tools/webploop.cjs, which lays them over the backdrop and writes a 30 fps animated WebP.
 const fs = require('node:fs'), path = require('node:path'), { spawnSync } = require('node:child_process');
 const { launch } = require('../../../tools/render.cjs');
@@ -69,7 +69,7 @@ const header = (c) => {
 // ---- the star card ----
 const star = (c) => ({ css: `h2{position:absolute;left:60px;top:76px;font-size:50px;font-weight:500;letter-spacing:-1px}.mark{position:absolute;left:60px;top:58px;width:40px;height:4px}
 .sub{position:absolute;left:62px;top:146px;font-size:20px;line-height:1.45;color:${c.sec};width:520px}.ground{height:40px}`,
-  html: '<i class=mark></i><h2>Star it. Share it.</h2><div class=sub>235 characters, free to use in your films.<br>A star helps the next film maker find them.</div><div class=ground></div>' });
+  html: '<i class=mark></i><h2>Star it. Share it.</h2><div class=sub>336 characters, free to use in your films.<br>A star helps the next film maker find them.</div><div class=ground></div>' });
 
 // ---- backdrops (HTML screenshots with transparent corners): card surface, hairline, radius 14, one ink ground line ----
 const base = (c, W, H, extra) => `<!doctype html><meta charset=utf-8><style>*{box-sizing:border-box;margin:0}html,body{width:${W}px;height:${H}px;background:transparent;font-family:${FONT};color:${c.ink};overflow:hidden}
@@ -102,15 +102,15 @@ async function shot(browser, c, W, H, parts, out) {
 // ---- the animated items ----
 const CARD = { W: 420, H: 260, cx: 430, cy: 372 };   // card 420x260 shows film pixels x 430..850, y 372..632 (ground at y 600 = card y 228)
 const ITEMS = [
-  { id: 'bodies', out: 'feature-any-body-from-numbers', title: 'Any body from numbers', film: 'films/card-bodies', from: 0, to: 3 },
-  { id: 'physics', out: 'feature-physics-that-settles', title: 'Physics that settles', film: 'films/card-physics', from: 0, to: 4 },
-  { id: 'moods', out: 'feature-moods-change-the-walk', title: 'Moods change the walk', film: 'films/card-moods', from: 1.9667, to: 5.9, inject: 'inject-moods.js' },
-  { id: 'speech', out: 'feature-speech-and-lip-sync', title: 'Speech and lip sync', film: 'films/card-speech', from: 0, to: 3.2, crop: '430,222,420,260', noGround: true },
-  { id: 'touch', out: 'feature-characters-that-touch', title: 'Characters that touch', film: 'films/card-touch', from: 0, to: 4 },
-  { id: 'script', out: 'feature-one-line-of-script', title: 'One line of script', film: 'films/card-script', from: 0, to: 4, inject: 'inject-script.js' },
-  { id: 'header', out: 'header', W: 1280, H: 360, film: 'films/header', crop: '0,360,1280,360', from: 0, to: 8, fps: 24, q: 76, back: header },
-  { id: 'star', out: 'star', W: 1280, H: 300, film: 'films/card-star', crop: '0,340,1280,300', from: 0, to: 5, fps: 20, q: 58, inject: 'inject-star.js', back: star },
-  { id: 'contribute', out: 'contribute', W: 1280, H: 300, film: 'films/header-contribute', crop: '0,324,1280,300', from: 0, to: 5.2, q: 62, back: contribute },
+  { id: 'bodies', out: 'feature-any-body-from-numbers', title: 'Any body from numbers', film: 'stories/films/card-bodies', from: 0, to: 3 },
+  { id: 'physics', out: 'feature-physics-that-settles', title: 'Physics that settles', film: 'stories/films/card-physics', from: 0, to: 4 },
+  { id: 'moods', out: 'feature-moods-change-the-walk', title: 'Moods change the walk', film: 'stories/films/card-moods', from: 1.9667, to: 5.9, inject: 'inject-moods.js' },
+  { id: 'speech', out: 'feature-speech-and-lip-sync', title: 'Speech and lip sync', film: 'stories/films/card-speech', from: 0, to: 3.2, crop: '430,222,420,260', noGround: true },
+  { id: 'touch', out: 'feature-characters-that-touch', title: 'Characters that touch', film: 'stories/films/card-touch', from: 0, to: 4 },
+  { id: 'script', out: 'feature-one-line-of-script', title: 'One line of script', film: 'stories/films/card-script', from: 0, to: 4, inject: 'inject-script.js' },
+  { id: 'header', out: 'header', W: 1280, H: 360, film: 'stories/films/header', crop: '0,360,1280,360', from: 0, to: 8, fps: 24, q: 76, back: header },
+  { id: 'star', out: 'star', W: 1280, H: 300, film: 'stories/films/card-star', crop: '0,340,1280,300', from: 0, to: 5, fps: 20, q: 58, inject: 'inject-star.js', back: star },
+  { id: 'contribute', out: 'contribute', W: 1280, H: 300, film: 'stories/films/header-contribute', crop: '0,324,1280,300', from: 0, to: 5.2, q: 62, back: contribute },
 ];
 async function animated(browser, which, only) {
   for (const it of ITEMS) {

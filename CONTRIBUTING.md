@@ -6,13 +6,15 @@ First, get it running: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
 ## Ways to contribute
 
-**Draw a character.** The characters are a library of examples, free to reuse and customise, under CC BY 4.0 (`docs/CHARACTERS.md`). A new one should add something the existing ones do not (age, build, clothes, culture, an animal). For a person read `docs/other-styles/PEOPLE.md`, for an animal `docs/other-styles/ANIMALS-V2.md`. Make `characters/modern/<name>.js`. Check: `node tools/skincheck.cjs characters/modern/<name>.js`. Show: `node tools/cast.cjs characters/modern/<name>.js name.png`, scale it to 960 px wide into `docs/img/characters/<name>.png`, add a line for it to the roster in `tools/characters.cjs` and run `node tools/characters.cjs`; put the cast sheet in your pull request.
+**Draw a character.** The characters are a library of examples, free to reuse and customise, under CC BY 4.0 (`docs/CHARACTERS.md`). A new one should add something the existing ones do not (age, build, clothes, culture). New people are drawn in the Cartoon style: read [docs/DRAW-A-PERSON.md](docs/DRAW-A-PERSON.md), copy `characters/lena.js` to `characters/cartoon/<name>.js`, and put your name in a comment in the first line. Check: `node tools/cartoon.cjs check characters/cartoon/<name>.js`. Show: `node tools/cartoon.cjs look <name>.png characters/cartoon/<name>.js`, and put the picture in your pull request. We add it to the gallery.
+
+**Draw an object.** A car, a lamp, a rocket: write a `design { }` ([how](docs/CARTOON.md#draw-your-own-thing)) in a short script in `stories/`, and attach a picture.
+
+**No time to draw?** [Suggest a character](https://github.com/riponcm/CharAI/issues/new) in a few words.
 
 **Add an action.** Read `docs/other-styles/ACTIONS.md`. Make `src/actions/<name>.js`, a few key poses. Check: `node tools/actioncheck.cjs src/actions/<name>.js`. Show: `node tools/action.cjs <name> strip.png` on two or three different bodies, and attach the strip.
 
-**Write a scene.** A short film of 5 seconds or less in `stories/scenes/<name>.char` (name it after its character, or `pair-`, `carry-`, `stumble-`, `listen-`, `wild-`). Check it, make a sheet, look at it.
-
-**Write an example film.** Read `docs/other-styles/AUTHORING.md` and `stories/examples/README.md`. Make `stories/examples/<name>.char`, one file, ideally showing something the others do not. Check: `node tools/check.cjs stories/examples/<name>.char`. Show: `node tools/sheet.cjs stories/examples/<name>.char sheet.png --n=8`, or a short clip.
+**Write a story.** Read [docs/SCRIPT.md](docs/SCRIPT.md) and make `stories/<name>.char`, ideally showing something the others do not. Check: `node tools/cartoon.cjs check stories/<name>.char`. Show: `node tools/cartoon.cjs shot story.png stories/<name>.char 1 4 8 12`, and attach the picture.
 
 **Fix a known issue.** Pick one from `docs/KNOWN-ISSUES.md` and say in an issue that you are on it. Add a test if the fix can be tested. Show a before and after picture.
 

@@ -2,7 +2,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/header-dark.webp"><img src="https://charai.dev/docs/img/header-light.webp" alt="CharAI: draw a character once, direct it with a script. A girl in a yellow raincoat runs in with her dog, turns to the camera and waves." width="1280"></picture>
 </p>
 
-<p align="center"><a href="#get-started-in-three-steps"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/btn-quick-start-dark.svg"><img src="https://charai.dev/docs/img/btn-quick-start-light.svg" alt="Quick start"></picture></a><a href="#all-206-scenes"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/btn-gallery-dark.svg"><img src="https://charai.dev/docs/img/btn-gallery-light.svg" alt="Gallery"></picture></a><a href="#what-it-saves"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/btn-evidence-dark.svg"><img src="https://charai.dev/docs/img/btn-evidence-light.svg" alt="Evidence"></picture></a><a href="docs/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/btn-docs-dark.svg"><img src="https://charai.dev/docs/img/btn-docs-light.svg" alt="Docs"></picture></a><a href="SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/btn-agent-skill-dark.svg"><img src="https://charai.dev/docs/img/btn-agent-skill-light.svg" alt="Agent skill"></picture></a></p>
+<p align="center"><a href="#get-started"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/btn-quick-start-dark.svg"><img src="https://charai.dev/docs/img/btn-quick-start-light.svg" alt="Quick start"></picture></a><a href="#films"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/btn-gallery-dark.svg"><img src="https://charai.dev/docs/img/btn-gallery-light.svg" alt="Gallery"></picture></a><a href="#what-it-saves"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/btn-evidence-dark.svg"><img src="https://charai.dev/docs/img/btn-evidence-light.svg" alt="Evidence"></picture></a><a href="docs/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/btn-docs-dark.svg"><img src="https://charai.dev/docs/img/btn-docs-light.svg" alt="Docs"></picture></a><a href="SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/btn-agent-skill-dark.svg"><img src="https://charai.dev/docs/img/btn-agent-skill-light.svg" alt="Agent skill"></picture></a></p>
 
 <p align="center">
   <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/badge-apache-2-dark.svg"><img src="https://charai.dev/docs/img/badge-apache-2-light.svg" alt="Apache 2.0"></picture></a>
@@ -14,32 +14,213 @@
 
 Your AI agent describes a person or an animal in one small file. You direct it with a short text script. CharAI does the acting: walking, running, talking, hugging, carrying, moods, and hair and clothes that swing and settle. It is open source, runs in any browser, and works as a Claude Code skill.
 
-**[Try it in your browser](https://charai.dev/playground/)** · **[Watch the films](https://charai.dev/watch/)** · **[Read the guide](https://charai.dev/guide/)** · **[Get started](#get-started-in-three-steps)**
+**[Try it in your browser](https://charai.dev/playground/)** · **[Watch the films](https://charai.dev/watch/)** · **[Read the guide](https://charai.dev/guide/)** · **[Get started](#get-started)**
 
-## New: the cartoon style
+<a href="https://charai.dev/media/this-is-charai.mp4"><img src="https://charai.dev/docs/img/readme/this-is-charai.webp" width="100%" alt="This is CharAI, a 25-second promo of the 2D animation engine with the code under every shot: a walk with a drone camera, a turn to every side, a chase at full speed, a sword fight, a taxi crash with fire, close-ups of feelings and a dance"></a>
 
-<a href="https://charai.dev/watch/meet-the-cartoon-style.html"><img src="https://charai.dev/cartoon/cartoon-style.webp" width="100%" alt="The cartoon style in motion: Juno walks in and waves, seven people walk in their own way, faces change on the beat, and a short script turns into a scene"></a>
+**Every shot above is a few lines of text.** This is the whole chase:
 
-Big faces, lively hands and planned footsteps: 17 people and 5 animals, each one drawn by a small file. You write who does what, and they walk, talk, laugh, fight and dance.
+```
+film "The Chase"
+place grove day
 
-**[Watch it with music](https://charai.dev/watch/meet-the-cartoon-style.html)** · **[Try it live](https://charai.dev/cartoon/)** · **[See every character sheet](https://charai.dev/gallery/characters.html#cartoon)** · **[How to use it](docs/CARTOON.md)**
+actor Nila { who = cartoon nila     x = 0 }
+actor Zed  { who = cartoon builder  x = -640   look = zombie }
+actor Zoe  { who = cartoon nurse    x = -1060  look = zombie }
+
+scene "Run" 3s {
+  0  camera: follow(Nila)
+  0  Nila: run(to=20000, speed=sprint, emotion=afraid, start=go, end=go)
+  0  Zed:  run(to=20000, speed=6.45, start=go, end=go)
+  0  Zoe:  run(to=20000, speed=6.5, start=go, end=go)
+}
+```
+
+Change `nila` to `dani`, `grove` to `beach` or `afraid` to `laugh`, and you have a new shot.
+
+<details>
+<summary><b>The complete script of this film: 7 shots, 25 seconds</b></summary>
+<br>
+
+```
+film "This is CharAI"
+
+# ---- who
+actor Juno  { who = cartoon juno, colors { top = red, trousers = navy } }
+actor Dani  { who = cartoon dani }
+actor Leo   { who = cartoon leo }
+actor Theo  { who = cartoon theo }
+actor Nila  { who = cartoon nila }
+actor Amara { who = cartoon amara }
+actor Indra { who = cartoon indra }
+actor King  { who = cartoon asuraking }
+actor Zed   { who = cartoon builder, look = zombie }
+actor Zoe   { who = cartoon nurse, look = zombie }
+# ---- a thing of our own: the flash of a hit
+design flash {
+  path("M0 -150 L34 -46 L140 -60 L58 10 L96 120 L0 54 L-96 120 L-58 10 L-140 -60 L-34 -46 Z", fill=main)
+  path("M0 -84 L18 -24 L78 -30 L32 8 L52 66 L0 32 L-52 66 L-32 8 L-78 -30 L-18 -24 Z", fill=white)
+}
+thing Hit = flash at 90 color=yellow
+thing Cab = taxi at -4300 far=1.5
+thing Van = van at 1150 facing left far=1.5
+
+scene "Drone" 3.4s {
+  place beach evening
+  put Juno at -1050 facing right
+  put Leo at 330 facing left
+  put Dani at 720 facing left
+  0    camera: drone(down, to=170, zoom=0.86, from=-500, for=3)
+  0    Juno: walk(to=-70, emotion=happy, start=go)
+  1.3  Leo: jump(emotion=excited)
+  1.7  Dani: wave(emotion=happy)
+}
+
+scene "Every side" 3.2s {
+  place courtyard day
+  put Dani at 0 facing right
+  0    camera: at(0, zoom=0.9, cut=1)
+  0    Dani: turn(to=back)
+  then Dani: turn(to=front)
+  then Dani: hips(emotion=proud)
+}
+
+scene "Chase" 3s {
+  place grove day
+  put Nila at 0 facing right
+  put Zed at -640 facing right
+  put Zoe at -1060 facing right
+  0    camera: follow(Nila, cut=1)
+  0    Nila: run(to=20000, speed=sprint, emotion=afraid, start=go, end=go)
+  0    Zed: run(to=20000, speed=6.45, start=go, end=go)
+  0    Zoe: run(to=20000, speed=6.5, start=go, end=go)
+}
+
+scene "Fight" 4s {
+  place kailash evening
+  put Indra at -325 facing right
+  put King at 305 facing left
+  0    camera: at(0, zoom=0.73, cut=1)
+  put Hit at 70
+  0    Hit: hide()
+  0    Hit: move(up=640, for=0.1)
+  0.75 Hit: show()
+  0.95 Hit: hide()
+  1.5  Hit: move(to=-140, up=730, for=0.1)
+  2.5  Hit: show()
+  2.7  Hit: hide()
+  2.9  Hit: move(to=70, up=600, for=0.1)
+  3.2  Hit: show()
+  3.4  Hit: hide()
+  0    Indra: windup(item=sword, for=0.4, emotion=angry)
+  0    King: guard(item=mace, hand=both, emotion=angry)
+  0.5  Indra: strike(item=sword)
+  0.6  King: block(item=mace, hand=both)
+  0.8  camera: shake(power=0.6, for=0.4)
+  1.4  King: windup(item=mace, hand=both, for=0.5)
+  2.0  King: strike(item=mace, hand=both)
+  2.0  Indra: block(item=sword)
+  2.5  camera: shake(power=1, for=0.5)
+  2.9  Indra: strike(item=sword)
+  3.0  King: stagger()
+}
+
+scene "Crash" 3.4s {
+  place courtyard evening
+  put Leo at 620 facing left
+  put Amara at 980 facing left
+  0    camera: at(380, zoom=0.66, cut=1)
+  0    Cab: drive(to=Van, speed=14, start=go, end=crash)
+  0.3  Leo, Amara: startle(at=Cab)
+  then camera: shake(power=1)
+  then Cab: burn()
+}
+
+scene "Feelings" 3.8s {
+  place beach day
+  put Leo at -900 facing right
+  put Amara at 900 facing left
+  0    camera: closeup(Leo, zoom=2.5, cut=1)
+  0    Leo: emotion(afraid)
+  0.9  Leo: emotion(laugh)
+  1.0  Amara: emotion(cry)
+  1.9  camera: closeup(Amara, zoom=2.5, cut=1)
+  2.6  Amara: emotion(happy)
+}
+
+scene "Together" 4.6s {
+  place courtyard day
+  put Leo at -860 facing right
+  put Dani at -430 facing right
+  put Juno at 0 facing right
+  put Theo at 430 facing left
+  put Nila at 830 facing left
+  0    camera: at(0, zoom=0.86, cut=1)
+  0    Juno: turn(to=front)
+  0.5  Juno: dance()
+  0    Leo: loop { jump(emotion=excited) }
+  0    Dani: wave(emotion=happy, for=2)
+  then Dani: clap(emotion=happy, for=3)
+  0    Theo: clap(emotion=happy, for=2)
+  then Theo: cheer()
+  0    Nila: cheer()
+  1.5  camera: drone(up, to=0, for=3)
+}
+```
+
+</details>
+
+<br>
+
+| CharAI in short | |
+| --- | --- |
+| **Draw once** | 336 ready characters in [four styles](#styles), or [your own](#make-your-own) in one small file |
+| **Direct with text** | `Juno: walk(to=300, emotion=happy)` and the engine plans every step. [The script](#script) |
+| **The engine acts** | Footsteps, weight, hands, faces, lip sync, hair and cloth, camera, cars, fire and smoke |
+| **You get** | A web page, MP4, transparent WebM and ProRes, or a PNG sequence |
+| **For** | Film makers, teachers, game makers, and AI agents that read [`SKILL.md`](SKILL.md) |
+
+<br>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/readme/chapter-watch-dark.svg"><img src="https://charai.dev/docs/img/readme/chapter-watch-light.svg" width="100%" alt="Chapter 1, Watch: the films, the four styles and the characters"></picture></p>
+
+<a id="films"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-film.svg" width="28" height="28" align="top" alt=""> Films made with CharAI
+
+<a href="https://youtu.be/wxyQ1k1nRzw"><img src="https://charai.dev/docs/img/readme/the-last-shutter.webp" width="100%" alt="The Last Shutter, a 2D animated zombie short film: a city street at sunset, people running, a taxi crash, a boy and a courier on a bike, and a shop shutter held open"></a>
+
+**[The Last Shutter, Part 1](https://youtu.be/wxyQ1k1nRzw)** · 2 minutes 36 seconds, with voices, in 4K on YouTube. A city locks its doors, and a boy knows a secret knock. Dani, Leo, Amara and Yusuf are in the library, so you can direct them yourself. The city, its lighting and its camera were drawn in code for this film only.
+
+Every picture below plays by itself. Click one to watch the whole film with sound.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://charai.dev/watch/why-is-shivas-throat-blue.html"><img src="https://charai.dev/site/img/film-why-is-shivas-throat-blue.jpg" width="100%" alt="Why Is Shiva's Throat Blue?"></a><br><b><a href="https://charai.dev/watch/why-is-shivas-throat-blue.html">Why Is Shiva's Throat Blue?</a></b><br>98 seconds, with voices</td>
-<td width="33%" valign="top"><a href="https://charai.dev/watch/the-butter-pot.html"><img src="https://charai.dev/site/img/film-the-butter-pot.jpg" width="100%" alt="The Butter Pot"></a><br><b><a href="https://charai.dev/watch/the-butter-pot.html">The Butter Pot</a></b><br>48 seconds, no words needed</td>
-<td width="33%" valign="top"><a href="https://charai.dev/watch/the-shy-calf.html"><img src="https://charai.dev/site/img/film-the-shy-calf.jpg" width="100%" alt="The Shy Calf"></a><br><b><a href="https://charai.dev/watch/the-shy-calf.html">The Shy Calf</a></b><br>50 seconds, no words needed</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/why-is-shivas-throat-blue.html"><img src="https://charai.dev/docs/img/readme/film-throat.webp" width="100%" alt="Moving preview of Why Is Shiva's Throat Blue: gods and asuras pull a great snake to churn the sea"></a><br><b><a href="https://charai.dev/watch/why-is-shivas-throat-blue.html">Why Is Shiva's Throat Blue?</a></b><br>98 seconds, with voices</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/the-butter-pot.html"><img src="https://charai.dev/docs/img/readme/film-butter.webp" width="100%" alt="Moving preview of The Butter Pot: little Krishna climbs up to a pot of butter and Radha catches him"></a><br><b><a href="https://charai.dev/watch/the-butter-pot.html">The Butter Pot</a></b><br>48 seconds, no words needed</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/the-shy-calf.html"><img src="https://charai.dev/docs/img/readme/film-calf.webp" width="100%" alt="Moving preview of The Shy Calf: Krishna plays the flute and a calf runs off with it"></a><br><b><a href="https://charai.dev/watch/the-shy-calf.html">The Shy Calf</a></b><br>50 seconds, no words needed</td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="https://charai.dev/watch/how-people-walk.html"><img src="https://charai.dev/site/img/film-how-people-walk.jpg" width="100%" alt="How people walk"></a><br><b><a href="https://charai.dev/watch/how-people-walk.html">How people walk</a></b><br>One walk, five moods</td>
-<td width="33%" valign="top"><a href="https://charai.dev/watch/juno-goes-dancing.html"><img src="https://charai.dev/site/img/film-juno-goes-dancing.jpg" width="100%" alt="Juno goes dancing"></a><br><b><a href="https://charai.dev/watch/juno-goes-dancing.html">Juno goes dancing</a></b><br>A walk, a run and a disco</td>
-<td width="33%" valign="top"><a href="https://charai.dev/gallery/characters.html#cartoon"><img src="https://charai.dev/cartoon/lineup.jpg" width="100%" alt="Ten of the cartoon characters standing together in a village"></a><br><b><a href="https://charai.dev/gallery/characters.html#cartoon">Meet the characters</a></b><br>Sheets with faces, hands and colours</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/how-people-walk.html"><img src="https://charai.dev/docs/img/readme/film-walk.webp" width="100%" alt="Moving preview of How people walk: Juno walks calm, angry, and a family walks together"></a><br><b><a href="https://charai.dev/watch/how-people-walk.html">How people walk</a></b><br>One walk, five moods</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/juno-goes-dancing.html"><img src="https://charai.dev/docs/img/readme/film-juno.webp" width="100%" alt="Moving preview of Juno goes dancing: a run, then disco moves under a mirror ball"></a><br><b><a href="https://charai.dev/watch/juno-goes-dancing.html">Juno goes dancing</a></b><br>A walk, a run and a disco</td>
+<td width="33%" valign="top"><a href="https://charai.dev/watch/the-firefly.html"><img src="https://charai.dev/docs/img/readme/film-firefly.webp" width="100%" alt="Moving preview of The Firefly: a girl above a city at dusk reaches for a firefly while a cat watches"></a><br><b><a href="https://charai.dev/watch/the-firefly.html">The Firefly</a></b><br>The film where Mia began</td>
 </tr>
 </table>
 
-CharAI has four looks: the normal one below, this cartoon style, [painted people](#painted-people) and the [classic characters](docs/other-styles/CLASSIC.md) from version 1.
+<table>
+<tr>
+<td width="25%" valign="top"><a href="https://charai.dev/watch/dhuk-dhuk.html"><img src="https://charai.dev/docs/img/readme/film-dhuk.webp" width="100%" alt="Moving preview of Dhuk Dhuk: two students meet under red flowers, at a tea stall and in the rain"></a><br><b><a href="https://charai.dev/watch/dhuk-dhuk.html">Dhuk Dhuk</a></b><br>A love story, 90 seconds</td>
+<td width="25%" valign="top"><a href="https://charai.dev/watch/the-last-bit-of-pencil.html"><img src="https://charai.dev/docs/img/readme/film-pencil.webp" width="100%" alt="Moving preview of The Last Bit of Pencil: a stick figure draws himself a friend"></a><br><b><a href="https://charai.dev/watch/the-last-bit-of-pencil.html">The Last Bit of Pencil</a></b><br>Stick figures, part 1</td>
+<td width="25%" valign="top"><a href="https://charai.dev/watch/the-wrong-end.html"><img src="https://charai.dev/docs/img/readme/film-wrong.webp" width="100%" alt="Moving preview of The Wrong End: Max and Rita find out what an eraser does"></a><br><b><a href="https://charai.dev/watch/the-wrong-end.html">The Wrong End</a></b><br>Stick figures, part 2</td>
+<td width="25%" valign="top"><a href="https://charai.dev/watch/the-universe-in-his-mouth.html"><img src="https://charai.dev/docs/img/readme/film-universe.webp" width="100%" alt="Moving preview of The Universe in His Mouth: a mother looks into her son's mouth and sees the sky"></a><br><b><a href="https://charai.dev/watch/the-universe-in-his-mouth.html">The Universe in His Mouth</a></b><br>A mother and little Krishna</td>
+</tr>
+</table>
 
-## The films that set the look
+**[All films](https://charai.dev/watch/)** · **[The YouTube channel](https://www.youtube.com/@CharAIFilms)** · **[Show your own film](https://github.com/riponcm/CharAI/discussions)**
+
+<details>
+<summary><b>The films that set the look: The Firefly, Natural walk and Rooftop party</b></summary>
+<br>
 
 <table>
 <tr>
@@ -69,39 +250,30 @@ The scenery and lighting were drawn for these films only. CharAI animates the ch
 </tr>
 </table>
 
-## One character, every scene
+</details>
 
-<p align="center">
-  <a href="docs/other-styles/SCENES.md#mia"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/one-character-dark.webp"><img src="https://charai.dev/docs/img/one-character-light.webp" alt="One character, every scene: ten short clips of the same girl playing at once, each made by a script of about 240 bytes" width="1280"></picture></a>
-</p>
+<a id="styles"></a>
 
-Most AI animation draws the character again for every clip, and you pay for it again each time. Here you make a character **once** and keep it:
+## <img src="https://charai.dev/docs/img/readme/icon-styles.svg" width="28" height="28" align="top" alt=""> Four styles, one engine and one script
 
-- **The same face in every shot.** The look lives in one file, so shot 40 matches shot 1.
-- **Long videos stay cheap.** A new scene is a few lines of script. The 206 scenes below average 200 bytes each.
-- **The physics is included.** Feet stay planted, weight shifts, and hair, coats and capes follow. Nobody has to describe that to an agent.
-- **Change one line, not the film.** Edit the script and render again.
+CharAI has four looks: the cartoon style, the modern style, [painted people](docs/other-styles/PAINTED.md) and the [classic characters](docs/other-styles/CLASSIC.md) from version 1. All four take the same script, and they can play in the same film.
 
-<p align="center">
-  <a href="website/media/mia-and-rex.mp4"><img src="https://charai.dev/media/mia-and-rex.webp" width="100%" alt="The twelve scenes of the one-minute film Mia and Rex, playing at once"></a>
-</p>
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://charai.dev/cartoon/"><img src="https://charai.dev/docs/img/readme/style-cartoon.webp" width="100%" alt="The cartoon style in motion: Juno walks up to Dani, Leo and Theo, and they wave, clap and cheer"></a><br><b>1. Cartoon</b> · 45 people, 5 animals<br>Big faces, lively hands and planned footsteps. You write who does what, and they walk, talk, laugh, fight and dance. New characters are drawn in this style.<br><a href="https://charai.dev/cartoon/">Try it live</a> · <a href="docs/CARTOON.md">How to use it</a></td>
+<td width="50%" valign="top"><a href="https://charai.dev/playground/"><img src="https://charai.dev/docs/img/readme/style-modern.webp" width="100%" alt="The modern style in motion: Gran, a knight, Mia, Kai and a robot dance on a rooftop at dusk"></a><br><b>2. Modern</b> · 204 people<br>Soft shading and round shapes: heroes, legends, jobs and stick figures.<br><a href="https://charai.dev/playground/">Try it live</a> · <a href="docs/other-styles/PEOPLE.md">How to use it</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://charai.dev/painted/"><img src="https://charai.dev/docs/img/readme/style-painted.webp" width="100%" alt="The painted style in motion: a postwoman walks up to a tea seller, he waves, and they talk"></a><br><b>3. Painted</b> · 16 people<br>Natural proportions, painted light and folded cloth.<br><a href="https://charai.dev/painted/">Try it live</a> · <a href="docs/other-styles/PAINTED.md">How to use it</a></td>
+<td width="50%" valign="top"><a href="docs/other-styles/CLASSIC.md"><img src="https://charai.dev/docs/img/readme/style-classic.webp" width="100%" alt="The classic style in motion: a toddler, an old man, a baker, a tall woman, a basketball player and a student move side by side"></a><br><b>4. Classic</b> · 20 people<br>The flat, simple characters of version 1. Their names start with <code>classic-</code>.<br><a href="docs/other-styles/CLASSIC.md">See them all</a></td>
+</tr>
+</table>
 
-**[Mia and Rex](website/media/mia-and-rex.mp4)** is a one-minute film: 12 scenes, six characters. Claude Sonnet made it with this skill for **166,394 tokens**, in one run. It drew nothing new: the characters came from the library, and its [scene scripts](stories/films/mia-and-rex/) are 4.1 KB of text.
+Another 46 animals and creatures, from tigers to dragons, play with people of every style.
 
-## Try it live
-
-<a href="https://charai.dev/playground/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/readme/playground-dark.webp">
-    <img src="https://charai.dev/docs/img/readme/playground-light.webp" width="100%" alt="The CharAI playground in use: a boy runs along a beach, gets afraid, shows his bones and dances while the script writes itself. One word turns evening into night, then a story starts with a chase.">
-  </picture>
-</a>
-
-**[Open the playground](https://charai.dev/playground/)**: nothing to install, it runs in your browser.
-
-<sub>**Things to try:** pick one of 336 characters, an action and a feeling, and watch the script write itself · show the bones · click "Surprise me" · open a ready story and add a close-up, a taxi or a fire · change one word in the script, such as `evening` to `night` · click "Copy link" to send your film to someone, or "Download video" to save it in full HD.</sub>
-
-## Painted people
+<details>
+<summary><b>More about the painted people</b></summary>
+<br>
 
 <a href="https://charai.dev/painted/"><img src="https://charai.dev/painted/lineup.webp" width="100%" alt="Sixteen painted people standing on a country path: a baker, a ship captain, a lighthouse keeper, a musician, a postwoman, children and more"></a>
 
@@ -113,58 +285,29 @@ A style with natural proportions, painted light and folded cloth. Every person i
 
 An AI agent can write a new one from a sentence. How, and what they cannot do yet (hugs, holding things, a back view): [`docs/other-styles/PAINTED.md`](docs/other-styles/PAINTED.md).
 
-## Get started in three steps
+</details>
 
-Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpeg for MP4.
+<a id="characters"></a>
 
-**With Claude Code (the skill).** Only Claude models have been tried.
+## <img src="https://charai.dev/docs/img/readme/icon-cast.svg" width="28" height="28" align="top" alt=""> 336 characters, ready to use
 
-1. In your project folder, run these four lines. They fetch the engine without the gallery videos.
-   ```
-   git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
-   cd .claude/skills/charai
-   git sparse-checkout set characters stories src dist tools docs/other-styles
-   npm install
-   ```
-2. Start Claude Code in that project.
-3. Ask: "Use CharAI to make a character, a tall grandmother with a silver bun and a green cardigan, and show her walking in and waving."
+Write a name in your script and the character walks, runs, talks and gestures. They are free to use in your own films. Click a picture to find each one in the **[character library](https://charai.dev/gallery/characters.html)**, with its script line and a ready prompt for your agent.
 
-**By yourself, with the engine.**
+### Cartoon: everyday people
 
-1. Run the same four lines, with `CharAI` in place of `.claude/skills/charai`.
-2. `node tools/check.cjs stories/scenes/mia-hello.char`
-3. `node tools/render.cjs stories/scenes/mia-hello.char mia.mp4 --bg=warm`
+<a href="https://charai.dev/gallery/characters.html#cartoon"><img src="https://charai.dev/docs/img/readme/cast-cartoon-a.webp" width="100%" alt="Cartoon people: Theo, Nila, Leo, Bashir, Ines, Pia, Juno, Gus, Amara, Tomo, Dani, Ada and Yusuf"></a>
 
-Your own page, a video editor, making a character, and what to do when a step fails: [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md).
+### Cartoon: people of the city
 
-<table>
-  <tr>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-any-body-from-numbers-dark.webp"><img src="https://charai.dev/docs/img/feature-any-body-from-numbers-light.webp" alt="Any body from numbers: six very different bodies jump for joy" width="280"></picture></td>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-physics-that-settles-dark.webp"><img src="https://charai.dev/docs/img/feature-physics-that-settles-light.webp" alt="Physics that settles: hair and clothes swing and settle after a stop" width="280"></picture></td>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-moods-change-the-walk-dark.webp"><img src="https://charai.dev/docs/img/feature-moods-change-the-walk-light.webp" alt="Moods change the walk: happy, sad and angry" width="280"></picture></td>
-  </tr>
-  <tr>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-speech-and-lip-sync-dark.webp"><img src="https://charai.dev/docs/img/feature-speech-and-lip-sync-light.webp" alt="Speech and lip sync: a close-up of a baker talking" width="280"></picture></td>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-characters-that-touch-dark.webp"><img src="https://charai.dev/docs/img/feature-characters-that-touch-light.webp" alt="Characters that touch: a hug" width="280"></picture></td>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-one-line-of-script-dark.webp"><img src="https://charai.dev/docs/img/feature-one-line-of-script-light.webp" alt="One line of script: the line is typed while the character does it" width="280"></picture></td>
-  </tr>
-</table>
+<a href="https://charai.dev/gallery/characters.html#cartoon"><img src="https://charai.dev/docs/img/readme/cast-cartoon-b.webp" width="100%" alt="Cartoon city people: police officer, office worker, Priya, cab driver, jogger, food seller, nurse, Jun, subway worker, chef, girl with headphones, builder, tourist, businessman, grandmother and old man"></a>
 
-## The script
+### Cartoon: gods and legends of India
 
-A film is plain text. This one is complete:
+<a href="https://charai.dev/gallery/characters.html#cartoon"><img src="https://charai.dev/docs/img/readme/cast-cartoon-c.webp" width="100%" alt="Cartoon gods and legends: asuras, Indra, devas, Yashoda, Balram, Krishna, Radha, Shiva, Parvati, Ganesha, Kartikeya and the asura king"></a>
 
-```
-film "Hello" 6s
-actor Kai = skin kai at 160
-0.0 Kai: walk(to=700), face(happy)
-+0  Kai: turn(to=front)
-+0  Kai: say("Nice to meet you.", for=2)
-```
-
-Each line is a time, an actor and what they do. Full syntax: [`docs/other-styles/AUTHORING.md`](docs/other-styles/AUTHORING.md).
-
-## 235 characters, ready to use
+<details>
+<summary><b>See the 193 popular characters of the modern style: heroes, anime, fairy tales, space, legends, jobs, stick figures and creatures</b></summary>
+<br>
 
 204 people and 31 animals and creatures, free to use in your own films. Write a name in your script and the character walks, runs, talks and gestures. The 193 below are the popular types, from knights and Uncle Sam to Hindu gods, stick figures and dragons; the other 42 star in the scenes further down. Click a picture to find each one in the **[character library](https://charai.dev/gallery/characters.html)**, with its script line and a ready prompt for your agent.
 
@@ -249,7 +392,11 @@ Every hat, wing, sword and suit of armour is a part you can put on a person of y
 <a href="https://charai.dev/gallery/characters.html#creatures"><img src="https://charai.dev/docs/img/cast/creatures.webp" width="100%" alt="Creatures: Dragon, Baby dragon, Unicorn, T. rex, Panda, Fox, Wolf, Penguin, Capybara, Axolotl, Shiba dog, Fat orange cat, Duck, Phoenix, Bison, Turkey"></a>
 <!-- /characters:groups -->
 
-## New: stick figures
+</details>
+
+<details>
+<summary><b>Stick figures: how they work</b></summary>
+<br>
 
 <p align="center">
   <a href="https://charai.dev/media/stick-card-table.mp4"><img src="https://charai.dev/media/stick-card-table.webp" width="100%" alt="Two big-eyed stick figures play cards at a cafe table; one laughs and the other jumps up in a rage"></a>
@@ -262,13 +409,21 @@ actor Max = skin toonmax at 300
 actor Hero = skin stickman at 700
 ```
 
-## All 206 scenes
+</details>
+
+<a id="scenes"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-scenes.svg" width="28" height="28" align="top" alt=""> All 206 scenes
 
 <p align="center">
   <a href="website/media/trailer.mp4"><img src="https://charai.dev/media/trailer.webp" width="100%" alt="The trailer: a wall of all 206 scenes, with the text 235 characters, 206 scenes, every one free to use"></a>
 </p>
 
 These scenes star 42 of the 235 characters: 27 people and 15 animals. Every clip is 5 seconds or less and comes with the script that made it. Click a clip to watch it, or open the **[scene library](https://charai.dev/gallery/scenes.html)** to search, filter, and copy a script or a ready prompt for your agent.
+
+<details>
+<summary><b>See all 206 scenes here</b></summary>
+<br>
 
 ### When characters meet
 
@@ -379,17 +534,149 @@ These scenes star 42 of the 235 characters: 27 people and 15 animals. Every clip
 
 **Looking for the first characters and clips?** The v1 cast and its motion library still work and are in [`docs/other-styles/CLASSIC.md`](docs/other-styles/CLASSIC.md). Their names now start with `classic-`, such as `classic-kai`.
 
-## Star it, share it
+</details>
+
+<br>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/readme/chapter-create-dark.svg"><img src="https://charai.dev/docs/img/readme/chapter-create-light.svg" width="100%" alt="Chapter 2, Create: try it, install it, write a script, draw a person"></picture></p>
+
+<a id="try-it"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-live.svg" width="28" height="28" align="top" alt=""> Try it live
+
+<a href="https://charai.dev/playground/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/readme/playground-dark.webp">
+    <img src="https://charai.dev/docs/img/readme/playground-light.webp" width="100%" alt="The CharAI playground in use: a boy runs along a beach, gets afraid, shows his bones and dances while the script writes itself. One word turns evening into night, then a story starts with a chase.">
+  </picture>
+</a>
+
+**[Open the playground](https://charai.dev/playground/)**: nothing to install, it runs in your browser.
+
+<sub>**Things to try:** pick one of 336 characters, an action and a feeling, and watch the script write itself · show the bones · click "Surprise me" · open a ready story and add a close-up, a taxi or a fire · change one word in the script, such as `evening` to `night` · click "Copy link" to send your film to someone, or "Download video" to save it in full HD.</sub>
+
+<a id="get-started"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-start.svg" width="28" height="28" align="top" alt=""> Get started in three steps
+
+Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpeg for MP4.
+
+**With Claude Code (the skill).** Only Claude models have been tried.
+
+1. In your project folder, run these four lines. They fetch the engine without the gallery videos.
+   ```
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
+   cd .claude/skills/charai
+   git sparse-checkout set characters stories src dist tools docs/other-styles
+   npm install
+   ```
+2. Start Claude Code in that project.
+3. Ask: "Use CharAI to make a character, a tall grandmother with a silver bun and a green cardigan, and show her walking in and waving."
+
+**By yourself, with the engine.**
+
+1. Run the same four lines, with `CharAI` in place of `.claude/skills/charai`.
+2. `node tools/check.cjs stories/scenes/mia-hello.char`
+3. `node tools/render.cjs stories/scenes/mia-hello.char mia.mp4 --bg=warm`
+
+Your own page, a video editor, making a character, and what to do when a step fails: [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md).
+
+<a id="script"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-script.svg" width="28" height="28" align="top" alt=""> The script
+
+A film is plain text. This one is complete:
+
+```
+film "Hello"
+place courtyard
+
+actor Juno {
+  who = cartoon juno
+  x = -700
+  colors { top = red, trousers = navy }
+}
+actor Leo { who = cartoon leo  x = 270  facing = left }
+
+scene "Morning" {
+  0.2  Juno: walk(to=-60, emotion=happy)
+  then Juno: wave(), say("Hi Leo!")
+  then Leo: jump(emotion=excited)
+  then Juno: hold(item=orange)
+  then Juno: give(item=orange, to=Leo)
+  then Leo: eat(item=orange, emotion=happy)
+}
+```
+
+<img src="https://charai.dev/docs/img/readme/script-hello.webp" width="100%" alt="The script above as a film: Juno walks up to Leo and waves, Leo jumps, she gives him an orange and he eats it">
+
+Each line is a time, an actor and what they do.
+
+- **`actor`** says who somebody is: name, place, colours. Write it once and use it in every scene.
+- **`action`** saves a few moves under one name, so another character can do the same.
+- **`scene`** says what happens, and when. `then` waits until the last thing is finished, so a slower walk moves everything after it.
+- **How they do it:** `emotion=kind`, `intensity=0.6`, `style=dramatic`, `speed=0.85`, `for=3`, `at=Leo`.
+- **The camera and things:** `camera: closeup(Leo)`, `Cab: drive(to=Van)`, `Cab: burn()`.
+
+If a word is wrong, the checker names the line and suggests the right one. Full syntax: [`docs/CARTOON.md`](docs/CARTOON.md) and, for the modern style, [`docs/other-styles/AUTHORING.md`](docs/other-styles/AUTHORING.md).
+
+<a id="what-the-engine-does"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-physics.svg" width="28" height="28" align="top" alt=""> What the engine does for you
+
+<table>
+  <tr>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-any-body-from-numbers-dark.webp"><img src="https://charai.dev/docs/img/feature-any-body-from-numbers-light.webp" alt="Any body from numbers: six very different bodies jump for joy" width="280"></picture></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-physics-that-settles-dark.webp"><img src="https://charai.dev/docs/img/feature-physics-that-settles-light.webp" alt="Physics that settles: hair and clothes swing and settle after a stop" width="280"></picture></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-moods-change-the-walk-dark.webp"><img src="https://charai.dev/docs/img/feature-moods-change-the-walk-light.webp" alt="Moods change the walk: happy, sad and angry" width="280"></picture></td>
+  </tr>
+  <tr>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-speech-and-lip-sync-dark.webp"><img src="https://charai.dev/docs/img/feature-speech-and-lip-sync-light.webp" alt="Speech and lip sync: a close-up of a baker talking" width="280"></picture></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-characters-that-touch-dark.webp"><img src="https://charai.dev/docs/img/feature-characters-that-touch-light.webp" alt="Characters that touch: a hug" width="280"></picture></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/feature-one-line-of-script-dark.webp"><img src="https://charai.dev/docs/img/feature-one-line-of-script-light.webp" alt="One line of script: the line is typed while the character does it" width="280"></picture></td>
+  </tr>
+</table>
+
+<a id="make-your-own"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-draw.svg" width="28" height="28" align="top" alt=""> Make your own character
+
+One small file describes a person: age, size, face, hair, clothes, colours and way of walking. The engine draws every pose from it. Ask your agent, or write it yourself:
+
+1. **Describe.** "Use CharAI to make Lena, a strong baker with a red bun and a blue shirt." Or copy [`characters/lena.js`](characters/lena.js): [Draw a new person](docs/DRAW-A-PERSON.md) explains every part.
+2. **Look.** `node tools/cartoon.cjs look lena.png lena.js` makes her character sheet: every side, walking, running and six feelings. Look at the hands and the face, change the file, and look again.
+3. **Use.** `actor Lena { who = cartoon lena }` and she can do everything the others can.
+
+Somebody is missing? **[Suggest a character](https://github.com/riponcm/CharAI/issues/new)**, or [add yours with a pull request](#contribute) so that everyone can use it.
+
+<br>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/readme/chapter-understand-dark.svg"><img src="https://charai.dev/docs/img/readme/chapter-understand-light.svg" width="100%" alt="Chapter 3, Understand: what it saves, where it works, questions"></picture></p>
+
+<a id="one-character"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-once.svg" width="28" height="28" align="top" alt=""> One character, every scene
 
 <p align="center">
-  <a href="https://github.com/riponcm/CharAI"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/star-dark.webp"><img src="https://charai.dev/docs/img/star-light.webp" alt="Star it. Share it. Seven characters jump for joy as a star fills in." width="1280"></picture></a>
+  <a href="docs/other-styles/SCENES.md#mia"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/one-character-dark.webp"><img src="https://charai.dev/docs/img/one-character-light.webp" alt="One character, every scene: ten short clips of the same girl playing at once, each made by a script of about 240 bytes" width="1280"></picture></a>
 </p>
 
-If CharAI saved you a redraw, press **Star** at the top of this page. It is how other film makers find it. And show people what you made:
+Most AI animation draws the character again for every clip, and you pay for it again each time. Here you make a character **once** and keep it:
 
-[Post on X](https://x.com/intent/post?text=CharAI%3A%20draw%20a%20character%20once%2C%20then%20direct%20it%20with%20a%20script.%20Open-source%202D%20animation%20engine%20for%20AI%20agents.&url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI) · [Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI&title=CharAI%3A%20draw%20a%20character%20once%2C%20then%20direct%20it%20with%20a%20script.%20Open-source%202D%20animation%20engine%20for%20AI%20agents.) · [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI) · [Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI&t=CharAI%3A%202D%20character%20animation%20engine%20for%20AI%20agents) · [Show your film in Discussions](https://github.com/riponcm/CharAI/discussions)
+- **The same face in every shot.** The look lives in one file, so shot 40 matches shot 1.
+- **Long videos stay cheap.** A new scene is a few lines of script. The 206 scenes above average 200 bytes each.
+- **The physics is included.** Feet stay planted, weight shifts, and hair, coats and capes follow. Nobody has to describe that to an agent.
+- **Change one line, not the film.** Edit the script and render again.
 
-## What it saves
+<p align="center">
+  <a href="website/media/mia-and-rex.mp4"><img src="https://charai.dev/media/mia-and-rex.webp" width="100%" alt="The twelve scenes of the one-minute film Mia and Rex, playing at once"></a>
+</p>
+
+**[Mia and Rex](website/media/mia-and-rex.mp4)** is a one-minute film: 12 scenes, six characters. Claude Sonnet made it with this skill for **166,394 tokens**, in one run. It drew nothing new: the characters came from the library, and its [scene scripts](stories/films/mia-and-rex/) are 4.1 KB of text.
+
+<a id="what-it-saves"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-saves.svg" width="28" height="28" align="top" alt=""> What it saves
 
 "Without" means an agent hand-codes each film; the measured baseline is the Lemo-Opuscar style-library workflow. These tests were made with v1; each was run once.
 
@@ -404,16 +691,20 @@ If CharAI saved you a redraw, press **Star** at the top of this page. It is how 
 
 So use it when characters come back: series, explainers, stories, games. For a single film that is mostly scenery, it is not the cheaper way. The baseline's setup and the engine's own build cost are not counted. More: [`docs/COMPARISON.md`](docs/COMPARISON.md) and [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
 
-## Works with
+<a id="works-with"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-works.svg" width="28" height="28" align="top" alt=""> Works with
 
 - **Claude Code and Claude models.** Only Claude models have been tried; any agent that can read a skill file and run Node can use it. The skill is [`SKILL.md`](SKILL.md).
 - **Your own page.** One script file, `dist/char.js`, and a `<char-stage>` element (tested: `stories/examples/host.html`, `stories/examples/page.html`).
 - **Video editors.** MP4, transparent WebM and ProRes, PNG sequence.
 - **Remotion, HyperFrames and GSAP.** Every frame depends only on time (`seek(t)`), as those tools expect. Snippets are in [`docs/HOSTS.md`](docs/HOSTS.md), not yet tested.
 
-CharAI draws characters only. Backgrounds come from you or your tool.
+The cartoon style brings a few painted places, cars, fire and smoke. Every other background comes from you or your tool.
 
-## FAQ
+<a id="faq"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-faq.svg" width="28" height="28" align="top" alt=""> FAQ
 
 **What is CharAI?**
 An open-source 2D character animation engine and agent skill. An AI agent or a person describes a character in a small data file and directs it with a short `.char` script; the engine supplies body, motion, physics, moods, lip sync, contact between characters and props.
@@ -422,7 +713,7 @@ An open-source 2D character animation engine and agent skill. An AI agent or a p
 Put this repository in `.claude/skills/charai/` and ask Claude Code for a character or a film. It reads `SKILL.md`, writes the files, runs the checker, looks at the picture and fixes what is wrong.
 
 **Can I keep one character through a long video?**
-Yes, that is what it is for. Keep the character's file, write each scene as its own short script, and join the clips. The one-minute film Mia and Rex was made that way. `SKILL.md` has the steps.
+Yes, that is what it is for. Keep the character's file, write each scene as its own short script, and join the clips. The one-minute film Mia and Rex was made that way. [The guide](https://charai.dev/guide/long-films.html) has the steps.
 
 **Why use it when new models can animate freehand?**
 Freehand animation by new models is improving fast, but each film is drawn from scratch, so you pay for the character again each time and it can come out different. CharAI does that part once. It was tested only with the Claude models named in the evidence page.
@@ -434,7 +725,7 @@ It was built with Claude Code. For v1, Claude Fable 5.2 was architect, Claude Op
 No. A person is a list of choices: age, size, face, hair, clothes, colours. Motion comes from the engine's actions, which are a few key poses each.
 
 **What can't it do?**
-No scenery, no 3D. Walking hand in hand and carrying a child are not built. Known faults: [`docs/KNOWN-ISSUES.md`](docs/KNOWN-ISSUES.md). Agents wrote all of the code; no person has reviewed it line by line.
+No 3D, no sound, and only a few painted places. Walking hand in hand and carrying a child are not built. Known faults: [`docs/KNOWN-ISSUES.md`](docs/KNOWN-ISSUES.md). Agents wrote all of the code; no person has reviewed it line by line.
 
 **What licence is it under?**
 The engine is under the Apache License 2.0. The ready-made characters are under CC BY 4.0. It has no runtime dependencies.
@@ -442,7 +733,13 @@ The engine is under the Apache License 2.0. The ready-made characters are under 
 **Can I use it commercially, and do I have to give credit?**
 Yes, commercial use is free. For YouTubers and other creators credit is optional, also when they earn money. Companies and apps that use our ready-made characters must give credit. If you put the engine in an app, website or tool that you share or sell, keep the licence files and the notice with it. Your videos, your scripts and the characters you design are yours.
 
-## Contribute
+<br>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/readme/chapter-join-dark.svg"><img src="https://charai.dev/docs/img/readme/chapter-join-light.svg" width="100%" alt="Chapter 4, Join: add a character, share your film, licence"></picture></p>
+
+<a id="contribute"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-help.svg" width="28" height="28" align="top" alt=""> Contribute
 
 Draw a character, add an action, write an example film or fix a known issue. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
@@ -450,7 +747,21 @@ Draw a character, add an action, write an example film or fix a known issue. Sta
   <a href="CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/contribute-dark.webp"><img src="https://charai.dev/docs/img/contribute-light.webp" alt="Make CharAI better: draw a character, add an action, write an example film, fix a known issue" width="1280"></picture></a>
 </p>
 
-## Licence and credit
+<a id="share"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-star.svg" width="28" height="28" align="top" alt=""> Star it, share it
+
+<p align="center">
+  <a href="https://github.com/riponcm/CharAI"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/star-dark.webp"><img src="https://charai.dev/docs/img/star-light.webp" alt="Star it. Share it. Seven characters jump for joy as a star fills in." width="1280"></picture></a>
+</p>
+
+If CharAI saved you a redraw, press **Star** at the top of this page. It is how other film makers find it. And show people what you made:
+
+[Post on X](https://x.com/intent/post?text=CharAI%3A%20draw%20a%20character%20once%2C%20then%20direct%20it%20with%20a%20script.%20Open-source%202D%20animation%20engine%20for%20AI%20agents.&url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI) · [Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI&title=CharAI%3A%20draw%20a%20character%20once%2C%20then%20direct%20it%20with%20a%20script.%20Open-source%202D%20animation%20engine%20for%20AI%20agents.) · [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI) · [Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Friponcm%2FCharAI&t=CharAI%3A%202D%20character%20animation%20engine%20for%20AI%20agents) · [Show your film in Discussions](https://github.com/riponcm/CharAI/discussions)
+
+<a id="licence"></a>
+
+## <img src="https://charai.dev/docs/img/readme/icon-licence.svg" width="28" height="28" align="top" alt=""> Licence and credit
 
 CharAI is open source. The engine is Apache 2.0, free for everyone ([`LICENSE`](LICENSE)). The ready-made characters are CC BY 4.0 ([`LICENSE-CHARACTERS`](LICENSE-CHARACTERS)). [`NOTICE`](NOTICE) has the details.
 

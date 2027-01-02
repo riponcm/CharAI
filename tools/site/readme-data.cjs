@@ -3,7 +3,7 @@
 const { repo } = require('../paths.cjs');
 const fs = require('node:fs'), path = require('node:path');
 const { root, SITE, GH, esc } = require('./shell.cjs');
-const md = fs.readFileSync(repo('README.md'), 'utf8').replace(/\r\n/g, '\n');
+const md = fs.readFileSync(repo('README.md'), 'utf8').replace(/\r\n/g, '\n').replace(/^(#+ )<img[^>]*> /gm, '$1');   // the headings have a small picture in front
 // guide pages by their Markdown source, so links to docs/X.md go to the web page when there is one
 const guideOf = f => { try { return require('./guide.cjs').pageOf(f); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; return null; } };
 const link = (l, base = '') => { if (l.startsWith(SITE)) return (base + l.slice(SITE.length)) || './'; if (/^https?:|^#/.test(l)) return l; const [f, h] = l.split('#'), g = guideOf(f); return g ? base + g + (h ? '#' + h : '') : /\.md$|^LICENSE|^NOTICE|\/$/.test(f) && !/^(playground|gallery|watch|guide)\//.test(f) ? `${GH}/blob/main/${l}` : base + l; };

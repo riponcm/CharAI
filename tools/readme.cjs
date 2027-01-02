@@ -10,7 +10,7 @@ const { sitePics } = require('./site/shell.cjs');
 const ROOT = path.join(__dirname, '..'), FILE = repo('README.md');
 const j = JSON.parse(fs.readFileSync(repo('scenes', 'index.json'), 'utf8')), all = Array.isArray(j) ? j : j.scenes;
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const clip = (s, w) => `<a href="media/scenes/${s.slug}.mp4"><img src="media/scenes/${s.slug}.webp" width="${w}" alt="${esc(s.title)}" title="${esc(s.title)}"></a>`;
+const clip = (s, w) => `<a href="website/media/scenes/${s.slug}.mp4"><img src="media/scenes/${s.slug}.webp" width="${w}" alt="${esc(s.title)}" title="${esc(s.title)}"></a>`;
 const groups = new Map(); for (const s of all) groups.set(s.group, [...(groups.get(s.group) || []), s]);
 const SHARED = ['Together', 'Carrying, stumbling, listening', 'Animals together'];
 const row = (g, list) => {

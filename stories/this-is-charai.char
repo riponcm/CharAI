@@ -112,7 +112,7 @@ scene "Together" 4.6s {
   put Nila at 830 facing left
   0    camera: at(0, zoom=0.86, cut=1)
   0    Juno: turn(to=front)
-  0.5  Juno: dance()
+  0.7  Juno: dance()
   0    Leo: loop { jump(emotion=excited) }
   0    Dani: wave(emotion=happy, for=2)
   then Dani: clap(emotion=happy, for=3)

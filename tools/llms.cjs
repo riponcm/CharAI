@@ -13,12 +13,15 @@ const summary = 'CharAI is an open-source (engine Apache 2.0, characters CC BY 4
 const sections = [
   ['The skill', [
     ['docs/GETTING-STARTED.md', 'Step by step: use it as a Claude Code skill, use the engine yourself, or put characters in your own page.'],
-    ['SKILL.md', 'Start here: copy a ready scene, write a film, draw a person or an animal, add an action, with exact commands and checks.'],
+    ['SKILL.md', 'Start here: which page to read for which job, and how to make, check and render a film.'],
     ['README.md', 'What CharAI is, the .char script, install as an agent skill, FAQ.'],
     ['AGENTS.md', 'Rules and commands for coding agents working in this repository.'],
     ['CONTRIBUTING.md', 'How to contribute: characters, actions, films, fixes, documents, hosts; the rules.'],
   ]],
   ['Documents', [
+    ['docs/SCRIPT.md', 'The whole script language on one page: actors, actions, scenes, feelings, camera, cars, fire, with a complete film to copy.'],
+    ['docs/DRAW-A-PERSON.md', 'Draw a new person: copy characters/lena.js, every part explained, check it and look at the character sheet.'],
+    ['docs/other-styles/FIRST-SCRIPT.md', 'The first script language: Modern and Classic people, wild animals, hugs and handshakes, transparent video.'],
     ['docs/other-styles/SCENES.md', '206 ready scripts, 5 seconds or less each, in scenes/: copy the nearest one and change it.'],
     ['docs/CHARACTERS.md', 'Character library: 204 people and 31 animals and creatures free to reuse and customise.'],
     ['docs/other-styles/CLASSIC.md', 'The classic (v1) characters, used as classic-<name>.'],
@@ -80,7 +83,7 @@ for (const [title, items] of sections) {
 }
 fs.writeFileSync(repo('llms.txt'), idx.trim() + '\n');
 
-const order = ['README.md', 'docs/GETTING-STARTED.md', 'SKILL.md', 'CONTRIBUTING.md', 'AGENTS.md', 'docs/other-styles/SCENES.md', 'docs/other-styles/PEOPLE.md', 'docs/CARTOON.md', 'docs/other-styles/PAINTED.md', 'docs/other-styles/ANIMALS-V2.md', 'docs/other-styles/CHARACTER.md', 'docs/other-styles/RIG.md', 'docs/other-styles/AUTHORING.md', 'docs/other-styles/ACTIONS.md',
+const order = ['README.md', 'docs/GETTING-STARTED.md', 'SKILL.md', 'docs/SCRIPT.md', 'docs/DRAW-A-PERSON.md', 'CONTRIBUTING.md', 'AGENTS.md', 'docs/other-styles/FIRST-SCRIPT.md', 'docs/other-styles/SCENES.md', 'docs/other-styles/PEOPLE.md', 'docs/CARTOON.md', 'docs/other-styles/PAINTED.md', 'docs/other-styles/ANIMALS-V2.md', 'docs/other-styles/CHARACTER.md', 'docs/other-styles/RIG.md', 'docs/other-styles/AUTHORING.md', 'docs/other-styles/ACTIONS.md',
   'docs/other-styles/SPEECH.md', 'docs/other-styles/cases/README.md', 'docs/other-styles/ANIMALS.md', 'docs/other-styles/ANIMALS-OTHER.md', 'docs/other-styles/ANIMALS-MORE.md', 'docs/other-styles/PAIRS.md', 'docs/other-styles/PROPS.md', 'docs/HOSTS.md', 'docs/other-styles/VOICE-WINDOWS.md', 'docs/COMPARISON.md', 'docs/EVIDENCE.md', 'docs/KNOWN-ISSUES.md', 'stories/examples/README.md', 'stories/examples/hello.char']
   .filter(exists);
 for (const f of caseNotes) order.push('docs/other-styles/cases/' + f);

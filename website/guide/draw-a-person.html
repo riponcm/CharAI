@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw your own 2D character | CharAI guide</title>
+<meta name="description" content="Make your own 2D cartoon character from one small text file: body, face, hair, clothes and walk, with a checker and a character sheet from every side.">
+<link rel="canonical" href="https://charai.dev/guide/draw-a-person.html">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1">
+<meta property="og:site_name" content="CharAI"><meta property="og:type" content="article"><meta property="og:title" content="Draw your own 2D character | CharAI guide"><meta property="og:description" content="Make your own 2D cartoon character from one small text file: body, face, hair, clothes and walk, with a checker and a character sheet from every side."><meta property="og:url" content="https://charai.dev/guide/draw-a-person.html"><meta property="og:image" content="https://charai.dev/docs/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/site.css?v=19710b4d">
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=78d2b447" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Draw a new person","description":"Make your own 2D cartoon character from one small text file: body, face, hair, clothes and walk, with a checker and a character sheet from every side.","url":"https://charai.dev/guide/draw-a-person.html","inLanguage":"en","isPartOf":{"@id":"https://charai.dev/#site"},"about":{"@id":"https://charai.dev/#software"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://charai.dev/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://charai.dev/guide/"},{"@type":"ListItem","position":3,"name":"Draw a person","item":"https://charai.dev/guide/draw-a-person.html"}]}</script>
+<style>
+.g-wrap{padding:20px 0 0;min-width:0}
+.g-art{min-width:0;max-width:760px;margin:0 auto}
+.g-art h1{font-size:clamp(2rem,4.2vw,2.7rem)}
+.s-prose{line-height:1.65;overflow-wrap:break-word}
+.s-prose h2{font-size:clamp(1.45rem,2.6vw,1.75rem);margin:2.2em 0 .6em}
+.s-prose h3{font-size:1.2rem;margin:1.8em 0 .5em}
+.s-prose h4{font-size:1.02rem;margin:1.6em 0 .4em}
+.s-prose p,.s-prose ul,.s-prose ol{margin:0 0 1.1em}
+.s-prose ul,.s-prose ol{padding-left:1.4em}
+.s-prose li{margin:0 0 .4em}
+.s-prose li>ul,.s-prose li>ol{margin:.4em 0 0}
+.s-prose li>.s-code{margin:.5em 0 .8em}
+.s-prose :not(pre)>code{background:var(--raised);border-radius:5px;padding:.1em .34em;font-size:.88em}
+.s-prose .s-code pre{padding-top:48px}
+.s-prose .g-say pre{white-space:pre-wrap;font:400 1rem/1.55 var(--sans)}
+.s-prose .g-say pre code{font-family:inherit}
+.s-prose pre code{overflow-wrap:normal}
+.s-prose img:not(.s-media){display:block;height:auto;border-radius:10px;margin:0 0 1.2em}
+.s-prose blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--edge);color:var(--second)}
+.s-prose .s-table{margin:0 0 1.4em}
+.s-prose td{overflow-wrap:normal}
+.s-prose td:last-child,.s-prose th:last-child{padding-right:0}
+.s-prose td code{white-space:nowrap}
+.g-fig{margin:0 0 1.4em}.g-fig figcaption{color:var(--second);font-size:.95rem;margin:8px 0 0}
+.g-side,.g-toc{display:none;font-size:.95rem;line-height:1.4}
+.g-side ul,.g-toc ul,.g-all ul{list-style:none;margin:0 0 16px;padding:0}
+.g-group{margin:0 0 4px;font-weight:600}
+.g-side a,.g-toc a,.g-all a{display:block;padding:5px 10px;border-radius:8px;color:var(--second);text-decoration:none;overflow-wrap:anywhere}
+.g-side a:hover,.g-toc a:hover,.g-all a:hover{color:var(--ink);background:var(--raised)}
+.g-side a[aria-current],.g-all a[aria-current]{color:var(--ink);font-weight:500;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.g-toc a{padding:4px 0}.g-toc a:hover{background:none;text-decoration:underline}
+.g-toc code{font-size:.9em}
+.g-all{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 24px}
+.g-all summary{cursor:pointer;font-weight:500;padding:12px 16px}
+.g-all nav{padding:4px 12px 0}
+.g-all a{padding:9px 10px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.g-next a{display:block;text-decoration:none;max-width:48%}
+.g-next span{display:block;color:var(--second);font-size:.9rem}
+.g-next .n{margin-left:auto;text-align:right}
+.g-edit{font-size:.92rem;margin:24px 0 0}
+.g-edit a{color:var(--second)}
+@media (min-width:1001px){
+  .g-wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 172px;gap:28px;align-items:start}
+  .g-all{display:none}
+  .g-side,.g-toc{display:block;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;padding:4px}
+  .g-art{width:100%}
+}
+</style></head>
+<body>
+<a class="s-skip" href="#main">Skip to content</a>
+<header class="s-head"><div class="s-in">
+<a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a>
+<button type="button" class="s-menu" aria-expanded="false" aria-controls="s-nav">Menu</button>
+<nav class="s-nav" id="s-nav" aria-label="Main"><a href="../playground/">Playground</a><a href="../gallery/characters.html">Characters</a><a href="../cartoon/">Cartoon</a><a href="../painted/">Painted</a><a href="../gallery/scenes.html">Scenes</a><a href="../watch/">Films</a><a href="../guide/" aria-current="page">Guide</a><a class="s-gh" href="https://github.com/riponcm/CharAI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Star on GitHub</a></nav>
+</div></header>
+<main id="main" class="s-main">
+<nav class="s-crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="../guide/">Guide</a> / <span aria-current="page">Draw a person</span></nav>
+<div class="g-wrap">
+<aside class="g-side"><nav aria-label="Guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="write-a-script.html">Write a script</a></li><li><a href="char-script.html">The first script language</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="draw-a-person.html" aria-current="page">Draw a person</a></li><li><a href="make-a-person.html">Modern people</a></li><li><a href="cartoon-style.html">The cartoon style</a></li><li><a href="painted-people.html">Painted people</a></li><li><a href="make-a-stick-figure.html">Make a stick figure</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></aside>
+<article class="g-art s-prose">
+<details class="g-all"><summary>All guide pages</summary><nav aria-label="All guide pages">
+<p class="g-group">Start</p>
+<ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
+<p class="g-group">Direct</p>
+<ul><li><a href="write-a-script.html">Write a script</a></li><li><a href="char-script.html">The first script language</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<p class="g-group">Draw</p>
+<ul><li><a href="draw-a-person.html" aria-current="page">Draw a person</a></li><li><a href="make-a-person.html">Modern people</a></li><li><a href="cartoon-style.html">The cartoon style</a></li><li><a href="painted-people.html">Painted people</a></li><li><a href="make-a-stick-figure.html">Make a stick figure</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<p class="g-group">Use it elsewhere</p>
+<ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
+<p class="g-group">Facts</p>
+<ul><li><a href="evidence.html">What it costs</a></li><li><a href="comparison.html">With and without CharAI</a></li><li><a href="known-issues.html">Known issues</a></li></ul>
+</nav></details>
+<h1>Draw a new person</h1>
+<p class="s-lead">A person in CharAI is one small text file, and the engine draws every pose and side from it. This page shows the file to copy, every part you can change, and how to look at the result.</p>
+<p>One small file describes a person: size, face, hair, clothes, colours and way of walking. The engine draws every pose and every side from it. You do not draw a single picture.</p>
+<h2 id="in-three-steps">In three steps</h2>
+<ol>
+<li><strong>Copy</strong> <a href="https://github.com/riponcm/CharAI/blob/main/characters/lena.js"><code>characters/lena.js</code></a> to <code>mina.js</code> and change <code>RIG.PEOPLE.lena</code> to <code>RIG.PEOPLE.mina</code>. The file and the name are the same, with small letters.</li>
+<li><strong>Change</strong> a few words, then check and look:</li>
+</ol>
+<div class="s-code"><pre tabindex="0"><code>node tools/cartoon.cjs check mina.js
+node tools/cartoon.cjs look mina.png mina.js</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p><code>check</code> names every mistake and suggests the right word. <code>look</code> makes a character sheet: five sides, walking, running, three gestures and six feelings. Look at the face and the hands, change a number, and look again. Three or four rounds are normal.</p>
+<ol start="3">
+<li><strong>Use</strong> the person. Put the file in a folder, for example <code>mypeople/</code>:</li>
+</ol>
+<div class="s-code"><pre tabindex="0"><code>actor Mina { who = cartoon mina, x = 0 }</code></pre><button type="button" class="s-copy">Copy</button></div>
+<div class="s-code"><pre tabindex="0"><code>node tools/cartoon.cjs render film.char film.mp4 --people=mypeople</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>On a web page: <code>CharCartoon.add(&quot;mina&quot;, { name: &quot;Mina&quot;, build: { ... }, ... })</code>, with the same description.</p>
+<p><strong>With an AI agent</strong>, say: &quot;Read docs/DRAW-A-PERSON.md and make Mina, a tall postwoman of about 30 with short black hair and a yellow jacket. Look at the picture and improve it.&quot;</p>
+<h2 id="the-parts">The parts</h2>
+<p>Colours are codes such as <code>#C58358</code>. In every part <code>c</code> is the colour, <code>fold</code>, <code>dark</code> or <code>d</code> is the same colour darker and a little warmer, and <code>l</code> is lighter.</p>
+<h3 id="body-build">Body: <code>build</code></h3>
+<p>1 is normal for everything except <code>H</code> and <code>heads</code>.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">H</th><th scope="col">heads</th><th scope="col">Others that help</th></tr></thead><tbody>
+<tr><td>Child of about 7</td><td>700</td><td>4.5</td><td><code>face: { child: 1 }</code>, <code>neck: .7</code></td></tr>
+<tr><td>Teenager</td><td>900</td><td>5.8</td><td><code>limb: .9</code></td></tr>
+<tr><td>Woman</td><td>950</td><td>6.4</td><td><code>shoulder: .9, hips: 1.05, waist: .88, bust: .5, limb: .92, arms: .86, hand: .92, foot: .86</code></td></tr>
+<tr><td>Man</td><td>1030</td><td>6.8</td><td><code>shoulder: 1.1, chest: 1.05</code></td></tr>
+<tr><td>Strong</td><td>1050</td><td>6.8</td><td><code>shoulder: 1.2, chest: 1.15, limb: 1.12, arms: 1.2</code></td></tr>
+<tr><td>Round</td><td></td><td></td><td><code>waist: 1.3, belly: 1, hips: 1.12</code></td></tr>
+</tbody></table></div>
+<p>Also <code>neckw</code> (width of the neck), <code>headw</code> (width of the head), <code>leg</code>, <code>torso</code> and <code>arm</code> (length).</p>
+<h3 id="face-face">Face: <code>face</code></h3>
+<div class="s-table" tabindex="0"><table><tbody>
+<tr><td>Shape</td><td><code>jaw</code> <code>cheek</code> <code>chinw</code> <code>len</code> about 0.8 to 1.2</td></tr>
+<tr><td>Eyes</td><td><code>eye</code> size, <code>gap</code> distance, <code>lash</code> 0 to 2, <code>lid</code> -1 (wide open) to -0.3 (sleepy), <code>iris: ['#2F5A4A', '#5B9478']</code></td></tr>
+<tr><td>Brows</td><td><code>brow</code> thickness, <code>browa</code> angle, <code>browc</code> colour</td></tr>
+<tr><td>Nose and mouth</td><td><code>nose</code> 0 to 1.5, <code>mouth</code> width 0.5 to 0.8, <code>lips</code> 0 to 1, <code>lip</code> colour</td></tr>
+<tr><td>Skin</td><td><code>blush</code> 0 to 0.7, <code>marks: [{ kind: 'freckles' }]</code> (also <code>crow</code> wrinkles, <code>wide</code>, <code>dot</code>)</td></tr>
+</tbody></table></div>
+<p><code>beard: { kind: 'short', c: '#3A2A22', l: '#6B5040' }</code>, also <code>moustache</code> <code>full</code> <code>stubble</code>. <code>facewear: [{ kind: 'glasses', shape: 'round', c: '#3A2A22' }]</code>.</p>
+<h3 id="hair-hair">Hair: <code>hair</code></h3>
+<p><code>style</code>: <code>short</code> <code>swept</code> <code>combed</code> <code>crop</code> <code>messy</code> <code>bowl</code> <code>under</code> <code>curls</code> <code>wildcurls</code> <code>bob</code> <code>smooth</code> <code>long</code> <code>bun</code> <code>ponytail</code> <code>plait</code> <code>bunches</code> <code>bald</code>. <code>len</code> is the length of a plait or ponytail, <code>high</code> and <code>size</code> belong to the bun.</p>
+<p><code>hats: [{ kind: 'beanie', c: '#C8452F', fold: '#8E2F20' }]</code>, also <code>flatcap</code> <code>sunhat</code> <code>hardhat</code> <code>bikehelmet</code> <code>cap</code> <code>phones</code> <code>band</code> <code>wrap</code> <code>flowers</code>.</p>
+<h3 id="clothes">Clothes</h3>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col"><code>kind</code></th><th scope="col">Also</th></tr></thead><tbody>
+<tr><td><code>top</code></td><td><code>tee</code> <code>longtee</code> <code>shirt</code> <code>hoodie</code> <code>cardigan</code> <code>jacket</code> <code>coat</code> <code>tank</code> <code>dress</code> <code>kurta</code> <code>choli</code> <code>none</code></td><td><code>sleeve</code> 0 none, 0.6 short, 1 to the elbow, 1.5 long; <code>collarc</code> <code>button</code> <code>inner</code></td></tr>
+<tr><td><code>bottom</code></td><td><code>trousers</code> <code>jeans</code> <code>leggings</code> <code>loose</code> <code>shorts</code> <code>skirt</code> <code>dhoti</code> <code>bare</code></td><td><code>fit</code> 1 to 2 (width), <code>len</code> for a skirt, <code>band</code></td></tr>
+<tr><td><code>shoes</code></td><td><code>trainer</code> <code>sneaker</code> <code>leather</code> <code>boot</code> <code>sandal</code> <code>bare</code></td><td><code>sole</code> <code>lace</code> <code>shaft</code></td></tr>
+<tr><td><code>extras</code> (a list)</td><td><code>apron</code> <code>scarf</code> <code>backpack</code> <code>bag</code> <code>belt</code> <code>tie</code> <code>vest</code> <code>necklace</code> <code>camera</code> <code>badge</code> <code>sash</code></td><td>each with its own <code>c</code> and <code>fold</code></td></tr>
+<tr><td><code>ear</code> <code>wrist</code></td><td><code>hoop</code> <code>stud</code> <code>drop</code>; <code>watch</code> <code>bangle</code> <code>band</code> <code>beads</code></td><td></td></tr>
+</tbody></table></div>
+<h3 id="walking-walk">Walking: <code>walk</code></h3>
+<p><code>{ text: 'Firm, steady steps.', speed: 1.3, style: 'normal' }</code>. <code>speed</code> is in metres a second. <code>style</code>: <code>normal</code> <code>old</code> <code>child</code> <code>heavy</code> <code>bouncy</code> <code>proud</code> <code>sad</code> <code>tired</code> <code>shy</code>.</p>
+<h2 id="what-makes-a-good-character">What makes a good character</h2>
+<ul>
+<li><strong>One strong idea.</strong> People should know who it is from the shape alone: a tall thin neck, a round belly, a big scarf.</li>
+<li><strong>Two or three main colours.</strong> Light against dark at the face, so that the eyes are easy to read.</li>
+<li><strong>Different from the 45 we have.</strong> Look at <a href="../gallery/characters.html#cartoon">the gallery</a> first.</li>
+<li><strong>Original.</strong> No characters that belong to somebody else, no logos.</li>
+<li>Is something missing, such as a hairstyle? The drawing functions are in <code>src/cartoon/rig/3-head.js</code> and <code>10-wardrobe.js</code>, and every file in <a href="https://github.com/riponcm/CharAI/tree/main/characters/cartoon"><code>characters/cartoon/</code></a> is an example.</li>
+</ul>
+<h2 id="share-it">Share it</h2>
+<p>A person you draw belongs to you. If you want everybody to use it, <a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">open a pull request</a> with the file in <code>characters/cartoon/</code> and the picture from <code>look</code>. Characters in the library are under CC BY 4.0, with your name in the file.</p>
+<nav class="g-next" aria-label="Previous and next">
+<a href="long-films.html"><span>Previous</span>Long films</a>
+<a class="n" href="make-a-person.html"><span>Next</span>Modern people</a>
+</nav>
+<p class="g-edit"><a href="https://github.com/riponcm/CharAI/edit/main/docs/DRAW-A-PERSON.md">Edit this page on GitHub</a></p>
+</article>
+<aside class="g-toc"><nav aria-label="On this page"><p class="g-group">On this page</p><ul>
+<li><a href="#in-three-steps">In three steps</a></li>
+<li><a href="#the-parts">The parts</a></li>
+<li><a href="#what-makes-a-good-character">What makes a good character</a></li>
+<li><a href="#share-it">Share it</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<footer class="s-foot">
+<div class="s-cast"><img src="../site/img/cast-cartoon.webp" alt="Fifteen CharAI cartoon people side by side: a shopkeeper, children, a bike courier, Krishna, Shiva, Juno, Ganesha and a demon king" width="2400" height="500" loading="lazy"></div>
+<div class="s-ground"><div class="s-in"><div class="s-cols">
+<div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
+<div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../cartoon/">Cartoon style</a></li><li><a href="../painted/">Painted people</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
+</div><div class="s-legal"><span>Engine: Apache 2.0. Characters: CC BY 4.0. Creators: free, credit optional. <a href="../guide/your-own-page.html#credit-charai-in-your-video">Companies and apps: credit required</a>.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</footer>
+</body></html>
