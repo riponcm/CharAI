@@ -1,4 +1,7 @@
 // CharAI, every style in one file. Engine: Apache 2.0. Ready-made characters: CC BY 4.0. Built by tools/all-build.cjs; do not edit.
+(function () {
+var G = typeof globalThis !== "undefined" ? globalThis : self;
+(function (module, exports, require) {
 // rig.js - parametric side-view cut-out character rig (char-lab experiment A).
 // UMD: window.CharRig in the browser, module.exports in Node. No dependencies.
 // Rig space: y up, ground at y = 0, units are head heights. Character faces +x.
@@ -1280,7 +1283,8 @@
   return { HANDPOSES, handVec, fingerHand, defaultCharacter, solve, render, ik2, bendAt, footGeometry, footPoints, shade,
     headTopOf, bboxOf, skinCharacter, heightOf, chainBase, chainPoints, LAYERS, tubeD, spineWarp, parsePath };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 // Built by tools/human.cjs from src-human/. Edit those files, not this one.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(() => require('./rig.js')); else root.CharBody = factory(() => root.CharRig); })(typeof self !== 'undefined' ? self : this, function (CharRigRef) {
 'use strict';
@@ -5413,7 +5417,8 @@ function bePlumes(o, a, p, env) {
 }
 return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: Object.keys(HAIR), hats: Object.keys(HATS), shoes: Object.keys(SHOES), eyes: Object.keys(EYEC), stick: STICK };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 // gait.js - procedural gait generator for CharRig (char-lab experiment A).
 // UMD: window.CharGait in the browser, module.exports in Node. Uses CharRig for foot geometry and IK.
 // CharGait.pose(params, phase, character) is a pure function of phase: no state between frames.
@@ -5618,7 +5623,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
 
   return { presets, resolve, pose, cycleRate };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 ﻿// poses.js - the action vocabulary of CharPerform, stored as data (STAGE.md section 2).
 // UMD: window.CharPoses in the browser, module.exports in Node.
 //
@@ -5933,7 +5939,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
 
   return { actions, moods, STAND, moodMotion, faceParams };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 // clips.js - CharClips: motion as data. Each clip is a set of pose keys on a time line that the
 // performer (perform.js) plays with spline interpolation. UMD: window.CharClips / module.exports.
 //
@@ -6113,7 +6120,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 // speech.js - CharSpeech: mouth shapes (visemes) over time from a track, word timings or plain text.
 // UMD: window.CharSpeech in the browser, module.exports in Node. Pure functions, no state.
 //
@@ -6321,7 +6329,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   }
   return { VISEMES, SHAPE, cues, at, fromText, fromTrack, fromWords, estimate, wordUnits, phrases, beatTimes };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 // perform.js - CharPerform: turns a list of named actions into a pure function of time
 // (STAGE.md sections 2 and 3). UMD: window.CharPerform in the browser, module.exports in Node.
 //
@@ -8853,7 +8862,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
 
   return { get actions() { return vocab(); }, compile, draw, moods: Object.keys(CharPoses.moods), specOf };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 // src/biped.js - CharBiped: two-legged animals that are not people: a T. rex, a penguin, a duck.
 // CharBiped.make({ name, body, v2 }) -> a puppet (contract of extras/puppets/bird.js): states, pose() -> numbers, render() -> SVG.
 //
@@ -9007,7 +9017,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   const CharBiped = { make }; g.CharBiped = CharBiped;
   if (typeof module !== 'undefined' && module.exports) module.exports = CharBiped;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // src/drake.js - CharDrake: a four-legged animal with wings (dragons). CharDrake.make(spec) builds a CharQuad animal and adds what wings do:
 //   p.wing   0 folded on the flank .. 1 open       p.beat   how high the open wing stands, degrees (drawn by src-human/9-beings.js, field v2.wings)
 //   fly      runs, leaves the ground, beats, comes down and runs out, all inside one move: fly(to=, height=)
@@ -9070,7 +9081,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   const CharDrake = { make }; g.CharDrake = CharDrake;
   if (typeof module !== 'undefined' && module.exports) module.exports = CharDrake;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // src/hopper.js - CharHopper: a side-view leaper (frogs, toads) for puppets. A frog file calls
 // CharHopper.make({ name, body, palette, spots }) and registers the result in CharPuppets (see
 // extras/puppets/frog.js and docs/ANIMALS-OTHER.md). The result follows the puppet contract of
@@ -9462,7 +9474,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   g.CharHopper = CharHopper;
   if (typeof module !== 'undefined' && module.exports) module.exports = CharHopper;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // src/primate.js - CharPrimate: a side-view monkey rig (long arms, short legs, a long tail on springs).
 // CharPrimate.make({ name, body, palette, head }) -> a puppet (contract of extras/puppets/bird.js).
 //
@@ -9854,7 +9867,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   g.CharPrimate = CharPrimate;
   if (typeof module !== 'undefined' && module.exports) module.exports = CharPrimate;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // src/quad.js - CharQuad: a side-view four-legged rig with real gaits, for animal puppets (dog, cat, tiger, deer, ...).
 // An animal file calls CharQuad.make({ name, body, palette, head, marks, ... }) and registers the result in
 // CharPuppets (see extras/puppets/dog.js and docs/ANIMALS.md). The result follows the puppet contract of
@@ -10987,7 +11001,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   g.CharQuad = CharQuad;
   if (typeof module !== 'undefined' && module.exports) module.exports = CharQuad;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // src/serpent.js - CharSerpent: a legless side-view body (snakes) for puppets. A snake file calls
 // CharSerpent.make({ name, body, palette, pattern }) and registers the result in CharPuppets (see
 // extras/puppets/snake.js and docs/ANIMALS-OTHER.md). The result follows the puppet contract of
@@ -11407,7 +11422,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   g.CharSerpent = CharSerpent;
   if (typeof module !== 'undefined' && module.exports) module.exports = CharSerpent;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // src/trunk.js - CharTrunk: the elephant, built on the four-legged rig (src/quad.js) by calling it.
 // CharTrunk.make({ name, body, palette, face }) -> a puppet (contract of extras/puppets/bird.js).
 // From CharQuad it takes bodyOf (body numbers), locomote (the footfall simulation, so planted feet never
@@ -11818,7 +11834,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   g.CharTrunk = CharTrunk;
   if (typeof module !== 'undefined' && module.exports) module.exports = CharTrunk;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // src/wing.js - CharWing: a large bird that really flies (side view), for puppets such as extras/puppets/eagle.js.
 // CharWing.make({ name, body, palette, head }) -> a puppet (contract of extras/puppets/bird.js).
 //
@@ -12097,7 +12114,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   g.CharWing = CharWing;
   if (typeof module !== 'undefined' && module.exports) module.exports = CharWing;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // script.js - the char-lab film script language (STAGE.md section 4).
 // UMD: window.CharScript in the browser, module.exports in Node. No dependencies.
 //
@@ -12597,7 +12615,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
 
   return { parse, validate, timeline, builtinEnds, STANDIN_ACTIONS, CAM, CAPTION, CARD, CLOCK, WIND, suggest };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 // stage.js - composes a parsed film script into frames (STAGE.md sections 4-5).
 // UMD: window.CharStage in the browser, module.exports in Node.
 //
@@ -14100,7 +14119,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
 
   return { compile, baseName, mount, Standin, jointsOf, charOf, lerpObj, blinkAt };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 // element.js - the <char-stage> web component. Appended to the bundle by tools/build.cjs.
 // Attributes: src (film script URL; or put the script text inside the element), skins, actions (space/comma
 // separated script URLs), width, height, autoplay, loop, controls. Methods: seek(t), play(), pause().
@@ -14188,7 +14208,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   }
   if (!customElements.get('char-stage')) customElements.define('char-stage', CharStage);
 }).call(this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A curious storybook girl in a sunny yellow dress with a big teal bow, knee socks and a book under her arm.
 (function (root, factory) {
@@ -14219,7 +14240,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#2b2230' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Amelia Earhart: tousled light brown hair, freckles, flying cap with goggles, leather jacket, white scarf, tan breeches, tall boots.
 (function (root, factory) {
@@ -14245,7 +14267,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#6a3f26' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A calm android woman with porcelain skin, a sleek bob, a slate bodysuit with glowing seams and a round chest light.
 (function (root, factory) {
@@ -14265,7 +14288,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#333b52', sole: '#4ff0ea' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A curly-haired angel in a white and gold robe, with feathered wings, a halo and bare feet.
 (function (root, factory) {
@@ -14290,7 +14314,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A round, furious chef with steaming red cheeks, a black moustache, a tall white hat and a wooden spoon.
 (function (root, factory) {
@@ -14320,7 +14345,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#241c20' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Annie Oakley: long dark waves, star hat, fringed brown jacket and skirt, row of medals, leggings. No gun.
 (function (root, factory) {
@@ -14348,7 +14374,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#5a3422' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Anubis, the tall jackal-headed guardian in black and gold, with a blue striped nemes, white kilt and crook.
 (function (root, factory) {
@@ -14386,7 +14413,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sandal', color: '#f0b42a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A bright-eyed woman astronaut in a white space suit with ember-orange trim and a bubble helmet.
 (function (root, factory) {
@@ -14413,7 +14441,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#e3e6ec', sole: '#e8632c', cuff: '#e8632c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/athlete.js - A fast, muscular sprinter: red vest, navy shorts, yellow headband and trainers.
 (function (root, factory) {
@@ -14442,7 +14471,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#ffd21f', sole: '#f7f5ee' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A round, jolly baba: saffron turban, huge grey beard, cloth over one shoulder and a walking stick.
 (function (root, factory) {
@@ -14468,7 +14498,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'chappal', color: '#7a4a2b' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) {
   const skin = factory();
@@ -14498,7 +14529,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#2b2422', sole: '#d23b31' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Hanuman as a small boy: round cheeks, a little gold band, orange dhoti, gold arm bands and a happy tail.
 (function (root, factory) {
@@ -14518,7 +14550,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: "bare",
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Balaram, the elder brother of Krishna: very fair and broad, blue dhoti, coral shoulder cloth, a crown, and his plough on his shoulder.
 (function (root, factory) {
@@ -14539,7 +14572,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: "bare",
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Baseball player: stubble, navy cap, cream kit with navy pinstripes, navy knee socks, bat over the shoulder.
 (function (root, factory) {
@@ -14566,7 +14600,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#24386c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Basketball star: very tall, headband, sleeveless crimson-orange kit number 7, long shorts, high sneakers, basketball.
 (function (root, factory) {
@@ -14593,7 +14628,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#e4482c', sole: '#fbf6ea' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Benjamin Franklin: stout, bald crown, long grey side hair, round glasses, brown coat, cream waistcoat, white stockings, buckle shoes, kite with a key.
 (function (root, factory) {
@@ -14620,7 +14656,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#2c2028' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A shy giant of the forest, shaggy red-brown fur from head to ankle and big bare feet.
 (function (root, factory) {
@@ -14642,7 +14679,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/bigman.js - Bigman, very fat, shy and kind: brown curls, blue smock, mustard neckerchief, big boots.
 (function (root, factory) {
@@ -14671,7 +14709,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#4a2f22', sole: '#f0ae22', cuff: '#f0ae22' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Biker: big gentle man, red dotted bandana, sunglasses, braided grey-ginger beard, black leather vest, tattooed arms, jeans, boots.
 (function (root, factory) {
@@ -14698,7 +14737,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#2a2024', sole: '#14101a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A space bounty hunter in rust and slate armour with a round visor helmet, a jetpack and a long scarf.
 (function (root, factory) {
@@ -14726,7 +14766,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'plated', color: '#8e3f26', sole: '#2c3242' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Brahma: the creator with three faces and white beards, warm red-brown skin, white and red cloth, scripture, rosary, lotus and water pot.
 (function (root, factory) {
@@ -14754,7 +14795,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) {
   const skin = factory();
@@ -14778,7 +14820,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   }
 ;
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) {
   const skin = factory();
@@ -14807,7 +14850,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#241a17' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A cosy young streamer with lilac hair, cat ears, headphones, an oversized cream hoodie and long striped socks.
 (function (root, factory) {
@@ -14835,7 +14879,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#5ee0c8', sole: '#fbefd8' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The friendly tea seller: checked scarf, rolled sleeves and a steel kettle always in his hand.
 (function (root, factory) {
@@ -14860,7 +14905,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'chappal', color: '#6b3b2c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Cheerleader: pigtails with a bow, violet and yellow outfit with pleated skirt, pompoms, white sneakers.
 (function (root, factory) {
@@ -14887,12 +14933,14 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#fbf6ea' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-athlete.js - a muscular athlete. Numbers only: extends the mannequin.
 (function (g) { (g.CharSkins = g.CharSkins || {})['classic-athlete'] = { name: 'classic-athlete', extends: 'classic-mannequin',
   build: { heads: 7.6, muscle: 1, shoulders: 1.05, chest: 1.0, waist: 0.72 }, motion: { energy: 1, weight: 0.4 }, palette: { suit: '#c23b3b', suitShade: '#982828', hair: '#1f1a18', skin: '#a8714f', skinShade: '#8a5a3e' }, }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-baker'] = { name: 'classic-baker', extends: 'classic-mannequin',
@@ -14924,12 +14972,14 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       leg: [ { cover: [0, 1], loose: 0.02, fill: 'check' } ] },
     chains:  { } };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-bigman.js - a fat man. Numbers only: extends the mannequin.
 (function (g) { (g.CharSkins = g.CharSkins || {})['classic-bigman'] = { name: 'classic-bigman', extends: 'classic-mannequin',
   build: { heads: 5.6, belly: 0.55, chest: 1.05, waist: 1.02, hips: 0.98, seat: 0.1, arm: 0.17, leg: 0.3, neck: 0.15, headWidth: 0.9 }, motion: { weight: 0.9, energy: 0.35 }, palette: { suit: '#5c7fa8', suitShade: '#46638a', hair: '#3b2c25' }, }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   var btn = function (x, y) { return { d: 'M' + (x-0.025) + ' ' + y + 'A0.025 0.025 0 1 0 ' + (x+0.025) + ' ' + y + 'A0.025 0.025 0 1 0 ' + (x-0.025) + ' ' + y + 'Z', fill: 'gold' }; };
@@ -14956,7 +15006,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
     chains: { } };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-duchess'] = { name: 'classic-duchess', extends: 'classic-mannequin',
@@ -14984,7 +15035,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
         end: { d: 'M0 -0.06A0.045 0.06 0 1 0 0 0.06A0.045 0.06 0 1 0 0 -0.06Z', fill: 'pearl' } }
     } };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-gramps'] = { name: 'classic-gramps', extends: 'classic-mannequin',
@@ -15015,7 +15067,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
     chains:  { } };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-gran.js - RIG.md recipes in one skin: hat, glasses, earrings, cane, cardigan over a blouse, coat tails.
 (function (g) {
@@ -15035,7 +15088,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     chains: { earring: { bone: 'head', at: [-0.06, 0.4], rest: 270, seg: [0.06, 0.05], width: [0.02, 0.02, 0.02], fill: 'gold', layer: 'head', stiff: 0.2,
       end: { d: 'M0 -0.04A0.04 0.04 0 1 0 0 0.04A0.04 0.04 0 1 0 0 -0.04Z', fill: 'gold' } } } };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-kai.js - Kai, a small ten-year-old boy: messy dark hair with a cowlick, a knitted red
 // scarf (knot in front, long tail behind), a blue tunic with a belt and a sword strap, short
@@ -15271,7 +15325,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     springs: { arms: 1, head: 1, torso: 1 },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 // skins/classic-mannequin.js - the neutral human. Its whole body is generated from numbers (`build`):
 // copy this file, or write a skin with extends: 'classic-mannequin' and change only build numbers, motion,
 // palette, and add your own head, hair and garments. Every field: docs/RIG.md.
@@ -15291,7 +15346,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     palette: { skin: '#e8c3a2', suit: '#8a94a6', shoe: '#5b4a42', sole: '#3a2f2a', hair: '#5a4636' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-nora'] = { name: 'classic-nora', extends: 'classic-mannequin',
@@ -15308,12 +15364,14 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     chains: { tail: { bone: 'head', at: [-0.45, 0.85], rest: 200, seg: [0.25, 0.22], width: [0.16, 0.14, 0.04],
       fill: 'hair', layer: 'back', stiff: 0.35 } } };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-oldman.js - a stooped old man. Numbers only: extends the mannequin.
 (function (g) { (g.CharSkins = g.CharSkins || {})['classic-oldman'] = { name: 'classic-oldman', extends: 'classic-mannequin',
   build: { heads: 6.6, belly: 0.14, chest: 0.84, arm: 0.11, leg: 0.19 }, motion: { age: 'elder', posture: 0.7, energy: 0.3 }, palette: { suit: '#7a6b56', suitShade: '#5e5140', hair: '#d8d4cc', skin: '#e2b99a' }, }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-ren.js - a second character made by recolouring the shared tess skin.
 // `extends` takes every part of the named skin; only the keys given here change.
@@ -15332,7 +15390,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   var E = function (x, y, a, b) { return 'M' + (x - a) + ' ' + y + 'A' + a + ' ' + b + ' 0 1 0 ' + (x + a) + ' ' + y + 'A' + a + ' ' + b + ' 0 1 0 ' + (x - a) + ' ' + y + 'Z'; };
@@ -15387,17 +15446,20 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
         end: [ { d: 'M0.05 0.1C-0.25 0.1 -0.4 0 -0.4 -0.2L-0.4 -0.7C-0.4 -0.85 -0.25 -0.9 0.05 -0.9Z', fill: 'pack' }, { d: 'M-0.05 -0.45L-0.3 -0.45L-0.3 -0.75L-0.05 -0.75Z', fill: 'packShade' } ], endUpright: true }
     } };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-tallwoman.js - a tall thin woman in an ankle-length dress. Numbers only: extends the mannequin.
 (function (g) { (g.CharSkins = g.CharSkins || {})['classic-tallwoman'] = { name: 'classic-tallwoman', extends: 'classic-mannequin',
   build: { heads: 7.6, chest: 0.72, waist: 0.52, hips: 0.78, bust: 0.07, arm: 0.095, leg: 0.16, neck: 0.085 }, motion: { weight: 0.1, energy: 0.5 }, parts: { torso: { cover: true, fill: 'dress' }, skirt: { skirt: true, length: 1, flare: 0.25, fill: 'dress', shade: 'dressShade', hem: { fill: 'hemBand', w: 0.12 } } }, palette: { dress: '#7d4a8f', dressShade: '#613671', hemBand: '#e2c35a', suit: '#7d4a8f', suitShade: '#613671', hair: '#a8452a' }, }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-teen.js - a teenager. Numbers only: extends the mannequin.
 (function (g) { (g.CharSkins = g.CharSkins || {})['classic-teen'] = { name: 'classic-teen', extends: 'classic-mannequin',
   build: { heads: 6.2, leg: 0.18, arm: 0.11, chest: 0.78 }, motion: { energy: 0.8 }, palette: { suit: '#3f8f6b', suitShade: '#2f6f52', hair: '#2a2020' }, }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-tess.js - Tess, the reference skin. Copy this file to draw a new character.
 // UMD: registers CharSkins.tess in the browser, module.exports in Node.
@@ -15634,7 +15696,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-titan'] = { name: 'classic-titan', extends: 'classic-mannequin',
@@ -15662,12 +15725,14 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
     chains:  { } };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/classic-toddler.js - a toddler, 2.3 heads. Numbers only: extends the mannequin.
 (function (g) { (g.CharSkins = g.CharSkins || {})['classic-toddler'] = { name: 'classic-toddler', extends: 'classic-mannequin',
   build: { heads: 2.3 }, motion: { age: 'baby', energy: 0.8, weight: 0.2 }, palette: { suit: '#e3a23c', suitShade: '#c38428', hair: '#c9a06a' }, }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-tot'] = { name: 'classic-tot', extends: 'classic-mannequin',
@@ -15695,7 +15760,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       happy: [ { d: 'M0.2 0.47C0.24 0.54 0.31 0.54 0.35 0.47', stroke: 'outline', w: 0.045 } ] } },
     chains:  { } };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (g) {
   (g.CharSkins = g.CharSkins || {})['classic-vera'] = { name: 'classic-vera', extends: 'classic-mannequin',
@@ -15714,7 +15780,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       strand: { bone: 'head', at: [-0.4, 0.8], rest: 230, seg: [0.25, 0.25], width: [0.07, 0.06, 0.03], fill: 'hair', stiff: 0.15 },
       earring: { bone: 'head', at: [0.0, 0.42], rest: 270, seg: [0.18, 0.15], width: [0.04, 0.07, 0.07], fill: 'gold', stiff: 0.1 } } };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A queen of the Nile with a glossy black bob, a gold cobra circlet, a broad gold and turquoise collar and a white gown.
 (function (root, factory) {
@@ -15748,7 +15815,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sandal', color: '#d99a1e' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The Cowardly Lion of the book: upright, great golden mane, worried brows, dark green waistcoat, red bow, tufted tail.
 (function (root, factory) {
@@ -15774,7 +15842,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A lanky, easy-going cowboy with a tan hat, red bandana, blue shirt, leather vest and a star badge.
 (function (root, factory) {
@@ -15803,7 +15872,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'cowboy', color: '#8a4a22', sole: '#3a1f10' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Cowgirl: long red-brown plait, coral hat and shirt, denim jeans, big buckle, coral boots, lasso, cheerful.
 (function (root, factory) {
@@ -15831,7 +15901,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'cowboy', color: '#e4584e', sole: '#7a2c28' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A cool young hacker with a magenta sidecut, a neon visor and a black jacket with glowing trim.
 (function (root, factory) {
@@ -15857,7 +15928,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#eef2f6', sole: '#3ff0e0' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A small, sharp grandmother in a cream sari with a blue border, round glasses and a silver bun.
 (function (root, factory) {
@@ -15883,7 +15955,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'slipper', color: '#8a4a34' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A scarred demon hunter with long black hair, a dark coat with an ember hem, a bandolier and a katana.
 (function (root, factory) {
@@ -15909,7 +15982,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#4a2c2a', cuff: '#e4572e' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A DJ in a neon windbreaker with big headphones, shutter shades and a fat gold chain.
 (function (root, factory) {
@@ -15941,7 +16015,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#c8f534', sole: '#ffffff' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A kind doctor in a teal headscarf and glasses, a white coat over teal scrubs, with a stethoscope and clipboard.
 (function (root, factory) {
@@ -15973,7 +16048,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#e86a72', sole: '#fff6ec' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Dorothy of the 1900 book: two plaits, pink sunbonnet, blue and white gingham dress, white socks, silver shoes, basket.
 (function (root, factory) {
@@ -15999,7 +16075,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#c3d0e4', sole: '#7c8cab' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/duchess.js - The Duchess, tall and haughty: swept-up grey hair, plum gown, wide lilac hat, lilac gloves, pearls.
 (function (root, factory) {
@@ -16031,7 +16108,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#35143a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The groom: a happy man with a short black beard, mustard kurta, pink stole over one shoulder and a pink dhoti.
 (function (root, factory) {
@@ -16055,7 +16133,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'slipper', color: '#8a3a26' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The bride: orange-red sari with a cream flowered border, pink dupatta, red flowers round a low bun, green bangles.
 (function (root, factory) {
@@ -16083,7 +16162,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'chappal', color: '#c22a22' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Durga, the warrior goddess: red and pink sari, tall golden crown, third eye, eight arms with her weapons and a lotus.
 (function (root, factory) {
@@ -16115,7 +16195,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A very stout little dwarf smith with a braided red beard, goggles, a leather apron, bare strong arms and a hammer.
 (function (root, factory) {
@@ -16145,7 +16226,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#33231a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // An elf king with long pale hair, pointed ears, a gold leaf crown and an emerald robe.
 (function (root, factory) {
@@ -16172,7 +16254,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#6b4a2c', cuff: '#e8ae2c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A serene elf mage with long silver hair, a deep green robe with gold trim, a circlet and a glowing staff.
 (function (root, factory) {
@@ -16202,7 +16285,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#6a4526' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // 1940s factory woman: red dotted headscarf knotted in front, dark curls, red lips, rolled denim-blue shirt, wrench.
 (function (root, factory) {
@@ -16228,7 +16312,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#6a4028' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A tiny barefoot fairy with pointed ears, bright wings, a petal-pink dress and a wand.
 (function (root, factory) {
@@ -16255,7 +16340,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) {
   const skin = factory();
@@ -16284,7 +16370,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#4a3526', sole: '#e9dfc4' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A firefighter woman in a tan turnout coat with bright yellow stripes, a red helmet, tall boots and an axe on her back.
 (function (root, factory) {
@@ -16316,7 +16403,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#24202a', cuff: '#f6c22c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Flying-armour inventor, our own: a Black woman engineer in teal and copper powered armour, warm chest light, open visor, copper wrench.
 (function (root, factory) {
@@ -16341,7 +16429,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#1f8088', sole: '#8a4a2a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A sleepy teenage gamer in headphones and a numbered hoodie, holding a mug of coffee.
 (function (root, factory) {
@@ -16366,7 +16455,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#f4f1ea', sole: '#38e0d0' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Ganesha: elephant head with one broken tusk, round belly, orange dhoti and four arms with axe, lotus, sweets and blessing.
 (function (root, factory) {
@@ -16398,7 +16488,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A big violet genie with flame hair, a curled moustache, gold bracers, a red sash and a smoke tail.
 (function (root, factory) {
@@ -16423,7 +16514,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A friendly little ghost: a pale mint sheet with rosy cheeks and a pink bow.
 (function (root, factory) {
@@ -16443,7 +16535,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     wear: { lower: 'ghost', lowerColor: '#dcf5ec', lowerTrim: '#a9ddd2' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A powerful tanned gladiator with a red-crested helmet, gold shoulder, leather skirt, sandals, shield and spear.
 (function (root, factory) {
@@ -16474,7 +16567,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sandal', color: '#6a351c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A round old gnome with a tall red hat, a long white beard, a blue tunic and curled shoes.
 (function (root, factory) {
@@ -16499,7 +16593,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'curl', color: '#8a4a24' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A skinny little goblin with huge ears, a fanged grin, a patched tunic and a lantern.
 (function (root, factory) {
@@ -16524,7 +16619,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/gramps.js - Gramps, cheerful and forgetful: bald crown, white sides, glasses, brown jacket, mustard scarf.
 (function (root, factory) {
@@ -16554,7 +16650,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'slipper', color: '#8f2f2f' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/gran.js - Gran, a small old lady: lilac dress, plum shawl, dark beret, round glasses, cane.
 (function (root, factory) {
@@ -16586,7 +16683,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#3b3350' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A small curious green alien with huge dark eyes, antennae and a silver-violet suit.
 (function (root, factory) {
@@ -16611,7 +16709,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#d9dcef', sole: '#6d5fa8' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Roswell grey alien, our own design: small and thin, smooth grey skin, very big head, black almond eyes, plain silver one-piece suit.
 (function (root, factory) {
@@ -16635,7 +16734,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#c4cfdc', sole: '#8fa4bc' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A short-tempered, wide, bald boss with a big grey moustache, pinstripe suit, red tie and braces.
 (function (root, factory) {
@@ -16664,7 +16764,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#2a1a16' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Hanuman: the strong and devoted monkey god, broad bare chest, gold crown, red waist cloth, long tail and mace.
 (function (root, factory) {
@@ -16685,7 +16786,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: "bare",
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Harriet Tubman: short and strong, plain red tied headwrap, ochre shawl, dark plum dress, sturdy boots, lantern.
 (function (root, factory) {
@@ -16712,7 +16814,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#3a2a26' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The Headless Horseman: no head, high collar and mist, plum frock coat, cape, tall boots, glowing pumpkin.
 (function (root, factory) {
@@ -16739,7 +16842,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#1c1620' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A gentle healer in a white and mint robe with a gem circlet, a heart emblem and a book of remedies.
 (function (root, factory) {
@@ -16768,7 +16872,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#2f8f78' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A hooded thief with glowing eyes, a face cloth, crossed belts and a lantern.
 (function (root, factory) {
@@ -16795,7 +16900,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#6e4630', cuff: '#a5714a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Huckleberry Finn: thin, dark messy hair, ragged straw hat, torn oversized blue-grey shirt, patched trousers on a rope, bare feet, fishing rod.
 (function (root, factory) {
@@ -16822,7 +16928,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Jazz trumpeter, New Orleans 1930s: burgundy double-breasted suit, small-brim hat, bow tie, white handkerchief, golden trumpet.
 (function (root, factory) {
@@ -16849,7 +16956,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#2a1a18', sole: '#fbf3df' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A wandering sadhu: skin grey with ash, matted hair coiled high, white forehead lines, a trident.
 (function (root, factory) {
@@ -16873,7 +16981,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // John Henry: powerful railroad man, sand work shirt with rolled sleeves, braces, red neckerchief, steel hammer.
 (function (root, factory) {
@@ -16899,7 +17008,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#3a261e', sole: '#1c120e' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Johnny Appleseed: thin and merry, tin pot hat, long brown hair and beard, sacking shirt, ragged trousers, bare feet, seed sack.
 (function (root, factory) {
@@ -16926,7 +17036,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/kai.js - Kai, a lively boy of about ten: cowlick, long red scarf, blue tunic, wooden toy sword.
 (function (root, factory) {
@@ -16956,7 +17067,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#8c5a35', sole: '#43291b', cuff: '#b07a4c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Kali, the fierce and protecting mother: deep blue skin, long loose black hair, maroon sari, red hibiscus garland, four arms.
 (function (root, factory) {
@@ -16986,7 +17098,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Kartikeya: the young warrior, golden skin, peacock-feather crown, red dhoti, green waist cloth and a tall spear.
 (function (root, factory) {
@@ -17014,7 +17127,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A noble king with a short beard, gold crown, steel plate armour, royal blue cape and sword.
 (function (root, factory) {
@@ -17042,7 +17156,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'plated', color: '#aab5c8', sole: '#59627a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A village farmer: bright red turban, white moustache, plain shirt and dhoti, and a long bamboo stick.
 (function (root, factory) {
@@ -17067,7 +17182,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'curl', color: '#8a4a2b', bell: '#8a4a2b' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A noble knight in steel plate over a blue tunic, with an ember plume, a sword and a shield.
 (function (root, factory) {
@@ -17097,7 +17213,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'plated', color: '#8f9aab' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Krishna, the flute player: blue skin, dark curls, a peacock-feather crown, yellow dhoti, red shoulder cloth and a white garland.
 (function (root, factory) {
@@ -17118,7 +17235,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: "bare",
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Kubera, keeper of treasure: very round and jolly, warm gold skin, moustache, green dhoti, many necklaces and a pot of coins.
 (function (root, factory) {
@@ -17149,7 +17267,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Lady Liberty come alive: copper green all over, rayed diadem, pleated long gown with a drape, torch and tablet.
 (function (root, factory) {
@@ -17177,7 +17296,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sandal', color: '#4f9c86' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Lakshman, the younger brother of Rama: fair, slim and alert, in orange-red, with bow and quiver.
 (function (root, factory) {
@@ -17197,7 +17317,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: "bare",
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Lakshmi: red and gold sari, crown and golden aura, four arms with two lotuses, a pot of gold and blessing.
 (function (root, factory) {
@@ -17226,7 +17347,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The Lava Giant: a huge angry man of dark stone with glowing cracks, hair of flame and torn rust-red shorts.
 (function (root, factory) {
@@ -17250,7 +17372,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Abraham Lincoln: very tall and thin, tall black top hat, chin beard without moustache, black tailcoat, waistcoat, bow tie.
 (function (root, factory) {
@@ -17277,7 +17400,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#241f2a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A tiny mischievous red devil child with little horns, fangs, a pointed tail and a trident.
 (function (root, factory) {
@@ -17306,7 +17430,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Krishna as a small boy: pale blue, curls with a peacock feather and a gold band, an orange-yellow dhoti and a big cheeky smile.
 (function (root, factory) {
@@ -17327,7 +17452,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: "bare",
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A wild-haired old scientist with goggles, a white lab coat, green gloves and a bubbling flask.
 (function (root, factory) {
@@ -17358,7 +17484,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#2b2430' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A sparkling magical girl with pink twintails, a tiara, a cream and pink bow dress, tall boots and a star wand.
 (function (root, factory) {
@@ -17387,7 +17514,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#ff5f9e', sole: '#fff3e2' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A proud king: jewelled turban with a plume, long embroidered coat, pearls and a curled moustache.
 (function (root, factory) {
@@ -17414,7 +17542,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'curl', color: '#c8283f', bell: '#f2c14e' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A queen in a red and gold sari, with a jewel in her parting, a nose ring and stacks of bangles.
 (function (root, factory) {
@@ -17440,7 +17569,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'slipper', color: '#f2b63c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 // skins/mannequin.js - the Mannequin, the plain base person to copy from: bald, calm, all in quiet grey-blue.
 (function (root, factory) {
   const skin = factory();
@@ -17466,7 +17596,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#38475a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Medusa with a head of friendly little snakes, sage skin, slit golden eyes, a dark green toga dress and gold bracers.
 (function (root, factory) {
@@ -17497,7 +17628,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sandal', color: '#d99a1e' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A mermaid with long midnight-blue hair, a shell-pink top, a pearl pendant and a coral tail with golden fins.
 (function (root, factory) {
@@ -17521,7 +17653,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) {
   const skin = factory();
@@ -17544,7 +17677,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   }
 ;
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The monkey king, a cheeky golden-furred hero in gold armour with a red sash, a circlet and a gold-ended staff.
 (function (root, factory) {
@@ -17587,7 +17721,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#2a1c22', cuff: '#f4bc2c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A tall quiet night figure with glowing red eyes, feathery antennae and folded moth wings.
 (function (root, factory) {
@@ -17610,7 +17745,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A gentle old mummy wrapped all over in sand-coloured bandages, with one bright eye and gold bracelets.
 (function (root, factory) {
@@ -17635,7 +17771,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'wrap', color: '#e0cd9c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Narasimha, the lion-headed protector: golden mane, bare chest, orange dhoti, discus and conch in the upper hands.
 (function (root, factory) {
@@ -17677,7 +17814,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A lean, calm night hero in a plum-charcoal suit with a smooth cowl, a moon emblem and an ember cape.
 (function (root, factory) {
@@ -17705,7 +17843,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#8e7aaa', sole: '#241c2e' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A slim, quick ninja in ink-blue wraps with a face mask, a long red sash and a katana on the back.
 (function (root, factory) {
@@ -17734,7 +17873,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'wrap', color: '#c9c2b4' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/nora.js - Nora, a practical woman of about thirty: red T-shirt, blue jeans, broad belt, boots, ponytail.
 (function (root, factory) {
@@ -17762,7 +17902,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#7a4a2c', sole: '#3c2418', cuff: '#d9382f' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A huge gentle ogre with sandy-olive skin, one horn, a big moustache and a patchwork vest.
 (function (root, factory) {
@@ -17787,7 +17928,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/oldman.js - The Old Man, thin, slow and wise: long white hair, pointed beard, long olive coat, orange sash, cane.
 (function (root, factory) {
@@ -17818,7 +17960,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sandal', color: '#4d2e1e' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A huge, friendly green orc warrior with tusks, a topknot, bone shoulder armour, leather and a big axe.
 (function (root, factory) {
@@ -17847,7 +17990,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#3a2a20', cuff: '#c9a77a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) {
   const skin = factory();
@@ -17877,7 +18021,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#3a241c', sole: '#e3a21f' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Parvati: a kind goddess in a magenta and green sari, a small crown, long dark hair and a lotus.
 (function (root, factory) {
@@ -17905,7 +18050,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Paul Bunyan: giant lumberjack, knit cap, huge dark beard, red plaid shirt, braces, blue trousers, long axe.
 (function (root, factory) {
@@ -17931,7 +18077,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#7a4a2a', sole: '#2a1a12' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Pecos Bill: tall-tale super cowboy, huge pale hat, ginger moustache, turquoise shirt, red neckerchief, fringed chaps, lasso.
 (function (root, factory) {
@@ -17959,7 +18106,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'cowboy', color: '#7a3a22', sole: '#2a150c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) {
   const skin = factory();
@@ -17988,7 +18136,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#ff7a1a', sole: '#f4f1e6' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A swaggering pirate with a tricorn, eyepatch, curled moustache, plum long coat, striped shirt and cutlass.
 (function (root, factory) {
@@ -18018,7 +18167,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#3a241a', sole: '#1c120e' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A cheerful, sturdy police officer in a navy uniform with a peaked police cap, gold badge, tie and belt.
 (function (root, factory) {
@@ -18050,7 +18200,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#17141c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A prince in a cream coat with gold trim, a red sash, a crown, tall boots and a short cape.
 (function (root, factory) {
@@ -18076,7 +18227,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#3a2420', cuff: '#e8ae2c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A princess with long dark braids in a rose ball gown, with a tiara, necklace and gloves.
 (function (root, factory) {
@@ -18101,7 +18253,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#ffd34e' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A lively schoolgirl in a yellow kurta with a pink scarf, a long plait and jingling bangles.
 (function (root, factory) {
@@ -18126,7 +18279,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'curl', color: '#e8408a', bell: '#f2b63c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A tall lanky pumpkin-headed man with a glowing grin, vine-green scarf, long brown coat and a lantern.
 (function (root, factory) {
@@ -18151,7 +18305,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'curl', color: '#3a2618', sole: '#c98f3c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Football quarterback: wide pads, teal and orange jersey 12, helmet with face bars, cream trousers, football.
 (function (root, factory) {
@@ -18179,7 +18334,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#2c2a3a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Rama: deep blue skin, a high knot of hair, saffron dhoti and shoulder cloth, with his bow in hand and a quiver on his back.
 (function (root, factory) {
@@ -18199,7 +18355,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: "bare",
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A cheerful skeleton reaper in a black hooded robe with violet edges, leaning on a scythe.
 (function (root, factory) {
@@ -18225,7 +18382,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#1d1929' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Little Red Hood, a curly-haired girl in a bright red hooded cape, a cream dress and a lantern for the dark woods.
 (function (root, factory) {
@@ -18258,7 +18416,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#6b3a24' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/ren.js - Ren, a small quick girl of about six: black high bunch, blue dungarees, yellow scarf and boots.
 (function (root, factory) {
@@ -18288,7 +18447,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#f7c51e', sole: '#fbf3dc' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Rip Van Winkle: just woken, huge grey beard, floppy old hat, patched faded green coat, breeches, stockings, walking stick.
 (function (root, factory) {
@@ -18316,7 +18476,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#4a2e20' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A wise forest sage: silver topknot with prayer beads, long beard, saffron shoulder cloth and dhoti.
 (function (root, factory) {
@@ -18340,7 +18501,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A merry archer in a forest-green tunic and feathered cap, with a bow, a quiver and tall boots.
 (function (root, factory) {
@@ -18368,7 +18530,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#6b3b22', cuff: '#a0662f' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A small cream-coloured helper robot with teal joints and a happy screen face.
 (function (root, factory) {
@@ -18388,7 +18551,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'plated', color: '#2aa7a0', sole: '#1d5f63' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A keen giant-robot pilot in a white and ember pilot suit with a jet helmet and chest panel.
 (function (root, factory) {
@@ -18417,7 +18581,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#f0672c', sole: '#3a3f55' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A lanky rock star with a huge hot-pink mohawk, star face paint, black leather jacket, ripped jeans and a guitar.
 (function (root, factory) {
@@ -18447,7 +18612,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#1d1a24', sole: '#f0309a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) {
   const skin = factory();
@@ -18476,7 +18642,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#f2b83c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // 1930s cartoon sailor, our own: black-and-cream old-cartoon look, white gloves, sailor cap, striped shirt, wide black trousers.
 (function (root, factory) {
@@ -18503,7 +18670,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#2a2630', sole: '#fbf3dc' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A sturdy, calm samurai in crimson lamellar armour and a gold-crested helmet, holding a katana.
 (function (root, factory) {
@@ -18532,7 +18700,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'wrap', color: '#e8dcc0' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A very round, jolly Santa with a long white beard, little glasses, red fur-trimmed coat and black boots.
 (function (root, factory) {
@@ -18559,7 +18728,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#23181c', cuff: '#fbfaf6' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Saraswati: white sari with blue and gold trim, veena, scripture and rosary, white flowers in her long hair.
 (function (root, factory) {
@@ -18587,7 +18757,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The Scarecrow of the book: painted sack face, pointed blue hat, faded blue clothes stuffed with straw, blue boot tops.
 (function (root, factory) {
@@ -18614,7 +18785,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#35629c', sole: '#4a3226' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A cool secret agent with a sleek bob, sunglasses, black suit, white shirt, ember tie and pendant.
 (function (root, factory) {
@@ -18641,7 +18813,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#14151f', sole: '#f26a3c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A lean, sharp detective in a deerstalker and a check cape coat, with a pipe and a magnifying glass.
 (function (root, factory) {
@@ -18668,7 +18841,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#3a241a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Shiva: ash-blue skin, matted hair with the moon and the stream, third eye, cobra, tiger skin, rudraksha beads and trident.
 (function (root, factory) {
@@ -18694,7 +18868,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Sita: gentle, in a leaf-green and gold sari, flowers round her low knot, a jewel in her parting and gold bangles.
 (function (root, factory) {
@@ -18714,7 +18889,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: {"style": "slipper", "color": "#f0b42a"},
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A teenage skater girl in a mustard beanie, long copper hair, an open check shirt, baggy shorts and a skateboard.
 (function (root, factory) {
@@ -18745,7 +18921,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#2b2a36', sole: '#f6f1e4' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A dancing gentleman skeleton in a top hat, a bow tie and black clothes printed with bones.
 (function (root, factory) {
@@ -18770,7 +18947,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#e0364a', sole: '#f4f0e4' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/skye.js - Skye, a music-loving city girl of about twenty: teal bob, headphones, grey hoodie, purple backpack.
 (function (root, factory) {
@@ -18799,7 +18977,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#f4f4f6', sole: '#c9c6d4' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A fired-up young martial artist with huge swept-back teal hair, a white and teal fighting top, sash and wrist wraps.
 (function (root, factory) {
@@ -18827,7 +19006,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#23285a', sole: '#f6f4ee', cuff: '#f6f4ee' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A calm, seasoned starship commander with grey temples, a navy double-breasted uniform and a gold medal.
 (function (root, factory) {
@@ -18854,7 +19034,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#181a24' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Star-shield hero, our own: a woman in a cream, burgundy and teal panel suit, finned burgundy helmet, pointed shield with one gold star.
 (function (root, factory) {
@@ -18880,7 +19061,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#7a2440' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18888,7 +19070,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#2b5fd0', stick: { body: 'solid', eyeStyle: 'big', ink: '#16306e', limbs: '#2b5fd0', fill: '#2b5fd0', faceLine: '#ffffff', browColor: '#ffffff' }, face: { smile: 0.6 }, hair: { style: 'quiff', color: '#ffb52e' },
     wear: {} };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18896,7 +19079,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big' }, face: { smile: -0.1, brow: { tilt: -0.5 } }, hair: { style: 'side', color: '#2a2430' },
     wear: { top: { color: '#3a4260', sleeves: 1.85, open: true, under: '#ffffff', length: 0.14 }, legs: { type: 'trousers', color: '#2f3650' }, tie: '#d8433a' }, shoes: { style: 'plain', color: '#5a3a28' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18904,7 +19088,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'dots', nose: true }, face: { smile: 0.8, blush: 1 }, hair: { style: 'spiky', color: '#8a5228' },
     wear: { top: { color: '#3f8fd6', sleeves: 0.45, stripes: '#ffffff' }, legs: { type: 'shorts', color: '#39415c', length: 0.7 } }, shoes: { style: 'sneaker', color: '#e8503a' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18912,7 +19097,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'dots', nose: true }, face: { smile: 0.8, blush: 0.8, lashes: true }, hair: { style: 'ponytail', color: '#7a4422', tie: '#e8503a' }, hat: { type: 'hardhat', color: '#ffc52e' },
     wear: { top: { color: '#ef7a2f', sleeves: 0.6, stripes: '#ffe98a' }, legs: { type: 'trousers', color: '#3f5f9a' } }, shoes: { style: 'boot', color: '#7a5230' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18920,7 +19106,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big' }, face: { smile: 0.6, lashes: true }, hair: { style: 'ponytail', color: '#c8642a', tie: '#38b0a0' }, hat: { type: 'headband', color: '#38b0a0' },
     wear: { top: { color: '#38b0a0' }, legs: { type: 'shorts', color: '#2f3650', length: 0.6 } } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18928,7 +19115,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'dots', nose: true }, face: { smile: 0.8, moustache: '#5a3020', blush: 1 }, hair: { style: 'bald' }, hat: { type: 'chef', color: '#ffffff' },
     wear: { top: { color: '#ffffff', sleeves: 1.5, buttons: true, length: 0.1 }, legs: { type: 'trousers', color: '#5c6478' }, scarf: '#e0483e' }, shoes: { style: 'plain', color: '#39343f' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18936,7 +19124,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'oval', eyeStyle: 'dots' }, face: { smile: 0.8, glasses: 'shades' }, hair: { style: 'curly', color: '#2a2230' },
     wear: {}, shoes: { style: 'sneaker', color: '#38b0a0' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18944,7 +19133,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'dots', nose: true }, face: { smile: 0.7, moustache: '#4a2f22', glasses: 'round' }, hair: { style: 'side', color: '#4a2f22' },
     wear: { top: { color: '#a8d4ea', sleeves: 0.7, length: 0.08 }, legs: { type: 'trousers', color: '#8a6a4a' }, tie: '#c8343f' }, shoes: { style: 'plain', color: '#4a2f22' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18952,7 +19142,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big', lips: '#c4506a' }, face: { smile: 0.8, lashes: true, blush: 0.8 }, hair: { style: 'bun', color: '#3a2420', tie: '#38b0a0' },
     wear: { top: { color: '#ffffff', sleeves: 1.8, open: true, under: '#7fd0c8', length: 0.42, loose: 0.6, mark: { type: 'cross', color: '#e0483e' } }, legs: { type: 'trousers', color: '#4fa8a0' } }, shoes: { style: 'plain', color: '#ffffff' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18960,7 +19151,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#1d1b26', stick: { body: 'solid', eyeStyle: 'big', ink: '#1d1b26', waist: 0.032 }, face: { smile: 0.4, lashes: true }, hair: { style: 'ponytail', color: '#c2334f', tie: '#ffd24a' },
     wear: { belt: '#ffd24a' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18968,7 +19160,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big', iris: '#3f9f7a' }, face: { smile: 0.6 }, hair: { style: 'short', color: '#2f2a3c' }, hat: { type: 'headphones', color: '#2f2a3c', trim: '#38d0a8' },
     wear: { top: { color: '#38a88a', sleeves: 1.8, loose: 1, hood: true, length: 0.12 }, legs: { type: 'trousers', color: '#39415c' } }, shoes: { style: 'sneaker', color: '#ffffff' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18976,7 +19169,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'dots', nose: true }, face: { smile: 0.9, blush: 1, lashes: true }, hair: { style: 'pigtails', color: '#e2a03a', tie: '#e8497a' },
     wear: { top: { color: '#ef6f9a', sleeves: 0.35 }, legs: { type: 'skirt', color: '#ef6f9a', length: 0.8, wide: 1.2, dots: '#ffffff' } }, shoes: { style: 'plain', color: '#7a4fc0' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18984,7 +19178,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big' }, face: { smile: 0.9, lashes: true, blush: 0.8 }, hair: { style: 'bob', color: '#241a1c' }, hat: { type: 'gradcap', color: '#2c3a6a', trim: '#f2b632' },
     wear: { top: { color: '#2c3a6a', sleeves: 1.4, under: '#ffffff' }, legs: { type: 'skirt', color: '#2c3a6a', length: 1.3, wide: 0.9 } } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18992,7 +19187,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'dots', nose: true, lips: '#c4506a' }, face: { smile: 0.8, wrinkles: true, blush: 0.8, glasses: 'round' }, hair: { style: 'bun', color: '#d6d9e2', tie: '#8a5ab8' },
     wear: { top: { color: '#8a5ab8', sleeves: 1.8 }, legs: { type: 'skirt', color: '#8a5ab8', length: 1.35, wide: 0.9, trim: '#e4c8f4' }, scarf: '#f0c24a' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19000,7 +19196,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'dots', nose: true }, face: { smile: 0.6, beard: '#e9ebf0', wrinkles: true, glasses: 'round' }, hair: { style: 'bald' },
     wear: { top: { color: '#4f8a6a', sleeves: 1.8, buttons: '#f6e2a8' }, legs: { type: 'trousers', color: '#7a6a5a' }, cane: '#a9713e' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19008,7 +19205,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big' }, face: { smile: 0.7 }, hair: { style: 'quiff', color: '#23304f' },
     wear: { top: { color: '#2f9e6e', sleeves: 1.85, length: 0.02, mark: { type: 'star', color: '#ffd24a' } }, legs: { type: 'trousers', color: '#2f9e6e' }, belt: '#ffd24a', cape: '#ef7a2f' }, shoes: { style: 'boot', color: '#ef7a2f' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19016,7 +19214,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big' }, face: { smile: 0.8 }, hair: { style: 'strands' },
     wear: {} };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19024,7 +19223,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big' }, face: { smile: 0.1, brow: { tilt: -0.8 } }, hair: { style: 'mohawk', color: '#d8433a' },
     wear: { legs: { type: 'shorts', color: '#3a63c8' } } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19032,7 +19232,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#1d1b26', stick: { body: 'solid', eyeStyle: 'big', ink: '#1d1b26' }, face: { smile: 0.2 }, hair: { style: 'bald' }, hat: { type: 'headband', color: '#19a6a0' },
     wear: { belt: '#19a6a0' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19040,7 +19241,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big', eyeSize: 0.92, lips: '#b8325a' }, face: { smile: 0.7, lashes: true, blush: 0.9 }, hair: { style: 'curly', color: '#7a3b1e' }, hat: { type: 'crown', color: '#f6c23a', gem: '#c8346a' },
     wear: { top: { color: '#8a3aa8', sleeves: 1.2 }, legs: { type: 'skirt', color: '#8a3aa8', length: 1.6, wide: 1.6, trim: '#f6c23a' }, cape: '#c8346a' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19048,7 +19250,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big', lips: '#7a2a6a' }, face: { smile: 0.6, lashes: true }, hair: { style: 'spiky', color: '#c83a8a' },
     wear: { top: { color: '#2a2634', sleeves: 0.4, mark: { type: 'bolt', color: '#ffd24a' } }, legs: { type: 'skirt', color: '#d8433a', length: 0.6, wide: 0.9 }, hold: { type: 'guitar', color: '#ef8a2f' } }, shoes: { style: 'boot', color: '#2a2634' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19056,7 +19259,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#17151d', stick: { body: 'solid', eyeStyle: 'glow', eyeColor: '#5ff0d0', ink: '#17151d', grin: true, hands: 'glove' }, face: { smile: 0.8 }, hair: { style: 'bald' }, hat: { type: 'beanie', color: '#7a4fd0', pom: '#5ff0d0' },
     wear: {}, shoes: { style: 'sneaker', color: '#ffffff' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19064,7 +19268,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'dots', nose: true }, face: { smile: 0.7, blush: 0.8 }, hair: { style: 'bob', color: '#d8642f' }, hat: { type: 'beanie', color: '#3b6fd0', trim: '#ffd24a' },
     wear: { top: { color: '#ffd24a', sleeves: 0.6, loose: 1.4, length: 0.2, mark: { type: 'bolt', color: '#3b6fd0' } }, legs: { type: 'shorts', color: '#39415c', length: 0.85, wide: 1 }, hold: { type: 'skateboard', color: '#e8503a' } }, shoes: { style: 'sneaker', color: '#e8503a' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19072,7 +19277,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#ffffff', stick: { body: 'line', eyeStyle: 'big', eyeSize: 0.94, lips: '#d8405a' }, face: { smile: 0.8, lashes: true, blush: 1 }, hair: { style: 'long', color: '#5a3020' },
     wear: { top: { color: '#f2a03a', sleeves: 0.35 }, legs: { type: 'skirt', color: '#f2a03a', length: 0.9, wide: 1 } } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A big cheerful superhero in a teal suit with a sun emblem, a long marigold cape and a domino mask.
 (function (root, factory) {
@@ -19100,7 +19306,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#f4ecd8', sole: '#8a6a3c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A confident superheroine in a violet suit with a bolt emblem, gold bracers, a short coral cape and a gem circlet.
 (function (root, factory) {
@@ -19129,7 +19336,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#f2bc3c', sole: '#8a5a20' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Surya, the sun: golden-red skin, a crown and a disc of rays, yellow and red cloth, a lotus in each upper hand.
 (function (root, factory) {
@@ -19159,7 +19367,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A brave young adventurer with tousled hair, a sunny red tunic, sword and round shield.
 (function (root, factory) {
@@ -19188,7 +19397,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#7a4724', cuff: '#a8682f' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/tallwoman.js - Very tall, slim and dreamy: long auburn waves, wide purple dress, a very long turquoise scarf.
 (function (root, factory) {
@@ -19217,7 +19427,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#3fd0c0' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A warm teacher with a silver-streaked bun, round glasses, a grey cardigan, plaid skirt, lanyard and book.
 (function (root, factory) {
@@ -19247,7 +19458,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#6b3424' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/teen.js - a lanky boy of about fifteen: dark quiff, loose green hoodie, dark trousers, big orange trainers.
 (function (root, factory) {
@@ -19275,7 +19487,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#f4872a', sole: '#f7f2e6' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/tess.js - Tess, a small girl of about seven: chestnut pigtails, yellow tunic, red scarf and trainers.
 (function (root, factory) {
@@ -19303,7 +19516,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#e2453a', sole: '#fbf1dc' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Thor as in the old stories, a huge red-haired, red-bearded thunder god with a fur collar, iron belt and short hammer.
 (function (root, factory) {
@@ -19337,7 +19551,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#3a2a22', cuff: '#e8dcc4' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A Victorian lady time traveller in a brown long coat and top hat with a brass clock on a chain.
 (function (root, factory) {
@@ -19365,7 +19580,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#3c2a24', cuff: '#c98f3c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The tin man of the old book: a barrel body, a round riveted head, a funnel hat and an axe.
 (function (root, factory) {
@@ -19389,7 +19605,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A worn-out office worker with bags under his eyes, stubble, messy hair, a loose tie, a lanyard and a huge coffee.
 (function (root, factory) {
@@ -19421,7 +19638,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#4a3026' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/titan.js - Titan, a huge broad giant: fair flat-top, square jaw, red number 7 vest, black shorts, long white socks.
 (function (root, factory) {
@@ -19451,7 +19669,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#d62f2a', sole: '#fbfaf6' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/toddler.js - a child of about three: fair curls, ochre jumper, teal trousers, little red boots.
 (function (root, factory) {
@@ -19478,7 +19697,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#cf3f32', sole: '#5e241f' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Tom Sawyer: tousled sandy hair, freckles, straw hat, cream shirt, one brace, rolled brown trousers, bare feet, wide paintbrush.
 (function (root, factory) {
@@ -19505,7 +19725,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19513,7 +19734,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#e79a5e', stick: { body: 'line', eyeStyle: 'huge', fill: '#e79a5e', iris: '#6a4a22' }, face: { smile: -0.3, brow: { tilt: -0.75 }, moustache: '#5a2f1c' }, hair: { style: 'bald' }, hat: { type: 'cap', color: '#2f6f5a', peak: '#1f4f40' },
     wear: { top: { color: '#c8433a', sleeves: 0, length: 0.08, loose: 1.6 } } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19521,7 +19743,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#f8d4b0', stick: { body: 'line', eyeStyle: 'huge', fill: '#f8d4b0', iris: '#4f9a4a' }, face: { smile: 1, blush: 1 }, hair: { style: 'spiky', color: '#e8862f' },
     wear: { top: { color: '#7ac043', sleeves: 0, stripes: '#ffffff' } }, shoes: { style: 'sneaker', color: '#3f6fd0' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19529,7 +19752,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#f6c9a4', stick: { body: 'line', eyeStyle: 'huge', fill: '#f6c9a4', iris: '#3a8fc4' }, face: { smile: 0.9 }, hair: { style: 'side', color: '#4a2c1e' }, hat: { type: 'headband', color: '#e8503a' },
     wear: { top: { color: '#2fa8c8', sleeves: 0, length: 0.04 } } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19537,7 +19761,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#f0c0a0', stick: { body: 'line', eyeStyle: 'huge', fill: '#f0c0a0', iris: '#6a7fa8', lips: '#b8325a' }, face: { smile: 0.8, wrinkles: true, blush: 0.8 }, hair: { style: 'bun', color: '#e6e8ef', tie: '#c8346a' },
     wear: { top: { color: '#4fa39a', sleeves: 0 }, legs: { type: 'skirt', color: '#4fa39a', length: 1.25, wide: 0.9, dots: '#ffffff' } }, shoes: { style: 'plain', color: '#c8346a' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19545,7 +19770,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#c98a5c', stick: { body: 'line', eyeStyle: 'huge', fill: '#c98a5c', iris: '#5a3a22', lips: '#c8344f' }, face: { smile: 0.8, lashes: true, blush: 0.9, blushColor: '#e8705a' }, hair: { style: 'ponytail', color: '#2a1c1c', tie: '#ffd24a' },
     wear: { top: { color: '#ffc63a', sleeves: 0 }, legs: { type: 'skirt', color: '#ffc63a', length: 0.75, wide: 1.1 } } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) { const s = factory(); if (typeof module === 'object' && module.exports) module.exports = s; else (root.CharSkins = root.CharSkins || {})[s.name] = s; })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -19553,7 +19779,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     skin: '#8a5a3c', stick: { body: 'line', eyeStyle: 'huge', fill: '#8a5a3c', iris: '#3a2418' }, face: { smile: 0.5 }, hair: { style: 'curly', color: '#1f1719' },
     wear: { top: { color: '#8a5ad0', sleeves: 0, mark: { type: 'bolt', color: '#ffd24a' } }, hold: { type: 'phone', color: '#2f2a3c' } }, shoes: { style: 'sneaker', color: '#ffffff' } };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/tot.js - Tot, a toddler of one or two: one blond baby curl, yellow romper with a blue collar, bare feet.
 (function (root, factory) {
@@ -19580,7 +19807,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A freckled treasure hunter with a ponytail, cream shirt, khaki shorts, a satchel and a glowing torch.
 (function (root, factory) {
@@ -19610,7 +19838,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#6a3f24', sole: '#2e1d12' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Uncle Sam: tall and lean, white goatee, striped top hat with stars, navy tailcoat, red bow tie, striped trousers.
 (function (root, factory) {
@@ -19636,7 +19865,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#3a2a30' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A tall pale vampire with sleek hair, fangs, a black suit, a crimson vest and a high-collared cape.
 (function (root, factory) {
@@ -19663,7 +19893,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#1c1826' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Veer, a legendary archer king of our own: rayed sun crown, great moustache, white dhoti, purple stole and a golden bow.
 (function (root, factory) {
@@ -19692,7 +19923,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'curl', color: '#8e1c32' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // skins/vera.js - Vera, tall and graceful: long locs, emerald gown with gold hem, belt and necklace.
 (function (root, factory) {
@@ -19722,7 +19954,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#0a4a38', sole: '#f0bd3c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A huge, jolly viking with a horned helmet, a great ginger braided beard, a fur collar, leather armour and an axe.
 (function (root, factory) {
@@ -19752,7 +19985,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#4a2f1e', cuff: '#ece0c8' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Vishnu: blue, a tall crown, yellow dhoti, a long garland and four arms with discus, conch, mace and lotus.
 (function (root, factory) {
@@ -19782,7 +20016,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Diner waitress: mint dress with white collar and apron, paper cap, curled dark hair, red lips, tray with shake and burger.
 (function (root, factory) {
@@ -19810,7 +20045,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sneaker', color: '#fbf6ea', sole: '#e2505a' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // Wall-climbing teen hero, our own: a gecko hero in a lime and charcoal scale suit, smooth hood, big orange goggle eyes, little gecko tail.
 (function (root, factory) {
@@ -19836,7 +20072,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#3a404c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // George Washington: white rolled and tied hair, black tricorn, navy coat with buff facings and gold buttons, buff waistcoat and breeches, tall boots.
 (function (root, factory) {
@@ -19862,7 +20099,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'tall', color: '#2a2630' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A friendly werewolf with a grey-brown wolf head, a torn check shirt, torn jeans and a tail.
 (function (root, factory) {
@@ -19895,7 +20133,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: 'bare',
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // The Wicked Witch of the West of the book: small and old, pale skin, one eye with a patch, little plaits, tall pale-yellow hat, frilled ochre and mulberry jacket, umbrella.
 (function (root, factory) {
@@ -19921,7 +20160,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'boot', color: '#3a2438' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A young witch with wavy orange hair, a plum dress, striped socks, a pointed hat and a broom.
 (function (root, factory) {
@@ -19947,7 +20187,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'curl', color: '#2e2038' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A very old wizard with a long white beard, a starry midnight robe, a tall hat and a staff.
 (function (root, factory) {
@@ -19973,7 +20214,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'curl', color: '#7a4a9c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A mighty old sky god with a long white beard, gold laurel, white toga and a lightning bolt.
 (function (root, factory) {
@@ -20002,7 +20244,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'sandal', color: '#c98a2c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // A goofy green zombie office worker with stitches, tired eyes, a torn shirt and a crooked tie.
 (function (root, factory) {
@@ -20027,7 +20270,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     shoes: { style: 'shoe', color: '#6a3f2c' },
   };
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 (function (root, factory) {
   const skin = factory();
@@ -20052,7 +20296,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   }
 ;
 });
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/axolotl.js - a pink axolotl with six feathery gills, stubby legs, a long finned tail and a smile that never goes away.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -20076,7 +20321,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/babydragon.js - a round lilac dragon chick with huge eyes and wings far too small for it, still wearing a piece of its egg.
 // The motion is src/quad.js and src/drake.js (wings); the look is `v2`, drawn by src-human/8-beast.js and 9-beings.js. Format: docs/ANIMALS-V2.md.
@@ -20101,7 +20347,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/bear.js - a big chestnut bear with a cream crescent on the chest and long pale claws.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -20129,7 +20376,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/bird.js - the songbird in the new look: bluebird back, coral breast, a crest. This file is complete: its motion (the same as bird.js) is included.
 // The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
@@ -20224,7 +20472,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   };
   (g.CharPuppets = g.CharPuppets || {}).bird = bird;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/bison.js - a heavy American bison: a high hump, a shaggy dark front half with a beard, short curved horns and light hindquarters.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -20252,7 +20501,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/camel.js - a proud sandy camel with a shaggy crown, sleepy lashes and a woven blanket with tassels.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -20280,7 +20530,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/capybara.js - a calm capybara with half-closed eyes and an orange balanced on its head.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -20306,7 +20557,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/cat.js - a sleek midnight cat with a white bib and socks, mint eyes and a bell on a yellow collar.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -20335,7 +20587,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-bear.js - a very large, dark brown bear with gentle eyes. Format: see puppets/bird.js.
 // Faces right with the feet at (0, 0). Built on a tiny skeleton: hip, shoulder and head points
@@ -20579,7 +20832,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   };
   (g.CharPuppets = g.CharPuppets || {})['classic-bear'] = bear;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-bird.js - a small songbird with states perch, hop, flap, fly, peck, sing, flutter. Copy this file
 // to make a small creature; four-legged animals use src/quad.js instead (extras/puppets/dog.js).
@@ -20722,7 +20976,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   };
   (g.CharPuppets = g.CharPuppets || {})['classic-bird'] = bird;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-camel.js - a one-humped dromedary: sand coat, tall hump, long arched neck, small head with a split lip, shaggy throat.
 // Built on src/quad.js (CharQuad): body numbers + a drawn head; the hump is drawn as a path on the trunk.
@@ -20772,7 +21027,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   });
   (g.CharPuppets = g.CharPuppets || {})['classic-camel'] = camel;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-cat.js - a grey tabby with white socks and bib, green eyes and a long ringed tail.
 // Built on src/quad.js (CharQuad): body numbers + a drawn head. Format and states: docs/ANIMALS.md.
@@ -20830,7 +21086,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   });
   (g.CharPuppets = g.CharPuppets || {})['classic-cat'] = cat;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-deer.js - a white-tailed buck: warm brown coat, white throat, belly and eye ring, big leaf ears,
 // four-point antlers, a short tail that flags up white when it bolts.
@@ -20884,7 +21141,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   });
   (g.CharPuppets = g.CharPuppets || {})['classic-deer'] = deer;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-dog.js - Biscuit-type medium dog: tan coat, white blaze and socks, dark folded ears, teal collar.
 // Built on src/quad.js (CharQuad): body numbers + a drawn head. Format and states: docs/ANIMALS.md.
@@ -20946,7 +21204,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   });
   (g.CharPuppets = g.CharPuppets || {})['classic-dog'] = dog;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-eagle.js - Kestrel-brown sea eagle: dark brown body and wings, cream head, neck ruff and tail, yellow beak and feet.
 // Built on src/wing.js (CharWing): body numbers, a palette and a drawn head.
@@ -20977,7 +21236,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     body: { body: 66, depth: 30, head: 24, tail: 42, leg: 34, wing: [26, 34, 26], primary: 54, secondary: 34, cruise: 170 } });
   (g.CharPuppets = g.CharPuppets || {})['classic-eagle'] = eagle;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-elephant.js - Tembo-type savanna elephant: warm grey hide, big rose-lined ears, ivory tusks.
 // Built on src/trunk.js (CharTrunk, which calls src/quad.js): body numbers, a palette and face marks.
@@ -21002,7 +21262,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   });
   (g.CharPuppets = g.CharPuppets || {})['classic-elephant'] = elephant;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-frog.js - Fern, a leaf-green pond frog with olive blotches, a dark eye mask, a cream throat and gold eyes.
 // Built on src/hopper.js (CharHopper): body numbers + a palette + spots. See docs/ANIMALS-OTHER.md.
@@ -21022,7 +21283,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     spots: [[0.06, 0.15, 0.05], [0.24, 0.19, 0.05], [0.16, 0.06, 0.035], [0.4, 0.17, 0.032], [-0.06, 0.06, 0.03]],
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-lamb.js - a small white lamb with a black face and legs and a tiny bell on a red
 // collar. Format: see puppets/bird.js. About 58 px tall at scale 1 (Kai is about 200 px).
@@ -21132,7 +21394,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   };
   (g.CharPuppets = g.CharPuppets || {})['classic-lamb'] = lamb;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-lion.js - a male lion: tawny coat, big dark-brown mane, pale muzzle, dark tail tuft.
 // Built on src/quad.js (CharQuad): body numbers + a drawn head. Format and states: docs/ANIMALS.md.
@@ -21189,7 +21452,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   });
   (g.CharPuppets = g.CharPuppets || {})['classic-lion'] = lion;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-monkey.js - Miko-type monkey: chestnut fur, dark cap, cream face mask, dark hands and feet.
 // Built on src/primate.js (CharPrimate): body numbers, a palette and a drawn head.
@@ -21227,7 +21491,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     body: { torso: 54, chest: 30, arm: [31, 31, 13], leg: [24, 24, 17], head: 30, neck: 6, tail: 115 } });
   (g.CharPuppets = g.CharPuppets || {})['classic-monkey'] = monkey;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-snake.js - Sable, a sand-coloured ground snake with chocolate saddles, a dark cap and a cream belly.
 // Built on src/serpent.js (CharSerpent): body numbers + a palette + a band pattern. See docs/ANIMALS-OTHER.md.
@@ -21246,7 +21511,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     pattern: { every: 0.08, width: 0.45, from: 0.14, depth: 0.6, head: true },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-tiger.js - a heavy striped big cat: burnt-orange coat, white cheek ruff and belly, amber eyes,
 // round dark-backed ears, a long ringed tail with a black tip.
@@ -21309,7 +21575,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   });
   (g.CharPuppets = g.CharPuppets || {})['classic-tiger'] = tiger;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/classic-zebra.js - a plains zebra: cream coat, black stripes, upright striped mane, black muzzle, tufted tail.
 // Built on src/quad.js (CharQuad): body numbers + a drawn head + stripes drawn as paths on the trunk.
@@ -21356,7 +21623,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   });
   (g.CharPuppets = g.CharPuppets || {})['classic-zebra'] = zebra;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/deer.js - a slender russet stag with pale spots, a white throat and branching antlers.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21387,7 +21655,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/dog.js - a scruffy little terrier in the new look: one flop ear, one folded ear, a red spotted neckerchief.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21420,7 +21689,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   });
   (g.CharPuppets = g.CharPuppets || {}).dog = dog;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/dragon.js - a big teal dragon: amber wings, golden horns, a ridge of plates down its back and a spade on its tail.
 // The motion is src/quad.js and src/drake.js (wings); the look is `v2`, drawn by src-human/8-beast.js and 9-beings.js. Format: docs/ANIMALS-V2.md.
@@ -21446,7 +21716,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/duck.js - a cheerful drake: bottle-green head, white collar, chestnut breast, a blue wing bar and two curled tail feathers.
 // The motion is src/biped.js (body numbers); the look is `v2`, drawn by src-human/9-beings.js. Format: docs/ANIMALS-V2.md.
@@ -21467,7 +21738,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/eagle.js - the eagle in the new look: chocolate wings with golden bars, cream hood, hooked beak. The motion is src/wing.js.
 // The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
@@ -21483,7 +21755,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
         eyes: { lon: 36, lat: 8, w: 23, h: 24, min: 0.45, iris: 1.05, pupil: 0.5, brow: 12, c: ['#a8641c', '#f0b32c', '#fff08a'] } } },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/elephant.js - the elephant in the new look: dusk-blue hide, rose ears, ivory tusks. The motion is src/trunk.js.
 // The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
@@ -21498,7 +21771,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       tint: { rim: '#ffe6c0' }, freckle: '#f0a9ac', ear: 1.75, tusk: 1 },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/fox.js - a small red fox: black socks, a great white-tipped brush and green-gold eyes.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21526,7 +21800,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/frog.js - the frog in the new look: leaf green, gold eyes, round toe pads. The motion is src/hopper.js.
 // The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
@@ -21540,7 +21815,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     v2: { palette: { coat: '#7cc243', mark: '#3f8f3c', belly: '#fff2cf', web: '#f79a4a', stripe: '#d8ee6a', tongue: '#f27a88', eye: ['#a8641c', '#f7b52c', '#fff08a'] } },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/lamb.js - a woolly lamb with a dark face, soft side ears and a bell on a red collar.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21567,7 +21843,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/lion.js - a lion with a great two-tone mane, amber eyes and a tufted tail.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21597,7 +21874,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/monkey.js - the monkey in the new look: chestnut fur, a heart-shaped face, grasping hands and feet. The motion is src/primate.js.
 // The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
@@ -21619,7 +21897,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
         patches: [{ color: 'face', pts: [[0, 26], [-16, 38], [-38, 36], [-54, 14], [-54, -16], [-60, -50], [0, -88], [60, -50], [54, -16], [54, 14], [38, 36], [16, 38]] }] } },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/orangecat.js - a very fat orange cat with bold stripes, a white tummy and a smug smile.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21646,7 +21925,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/panda.js - a round black and white panda with drooping eye patches, chewing a sprig of bamboo.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21675,7 +21955,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/penguin.js - a little penguin in a striped winter scarf that waddles, and slides on its tummy when it is in a hurry.
 // The motion is src/biped.js (body numbers); the look is `v2`, drawn by src-human/9-beings.js. Format: docs/ANIMALS-V2.md.
@@ -21696,7 +21977,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/phoenix.js - a phoenix: crimson and gold wings, a crest of flames and five long tail plumes with a teal eye at the end.
 // The motion is src/wing.js, as the eagle's; the look is `v2`, drawn by src-human/9-wild.js and 9-beings.js. Format: docs/ANIMALS-V2.md.
@@ -21714,7 +21996,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
         eyes: { lon: 36, lat: 8, w: 22, h: 25, min: 0.42, iris: 1.12, pupil: 0.52, brow: 10, c: ['#0f5a66', '#2fb6a8', '#c8ffe2'] } } },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/shiba.js - a proud little shiba with cream cheeks, a tail curled over the back and a green bandana.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21740,7 +22023,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/snake.js - the snake in the new look: honey scales, plum saddles, a forked tongue. The motion is src/serpent.js.
 // The look is `v2`, drawn by src-human/9-wild.js. Format: docs/ANIMALS-V2.md.
@@ -21758,7 +22042,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
         eyes: { lon: 38, lat: 24, w: 24, h: 25, r: 0.92, min: 0.4, slit: 0.42, pupil: 0.78, iris: 1.15, c: ['#2f7a3a', '#5fbf4a', '#e2f08a'], brow: { up: 20, tilt: 0.5, w: 7 } } } },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/tiger.js - the tiger in the new look: gold eyes, cream cheek ruffs, heavy paws with claws.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21792,7 +22077,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   });
   (g.CharPuppets = g.CharPuppets || {}).tiger = tiger;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/trex.js - a big friendly T. rex: moss green with plum stripes, a toothy grin, tiny arms that wave and a tuft of orange down.
 // The motion is src/biped.js (body numbers); the look is `v2`, drawn by src-human/9-beings.js. Format: docs/ANIMALS-V2.md.
@@ -21816,7 +22102,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/turkey.js - a proud turkey: a great fanned tail, a round bronze body, a blue-grey head and a red wattle.
 // The motion is src/biped.js (body numbers); the look is `v2`, drawn by src-human/9-beings.js. Format: docs/ANIMALS-V2.md.
@@ -21837,7 +22124,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/unicorn.js - a slim white unicorn with a spiral horn and a long mane and tail in pink, lilac and sky blue.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21863,7 +22151,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/wolf.js - a silver wolf with a heavy ruff, a dark back and ice-blue eyes, who howls.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21892,7 +22181,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI character by riponcm | https://github.com/riponcm/CharAI | CC BY 4.0: credit required, see NOTICE */
 // puppets/zebra.js - a sturdy zebra with bold wrapped stripes, a brush mane and a dark muzzle.
 // The motion is src/quad.js (body numbers); the look is `v2`, drawn by src-human/8-beast.js. Format: docs/ANIMALS-V2.md.
@@ -21922,7 +22212,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     },
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/armscrossed.js - fold the arms across the chest: far forearm in front, near hand tucked under it.
 (function (g) { (g.CharActions = g.CharActions || {}).armscrossed = {
   channel: 'arms', depth: { cross: 1 }, doc: 'cross the arms and hold', contact: true, hold: 2, release: 0.5,
@@ -21931,7 +22222,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.7, handNear: ['chest', 0.28, -0.12], handFar: ['chest', 0.0, -0.02], hands: 'fist', lean: -3, head: -3, bob: -0.01 },
     { t: 0.9, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/armsup.js - both hands in the air, swaying with the hips, soft knees bouncing on each beat, feet apart.
 // Same beat as dance(). At the end the arms come down stretched out, clear of the face.
 (function (g) {
@@ -21960,7 +22252,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     doc: 'hands in the air, swaying left and right (for = 4, 8, 12 seconds)', face: 'happy', depth: { out: 1, keep: true },
     args: { times: 1, for: 0 }, anticipation: 0, loop: [1.5, 3.5], back: 0.1, keys, other };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/backaway.js - slow frightened steps backwards, palms out in front, eyes on the threat.
 (function (g) { (g.CharActions = g.CharActions || {}).backaway = {
   channel: 'body', doc: 'slow frightened steps backwards, facing forward', face: 'scared', planted: 'none', travel: -1.2, anticipation: 0.5,
@@ -21972,7 +22265,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.5, x: -1.05, lean: -8, crouch: 0.06, footNear: [-0.95, 0.18, 0] },
     { t: 1.8, x: -1.2, lean: -8, crouch: 0.08, footNear: [-1.0, 0, 0], hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/beckon.js - come here: the arm goes out, palm up and open, then the fingers curl in hard
 // toward the palm as the wrist flexes back (the hand draws the person in) and fall open again; the
 // head tilts toward the beckoned one. times = curls.
@@ -21984,7 +22278,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.68, armNear: [70, 52, -28], hands: 'curl', lean: 1, head: 0 },
     { t: 0.86, armNear: [76, 30, 12], hands: 'cup', lean: -2, head: -5 },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/bless.js - the hand of blessing: the near hand raised beside the shoulder, palm to the viewer, fingers up. for = seconds it stays.
 (function (g) { (g.CharActions = g.CharActions || {}).bless = {
   channel: 'arms', depth: { bless: 1 }, doc: 'bless: the near hand raised, palm to the viewer, held (for = seconds)', args: { for: 1.6 }, release: 0.5, loop: [0.75, 1.75],
@@ -21994,7 +22289,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.25, armNear: [60, 105, 0], head: 6 },
     { t: 1.75, armNear: [60, 106, 0], head: 4 },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/bow.js - bow from the waist with the hands at the sides, hold, come back up.
 (function (g) { (g.CharActions = g.CharActions || {}).bow = {
   channel: 'body', doc: 'bow from the waist (deep = 0.5 small nod of a bow .. 1.5 very deep)', args: { deep: 1 },
@@ -22002,7 +22298,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.4, lean: a => 38 * a.deep, bend: a => 14 * a.deep, head: 12, neck: 6, x: -0.04, armNear: [-4, 8, 0], armFar: [-6, 10, 0] },
     { t: 1.0, lean: a => 40 * a.deep, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/carry.js - scoop a heavy load up from the ground, then hold it against the belly, leaning back to balance it, strained.
 (function (g) { (g.CharActions = g.CharActions || {}).carry = {
   channel: 'body', doc: 'hold a heavy load in both arms in front and keep holding', end: 'hold', face: 'scared',
@@ -22012,7 +22309,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.5, lean: -20, crouch: 0.12, bend: -8, head: 2, chest: 1.03 },
     { t: 1.9, lean: -17, crouch: 0.14, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 (function (g) { (g.CharActions = g.CharActions || {}).checkwatch = {
   channel: 'arms', doc: 'raise the wrist and look down at it', hold: 1, release: 0.4,
   keys: [
@@ -22020,7 +22318,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.7, handNear: ['chest', 0.35, 0.2], hands: 'relaxed', head: 20, lean: 4 },
     { t: 0.9, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/clap.js - real clapping: the elbows stay at the sides, the hands open wide and the palms meet. times = number of claps, or for = seconds.
 // beat = seconds from one clap to the next. In a crowd give each person another beat and start, or they clap like one machine.
 (function (g) { (g.CharActions = g.CharActions || {}).clap = {
@@ -22028,7 +22327,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
   depth: (t, a, len) => { const b = Math.max(0.2, Math.min(1.5, +a.beat || 0.34)), span = Math.max(b, len - 0.65), n = Math.max(1, Math.round(span / b)), q = Math.max(0, Math.min(n, (t - 0.3) / span * n)); return { clap: 1, apart: Math.pow(0.5 - 0.5 * Math.cos(2 * Math.PI * (t < 0.3 ? 0.5 : q + 0.5)), 0.85) * (a.deep || 1) }; },
   // the keys move the hands of the classic characters; the others follow `depth` above. The palms meet half way through each beat
   keys: [0, 0.5, 1].map(q => ({ t: a => 0.3 + q * Math.max(0.2, Math.min(1.5, +a.beat || 0.34)), handNear: ['chest', q === 0.5 ? 0.32 : 0.35, q === 0.5 ? 0.02 : 0.12], handFar: ['chest', q === 0.5 ? 0.32 : 0.3, q === 0.5 ? 0 : -0.08], hands: 'open' })) }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/count.js - count on the fingers: the fist comes up in front of the shoulder, then per count
 // the hand cocks back a touch (anticipation) and pops forward and up as one more finger flicks out,
 // with a small nod; the far index comes in and taps the new finger. n = how many (1..5).
@@ -22052,7 +22352,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     channel: 'arms', doc: 'count on the fingers, one finger per beat (n = 1..5)', args: { n: 3 }, hold: 0.3, release: 0.5,
     keys };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/cower.js - flinch away, shrink down, both forearms crossed in front of the face, elbows tucked low.
 (function (g) { (g.CharActions = g.CharActions || {}).cower = {
   channel: 'body', doc: 'shrink down, arms over the head', face: 'scared', end: 'hold', settle: 0.4, anticipation: 0.3,
@@ -22061,7 +22362,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.5, lean: 26, bend: 20, head: 20, crouch: 0.55, turn: -0.4, armNear: [85, 135, 0], armFar: [80, 135, 0], hands: 'fist', rise: 0, hold: true },
     { t: 0.9, lean: 28, crouch: 0.6, squash: [1.02, 0.97], hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 (function (g) { (g.CharActions = g.CharActions || {}).cry = {
   channel: 'body', depth: { in: 1 }, doc: 'cry into both hands, shoulders shaking', face: 'sad', end: 'hold', loop: [0.9, 1.2],
   keys: [
@@ -22070,7 +22372,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.05, lean: 16, bend: 26, head: 30, crouch: 0.14, handNear: 'eye', handFar: 'eye' },
     { t: 1.2, lean: 16, bend: 22, head: 28, crouch: 0.1, handNear: 'eye', handFar: 'eye' },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/dance.js - groove: step-touch side to side. 120 beats a minute, beat 1 at 0.5 s, a round is 4 beats.
 // The step goes out wide, the other foot touches in beside it, knees soft on every beat; arms swing against the legs.
 (function (g) {
@@ -22107,7 +22410,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     doc: 'dance: a step-touch groove (for = 4, 8, 12 seconds)', face: 'happy', planted: 'none', depth: { out: 0.7 },
     args: { times: 1, for: 0 }, anticipation: 0, loop: [1.5, 3.5], keys, other };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/disco.js - disco point: near hand on the hip, the far hand points up and forward (beats 1, 3) and sweeps down
 // across the body (beats 2, 4) as the weight drops on the other knee. Same beat as dance().
 (function (g) {
@@ -22133,7 +22437,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     doc: 'disco point: up and across, hand on hip (for = 4, 8, 12 seconds)', face: 'happy', depth: { out: 1 },
     args: { times: 1, for: 0 }, anticipation: 0, loop: [1.5, 3.5], keys };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/dismiss.js - waving it off: the hand gathers loose at the chest (fingers curled, wrist cocked), then
 // flicks out and down past the listener with the fingers flung open while the chin lifts and the face turns
 // away; the hand drops slack and swings back to the side.
@@ -22144,7 +22449,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.34, armNear: [78, 34, -55], hands: 'open', head: -6, turn: -0.45, lean: -3 },
     { t: 0.62, armNear: [30, 22, -20], hands: 'relaxed', head: -4, turn: -0.3, lean: -2, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/dribble.js - bounce the basketball in `wear.hold` beside the body with the near hand; works standing, walking and running. for = seconds.
 (function (g) {
   const P = 0.62, sm = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
@@ -22153,7 +22459,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     depth: (t, a, len) => { const u = t / P, n = Math.max(1, Math.round((len - 0.3) / P)); return { drib: { p: u < n ? u % 1 : 0, n: Math.floor(u), w: sm(t / 0.25) * (1 - sm((t - len + 0.3) / 0.3)) } }; },
     keys: [{ t: 0.4, lean: 7, head: -4, armNear: [30, 60, 0] }, { t: 0.71, lean: 8.5, head: -3 }, { t: 1.02, lean: 7, head: -4 }, { t: 1.33, lean: 8.5, head: -3 }, { t: 1.64, lean: 7, head: -4, armNear: [30, 60, 0] }] };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/examine.js - look closely at a small thing pinched in one hand: it comes up toward the eyes,
 // the wrist turns it one way and the other while the head tips in and the other hand cups under it.
 // for = seconds (it repeats). Use it after hold(prop=..., quick=1) (how=front): the held prop follows the
@@ -22166,7 +22473,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.05, handNear: ['eye', 0.6, -0.26], wristNear: 40, handFar: ['chest', 0.42, 0.04], head: 6, neck: 6, lean: 2, turn: 0.15 },
     { t: 1.4, handNear: ['eye', 0.56, -0.3], wristNear: -20, handFar: ['chest', 0.4, 0.06], head: 14, neck: 8, lean: 3 },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/explain.js - explaining with both hands: palms up to offer the idea, then the hands show its
 // size (one flat above, one cupped below: "this big", which reads in profile), flat hands set it down
 // with a little press, then the near hand turns over palm up. for = seconds (it repeats).
@@ -22184,7 +22492,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.95, handNear: C(0.76, 0.0), handFar: C(0.52, -0.16), wristNear: 25, hands: { near: 'cup', far: 'relaxed' }, head: 2, turn: 0.15 },
     { t: 2.3, handNear: C(0.72, -0.12), handFar: C(0.6, -0.1), hands: 'cup', head: 3, lean: 1 },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/facepalm.js - hand slaps onto the face, head drops into it, a long sigh.
 (function (g) { (g.CharActions = g.CharActions || {}).facepalm = {
   channel: 'arms', depth: { in: 1 }, doc: 'hand slaps onto the face, head drops', contact: true, hold: 1.2, release: 0.5, face: 'sad',
@@ -22194,7 +22503,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.62, handNear: ['eye', -0.02, -0.02], head: 20, lean: 8 },
     { t: 0.9, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/fistpump.js - crouch, spring up with the fist driven overhead and a shout, then yank it down to the hip twice.
 (function (g) { (g.CharActions = g.CharActions || {}).fistpump = {
   channel: 'body', depth: { off: 1 }, doc: 'yes! a fist pump', face: 'happy', anticipation: 0.8,
@@ -22207,7 +22517,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.0, hold: true },
     { t: 1.25, lean: 4, rise: 0, crouch: 0.08, armNear: [45, 100, 0], mouth: null },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/gasp.js - sharp startle: a small jolt back, knees give, both hands fly up in front of the open mouth, held, then slow release.
 (function (g) { (g.CharActions = g.CharActions || {}).gasp = {
   channel: 'body', doc: 'a sharp startle: hands up, body back', face: 'scared', contact: true, anticipation: 0.3, settle: 1.3,
@@ -22217,7 +22528,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.9, handNear: ['chin', 0.3, -0.16], handFar: ['chin', 0.3, -0.24], hold: true },
     { t: 1.3, lean: -4, crouch: 0.03, squash: [1, 1], mouth: null },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/getup.js - get up from lying on the back: sit up, tuck the feet into a squat, stand.
 (function (g) { (g.CharActions = g.CharActions || {}).getup = {
   channel: 'body', doc: 'get up from lying on the ground (after liedown)', planted: 'none', anticipation: 0,
@@ -22227,7 +22539,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.7, pose: 'squat', handNear: 'ground' },
     { t: 2.4, stand: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/give.js - a paired action with a prop (docs/PAIRS.md, docs/PROPS.md): A: give(with=B, prop=loaf).
 // A holds the prop out, B's hand meets it, it changes hands at the keys marked give / take.
 (function (g) { (g.CharActions = g.CharActions || {}).give = {
@@ -22273,7 +22586,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       ] },
   },
 }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/handshake.js - a paired action (docs/PAIRS.md): A: handshake(with=B). Step up, hands meet
 // halfway, three pumps, let go. A grown-up bends down to a child.
 (function (g) { (g.CharActions = g.CharActions || {}).handshake = {
@@ -22335,7 +22649,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       ] },
   },
 }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/handsonhips.js - fists on the hips, chest out, chin up, a little twist to show the elbows.
 (function (g) { (g.CharActions = g.CharActions || {}).handsonhips = {
   channel: 'arms', depth: { hips: 1 }, doc: 'plant both hands on the hips and hold', contact: true, hold: 2, release: 0.5, face: 'proud',
@@ -22344,7 +22659,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.6, handNear: 'hip', handFar: 'hip', hands: 'fist', lean: -5, head: -4, twist: 12, bob: 0.015 },
     { t: 0.8, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/hi.js - a quick "hi": hand up beside the head, palm out, a little wag, down.
 (function (g) { (g.CharActions = g.CharActions || {}).hi = {
   channel: 'arms', doc: 'a quick hi with one raised hand', face: 'happy', release: 0.35, depth: { off: 1 },
@@ -22354,7 +22670,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.58, armNear: [132, 40, -5] },
     { t: 0.76, armNear: [138, 20, -20], hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/highfive.js - a paired action (docs/PAIRS.md): A: highfive(with=B). Both raise a hand, slap
 // it against the other's above the head, swing down. A grown-up keeps the hand low for a child.
 (function (g) { (g.CharActions = g.CharActions || {}).highfive = {
@@ -22404,7 +22721,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       ] },
   },
 }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/hug.js - a paired action (docs/PAIRS.md): A: hug(with=B). Walk up, open the arms, arms round
 // each other's back, a squeeze, let go. The taller kneels when the other is a child.
 (function (g) {
@@ -22464,7 +22782,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       ] },
   },
 }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/jumpjoy.js - jump for joy on the spot: crouch, spring up with both fists high, land with a squash.
 // keep: a sword or staff stays in the hand while both arms swing up past the front (it is not two arms held out to somebody)
 (function (g) { (g.CharActions = g.CharActions || {}).jumpjoy = {
@@ -22477,7 +22796,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.12, crouch: 0.3, lean: 12, squash: [1.06, 0.94], armNear: [172, 16, 0], armFar: [134, 24, 0] },
     { t: 1.42, crouch: 0.05, lean: 4, squash: [1, 1], armNear: [44, 34, 0], armFar: [30, 38, 0] },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/knock.js - knock on a door ahead: fist raised, three raps on the wall, hand pulled back between them.
 (function (g) { (g.CharActions = g.CharActions || {}).knock = {
   channel: 'body', doc: 'knock on a door in front, three raps', wall: 0.95, planted: 'both',
@@ -22491,7 +22811,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.2, lean: 4, head: 4, handNear: ['wall', -0.2, 0.0] },
     { t: 1.7, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/lean.js - lean on a wall ahead with one hand, weight on it, and stay.
 (function (g) { (g.CharActions = g.CharActions || {}).lean = {
   channel: 'body', doc: 'lean one hand on a wall in front and rest there', wall: 0.9, end: 'hold',
@@ -22499,7 +22820,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.45, lean: 14, x: 0.06, handNear: 'wall', hands: 'open', head: -4 },
     { t: 0.9, lean: 18, x: 0.08, bend: 6, handNear: ['wall', 0, -0.1], hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/liedown.js - lower to the ground (squat, sit with a hand down), then roll back and lie flat; stays down.
 (function (g) { (g.CharActions = g.CharActions || {}).liedown = {
   channel: 'body', doc: 'go from standing down to lying on the back', planted: 'none', end: 'lie', anticipation: 0.5,
@@ -22509,7 +22831,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.8, pose: 'lie', head: -8, hold: true },
     { t: 2.3, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/lookaround.js - look up and about, chest turning a little with the head.
 (function (g) { (g.CharActions = g.CharActions || {}).lookaround = {
   channel: 'body', doc: 'look around, up and about', anticipation: 0.5,
@@ -22518,7 +22841,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.0, twist: -12, neck: 4, head: 8, lean: 3, hold: true },
     { t: 1.5, twist: 6, neck: -6, head: -10 },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/meditate.js - sit down cross-legged in the lotus seat, hands on the knees, and stay there until the next body line.
 (function (g) { (g.CharActions = g.CharActions || {}).meditate = {
   channel: 'body', depth: { lotus: 1 }, doc: 'sit down cross-legged, hands on the knees, until the next body line', planted: 'none', end: 'hold', settle: 0,
@@ -22527,7 +22851,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.05, pose: 'sit', lean: 4, head: 4, armNear: [24, 40, 0], armFar: [24, 40, 0], hands: 'relaxed' },
     { t: 1.45, pose: 'sit', lean: 0, bend: 0, head: 3, neck: 2, armNear: [22, 36, 0], armFar: [22, 36, 0], hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/namaste.js - palms together in front of the chest, a small bow of the head, hold = seconds the hands stay together.
 (function (g) { (g.CharActions = g.CharActions || {}).namaste = {
   channel: 'arms', depth: { in: 1, palms: 1 }, doc: 'palms together at the chest with a small bow (deep = 0.5 a nod .. 2 a real bow)', args: { deep: 1 }, face: 'happy', release: 0.45,
@@ -22537,7 +22862,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.35, lean: a => 9 * a.deep, head: a => 11 * a.deep, hold: true },
     { t: 1.75, handNear: ['chest', 0.34, 0.0], handFar: ['chest', 0.34, 0.0], lean: 0, head: 0 },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 (function (g) { (g.CharActions = g.CharActions || {}).offerhand = {
   channel: 'arms', doc: 'hold a hand out for a handshake and keep it there', face: 'happy', hold: 1.5, release: 0.4,
   keys: [
@@ -22545,7 +22871,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.6, handNear: ['front', 0, -0.25], hands: 'open', lean: 4, head: -3 },
     { t: 0.8, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/pat.js - a paired action (docs/PAIRS.md): A: pat(with=B). Pat the partner on the shoulder three
 // times; the partner nods. For a child the hand goes on the head.
 (function (g) { (g.CharActions = g.CharActions || {}).pat = {
@@ -22604,7 +22931,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       ] },
   },
 }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/pickup.js - squat, pick something up from the ground in front, stand holding it at the chest.
 (function (g) { (g.CharActions = g.CharActions || {}).pickup = {
   channel: 'body', doc: 'pick something up from the ground in front and hold it at the chest', end: 'hold',
@@ -22613,7 +22941,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.75, hold: true, hands: 'grip' },
     { t: 1.3, crouch: 0, lean: 2, bend: 0, head: 4, handNear: ['chest', 0.3, -0.05], handFar: ['chest', 0.28, -0.08] },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/playflute.js - both hands bring a flute to the lips and play. for = seconds of playing. A flute in `wear.hold` is used, else one appears.
 (function (g) { (g.CharActions = g.CharActions || {}).playflute = {
   channel: 'arms', depth: { flute: 1 }, contact: true, doc: 'play a flute held sideways at the lips (for = seconds)', args: { for: 3 }, release: 0.5, loop: [0.8, 2.8],
@@ -22624,7 +22953,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 2.1, head: 1, lean: -1, turn: -0.08 },
     { t: 2.8, head: 4, lean: 0, turn: 0, armNear: [72, 112, 0], armFar: [78, 92, 0] },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/playtrumpet.js - both hands bring a trumpet to the lips and play, fingers on the valves. for = seconds of playing. A trumpet in `wear.hold` is used, else one appears.
 (function (g) { (g.CharActions = g.CharActions || {}).playtrumpet = {
   channel: 'arms', depth: { flute: 1, horn: 1 }, contact: true, doc: 'play a trumpet at the lips (for = seconds)', args: { for: 3 }, release: 0.5, loop: [0.8, 2.8],
@@ -22635,7 +22965,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 2.1, head: 0, lean: 2, turn: -0.05 },
     { t: 2.8, head: -3, lean: -2, turn: 0, armNear: [72, 112, 0], armFar: [78, 92, 0] },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/pluck.js - pick a small thing off a table with thumb and index: lean in, the open hand
 // slows into the last few centimetres, the fingers close to a pinch, and the hand lifts it up.
 // ahead, up = where the thing is, head heights from the hip (forward, up); lean scales the bow (a short
@@ -22648,7 +22979,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.65, lean: a => 22 * a.lean, bend: a => 9 * a.lean, head: 18, neck: 7, handNear: a => ['hip', a.ahead, a.up], wristNear: 22, hands: 'pinch', grab: true, hold: true },
     { t: 1.0, lean: a => 8 * a.lean, bend: a => 2 * a.lean, head: 10, neck: 3, handNear: a => ['hip', a.ahead * 0.9, a.up + 0.7], wristNear: -10, hands: 'pinch' },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/pointbeckon.js - "you, come here": a fist cocks back, the index shoots out at the one in front
 // and holds, then without dropping the arm the hand rolls palm up and the fingers curl in (the
 // beckon), times = curls. One action so the arm never sags between the point and the beckon.
@@ -22663,7 +22995,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.29, armNear: [70, 52, -28], hands: 'curl', lean: 1, head: 0 },
     { t: 1.46, armNear: [76, 30, 12], hands: 'cup', lean: -2, head: -5 },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/pull.js - grip a rope or handle ahead, sit back on the heels, haul the hands in to the chest.
 (function (g) { (g.CharActions = g.CharActions || {}).pull = {
   channel: 'body', doc: 'grip something in front and haul back with the body weight', planted: 'none', travel: -0.2, face: 'angry',
@@ -22672,7 +23005,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.2, x: -0.12, lean: -20, crouch: 0.3, bend: -4, head: 4, mouth: 'grit', armNear: [55, 95, 0], armFar: [55, 95, 0], hold: true },
     { t: 1.9, x: -0.2, lean: -24, crouch: 0.3, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/punchblock.js - a paired action (docs/PAIRS.md): A: punchblock(with=B). A play punch at the
 // face; B's forearm meets the fist and B rocks back (more when lighter).
 (function (g) {
@@ -22725,7 +23059,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       ] },
   },
 }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/punchfall.js - a paired action (docs/PAIRS.md): A: punchfall(with=B). A cartoon punch to the
 // chest; B is knocked back off the feet and lands on the back, staying down. Lighter partners fly further.
 (function (g) {
@@ -22778,7 +23113,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       ] },
   },
 }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/push.js - set both palms on a heavy thing ahead, dig the back foot in, lean on it and shove.
 (function (g) { (g.CharActions = g.CharActions || {}).push = {
   channel: 'body', doc: 'lean into a heavy object in front and shove', wall: 0.95, planted: 'none', face: 'angry',
@@ -22788,7 +23124,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.2, x: 0.06, lean: 34, crouch: 0.25, head: -6, mouth: 'grit', hold: true },
     { t: 1.9, x: 0.12, lean: 38, crouch: 0.3, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 (function (g) { (g.CharActions = g.CharActions || {}).putdown = {
   channel: 'body', doc: 'bend and set something on the ground', keys: [
     { t: 0.45, lean: -4, handNear: ['belly', 0.35, 0], handFar: ['belly', 0.35, 0], hands: 'grip' },
@@ -22796,13 +23133,15 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.4, hold: true, hands: 'open' },
     { t: 1.9, lean: 4, crouch: 0, bend: 0, handNear: ['chest', 0, -0.4], handFar: ['chest', 0, -0.4] },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/ready.js - hold a long thing in front of the body with both hands, on guard. for = seconds.
 (function (g) { (g.CharActions = g.CharActions || {}).ready = {
   channel: 'arms', contact: true, doc: 'hold the staff, sword, axe or broom ready with both hands (for = seconds; hands = 1 for one hand)', args: { for: 2, hands: 2 }, release: 0.5, loop: [0.6, 2.2], face: 'determined',
   depth: (t, a) => ({ two: 1, rod: { x: 0.30, y: -0.20 + 0.008 * Math.sin(t * 3.9), a: 24 + 1.6 * Math.sin(t * 3.9 - 0.8), hands: +a.hands } }),
   keys: [{ t: 0.4, lean: 5, head: -3 }, { t: 0.6, lean: 5, head: -3 }, { t: 1.4, lean: 6.5, head: -4 }, { t: 2.2, lean: 5, head: -3 }] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/salute.js - salute: elbow lifts, hand snaps to the brow, held, snapped down.
 (function (g) { (g.CharActions = g.CharActions || {}).salute = {
   channel: 'arms', doc: 'salute: hand to brow, held, snapped down', contact: true, hold: 0.8, release: 0.2,
@@ -22811,7 +23150,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.4, handNear: ['forehead', 0.45, -0.3], wristNear: 25, hands: 'open', lean: -4, head: -4, bob: 0.02 },
     { t: 0.55, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/scratchhead.js - puzzled: scratch the top of the head, head tipped, a frown.
 (function (g) { (g.CharActions = g.CharActions || {}).scratchhead = {
   channel: 'arms', depth: { top: 1 }, doc: 'scratch the top of the head, puzzled', contact: true, face: 'scared', release: 0.4,
@@ -22822,7 +23162,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.8, handNear: ['top', -0.02, -0.06] },
     { t: 1.0, handNear: ['top', -0.1, -0.08], hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/shakehead.js - no: a quick small turn toward, then the face swings away and back with shrinking
 // swings, chin a little down, shoulders countering the head; it eases out on a small last turn.
 (function (g) { (g.CharActions = g.CharActions || {}).shakehead = {
@@ -22834,7 +23175,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.53, turn: -0.55, head: 6, twist: 6 },
     { t: 0.68, turn: 0.2, head: 3, twist: -2 },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 (function (g) { (g.CharActions = g.CharActions || {}).shiver = {
   channel: 'body', doc: 'hug the arms, trembling', face: 'scared', end: 'hold', loop: [0.5, 0.62], args: { times: 6, for: 0 },
   keys: [
@@ -22843,7 +23185,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.56, lean: 6, bend: 12, crouch: 0.08, squash: [0.99, 1.01] },
     { t: 0.62, lean: 10, bend: 16, crouch: 0.12, squash: [1.01, 0.98] },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/shove.js - a paired action (docs/PAIRS.md): A: shove(with=B). A playful two-handed shove to the
 // chest; B staggers back. How far B goes grows with push (A's weight over B's): a child flies, a giant sways.
 (function (g) {
@@ -22902,7 +23245,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       ] },
   },
 }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/shrug.js - "I don't know": elbows in, palms up and out, head tilts, a little lift.
 (function (g) { (g.CharActions = g.CharActions || {}).shrug = {
   channel: 'arms', depth: { out: 0.9 }, doc: 'shrug, palms up', release: 0.4,
@@ -22910,7 +23254,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.25, armNear: [8, 95, -55], armFar: [4, 90, -55], hands: 'open', head: 10, lean: -3, bob: 0.04 },
     { t: 0.75, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 (function (g) { (g.CharActions = g.CharActions || {}).sigh = {
   channel: 'body', doc: 'shoulders rise, then drop, head sinks', face: 'sad', settle: 0.6,
   keys: [
@@ -22919,7 +23264,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.5, lean: 12, bend: 16, head: 22, neck: 8, rise: 0, crouch: 0.06, chest: 0.97, armNear: [-4, 5, 0], armFar: [-4, 5, 0], hold: true },
     { t: 2.0, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/skip.js - skip forward: step-hop on one foot, then the other, arms swinging.
 (function (g) { (g.CharActions = g.CharActions || {}).skip = {
   channel: 'body', doc: 'skip forward happily (about 1.5 leg lengths)', travel: 1.5, face: 'happy', anticipation: 0,
@@ -22932,14 +23278,16 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.08, x: 1.46, y: 0.02, footNear: [1.55, 0.02, 0], footFar: [1.39, 0.05, -8] },
     { t: 1.14, x: 1.5, y: 0, footNear: [1.55, 0, 0], footFar: [1.4, 0, 0], armNear: [7, 16, 10], armFar: [-9, 24, 4] },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/slump.js - the shoulders give way: lean, round the back, head down, arms hang. Holds.
 (function (g) { (g.CharActions = g.CharActions || {}).slump = {
   channel: 'body', doc: 'slump sadly and stay slumped', face: 'sad', end: 'hold', settle: 0.5,
   keys: [
     { t: 0.8, lean: 18, bend: 26, head: 26, neck: 16, crouch: 0.12, armNear: [-3, 4, 0], armFar: [-5, 4, 0], hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/standup.js - stand up from sitting on the ground: lean forward, push off, rise.
 (function (g) { (g.CharActions = g.CharActions || {}).standup = {
   channel: 'body', doc: 'stand up from sitting on the ground (after sit)', planted: 'none', anticipation: 0,
@@ -22948,7 +23296,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.7, pose: 'squat', lean: 34, handNear: 'ground', hands: 'open' },
     { t: 1.3, stand: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/stepback.js - a quick small step or two backwards (dist = leg lengths, default 0.5; negative =
 // forward), still facing the same way. The stage uses it to close or open a short gap before and after
 // a paired action instead of a whole walk (docs/PAIRS.md).
@@ -22972,7 +23321,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.65, x: a => -a.dist, crouch: 0, footNear: a => [0.02 - a.dist, 0, 0], footFar: a => [-0.018 - a.dist, 0, 0] },
     { t: 0.72, x: a => -a.dist, footNear: a => [0.02 - a.dist, 0, 0], footFar: a => [-0.018 - a.dist, 0, 0] },
   ] } }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/stepup.js - step up onto a step in front (height in leg lengths) and stay on it.
 (function (g) { (g.CharActions = g.CharActions || {}).stepup = {
   channel: 'body', doc: 'step up onto a step ahead (height = step height in leg lengths); stays up', args: { height: 0.25 },
@@ -22983,7 +23333,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.9, x: 0.55, y: 0.25, lean: 4, footFar: ['step', -0.2] },
     { t: 1.2, x: 0.55, y: 0.25, lean: -2, armNear: [7, 16, 10], armFar: [-9, 24, 4], hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/stomp.js - an angry stomp: lift the near foot, stamp it down, fists clenched.
 (function (g) { (g.CharActions = g.CharActions || {}).stomp = {
   channel: 'body', doc: 'stamp a foot in anger', face: 'angry', planted: 'far',
@@ -22992,7 +23343,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.34, footNear: [0.18, 0, 0], crouch: 0.22, lean: 10, bend: 8, head: 6, squash: [1.05, 0.95], hold: true },
     { t: 0.7, crouch: 0.05, lean: 4, squash: [1, 1] },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/stumble.js - catch a toe, pitch forward, two quick recovering steps, a wobble. One foot is always down:
 // every key places the pelvis and both feet, and a foot that two keys leave in the same place is planted between them.
 (function (g) { (g.CharActions = g.CharActions || {}).stumble = {
@@ -23013,7 +23365,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.24, x: 0.8, footNear: [0.98, 0, 0], footFar: [0.69, 0.08, 0] },
     { t: 1.36, x: 0.84, lean: -2, crouch: 0, armNear: [8, 18, 0], armFar: [-6, 24, 0], footNear: [0.98, 0, 0], footFar: [0.72, 0, 0] },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/sweep.js - sweep the floor with a broom (or any long stick) in both hands. for = seconds.
 (function (g) { const P = 0.95;
   (g.CharActions = g.CharActions || {}).sweep = {
@@ -23021,7 +23374,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     depth: t => { const q = ((t / P) % 1 + 1) % 1, push = q < 0.55, u = push ? q / 0.55 : (q - 0.55) / 0.45, e = 0.5 - 0.5 * Math.cos(Math.PI * u), s = push ? e : 1 - e; return { two: 1, rod: { x: 0.32, y: -0.24, a: 112 + 22 * s, floor: 0.42 + 0.30 * s, side: -0.34 + 0.40 * s, lift: push ? 0 : 0.045 * Math.sin(Math.PI * u), gap: 0.38 } }; },
     keys: [{ t: 0.3, lean: 9, head: 9 }, { t: 0.5, lean: 9, head: 9 }, { t: 0.5 + P / 2, lean: 12, head: 8 }, { t: 0.5 + P, lean: 9, head: 9 }] };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/swing.js - a big swing with both hands: lift, strike down in front, hold, and back. The blow lands 0.72 s after the start of each swing, times the body's own pace (up to 1.2 s for the heavy and old).
 (function (g) {
   const sm = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }, mix = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
@@ -23032,7 +23386,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     depth: (t, a, len) => { const n = Math.max(1, Math.round(+a.times || 1)), k = (len - 0.45) / (A + n * L), u = t / k, c = u < A + L ? u : A + ((u - A) % L), [x, y, r] = at(u > A + n * L ? 9 : c); return { two: 1, rod: { x, y, a: r, hands: +a.hands } }; },
     keys: [{ t: 0.2, lean: -2, head: -1 }, { t: 0.5, lean: -8, head: -5 }, { t: 0.72, lean: 17, head: 5 }, { t: 1.02, lean: 16, head: 4 }, { t: 1.5, lean: 0, head: 0 }, { t: 1.7, lean: -2, head: -1 }] };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/tantrum.js - stamp hard, feet thrown high, fists hammering down, body slamming, face red.
 (function (g) { (g.CharActions = g.CharActions || {}).tantrum = {
   channel: 'body', doc: 'stamp both feet in turn, fists shaking', face: 'angry', planted: 'none', loop: [0.25, 0.9], args: { times: 2, for: 0 },
@@ -23043,14 +23398,16 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.7, lean: 14, tilt: 0, crouch: 0.3, head: 6, footNear: [0.02, 0, 0], footFar: [-0.018, 0, 0], armNear: [30, 48, 0], armFar: [34, 48, 0], squash: [1.04, 0.95] },
     { t: 0.9, lean: -4, tilt: 6, crouch: 0.05, head: -8, footNear: [0.1, 0.9, 25], footFar: [-0.018, 0, 0], armNear: [120, 90, 0], armFar: [112, 90, 0], hands: 'fist', mouth: 'grit', squash: [1, 1] },   // the same as the first key, so the repeat has no jump
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 (function (g) { (g.CharActions = g.CharActions || {}).think = {
   channel: 'body', depth: { in: 0.8 }, doc: 'hand to chin, weight on one leg, head tilted', end: 'hold', planted: 'both',
   keys: [
     { t: 0.4, lean: -3, head: -4, tilt: 4, handNear: ['front', 0, -0.2] },
     { t: 0.9, tilt: 6, lean: 3, head: 8, handNear: ['chin', 0.02, -0.08], hands: 'relaxed', handFar: ['belly', 0.05, 0.1], hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/throw.js - wind up back with the weight on the rear foot, step into it, whip the arm through and open the hand, follow through.
 (function (g) { (g.CharActions = g.CharActions || {}).throw = {
   channel: 'body', doc: 'wind up and throw overarm', planted: 'none', anticipation: 0.6, settle: 1.2,
@@ -23063,7 +23420,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.75, lean: 6, crouch: 0.05, footNear: [0.25, 0.08, 0], armNear: [14, 14, 4], armFar: [-4, 22, 4] },
     { t: 1.95, lean: 0, crouch: 0, head: 0, footNear: [0.05, 0, 0], armNear: [7, 16, 10], armFar: [-9, 24, 4], hands: 'relaxed' },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/throwball.js - one overarm throw of the football, baseball or basketball in `wear.hold`: the ball goes to the hand, leaves it at the front of the swing and flies off.
 (function (g) {
   const END = 1.95, OUT = 0.83, LEN = 2.72;   // LEN: how long the whole throw lasts for an ordinary adult, with the settling
@@ -23080,7 +23438,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       { t: END, lean: 0, crouch: 0, head: 0, footNear: [0.05, 0, 0], armNear: [7, 16, 10], armFar: [-9, 24, 4], hands: 'relaxed' },
     ] };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/throwto.js - a paired action with a prop (docs/PAIRS.md, docs/PROPS.md):
 // A: throwto(with=B, prop=ball). A throws underarm at the key marked release; the prop flies on an arc;
 // B reaches with both hands and catches it at the key marked catch.
@@ -23123,7 +23482,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
       ] },
   },
 }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/thumbsup.js - fist thrust forward with the thumb up, a nod and a grin, held.
 (function (g) { (g.CharActions = g.CharActions || {}).thumbsup = {
   channel: 'arms', doc: 'thumbs up with a nod', face: 'happy', hold: 0.9, release: 0.4,
@@ -23133,7 +23493,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 0.62, handNear: ['chest', 0.6, 0.32], head: -3, lean: 1 },
     { t: 0.8, head: -2, hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 (function (g) { (g.CharActions = g.CharActions || {}).tripfall = {
   channel: 'body', doc: 'trip forward and fall flat, staying down', face: 'scared', planted: 'none', end: 'hold', travel: 1.0, anticipation: 0,
   keys: [
@@ -23144,7 +23505,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.05, x: 1.02, y: -0.33, lean: 85, crouch: 1, head: -20, footNear: [-0.93, 0.02, 62], footFar: [-0.97, 0.02, 62], handNear: ['ground', 0.2, 0], handFar: ['ground', 0.32, 0] },
     { t: 1.2, x: 1.02, y: -0.37, lean: 88, crouch: 1, head: -26, footNear: [-0.93, 0.02, 62], footFar: [-0.97, 0.02, 62], handNear: ['ground', 0.2, 0], handFar: ['ground', 0.32, 0], hold: true },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 // actions/twist.js - the twist: feet apart on the toes, heels swivelling, chest and hips against each other on every
 // beat, bent arms swinging across. Sinks for 4 beats, rises for 4 (a round is 8 beats). Same beat as dance().
 (function (g) {
@@ -23170,7 +23532,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     doc: 'the twist: low and up again (for = 4, 8, 12 seconds)', face: 'happy', planted: 'none', depth: { out: 0.8 },
     args: { times: 1, for: 0 }, anticipation: 0, loop: [1.5, 5.5], back: 0.15, keys };
 })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 (function (g) { (g.CharActions = g.CharActions || {}).yawn = {
   channel: 'body', depth: { in: 0.6 }, doc: 'big yawn with a two-arm stretch', keys: [
     { t: 0.35, lean: -4, head: 4, armNear: [30, 40, 0], armFar: [30, 40, 0] },
@@ -23178,7 +23541,8 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     { t: 1.8, hold: true },
     { t: 2.4, lean: 3, bend: 6, head: 8, chest: 0.97, rise: 0, mouth: null, armNear: [10, 20, 0], armFar: [10, 20, 0] },
   ] }; })(typeof self !== 'undefined' ? self : this);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI painted people | https://github.com/riponcm/CharAI
  * Copyright 2026 riponcm and the CharAI contributors | code: Apache License 2.0, people: CC BY 4.0
  * Apps that include this file must keep this notice. */
@@ -25343,12 +25707,15 @@ for (const w of [
 const API = { film, check, add: add_, people: () => clone(PEOPLE), METRE };
 root.CharPainted = API; if (typeof module === 'object' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : self);
-;
+}).call(G);
+(function (module, exports, require) {
 /*! CharAI cartoon style | https://github.com/riponcm/CharAI
  * Copyright 2026 riponcm and the CharAI contributors | code: Apache License 2.0, characters: CC BY 4.0
  * Apps that include this file must keep this notice. */
 /* Built by tools/cartoon-build.cjs from src-cartoon/. */
 (function (root) {
+// Node has no canvas: a Path2D that draws nothing is enough to read and check a script there
+if (typeof Path2D === "undefined") (function () { return this; })().Path2D = class { moveTo() {} lineTo() {} bezierCurveTo() {} quadraticCurveTo() {} arc() {} ellipse() {} rect() {} closePath() {} addPath() {} roundRect() {} };
 const CAST = {};
 // ---- src-cartoon/01-ink.js ----
 // Drawing helpers: smooth curves, tapered shapes, ink. No image files anywhere.
@@ -30127,3 +30494,6 @@ const API = { film: film_, check: checkPerson, add: (name, C) => { const m = che
   kit: { GUEST, svgDraw, detail: v => { DET = RIG.detail = v; }, CAST, HAIRS, TOPS, MARKS, BEARDS, EARS, HEADS, LOWERS, UPPERS, EXTRAS, HELD, POSES, FACES, GAIT, RUNS, H, V, E, INK, SHIVA, EPIC, BEASTS, PLACES, PKIT, addPlace, scenery, act, go, show, live, liveParts, liveTime, beast, armed, pullPose, speak, SPEAK, rank, stamp, person, props, fit, pose, face, walkPose, planWalk, checkGait, RIG, RKIT, RACT, rigPlan, rigPlace, rigDraw, zombieOf, varyOf, blob, tube, ell, poly, curve, shape, fill, line, ink, inside, place, mix, lerp, clamp, on: ctx => { g = ctx; L = 5.5; } } };
 root.CharCartoon = API; if (typeof module === 'object' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : self);
+}).call(G);
+})();
+if (typeof module === "object" && module.exports) module.exports = globalThis.CharCartoon;

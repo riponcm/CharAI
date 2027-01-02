@@ -1,0 +1,5 @@
+// An AI agent or a script loads the finished files straight into Node, without a browser and without our tools.
+const test = require('node:test'), assert = require('node:assert'), path = require('node:path'), { execFileSync } = require('node:child_process');
+const run = code => execFileSync(process.execPath, ['-e', code], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8' }).trim();
+test('dist/char-all.js reads a script of several styles in plain Node', () => assert.deepStrictEqual(JSON.parse(run(`const C = require('./dist/char-all.js'), F = C.film('actor Jack { who = pirate x = -400 }\\nactor Juno { who = cartoon juno }\\nscene "A" {\\n 0.3 Jack: wave()\\n then Juno: walk(to=-100)\\n}'), B = C.film('actor Juno { who = cartoon juno }\\nscene "A" {\\n 0.3 Juno: wawe()\\n}'); console.log(JSON.stringify([F.problems.length, F.people.length, F.duration > 1, /line 3.*wave/.test(B.problems[0])]))`)), [0, 2, true, true]));
+test('dist/char-cartoon.js and dist/char-painted.js load in plain Node', () => assert.equal(run("console.log(typeof require('./dist/char-cartoon.js').film, typeof require('./dist/char-painted.js').film)"), 'function function'));

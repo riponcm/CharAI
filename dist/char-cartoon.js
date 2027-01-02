@@ -3,6 +3,8 @@
  * Apps that include this file must keep this notice. */
 /* Built by tools/cartoon-build.cjs from src-cartoon/. */
 (function (root) {
+// Node has no canvas: a Path2D that draws nothing is enough to read and check a script there
+if (typeof Path2D === "undefined") (function () { return this; })().Path2D = class { moveTo() {} lineTo() {} bezierCurveTo() {} quadraticCurveTo() {} arc() {} ellipse() {} rect() {} closePath() {} addPath() {} roundRect() {} };
 const CAST = {};
 // ---- src-cartoon/01-ink.js ----
 // Drawing helpers: smooth curves, tapered shapes, ink. No image files anywhere.
