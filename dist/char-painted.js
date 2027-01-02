@@ -33,7 +33,7 @@ const HAD = root.CharActions; root.CharActions = {};
   [[4.25, 268, 12, 80, 6], [4.5, 328, 10, 28, 8]].forEach(([t, aN, eN, aF, eF]) => [keys, other].forEach(a => a.push(Object.assign(k(0, 0, 0.08, aN, eN, aF, eF), { t, hands: 'relaxed' }))));
   (g.CharActions = g.CharActions || {}).armsup = {
     channel: 'body', tempo: 'fixed', vary: 1, cane: 'down',   // every body on the same beat, each actor in its own way
-    doc: 'hands in the air, swaying left and right (for = 4, 8, 12 seconds)', face: 'happy', depth: { out: 1 },
+    doc: 'hands in the air, swaying left and right (for = 4, 8, 12 seconds)', face: 'happy', depth: { out: 1, keep: true },
     args: { times: 1, for: 0 }, anticipation: 0, loop: [1.5, 3.5], back: 0.1, keys, other };
 })(typeof self !== 'undefined' ? self : this);
 ;(function (g) { (g.CharActions = g.CharActions || {}).backaway = {

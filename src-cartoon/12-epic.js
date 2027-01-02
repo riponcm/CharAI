@@ -110,7 +110,7 @@ addPlace('sea', () => [...seaBack(), 'world'], SEAO);
 const sandTop = x => -84 + 12 * Math.sin(x / 520) + 7 * Math.sin(x / 190 + 1);
 addPlace('beach', () => [...seaBack(),
   { p: 1, live: (t, a, b, light) => { const p = [[a - 60, 40], [b + 60, 40]], q = []; for (let x = b + 60; x >= a - 60; x -= 40) q.push([x, sandTop(x) - 30 - 10 * Math.sin(t * .9 + x / 400) - 5 * Math.sin(x / 70 + t)]); fill(poly([...p, ...q]), milk(light, '#F4FAFB', '#A9A8C4')); } },
-  { p: 1, res: 1, box: [-3700, -140, 4600, 1000], draw: () => { const top = []; for (let x = -3700; x <= 4600; x += 40) top.push([x, sandTop(x)]); const p = poly([...top, [4600, 1000], [-3700, 1000]]); fill(p, '#E9CFA0'); line(poly(top, false), 4, '#B08D62');
+  { p: 1, res: 1, box: [-3700, -140, 4600, 1000], ends: 4570, draw: () => { const top = []; for (let x = -3700; x <= 4600; x += 40) top.push([x, sandTop(x)]); const p = poly([...top, [4600, 1000], [-3700, 1000]]); fill(p, '#E9CFA0'); line(poly(top, false), 4, '#B08D62');
     inside(p, null, () => { fill(poly([...top, ...top.slice().reverse().map(([x, y]) => [x, y + 44 + 12 * Math.sin(x / 260)])]), '#D3B384'); const r = rnd(71);
       for (let i = 0; i < 100; i++) { const x = -3650 + r() * 8200, y = 0 + r() * 900, w = 120 + r() * 260; ink([[x, y], [x + w * .5, y - 8 - r() * 10], [x + w, y]], 6, i % 3 ? '#DCBD8B' : '#F5E1BA', .1, .1); }
       for (let i = 0; i < 135; i++) { const x = -3650 + r() * 8200, y = -20 + r() * 900; fill(ell(x, y, 5 + r() * 9, 4 + r() * 4), r() < .5 ? '#C6A271' : '#F7EBD0'); } }); } },

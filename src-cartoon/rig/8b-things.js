@@ -38,6 +38,8 @@
   // thumb and first finger hold a small thing of half thickness t; it looks out of the tips by `outw`
   function pinch(t, outw, o = {}) { const f = o.f || [[44, 46, 20], [40, 44, 20], [46, 52, 26], [54, 58, 30]], sh = { f, fan: .15 }, { P, up } = R.finger(sh, 0), pad = mul(up, -1), tipd = norm(add(P[3], P[2], -1)), c = sum([P[3], 1], [pad, 7.4 + t], [tipd, outw]); return { o: c, ...(o.edge ? { a: pad, b: cross(tipd, pad), c: tipd } : { a: tipd, b: cross(pad, tipd), c: pad }), start: f, hold: 1, fan: .15, th: [[10, 13, 6], [24, 29, 19], [37, 31, 32], [46, 27, 42]], tip: sum([P[3], 1], [pad, 7.4 + 2 * t + 7.6], [tipd, -1]) }; }
   R.pinch = pinch;
+  // fruit: held like a ball
+  for (const [n, r, c, st] of [['orange', 27, '#F28A1E', '#4E7A35'], ['apple', 27, '#CF3A3C', '#6B4426']]) R.ITEM[n] = { ...R.ITEM.ball, size: { r, c }, prims: (P, F, s) => pic(P, [cone(F, [0, 0, 0], [0, 0, .1], s.r, 'Iball', s.c), (up => cone(F, mul(up, s.r * .9), mul(up, s.r * 1.07), 2.3, 'Istem', st))([F.a[2], F.b[2], F.c[2]])]), round: 1 };
 
   // ---- closing the hand: every finger bends until a bone touches; the joints beyond go on until they touch too
   const closeFinger = (sh, i, sdf, max, hold0, rate = [1, .9, .55]) => { const r = R.FN[i][6], f = sh.f[i].slice(), rad = [[1, .98], [1, .95], [.95, .8]], S = { ...sh, f: sh.f.slice() }, hit = j0 => { S.f[i] = f; const { P } = R.finger(S, i); for (let j = j0; j < 3; j++) for (const t of j ? [.3, .6, .9, 1] : [.45, .7, .95]) if (sdf(mixv(P[j], P[j + 1], t)) < r * (rad[j][0] + (rad[j][1] - rad[j][0]) * t) - .7) return j; return -1; }; let j0 = hold0 ? 1 : 0; for (let n = 0; n < 420 && j0 < 3; n++) { let moved = 0; const old = f.slice(); for (let j = j0; j < 3; j++) { const v = Math.min(max[j], f[j] + rate[j] * .7); if (v > f[j] + 1e-6) moved = 1; f[j] = v; } if (!moved) break; const h = hit(j0); if (h >= 0) { for (let j = 0; j < 3; j++) f[j] = old[j]; j0 = h + 1; } } return f; };
@@ -63,5 +65,18 @@
   R.drawThing = (P, kind, w, o = {}) => { const it = R.ITEM[kind], s = sizeOf(kind, o), F = frame(w.o, w.a || [1, 0, 0], w.b || cross(w.c || [0, 0, 1], w.a || [1, 0, 0]), w.c || [0, 0, 1]), l = it.prims(P, F, s), solid = l.filter(p => !(p.alpha < 1)); if (solid.length) R.paint3(solid, {}); if (solid.length < l.length) R.paint3(l.filter(p => p.alpha < 1), {}); };
   // shapes made by the solver, by name, for a grown-up hand
   for (const [n, k] of [['cup', 'cup'], ['hook', 'bag'], ['phone', 'phone'], ['grip', 'stick'], ['handle', 'lever'], ['pinch', 'coin'], ['key', 'key'], ['ball', 'ball'], ['book', 'book'], ['mug', 'mug']]) { const q = R.gripOf(k); R.H[n] = q.shape; R.H[n + 'open'] = q.open; }
+  // ---- signs and quiet hands
+  const FI = R.H.fist, ST = [0, 4, 3], F_ = (a, b, c, d) => [a, b, c, d];
+  Object.assign(R.H, {
+    ok: { ...R.H.pinch, f: F_(R.H.pinch.f[0], [6, 10, 5], [2, 7, 4], [-2, 5, 3]), fan: 1.9 },
+    promise: { ...FI, f: F_(FI.f[0], FI.f[1], FI.f[2], [0, 5, 3]), fan: .5 },
+    callme: { ...FI, f: F_(FI.f[0], FI.f[1], FI.f[2], [-4, 5, 3]), fan: .9, th: R.H.thumbup.th },
+    stop: { f: F_([-5, 3, 2], [-5, 3, 2], [-4, 3, 2], [-3, 4, 3]), fan: 1.1, th: [[10, 12, 2], [26, 31, 4], [39, 45, 6], [50, 56, 7]] },
+    spread: { f: F_([-6, 3, 2], [-5, 3, 2], [-5, 3, 2], [-4, 4, 3]), fan: 3.7, th: [[10, 12, 2], [21, 33, 4], [29, 51, 5], [36, 65, 6]] },
+    cradle: { f: F_([14, 20, 11], [16, 22, 12], [18, 24, 13], [21, 26, 15]), fan: .2, th: [[10, 12, 3], [29, 25, 8], [46, 29, 12], [60, 29, 13]] },
+    beckon: { f: F_([46, 52, 24], [52, 58, 27], [57, 62, 30], [62, 66, 32]), fan: .5, th: [[10, 12, 4], [28, 28, 11], [42, 35, 17], [54, 38, 21]] },
+    droop: { f: F_([24, 22, 11], [32, 28, 14], [39, 33, 17], [45, 37, 20]), fan: .3, th: [[10, 12, 5], [29, 21, 13], [45, 21, 20], [58, 18, 25]] },
+    one: { ...R.H.point, f: F_([-2, 4, 2], ...R.H.point.f.slice(1)) }
+  });
   { const q = pinch(0, 0), sh = { f: q.start, fan: .15, th: q.th }; R.H.pinch = R.fitThumb(sh, R.fingersSdf(sh), { soft: .6, tip: q.tip, keep: .01, touch: 0 }); }
 })(RIG);

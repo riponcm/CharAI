@@ -7363,7 +7363,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
     function viewAt(t) { let v = 0; for (const e of viewEvs) { if (e.t > t) break; v = lerp(v, e.v, smooth((t - e.t) / e.d)); } return v; }
     // gestures that say where the arms go in depth: cross (folded), hips, out (open wide), in (at the face), clap, two (both hands on a thing).
     // `depth` may also be a function (seconds since the start, args, length) => gestures, for hands that keep moving
-    function gestAt(t) { let o = null; for (const e of evs) { if (e.t > t) continue; const gd = e.spec.user ? e.spec.user.depth : e.name === 'wave' ? { off: 1 } : null, g = typeof gd === 'function' ? gd(t - e.t, e.args || {}, endOf[e.i] - e.t) : gd; if (!g) continue; const end = e.spec.user && e.spec.user.end === 'hold' ? Math.min(...evs.filter(q => q.t > e.t && q.channel === e.channel).map(q => q.t + 0.2), Infinity) : endOf[e.i], w = smooth((t - e.t) / 0.4) * (isFinite(end) ? 1 - smooth((t - end + 0.45) / 0.45) : 1); if (w > 0.002) { o = o || {}; for (const k of Object.keys(g)) o[k] = typeof g[k] === 'number' ? Math.max(o[k] || 0, g[k] * w) : g[k]; } } return o; }
+    function gestAt(t) { let o = null; for (const e of evs) { if (e.t > t) continue; const gd = e.spec.user ? e.spec.user.depth : e.name === 'wave' ? { off: 1 } : /^cheer/.test(e.name) ? { keep: true } : null, g = typeof gd === 'function' ? gd(t - e.t, e.args || {}, endOf[e.i] - e.t) : gd; if (!g) continue; const end = e.spec.user && e.spec.user.end === 'hold' ? Math.min(...evs.filter(q => q.t > e.t && q.channel === e.channel).map(q => q.t + 0.2), Infinity) : endOf[e.i], w = smooth((t - e.t) / 0.4) * (isFinite(end) ? 1 - smooth((t - end + 0.45) / 0.45) : 1); if (w > 0.002) { o = o || {}; for (const k of Object.keys(g)) o[k] = typeof g[k] === 'number' ? Math.max(o[k] || 0, g[k] * w) : g[k]; } } return o; }
     // stand back up first when coming from a low pose (kneel, sit, crouch)
     function maybeGetUp(list, t, cur) {
       if (cur.S.ry > A + 0.82 * L) return { t, cur };
@@ -14113,6 +14113,7 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
         else world.push(at(drawActor(A, smp)));
         for (const R of props) if ((heldNow[R.name] && smp.held && smp.held.prop === R.name && !(cut && R === box)) || (!cut && R === box && !heldNow[R.name])) world.push(drawProp(R, t, glows));
       }
+      if (part === 'world') return world.join('');   // only the people, animals and things, in stage pixels: another stage paints them (src-cartoon/20-guests.js)
       parts.push(`<g transform="${layerTransform(cam, 1)}">${world.join('')}</g>`);
       for (const L of layers) if (L.front) parts.push(`<g transform="${layerTransform(cam, L.depth)}">${layerSvg(L)}</g>`);
       if (set.overlay) parts.push(set.overlay(ctx));

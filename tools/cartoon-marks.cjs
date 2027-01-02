@@ -12,7 +12,10 @@ const canvas = () => { const c = { width: 300, height: 300 }, x = ctx(c); c.getC
 // puts the false canvas in place; call it before an engine is loaded
 const setup = () => { globalThis.document = { createElement: canvas }; globalThis.Path2D = P2; globalThis.DOMPoint = globalThis.DOMPoint || class { constructor(x, y) { this.x = x; this.y = y; } matrixTransform() { return this; } }; };
 const marks = (C, script, times) => { const F = C.film(script, { width: 640, height: 360 }), c = canvas(); return times.map(t => { n = sum = col = 0; F.draw(c, t); return [n, +sum.toFixed(2), col]; }); };
-module.exports = { setup, marks, canvas };
+// the first 17 people get the new body by themselves now: the same script with their first body
+const FIRST = 'krishna radha balram yashoda shiva parvati ganesha kartikeya juno indra deva1 deva2 deva3 asuraking asura1 asura2 asura3'.split(' ');
+const firstBody = s => s.replace(new RegExp(`^(\\s*actor\\s+\\w+\\s*=\\s*cartoon\\s+(?:${FIRST.join('|')})\\b(?!.*rig=)[^\\n#]*?)[ \\t]*$`, 'gm'), '$1 rig=old');
+module.exports = { setup, marks, canvas, firstBody, FIRST };
 if (require.main === module) {
   const dir = process.argv[2]; if (!dir) { console.error('node tools/cartoon-marks.cjs <engine folder>'); process.exit(1); }
   setup(); const C = require(path.resolve(dir, 'dist/char-cartoon.js')), list = require('./cartoon-same.cjs').scenes(C, path.resolve(dir)).map(([s, t]) => { const ts = t.length > 6 ? t.filter((_, i) => i % 6 === 1) : t.length > 2 ? [t[0], t[t.length >> 1]] : t; return [s, ts, marks(C, s, ts)]; });

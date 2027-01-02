@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CharAI body lab</title>
+<!-- A workshop page for the new body of the cartoon style. Open it in a browser, no server needed. It shows one person in any action from any side and finds faults: jumps, bent wrists, sliding feet. -->
+<style>
+:root{color-scheme:light;--ink:#16203a;--line:#d5dae4;--hi:#d4472f}*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#eef1f6}
+header{padding:12px 20px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}h1{font-size:20px;margin:0}header p{margin:0;color:#56607a}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:0 20px 20px}@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}canvas{display:block;width:100%;height:auto;border-radius:8px;background:#f7f4ec}
+label{display:block;margin:0 0 10px;font-weight:600;font-size:13px}select,textarea,input[type=range]{width:100%;margin-top:4px;font:inherit}select,textarea{padding:7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:inherit}textarea{font:13px/1.5 Consolas,monospace;height:118px;resize:vertical}
+.ch{display:flex;gap:6px 14px;flex-wrap:wrap;margin-bottom:10px}.ch label{font-weight:400;margin:0;display:flex;gap:5px;align-items:center}
+button{font:inherit;font-weight:600;padding:8px 13px;border:1px solid var(--ink);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}button.a{background:var(--ink);color:#fff}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6aa5ff;outline-offset:1px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#time{flex:1;min-width:160px}#now{font-variant-numeric:tabular-nums;min-width:96px}#graph{height:70px;background:#fff;border:1px solid var(--line);margin-top:8px;cursor:pointer}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:8px 10px 0;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}legend{font-weight:600;font-size:13px;padding:0 4px}#out{margin:8px 0 0;padding:0;list-style:none;max-height:300px;overflow:auto}#out li{border-top:1px solid var(--line);padding:5px 0}#out button{padding:2px 8px;font-size:13px;margin-right:6px}#msg{color:var(--hi);min-height:1.4em;font-weight:600}
+</style>
+<header><h1>CharAI body lab</h1><p>Choose a person and an action, turn them, and let the page look for faults.</p></header>
+<main><section class="card"><canvas id="c" width="1280" height="760"></canvas><canvas id="graph" width="1280" height="70" title="How much the picture changes. A single high line is a jump. Click to go there."></canvas>
+<div class="row"><button class="a" id="play">Pause</button><button id="back" aria-label="One picture back">◀ 1</button><button id="fwd" aria-label="One picture on">1 ▶</button><input id="time" type="range" min="0" max="1" step="0.001" value="0" aria-label="Time"><span id="now">0.00 s</span></div>
+<div id="msg" role="status"></div></section>
+<section class="card"><label>Person<select id="who"></select></label><label>Action<select id="act"></select></label>
+<label>Turn the person: <span id="tv">0</span>°<input id="turn" type="range" min="-180" max="180" value="0"></label>
+<label>Speed of the clip<select id="rate"><option value="1">normal</option><option value="0.5">half</option><option value="0.25">quarter</option><option value="0.1">very slow</option></select></label>
+<fieldset><legend>How</legend><label>Emotion<select id="emo"><option value="">as drawn</option></select></label><label>Style<select id="sty"><option value="">as drawn</option></select></label><label>Intensity: <span id="iv">as drawn</span><input id="int" type="range" min="0" max="1" step="0.1" value="0.6"></label><label>Speed: <span id="sv">as drawn</span><input id="spd" type="range" min="0.5" max="2" step="0.05" value="1"></label></fieldset>
+<div class="ch"><label><input type="checkbox" id="bones">joints</label><label><input type="checkbox" id="arcs">path of the hands</label><label><input type="checkbox" id="onion">pictures before and after</label><label><input type="checkbox" id="left">facing left</label><label><input type="checkbox" id="spin">turn round slowly</label><label><input type="checkbox" id="scene">whole scene</label></div>
+<label>Script<textarea id="script" spellcheck="false"></textarea></label>
+<div class="row"><button class="a" id="check">Find faults</button><button id="all">Check everybody</button></div><ul id="out"></ul></section></main>
+<script src="../dist/char-all.js"></script>
+<script>
+const $ = id => document.getElementById(id), C = CharCartoon, K = C.kit, R = K.RIG, D = Math.PI / 180, cv = $('c'), g = cv.getContext('2d');
+const PEOPLE = [...Object.keys(C.rig.people()), ...C.rig.also()], A = {
+  'stand': '', 'walk': '.3 A: walk(to=500)', 'walk fast': '.3 A: walk(to=700, speed=brisk)', 'jog': '.3 A: run(to=1100, speed=jog)', 'run': '.3 A: run(to=1500)', 'panic': '.3 A: run(to=1900, speed=panic)', 'walk away and come back': '.3 A: walk(view=back, far=3)\n4 A: walk(view=front)',
+  'turn all the way round': '.5 A: turn(to=side)\n1.8 A: turn(to=back)\n3.2 A: turn(to=front)\n4.6 A: turn(to=left)\n6 A: turn(to=right)',
+  'drink from the table': '.5 A: drink(item=cup, from=stand)', 'drink': '.5 A: drink(item=cup)', 'eat': '.5 A: eat()', 'give an orange': '1 A: give(item=orange, to=B)\n6 B: eat(item=orange)', 'joined gestures': '.3 A: wave()\n1.8 A: point()\n3.3 A: explain()\n5.2 A: beckon()\n6.8 A: sign(ok)',
+  'explain': '.5 A: explain(for=6)', 'listen': '.5 A: listen()', 'talk': '.5 A: say("I saw it with my own eyes, and then it was gone.")', 'sit on a chair': '.5 A: sit(on=chair)\n5 A: wave()', 'sit on the floor': '.5 A: sit(on=floor)' };
+for (const a of ['wave', 'point', 'beckon', 'namaste', 'think', 'shrug', 'cheer', 'clap', 'surprised', 'scold', 'bow', 'bless', 'offer', 'call', 'whisper', 'giggle', 'jump', 'dance', 'love', 'joy', 'anger', 'fear', 'sadness', 'nod', 'shakehead', 'lookaround', 'shush', 'salute', 'stretch', 'yawn', 'scratchhead', 'checkwatch', 'phone', 'usephone', 'read', 'pickup', 'knock', 'push', 'handsup', 'wipebrow', 'beg', 'blowkiss']) A[a] = `.5 A: ${a}()`; for (const s of C.rig.signs()) A['sign: ' + s] = `.5 A: sign(${s})`;
+// one example with blocks: who, what, when
+const BLOCKS = `actor Juno {
+  who  = cartoon juno
+  x    = -650
+  body = new
+  colors { top = red, trousers = navy }
+}
+actor Nila = copy Juno { who = nila, colors { top = green } }
+
+action angry_entry(place) {
+  walk(to=place, speed=brisk, emotion=cross)
+  then point(at=camera, intensity=0.8)
+  then shakehead()
+}
+
+scene "Yard" {
+  0.3  Juno: angry_entry(place=-120)
+  1.5  Nila: angry_entry(place=160, emotion=sad)
+  then Juno, Nila: wave()
+}`;
+A['blocks: two people, one action'] = BLOCKS;
+// a small film with the camera, a car, fire, smoke and own designs
+const TAXI = `film "The Runaway Taxi"
+place courtyard evening
+
+# ---- the people
+actor Leo  { who = cartoon leo,  x = 260,  facing = left }
+actor Dani { who = cartoon dani, x = -520 }
+
+# ---- our own things, drawn with words
+design kite {
+  path("M0 -170 L95 -40 L0 70 L-95 -40 Z", fill=main)
+  path("M0 -170 L0 70 M-95 -40 L95 -40", fill=none, width=5)
+  path("M0 70 Q45 140 0 210 Q-40 270 10 330", fill=none, swing=10, px=0, py=70)
+}
+design cart {
+  box(-330, -330, 660, 190, round=20, fill=main)
+  box(-360, -380, 720, 60, round=20, fill=second)
+  circle(-230, -420, 48, fill=orange)
+  circle(-120, -430, 52, fill=red)
+  circle(0, -425, 48, fill=orange)
+  circle(115, -430, 50, fill=red)
+  circle(230, -420, 48, fill=orange)
+  wheel(-210, -110, 110)
+  wheel(210, -110, 110)
+}
+design bucket {
+  path("M-62 -130 L62 -130 L46 0 L-46 0 Z", fill=main)
+  path("M-62 -130 Q0 -230 62 -130", fill=none, width=7)
+  oval(0, -130, 62, 14, fill=sky)
+}
+
+# ---- the things in the scene
+thing Kite   { what = kite, x = 560, up = 900, color = purple }
+thing Cart   { what = cart, x = 1500, far = 1.5, color = green }
+thing Taxi   { what = taxi, x = -3900, far = 1.5 }
+thing Bucket { what = bucket, x = 20, far = 0, color = blue }
+
+scene "The Yard" {
+  # a quiet evening, seen from high up
+  0    camera: drone(down, to=-100, zoom=0.85, for=3.5)
+  0    Kite: loop { move(up=980, for=1.4); then move(up=900, for=1.4) }
+  0.5  Leo: lookfar()
+  1.5  Dani: wave()
+  then Dani: say("Nice kite, Leo!", emotion=happy)
+  then Taxi: smoke()
+  with Taxi: lights(on)
+
+  # the taxi cannot stop
+  then Dani: startle(at=Taxi)
+  with Leo: startle(at=Taxi)
+  with camera: pan(to=480, for=1)
+  with Taxi: drive(to=Cart, speed=12, start=go, end=crash)
+  then camera: shake(power=1, for=0.7)
+  with Cart: throw(to=2300, high=200)
+  then 0.3 Taxi: burn()
+  then camera: push(Leo, for=1.5)
+  with Leo: say("Fire!", emotion=afraid)
+
+  # Leo is brave
+  then camera: at(450, zoom=0.75)
+  with Dani: point(at=Taxi, emotion=afraid)
+  then 0.3 Bucket: throw(to=620, high=900)
+  with Leo: cheer()
+  then Taxi: stop()
+  then Leo: jump(emotion=happy)
+  with Dani: clap(emotion=relieved)
+  then Dani: say("Well done, Leo!", emotion=happy)
+  with camera: drone(up, for=4)
+}`;
+A['film: taxi, fire and camera'] = TAXI;
+// every style in one story: Modern, Cartoon, Painted, Classic and an animal
+const EVERY = `film "The Pirate and the Orange"
+place courtyard day
+
+actor Jack { who = pirate  x = -1500 }
+actor Juno { who = cartoon juno  x = 60  facing = left  colors { top = red, trousers = navy } }
+actor Meera { who = painted meera  x = 420  facing = left  mood = calm }
+actor Kai { who = classic kai  x = 780  facing = left }
+actor Rex { who = dog  x = 1230  facing = left }
+thing Cab = taxi at 3000 facing left
+
+action show_off(line) {
+  raise(item=sword)
+  with say(line, emotion=angry)
+}
+
+scene "The village" {
+  0.3  Jack: walk(to=-370, speed=brisk, emotion=angry)
+  0.3  Juno: explain(for=2)
+  then Jack: show_off(line="Give me all your gold!")
+  with Juno: startle(at=Jack)
+  with Kai: cower()
+  then Meera: shakehead()
+  then Juno: say("We have no gold. Are you hungry?", emotion=kind)
+  then Juno: give(item=orange, to=Jack)
+  then Jack: eat(item=orange, emotion=happy)
+  then Jack: say("Best treasure ever!", emotion=happy)
+  with Juno, Meera, Kai: clap(for=2)
+  then Cab: drive(to=2000, speed=9)
+  with Rex: bark()
+  then Jack, Juno, Meera, Kai: wave(emotion=happy)
+}`;
+A['film: every style together'] = EVERY;
+for (const e of C.rig.emotions()) $('emo').add(new Option(e)); for (const e of C.rig.styles()) $('sty').add(new Option(e));
+{ const group = (n, l) => { const o = document.createElement('optgroup'); o.label = n; for (const p of l) o.append(new Option(p)); $('who').append(o); }, by = s => C.guests().filter(n => C.guestOf(n).style === s); group('Cartoon', PEOPLE); for (const [s, n] of [['modern', 'Modern'], ['classic', 'Classic'], ['painted', 'Painted'], ['animal', 'Animals']]) group(n, by(s)); } for (const a of Object.keys(A)) $('act').add(new Option(a)); $('who').value = 'juno'; $('act').value = 'joined gestures';
+// the script itself says how far apart two people should stand
+const gapOf = w => { if (!PEOPLE.includes(w)) return 200; const m = /about (\d+)/.exec(load(`actor A = cartoon ${w} at -900\nactor B = cartoon ${w} at 900 facing left\n1 A: give(to=B)`).notes.join()); return m ? m[1] / 2 : 200; };
+// the controls Emotion, Style, Intensity and Speed as words in every action of person A
+let touched = {}; const how = s => { const w = [$('emo').value && 'emotion=' + $('emo').value, $('sty').value && 'style=' + $('sty').value, touched.int && 'intensity=' + $('int').value].filter(Boolean), v = touched.spd && +$('spd').value; return s.replace(/^(\s*[\d.]+\s+A:\s*)(\w+)\(([^()]*)\)/gm, (m, a, n, b) => { if (n === 'turn') return m; const l = [b, ...w.filter(q => !(n === 'say' && /^(style|int)/.test(q)) && !(n === 'give' && /^style/.test(q))), v && n !== 'say' && !/speed=/.test(b) && `speed=${v}${/walk|run/.test(n) ? 'x' : ''}`].filter(Boolean); return `${a}${n}(${l.join(', ')})`; }); };
+const scriptOf = (who, act, left) => [BLOCKS, TAXI, EVERY].includes(A[act]) ? A[act] : how(scriptOf_(who, act, left)), scriptOf_ = (who, act, left) => { const two = /\bB\b/.test(A[act]), x = two ? gapOf(who) * (left ? 1 : -1) : 0; const name = (PEOPLE.includes(who) ? 'cartoon ' : '') + who, rig = ''; return `actor A = ${name} at ${x}${left ? ' facing left' : ''}${rig}\n` + (two ? `actor B = ${name} at ${-x}${left ? '' : ' facing left'}${rig}\n` : '') + (left ? A[act].replace(/to=(\d)/g, 'to=-$1') : A[act]); };
+// how long the clip is: a little longer than the last line needs
+const LONG = /walk|run|drink|talk|explain|dance|give|say|eat/, secs = text => { const l = [...text.matchAll(/^\s*([\d.]+)\s+\w+:\s*(\w+)/gm)], z = l[l.length - 1]; return z ? Math.min(14, Math.ceil(+z[1] + (z[2] === 'drink' ? 7.5 : LONG.test(z[2]) ? 5 : 3))) : 6; };
+const blocky = text => /\{|^\s*then\s/m.test(text.replace(/"[^"]*"/g, '')), head = (b, sec) => b ? `film "lab"${sec ? ` ${sec}s` : ''}; place courtyard day; ` : `film "lab" ${sec}s\nplace courtyard day\n`;
+const load = (text, sec) => C.film(/^\s*film\s/m.test(text) ? text : head(blocky(text), sec || (blocky(text) ? 0 : secs(text))) + text, { width: 1280, height: 720, captions: /^\s*film\s/m.test(text) }); // a script with its own film line is a story: it shows what people say
+// where the joints are in the scene: x to the right, z to us, u up
+const look = (a, t) => { const s = a.state(t), J = R.bones(a.spec, s.p), c = Math.cos(s.h * D), k = Math.sin(s.h * D), w = v => [s.x + (v[0] * k - v[1] * c) * a.size, -s.z + (v[0] * c + v[1] * k) * a.size, v[2] * a.size]; return { s, J, w }; };
+// spin: the person turns once round in six seconds while he does the action, so every side is seen
+const spin = t => $('spin').checked ? t * 60 : 0;
+const draw = (G, a, t, o) => { const s = a.state(t); K.on(G); R.person(a.spec, s.p, { x: o.x, y: o.y, yaw: s.h + o.turn + spin(t), el: .07, scale: o.k, shadow: 1 }); return s; };
+let film, t = 0, run = 1, last = 0, graph = null, job = 0;
+const cast = f => f.cast.filter(a => !a.thing).flatMap(a => a.members || [a]);
+const show = () => { const w = cv.width, h = cv.height, a = film && cast(film)[0]; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#f7f4ec'; g.fillRect(0, 0, w, h); $('now').textContent = t.toFixed(2) + ' s'; if (!film) return; $('time').value = t / film.duration;
+  if (!a || a.guest || $('scene').checked || film.cast.length > 1) { // no person, or more than one: the whole scene
+    film.draw(cv, t); mark(); return; }
+  const B = R.build(a.spec), k = 600 / (B.H * 1.12), turn = +$('turn').value, at = { x: w / 2, y: h - 70, turn, k }, P = (L, v) => { const V = R.view(L.s.h + turn + spin(t), .07)(v); return [at.x + V[0] * k, at.y + V[1] * k]; };
+  g.strokeStyle = '#d9d2c0'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, h - 70); g.lineTo(w, h - 70); g.stroke();
+  if ($('onion').checked) for (const d of [-.16, -.08, .08, .16]) { const v = t + d; if (v < 0 || v > film.duration) continue; g.save(); g.globalAlpha = .16; draw(g, a, v, at); g.restore(); }
+  draw(g, a, t, at); const L = look(a, t);
+  if ($('arcs').checked) for (const [n, c] of [['armR', '#d4472f'], ['armL', '#2767c9']]) { g.fillStyle = c; for (let i = -24; i <= 24; i++) { const v = t + i / 24; if (v < 0 || v > film.duration) continue; const q = look(a, v), p = P(q, q.J[n].W); g.globalAlpha = i === 0 ? 1 : .75 - Math.abs(i) / 40; g.beginPath(); g.arc(p[0], p[1], i === 0 ? 8 : 4, 0, 7); g.fill(); } g.globalAlpha = 1; }
+  if ($('bones').checked) { const J = L.J, line = (l, c) => { g.strokeStyle = c; g.lineWidth = 5; g.lineJoin = 'round'; g.beginPath(); l.forEach((v, i) => { const p = P(L, v); i ? g.lineTo(...p) : g.moveTo(...p); }); g.stroke(); for (const v of l) { const p = P(L, v); g.fillStyle = '#fff'; g.beginPath(); g.arc(p[0], p[1], 6, 0, 7); g.fill(); g.lineWidth = 3; g.stroke(); } }; line([J.P, J.chest, J.neck, J.head], '#1c8a4d'); for (const [n, m, c] of [['armR', 'legR', '#d4472f'], ['armL', 'legL', '#2767c9']]) { line([J[n].S, J[n].E, J[n].W], c); line([J[m].hip, J[m].K, J[m].A, J[m].ball], c); } }
+  mark(); };
+const mark = () => { const G = $('graph'), q = G.getContext('2d'), W = G.width, H = G.height; q.clearRect(0, 0, W, H); if (!graph) return; const m = Math.max(.02, ...graph.v); q.fillStyle = '#8fa3c7'; graph.v.forEach((v, i) => { const big = graph.bad.has(i); q.fillStyle = big ? '#d4472f' : '#8fa3c7'; q.fillRect(i / graph.v.length * W, H - v / m * (H - 6), Math.max(1.5, W / graph.v.length - .5), v / m * (H - 6)); }); q.fillStyle = '#16203a'; q.fillRect(t / film.duration * W, 0, 2, H); };
+const start = (text, keep) => { job++; try { film = load(text); } catch (e) { $('msg').textContent = e.message; return; } $('msg').textContent = [...film.problems, ...(film.notes || [])].map(String).join(' · '); graph = null; if (!keep) t = 0; $('out').replaceChildren(); show(); };
+const pick = () => { $('script').value = scriptOf($('who').value, $('act').value, $('left').checked); start($('script').value, 1); t = Math.min(t, film.duration); };
+// ---- faults. pic: how much a small picture changes from one moment to the next, 60 times in a second. A jump is one change much bigger than the ones beside it
+const small = document.createElement('canvas'); small.width = small.height = 150; const sg = small.getContext('2d', { willReadFrequently: true });
+const scan = (f, who = 0) => { const a = cast(f).filter(a => !a.guest)[who], B = R.build(a.spec), k = 125 / (B.H * 1.15), N = Math.round(f.duration * 60), v = [0], found = []; let was, L0, feet = {};
+  const add = (time, what, n) => { const e = found.find(z => z.what === what && Math.abs(z.to - time) < .25); if (e) { e.to = time; if (n > e.n) { e.n = n; e.at = time; } } else found.push({ at: time, to: time, what, n }); };
+  for (let i = 0; i <= N; i++) { const s = i / 60; sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalAlpha = 1; sg.fillStyle = '#fff'; sg.fillRect(0, 0, 150, 150); draw(sg, a, s, { x: 75, y: 142, turn: 0, k }); const p = sg.getImageData(0, 0, 150, 150).data; if (was) { let d = 0; for (let j = 0; j < p.length; j += 4) d += Math.abs(p[j] - was[j]) + Math.abs(p[j + 1] - was[j + 1]) + Math.abs(p[j + 2] - was[j + 2]); v.push(d / 22500 / 7.65); } was = p;
+    if (i % 2) continue; const L = look(a, s), J = L.J; for (const n of ['R', 'L']) { if (!(L.s.p['hand' + n] || {}).pocket) { const w = R.armState(J['arm' + n], J.Bc).wrist; if (w > 62) add(s, `${n === 'R' ? 'right' : 'left'} wrist bends ${Math.round(w)}°`.replace(/\d+°/, 'too far'), w); }
+      const b = L.w(J['leg' + n].ball), o = feet[n]; /* on the floor means on the floor: a foot that swings low over it is no slide */ if (o && b[2] < 3 && o[2] < 3 && L0) { const d = Math.hypot(b[0] - o[0], b[1] - o[1]); if (d > 7) add(s, `${n === 'R' ? 'right' : 'left'} foot slides`, d); } feet[n] = b; } L0 = L; }
+  const bad = new Set(); for (let i = 3; i < v.length - 3; i++) { const side = [v[i - 3], v[i - 2], v[i - 1], v[i + 1], v[i + 2], v[i + 3]].sort((p, q) => p - q), m = side[4]; if (v[i] > .55 && v[i] > m * 1.9 + .25) { bad.add(i); add(i / 60, 'the picture jumps', v[i]); } }
+  return { v, bad, found }; };
+window.scan = scan; window.lab = { load, scriptOf, A, PEOPLE, cast };
+const list = (items, go) => { for (const q of items) { const li = document.createElement('li'), b = document.createElement('button'); b.textContent = q.at.toFixed(2) + ' s'; b.onclick = () => go(q); li.append(b, (q.who ? q.who + ', ' + q.act + ': ' : '') + q.what); $('out').append(li); } };
+const stop = () => { run = 0; $('play').textContent = 'Play'; }, goTo = v => { stop(); t = Math.max(0, Math.min(film.duration, v)); show(); };
+$('check').onclick = () => { stop(); if (!cast(film).some(a => !a.guest)) { graph = null; $('out').replaceChildren(); $('msg').textContent = 'This check measures Cartoon people, and there is none in this script.'; return show(); } $('msg').textContent = 'Looking…'; setTimeout(() => { graph = scan(film); $('out').replaceChildren(); list(graph.found, q => goTo(q.at)); $('msg').textContent = graph.found.length ? `${graph.found.length} places to look at` : 'No fault found in this clip.'; show(); }, 20); };
+$('all').onclick = async () => { stop(); const me = ++job, act = $('act').value; $('out').replaceChildren(); let n = 0; for (const [i, who] of PEOPLE.entries()) { if (me !== job) return; $('msg').textContent = `${act}: ${who} (${i + 1} of ${PEOPLE.length})`; await new Promise(r => setTimeout(r, 0)); const s = scan(load(scriptOf(who, act, $('left').checked))); n += s.found.length; list(s.found.map(q => ({ ...q, who, act })), q => { $('who').value = who; $('act').value = act; $('script').value = scriptOf(who, act, $('left').checked); const keep = [...$('out').children]; start($('script').value); $('out').replaceChildren(...keep); goTo(q.at); }); } $('msg').textContent = `${act}: ${n} places to look at in ${PEOPLE.length} people`; };
+for (const i of ['who', 'act', 'left', 'emo', 'sty']) $(i).onchange = pick; for (const [i, n] of [['int', 'iv'], ['spd', 'sv']]) $(i).oninput = () => { touched[i] = 1; $(n).textContent = $(i).value; pick(); }; $('script').onchange = () => start($('script').value, 1); $('spin').onchange = () => { graph = null; show(); }; for (const i of ['bones', 'arcs', 'onion', 'scene']) $(i).onchange = show; $('turn').oninput = () => { $('tv').textContent = $('turn').value; show(); };
+$('play').onclick = () => { run = run ? 0 : 1; $('play').textContent = run ? 'Pause' : 'Play'; }; $('time').oninput = e => goTo(e.target.value * film.duration); $('back').onclick = () => goTo(t - 1 / 24); $('fwd').onclick = () => goTo(t + 1 / 24); $('graph').onclick = e => goTo(e.offsetX / e.target.clientWidth * film.duration);
+const tick = now => { const d = Math.min(.1, (now - last) / 1000); last = now; if (run && film) { t += d * $('rate').value; if (t > film.duration) t = 0; show(); } requestAnimationFrame(tick); }; pick(); requestAnimationFrame(tick);
+</script></html>

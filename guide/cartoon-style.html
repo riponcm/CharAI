@@ -106,7 +106,7 @@
 <li>Animals: <code>calf</code> <code>cow</code> <code>nandi</code> <code>peacock</code> <code>mouse</code></li>
 </ul>
 <p>Try them on the <a href="../cartoon/">cartoon page</a>, and see every one on its <a href="../gallery/characters.html#cartoon">character sheet</a>.</p>
-<p>The style has its own file, <code>dist/char-cartoon.js</code>, and does not need <code>char.js</code>. For this reason cartoon characters cannot share a script with the normal or the painted characters.</p>
+<p>The style has its own file, <code>dist/char-cartoon.js</code>, and works alone. With <code>dist/char-all.js</code> instead, the Modern, Classic and Painted people and the animals can play in the same script: see <a href="#every-style-in-one-script">Every style in one script</a>.</p>
 <h2 id="write-a-scene">Write a scene</h2>
 <div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;Good morning&quot;</span> 12s
 place grove
@@ -132,7 +132,7 @@ node tools/cartoon.cjs render morning.char morning.mp4</code></pre><button type=
 <tr><td><code>actor K = cartoon krishna at 0 facing left size 1.1</code></td><td>puts somebody on the stage. 0 is the middle, the picture is 1920 wide</td></tr>
 <tr><td><code>2 K: walk(to=400, mood=sad)</code></td><td>at second 2. Several actions can stand on one line, with commas</td></tr>
 <tr><td><code>4 K: say(&quot;Hello!&quot;, for=2)</code></td><td>shows the words and moves the lips. There is no voice; add a sound file with <code>--audio</code></td></tr>
-<tr><td><code>0 camera: follow(K)</code></td><td>also <code>close(K)</code>, <code>at(300, zoom=1.2)</code>, <code>all()</code>. Add <code>cut=1</code> to jump there. Without a camera line, everyone stays in the picture</td></tr>
+<tr><td><code>0 camera: follow(K)</code></td><td>also <code>close(K)</code>, <code>at(300, zoom=1.2)</code>, <code>all()</code>. Add <code>cut=1</code> to jump there. Without a camera line, everyone stays in the picture. More moves: <a href="#the-camera">The camera</a></td></tr>
 </tbody></table></div>
 <h3 id="walking-and-running">Walking and running</h3>
 <p><code>walk(to=...)</code> and <code>run(to=...)</code> plan the first step, the rhythm and the last step that closes the feet. A person turns round with two small steps when the way changes. Planted feet do not slide.</p>
@@ -157,7 +157,7 @@ node tools/cartoon.cjs render morning.char morning.mp4</code></pre><button type=
 <li>New people: <code>ada</code> <code>bashir</code> <code>gus</code> <code>ines</code> <code>nila</code> <code>pia</code> <code>theo</code> <code>tomo</code></li>
 <li>People from the film The Last Shutter: <code>dani</code> (bike courier) <code>leo</code> (the boy) <code>amara</code> (his mother) <code>yusuf</code> (shopkeeper) <code>grant</code> (officer) <code>moe</code> (cab driver) <code>otis</code> (food cart) <code>jun</code> (with the phone) <code>priya</code> <code>worker</code> (from under the street)</li>
 <li>People of its street: <code>office</code> <code>builder</code> <code>nurse</code> <code>oldman</code> <code>jogger</code> <code>chef</code> <code>tourist</code> <code>headphones</code> <code>business</code> <code>grandma</code></li>
-<li>The 17 older people have it too, as a choice: <code>actor J = cartoon juno at 0 rig=new</code>. Without <code>rig=new</code> they are drawn exactly as before.</li>
+<li>The first 17 people (Krishna, Shiva, Juno and the others) have it too, in every script. <code>rig=old</code> at the end of the actor line gives one of them the first body, drawn exactly as in older versions: <code>actor J = cartoon juno at 0 rig=old</code>. Scripts that say <code>rig=new</code> still work.</li>
 </ul>
 <div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;The last bus&quot;</span> 21s
 place courtyard evening
@@ -177,12 +177,222 @@ actor Nila = cartoon nila at 620 facing left
 <tr><td><code>turn(to=back)</code></td><td>also <code>front</code>, <code>side</code>, <code>threequarter</code>, <code>backquarter</code>, <code>left</code>, <code>right</code></td></tr>
 <tr><td><code>walk(view=back, far=5)</code></td><td>walks 5 metres away from the camera and gets smaller. <code>walk(view=front)</code> comes back to the line where people stand. Also <code>backquarter</code> and <code>threequarter</code>, away or near and to the side at once; add <code>to=300</code> to choose the place in the picture</td></tr>
 <tr><td><code>run(to=800, speed=jog)</code></td><td><code>stroll</code> 0.9, <code>walk</code> 1.3, <code>brisk</code> 1.8, <code>jog</code> 2.5, <code>run</code> 3.5, <code>panic</code> 5, <code>sprint</code> 6.5 metres in a second, or a number. A child is a little slower with the same word</td></tr>
-<tr><td><code>run(to=1500, end=go)</code></td><td>runs on without slowing down. <code>start=go</code> is already running at the first moment</td></tr>
+<tr><td><code>run(to=1500, end=go)</code></td><td>runs on without slowing down. <code>start=go</code> is already running at the first moment. A place has no end, so he can run as far as you like</td></tr>
 <tr><td><code>love()</code> <code>joy()</code> <code>anger()</code> <code>fear()</code> <code>sadness()</code> <code>clap()</code></td><td>a feeling with the whole body, not only the face</td></tr>
+<tr><td><code>drink(item=cup, from=stand)</code></td><td>a small table with the cup is drawn for you. The hand takes the cup, he drinks and puts it back. Also <code>glass</code> and <code>mug</code>; it takes about 7 seconds</td></tr>
+<tr><td><code>give()</code></td><td><code>give(item=orange, to=J)</code>: one line for two people: A holds the thing out, J takes it and keeps it. Both need the new body and stand about 290 to 490 apart; if that does not fit, the script says how far it should be. Also <code>apple</code> <code>ball</code> <code>cup</code> <code>glass</code> <code>book</code> <code>key</code> <code>coin</code> <code>phone</code>. Then, for example, <code>J: eat(item=orange)</code></td></tr>
+<tr><td><code>sign()</code></td><td><code>sign(ok)</code>, a sign with one hand: <code>one</code> <code>two</code> <code>three</code> <code>four</code> <code>five</code> <code>ok</code> <code>stop</code> <code>thumbup</code> <code>promise</code> <code>callme</code> <code>fist</code></td></tr>
+<tr><td><code>beckon()</code></td><td>come here: the fingers close and open</td></tr>
+<tr><td><code>listen()</code></td><td>a hand behind the ear first, then quiet listening. <code>explain()</code> opens both hands wide first</td></tr>
+<tr><td><code>nod()</code> <code>shakehead()</code> <code>lookaround()</code></td><td>yes, no, and a look to both sides</td></tr>
+<tr><td><code>shush()</code> <code>salute()</code> <code>scratchhead()</code> <code>wipebrow()</code></td><td>one hand at the lips, the forehead, the hair or above the eyes. The face stays free</td></tr>
+<tr><td><code>stretch()</code> <code>yawn()</code> <code>checkwatch()</code></td><td>getting up, being tired, waiting</td></tr>
+<tr><td><code>phone()</code> <code>usephone()</code> <code>read()</code></td><td>a phone at the ear, a phone in front of him, a book</td></tr>
+<tr><td><code>pickup()</code></td><td><code>pickup(item=ball)</code>: it lies on the floor in front of him from the start; he goes down, takes it and keeps it. Also <code>orange</code> <code>apple</code> <code>book</code> <code>key</code> <code>coin</code> <code>phone</code></td></tr>
+<tr><td><code>knock()</code> <code>push()</code></td><td>knocks three times at a door; pushes something heavy with both hands</td></tr>
+<tr><td><code>handsup()</code> <code>beg()</code> <code>blowkiss()</code></td><td>both hands up, both hands together, a kiss over the hand</td></tr>
 <tr><td><code>sit(on=chair)</code></td><td>also <code>floor</code> and <code>cross</code>; the chair is drawn for you</td></tr>
-<tr><td><code>hold(item=phone, hand=left)</code></td><td>more things: <code>glass</code> <code>mug</code> <code>phone</code> <code>stick</code> <code>bag</code> <code>book</code> <code>key</code> <code>ball</code> <code>coin</code> <code>seed</code> <code>lever</code></td></tr>
+<tr><td><code>hold(item=phone, hand=left)</code></td><td>more things: <code>glass</code> <code>mug</code> <code>phone</code> <code>stick</code> <code>bag</code> <code>book</code> <code>key</code> <code>ball</code> <code>coin</code> <code>seed</code> <code>lever</code> <code>orange</code> <code>apple</code></td></tr>
 <tr><td><code>actor T = cartoon theo at 0 far=4 look=zombie</code></td><td><code>far</code> starts 4 metres behind the line. <code>look=zombie</code> gives grey skin, pale eyes, faded clothes and a dragging walk</td></tr>
 </tbody></table></div>
+<p>A thing stays in the hand from one action to the next (new body): a stick, a sword, a cup or an orange is still there while he walks, talks, points or waves with the other hand. <code>stand()</code>, or an action that needs both hands, such as <code>clap()</code>, puts it away. Shiva takes his trident again afterwards.</p>
+<h3 id="how-somebody-does-it">How somebody does it</h3>
+<p>These words go into the brackets of every action of the new body. A command may stand on one line or on several; <code>#</code> starts a comment.</p>
+<div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;The teacher&quot;</span> 9s
+place kailash evening
+actor Shiva = cartoon shiva at -300
+actor Boy = cartoon leo at 300 facing left
+
+<span class="s-k">0.0</span> <span class="s-n">Shiva</span>: sit()
+
+<span class="s-k">1.0</span> <span class="s-n">Shiva</span>: explain(
+    emotion=calm,
+    intensity=0.6,
+    style=natural,
+    for=3
+)
+
+<span class="s-k">4.5</span> <span class="s-n">Shiva</span>: point(
+    at=Boy,
+    emotion=kind,
+    speed=0.85
+)
+
+<span class="s-k">5.0</span> <span class="s-n">Boy</span>: look(at=Shiva, emotion=happy)</code></pre><button type="button" class="s-copy">Copy</button></div>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Word</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td><code>emotion=kind</code></td><td>the face, the upper body, and how quick and how big the gestures are: <code>calm</code> <code>kind</code> <code>serious</code> <code>happy</code> <code>laugh</code> <code>excited</code> <code>proud</code> <code>love</code> <code>shy</code> <code>sad</code> <code>cry</code> <code>tired</code> <code>worried</code> <code>afraid</code> <code>surprised</code> <code>angry</code> <code>cross</code> <code>curious</code> <code>confused</code> <code>bored</code> <code>disgusted</code> <code>hurt</code> <code>relieved</code> <code>nervous</code> <code>guilty</code> <code>hopeful</code> <code>cheeky</code> <code>thoughtful</code> <code>confident</code> <code>moved</code>. It stays until another one comes. With <code>walk</code> and <code>run</code> it also changes the steps; with <code>say</code> it is there while he speaks</td></tr>
+<tr><td><code>intensity=0.6</code></td><td>0 is hardly seen, 0.6 is normal, 1 is very strong. For the feeling and for the size of the gesture</td></tr>
+<tr><td><code>style=soft</code></td><td>the way of moving: <code>natural</code> <code>soft</code> <code>lively</code> <code>strong</code> <code>formal</code> <code>dramatic</code></td></tr>
+<tr><td><code>speed=0.85</code></td><td>1 is normal, 0.5 half as fast, 2 twice as fast; also <code>slow</code> and <code>fast</code>. With <code>walk</code> and <code>run</code> a plain number is metres in a second, and <code>speed=1.5x</code> is half as fast again as this person's own pace. The steps get longer, not only quicker</td></tr>
+<tr><td><code>for=3</code></td><td>how long in seconds. <code>walk(to=600, for=3)</code> is there after exactly 3 seconds</td></tr>
+<tr><td><code>at=Boy</code></td><td>to whom: he turns to this person, looks at the face and follows it, and <code>point</code> points there. Also <code>at=camera</code> and <code>at=400</code>, a place</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>look()</code>: <code>look(at=Boy)</code> only looks. <code>emotion()</code>: <code>emotion(proud)</code> changes the feeling without a gesture.</li>
+<li>Things that need an exact hand, such as <code>drink</code>, <code>eat</code> and <code>give</code>, keep their size; the feeling is then only in the face.</li>
+<li>A word that is not known, or a name that is not there, is named with its line.</li>
+</ul>
+<h3 id="blocks-who-what-when">Blocks: who, what, when</h3>
+<p>Write <strong>who</strong> somebody is once, <strong>what</strong> they do once, and use both as often as you like.</p>
+<div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;Street&quot;</span>
+place courtyard day
+
+actor Juno {
+  who    = cartoon juno
+  x      = -700
+  facing = right
+  body   = new
+  mood   = calm
+  colors { top = red, trousers = navy, shoes = white }
+}
+actor Theo = cartoon theo at -1000
+actor Nila = copy Juno { who = nila, x = 420, facing = left }
+
+action angry_entry(place, mood=cross) {
+  walk(to=place, speed=brisk, emotion=mood, style=dramatic)
+  then point(at=camera, intensity=0.8)
+  then wait(1)
+}
+
+scene <span class="s-s">&quot;Street&quot;</span> {
+  <span class="s-k">0.1</span>  <span class="s-n">Juno</span>: angry_entry(place=60)
+  <span class="s-k">1.0</span>  <span class="s-n">Theo</span>: angry_entry(place=-300, emotion=sad)
+  then Juno, Theo: wave()
+  then Juno: repeat(2) { nod() }
+  <span class="s-k">0</span>    <span class="s-n">Nila</span>: loop { lookaround(); then wait(.5) }
+}</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p><strong>An actor</strong></p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Word</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td><code>who</code> <code>x</code> <code>facing</code> <code>size</code> <code>far</code> <code>seed</code></td><td>the person and the place. <code>x</code> is the place, because <code>at</code> means &quot;to whom&quot; in <code>point(at=Boy)</code></td></tr>
+<tr><td><code>body = new</code></td><td>the new body. It is already there for everybody who has it; <code>body = old</code> takes the first one</td></tr>
+<tr><td><code>mood</code> <code>intensity</code> <code>style</code></td><td>how this person is from the first moment, and how they move if an action says nothing else</td></tr>
+<tr><td><code>look = zombie</code></td><td>as in the line <code>actor ... look=zombie</code></td></tr>
+<tr><td><code>colors { top = red }</code></td><td><code>skin</code> <code>hair</code> <code>beard</code> <code>eyes</code> <code>lips</code> <code>top</code> <code>bottom</code> <code>shoes</code> <code>soles</code> <code>trim</code>, and what this person wears, by its name: <code>scarf</code> <code>apron</code> <code>backpack</code> <code>hat</code> <code>hairband</code> <code>glasses</code>. Names such as <code>navy</code>, or a code such as <code>#F6B62F</code>. Shadows and folds follow. <code>CharCartoon.rig.parts('amara')</code> lists what one person has, <code>CharCartoon.rig.colors()</code> all the names</td></tr>
+<tr><td><code>copy Juno { ... }</code></td><td>everything from Juno except what you write</td></tr>
+</tbody></table></div>
+<p><strong>An action</strong> is your own command. It can have values, also with a default (<code>mood=cross</code>), and can use other actions. Who does it is decided in the scene, so everyone does it with their own body, size and steps. <code>emotion=</code>, <code>intensity=</code>, <code>style=</code> and <code>speed=</code> in the call change it only this once. An action for two people takes them as values: <code>action meet(a, b) { a: wave(); then b: nod() }</code>, then <code>meet(Juno, Theo)</code>.</p>
+<p><strong>When</strong></p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Word</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td><code>2.5 Juno: wave()</code></td><td>at second 2.5 of the scene; inside an action, 2.5 seconds after it began</td></tr>
+<tr><td><code>then</code></td><td>when the line before is finished; <code>then 0.5</code> half a second later. A slower walk moves everything behind it</td></tr>
+<tr><td><code>with</code></td><td>together with the line before; <code>with 0.3</code> a little later</td></tr>
+<tr><td><code>wait(1)</code></td><td>nothing new for one second</td></tr>
+<tr><td><code>repeat(3) { }</code></td><td>three times</td></tr>
+<tr><td><code>loop { }</code></td><td>again and again until the scene ends, or until this person has a line with a time</td></tr>
+<tr><td><code>walk(by=300)</code></td><td>300 further the way he looks; <code>by=-300</code> goes back</td></tr>
+<tr><td><code>put Juno at 300 facing left</code></td><td>where somebody stands when this scene begins</td></tr>
+</tbody></table></div>
+<p>A scene may have a length, <code>scene &quot;Street&quot; 8s { }</code>; without one it lasts as long as its actions. Several scenes follow each other with a cut, each may have its own <code>place</code>, and a person who is not named in a scene is not in it. Old scripts in single lines work as before, and both kinds can be mixed. A <code>}</code> that is missing, and a name, a value or a colour that does not exist, is named with its line.</p>
+<h3 id="the-camera">The camera</h3>
+<p><code>camera</code> is the name of the camera. It takes commands in the same way as a person.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">command</th><th scope="col">what it does</th></tr></thead><tbody>
+<tr><td><code>camera: all()</code></td><td>everybody is in the picture</td></tr>
+<tr><td><code>camera: at(300, zoom=1.2)</code></td><td>looks at a place</td></tr>
+<tr><td><code>camera: follow(Leo)</code> <code>camera: close(Leo)</code></td><td>goes with somebody, from far or from near. It keeps up with a sprinter</td></tr>
+<tr><td><code>camera: closeup(Leo)</code></td><td>the face fills the picture</td></tr>
+<tr><td><code>camera: push(Leo, for=3)</code></td><td>goes slowly nearer, for a strong moment</td></tr>
+<tr><td><code>camera: pull(for=3)</code></td><td>goes slowly back until everybody is in the picture</td></tr>
+<tr><td><code>camera: pan(to=Leo, for=2)</code></td><td>moves sideways to a place or to somebody</td></tr>
+<tr><td><code>camera: zoom(to=1.6, for=2)</code></td><td>1 is normal, 2 is twice as near</td></tr>
+<tr><td><code>camera: drone(down, for=5)</code></td><td>starts high and wide and comes down to the people. <code>drone(up)</code> rises from where the camera is, <code>drone(over)</code> flies along. <code>from=</code>, <code>to=</code> and <code>zoom=</code> are possible</td></tr>
+<tr><td><code>camera: shake(power=1, for=0.7)</code></td><td>shakes, on top of any other move. Good with a crash</td></tr>
+</tbody></table></div>
+<p><code>push</code>, <code>pull</code>, <code>pan</code>, <code>zoom</code> and <code>drone</code> start and stop softly, and <code>then</code> waits for them. <code>cut=1</code> jumps, for <code>at</code>, <code>follow</code>, <code>close</code>, <code>closeup</code> and <code>all</code>. The places are painted from the side, so a drone looks from high up over the scene, never straight down.</p>
+<h3 id="cars-fire-smoke-and-your-own-things">Cars, fire, smoke and your own things</h3>
+<p>A thing stands in the scene like an actor, and takes commands like an actor.</p>
+<div class="s-code"><pre tabindex="0"><code>thing Cab {
+  what   = taxi        # car, taxi, van, fire, smoke, or your own design
+  x      = -3000
+  facing = right
+  far    = 1.5         # metres behind the line where the people stand
+  color  = yellow
+}
+thing Van = van at 1500 facing left far=1.5
+
+scene &quot;Crash&quot; {
+  0    Cab: lights(on)
+  1    Cab: drive(to=Van, speed=10, start=go, end=crash)
+  then camera: shake(power=1)
+  then Cab: burn()
+}</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>A thing knows <code>what</code>, <code>x</code>, <code>up</code> (how high above the floor), <code>far</code>, <code>facing</code>, <code>size</code>, <code>seed</code>, <code>color</code> or <code>colors { main = red, second = white }</code>, and <code>copy</code>.</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">command</th><th scope="col">what it does</th></tr></thead><tbody>
+<tr><td><code>drive(to=600)</code></td><td>only for <code>car</code>, <code>taxi</code>, <code>van</code>. <code>to=</code> is a place or another thing. <code>speed=</code> is <code>slow</code> <code>normal</code> <code>fast</code> <code>chase</code> or metres in a second. <code>start=go</code> comes in at full speed. <code>end=</code> is <code>stop</code>, <code>brake</code> (hard), <code>crash</code> or <code>go</code> (drives on at full speed)</td></tr>
+<tr><td><code>crash()</code> <code>lights(on)</code> <code>lights(off)</code></td><td>a crash where it stands; the lamps</td></tr>
+<tr><td><code>burn()</code> <code>smoke()</code></td><td>fire with smoke, or only smoke. <code>for=4</code> ends it, <code>stop()</code> too. <code>power=0.5</code> is half as strong</td></tr>
+<tr><td><code>start()</code> <code>stop()</code></td><td>for <code>fire</code> and <code>smoke</code>, which burn from the beginning if there is no <code>start()</code></td></tr>
+<tr><td><code>move(to=300, up=200, for=2)</code></td><td>glides to a place, a height, or both</td></tr>
+<tr><td><code>throw(to=700, high=600)</code> <code>fall()</code></td><td>flies and falls as real things fall, and bounces once</td></tr>
+<tr><td><code>spin(by=360, for=1)</code> <code>grow(to=2, for=1)</code> <code>shake()</code></td><td>turns, grows, trembles</td></tr>
+<tr><td><code>hide(for=1)</code> <code>show(for=1)</code></td><td>goes and comes; with <code>for=</code> slowly</td></tr>
+</tbody></table></div>
+<p>A car needs real metres: one metre is 571 units, so a car at 12 metres in a second should start at least 3000 units away. It speeds up, leans, brakes and rolls its wheels with the way it really goes. What it hits is pushed away.</p>
+<h4 id="draw-your-own-thing">Draw your own thing</h4>
+<p><code>design</code> draws a new thing with simple shapes. You can write it yourself, or ask an AI for it: give it this section and say what you need.</p>
+<div class="s-code"><pre tabindex="0"><code>design rocket {
+  path(&quot;M-60 0 L-60 -260 Q-60 -400 0 -480 Q60 -400 60 -260 L60 0 Z&quot;, fill=main)
+  path(&quot;M-60 -110 L-130 0 L-60 0 Z&quot;, fill=second)
+  path(&quot;M60 -110 L130 0 L60 0 Z&quot;, fill=second)
+  circle(0, -290, 32, fill=sky)
+  text(&quot;C1&quot;, 0, -130, size=54, fill=white)
+  flame(0, 0, down)
+}
+thing R { what = rocket, x = 300, colors { main = red, second = cream } }
+
+scene &quot;Start&quot; {
+  1    R: burn()
+  then R: move(up=1600, for=3)
+}</code></pre><button type="button" class="s-copy">Copy</button></div>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">shape</th><th scope="col"></th></tr></thead><tbody>
+<tr><td><code>path(&quot;M0 0 L100 0 L50 -80 Z&quot;)</code></td><td>a line in the language of SVG</td></tr>
+<tr><td><code>circle(x, y, radius)</code> <code>oval(x, y, half width, half height)</code></td><td></td></tr>
+<tr><td><code>box(x, y, width, height, round=10)</code></td><td>from the corner at the top left</td></tr>
+<tr><td><code>wheel(x, y, radius)</code></td><td>rolls when the thing moves</td></tr>
+<tr><td><code>text(&quot;TAXI&quot;, x, y, size=60)</code></td><td></td></tr>
+<tr><td><code>flame(x, y)</code> <code>flame(x, y, down)</code></td><td>where the fire of <code>burn()</code> comes out</td></tr>
+</tbody></table></div>
+<ul>
+<li>The middle of the bottom is 0, 0. Up is negative. The thing looks to the right. A grown-up is about 1000 units tall, a hand about 90 wide.</li>
+<li><code>fill=</code> and <code>line=</code> take a colour name, a code like <code>#F6B62F</code>, <code>none</code>, or <code>main</code>, <code>second</code>, <code>third</code>: these are the colours that every thing can change. <code>width=</code> is the width of the line.</li>
+<li><code>spin=1</code> turns a shape once in a second, <code>swing=10</code> swings it by 10 degrees. <code>px=</code> and <code>py=</code> are the point it turns around.</li>
+<li>Shapes are drawn in the order of the lines: first the back, last the front.</li>
+</ul>
+<p>On a web page, <code>CharCartoon.addThing(&quot;lamp&quot;, { w: 200, h: 600, draw(q) { q.canvas.fillRect(-20, -600, 40, 600); } })</code> adds a thing that is drawn by your own code. <code>q.t</code> is the second, <code>q.color</code> the colours.</p>
+<h3 id="every-style-in-one-script">Every style in one script</h3>
+<p>One language for everybody. Load <code>dist/char-all.js</code> (about 3.7 MB, every style in one file) and name anyone in <code>who</code>:</p>
+<div class="s-code"><pre tabindex="0"><code>film <span class="s-s">&quot;Two worlds&quot;</span>
+place courtyard day
+actor Jack  { who = pirate           x = -400 }
+actor Juno  { who = cartoon juno     x = 60   facing = left }
+actor Meera { who = painted meera    x = 420  facing = left }
+actor Kai   { who = classic kai      x = 780  facing = left }
+actor Rex   { who = dog              x = 1230 facing = left }
+
+scene <span class="s-s">&quot;Meeting&quot;</span> {
+  <span class="s-k">0.3</span>  <span class="s-n">Jack</span>: raise(item=sword)
+  then Juno: give(item=orange, to=Jack)
+  then Jack: eat(item=orange, emotion=happy)
+  with Rex: bark()
+  then Jack, Juno, Meera, Kai: wave(emotion=happy)
+}</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>In one line it is <code>actor Jack = pirate at -400</code>. A name that two styles share needs the style in front: <code>modern krishna</code>, <code>painted meera</code>, <code>classic kai</code>.</p>
+<p>Everybody keeps their own look and their own way of moving. What works for whom:</p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Cartoon</th><th scope="col">Modern, Classic, Painted</th><th scope="col">Animals</th></tr></thead><tbody>
+<tr><td><code>actor</code>, <code>action</code>, <code>scene</code>, <code>then</code>, <code>with</code>, <code>repeat</code>, <code>loop</code></td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>Camera, cars, fire, smoke, <code>design</code>, places</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td><code>walk</code>, <code>run</code>, <code>say</code>, <code>turn</code>, <code>look</code>, <code>speed=</code>, <code>for=</code>, <code>at=</code></td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>Actions</td><td>all</td><td>all; a few become the closest movement, and a note names them</td><td>what that animal can do</td></tr>
+<tr><td><code>emotion=</code></td><td>face and body</td><td>the nearest of their own moods</td><td>no</td></tr>
+<tr><td><code>style=</code></td><td>the whole movement</td><td>how fast, and the walk</td><td>no</td></tr>
+<tr><td><code>colors { }</code></td><td>new body</td><td>Modern</td><td>no</td></tr>
+<tr><td><code>give</code></td><td>yes</td><td>yes, also to another style</td><td>no</td></tr>
+<tr><td><code>handshake</code>, <code>highfive</code>, <code>hug</code>, <code>pat</code></td><td>no</td><td>two Modern or Classic people</td><td>no</td></tr>
+<tr><td><code>look=zombie</code>, crowds</td><td>yes</td><td>no</td><td>no</td></tr>
+</tbody></table></div>
+<p>Their other actions work here too, for example <code>disco()</code>, <code>armscrossed()</code> or <code>laugh()</code>. In Node, hand the other styles over once: <code>CharCartoon.others({ CharStage, CharScript, skins, puppets, painted })</code>. <code>CharCartoon.guests()</code> lists everybody who can play.</p>
+<h3 id="one-after-another">One after another</h3>
+<p>Lines one after another flow together: <code>wave()</code> at 0.3, <code>point()</code> at 1.8 and <code>explain()</code> at 3.3 is one movement, and the fingers arrive last.</p>
+<p><code>tools/body-lab.html</code> is a workshop page for this body. Open it in a browser: it shows one person in any action from any side, with the joints and the path of the hands, and <strong>Find faults</strong> looks for jumps, wrists that bend too far and feet that slide.</p>
 <h3 id="a-crowd">A crowd</h3>
 <p><code>crowd People = cartoon 14 at 0 near=1 far=9 going=away speed=panic</code> fills the street with one line. Everyone gets their own height, colours and rhythm, and two people side by side never do the same thing.</p>
 <ul>
@@ -231,7 +441,7 @@ node tools/cartoon.cjs look lena.png lena.js</code></pre><button type="button" c
 </ul>
 <h2 id="not-possible-yet">Not possible yet</h2>
 <ul>
-<li>No back view, and no full side view, for the older people without <code>rig=new</code>. Animals are drawn from the side.</li>
+<li>No back view, and no full side view, for the first 17 people with <code>rig=old</code>. Animals are drawn from the side.</li>
 <li>Hugs, handshakes and pulling a rope cannot be written in a script. The films do them in code.</li>
 <li>Everyone walks on flat ground, and people do not step around each other.</li>
 <li>Long skirts stay a little stiff when somebody runs.</li>

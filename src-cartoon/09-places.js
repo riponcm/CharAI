@@ -219,7 +219,7 @@ let scenery, addPlace, PKIT;
     if (o.sky) SKIES[name] = o.sky;
     PLACES[name] = { ...(name === 'courtyard' ? { pot: hangPot } : {}), ...(o.tint ? { tint: o.tint } : {}),
       built: null, sky: {},
-      build() { if (!this.built) this.built = layers().map(l => l.draw ? { p: l.p, tiles: bake(l) } : l); return this; },
+      build() { if (!this.built) this.built = layers().map(l => l.draw ? { p: l.p, x0: l.box[0], x1: l.ends || l.box[2], tiles: bake(l) } : l); return this; },
       free() { for (const l of this.built || []) for (const q of l.tiles || []) q.c.width = q.c.height = 0; this.built = null; this.sky = {}; }
     };
   };
@@ -235,7 +235,10 @@ let scenery, addPlace, PKIT;
     const world = (p, f) => { g.save(); g.translate(960, 540); g.scale(z, z); g.translate(-cam.x * p, -cam.y); f(); g.restore(); };
     for (const l of spot.built) {
       if (l === 'world') { if (o.world) world(1, o.world); }
-      else if (l.tiles) { const ox = 960 - z * cam.x * l.p, oy = 540 - z * cam.y; for (const q of l.tiles) { const x = ox + z * q.x, y = oy + z * q.y, w = z * q.w, h = z * q.h; if (x < W && y < H && x + w > 0 && y + h > 0) g.drawImage(q.c, x, y, w, h); } }
+      else if (l.tiles) { const ox = 960 - z * cam.x * l.p, oy = 540 - z * cam.y; for (const q of l.tiles) { const x = ox + z * q.x, y = oy + z * q.y, w = z * q.w, h = z * q.h; if (x < W && y < H && x + w > 0 && y + h > 0) g.drawImage(q.c, x, y, w, h); }
+        // no place ends: past its edge a layer goes on as its own mirror image, then as itself again, so somebody can run as far as he likes
+        const wide = l.x1 - l.x0, k0 = Math.floor((cam.x * l.p - 960 / z - l.x0) / wide), k1 = Math.floor((cam.x * l.p + 960 / z - l.x0) / wide);
+        for (let k = k0; k <= k1; k++) if (k) { const flip = k & 1, mx = flip ? ox + z * (l.x0 + l.x1 + k * wide) : ox + z * k * wide; g.save(); g.beginPath(); g.rect(Math.floor(ox + z * (l.x0 + k * wide)), 0, Math.ceil(z * wide) + 1, H); g.clip(); g.translate(mx, 0); if (flip) g.scale(-1, 1); for (const q of l.tiles) { const y = oy + z * q.y, h = z * q.h; if (y < H && y + h > 0) g.drawImage(q.c, z * q.x, y, z * q.w, h); } g.restore(); } }
       else world(l.p, () => l.live(t, cam.x * l.p - 960 / z, cam.x * l.p + 960 / z, light));
     }
     shade(light, spot.tint);

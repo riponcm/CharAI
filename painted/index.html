@@ -128,7 +128,7 @@ actor Tilda = painted tilda at 900 facing left
   }
   const copy = async (s, b) => { const was = b.dataset.t || (b.dataset.t = b.textContent); try { await navigator.clipboard.writeText(s); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Could not copy'; } setTimeout(() => b.textContent = was, 1600); };
   say.textContent = 'Loading the painter.';
-  load('../dist/char.js?v=a3eb52d3').then(() => load('../dist/char-painted.js?v=c58817fa')).then(() => {
+  load('../dist/char.js?v=fd1a16ad').then(() => load('../dist/char-painted.js?v=1aa02599')).then(() => {
     say.textContent = ''; const want = location.hash.slice(1), first = CharPainted.people()[want] ? want : 'wren'; press($('#who'), $(`#who [data-n="${first}"]`)); choose(first); requestAnimationFrame(frame);
     $('#who').onclick = e => { const b = e.target.closest('button'); if (!b || busy) return; press($('#who'), b); choose(b.dataset.n); history.replaceState(null, '', '#' + b.dataset.n); };
     $('#acts').onclick = e => { const b = e.target.closest('button'); if (!b || busy) return; press($('#acts'), b); state.act = b.dataset.a; paused = false; $('#pause').textContent = 'Pause'; $('#pause').setAttribute('aria-pressed', false); say.textContent = b.dataset.v ? 'Walking and running are shown from the side.' : ''; make(); };

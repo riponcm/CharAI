@@ -1441,6 +1441,7 @@
         else world.push(at(drawActor(A, smp)));
         for (const R of props) if ((heldNow[R.name] && smp.held && smp.held.prop === R.name && !(cut && R === box)) || (!cut && R === box && !heldNow[R.name])) world.push(drawProp(R, t, glows));
       }
+      if (part === 'world') return world.join('');   // only the people, animals and things, in stage pixels: another stage paints them (src-cartoon/20-guests.js)
       parts.push(`<g transform="${layerTransform(cam, 1)}">${world.join('')}</g>`);
       for (const L of layers) if (L.front) parts.push(`<g transform="${layerTransform(cam, L.depth)}">${layerSvg(L)}</g>`);
       if (set.overlay) parts.push(set.overlay(ctx));

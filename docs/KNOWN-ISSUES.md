@@ -55,17 +55,19 @@ reviewed it line by line.
 
 ## Cartoon style
 
-- The body is drawn from the front and slightly from the side. There is no back view and no full side view, and animals are
-  drawn only from the side.
+- The body turns all the way round. The first body of the 17 first characters (`rig=old`) is drawn only from the front and
+  slightly from the side, and animals are drawn only from the side.
 - Hugs, handshakes, carrying each other and pulling a rope cannot be written in a script. The films do them in code.
-- Everyone walks on flat ground, and people do not step around each other.
+- On the new body, Ganesha's trunk hides most of the cup while he drinks.
+- Everyone walks on flat ground, and people do not step around each other. The script warns when two people stand in the
+  same place (new body).
 - Long skirts stay a little stiff in a run. When Ganesha raises a front hand, it comes close to the arm with the axe.
 - Lips move from the letters of the line, not from a recorded voice.
 - A tall video shows only the middle of the picture.
 
 ## Painted people
 
-- There is no back view. Between two views the head melts into the other drawing for a few frames.
+- Between two views the head melts into the other drawing for a few frames.
 - Hugs, handshakes, holding, carrying and props are not built. Painted and normal characters cannot share a script.
 - Some hand gestures miss their place, for example `cry`, `scratchhead`, `salute`, `knock` and `think`. The guide lists the
   actions that were looked at.
@@ -93,6 +95,7 @@ reviewed it line by line.
 
 - **An object** is taken from where the script placed it, not from where it was last dropped.
 - **`throw` and `throwball`** are quick on purpose. `fallsit` lands with a quick move of the arms on tall characters.
+- **Every style in one script** (`dist/char-all.js`): when people of two styles give something, the two hands meet only roughly. Modern, Classic and Painted people show fewer feelings than Cartoon people. Handshake, high five and hug need two Modern or Classic people.
 - **Movement** was checked by measuring the hands in every frame and in still pictures, not by watching video. The recorded scene clips show the older, stiffer movement.
 - **Speech.** Lip sync matches the words but is not polished: mouths are small in side view, head nods are guessed
   from the text and not taken from the audio, and the mouth rests for about half a second at commas.
