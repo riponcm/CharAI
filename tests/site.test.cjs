@@ -1,14 +1,15 @@
 // The website: every page has its own search data, the shared header and footer, and links that lead somewhere.
+const { repo, filesIn } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
 const root = path.join(__dirname, '..'), SITE = 'https://charai.dev/';
-const list = d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')).map(f => d + '/' + f);
+const list = d => filesIn(d).filter(f => f.endsWith('.html')).map(f => d + '/' + f);
 const files = ['index.html', 'playground/index.html', 'painted/index.html', 'cartoon/index.html', ...list('gallery'), ...list('guide'), ...list('watch')];
-const pages = files.map(file => ({ file, html: fs.readFileSync(path.join(root, file), 'utf8') }));
+const pages = files.map(file => ({ file, html: fs.readFileSync(repo(file), 'utf8') }));
 const un = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const one = (p, re) => { const m = [...p.html.matchAll(re)]; assert.strictEqual(m.length, 1, `${p.file}: expected one ${re}, found ${m.length}`); return un(m[0][1]); };
 const urlOf = f => SITE + f.replace(/(^|\/)index\.html$/, '$1');
 
-test('website: generated pages are up to date', () => { execFileSync(process.execPath, [path.join(root, 'tools/site.cjs'), '--check'], { cwd: root }); });
+test('website: generated pages are up to date', () => { execFileSync(process.execPath, [repo('tools/site.cjs'), '--check'], { cwd: root }); });
 
 test('website: titles and descriptions are present, unique and a useful length', () => {
   const t = new Map(), d = new Map();
@@ -38,13 +39,13 @@ test('website: structured data parses, and every film page describes its video',
     const v = [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(j => j['@type'] === 'VideoObject');
     assert.ok(v, p.file + ': no VideoObject'); assert.match(v.uploadDate, /^\d{4}-\d\d-\d\d/); assert.match(v.duration, /^PT(\d+M)?(\d+S)?$/);
     if (v.embedUrl) assert.match(v.embedUrl, /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/);
-    for (const u of [...(v.embedUrl ? [] : [v.contentUrl]), [].concat(v.thumbnailUrl)[0]]) assert.ok(u.startsWith(SITE) && fs.existsSync(path.join(root, u.slice(SITE.length))), `${p.file}: ${u}`);
+    for (const u of [...(v.embedUrl ? [] : [v.contentUrl]), [].concat(v.thumbnailUrl)[0]]) assert.ok(u.startsWith(SITE) && fs.existsSync(repo(u.slice(SITE.length))), `${p.file}: ${u}`);
   }
 });
 
 test('website: internal links, pictures and anchors exist', () => {
   const ids = new Map(), bad = [];
-  const idsOf = f => { if (!ids.has(f)) ids.set(f, new Set([...fs.readFileSync(path.join(root, f), 'utf8').matchAll(/\s(?:id|name)="([^"]+)"/g)].map(m => m[1]))); return ids.get(f); };
+  const idsOf = f => { if (!ids.has(f)) ids.set(f, new Set([...fs.readFileSync(repo(f), 'utf8').matchAll(/\s(?:id|name)="([^"]+)"/g)].map(m => m[1]))); return ids.get(f); };
   for (const p of pages) {
     // embedded scripts and character files are text, not links
     const html = p.html.replace(/<script[\s\S]*?<\/script>/g, '');
@@ -53,10 +54,10 @@ test('website: internal links, pictures and anchors exist', () => {
       const rel = raw.startsWith(SITE) ? '/' + raw.slice(SITE.length) : raw, [u, hash] = rel.split('#'), clean = u.split('?')[0];
       let f = clean === '' ? p.file : clean.startsWith('/') ? clean.slice(1) : path.posix.join(path.posix.dirname(p.file), clean);
       if (clean.endsWith('/') || f === '.' || f === '') f = path.posix.join(f, 'index.html');
-      if (!fs.existsSync(path.join(root, f)) || fs.statSync(path.join(root, f)).isDirectory()) { bad.push(`${p.file}: ${raw}`); continue; }
+      if (!fs.existsSync(repo(f)) || fs.statSync(repo(f)).isDirectory()) { bad.push(`${p.file}: ${raw}`); continue; }
       // scenes.html and characters.html also accept a character's name after the #, handled by their script
       // the playground opens a ready story: #story=hello
-      if (f === 'playground/index.html' && /^story=/.test(hash || '')) { if (!fs.existsSync(path.join(root, 'playground/stories', hash.slice(6) + '.char'))) bad.push(`${p.file}: ${raw} (no such story)`); continue; }
+      if (f === 'playground/index.html' && /^story=/.test(hash || '')) { if (!fs.existsSync(repo('stories', hash.slice(6) + '.char'))) bad.push(`${p.file}: ${raw} (no such story)`); continue; }
       if (hash && f.endsWith('.html') && !idsOf(f).has(decodeURIComponent(hash)) && !/^gallery\/scenes\.html$/.test(f)) bad.push(`${p.file}: ${raw} (no such anchor)`);
     }
   }
@@ -64,7 +65,7 @@ test('website: internal links, pictures and anchors exist', () => {
 });
 
 test('website: the sitemap lists every page once', () => {
-  const locs = [...fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]);
+  const locs = [...fs.readFileSync(repo('sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]);
   assert.deepStrictEqual([...locs].sort(), files.map(urlOf).sort());
 });
 
@@ -77,8 +78,8 @@ test('website: no page loads anything from another site', () => {
 test('pictures in the readme and the picture lists load from the website', () => {
   // GitHub's file server refuses some requests on pages with many pictures; relative addresses would bring that back
   const { sitePics, root } = require('../tools/site/shell.cjs'), fs = require('node:fs'), path = require('node:path');
-  for (const f of ['README.md', 'docs/SCENES.md', 'docs/CLASSIC.md', 'docs/CHARACTERS.md', 'docs/cases/README.md']) {
-    const md = fs.readFileSync(path.join(root, f), 'utf8');
+  for (const f of ['README.md', 'docs/other-styles/SCENES.md', 'docs/other-styles/CLASSIC.md', 'docs/CHARACTERS.md', 'docs/other-styles/cases/README.md']) {
+    const md = fs.readFileSync(repo(f), 'utf8');
     require('node:assert').ok(sitePics(md, f) === md, f + ' has a relative picture address');
   }
 });

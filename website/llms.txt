@@ -1,0 +1,151 @@
+# CharAI
+
+> CharAI is an open-source (engine Apache 2.0, characters CC BY 4.0) 2D character animation engine and agent skill. An AI agent, or a person, writes a person or an animal as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. 336 characters in four styles that can play in one film: 45 cartoon people and 5 cartoon animals (the style new work goes into), 204 modern people, 16 painted people, 20 classic people and 46 more animals and creatures, and 206 short ready scenes. Scripts can use actor { }, action { } and scene { } blocks, feelings, camera moves, cars, fire and smoke (docs/CARTOON.md). Characters only (the host supplies scenery); people turn between side, three-quarter, front and back; no runtime dependencies, one script file: `dist/char-all.js` for every style, or `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version 2.3.0.
+
+## The skill
+
+- [docs/GETTING-STARTED.md](https://github.com/riponcm/CharAI/blob/main/docs/GETTING-STARTED.md): Step by step: use it as a Claude Code skill, use the engine yourself, or put characters in your own page.
+- [SKILL.md](https://github.com/riponcm/CharAI/blob/main/SKILL.md): Start here: copy a ready scene, write a film, draw a person or an animal, add an action, with exact commands and checks.
+- [README.md](https://github.com/riponcm/CharAI/blob/main/README.md): What CharAI is, the .char script, install as an agent skill, FAQ.
+- [AGENTS.md](https://github.com/riponcm/CharAI/blob/main/AGENTS.md): Rules and commands for coding agents working in this repository.
+- [CONTRIBUTING.md](https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md): How to contribute: characters, actions, films, fixes, documents, hosts; the rules.
+
+## Documents
+
+- [docs/other-styles/SCENES.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/SCENES.md): 206 ready scripts, 5 seconds or less each, in scenes/: copy the nearest one and change it.
+- [docs/CHARACTERS.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md): Character library: 204 people and 31 animals and creatures free to reuse and customise.
+- [docs/other-styles/CLASSIC.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/CLASSIC.md): The classic (v1) characters, used as classic-<name>.
+- [docs/other-styles/PEOPLE.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/PEOPLE.md): Make a new-look person: one data file of sizes, colours and clothes by name.
+- [docs/CARTOON.md](https://github.com/riponcm/CharAI/blob/main/docs/CARTOON.md): The cartoon style: 45 people and 5 animals with big expressions, a short script language, the new body that turns all the way round, crowds, and how to write a new person.
+- [docs/other-styles/PAINTED.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/PAINTED.md): Painted people: a second style with natural proportions. Use the 16 ready people or write a new one as a small JSON file.
+- [docs/other-styles/STICK.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/STICK.md): Make a stick figure: the same bones and actions, drawn with simple lines.
+- [docs/other-styles/ANIMALS-V2.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/ANIMALS-V2.md): Make a new-look animal: copy the nearest file, change numbers and colours.
+- [docs/other-styles/CHARACTER.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/CHARACTER.md): Classic format: draw a character as one skin file of numbers plus a few SVG paths.
+- [docs/other-styles/RIG.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/RIG.md): The classic skin contract: every field and default.
+- [docs/other-styles/AUTHORING.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/AUTHORING.md): Write a film as a .char script: actors, actions, camera, captions.
+- [docs/other-styles/ACTIONS.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/ACTIONS.md): Action catalogue, moods, and how to write a new action.
+- [docs/other-styles/SPEECH.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/SPEECH.md): Faces, expressions, speech and lip sync.
+- [docs/other-styles/cases/README.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/README.md): Motion library: 30 clips (walks, hands, talking, 18 animals), each with a recipe and the complete script to copy and adapt.
+- [docs/other-styles/ANIMALS.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/ANIMALS.md): Four-legged puppets: dog, cat, tiger, deer, lion, zebra, camel; states, gaits from speed, arguments and how to add a new animal.
+- [docs/other-styles/ANIMALS-OTHER.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/ANIMALS-OTHER.md): Snake and frog: legless and leaping bodies, states, arguments and body numbers.
+- [docs/other-styles/ANIMALS-MORE.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/ANIMALS-MORE.md): Elephant, monkey and eagle: states, arguments and body numbers.
+- [docs/other-styles/PAIRS.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/PAIRS.md): Two-character actions: hug, handshake, shove, hand over.
+- [docs/other-styles/PROPS.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/PROPS.md): Props: pick up, carry, throw, sit on, lean on.
+- [docs/HOSTS.md](https://github.com/riponcm/CharAI/blob/main/docs/HOSTS.md): Use CharAI from a web page, <char-stage>, HyperFrames, Remotion, GSAP; video and SVG export.
+- [docs/other-styles/VOICE-WINDOWS.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/VOICE-WINDOWS.md): Make a voice track with the built-in Windows voices.
+
+## Evidence and limits
+
+- [docs/COMPARISON.md](https://github.com/riponcm/CharAI/blob/main/docs/COMPARISON.md): With and without CharAI: measured costs side by side, when to use it and when not.
+- [docs/EVIDENCE.md](https://github.com/riponcm/CharAI/blob/main/docs/EVIDENCE.md): Measured token and time costs, including a comparison CharAI lost.
+- [docs/KNOWN-ISSUES.md](https://github.com/riponcm/CharAI/blob/main/docs/KNOWN-ISSUES.md): What is missing, wrong or untested in this release.
+
+## Examples
+
+- [stories/examples/README.md](https://github.com/riponcm/CharAI/blob/main/stories/examples/README.md): Index of the examples and a one-page tour of the .char language.
+- [stories/examples/conversation.char](https://github.com/riponcm/CharAI/blob/main/stories/examples/conversation.char): Single-file .char example: two people talk: say() speaks a line, caption "by=" draws the speech bubble.
+- [stories/examples/hello.char](https://github.com/riponcm/CharAI/blob/main/stories/examples/hello.char): Single-file .char example: the smallest film: one actor walks in, waves and says hello.
+- [stories/examples/host.html](https://github.com/riponcm/CharAI/blob/main/stories/examples/host.html): Host page example (plain HTML).
+- [stories/examples/hug-and-handover.char](https://github.com/riponcm/CharAI/blob/main/stories/examples/hug-and-handover.char): Single-file .char example: a toddler runs to an adult for a hug; the adult hands over a loaf.
+- [stories/examples/local-action.char](https://github.com/riponcm/CharAI/blob/main/stories/examples/local-action.char): Single-file .char example: uses an action file kept next to the film: examples/actions/jig.js.
+- [stories/examples/montage.char](https://github.com/riponcm/CharAI/blob/main/stories/examples/montage.char): Single-file .char example: a line-up of catalogue actions (docs/ACTIONS.md): one actor each, all at once, then another.
+- [stories/examples/moods.char](https://github.com/riponcm/CharAI/blob/main/stories/examples/moods.char): Single-file .char example: the same walk in four moods: mood() colours every move until the next mood line.
+- [stories/examples/page.html](https://github.com/riponcm/CharAI/blob/main/stories/examples/page.html): Host page example (plain HTML).
+- [stories/examples/skill-demo.char](https://github.com/riponcm/CharAI/blob/main/stories/examples/skill-demo.char): Single-file .char example: film "Fresh loaf" 14s        # title, length.
+- [stories/examples/timeline.html](https://github.com/riponcm/CharAI/blob/main/stories/examples/timeline.html): Host page example (plain HTML).
+- [stories/examples/walk-run-jump.char](https://github.com/riponcm/CharAI/blob/main/stories/examples/walk-run-jump.char): Single-file .char example: one actor walks, runs, jumps and skids while the camera pans, zooms and follows.
+
+## Motion cases
+
+- [docs/other-styles/cases/animal-bird-flight.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-bird-flight.md): Motion case: eagle takes off, flies, glides and lands. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-bird-hop.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-bird-hop.md): Motion case: bird hops, pecks, flutters up and lands. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-camel-walk.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-camel-walk.md): Motion case: camel paces, slows, grazes. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-cat-stretch.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-cat-stretch.md): Motion case: cat walks, stretches, sits and curls its tail. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-deer-graze.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-deer-graze.md): Motion case: deer grazes, startles, bounds away. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-dog-bark.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-dog-bark.md): Motion case: dog sniffs, looks up, barks twice, lies down. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-dog-child.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-dog-child.md): Motion case: dog trots to a child and sits. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-dog-trot.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-dog-trot.md): Motion case: dog walks, trots, sits. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-elephant-walk.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-elephant-walk.md): Motion case: elephant walks in, flaps its ears, trumpets. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-frog-hop.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-frog-hop.md): Motion case: frog croaks, hops twice, takes a long leap. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-lion-elephant.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-lion-elephant.md): Motion case: lion and elephant: a standoff. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-lion-walk-roar.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-lion-walk-roar.md): Motion case: lion walks in, roars, looks around. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-monkey-play.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-monkey-play.md): Motion case: monkey lopes in, sits, scratches, picks up a fruit, stands. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-snake-frog.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-snake-frog.md): Motion case: snake strikes, frog leaps clear. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-snake-slither.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-snake-slither.md): Motion case: snake slithers in, coils, rears, flicks its tongue. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-tiger-deer-chase.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-tiger-deer-chase.md): Motion case: tiger stalks a deer, the deer gets away. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-tiger-stalk.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-tiger-stalk.md): Motion case: tiger stalks, freezes, pounces. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/animal-zebra-trot.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/animal-zebra-trot.md): Motion case: zebra walks, trots, grazes. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/calm.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/calm.md): Motion case: calm explanation. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/carry.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/carry.md): Motion case: carrying a heavy box. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/count.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/count.md): Motion case: counting on the fingers. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/disagree.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/disagree.md): Motion case: disagreeing. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/excited.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/excited.md): Motion case: excited announcement. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/explain.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/explain.md): Motion case: explaining with both hands. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/hurry.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/hurry.md): Motion case: hurrying, late. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/pinch.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/pinch.md): Motion case: pinching a small thing off a table. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/point-beckon.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/point-beckon.md): Motion case: point, then beckon. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/stroll.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/stroll.md): Motion case: relaxed stroll. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/trudge.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/trudge.md): Motion case: tired trudge. Recipe, the complete .char script and how to adapt it.
+- [docs/other-styles/cases/whisper.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/cases/whisper.md): Motion case: whisper. Recipe, the complete .char script and how to adapt it.
+
+## Website
+
+- [CharAI: 2D character animation engine and AI agent skill](https://charai.dev/): Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, running and real physics. 336 characters, 206 scenes.
+- [CharAI playground: make a 2D animated film in your browser](https://charai.dev/playground/): Make a 2D animated film in your browser. Pick from 336 characters in four styles, click actions, feelings and camera moves, change the script and save the video. Free, nothing to install.
+- [Cartoon style: expressive 2D characters drawn by code](https://charai.dev/cartoon/): 45 people and 5 animals with big expressions, drawn live by code and seen from every side. Pick one, make them walk, talk, dance and laugh, edit the script, and save a picture or a video.
+- [Painted people: natural 2D characters drawn by code](https://charai.dev/painted/): Sixteen painted people with natural proportions, drawn live by code. Pick one, make them walk, talk and dance, change the text file, and save a picture or video.
+- [CharAI characters: 235 people, animals and creatures to use](https://charai.dev/gallery/characters.html): 235 free 2D characters: 204 people and 31 animals and creatures, from knights and Hindu gods to dragons. Copy a script line or a prompt for your agent.
+- [CharAI scenes: 206 short films to copy and change](https://charai.dev/gallery/scenes.html): 206 CharAI scenes, each a small text script of 5 seconds or less with its clip. Copy the script, or a ready prompt for your AI agent.
+
+## Website: guide
+
+- [2D character animation guide](https://charai.dev/guide/): The CharAI guide: install the Claude Code skill, write animation scripts, design people and animals, embed them in a page and see measured costs.
+- [Character actions and moods](https://charai.dev/guide/actions.html): The list of CharAI character actions, moods and walking styles, and how to write a new action as a few key poses that fit every body shape.
+- [Make a 2D cartoon with AI and code](https://charai.dev/guide/cartoon-style.html): Make a 2D cartoon from a short script: 22 ready characters, ten walks, over fifty actions and many faces, plus how to draw your own person and render a video.
+- [Animation script syntax (.char)](https://charai.dev/guide/char-script.html): How to write a .char animation script: header lines, timing, actor and animal calls, camera moves, captions, sets and the commands that check it.
+- [2D animation with Claude Code](https://charai.dev/guide/claude-code.html): Install CharAI as a Claude Code skill, ask for a character or a film, change one line, keep the character for later, and fix a step that fails.
+- [CharAI vs hand-coded animation](https://charai.dev/guide/comparison.html): CharAI compared with an AI agent that hand-codes each animation: tokens, time, code size and looks, and when you should and should not use it.
+- [AI animation token cost](https://charai.dev/guide/evidence.html): Measured token and time figures for making characters, actions and films with CharAI, how each was measured, and the test where CharAI lost.
+- [Get started with 2D animation](https://charai.dev/guide/getting-started.html): Three ways to start with CharAI: use the skill in Claude Code, run the engine yourself, or put characters in your own page, with each command.
+- [Known issues and limits](https://charai.dev/guide/known-issues.html): What is wrong, missing or untested in CharAI: views and actions not built, drawing faults in people and animals, speech limits and untested hosts.
+- [Keep one character across scenes](https://charai.dev/guide/long-films.html): Keep the same cartoon character through a long video: write short scenes and join them with ffmpeg, or use one script with camera cuts.
+- [Make a 2D cartoon character](https://charai.dev/guide/make-a-person.html): Design a 2D cartoon person in one small file: body sizes, face, hair, hats, clothes, shoes and colours, then check the file and look at the picture.
+- [Make a stick figure animation](https://charai.dev/guide/make-a-stick-figure.html): Make an animated stick figure in one small file: classic line, solid black or big-eyed cartoon, with hair, hats, clothes and every CharAI action.
+- [Make a 2D cartoon animal](https://charai.dev/guide/make-an-animal.html): Make a new cartoon animal by copying the nearest one and changing sizes, colours and head shape, with every field and the faults you may see.
+- [Natural 2D people for animation](https://charai.dev/guide/painted-people.html): Use the painted CharAI people in a film, or draw your own: a small text file for body, face, hair and clothes, a checker, and commands for pictures and video.
+- [Objects characters can hold](https://charai.dev/guide/props.html): How props work in CharAI: draw an object once, then pick it up, carry it, sit on it, knock on it, hand it over or throw it from a script line.
+- [Lip sync for 2D characters](https://charai.dev/guide/talking.html): Make a 2D character talk with one script line: moods on the face, gesture styles, listeners, timing from text or audio tracks, and nine mouth shapes.
+- [Animate hugs and handshakes](https://charai.dev/guide/two-characters.html): How one script line drives two characters: hug, handshake, high five, give and throw, how hands find the partner, and how long each action takes.
+- [Embed 2D animation in a page](https://charai.dev/guide/your-own-page.html): Put CharAI characters in a web page or video tool: a web component, a seekable clock, transparent WebM and ProRes, PNG frames and animated SVG.
+
+## Website: films
+
+- [2D animated short films made with CharAI](https://charai.dev/watch/): Short 2D animated films made in code by AI agents, most with the CharAI engine. Watch each one, see its cast and read the scripts that are published.
+- [Dhuk Dhuk (ধুক ধুক), a short 2D animated film](https://charai.dev/watch/dhuk-dhuk.html): Dhuk Dhuk, a 90-second 2D animated love story without words: a shy student on a campus in Bangladesh, a red flower and a song on a flute.
+- [First Jump, a short 2D animated film](https://charai.dev/watch/first-jump.html): First Jump, a 30-second silhouette film from a measured test that CharAI lost on cost and looks. Four children and one first jump.
+- [How people walk, a short 2D animated film](https://charai.dev/watch/how-people-walk.html): How people walk, a 33-second 2D animation study: a walk in five moods, planned footstep by footstep in code, then two families.
+- [Juno goes dancing, a short 2D animated film](https://charai.dev/watch/juno-goes-dancing.html): Juno goes dancing, a 14-second 2D cartoon: a walk, a run and a disco dance with strong poses, drawn by code.
+- [Kai: the bridge, a short 2D animated film](https://charai.dev/watch/kai-the-bridge.html): Kai, episode 1: a 30-second 2D animated film about a broken bridge and a lamb on the other side. Made by an AI agent with CharAI version 1.
+- [Kai: the cave, a short 2D animated film](https://charai.dev/watch/kai-the-cave.html): Kai, episode 2: a 30-second 2D animated film in which a boy finds a hurt bear in a dark cave. Made by an AI agent with CharAI version 1.
+- [Meet the cartoon style, a short 2D animated film](https://charai.dev/watch/meet-the-cartoon-style.html): Meet the cartoon style: a 38-second video of the new CharAI look, with 17 people and 5 animals drawn, moved and set to music by code.
+- [Mia and Rex, a one-minute 2D animated film](https://charai.dev/watch/mia-and-rex.html): Watch Mia and Rex, a one-minute 2D animated film in 12 scenes: a girl loses her dog and finds him again. The scene scripts are included.
+- [Natural walk, a short 2D animated film](https://charai.dev/watch/natural-walk.html): Natural walk, a 5-second 2D animation study drawn in code by Claude Opus 5.6: bare feet on sand, a natural walk and a run.
+- [Fresh loaf, a short 2D animated film](https://charai.dev/watch/talk-voice.html): A voiced 2D animated talking scene, 21 seconds long: a baker and a customer, lip sync, speech bubbles and close-ups. Script included.
+- [The Butter Pot, a short 2D animated film](https://charai.dev/watch/the-butter-pot.html): The Butter Pot, a 48-second 2D cartoon without words: little Krishna steals butter, Radha catches him, and the calf gets the blame.
+- [The Firefly, a short 2D animated film](https://charai.dev/watch/the-firefly.html): The Firefly, an 11-second 2D animated film drawn in code by Claude Opus 5.6: a girl, a cat and a firefly above a city at dusk.
+- [The Pencil S01E01: The Last Bit of Pencil](https://charai.dev/watch/the-last-bit-of-pencil.html): The Last Bit of Pencil, a 38-second 2D animated stick-figure film without words: episode 1 of The Pencil. A boy draws a friend, and the pencil breaks before her smile.
+- [The Last Shutter (Part 1), a 2D animated film](https://charai.dev/watch/the-last-shutter.html): The Last Shutter, Part 1: a 2D animated zombie short film in 4K, with voices and music. A boy, a bike courier and the last open door in the street.
+- [The Shy Calf, a short 2D animated film](https://charai.dev/watch/the-shy-calf.html): The Shy Calf, a 50-second 2D cartoon without words: a shy calf takes Krishna's flute in Vrindavan, and learns to trust him.
+- [The Universe in His Mouth, a 2D animated film](https://charai.dev/watch/the-universe-in-his-mouth.html): The Universe in His Mouth, a 52-second 2D animated film with voices and music: little Krishna, the mud, and what his mother Yashoda saw.
+- [The Pencil S01E02: The Wrong End](https://charai.dev/watch/the-wrong-end.html): The Wrong End, a 30-second 2D animated stick-figure film without words, episode 2 of The Pencil: an eraser, a lost smile and a crooked new one.
+- [The toddler and the captain, a 2D animated film](https://charai.dev/watch/toddler-and-captain.html): A 20-second 2D animated scene: a toddler trips and cries, and an old captain cheers him up. Watch it and read the whole script.
+- [Together, a short 2D animated film](https://charai.dev/watch/together.html): A 20-second 2D animated scene with characters that touch: a hug, a loaf of bread handed over, a shove and a fist bump. Script included.
+- [CharAI trailer, 2D animation engine](https://charai.dev/watch/trailer.html): The CharAI trailer in 38 seconds: a character file, a short script, walking, hugging and flying, and a wall of ready 2D animation scenes.
+- [Why Is Shiva's Throat Blue? A 2D animated film](https://charai.dev/watch/why-is-shivas-throat-blue.html): Why Is Shiva's Throat Blue? A 98-second 2D animated film with voices and music: the churning of the ocean, told to little Krishna at bedtime.
+
+## Optional
+
+- [CharAI gallery: scenes, characters, films and classics](https://charai.dev/gallery/): The CharAI gallery in one place: ready scenes with their scripts, the character library, films, the playground and the classic v1 pages.
+- [CharAI classic gallery: films made with v1.x characters](https://charai.dev/gallery/classic.html): Little films about people made with CharAI v1.x and its classic characters: video clips, three test films and three scenes drawn live in your browser.
+- [CharAI classic characters: the 35 characters from v1](https://charai.dev/gallery/classic-characters.html): The 35 CharAI characters from v1, kept under the names classic-<name> and free to use with credit (CC BY 4.0). Copy a use line or a prompt.
+- [CharAI classic motion library: 30 clips and scripts](https://charai.dev/gallery/cases.html): Thirty five-second CharAI clips made with the v1.x characters, each with a short recipe and its full .char script. Copy it or a prompt for your agent.

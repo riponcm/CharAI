@@ -1,16 +1,17 @@
-// Build the single-file bundle from src/ (read at build time) plus src-extra/.
+// Build the single-file bundle from src/ (read at build time) plus src/extra/.
 // Usage: node tools/build.cjs   -> dist/char.js (classic script, global Char) and dist/char.esm.js
 // Each source file is a UMD file; it is wrapped so it takes its browser branch and registers its global.
+const { repo, filesIn } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const FIRST = ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js'];   // same order as tools/check.cjs
 const LAST = ['script.js', 'stage.js'];
 
 function sources() {
-  const all = fs.readdirSync(path.join(ROOT, 'src')).filter(f => f.endsWith('.js'));
+  const all = filesIn('src/core').filter(f => f.endsWith('.js'));
   const middle = all.filter(f => !FIRST.includes(f) && !LAST.includes(f)).sort();   // files added later load before the script/stage pair
-  const list = FIRST.concat(middle, LAST).filter(f => all.includes(f)).map(f => path.join(ROOT, 'src', f));
-  const extra = path.join(ROOT, 'src-extra');
+  const list = FIRST.concat(middle, LAST).filter(f => all.includes(f)).map(f => repo('src/core', f));
+  const extra = repo('src/extra');
   if (fs.existsSync(extra)) for (const f of fs.readdirSync(extra).filter(f => f.endsWith('.js')).sort()) list.push(path.join(extra, f));
   return list;
 }
@@ -19,7 +20,7 @@ function bundle() {
   const files = sources();
   let body = '';
   for (const f of files) {
-    const name = path.relative(ROOT, f).split(path.sep).join('/');
+    const name = path.relative(ROOT, f).split(path.sep).join('/').replace('src/core/', 'src/').replace('src/extra/', 'src-extra/');   // the name of a part stays the same for ever: other tools look for it
     body += `\n// ---- ${name} ----\n(function (module, exports, require) {\n${fs.readFileSync(f, 'utf8')}\n}).call(G);\n`;
   }
   const head = '/*! CharAI 2D character animation engine | https://github.com/riponcm/CharAI\n' +
@@ -38,9 +39,9 @@ function bundle() {
 
 function build() {
   const b = bundle();
-  fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'dist', 'char.js'), b.classic);
-  fs.writeFileSync(path.join(ROOT, 'dist', 'char.esm.js'), b.esm);
+  fs.mkdirSync(repo('dist'), { recursive: true });
+  fs.writeFileSync(repo('dist', 'char.js'), b.classic);
+  fs.writeFileSync(repo('dist', 'char.esm.js'), b.esm);
   return { files: b.files.map(f => path.relative(ROOT, f)), classic: b.classic.length, esm: b.esm.length };
 }
 module.exports = { build, sources };

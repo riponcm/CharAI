@@ -1,14 +1,15 @@
-// Regenerates the scene library from the scripts in scenes/*.char:
-//   scenes/index.json     one record per scene: slug, title, seconds, group, characters, script (and its own action files)
-//   docs/SCENES.md        the list for GitHub
+// Regenerates the scene library from the scripts in stories/scenes/*.char:
+//   stories/scenes/index.json     one record per scene: slug, title, seconds, group, characters, script (and its own action files)
+//   docs/other-styles/SCENES.md        the list for GitHub
 //   gallery/scenes.html   the page (previews, search, filters, two copy buttons, every script embedded)
 // Usage: node tools/scenes.cjs        (also: npm run scenes)
 // Run it after adding or editing a scene. Every scene needs its clip media/scenes/<name>.mp4 and its preview
 // media/scenes/<name>.webp; a missing one, or a clip without a scene, stops the run.
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const shell = require('./site/shell.cjs');
-const at = p => path.join(ROOT, p);
+const at = p => repo(p);
 const read = p => fs.readFileSync(at(p), 'utf8').replace(/\r\n/g, '\n');
 // keep a file's line endings (the working tree may be CRLF)
 const write = (p, s) => { const f = at(p); const crlf = fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes('\r\n'); fs.writeFileSync(f, crlf ? s.replace(/\r?\n/g, '\r\n') : s); };
@@ -16,7 +17,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const embed = s => s.replace(/<\/script/gi, '<\\/script');
 const cap = s => s[0].toUpperCase() + s.slice(1);
 
-const OUT = { json: 'scenes/index.json', md: 'docs/SCENES.md', html: 'gallery/scenes.html' };
+const OUT = { json: 'stories/scenes/index.json', md: 'docs/other-styles/SCENES.md', html: 'gallery/scenes.html' };
 // Groups with several characters or props, by file name prefix. Every other scene is grouped under its character.
 const SHARED = [
   { id: 'together', title: 'Together', kind: 'together', prefix: /^pair-/ },
@@ -32,7 +33,7 @@ function collect() {
   const eng = loadEngine(at('scenes'));
   if (eng.errors.length) throw Error('library failed to load: ' + JSON.stringify(eng.errors));
   const people = names('skins'), animals = names('extras/puppets');
-  const ownActions = fs.existsSync(at('scenes/actions')) ? names('scenes/actions') : [];
+  const ownActions = fs.existsSync(at('stories/scenes/actions')) ? names('stories/scenes/actions') : [];
   const groups = SHARED.map(g => ({ ...g, list: [] }))
     .concat(people.map(n => ({ id: n, title: cap(n), kind: 'people', list: [] })), animals.map(n => ({ id: n, title: cap(n), kind: 'animals', list: [] })));
   const slugs = fs.readdirSync(at('scenes')).filter(f => f.endsWith('.char')).map(f => f.slice(0, -5)).sort();
@@ -42,23 +43,23 @@ function collect() {
   for (const s of slugs) for (const ext of ['mp4', 'webp']) if (!has(`media/scenes/${s}.${ext}`)) problems.push(`missing or empty media/scenes/${s}.${ext}`);
   for (const f of fs.existsSync(at('media/scenes')) ? fs.readdirSync(at('media/scenes')).sort() : []) {
     const m = /^(.*)\.(mp4|webp)$/.exec(f);
-    if (m && !slugs.includes(m[1])) problems.push(`media/scenes/${f} has no scenes/${m[1]}.char`);
+    if (m && !slugs.includes(m[1])) problems.push(`media/scenes/${f} has no stories/scenes/${m[1]}.char`);
   }
 
   for (const slug of slugs) {
-    const script = read(`scenes/${slug}.char`);
+    const script = read(`stories/scenes/${slug}.char`);
     const P = eng.CharScript.parse(script);
     // compile, as tools/check.cjs does: only then are walk and run times real (the parser's own are estimates)
     const film = eng.CharStage.compile(P, eng.lib);
     const errors = film.diagnostics.filter(d => d.severity === 'error');
-    if (errors.length) { problems.push(`scenes/${slug}.char line ${errors[0].line}: ${errors[0].message}`); continue; }
+    if (errors.length) { problems.push(`stories/scenes/${slug}.char line ${errors[0].line}: ${errors[0].message}`); continue; }
     const uniq = a => [...new Set(a)];
     const skins = uniq(P.actors.map(a => a.skin)), puppets = uniq(P.puppets.map(p => p.kind));
     const called = P.statements.filter(st => st.calls).flatMap(st => st.calls.map(c => c.name));
     const group = groups.find(g => g.prefix && g.prefix.test(slug)) || groups.find(g => !g.prefix && g.id === slug.split('-')[0]);
-    if (!group) { problems.push(`scenes/${slug}.char: the name starts with no known character or group`); continue; }
+    if (!group) { problems.push(`stories/scenes/${slug}.char: the name starts with no known character or group`); continue; }
     const title = P.film.title;
-    if (!title) problems.push(`scenes/${slug}.char: no film "title"`);
+    if (!title) problems.push(`stories/scenes/${slug}.char: no film "title"`);
     group.list.push({ slug, title: title || slug, seconds: film.duration, group: group.title, characters: skins.concat(puppets), skins, puppets,
       props: uniq(P.props.map(p => p.kind)), actions: ownActions.filter(a => called.includes(a)), script });
   }
@@ -74,23 +75,23 @@ function markdown(groups, total) {
   const head = `<!-- Generated by \`node tools/scenes.cjs\` (npm run scenes). Do not edit by hand. -->
 # Scenes
 
-${total} scenes. ${INTRO} The same list with search, filters and copy buttons is in [\`gallery/scenes.html\`](../gallery/scenes.html).
+${total} scenes. ${INTRO} The same list with search, filters and copy buttons is in [\`gallery/scenes.html\`](../../website/gallery/scenes.html).
 
 ## How to use a scene
 
-1. **Copy the script.** Open the \`.char\` file behind the title and save it as \`films/my-scene/film.char\`.
+1. **Copy the script.** Open the \`.char\` file behind the title and save it as \`stories/films/my-scene/film.char\`.
 2. **Change it.** Another character, place, words or timing.
-3. **Check.** \`node tools/check.cjs films/my-scene\` must print \`OK\`.
-4. **Render.** \`node tools/render.cjs films/my-scene my-scene.mp4 --fps=30 --bg=warm\` (needs Chrome or Edge, and ffmpeg).
+3. **Check.** \`node tools/check.cjs stories/films/my-scene\` must print \`OK\`.
+4. **Render.** \`node tools/render.cjs stories/films/my-scene my-scene.mp4 --fps=30 --bg=warm\` (needs Chrome or Edge, and ffmpeg).
 
-A scene that lists an action file of its own also needs that file: copy it from \`scenes/actions/\` to \`films/my-scene/actions/\`.
+A scene that lists an action file of its own also needs that file: copy it from \`stories/scenes/actions/\` to \`stories/films/my-scene/actions/\`.
 
 ## Groups
 
 ${groups.map(g => `[${g.title}](#${g.title.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-')}) (${g.list.length})`).join(' · ')}
 `;
   const cell = s => String(s).replace(/\|/g, '\\|');
-  const row = r => `| <a href="../media/scenes/${r.slug}.mp4"><img src="../media/scenes/${r.slug}.webp" width="160" alt="${esc(cell(r.title))}"></a> | [${cell(r.title)}](../scenes/${r.slug}.char)${r.actions.map(a => `<br>Action file: [\`${a}.js\`](../scenes/actions/${a}.js)`).join('')} | ${r.characters.join(', ')} | ${r.seconds} |`;
+  const row = r => `| <a href="../../website/media/scenes/${r.slug}.mp4"><img src="../../website/media/scenes/${r.slug}.webp" width="160" alt="${esc(cell(r.title))}"></a> | [${cell(r.title)}](../../stories/scenes/${r.slug}.char)${r.actions.map(a => `<br>Action file: [\`${a}.js\`](../../stories/scenes/actions/${a}.js)`).join('')} | ${r.characters.join(', ')} | ${r.seconds} |`;
   return shell.sitePics(head + groups.map(g => `\n## ${g.title}\n\n| Preview | Scene | Characters | Seconds |\n| --- | --- | --- | ---: |\n${g.list.map(row).join('\n')}\n`).join(''), OUT.md);
 }
 
@@ -159,7 +160,7 @@ function page(groups, people, animals, total) {
   const body = `<div class="s-main"><div class="s-top">
   <h1>Scenes</h1>
   <p class="s-lead">${total} scenes. ${INTRO} Copy the script, or a prompt for your AI agent, then change the character, place, words or timing.</p>
-  <p class="run">To run one, save the script as <code>films/my-scene/film.char</code> and run <code>node tools/check.cjs films/my-scene</code>.<a href="classic.html">Classic (v1) films</a></p>
+  <p class="run">To run one, save the script as <code>stories/films/my-scene/film.char</code> and run <code>node tools/check.cjs stories/films/my-scene</code>.<a href="classic.html">Classic (v1) films</a></p>
 </div></div>
 <div class="bar"><div class="s-main wrap">
   <label class="vh" for="q">Search scenes</label><input id="q" type="search" placeholder="Search: wave, hug, trip, kai" autocomplete="off">
@@ -173,9 +174,9 @@ function page(groups, people, animals, total) {
 <div class="s-main">
 <p id="none" hidden>No scene matches. Try another word or choose All.</p>
 ${groups.map(g => `<section aria-labelledby="g-${g.id}"><h2 id="g-${g.id}">${g.title} <span>${g.list.length}</span></h2>\n<div class="grid">\n${g.list.map(r => card(r, g)).join('\n')}\n</div></section>`).join('\n')}
-<p class="note">The scripts are in <code>scenes/</code>; the same list for GitHub is <a href="https://github.com/riponcm/CharAI/blob/main/docs/SCENES.md">docs/SCENES.md</a>. The scripts are Apache 2.0. The characters are CC BY 4.0: a video that shows them needs the <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit line</a> in its description.</p>
+<p class="note">The scripts are in <code>stories/scenes/</code>; the same list for GitHub is <a href="https://github.com/riponcm/CharAI/blob/main/docs/other-styles/SCENES.md">docs/other-styles/SCENES.md</a>. The scripts are Apache 2.0. The characters are CC BY 4.0: a video that shows them needs the <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit line</a> in its description.</p>
 </div>
-${actions.map(a => `<script type="text/plain" class="action" data-name="${a}">${embed(read(`scenes/actions/${a}.js`))}</script>`).join('\n')}`;
+${actions.map(a => `<script type="text/plain" class="action" data-name="${a}">${embed(read(`stories/scenes/actions/${a}.js`))}</script>`).join('\n')}`;
   const script = `
 (function(){
 var cards=[].slice.call(document.querySelectorAll('.card')), sections=[].slice.call(document.querySelectorAll('section'));
@@ -247,22 +248,22 @@ function build(c,what){
   if(what==='script') return script;
   var title=c.querySelector('h3').textContent;
   var files=[].map.call(script.match(/^(actor|puppet)\\s.*$/gm)||[],function(line){
-    var m=/^actor\\s+\\S+\\s*=\\s*skin\\s+([\\w-]+)/.exec(line); if(m) return 'skins/'+m[1]+'.js';
-    m=/^puppet\\s+\\S+\\s*=\\s*([\\w-]+)/.exec(line); return m?'extras/puppets/'+m[1]+'.js':'';
+    var m=/^actor\\s+\\S+\\s*=\\s*skin\\s+([\\w-]+)/.exec(line); if(m) return 'characters/modern/'+m[1]+'.js';
+    m=/^puppet\\s+\\S+\\s*=\\s*([\\w-]+)/.exec(line); return m?'characters/animals/'+m[1]+'.js':'';
   }).filter(function(f,i,a){ return f&&a.indexOf(f)===i; });
-  var props=d.props?d.props.split(' ').map(function(p){ return 'extras/props/'+p+'.js'; }):[];
+  var props=d.props?d.props.split(' ').map(function(p){ return 'stories/props/'+p+'.js'; }):[];
   var actions=d.actions?d.actions.split(' '):[];
-  var out='CharAI scene: '+title+' (scenes/'+d.slug+'.char, '+d.seconds+' s)\\n'+
+  var out='CharAI scene: '+title+' (stories/scenes/'+d.slug+'.char, '+d.seconds+' s)\\n'+
     'What it shows: '+title+'.\\n'+
     'Character files it uses: '+files.join(', ')+'\\n'+
     (props.length?'Prop files it uses: '+props.join(', ')+'\\n':'')+
-    '\\nScript (save it as films/my-'+d.slug+'/film.char):\\n\\n'+script+'\\n';
+    '\\nScript (save it as stories/films/my-'+d.slug+'/film.char):\\n\\n'+script+'\\n';
   actions.forEach(function(a){
-    out+='This scene also uses an action file of its own, scenes/actions/'+a+'.js. Save it as films/my-'+d.slug+'/actions/'+a+'.js. Its content:\\n\\n'+
+    out+='This scene also uses an action file of its own, stories/scenes/actions/'+a+'.js. Save it as stories/films/my-'+d.slug+'/actions/'+a+'.js. Its content:\\n\\n'+
       source(document.querySelector('script.action[data-name="'+a+'"]'))+'\\n';
   });
   return out+'What I want changed: [describe it here]\\n\\n'+
-    'Read SKILL.md in the CharAI repository (https://github.com/riponcm/CharAI). Then change the character, place, words or timing, then run node tools/check.cjs <file> and fix every error before you say it is done. Here <file> is films/my-'+d.slug+'.\\n';
+    'Read SKILL.md in the CharAI repository (https://github.com/riponcm/CharAI). Then change the character, place, words or timing, then run node tools/check.cjs <file> and fix every error before you say it is done. Here <file> is stories/films/my-'+d.slug+'.\\n';
 }
 function copyText(t,cb){
   function fallback(){
@@ -285,7 +286,7 @@ document.addEventListener('click',function(ev){
   copyText(build(c,b.dataset.what),function(ok){
     b.textContent=ok?'Copied':'Could not copy';
     b.classList.toggle('done',ok);
-    if(!ok) count.textContent='Could not copy. The script is in scenes/'+c.dataset.slug+'.char';
+    if(!ok) count.textContent='Could not copy. The script is in stories/scenes/'+c.dataset.slug+'.char';
     clearTimeout(b._t); b._t=setTimeout(function(){ b.textContent=label; b.classList.remove('done'); },2000);
   });
 });
@@ -295,7 +296,7 @@ if(current()) window.scrollTo(0,0);
 })();
 `;
   const html = shell.page({ file: OUT.html, active: 'scenes', title, desc, body, css: CSS, script, bare: true, ld: ldOf(groups, title, desc) });
-  return html.replace('<!doctype html>\n', () => "<!doctype html>\n<!-- Generated by `node tools/scenes.cjs` (npm run scenes). Do not edit by hand: change scenes/*.char, or this page's template in the tool. -->\n");
+  return html.replace('<!doctype html>\n', () => "<!doctype html>\n<!-- Generated by `node tools/scenes.cjs` (npm run scenes). Do not edit by hand: change stories/scenes/*.char, or this page's template in the tool. -->\n");
 }
 
 // The three generated files as text, without writing them (the test compares them with what is on disk).

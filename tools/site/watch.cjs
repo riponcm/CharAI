@@ -2,10 +2,11 @@
 // To add a film: put the mp4 in media/<slug>.mp4, add an entry to watch/films.json, run `node tools/site.cjs`.
 // A film that is only on YouTube has "youtube": its id, and "size": [w, h]; its poster is put in by hand, and YouTube is asked for nothing before the click.
 // A missing poster is made then, from the frame at `posterAt` (needs ffmpeg).
+const { repo } = require('../paths.cjs');
 const { PEOPLE, ANIMALS } = require('./cartoon-data.cjs');
 const fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
 const { root, SITE, GH, esc, page, charHtml, code } = require('./shell.cjs');
-const films = () => JSON.parse(fs.readFileSync(path.join(root, 'watch/films.json'), 'utf8'));
+const films = () => JSON.parse(fs.readFileSync(repo('watch/films.json'), 'utf8'));
 const posterFile = f => `site/img/film-${f.slug}.jpg`;
 // A tall film (9:16) has two posters: the wide one for cards, cut from the frame at `posterY` (0 top, 1 bottom), and a whole frame for its player.
 const tallFile = f => `site/img/film-${f.slug}-tall.jpg`, isTall = f => { if (f.youtube) return false; const [w, h] = videoSize(`media/${f.slug}.mp4`); return h > w; };
@@ -17,15 +18,15 @@ function poster(f) {
   if (tall) still(f, tallFile(f), 'scale=720:1280:flags=lanczos');
 }
 function still(f, file, filter) {
-  const out = path.join(root, file);
+  const out = repo(file);
   for (let q = 3; q <= 20; q++) {
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(f.posterAt), '-i', path.join(root, `media/${f.slug}.mp4`), '-frames:v', '1', '-vf', filter, '-q:v', String(q), out], { stdio: 'inherit' });
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(f.posterAt), '-i', repo(`media/${f.slug}.mp4`), '-frames:v', '1', '-vf', filter, '-q:v', String(q), out], { stdio: 'inherit' });
     if (fs.statSync(out).size < 90000) return;
   }
 }
 // Picture size, read from the mp4's own track header.
 function videoSize(file) {
-  const b = fs.readFileSync(path.join(root, file));
+  const b = fs.readFileSync(repo(file));
   const find = (from, to) => {
     for (let i = from; i + 8 <= to;) {
       let n = b.readUInt32BE(i), h = 8; const type = b.toString('latin1', i + 4, i + 8);
@@ -48,7 +49,7 @@ function castLink(c) {
   if (c.toon) { if (![...PEOPLE, ...ANIMALS].some(p => p[0] === c.toon)) throw new Error(`watch/films.json: no cartoon character "${c.toon}"`); return `<a href="../cartoon/#${c.toon}">${esc(name)}</a>`; }
   if (!id) return esc(name);
   const file = `gallery/${id.startsWith('classic-') ? 'classic-characters' : 'characters'}.html`;
-  if (!fs.readFileSync(path.join(root, file), 'utf8').includes(`id="${id}"`)) throw new Error(`watch/films.json: no character "${id}" in ${file}`);
+  if (!fs.readFileSync(repo(file), 'utf8').includes(`id="${id}"`)) throw new Error(`watch/films.json: no character "${id}" in ${file}`);
   return `<a href="../${file}#${id}">${esc(name)}</a>`;
 }
 const img = (f, b, eager) => `<img src="${b}${posterFile(f)}" alt="" width="1280" height="720"${eager ? '' : ' loading="lazy"'}>`;
@@ -126,7 +127,7 @@ const sheets = f => { if (!f.sheets) return ''; const pic = ([id, name], i) => {
   return `<section class="s-sec" aria-labelledby="h-sheets"><h2 id="h-sheets">Character sheets</h2><p>Every person in the film, with faces, gestures, hands, feet and colours. Choose a sheet to see it in full size.</p><ul class="sheets">\n${f.sheets.map(pic).join('\n')}\n</ul></section>`; };
 function filmPage(f, prev, next) {
   const file = `watch/${f.slug}.html`, src = `media/${f.slug}.mp4`, [w, h] = f.youtube ? f.size : videoSize(src), yt = f.youtube && `https://www.youtube.com/watch?v=${f.youtube}`, len = length(f.seconds);
-  const scripts = f.scripts.map(s => { const text = fs.readFileSync(path.join(root, s), 'utf8').replace(/\r\n/g, '\n').trim(); return { s, text, name: (text.match(/^film\s+"([^"]*)"/m) || [])[1] || path.basename(s) }; });
+  const scripts = f.scripts.map(s => { const text = fs.readFileSync(repo(s), 'utf8').replace(/\r\n/g, '\n').trim(); return { s, text, name: (text.match(/^film\s+"([^"]*)"/m) || [])[1] || path.basename(s) }; });
   const many = scripts.length > 1;
   const facts = [['Length', len], ['Picture', `${w} x ${h}`], ['Sound', f.sound ? 'Yes' : 'No sound'], ['Look', { v1: 'Version 1 (classic)', concept: 'The film the version 2 look came from', cartoon: 'Cartoon style' }[f.look] || 'Version 2'], ['Added', day(f.date)]];
   if (f.madeBy) facts.push(['Made by', f.madeBy]);
@@ -159,7 +160,7 @@ exports.build = () => {
   // newest first; the episodes of a series stay together, in story order, at the date of the newest one
   const when = f => f.series ? all.filter(x => x.series === f.series).map(x => x.date).sort().pop() : f.date;
   const byDate = (a, b) => when(b).localeCompare(when(a)) || (a.series && a.series === b.series ? a.episode - b.episode : 0);
-  if (!process.argv.includes('--check')) for (const f of all) if (!fs.existsSync(path.join(root, posterFile(f)))) poster(f);
+  if (!process.argv.includes('--check')) for (const f of all) if (!fs.existsSync(repo(posterFile(f)))) poster(f);
   const new2 = all.filter(f => f.look === 'v2' || f.look === 'cartoon').sort(byDate), top = new2.find(f => f.featured) || new2[0];
   const set = all.filter(f => f.look === 'concept'), toon = new2.filter(f => f !== top && f.look === 'cartoon'), v2 = new2.filter(f => f !== top && f.look !== 'cartoon'), v1 = all.filter(f => f.look === 'v1').sort(byDate), order = [top, ...toon, ...set, ...v2, ...v1];
   return [{ file: 'watch/index.html', html: indexPage(top, toon, set, v2, v1) }, ...order.map((f, i) => filmPage(f, order[i - 1], order[i + 1]))];

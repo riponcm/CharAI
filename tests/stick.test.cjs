@@ -1,6 +1,6 @@
 // Stick figures: every part draws clean numbers, the checker knows the fields, and the bones stay the same as a person's.
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
-const B = require('../src/body.js'), P = require('../src/perform.js'), { checkSkinFile } = require('../tools/skincheck.cjs');
+const B = require('../src/core/body.js'), P = require('../src/core/perform.js'), { checkSkinFile } = require('../tools/skincheck.cjs');
 const K = B.stick, base = (o = {}) => ({ name: 'pip', look: 'v2', skin: '#f6c9a4', body: { height: 1.56, head: 1.4, legs: 0.88, neck: 0.8 }, motion: { weight: 0.3, energy: 0.7, age: 'adult' }, stick: { body: 'line', eyeStyle: 'big' }, face: {}, hair: { style: 'bald' }, wear: {}, ...o });
 const draw = (skin, ev, t, front) => { const r = P.compile(skin, [...(front ? [{ t: 0, name: 'turn', args: { to: 'front' } }] : []), ...ev], { scale: 87, x: 0, ground: 0, width: 9000, height: 900 }), s = r.sample ? r.sample(t) : r.at(t); return P.draw(skin, s); };
 const clean = (svg, what) => { assert.ok(svg.length > 2000, what + ' draws something'); assert.ok(!/NaN|undefined|Infinity/.test(svg), what + ' has clean numbers'); };

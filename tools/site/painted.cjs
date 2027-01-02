@@ -1,7 +1,8 @@
 // painted/index.html: the painted people, with a live stage. Pictures are made by tools/painted-cast.cjs.
+const { repo } = require('../paths.cjs');
 const fs = require('node:fs'), path = require('node:path');
 const { SITE, GH, esc, page, root, code, charHtml } = require('./shell.cjs'), { people } = require('../painted-build.cjs');
-const crypto = require('node:crypto'), ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
+const crypto = require('node:crypto'), ver = f => crypto.createHash('sha1').update(fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 const cap = s => s[0].toUpperCase() + s.slice(1);
 // the actions that were looked at on several bodies: [button, script, view it needs]
 const ACTS = [['Stand', ''], ['Wave', 'wave()'], ['Talk', 'say("Hello! I am so glad you came by today.")'], ['Walk', 'walk(to=1500)', 'side'], ['Run', 'run(to=2100)', 'side'], ['Dance', 'dance(for=6)'], ['Disco', 'disco(for=6)'], ['Clap', 'clap()'], ['Cheer', 'cheer()'], ['Jump for joy', 'jumpjoy()'], ['Arms up', 'armsup()'], ['Shrug', 'shrug()'], ['Bow', 'bow()'], ['Nod', 'nod()'], ['Look around', 'lookaround()'], ['Yawn', 'yawn()'], ['Gasp', 'gasp()'], ['Sit down', 'sit(on=130)']];
@@ -51,7 +52,7 @@ ${code(esc(`<canvas id="c"></canvas>\n<script src="dist/char.js"></script>\n<scr
 <section class="s-sec" aria-labelledby="h-know"><h2 id="h-know">Good to know</h2>
 <p>Painted people take more work to draw than the usual CharAI characters. One or two on a page run smoothly on a normal computer; use video for a crowd. You can see them from every side. Hugs, handshakes and holding things are not built for them yet. The <a href="../gallery/characters.html">modern characters</a> can do all of that.</p>
 <div class="s-btns"><a class="s-btn main" href="../guide/painted-people.html">Read the guide</a><a class="s-btn" href="../playground/">Try the other characters</a><a class="s-btn" href="${GH}">Star on GitHub</a></div></section>`;
-  const script = fs.readFileSync(path.join(root, 'tools/site/painted-page.js'), 'utf8').replace(/\r\n/g, '\n').replace("'CHAR_JS'", `'../dist/char.js?v=${ver('dist/char.js')}'`).replace("'PAINTED_JS'", `'../dist/char-painted.js?v=${ver('dist/char-painted.js')}'`);
+  const script = fs.readFileSync(repo('tools/site/painted-page.js'), 'utf8').replace(/\r\n/g, '\n').replace("'CHAR_JS'", `'../dist/char.js?v=${ver('dist/char.js')}'`).replace("'PAINTED_JS'", `'../dist/char-painted.js?v=${ver('dist/char-painted.js')}'`);
   return [{ file: 'painted/index.html', html: page({ file: 'painted/index.html', active: 'painted', title: 'Painted people: natural 2D characters drawn by code', desc, image: 'painted/lineup.jpg', css, body, script, crumbs: [['Painted people']], ld: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'CharAI painted people', description: desc, url: SITE + 'painted/', applicationCategory: 'DesignApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }] }) }];
 }
 module.exports = { build };

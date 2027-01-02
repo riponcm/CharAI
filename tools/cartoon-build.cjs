@@ -1,12 +1,15 @@
-// Builds dist/char-cartoon.js from src-cartoon/ : the cartoon style, a file of its own (char.js is not needed).
+// Builds dist/char-cartoon.js from src/cartoon/ : the cartoon style, a file of its own (char.js is not needed).
 // Usage: node tools/cartoon-build.cjs
-const fs = require('node:fs'), path = require('node:path'), ROOT = path.resolve(__dirname, '..'), DIR = path.join(ROOT, 'src-cartoon');
+const { repo } = require('./paths.cjs');
+const fs = require('node:fs'), path = require('node:path'), ROOT = path.resolve(__dirname, '..'), DIR = repo('src/cartoon');
 const read = f => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n').trim();
 const FIRST = ['krishna', 'radha', 'balram', 'yashoda', 'shiva', 'parvati', 'ganesha', 'kartikeya', 'juno', 'asuraking', 'asura', 'indra', 'deva'];   // some files share parts, so the order matters
-const files = () => fs.readdirSync(DIR).filter(f => /^\d\d-.*\.js$/.test(f)).sort(), part = f => `// ---- src-cartoon/${path.relative(DIR, f).replace(/\\/g, '/')} ----\n${read(f)}\n`;
-const people = () => { const all = fs.readdirSync(path.join(DIR, 'people')).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).sort(); return [...FIRST.filter(n => all.includes(n)), ...all.filter(n => !FIRST.includes(n))].map(n => path.join(DIR, 'people', n + '.js')); };
-// ---- the new body rig (src-cartoon/rig/): one closure inside the closure of the engine, so it has no global names. Lines that are only a comment are left out
-const RIGDIR = path.join(DIR, 'rig'), rigFiles = () => { const l = (d, re) => fs.existsSync(path.join(RIGDIR, d)) ? fs.readdirSync(path.join(RIGDIR, d)).filter(f => re.test(f)).map(f => d ? d + '/' + f : f) : []; return [...l('', /^\d+[a-z]?-.*\.js$/), ...l('people', /\.js$/), ...l('people-old', /\.js$/)].map(f => [f, read(path.join(RIGDIR, f))]); };
+const files = () => fs.readdirSync(DIR).filter(f => /^\d\d-.*\.js$/.test(f)).sort(), part = f => `// ---- src-cartoon/${path.relative(DIR, f).replace(/\\/g, '/').replace('first-body/', 'people/')} ----\n${read(f)}\n`;
+const people = () => { const all = fs.readdirSync(path.join(DIR, 'first-body')).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).sort(); return [...FIRST.filter(n => all.includes(n)), ...all.filter(n => !FIRST.includes(n))].map(n => path.join(DIR, 'first-body', n + '.js')); };
+// ---- the new body rig (src/cartoon/rig/): one closure inside the closure of the engine, so it has no global names. Lines that are only a comment are left out
+const RIGDIR = path.join(DIR, 'rig'), PEOPLE = repo('characters/cartoon'), { FIRST: FIRST17 } = require('./cartoon-marks.cjs'), jsIn = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
+// every person is one file in characters/cartoon/. The names in the finished file (people/, people-old/ for the first 17) never change, and neither does the order
+const rigFiles = () => [...jsIn(RIGDIR, /^\d+[a-z]?-.*\.js$/).map(f => [f, read(path.join(RIGDIR, f))]), ...jsIn(PEOPLE, /\.js$/).map(f => [(FIRST17.includes(f.slice(0, -3)) ? 'people-old/' : 'people/') + f, read(path.join(PEOPLE, f))])];
 const rank = f => f.startsWith('people/') ? 1e3 : f.startsWith('people-old/') ? 1e4 : parseInt(f), slim = t => t.replace(/\r\n/g, '\n').split('\n').filter(l => l.trim() && !/^\s*\/\//.test(l)).map(l => l.trim()).join('\n');
 const rigPart = (list = rigFiles()) => '// ---- src-cartoon/rig/ (the new body rig) ----\nconst RIG = (ink_ => { const ink = (pts, ...a) => { if (pts.length > 1) ink_(pts, ...a); };\n' + list.slice().sort((a, b) => rank(a[0]) - rank(b[0]) || (a[0] < b[0] ? -1 : 1)).map(([f, t]) => `// -- ${f}\n${slim(t)}`).join('\n') + '\nreturn RIG; })(ink);\n';
 // runs a bundle in Node, where there is no canvas
@@ -23,6 +26,6 @@ function bundle(extra = [], rig = rigPart()) {
     '  // the other styles: guests() = everybody who can play here now, others(engine) = use this engine (CharStage, CharScript, skins, puppets, painted) when it is not on the page\n  guests: () => guestNames(), others: E => { GUEST.lib = E; GUEST.runs.clear(); GUEST.pace.clear(); }, guestOf: w => guestWho(w),\n  // everything a hand-made shot or a new part needs\n  kit: { GUEST, svgDraw, detail: v => { DET = RIG.detail = v; }, CAST, HAIRS, TOPS, MARKS, BEARDS, EARS, HEADS, LOWERS, UPPERS, EXTRAS, HELD, POSES, FACES, GAIT, RUNS, H, V, E, INK, SHIVA, EPIC, BEASTS, PLACES, PKIT, addPlace, scenery, act, go, show, live, liveParts, liveTime, beast, armed, pullPose, speak, SPEAK, rank, stamp, person, props, fit, pose, face, walkPose, planWalk, checkGait, RIG, RKIT, RACT, rigPlan, rigPlace, rigDraw, zombieOf, varyOf, blob, tube, ell, poly, curve, shape, fill, line, ink, inside, place, mix, lerp, clamp, on: ctx => { g = ctx; L = 5.5; } } };\n' +
     "root.CharCartoon = API; if (typeof module === 'object' && module.exports) module.exports = API;\n})(typeof globalThis !== 'undefined' ? globalThis : self);\n";
 }
-function build() { const t = bundle(); fs.writeFileSync(path.join(ROOT, 'dist', 'char-cartoon.js'), t); return t.length; }
+function build() { const t = bundle(); fs.writeFileSync(repo('dist', 'char-cartoon.js'), t); return t.length; }
 module.exports = { build, bundle, people, rigPart, rigFiles, load };
 if (require.main === module) console.log('wrote dist/char-cartoon.js (' + build() + ' bytes)');

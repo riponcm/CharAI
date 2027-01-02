@@ -1,6 +1,7 @@
 // The guide: the project's Markdown docs as web pages, plus two hand-written pages (the hub and Claude Code).
 //   build()                  -> [{ file, html }] for tools/site.cjs
-//   pageOf('docs/PEOPLE.md') -> 'guide/make-a-person.html', or null
+//   pageOf('docs/other-styles/PEOPLE.md') -> 'guide/make-a-person.html', or null
+const { repo, address } = require('../paths.cjs');
 const fs = require('node:fs'), path = require('node:path');
 const { root, SITE, GH, esc, url, page, charHtml, code } = require('./shell.cjs');
 const { convert } = require('./md.cjs');
@@ -15,23 +16,23 @@ const PAGES = [
     h1: 'Get started with CharAI', title: 'Get started with 2D animation | CharAI guide',
     desc: 'Three ways to start with CharAI: use the skill in Claude Code, run the engine yourself, or put characters in your own page, with each command.',
     lead: 'This page shows how to install CharAI and make a first result. There are three paths: the Claude Code skill, the engine on its own, and characters in your own page or tool.' },
-  { slug: 'char-script', group: 'Direct', nav: 'The .char script', src: 'docs/AUTHORING.md', about: 'Every line of a script: actors, timing, actions, camera and captions.',
+  { slug: 'char-script', group: 'Direct', nav: 'The .char script', src: 'docs/other-styles/AUTHORING.md', about: 'Every line of a script: actors, timing, actions, camera and captions.',
     h1: 'Write a .char script', title: 'Animation script syntax (.char) | CharAI guide',
     desc: 'How to write a .char animation script: header lines, timing, actor and animal calls, camera moves, captions, sets and the commands that check it.',
     lead: 'A .char script is a text file that says who is in a film, what they do and when. This page gives its grammar, every actor, puppet and camera call, and the commands that check and render it.' },
-  { slug: 'actions', group: 'Direct', nav: 'Actions and moods', src: 'docs/ACTIONS.md', about: 'The action catalogue, moods, walking styles, and how to write a new action.',
+  { slug: 'actions', group: 'Direct', nav: 'Actions and moods', src: 'docs/other-styles/ACTIONS.md', about: 'The action catalogue, moods, walking styles, and how to write a new action.',
     h1: 'Actions and moods', title: 'Character actions and moods | CharAI guide',
     desc: 'The list of CharAI character actions, moods and walking styles, and how to write a new action as a few key poses that fit every body shape.',
     lead: 'An action is a small file of key poses that works on every body, so one bow fits a toddler and a tall man. This page lists the actions and moods and shows how to write a new one.' },
-  { slug: 'talking', group: 'Direct', nav: 'Talking and lip sync', src: 'docs/SPEECH.md', about: 'One line makes a character speak, with mouth shapes, gestures and listeners.',
+  { slug: 'talking', group: 'Direct', nav: 'Talking and lip sync', src: 'docs/other-styles/SPEECH.md', about: 'One line makes a character speak, with mouth shapes, gestures and listeners.',
     h1: 'Talking and lip sync', title: 'Lip sync for 2D characters | CharAI guide',
     desc: 'Make a 2D character talk with one script line: moods on the face, gesture styles, listeners, timing from text or audio tracks, and nine mouth shapes.',
     lead: 'A character speaks from one script line, say("text"), with mouth shapes worked out from the text or from timings you give. CharAI draws pictures only, and sound is added when you render.' },
-  { slug: 'two-characters', group: 'Direct', nav: 'Two characters', src: 'docs/PAIRS.md', about: 'Hugs, handshakes, handovers and other actions that one line drives for both.',
+  { slug: 'two-characters', group: 'Direct', nav: 'Two characters', src: 'docs/other-styles/PAIRS.md', about: 'Hugs, handshakes, handovers and other actions that one line drives for both.',
     h1: 'Two characters acting together', title: 'Animate hugs and handshakes | CharAI guide',
     desc: 'How one script line drives two characters: hug, handshake, high five, give and throw, how hands find the partner, and how long each action takes.',
     lead: 'One script line can drive two characters, such as Kai: hug(with=Tot). This page explains how they walk up, touch and adjust to different sizes, and how to write a new paired action.' },
-  { slug: 'props', group: 'Direct', nav: 'Props', src: 'docs/PROPS.md', about: 'Boxes, chairs, doors and balls, and how characters hold and use them.',
+  { slug: 'props', group: 'Direct', nav: 'Props', src: 'docs/other-styles/PROPS.md', about: 'Boxes, chairs, doors and balls, and how characters hold and use them.',
     h1: 'Props', title: 'Objects characters can hold | CharAI guide',
     desc: 'How props work in CharAI: draw an object once, then pick it up, carry it, sit on it, knock on it, hand it over or throw it from a script line.',
     lead: 'A prop is an object in one file that characters can pick up, carry, sit on, knock on, hand over or throw. This page gives the fields of that file and the script lines that use it.' },
@@ -39,7 +40,7 @@ const PAGES = [
     h1: 'One character through a long film', title: 'Keep one character across scenes | CharAI guide',
     desc: 'Keep the same cartoon character through a long video: write short scenes and join them with ffmpeg, or use one script with camera cuts.',
     lead: 'To keep one character through a long film, keep one character file and write the film as many short scenes. This page shows two ways to do it, both tried.' },
-  { slug: 'make-a-person', group: 'Draw', nav: 'Make a person', src: 'docs/PEOPLE.md', about: 'One small data file: sizes, face, hair and clothes by name.',
+  { slug: 'make-a-person', group: 'Draw', nav: 'Make a person', src: 'docs/other-styles/PEOPLE.md', about: 'One small data file: sizes, face, hair and clothes by name.',
     h1: 'Make a new person', title: 'Make a 2D cartoon character | CharAI guide',
     desc: 'Design a 2D cartoon person in one small file: body sizes, face, hair, hats, clothes, shoes and colours, then check the file and look at the picture.',
     lead: 'A person in CharAI is one small data file that names sizes, colours, face, hair and clothes. This page shows every field and how to check the result; the engine draws and moves the body.' },
@@ -47,15 +48,15 @@ const PAGES = [
     h1: 'The cartoon style', title: 'Make a 2D cartoon with AI and code | CharAI guide',
     desc: 'Make a 2D cartoon from a short script: 22 ready characters, ten walks, over fifty actions and many faces, plus how to draw your own person and render a video.',
     lead: 'The cartoon style is a drawing style in CharAI with expressive faces, clean outlines and lively hands. This page shows how to write a scene, how to describe a new person, and what is not possible yet.' },
-  { slug: 'painted-people', group: 'Draw', nav: 'Painted people', src: 'docs/PAINTED.md', about: 'Natural proportions and painted light, from one small text file.',
+  { slug: 'painted-people', group: 'Draw', nav: 'Painted people', src: 'docs/other-styles/PAINTED.md', about: 'Natural proportions and painted light, from one small text file.',
     h1: 'Painted people', title: 'Natural 2D people for animation | CharAI guide',
     desc: 'Use the painted CharAI people in a film, or draw your own: a small text file for body, face, hair and clothes, a checker, and commands for pictures and video.',
     lead: 'Painted people are another drawing style in CharAI, with natural proportions and painted light. This page shows how to put them in a film, how to describe a new person, and what they cannot do yet.' },
-  { slug: 'make-a-stick-figure', group: 'Draw', nav: 'Make a stick figure', src: 'docs/STICK.md', about: 'Line, solid or big-eyed cartoon figures with the same actions.',
+  { slug: 'make-a-stick-figure', group: 'Draw', nav: 'Make a stick figure', src: 'docs/other-styles/STICK.md', about: 'Line, solid or big-eyed cartoon figures with the same actions.',
     h1: 'Make a stick figure', title: 'Make a stick figure animation | CharAI guide',
     desc: 'Make an animated stick figure in one small file: classic line, solid black or big-eyed cartoon, with hair, hats, clothes and every CharAI action.',
     lead: 'A stick figure in CharAI is a normal person drawn with simple lines, so it can already walk, run, gesture and hug. This page shows the four looks and every part you can choose.' },
-  { slug: 'make-an-animal', group: 'Draw', nav: 'Make an animal', src: 'docs/ANIMALS-V2.md', about: 'Copy the nearest animal, change its numbers and colours, then look.',
+  { slug: 'make-an-animal', group: 'Draw', nav: 'Make an animal', src: 'docs/other-styles/ANIMALS-V2.md', about: 'Copy the nearest animal, change its numbers and colours, then look.',
     h1: 'Make a new animal', title: 'Make a 2D cartoon animal | CharAI guide',
     desc: 'Make a new cartoon animal by copying the nearest one and changing sizes, colours and head shape, with every field and the faults you may see.',
     lead: 'An animal in CharAI is one small data file that sets sizes, colours and a face, while the engine already knows how it moves. This page shows which animal to copy, what each field does and how to check it.' },
@@ -81,8 +82,8 @@ const PAGES = [
 const BY_SRC = new Map(PAGES.filter(p => p.src && p.src !== 'SKILL.md').map(p => [p.src, p.file]));
 const pageOf = f => BY_SRC.get(path.posix.normalize(String(f))) || null;
 
-const read = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
-const exists = f => fs.existsSync(path.join(root, f));
+const read = f => fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n');
+const exists = f => fs.existsSync(repo(f));
 
 // Markdown from `src`, as it must read on a page inside guide/.
 function markdown(text, src) {
@@ -94,14 +95,14 @@ function markdown(text, src) {
     if (/^[a-z][a-z+.-]*:/i.test(href)) return href;
     const [f, hash] = href.split('#'), file = at(f), tail = hash ? '#' + hash : '';
     if (web(file)) return web(file) + tail;
-    const dir = exists(file) && fs.statSync(path.join(root, file)).isDirectory();
+    const dir = exists(file) && fs.statSync(repo(file)).isDirectory();
     return `${GH}/${dir ? 'tree' : 'blob'}/main/${file.replace(/\/$/, '')}${tail}`;
   };
   return convert(text, {
     link,
-    image: s => /^https?:/.test(s) ? s : '../' + at(s),
-    // `docs/PAIRS.md` written as code is a way to that page too
-    codeLink: c => /^docs\/[\w-]+\.md$/.test(c) && c !== src ? web(c) : null,
+    image: s => /^https?:/.test(s) ? s : '../' + address(at(s)),
+    // `docs/other-styles/PAIRS.md` written as code is a way to that page too
+    codeLink: c => /^docs\/[\w\/-]+\.md$/.test(c) && c !== src ? web(c) : null,
   });
 }
 
@@ -202,7 +203,7 @@ function section(src, title) {
 
 function claudeCode() {
   const { install, ask } = require('./readme-data.cjs');
-  const hug = read('scenes/pair-hug.char').trim();
+  const hug = read('stories/scenes/pair-hug.char').trim();
   const say = t => `<div class="g-say">${code(esc(t))}</div>`;
   const failures = section('docs/GETTING-STARTED.md', 'When something goes wrong');
   // headings and lists in Markdown; commands, the clip and the script are added as HTML
@@ -234,7 +235,7 @@ Type a request in plain words. The agent finds the skill by itself.
 ### 3. A hug`,
     { html: say('Use CharAI to show two friends hugging.') },
     `The agent starts from the nearest ready scene, changes the cast, places and times, then checks it and looks at it. This is the ready scene it can start from, with its whole script. One line, \`hug(with=Zuri)\`, moves both characters.`,
-    { html: `<figure class="g-fig"><video class="s-media" controls muted loop playsinline preload="none" width="1280" height="720" poster="../site/img/demo-pair-hug.webp" src="../media/scenes/pair-hug.mp4" aria-label="Two friends hug"></video><figcaption>scenes/pair-hug.char, a ready scene in the library.</figcaption></figure>\n${code(charHtml(hug))}` },
+    { html: `<figure class="g-fig"><video class="s-media" controls muted loop playsinline preload="none" width="1280" height="720" poster="../site/img/demo-pair-hug.webp" src="../media/scenes/pair-hug.mp4" aria-label="Two friends hug"></video><figcaption>stories/scenes/pair-hug.char, a ready scene in the library.</figcaption></figure>\n${code(charHtml(hug))}` },
     `### 4. A new animal`,
     { html: say('Use CharAI to make a fox and show it trotting in.') },
     `The agent copies the nearest animal file, changes its name, numbers and colours, then checks it and looks at the picture: feet on the ground, both eyes, nose on the muzzle. See [make a new animal](ANIMALS-V2.md).
@@ -259,7 +260,7 @@ Say what to change, for example "make the wave a bow". Or edit the script yourse
 
 ## Keep a character for the next film
 
-A character is one file. Ask the agent to keep it in \`skins/\` in the skill folder. Then any film can use it by name. With the same file, \`scale\`, \`ground\` and \`--bg\` it looks the same everywhere. A character file kept in a film's own \`skins/\` folder is for that film.
+A character is one file. Ask the agent to keep it in \`characters/modern/\` in the skill folder. Then any film can use it by name. With the same file, \`scale\`, \`ground\` and \`--bg\` it looks the same everywhere. A character file kept in a film's own \`skins/\` folder is for that film.
 
 To make a changed copy of a character, write only the differences:`,
     { html: code(esc("{ name: 'ada2', extends: 'ada', hair: { color: '#222038' } }")) },
@@ -296,7 +297,7 @@ ${section('SKILL.md', 'One character, a long film')}
 
 ## A finished example
 
-Mia and Rex is one minute long, with 12 scenes and six characters. [Watch Mia and Rex](${SITE}watch/mia-and-rex.html). Its scripts are in [films/mia-and-rex](films/mia-and-rex).`, 'SKILL.md');
+Mia and Rex is one minute long, with 12 scenes and six characters. [Watch Mia and Rex](${SITE}watch/mia-and-rex.html). Its scripts are in [stories/films/mia-and-rex](stories/films/mia-and-rex).`, 'SKILL.md');
   return { body: html, headings };
 }
 

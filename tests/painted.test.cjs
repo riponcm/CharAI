@@ -1,4 +1,5 @@
-// Painted people (src-painted/, dist/char-painted.js): the files, the checker, the joints, and that everybody can be painted.
+// Painted people (src/painted/, dist/char-painted.js): the files, the checker, the joints, and that everybody can be painted.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
 const root = path.join(__dirname, '..'), B = require('../tools/painted-build.cjs');
 // a canvas that accepts everything: enough to run the whole painter without a browser
@@ -14,7 +15,7 @@ const before = globalThis.CharActions, P = require('../dist/char-painted.js'), n
 const solo = (n, lines, o) => P.film(`film "t" 9s\nactor A = painted ${n} at 0\n${lines}`, { width: 640, height: 360, ...o });
 const norm = s => s.replace(/\r\n/g, '\n'), len = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 
-test('painted: dist/char-painted.js is up to date', () => assert.ok(norm(fs.readFileSync(path.join(root, 'dist/char-painted.js'), 'utf8')) === norm(B.bundle()), 'run node tools/painted-build.cjs'));
+test('painted: dist/char-painted.js is up to date', () => assert.ok(norm(fs.readFileSync(repo('dist/char-painted.js'), 'utf8')) === norm(B.bundle()), 'run node tools/painted-build.cjs'));
 
 test('painted: sixteen people, each with a clean file and a description', () => {
   assert.strictEqual(names.length, 16);
@@ -77,21 +78,21 @@ test('painted: somebody who walks away gets smaller on the spot, at a walking pa
 });
 
 test('painted: the page shows everybody, and each of its actions runs', () => {
-  const html = fs.readFileSync(path.join(root, 'painted/index.html'), 'utf8'), un = s => s.replace(/&quot;/g, '"');
+  const html = fs.readFileSync(repo('painted/index.html'), 'utf8'), un = s => s.replace(/&quot;/g, '"');
   assert.deepStrictEqual([...html.matchAll(/data-n="(\w+)"/g)].map(m => m[1]).sort(), names.slice().sort());
   const acts = [...html.matchAll(/data-a="([^"]*)"/g)].map(m => un(m[1])).filter(Boolean); assert.ok(acts.length > 14);
   for (const a of acts) assert.deepStrictEqual(solo('raj', `0 A: turn(to=threequarter)\n2 A: ${a}`).problems, [], a);
   for (const m of [...html.matchAll(/<option value="(\w+)"/g)].map(m => m[1]).filter(v => !/^(hang|strap|belt|hip|clasp)$/.test(v))) assert.deepStrictEqual(solo('raj', `0 A: face(${m})`).problems, [], m);
-  for (const f of ['portraits.webp', 'lineup.webp', 'lineup.jpg', 'painted-people.webp']) assert.ok(fs.existsSync(path.join(root, 'painted', f)), f);
+  for (const f of ['portraits.webp', 'lineup.webp', 'lineup.jpg', 'painted-people.webp']) assert.ok(fs.existsSync(repo('painted', f)), f);
 });
 
 test('painted: the guide names real people and working actions, and the command line works', () => {
-  const g = norm(fs.readFileSync(path.join(root, 'docs/PAINTED.md'), 'utf8')), ex = JSON.parse(g.match(/```json\n([\s\S]*?)```/)[1]); assert.deepStrictEqual(P.check(ex), []);
-  for (const n of names) assert.ok(g.includes('`' + n + '`'), n + ' is not in docs/PAINTED.md');
+  const g = norm(fs.readFileSync(repo('docs/other-styles/PAINTED.md'), 'utf8')), ex = JSON.parse(g.match(/```json\n([\s\S]*?)```/)[1]); assert.deepStrictEqual(P.check(ex), []);
+  for (const n of names) assert.ok(g.includes('`' + n + '`'), n + ' is not in docs/other-styles/PAINTED.md');
   const line = g.split('\n').find(l => /^These actions were looked at/.test(l)).split('Others run')[0]; for (const [, a] of line.matchAll(/`(\w+)`/g)) if (!/^(walk|run|turn|say|face)$/.test(a)) assert.deepStrictEqual(solo('kofi', `0 A: ${a}()`).problems, [], a);
   for (const [, s] of g.matchAll(/```\n(film "[\s\S]*?)```/g)) assert.deepStrictEqual(P.film(s).problems, []);
-  assert.deepStrictEqual(P.film(fs.readFileSync(path.join(root, 'src-painted/example.char'), 'utf8')).problems, []);
-  assert.match(execFileSync(process.execPath, ['tools/painted.cjs', 'check', 'src-painted/people/raj.json'], { cwd: root, encoding: 'utf8' }), /raj\.json: ok/);
+  assert.deepStrictEqual(P.film(fs.readFileSync(repo('src/painted/example.char'), 'utf8')).problems, []);
+  assert.match(execFileSync(process.execPath, ['tools/painted.cjs', 'check', 'characters/painted/raj.json'], { cwd: root, encoding: 'utf8' }), /raj\.json: ok/);
 });
 
 test('painted: walking away and coming back, the hands swing against the legs and the weight goes over the standing foot', () => {

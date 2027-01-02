@@ -1,8 +1,9 @@
 // node --test tests/names.test.cjs : plain names are the v2.0.0 characters, classic-<name> the ones before
+const { filesIn } = require('../tools/paths.cjs');
 const { test } = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
 const E = loadEngine(), { CharScript, CharStage, lib } = E;
-const files = d => fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3));
+const files = d => filesIn(d).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3));
 
 test('every classic character has a new one of the same plain name', () => {
   for (const [dir, L] of [['skins', lib.skins], ['extras/puppets', lib.puppets]]) {

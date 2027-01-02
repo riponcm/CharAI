@@ -1,12 +1,13 @@
-// node --test tests/pairs-v2.test.cjs : the paired actions on people with look: 'v2' (docs/PAIRS.md, section 7), over
-// pairs of very different sizes. Everything is measured on the body as drawn (src/body.js): no missing values, hands
+// node --test tests/pairs-v2.test.cjs : the paired actions on people with look: 'v2' (docs/other-styles/PAIRS.md, section 7), over
+// pairs of very different sizes. Everything is measured on the body as drawn (src/core/body.js): no missing values, hands
 // on their target, air between the faces outside a hug, planted feet still, a natural distance at the end.
+const { repo, filesIn } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
 const { CharScript, CharStage, lib } = loadEngine();
-for (const f of fs.readdirSync(path.join(ROOT, 'extras', 'props'))) vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(path.join(ROOT, 'extras', 'props', f), 'utf8') + '\n})').call(globalThis);
+for (const f of filesIn('extras', 'props')) vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(repo('extras', 'props', f), 'utf8') + '\n})').call(globalThis);
 lib.props = Object.assign({}, globalThis.CharProps, lib.props || {});
 const Rig = globalThis.CharRig, Body = globalThis.CharBody;
 

@@ -1,9 +1,10 @@
-// node --test tests/hopper.test.cjs : the leaper (src/hopper.js) and the frog puppet.
+// node --test tests/hopper.test.cjs : the leaper (src/core/hopper.js) and the frog puppet.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
-const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'demo'));
+const { CharScript, CharStage, lib } = loadEngine(repo('stories/films', 'demo'));
 const H = globalThis.CharHopper;
 const frog = () => lib.puppets.frog;
 

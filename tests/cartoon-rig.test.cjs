@@ -1,4 +1,4 @@
-// The new body of the cartoon style (src-cartoon/rig/, 17-rig-acts.js, 18-rig-stage.js, 19-rig-crowd.js), and the proof that the old pictures did not change.
+// The new body of the cartoon style (src/cartoon/rig/, 17-rig-acts.js, 18-rig-stage.js, 19-rig-crowd.js), and the proof that the old pictures did not change.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), M = require('../tools/cartoon-marks.cjs');
 M.setup(); const C = require('../dist/char-cartoon.js'), K = C.kit, R = K.RIG, NEW = Object.keys(C.rig.people()), D = Math.PI / 180, dist = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 const old = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/cartoon-old.json'), 'utf8')), film = (lines, sec = 9) => C.film(`film "t" ${sec}s\n${lines}`), cast = f => { assert.deepStrictEqual(f.problems, []); return f.cast.flatMap(a => a.members || [a]); };

@@ -1,10 +1,11 @@
 // Pictures of the cartoon style for the website and the readme: cartoon/portraits.webp (one square each), lineup.webp and lineup.jpg.
 // Usage: node tools/cartoon-cast.cjs
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), ROOT = path.resolve(__dirname, '..'), { launch } = require('./render.cjs');
 const ORDER = ['krishna', 'radha', 'balram', 'yashoda', 'shiva', 'parvati', 'ganesha', 'kartikeya', 'juno', 'indra', 'deva1', 'deva2', 'deva3', 'asuraking', 'asura1', 'asura2', 'asura3', 'calf', 'cow', 'nandi', 'peacock', 'mouse'];
 module.exports = { ORDER };
 if (require.main === module) (async () => {
-  const b = await launch(), p = await b.newPage(); p.on('pageerror', e => console.error(e.message)); await p.setContent('<body>'); await p.addScriptTag({ path: path.join(ROOT, 'dist', 'char-cartoon.js') });
+  const b = await launch(), p = await b.newPage(); p.on('pageerror', e => console.error(e.message)); await p.setContent('<body>'); await p.addScriptTag({ path: repo('dist', 'char-cartoon.js') });
   const out = await p.evaluate(order => { const K = CharCartoon.kit, S = 240, mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, o1 = { ones: 1, blink: 0, ph: 1 };
     const c = mk(S * 11, S * 2), x = c.getContext('2d'); K.on(x); order.forEach((n, i) => { const X = i % 11 * S, Y = Math.floor(i / 11) * S; x.save(); x.beginPath(); x.rect(X, Y, S, S); x.clip(); x.fillStyle = i % 2 ? '#F3E6CB' : '#EBDCBD'; x.fillRect(X, Y, S, S); x.translate(X + S / 2, Y + S / 2);
       if (K.CAST[n]) { const C = K.CAST[n], B = K.props(C), st = K.fit(C, K.POSES.stand), z = (n === 'ganesha' ? .5 : .54) / (B.head * B.scale) * .98; x.scale(z, z); x.translate(-(st.neck[0] + 8) * B.scale, -(st.neck[1] - 132 * B.head) * B.scale); K.act(C, [[0, ['stand', 'happy']]], 1.1, { ...o1, shadow: 0 }); }
@@ -17,5 +18,5 @@ if (require.main === module) (async () => {
     const mid = [['asuraking', -560, -40, 'stand'], ['yashoda', -300, -40, ['clasp', 'happy']], ['shiva', 90, -40, 'bless', 1], ['parvati', 430, -40, ['namaste', 'love'], 1], ['indra', 760, -40, 'stand', 1]], low = [['juno', -830, 150, ['wave', 'laugh']], ['krishna', -390, 150, 'playflute'], ['radha', -30, 150, ['stand', 'happy'], 1], ['calf', 240, 150, 0, 1, .95], ['ganesha', 580, 150, ['stand', 'happy'], 1]];
     const [e, u, pj] = scene(1200, 630, 'courtyard', { x: 0, y: -470, z: .68 }, [mid, low]); u.drawImage(pj, 0, 0, 1920, 1008, 0, 0, 1200, 630);
     return [c.toDataURL('image/webp', .88), d.toDataURL('image/webp', .9), e.toDataURL('image/jpeg', .88)]; }, ORDER);
-  await b.close(); fs.mkdirSync(path.join(ROOT, 'cartoon'), { recursive: true }); ['portraits.webp', 'lineup.webp', 'lineup.jpg'].forEach((f, i) => { const d = Buffer.from(out[i].split(',')[1], 'base64'); fs.writeFileSync(path.join(ROOT, 'cartoon', f), d); console.log('cartoon/' + f, (d.length / 1024).toFixed(0) + ' KB'); });
+  await b.close(); fs.mkdirSync(repo('cartoon'), { recursive: true }); ['portraits.webp', 'lineup.webp', 'lineup.jpg'].forEach((f, i) => { const d = Buffer.from(out[i].split(',')[1], 'base64'); fs.writeFileSync(repo('cartoon', f), d); console.log('cartoon/' + f, (d.length / 1024).toFixed(0) + ' KB'); });
 })().catch(e => { console.error(e.message); process.exit(1); });

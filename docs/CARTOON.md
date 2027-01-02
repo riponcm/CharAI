@@ -34,7 +34,7 @@ node tools/cartoon.cjs check morning.char
 node tools/cartoon.cjs shot morning.png morning.char 1 5 10
 node tools/cartoon.cjs render morning.char morning.mp4
 ```
-`check` names every mistake and suggests the right word. `shot` draws one or more moments. Options for `render`: `--fps=48` for long walks and moving cameras, `--size=1080x1920`, `--from=2 --to=6`, `--captions=no`, `--audio=sound.wav`, `--people=<folder>` for your own people, `--blur` for the motion blur of a film camera (see `docs/AUTHORING.md`; drawings held on twos stay on twos). The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.
+`check` names every mistake and suggests the right word. `shot` draws one or more moments. Options for `render`: `--fps=48` for long walks and moving cameras, `--size=1080x1920`, `--from=2 --to=6`, `--captions=no`, `--audio=sound.wav`, `--people=<folder>` for your own people, `--blur` for the motion blur of a film camera (see `docs/other-styles/AUTHORING.md`; drawings held on twos stay on twos). The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.
 
 ### The lines
 | Line | What it does |
@@ -392,7 +392,7 @@ node tools/cartoon.cjs look lena.png lena.js
 - **Clothes.** `upper`: leave it out for a bare chest, or `kind: 'top'` or `'choli'`. `sleeve`: 0 none, .55 above the elbow, 1 to the elbow, 1.62 below it, 1.95 to the wrist. `lower`: `kind` `'trousers'`, `'skirt'` or `'dhoti'`. `sash` is the cloth round the waist.
 - **Way of walking (`gait`).** `step` length, `tau` seconds for one step, `amp` arm swing, `dip` how much the body sinks, `sway`, `lean`. Children: quick and bouncy. Heavy people: short steps and `sway` 12.
 
-A new hairstyle, jewel or animal head is a drawing function in the same file. `src-cartoon/people/radha.js` is a complete example.
+A new hairstyle, jewel or animal head is a drawing function in the same file. `src/cartoon/first-body/radha.js` is a complete example.
 
 ## What makes it look natural
 - An empty hand follows the line of its arm, with curled fingers. The engine does this. Do not give both people the same gesture side by side.

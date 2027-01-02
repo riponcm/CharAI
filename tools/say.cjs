@@ -4,6 +4,7 @@
 //                                    [--track=lines/x.json --film=<film>] [--words="0:Good 0.3:morning"]
 // Each row is one skin (in one mood), framed from the top of the head to the chest. With --shapes the
 // columns are rest, mbp, ah, ee, oh, oo, fv, l, wq; otherwise evenly spaced moments of the line.
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), url = require('node:url');
 const { loadEngine, build, ROOT } = require('./check.cjs');
 const { launch } = require('./render.cjs');
@@ -23,7 +24,7 @@ const VIS = ['rest', 'mbp', 'ah', 'ee', 'oh', 'oo', 'fv', 'l', 'wq'];
   const moods = opt.mood ? String(opt.mood).split(',').map(s => s.trim()) : [''];
   const shapes = !!opt.shapes, n = shapes ? VIS.length : Math.max(2, +(opt.n || 10));
   const cellH = 200, cellW = 200, crop = { x: 640 - 330, y: 30, width: 660, height: 660 };
-  const tmp = path.join(ROOT, 'films', `.say-${process.pid}`);
+  const tmp = repo('stories/films', `.say-${process.pid}`);
   const cleanup = () => fs.rmSync(tmp, { recursive: true, force: true });
   fs.mkdirSync(path.join(tmp, 'skins'), { recursive: true });
   for (const { name, file } of found) if (!F.isRoot(file)) {
@@ -32,7 +33,7 @@ const VIS = ['rest', 'mbp', 'ah', 'ee', 'oh', 'oo', 'fv', 'l', 'wq'];
     if (p && !F.isRoot(p)) fs.copyFileSync(p, path.join(tmp, 'skins', m[1] + '.js'));
   }
   if (opt.track) {   // the track file, relative to the film it belongs to
-    const src = path.join(ROOT, 'films', String(opt.film || ''), String(opt.track));
+    const src = repo('stories/films', String(opt.film || ''), String(opt.track));
     fs.mkdirSync(path.dirname(path.join(tmp, String(opt.track))), { recursive: true });
     fs.copyFileSync(src, path.join(tmp, String(opt.track)));
   }

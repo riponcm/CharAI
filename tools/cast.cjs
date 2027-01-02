@@ -1,9 +1,10 @@
 // One picture of a character in six poses, for self-review of a drawing.
-// Usage: node tools/cast.cjs skins/<name>.js out.png       (or films/<film>/skins/<name>.js)
+// Usage: node tools/cast.cjs characters/modern/<name>.js out.png       (or stories/films/<film>/skins/<name>.js)
 //   1280x720, plain mid-grey background: standing, mid-walk, mid-run, top of jump, wave, sit.
 //   Builds a temporary film on the bare stage (six copies of the skin, each timed to be in its pose at
 //   one moment), measures the drawn figures and fits them inside the frame, takes one screenshot, adds
 //   labels. Only the target skin and the skins it extends are loaded. Run tools/skincheck.cjs first.
+const { isSkinDir } = require('./paths.cjs');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), url = require('node:url');
 const { loadEngine, build, ROOT } = require('./check.cjs');
 const { launch } = require('./render.cjs');
@@ -17,13 +18,13 @@ const CENTRE = WID.map((w, i) => 1280 * (WID.slice(0, i).reduce((a, b) => a + b,
 
 (async () => {
   const [file, out] = process.argv.slice(2);
-  if (!file || !out) { console.error('usage: node tools/cast.cjs skins/<name>.js out.png'); process.exit(2); }
+  if (!file || !out) { console.error('usage: node tools/cast.cjs characters/modern/<name>.js out.png'); process.exit(2); }
   const abs = path.resolve(file), name = path.basename(abs, '.js');
   if (!fs.existsSync(abs)) { console.error('no such file: ' + file); process.exit(2); }
   // a temporary film folder holding the target skin and the chain of skins it extends (never its siblings)
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cast-'));
   fs.mkdirSync(path.join(tmp, 'skins'));
-  const dir = path.dirname(abs), inRoot = dir === path.join(ROOT, 'skins');
+  const dir = path.dirname(abs), inRoot = isSkinDir(dir);
   try {
     let cur = abs;
     for (let n = 0; n < 8 && cur; n++) {

@@ -1,6 +1,6 @@
 // Every hair style, hat, garment, pattern and shoe draws cleanly, on a child and on an adult, from the side and facing the camera.
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), os = require('node:os');
-const B = require('../src/body.js'), P = require('../src/perform.js'), { checkSkinFile } = require('../tools/skincheck.cjs');
+const B = require('../src/core/body.js'), P = require('../src/core/perform.js'), { checkSkinFile } = require('../tools/skincheck.cjs');
 const keys = o => Array.isArray(o) ? o : Object.keys(o);
 const person = (o, height) => Object.assign({ name: 'ada', look: 'v2', body: { height, weight: 0.2 }, skin: '#d99a72', hair: { style: 'short', color: '#5a2f1c' }, wear: { top: { color: '#d8433f', sleeves: 1.8 }, legs: { color: '#46558a' } }, shoes: 'shoe' }, o);
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wardrobe-')), file = path.join(dir, 'ada.js');

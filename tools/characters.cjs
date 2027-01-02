@@ -1,23 +1,24 @@
 // Regenerates everything that lists the character library, from the files themselves:
 //   gallery/characters.html          the new-look page (cards, copy buttons, every character's file embedded)
 //   gallery/classic-characters.html  the same for the classic (v1) characters
-//   docs/CHARACTERS.md, docs/CLASSIC.md  the tables between their <!-- characters:... --> markers
+//   docs/CHARACTERS.md, docs/other-styles/CLASSIC.md  the tables between their <!-- characters:... --> markers
 //   README.md                        the group pictures between its <!-- characters:groups --> markers, when they are there
 // Usage: node tools/characters.cjs [--no-readme]        (also: npm run characters)
-// Run it after adding or editing a skin in skins/ or a puppet in extras/puppets/, and after adding its
-// picture docs/img/characters/<name>.png (people: the six poses of node tools/cast.cjs skins/<name>.js out.png; animals:
+// Run it after adding or editing a skin in characters/modern/ or a puppet in characters/animals/, and after adding its
+// picture docs/img/characters/<name>.png (people: the six poses of node tools/cast.cjs characters/modern/<name>.js out.png; animals:
 // three poses, node tools/beast.cjs; 960 x 540 on warm paper). The popular cast has four poses.
 // To add a character: add a line to PEOPLE, POPULAR, ANIMALS or CREATURES below (name, one-line description) and run this.
+const { repo, real } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 const shell = require('./site/shell.cjs');
-const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
+const read = p => fs.readFileSync(repo(p), 'utf8').replace(/\r\n/g, '\n');
 // keep a file's line endings (the working tree may be CRLF)
-const write = (p, s) => { if (p.endsWith('.md')) s = shell.sitePics(s, p); if (fs.existsSync(path.join(ROOT, p)) && read(p) === s.replace(/\r\n/g, '\n')) return; const f = path.join(ROOT, p); const crlf = fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes('\r\n'); fs.writeFileSync(f, crlf ? s.replace(/\r?\n/g, '\r\n') : s); };
+const write = (p, s) => { if (p.endsWith('.md')) s = shell.sitePics(s, p); if (fs.existsSync(repo(p)) && read(p) === s.replace(/\r\n/g, '\n')) return; const f = repo(p); const crlf = fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes('\r\n'); fs.writeFileSync(f, crlf ? s.replace(/\r?\n/g, '\r\n') : s); };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- the roster ----------
-// People: name, one line. They are skins in skins/ (docs/PEOPLE.md).
+// People: name, one line. They are skins in characters/modern/ (docs/other-styles/PEOPLE.md).
 const PEOPLE = [
   ['kai', 'A boy of about ten with a dark cowlick and freckles: blue tunic, long red scarf, tan trousers, boots and a wooden toy sword on his back.'],
   ['tess', 'A girl of about seven with chestnut pigtails: yellow tunic, red scarf, dark trousers and red trainers.'],
@@ -49,24 +50,24 @@ const PEOPLE = [
 ];
 // Animals: [name, group, one line, doc, states to leave out of the list (a state the engine lists but the animal does not use)]
 const ANIMALS = [
-  ['dog', 'four', 'A small terrier with one flop ear and one folded ear, a tan coat, cream chest and a red spotted neckerchief.', 'docs/ANIMALS-V2.md', []],
-  ['cat', 'four', 'A sleek midnight-blue cat with a white bib and socks, mint eyes and a bell on a yellow collar.', 'docs/ANIMALS-V2.md', []],
-  ['tiger', 'four', 'An orange tiger with dark stripes, cream cheek ruffs, gold eyes and heavy clawed paws.', 'docs/ANIMALS-V2.md', []],
-  ['lion', 'four', 'A lion with a large two-tone mane, amber eyes and a tufted tail.', 'docs/ANIMALS-V2.md', []],
-  ['deer', 'four', 'A slender russet stag with pale spots, a white throat and branching antlers.', 'docs/ANIMALS-V2.md', ['bark']],
-  ['zebra', 'four', 'A sturdy zebra with bold wrapped stripes, an upright brush mane and a dark muzzle.', 'docs/ANIMALS-V2.md', ['bark']],
-  ['camel', 'four', 'A sandy one-humped camel with a shaggy crown, sleepy lashes and a woven blanket with tassels.', 'docs/ANIMALS-V2.md', ['bark', 'wag']],
-  ['elephant', 'four', 'A dusk-blue elephant with big rose-lined ears, ivory tusks and a long trunk.', 'docs/ANIMALS-V2.md', []],
-  ['bear', 'four', 'A big chestnut bear with a cream crescent on its chest and long pale claws.', 'docs/ANIMALS-V2.md', []],
-  ['lamb', 'four', 'A woolly lamb with a dark face and legs, soft side ears and a bell on a red collar.', 'docs/ANIMALS-V2.md', ['bark']],
-  ['bird', 'other', 'A round songbird with a bright blue back, a coral breast and a small crest.', 'docs/ANIMALS-V2.md', []],
-  ['snake', 'other', 'A honey-yellow snake with plum saddles, a cream belly and a forked tongue.', 'docs/ANIMALS-V2.md', []],
-  ['frog', 'other', 'A leaf-green frog with gold eyes, dark spots and round toe pads.', 'docs/ANIMALS-V2.md', []],
-  ['monkey', 'other', 'A chestnut monkey with a heart-shaped face, grasping hands and feet and a long curled tail.', 'docs/ANIMALS-V2.md', []],
-  ['eagle', 'other', 'An eagle with chocolate wings barred in gold, a cream head and tail and a hooked yellow beak.', 'docs/ANIMALS-V2.md', []],
+  ['dog', 'four', 'A small terrier with one flop ear and one folded ear, a tan coat, cream chest and a red spotted neckerchief.', 'docs/other-styles/ANIMALS-V2.md', []],
+  ['cat', 'four', 'A sleek midnight-blue cat with a white bib and socks, mint eyes and a bell on a yellow collar.', 'docs/other-styles/ANIMALS-V2.md', []],
+  ['tiger', 'four', 'An orange tiger with dark stripes, cream cheek ruffs, gold eyes and heavy clawed paws.', 'docs/other-styles/ANIMALS-V2.md', []],
+  ['lion', 'four', 'A lion with a large two-tone mane, amber eyes and a tufted tail.', 'docs/other-styles/ANIMALS-V2.md', []],
+  ['deer', 'four', 'A slender russet stag with pale spots, a white throat and branching antlers.', 'docs/other-styles/ANIMALS-V2.md', ['bark']],
+  ['zebra', 'four', 'A sturdy zebra with bold wrapped stripes, an upright brush mane and a dark muzzle.', 'docs/other-styles/ANIMALS-V2.md', ['bark']],
+  ['camel', 'four', 'A sandy one-humped camel with a shaggy crown, sleepy lashes and a woven blanket with tassels.', 'docs/other-styles/ANIMALS-V2.md', ['bark', 'wag']],
+  ['elephant', 'four', 'A dusk-blue elephant with big rose-lined ears, ivory tusks and a long trunk.', 'docs/other-styles/ANIMALS-V2.md', []],
+  ['bear', 'four', 'A big chestnut bear with a cream crescent on its chest and long pale claws.', 'docs/other-styles/ANIMALS-V2.md', []],
+  ['lamb', 'four', 'A woolly lamb with a dark face and legs, soft side ears and a bell on a red collar.', 'docs/other-styles/ANIMALS-V2.md', ['bark']],
+  ['bird', 'other', 'A round songbird with a bright blue back, a coral breast and a small crest.', 'docs/other-styles/ANIMALS-V2.md', []],
+  ['snake', 'other', 'A honey-yellow snake with plum saddles, a cream belly and a forked tongue.', 'docs/other-styles/ANIMALS-V2.md', []],
+  ['frog', 'other', 'A leaf-green frog with gold eyes, dark spots and round toe pads.', 'docs/other-styles/ANIMALS-V2.md', []],
+  ['monkey', 'other', 'A chestnut monkey with a heart-shaped face, grasping hands and feet and a long curled tail.', 'docs/other-styles/ANIMALS-V2.md', []],
+  ['eagle', 'other', 'An eagle with chocolate wings barred in gold, a cream head and tail and a hooked yellow beak.', 'docs/other-styles/ANIMALS-V2.md', []],
 ];
 
-// The popular cast: [name, group, title, one line]. People made from the parts in docs/PEOPLE.md. All are original designs of a type.
+// The popular cast: [name, group, title, one line]. People made from the parts in docs/other-styles/PEOPLE.md. All are original designs of a type.
 const POPULAR = [
   ['superhero', 'heroes', 'Superhero', 'A broad hero with a dark quiff and a domino mask: teal suit with a sun badge, cream boots and gloves, long marigold cape.'],
   ['superheroine', 'heroes', 'Superheroine', 'An athletic heroine with a round afro and a gem circlet: violet suit with a lightning bolt, gold bracers and boots, short coral cape.'],
@@ -185,7 +186,7 @@ const POPULAR = [
   ['surya', 'hindu', 'Surya', 'Surya, the sun god, with four arms and a sunburst crown: golden light behind his head, red shoulder cloth, yellow dhoti and two lotuses.'],
   ['kubera', 'hindu', 'Kubera', 'Kubera, the round god of wealth, with a curled moustache: gold crown, red stole, green dhoti, a garland and a pot of gold coins.'],
   ['narasimha', 'hindu', 'Narasimha', 'Narasimha with a lion head and mane and four arms: gold crown, garland, orange dhoti, discus and conch.'],
-  // stick figures (docs/STICK.md)
+  // stick figures (docs/other-styles/STICK.md)
   ['stickman', 'stick', 'Stick man', 'The classic: a white round head with big eyes, three hairs and thin black lines for everything else.'],
   ['stickwoman', 'stick', 'Stick woman', 'A cheerful woman with long brown hair, red lips and an orange dress on thin black legs.'],
   ['stickdad', 'stick', 'Stick dad', 'A calm dad with round glasses and a moustache: light-blue shirt, red tie and brown trousers.'],
@@ -258,22 +259,22 @@ const POPULAR = [
 ];
 // The popular creatures: as ANIMALS, with a title at the end.
 const CREATURES = [
-  ['dragon', 'creatures', 'A big teal dragon with orange wings, curved horns, a cream belly and small spikes down its back. It walks, roars and flies.', 'docs/ANIMALS-V2.md', [], 'Dragon'],
-  ['babydragon', 'creatures', 'A round purple baby dragon with big eyes, tiny wings and half an eggshell still on its head.', 'docs/ANIMALS-V2.md', [], 'Baby dragon'],
-  ['unicorn', 'creatures', 'A slender white unicorn with a gold horn, gold hooves and a pink and blue mane and tail.', 'docs/ANIMALS-V2.md', ['bark'], 'Unicorn'],
-  ['trex', 'creatures', 'A cheerful green T. rex with purple stripes, tiny arms, a big head and a cream belly.', 'docs/ANIMALS-V2.md', [], 'T. rex'],
-  ['panda', 'creatures', 'A heavy, round panda chewing a sprig of bamboo.', 'docs/ANIMALS-V2.md', [], 'Panda'],
-  ['fox', 'creatures', 'A slim orange fox with dark legs, a white chest and a thick white-tipped tail.', 'docs/ANIMALS-V2.md', [], 'Fox'],
-  ['wolf', 'creatures', 'A blue-grey wolf with a shaggy ruff, pale legs and light eyes. It howls.', 'docs/ANIMALS-V2.md', [], 'Wolf'],
-  ['penguin', 'creatures', 'A small navy penguin in a red scarf. It waddles, flaps and slides on its belly.', 'docs/ANIMALS-V2.md', [], 'Penguin'],
-  ['capybara', 'creatures', 'A calm, barrel-shaped capybara with an orange balanced on its head.', 'docs/ANIMALS-V2.md', [], 'Capybara'],
-  ['axolotl', 'creatures', 'A smiling pink axolotl with feathery gills and a long flat tail.', 'docs/ANIMALS-V2.md', [], 'Axolotl'],
-  ['shiba', 'creatures', 'A tan and cream Shiba dog with a curled tail and a green neckerchief.', 'docs/ANIMALS-V2.md', [], 'Shiba dog'],
-  ['orangecat', 'creatures', 'A fat orange tabby cat with a round face and a white muzzle and paws.', 'docs/ANIMALS-V2.md', [], 'Fat orange cat'],
-  ['duck', 'creatures', 'A small duck with a glossy green head, a brown chest and a blue wing patch. It quacks.', 'docs/ANIMALS-V2.md', [], 'Duck'],
-  ['phoenix', 'creatures', 'A red and gold phoenix with long tail feathers that end in blue eyes. It perches, flies and glides, but does not walk.', 'docs/ANIMALS-V2.md', [], 'Phoenix'],
-  ['bison', 'creatures', 'A heavy American bison with a high hump, a shaggy dark front half, a beard and short curved horns.', 'docs/ANIMALS-V2.md', [], 'Bison'],
-  ['turkey', 'creatures', 'A round bronze turkey with a blue head, a red wattle and a wide fan of banded tail feathers.', 'docs/ANIMALS-V2.md', [], 'Turkey'],
+  ['dragon', 'creatures', 'A big teal dragon with orange wings, curved horns, a cream belly and small spikes down its back. It walks, roars and flies.', 'docs/other-styles/ANIMALS-V2.md', [], 'Dragon'],
+  ['babydragon', 'creatures', 'A round purple baby dragon with big eyes, tiny wings and half an eggshell still on its head.', 'docs/other-styles/ANIMALS-V2.md', [], 'Baby dragon'],
+  ['unicorn', 'creatures', 'A slender white unicorn with a gold horn, gold hooves and a pink and blue mane and tail.', 'docs/other-styles/ANIMALS-V2.md', ['bark'], 'Unicorn'],
+  ['trex', 'creatures', 'A cheerful green T. rex with purple stripes, tiny arms, a big head and a cream belly.', 'docs/other-styles/ANIMALS-V2.md', [], 'T. rex'],
+  ['panda', 'creatures', 'A heavy, round panda chewing a sprig of bamboo.', 'docs/other-styles/ANIMALS-V2.md', [], 'Panda'],
+  ['fox', 'creatures', 'A slim orange fox with dark legs, a white chest and a thick white-tipped tail.', 'docs/other-styles/ANIMALS-V2.md', [], 'Fox'],
+  ['wolf', 'creatures', 'A blue-grey wolf with a shaggy ruff, pale legs and light eyes. It howls.', 'docs/other-styles/ANIMALS-V2.md', [], 'Wolf'],
+  ['penguin', 'creatures', 'A small navy penguin in a red scarf. It waddles, flaps and slides on its belly.', 'docs/other-styles/ANIMALS-V2.md', [], 'Penguin'],
+  ['capybara', 'creatures', 'A calm, barrel-shaped capybara with an orange balanced on its head.', 'docs/other-styles/ANIMALS-V2.md', [], 'Capybara'],
+  ['axolotl', 'creatures', 'A smiling pink axolotl with feathery gills and a long flat tail.', 'docs/other-styles/ANIMALS-V2.md', [], 'Axolotl'],
+  ['shiba', 'creatures', 'A tan and cream Shiba dog with a curled tail and a green neckerchief.', 'docs/other-styles/ANIMALS-V2.md', [], 'Shiba dog'],
+  ['orangecat', 'creatures', 'A fat orange tabby cat with a round face and a white muzzle and paws.', 'docs/other-styles/ANIMALS-V2.md', [], 'Fat orange cat'],
+  ['duck', 'creatures', 'A small duck with a glossy green head, a brown chest and a blue wing patch. It quacks.', 'docs/other-styles/ANIMALS-V2.md', [], 'Duck'],
+  ['phoenix', 'creatures', 'A red and gold phoenix with long tail feathers that end in blue eyes. It perches, flies and glides, but does not walk.', 'docs/other-styles/ANIMALS-V2.md', [], 'Phoenix'],
+  ['bison', 'creatures', 'A heavy American bison with a high hump, a shaggy dark front half, a beard and short curved horns.', 'docs/other-styles/ANIMALS-V2.md', [], 'Bison'],
+  ['turkey', 'creatures', 'A round bronze turkey with a blue head, a red wattle and a wide fan of banded tail feathers.', 'docs/other-styles/ANIMALS-V2.md', [], 'Turkey'],
 ];
 
 // ---------- the classic (v1) characters: kept, and listed apart ----------
@@ -301,54 +302,54 @@ const CLASSIC_PEOPLE = [
 ];
 const DRAWN = new Set(['classic-tess', 'classic-kai', 'classic-ren']);
 const CLASSIC_ANIMALS = [
-  ['classic-dog', 'four', 'A medium tan dog with a white blaze and socks, folded dark ears and a teal collar.', 'docs/ANIMALS.md', []],
-  ['classic-cat', 'four', 'A grey tabby with white socks and bib, green eyes and a long ringed tail.', 'docs/ANIMALS.md', []],
-  ['classic-tiger', 'four', 'A heavy striped big cat: burnt-orange coat, white cheek ruff, amber eyes and a black-tipped ringed tail.', 'docs/ANIMALS.md', []],
-  ['classic-lion', 'four', 'A male lion with a tawny coat, a big dark-brown mane and a dark tail tuft.', 'docs/ANIMALS.md', []],
-  ['classic-deer', 'four', 'A white-tailed buck with a warm brown coat, big leaf ears and four-point antlers; the tail flags white when it bolts.', 'docs/ANIMALS.md', ['bark']],
-  ['classic-zebra', 'four', 'A plains zebra: cream coat, black stripes, an upright striped mane and a tufted tail.', 'docs/ANIMALS.md', ['bark']],
-  ['classic-camel', 'four', 'A one-humped dromedary with a sand coat, a long arched neck and a shaggy throat; it paces rather than trots.', 'docs/ANIMALS.md', ['bark', 'wag']],
-  ['classic-elephant', 'four', 'A savanna elephant with warm grey hide, big rose-lined ears, ivory tusks and a trunk on springs.', 'docs/ANIMALS-MORE.md', []],
-  ['classic-bear', 'four', 'A very large dark-brown bear with gentle eyes. It starts lurking in the dark (two glowing eyes): use stand to bring it up.', 'extras/puppets/classic-bear.js', []],
-  ['classic-lamb', 'four', 'A small white lamb with a black face and legs and a tiny bell on a red collar (58 px tall).', 'extras/puppets/classic-lamb.js', []],
-  ['classic-bird', 'other', 'A small songbird with a blue back and an orange breast; hops, flies and sings.', 'extras/puppets/classic-bird.js', []],
-  ['classic-snake', 'other', 'A sand-coloured ground snake with chocolate saddles, a dark cap and a cream belly; no legs.', 'docs/ANIMALS-OTHER.md', []],
-  ['classic-frog', 'other', 'A leaf-green pond frog with olive blotches, a dark eye mask, gold eyes and a throat that swells.', 'docs/ANIMALS-OTHER.md', []],
-  ['classic-monkey', 'other', 'A chestnut monkey with a dark cap, a cream face mask, long arms and a spring-rooted tail.', 'docs/ANIMALS-MORE.md', []],
-  ['classic-eagle', 'other', 'A sea eagle with a dark-brown body and wings, a cream head and tail, a yellow beak and feet; flies and glides.', 'docs/ANIMALS-MORE.md', []],
+  ['classic-dog', 'four', 'A medium tan dog with a white blaze and socks, folded dark ears and a teal collar.', 'docs/other-styles/ANIMALS.md', []],
+  ['classic-cat', 'four', 'A grey tabby with white socks and bib, green eyes and a long ringed tail.', 'docs/other-styles/ANIMALS.md', []],
+  ['classic-tiger', 'four', 'A heavy striped big cat: burnt-orange coat, white cheek ruff, amber eyes and a black-tipped ringed tail.', 'docs/other-styles/ANIMALS.md', []],
+  ['classic-lion', 'four', 'A male lion with a tawny coat, a big dark-brown mane and a dark tail tuft.', 'docs/other-styles/ANIMALS.md', []],
+  ['classic-deer', 'four', 'A white-tailed buck with a warm brown coat, big leaf ears and four-point antlers; the tail flags white when it bolts.', 'docs/other-styles/ANIMALS.md', ['bark']],
+  ['classic-zebra', 'four', 'A plains zebra: cream coat, black stripes, an upright striped mane and a tufted tail.', 'docs/other-styles/ANIMALS.md', ['bark']],
+  ['classic-camel', 'four', 'A one-humped dromedary with a sand coat, a long arched neck and a shaggy throat; it paces rather than trots.', 'docs/other-styles/ANIMALS.md', ['bark', 'wag']],
+  ['classic-elephant', 'four', 'A savanna elephant with warm grey hide, big rose-lined ears, ivory tusks and a trunk on springs.', 'docs/other-styles/ANIMALS-MORE.md', []],
+  ['classic-bear', 'four', 'A very large dark-brown bear with gentle eyes. It starts lurking in the dark (two glowing eyes): use stand to bring it up.', 'characters/animals/classic-bear.js', []],
+  ['classic-lamb', 'four', 'A small white lamb with a black face and legs and a tiny bell on a red collar (58 px tall).', 'characters/animals/classic-lamb.js', []],
+  ['classic-bird', 'other', 'A small songbird with a blue back and an orange breast; hops, flies and sings.', 'characters/animals/classic-bird.js', []],
+  ['classic-snake', 'other', 'A sand-coloured ground snake with chocolate saddles, a dark cap and a cream belly; no legs.', 'docs/other-styles/ANIMALS-OTHER.md', []],
+  ['classic-frog', 'other', 'A leaf-green pond frog with olive blotches, a dark eye mask, gold eyes and a throat that swells.', 'docs/other-styles/ANIMALS-OTHER.md', []],
+  ['classic-monkey', 'other', 'A chestnut monkey with a dark cap, a cream face mask, long arms and a spring-rooted tail.', 'docs/other-styles/ANIMALS-MORE.md', []],
+  ['classic-eagle', 'other', 'A sea eagle with a dark-brown body and wings, a cream head and tail, a yellow beak and feet; flies and glides.', 'docs/other-styles/ANIMALS-MORE.md', []],
 ];
 const IMG = 'docs/img/characters/';
-const KB = f => (fs.statSync(path.join(ROOT, f)).size / 1024).toFixed(1);
+const KB = f => (fs.statSync(repo(f)).size / 1024).toFixed(1);
 const cap = s => s[0].toUpperCase() + s.slice(1);
 
 // ---------- facts read from the files ----------
 function speaks(file) {   // skincheck warns when a skin draws its own head without mouth swaps
-  const r = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools', 'skincheck.cjs'), file], { cwd: ROOT, encoding: 'utf8' });
+  const r = cp.spawnSync(process.execPath, [repo('tools', 'skincheck.cjs'), file], { cwd: ROOT, encoding: 'utf8' });
   if (r.status !== 0) throw Error(file + ' fails skincheck:\n' + r.stdout);
   return !/swaps\.mouth/.test(r.stdout);
 }
 const eng = require('./check.cjs').loadEngine(null);
 if (eng.errors.length) throw Error('library failed to load: ' + JSON.stringify(eng.errors));
 
-const STICK = new Set(['stick', 'stickjobs', 'toon']);   // groups whose guide is docs/STICK.md
+const STICK = new Set(['stick', 'stickjobs', 'toon']);   // groups whose guide is docs/other-styles/STICK.md
 function collect(people, animals, classic) {
   const items = [];
   for (const row of people) {
     const [name, group, title, desc] = row.length > 2 ? row : [row[0], 'people', row[0], row[1]];
-    const file = 'skins/' + name + '.js', talk = speaks(file);
+    const file = real('skins/' + name + '.js'), talk = speaks(file);
     items.push({ name, title, group, person: true, desc, file, kb: KB(file), kind: classic ? (DRAWN.has(name) ? 'drawn' : 'person') : 'v2', talk,
       can: 'Speaking mouths: ' + (talk ? 'yes' : 'no'), use: `actor ${cap(name.replace('classic-', ''))} = skin ${name} at 500`,
-      doc: classic ? 'docs/CHARACTER.md' : STICK.has(group) ? 'docs/STICK.md' : 'docs/PEOPLE.md' });
+      doc: classic ? 'docs/other-styles/CHARACTER.md' : STICK.has(group) ? 'docs/other-styles/STICK.md' : 'docs/other-styles/PEOPLE.md' });
   }
   for (const [name, group, desc, doc, skip, title = name] of animals) {
-    const file = 'extras/puppets/' + name + '.js', pup = eng.lib.puppets[name];
+    const file = 'characters/animals/' + name + '.js', pup = eng.lib.puppets[name];
     if (!pup) throw Error('no puppet ' + name);
     const states = Object.keys(pup.states).filter(s => !skip.includes(s));
     items.push({ name, title, group, desc, file, kb: KB(file), kind: classic ? 'puppet' : 'beast', states, can: states.join(' '),
       use: `puppet ${cap(name.replace('classic-', ''))} = ${name} at 300`, doc });
   }
   for (const it of items) {
-    if (!fs.existsSync(path.join(ROOT, IMG + it.name + '.png'))) throw Error('missing picture ' + IMG + it.name + '.png');
+    if (!fs.existsSync(repo(IMG + it.name + '.png'))) throw Error('missing picture ' + IMG + it.name + '.png');
     it.src = read(it.file);
   }
   return items;
@@ -358,14 +359,15 @@ const POPULAR_GROUPS = [['heroes', 'Heroes and adventure'], ['games', 'Anime and
 const GROUPS = [['people', 'People'], ...POPULAR_GROUPS, ['four', 'Four-legged animals'], ['other', 'Other animals'], ['creatures', 'Creatures']];
 const groupsOf = list => GROUPS.filter(([g]) => list.some(i => i.group === g));
 const peopleIn = list => list.filter(i => i.person).length, animalsIn = list => list.length - peopleIn(list);
-// the scenes a character has, for its link (scenes/index.json)
-const inScenes = new Set(JSON.parse(read('scenes/index.json')).flatMap(s => s.characters));
+// the scenes a character has, for its link (stories/scenes/index.json)
+const inScenes = new Set(JSON.parse(read('stories/scenes/index.json')).flatMap(s => s.characters));
 const by = (g, list = items) => list.filter(i => i.group === g);
 
-// ---------- docs/CHARACTERS.md and docs/CLASSIC.md tables ----------
+// ---------- docs/CHARACTERS.md and docs/other-styles/CLASSIC.md tables ----------
 function table(g, list, withSpeech) {
+  const docs = withSpeech ? '../' : '', up = '../' + docs;   // CLASSIC.md is one folder deeper
   const extra = !by(g, list)[0].person ? 'States' : withSpeech ? 'Speaking' : '';
-  const row = i => `| <a href="../${i.file}"><img src="img/characters/${i.name}.png" width="260" alt="${i.title}"></a> | <a id="${i.name}"></a>${i.title === i.name ? `**${i.name}**` : `**${i.title}**<br>\`${i.name}\``} | ${i.desc} | [\`${i.file}\`](../${i.file}) | ${i.kb} |` +
+  const row = i => `| <a href="${up}${i.file}"><img src="${docs}img/characters/${i.name}.png" width="260" alt="${i.title}"></a> | <a id="${i.name}"></a>${i.title === i.name ? `**${i.name}**` : `**${i.title}**<br>\`${i.name}\``} | ${i.desc} | [\`${i.file}\`](${up}${i.file}) | ${i.kb} |` +
     (extra ? ` ${i.can.replace(/Speaking mouths: /, '')} |` : '');
   return `| Picture | Name | What it is | File | KB |${extra ? ' ' + extra + ' |' : ''}\n| --- | --- | --- | --- | ---: |${extra ? ' --- |' : ''}\n` + by(g, list).map(row).join('\n');
 }
@@ -380,10 +382,10 @@ for (const [g] of groupsOf(items).filter(([g]) => !POPULAR_GROUPS.some(p => p[0]
 md = fill(md, 'popular', POPULAR_GROUPS.map(([g, t]) => `### ${t}\n\n${table(g, items, false)}`).join('\n\n'));
 md = fill(md, 'count', count(items));
 write('docs/CHARACTERS.md', md);
-let old = read('docs/CLASSIC.md');
+let old = read('docs/other-styles/CLASSIC.md');
 for (const [g] of groupsOf(classic)) old = fill(old, 'classic-' + g, table(g, classic, true));
 old = fill(old, 'classic-count', count(classic));
-write('docs/CLASSIC.md', old);
+write('docs/other-styles/CLASSIC.md', old);
 
 // ---------- README: one picture per popular group (skipped when the README has no markers) ----------
 const readme = read('README.md');
@@ -441,7 +443,7 @@ code { font-size:.9em; background:var(--raised); padding:0 4px; border-radius:4p
 const ldOf = o => [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: o.title, description: o.meta, url: shell.url(o.file), isPartOf: { '@id': shell.SITE + '#site' },
   mainEntity: { '@type': 'ItemList', itemListElement: o.list.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.title === i.name ? cap(i.name.replace('classic-', '')) : i.title, url: shell.url(o.file) + '#' + i.name })) } }];
 
-// the cartoon style has its own drawing code (src-cartoon/): its cards show the character sheets
+// the cartoon style has its own drawing code (src/cartoon/): its cards show the character sheets
 const TOON = require('./site/cartoon-data.cjs'), toonCard = (n, t, d, pic) => `<article class="card" data-toon="${n}"><a class="pic" href="../site/img/sheets/cartoon-${pic}.webp"><img src="../site/img/sheets/cartoon-${pic}-small.webp" width="760" height="434" loading="lazy" alt="${esc(t)}: character sheet" style="aspect-ratio:7/4"></a>
 <div class="cap"><h3>${esc(t)}</h3><p>${esc(d)}</p>\n<pre class="use" tabindex="0">${esc(`actor ${n[0].toUpperCase() + n.slice(1)} { who = cartoon ${n} }`)}</pre>\n<div class="btns"><a href="../cartoon/#${n}">Try ${esc(t)} live</a></div></div></article>`;
 const toons = `<section aria-labelledby="h-cartoon"><h2 id="cartoon"><span id="h-cartoon">The cartoon style</span> (${TOON.PEOPLE.length + TOON.ANIMALS.length})</h2>
@@ -461,11 +463,11 @@ ${groupsOf(o.list).map(([g, t]) => `<section aria-labelledby="h-${g}"><h2 id="${
 const SCRIPT = `
 (function(){
 var TASK = {
-  v2: function(n){ return 'read docs/PEOPLE.md, then make a new skin file that has extends: \\'' + n + '\\' and writes only the differences I describe (body, motion, skin, face, hair, hat, wear, shoes). Do not edit the original. Save it as films/<film>/skins/<newname>.js, with the file name, name and key the same word. Check it with node tools/skincheck.cjs, look at it with node tools/cast.cjs, and fix every error before you say it is done.'; },
-  beast: function(n){ return 'read docs/ANIMALS-V2.md, then adapt this animal as I describe. A puppet cannot extend another, so copy the file to films/<film>/puppets/<newname>.js, change the name and the registration key to <newname>, and change only what I describe: v2.palette for colours, the body numbers and v2.head for the shape, and the v2 marking fields. Do not edit the original. Check it with node tools/check.cjs on a film that has the line puppet X = <newname> at 300, look at it with node tools/sheet.cjs, and fix every error before you say it is done.'; },
-  person: function(n){ return 'read docs/CHARACTER.md, then make a new skin file that has extends: \\'' + n + '\\' and overrides only what I describe: palette to recolour, build numbers to change the body (and motion for how it moves), parts for garments and hair (set a part to null to remove it), chains for hair that swings. Do not edit the original. Save it as films/<film>/skins/<newname>.js, with the file name, name and key the same word. Check it with node tools/skincheck.cjs, look at it with node tools/cast.cjs, and fix every error before you say it is done.'; },
-  drawn: function(n){ return 'read docs/CHARACTER.md and docs/RIG.md, then make a new skin file that has extends: \\'' + n + '\\' and overrides only what I describe. This skin draws its own body, so recolour with palette (use the colour names in the file), change the body with proportions, and add or swap garments and hair with parts and chains (set a part to null to remove it). Do not edit the original. Save it as films/<film>/skins/<newname>.js, with the file name, name and key the same word. Check it with node tools/skincheck.cjs, look at it with node tools/cast.cjs, and fix every error before you say it is done.'; },
-  puppet: function(n, doc){ return 'read ' + doc + ' (the animal format), then adapt this puppet as I describe. A puppet cannot extend another, so copy the file to films/<film>/puppets/<newname>.js, change the name and the registration key to <newname>, and change only what I describe: palette for colours, body numbers for the shape, pattern or marks for markings. Do not edit the original. Check it with node tools/check.cjs on a film that has the line puppet X = <newname> at 300, look at it with node tools/sheet.cjs, and fix every error before you say it is done.'; }
+  v2: function(n){ return 'read docs/other-styles/PEOPLE.md, then make a new skin file that has extends: \\'' + n + '\\' and writes only the differences I describe (body, motion, skin, face, hair, hat, wear, shoes). Do not edit the original. Save it as stories/films/<film>/skins/<newname>.js, with the file name, name and key the same word. Check it with node tools/skincheck.cjs, look at it with node tools/cast.cjs, and fix every error before you say it is done.'; },
+  beast: function(n){ return 'read docs/other-styles/ANIMALS-V2.md, then adapt this animal as I describe. A puppet cannot extend another, so copy the file to stories/films/<film>/puppets/<newname>.js, change the name and the registration key to <newname>, and change only what I describe: v2.palette for colours, the body numbers and v2.head for the shape, and the v2 marking fields. Do not edit the original. Check it with node tools/check.cjs on a film that has the line puppet X = <newname> at 300, look at it with node tools/sheet.cjs, and fix every error before you say it is done.'; },
+  person: function(n){ return 'read docs/other-styles/CHARACTER.md, then make a new skin file that has extends: \\'' + n + '\\' and overrides only what I describe: palette to recolour, build numbers to change the body (and motion for how it moves), parts for garments and hair (set a part to null to remove it), chains for hair that swings. Do not edit the original. Save it as stories/films/<film>/skins/<newname>.js, with the file name, name and key the same word. Check it with node tools/skincheck.cjs, look at it with node tools/cast.cjs, and fix every error before you say it is done.'; },
+  drawn: function(n){ return 'read docs/other-styles/CHARACTER.md and docs/other-styles/RIG.md, then make a new skin file that has extends: \\'' + n + '\\' and overrides only what I describe. This skin draws its own body, so recolour with palette (use the colour names in the file), change the body with proportions, and add or swap garments and hair with parts and chains (set a part to null to remove it). Do not edit the original. Save it as stories/films/<film>/skins/<newname>.js, with the file name, name and key the same word. Check it with node tools/skincheck.cjs, look at it with node tools/cast.cjs, and fix every error before you say it is done.'; },
+  puppet: function(n, doc){ return 'read ' + doc + ' (the animal format), then adapt this puppet as I describe. A puppet cannot extend another, so copy the file to stories/films/<film>/puppets/<newname>.js, change the name and the registration key to <newname>, and change only what I describe: palette for colours, body numbers for the shape, pattern or marks for markings. Do not edit the original. Check it with node tools/check.cjs on a film that has the line puppet X = <newname> at 300, look at it with node tools/sheet.cjs, and fix every error before you say it is done.'; }
 };
 function build(card, what){
   var d = card.dataset, n = d.name;
@@ -515,7 +517,7 @@ box.addEventListener('input',find); if(box.value) find();
 const page = o => shell.page({ file: o.file, active: 'characters', title: o.title, desc: o.meta, body: body(o), css: CSS, script: SCRIPT, ld: o.file === 'gallery/characters.html' ? ldOf(o) : [], crumbs: o.crumbs })
   .replace('<!doctype html>\n', () => `<!doctype html>
 <!-- Generated by \`node tools/characters.cjs\` (npm run characters). Do not edit the cards by hand: add or change a character in
-     skins/ or extras/puppets/, its picture in docs/img/characters/, and its line in the roster at the top of tools/characters.cjs, then run it.
+     characters/modern/ or characters/animals/, its picture in docs/img/characters/, and its line in the roster at the top of tools/characters.cjs, then run it.
      Each card embeds the character's whole file; "Copy prompt to customise" builds a prompt for an AI agent from it. -->
 `);
 const BLOB = 'https://github.com/riponcm/CharAI/blob/main/';
@@ -526,13 +528,13 @@ write('gallery/characters.html', page({ file: 'gallery/characters.html', list: i
   steps: '<li>Pick a character. The picture shows it in three to six poses.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li>',
   
   links: `<a href="#cartoon">Cartoon style</a><a href="classic-characters.html">Classic (v1)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/CHARACTERS.md">Catalogue on GitHub</a>`,
-  foot: `People are skins in <code>skins/</code>: write <code>actor Name = skin &lt;name&gt; at 500</code> in any film. Animals are puppets in <code>extras/puppets/</code>: <code>puppet Rex = dog at 300</code>. How to customise one, with tested recipes: <a href="${BLOB}docs/CHARACTERS.md">docs/CHARACTERS.md</a>.` }));
+  foot: `People are skins in <code>characters/modern/</code>: write <code>actor Name = skin &lt;name&gt; at 500</code> in any film. Animals are puppets in <code>characters/animals/</code>: <code>puppet Rex = dog at 300</code>. How to customise one, with tested recipes: <a href="${BLOB}docs/CHARACTERS.md">docs/CHARACTERS.md</a>.` }));
 write('gallery/classic-characters.html', page({ file: 'gallery/classic-characters.html', crumbs: [['Characters', 'gallery/characters.html'], ['Classic characters']], list: classic, h1: 'Classic characters (v1)',
   title: `CharAI classic characters: the ${classic.length} characters from v1`,
   meta: `The ${classic.length} CharAI characters from v1, kept under the names classic-<name> and free to use with credit (CC BY 4.0). Copy a use line or a prompt.`,
   lead: `The ${classic.length} characters from v1. They still work, under the names <code>classic-&lt;name&gt;</code>. For new films use the <a href="characters.html">new look</a>.`,
   steps: '<li>Pick a character.</li><li>Copy the use line into your <code>film.char</code>, or copy the prompt and give it to your AI agent with what you want changed.</li><li>Run <code>node tools/check.cjs films/&lt;name&gt;</code> and look at the result.</li>',
-  links: `<a href="characters.html">New characters</a><a href="cases.html">Motion library (classic)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/CLASSIC.md">docs/CLASSIC.md</a>`,
-  foot: `People: <code>actor Kai = skin classic-kai at 200</code>. Animals: <code>puppet Rex = classic-dog at 300</code>. How to customise one, with six tested recipes: <a href="${BLOB}docs/CLASSIC.md">docs/CLASSIC.md</a>.` }));
+  links: `<a href="characters.html">New characters</a><a href="cases.html">Motion library (classic)</a><a href="index.html">Gallery</a><a href="${BLOB}docs/other-styles/CLASSIC.md">docs/other-styles/CLASSIC.md</a>`,
+  foot: `People: <code>actor Kai = skin classic-kai at 200</code>. Animals: <code>puppet Rex = classic-dog at 300</code>. How to customise one, with six tested recipes: <a href="${BLOB}docs/other-styles/CLASSIC.md">docs/other-styles/CLASSIC.md</a>.` }));
 module.exports = { posters: posters.map(([g, t]) => ({ group: g, title: t, names: by(g).map(i => i.title) })), people: peopleIn(items), animals: animalsIn(items) };
-console.log(`wrote gallery/characters.html, gallery/classic-characters.html, docs/CHARACTERS.md and docs/CLASSIC.md tables (${count(items)} classic: ${classic.length})`);
+console.log(`wrote gallery/characters.html, gallery/classic-characters.html, docs/CHARACTERS.md and docs/other-styles/CLASSIC.md tables (${count(items)} classic: ${classic.length})`);

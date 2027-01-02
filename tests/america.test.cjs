@@ -1,7 +1,7 @@
 // The parts made for the American characters: a straight waist, a long beard, a thing held high, balls that are thrown and dribbled, and the trumpet.
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-for (const a of ['dribble', 'throwball', 'playtrumpet']) Object.assign(globalThis.CharActions = globalThis.CharActions || {}, require(`../actions/${a}.js`).CharActions);
-const P = require('../src/perform.js'), { checkSkinFile } = require('../tools/skincheck.cjs');
+for (const a of ['dribble', 'throwball', 'playtrumpet']) Object.assign(globalThis.CharActions = globalThis.CharActions || {}, require(`../src/actions/${a}.js`).CharActions);
+const P = require('../src/core/perform.js'), { checkSkinFile } = require('../tools/skincheck.cjs');
 const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'america-')), 'sam.js');
 const who = (wear = {}, o = {}) => ({ name: 'sam', look: 'v2', body: { height: 1.75, weight: 0.3 }, skin: '#d99a72', hair: { style: 'short', color: '#5a2f1c' }, wear: { top: { color: '#d8433f', sleeves: 1.8, length: 0 }, legs: { color: '#46558a' }, ...wear }, ...o });
 const check = s => { fs.writeFileSync(file, `(function (g) { (g.CharSkins = g.CharSkins || {}).sam = ${JSON.stringify(s)}; })(typeof self !== 'undefined' ? self : this);`); return checkSkinFile(file); };

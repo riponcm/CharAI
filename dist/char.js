@@ -1293,7 +1293,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefi
 
 // ---- src/body.js ----
 (function (module, exports, require) {
-// Built by tools/human.cjs from src-human/. Edit those files, not this one.
+// Built by tools/human.cjs from src/modern/. Edit those files, not this one.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(() => require('./rig.js')); else root.CharBody = factory(() => root.CharRig); })(typeof self !== 'undefined' ? self : this, function (CharRigRef) {
 'use strict';
 // ===== 1-svg.js =====

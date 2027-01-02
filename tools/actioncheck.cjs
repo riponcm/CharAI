@@ -1,16 +1,17 @@
-// Validate an action file against docs/ACTIONS.md and try it on two bodies.
-// Usage: node tools/actioncheck.cjs actions/<name>.js     (or films/<film>/actions/<name>.js)
+// Validate an action file against docs/other-styles/ACTIONS.md and try it on two bodies.
+// Usage: node tools/actioncheck.cjs src/actions/<name>.js     (or stories/films/<film>/actions/<name>.js)
 // Every message names the field and says what to write. Exit code 1 on errors.
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 
 const LANDMARKS = ['top', 'forehead', 'eye', 'mouth', 'chin', 'ear', 'backhead', 'neck', 'chest', 'belly', 'hip', 'back', 'seat', 'knee', 'ground', 'front', 'up', 'out', 'down', 'wall', 'wallHigh', 'wallLow', 'face', 'shoulder', 'waist', 'side'];
-// on the partner, in a paired action (docs/PAIRS.md)
+// on the partner, in a paired action (docs/other-styles/PAIRS.md)
 const PARTNER = ['head', 'top', 'face', 'shoulder', 'chest', 'belly', 'back', 'waist', 'side', 'hip', 'knee', 'hand', 'arm', 'around', 'front'].map(n => 'partner.' + n);
 const PAIR_TOP = { pair: 1, doc: 1, gap: 1, args: 1, a: 1, b: 1, v2: 1 };
 const PAIR_ROLE = { low: 1, high: 1 };
 const V2_TOP = ['face', 'hats', 'body', 'arms', 'hit', 'apart', 'right', 'release', 'part', 'kneel', 'kneelAt', 'kneelB', 'a', 'b'];   // the version for people with look: 'v2'
 const PAIR_KEY = ['low', 'high', 'give', 'take', 'release', 'catch', 'grab'];
-const HANDS = ['relaxed', 'fist', 'open', 'point', 'grip', 'thumb', 'pinch', 'flat', 'cup', 'curl', 'count1', 'count2', 'count3', 'count4', 'count5'];   // src/rig.js HANDPOSES
+const HANDS = ['relaxed', 'fist', 'open', 'point', 'grip', 'thumb', 'pinch', 'flat', 'cup', 'curl', 'count1', 'count2', 'count3', 'count4', 'count5'];   // src/core/rig.js HANDPOSES
 const POSES = ['stand', 'sit', 'kneel', 'squat', 'lie', 'heels'];
 const MOODS = ['neutral', 'happy', 'excited', 'scared', 'surprised', 'determined', 'sad', 'angry', 'tired', 'proud', 'shy'];
 const TOP = { channel: 1, depth: 1, doc: 1, args: 1, keys: 1, planted: 1, end: 1, loop: 1, travel: 1, anticipation: 1, settle: 1, overlap: 1, face: 1, hold: 1, release: 1, blendIn: 1, back: 1, name: 1, contact: 1, air: 1, height: 1, step: 1, wall: 1, from: 1 };
@@ -25,7 +26,7 @@ function check(file) {
   const g = { CharActions: {} };
   g.self = g;
   try { vm.runInNewContext(fs.readFileSync(file, 'utf8'), g, { filename: file }); }
-  catch (e) { E(`the file does not load: ${e.message}. Check brackets and commas; start from an example in docs/ACTIONS.md.`); return out; }
+  catch (e) { E(`the file does not load: ${e.message}. Check brackets and commas; start from an example in docs/other-styles/ACTIONS.md.`); return out; }
   const names = Object.keys(g.CharActions);
   if (!names.length) { E(`the file registers no action. Write (g.CharActions = g.CharActions || {}).${name} = { ... }.`); return out; }
   if (!g.CharActions[name]) E(`the file registers '${names[0]}' but is called ${name}.js; the name and the file must match.`);
@@ -110,9 +111,9 @@ function check(file) {
   function tryIt(a) {
     if (a.pair) {
       try {
-        const root = path.join(__dirname, '..'), { loadEngine } = require(path.join(root, 'tools', 'check.cjs'));
+        const root = path.join(__dirname, '..'), { loadEngine } = require(repo('tools', 'check.cjs'));
         vm.runInThisContext(fs.readFileSync(file, 'utf8'), { filename: file });
-        const eng = loadEngine(path.join(root, 'films', 'cast'));
+        const eng = loadEngine(repo('stories/films', 'cast'));
         for (const [p, q] of [['tot', 'vera'], ['vera', 'tot'], ['gramps', 'baker']]) {
           const F = eng.CharStage.compile(eng.CharScript.parse(`film "t" 20s
 stage width=4000 ground=600 scale=60
@@ -129,7 +130,7 @@ actor B = skin ${q} at 1000 facing left
     try {
       globalThis.self = globalThis;
       const root = path.join(__dirname, '..');
-      const P = require(path.join(root, 'src', 'perform.js')), m = require(path.join(root, 'skins', 'mannequin.js'));
+      const P = require(repo('src/core', 'perform.js')), m = require(repo('skins', 'mannequin.js'));
       vm.runInThisContext(fs.readFileSync(file, 'utf8'), { filename: file });
       for (const b of [{ heads: 2.3 }, { heads: 7.6, belly: 0.5 }]) {
         const sk = Object.assign({}, m, { build: b }), pf = P.compile(sk, [{ t: 0.2, action: name }], { ground: 500, x: 400, scale: 50 });
@@ -142,7 +143,7 @@ actor B = skin ${q} at 1000 facing left
 
 if (require.main === module) {
   const file = process.argv[2];
-  if (!file) { console.error('usage: node tools/actioncheck.cjs actions/<name>.js'); process.exit(2); }
+  if (!file) { console.error('usage: node tools/actioncheck.cjs src/actions/<name>.js'); process.exit(2); }
   const out = check(path.resolve(file)), errs = out.filter(l => l.startsWith('ERROR')).length, warns = out.length - errs;
   console.log(path.relative(process.cwd(), file) + '\n' + out.map(l => '  ' + l).join('\n') + (out.length ? '\n' : '') +
     (errs ? `FAIL: ${errs} error(s), ${warns} warning(s). Fix the errors and run actioncheck again.` : `OK: 0 errors, ${warns} warning(s). Look at it: node tools/action.cjs ${path.basename(file, '.js')} out.png --skin=${/pair: *true/.test(fs.readFileSync(file, 'utf8')) ? 'captain+tot,vera+skye' : 'tot,baker,vera'}`));

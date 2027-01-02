@@ -1,11 +1,12 @@
 // People stand and walk like people: ear, shoulder, hip, knee and ankle near one upright line, legs almost straight.
 // Measured on the joints as drawn (the _marks hook), not on the pose numbers.
+const { filesIn } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
 const { CharScript, CharStage, lib } = loadEngine();
 const Rig = globalThis.CharRig, Body = globalThis.CharBody;
 
-const people = fs.readdirSync(path.join(ROOT, 'skins')).filter(f => f.endsWith('.js') && !/^classic/.test(f)).map(f => f.slice(0, -3));
+const people = filesIn('skins').filter(f => f.endsWith('.js') && !/^classic/.test(f)).map(f => f.slice(0, -3));
 const ALWAYS = ['kai', 'vera', 'gran', 'oldman', 'otto', 'bigman', 'tot', 'wizard', 'stickman', 'krishna'];
 const picked = people.filter((n, i) => ALWAYS.includes(n) || i % 6 === 0);
 const len = v => Math.hypot(...v), sub = (a, b) => a.map((v, i) => v - b[i]);

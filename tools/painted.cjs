@@ -6,13 +6,14 @@
 //        node tools/painted.cjs render <film.char> <out.mp4>                 the whole film (ffmpeg must be on PATH)
 // Options: --people=<folder of person .json files> --fps=30 --size=1920x1080 --background=hills|paper|none|#rrggbb --from=0 --to=<end>
 //          --blur (motion blur of a film camera, render only; --blur=90 for a shorter shutter) --pages=3 (browser pages at work with --blur)
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process'), ROOT = path.resolve(__dirname, '..');
 const args = process.argv.slice(2), opt = Object.fromEntries(args.filter(a => a.startsWith('--')).map(a => { const [k, ...v] = a.slice(2).split('='); return [k, v.join('=') || '1']; })), [cmd, ...rest] = args.filter(a => !a.startsWith('--'));
 const readPerson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { throw Error(f + ' is not valid JSON: ' + e.message); } };
 const stop = m => { console.error(m); process.exit(1); };
 async function open(people) {
   const b = await require('./render.cjs').launch(), p = await b.newPage(); p.on('pageerror', e => console.error('page: ' + e.message));
-  await p.setContent('<!doctype html><body style="margin:0"><canvas id="c"></canvas>'); for (const f of ['char.js', 'char-painted.js']) await p.addScriptTag({ path: path.join(ROOT, 'dist', f) });
+  await p.setContent('<!doctype html><body style="margin:0"><canvas id="c"></canvas>'); for (const f of ['char.js', 'char-painted.js']) await p.addScriptTag({ path: repo('dist', f) });
   if (opt.blur) await p.evaluate(require('./blur.cjs').inPage); await p.evaluate(list => { for (const w of list) CharPainted.add(w); }, people); return { b, p };
 }
 const extra = () => opt.people ? fs.readdirSync(opt.people).filter(f => f.endsWith('.json')).map(f => readPerson(path.join(opt.people, f))) : [];

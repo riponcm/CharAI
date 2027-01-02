@@ -1,6 +1,7 @@
 // A short mark for a picture of the cartoon style, made without a browser: how many drawing calls it has, the sum of all their numbers, and its colours.
 // If an old picture changes, its mark changes. tests/cartoon-rig.test.cjs compares the marks with tests/data/cartoon-old.json.
 // Usage: node tools/cartoon-marks.cjs <engine folder>      writes that file again, from the engine whose pictures are the right ones
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), ROOT = path.resolve(__dirname, '..');
 let n = 0, sum = 0, col = 0;
 const num = v => { if (typeof v === 'number') { if (!Number.isFinite(v)) throw Error('a number that is not a number'); sum += v * (1 + (n % 7)); } }, call = a => { n++; a.forEach(num); }, text = v => { if (typeof v === 'string') for (let i = 0; i < v.length; i++) col = (Math.imul(col, 31) + v.charCodeAt(i)) >>> 0; };
@@ -19,5 +20,5 @@ module.exports = { setup, marks, canvas, firstBody, FIRST };
 if (require.main === module) {
   const dir = process.argv[2]; if (!dir) { console.error('node tools/cartoon-marks.cjs <engine folder>'); process.exit(1); }
   setup(); const C = require(path.resolve(dir, 'dist/char-cartoon.js')), list = require('./cartoon-same.cjs').scenes(C, path.resolve(dir)).map(([s, t]) => { const ts = t.length > 6 ? t.filter((_, i) => i % 6 === 1) : t.length > 2 ? [t[0], t[t.length >> 1]] : t; return [s, ts, marks(C, s, ts)]; });
-  fs.mkdirSync(path.join(ROOT, 'tests/data'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'tests/data/cartoon-old.json'), '[\n' + list.map(l => JSON.stringify(l)).join(',\n') + '\n]\n'); console.log(list.reduce((a, l) => a + l[1].length, 0) + ' pictures of ' + list.length + ' scenes');
+  fs.mkdirSync(repo('tests/data'), { recursive: true }); fs.writeFileSync(repo('tests/data/cartoon-old.json'), '[\n' + list.map(l => JSON.stringify(l)).join(',\n') + '\n]\n'); console.log(list.reduce((a, l) => a + l[1].length, 0) + ' pictures of ' + list.length + ' scenes');
 }

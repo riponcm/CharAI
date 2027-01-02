@@ -1,8 +1,8 @@
 // Numeric gait tests for char-lab experiment A. Run: node --test tests/gait.test.cjs
 const test = require('node:test');
 const assert = require('node:assert');
-const CharRig = require('../src/rig.js');
-const CharGait = require('../src/gait.js');
+const CharRig = require('../src/core/rig.js');
+const CharGait = require('../src/core/gait.js');
 
 const ch = CharRig.defaultCharacter();
 const pr = ch.proportions;

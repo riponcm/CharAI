@@ -2,12 +2,13 @@
 //   const { page } = require('./site/shell.cjs')
 //   page({ file: 'guide/speech.html', title, desc, active: 'guide', body, ld: [...], crumbs: [['Guide', 'guide/'], ['Speech']] })
 // `file` is the path from the repository root; relative links and the canonical address come from it.
+const { repo, ROOT, address } = require('../paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const root = path.join(__dirname, '..', '..');
+const root = ROOT;
 const SITE = 'https://charai.dev/', GH = 'https://github.com/riponcm/CharAI';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const NAV = [['playground', 'playground/', 'Playground'], ['characters', 'gallery/characters.html', 'Characters'], ['cartoon', 'cartoon/', 'Cartoon'], ['painted', 'painted/', 'Painted'], ['scenes', 'gallery/scenes.html', 'Scenes'], ['films', 'watch/', 'Films'], ['guide', 'guide/', 'Guide']];
-const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
+const ver = f => crypto.createHash('sha1').update(fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 const up = file => '../'.repeat(file.split('/').length - 1);
 const url = file => SITE + file.replace(/(^|\/)index\.html$/, '$1');
 const jsonld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
@@ -71,15 +72,15 @@ function charHtml(src) {
 const code = (html, label = 'Copy') => `<div class="s-code"><pre tabindex="0"><code>${html}</code></pre><button type="button" class="s-copy">${label}</button></div>`;
 // Writes only when the text changed, and keeps the file's own line endings.
 function write(file, text) {
-  const f = path.join(root, file), old = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null, s = old && old.includes('\r\n') ? text.replace(/\r?\n/g, '\r\n') : text;
+  const f = repo(file), old = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null, s = old && old.includes('\r\n') ? text.replace(/\r?\n/g, '\r\n') : text;
   if (old === s) return false; fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); return true;
 }
 // Picture addresses in a Markdown file made absolute, on the website. GitHub's own file server refuses some requests
 // when a page asks for many pictures (503 "max_conn reached") and visitors see broken ones. Links stay relative.
 const sitePics = (md, file) => md.replace(/\b(src|srcset)="(?!https?:|data:)([^"]+)"/g, (_, k, u) => {
   const p = path.posix.normalize(path.posix.join(path.posix.dirname(file), u));
-  if (!fs.existsSync(path.join(root, p))) throw Error(file + ' shows a picture that is not in the repository: ' + u);
-  return `${k}="${SITE}${p}"`;
+  if (!fs.existsSync(repo(p))) throw Error(file + ' shows a picture that is not in the repository: ' + u);
+  return `${k}="${SITE}${address(p)}"`;
 });
 
 module.exports = { sitePics, root, SITE, GH, NAV, esc, up, url, head, header, footer, page, charHtml, code, write, jsonld };

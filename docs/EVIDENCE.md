@@ -30,7 +30,7 @@ The agents worked from the documents without reading engine code. All eight pass
 
 ## 2. What an action costs
 
-36 actions were written by Claude Sonnet from `docs/ACTIONS.md` alone: about 8,200 tokens and 9 seconds each, 0.4 to 0.7 KB per action. All passed the action checker.
+36 actions were written by Claude Sonnet from `docs/other-styles/ACTIONS.md` alone: about 8,200 tokens and 9 seconds each, 0.4 to 0.7 KB per action. All passed the action checker.
 
 | Rating of the 36 | Good | Acceptable | Poor | Not viewed |
 | --- | --- | --- | --- | --- |
@@ -143,7 +143,7 @@ These break-evens cover the early engine only. The later stages added far more b
 - The 15 animals and the two-character actions needed new engine code and were made by Claude Opus. The animals were not counted separately; the two-character and animal-encounter work was at least 939,000 Opus tokens and 447,000 Sonnet tokens.
 - Live speed at 1280x720 on an RTX 4060: one person about 65 frames a second, two 29, three 22. Slower computers will do worse. Rendered videos are not affected.
 
-**A one-minute film that reuses characters.** "Mia and Rex" (`media/mia-and-rex.mp4`, scripts in `films/mia-and-rex/`): 61 seconds, 12 scenes, six library characters, nothing new drawn. Claude Sonnet, one agent, one run, given the skill and a short description of the story.
+**A one-minute film that reuses characters.** "Mia and Rex" (`media/mia-and-rex.mp4`, scripts in `stories/films/mia-and-rex/`): 61 seconds, 12 scenes, six library characters, nothing new drawn. Claude Sonnet, one agent, one run, given the skill and a short description of the story.
 
 | Measure | Result |
 | --- | --- |

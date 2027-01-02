@@ -1,13 +1,14 @@
 // A strip of an action (or a short sequence) on one or more bodies, optionally in several moods.
 // Usage: node tools/action.cjs <action> out.png [--skin=kai,vera,baker] [--mood=sad,angry] [--n=8] [--args="to=1400"]
 //                              [--film=<film>] [--fixed] [--props=box@900,chair@1100] [--hold=loaf] [--zoom=1.4 --at=840]
-//   --skin=a+b plays a paired action (docs/PAIRS.md) with A on the left and B on the right; with= is added.
+//   --skin=a+b plays a paired action (docs/other-styles/PAIRS.md) with A on the left and B on the right; with= is added.
 //   <action>: a name (bow), a call (walk(to=1400)), or calls joined with ';' that play one after another
-//   (walk(to=1300); wave(); sit()). Skins are names or paths; a name is looked up in --film, then skins/, then films/*/skins/; actions in actions/ and
+//   (walk(to=1300); wave(); sit()). Skins are names or paths; a name is looked up in --film, then skins/, then stories/films/*/skins/; actions in actions/ and
 //   in the film folder of each skin used (or --film=<film>), so a film's own actions can be previewed.
 //   Each row is one body (in one mood) followed by a close camera, or with --fixed a still camera so
 //   travel shows. A declared wall or step (action options) is drawn as a grey shape. Nothing is written
 //   if the script or the action has errors.
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), url = require('node:url');
 const { loadEngine, build, ROOT } = require('./check.cjs');
 const { launch } = require('./render.cjs');
@@ -22,16 +23,16 @@ const { launch } = require('./render.cjs');
   const rowSpecs = String(opt.skin || 'mannequin').split(',').map(s => s.trim()).filter(Boolean).map(s => s.split('+').map(q => q.trim()).filter(Boolean));
   const found = [].concat(...rowSpecs).map(s => F.find(s) || s);
   const bad = found.find(f => typeof f === 'string');
-  if (bad) { console.error(`no skin '${bad}' in --film, skins/ or films/*/skins/ (a path works too)`); process.exit(2); }
+  if (bad) { console.error(`no skin '${bad}' in --film, characters/modern/ or stories/films/*/skins/ (a path works too)`); process.exit(2); }
   for (const f of found) if (f.warn) console.warn('note: ' + f.warn);
   const skins = rowSpecs.map(r => r.map(s => F.find(s).name).join('+'));
   const moods = opt.mood ? String(opt.mood).split(',').map(s => s.trim()) : [''];
   const n = Math.max(2, +(opt.n || 8)), cellH = 260, cellW = cellH, crop = { x: 640 - 360, y: 0, width: 720, height: 720 };
   const calls = act.split(';').map(s => s.trim()).filter(Boolean).map((c, i) => c.includes('(') ? c : `${c}(${i === 0 && opt.args ? opt.args : ''})`);
-  const tmp = path.join(ROOT, 'films', `.action-${process.pid}`);
+  const tmp = repo('stories/films', `.action-${process.pid}`);
   fs.mkdirSync(path.join(tmp, 'skins'), { recursive: true });
   fs.mkdirSync(path.join(tmp, 'actions'), { recursive: true });
-  const actionDirs = new Set(opt.film ? [path.join(ROOT, 'films', String(opt.film), 'actions')] : []);
+  const actionDirs = new Set(opt.film ? [repo('stories/films', String(opt.film), 'actions')] : []);
   const cleanup = () => fs.rmSync(tmp, { recursive: true, force: true });
   for (const { name, file: f } of found) if (!F.isRoot(f)) {
     fs.copyFileSync(f, path.join(tmp, 'skins', name + '.js'));

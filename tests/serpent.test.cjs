@@ -1,9 +1,10 @@
-// node --test tests/serpent.test.cjs : the legless body (src/serpent.js) and the snake puppet.
+// node --test tests/serpent.test.cjs : the legless body (src/core/serpent.js) and the snake puppet.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
-const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'demo'));
+const { CharScript, CharStage, lib } = loadEngine(repo('stories/films', 'demo'));
 const S = globalThis.CharSerpent;
 const snake = () => lib.puppets['classic-snake'];
 

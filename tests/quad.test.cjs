@@ -1,10 +1,11 @@
-// node --test tests/quad.test.cjs : the four-legged rig (src/quad.js) and the dog, cat and bird puppets.
+// node --test tests/quad.test.cjs : the four-legged rig (src/core/quad.js) and the dog, cat and bird puppets.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const fs = require('node:fs');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
-const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'demo'));
+const { CharScript, CharStage, lib } = loadEngine(repo('stories/films', 'demo'));
 const Q = globalThis.CharQuad;
 const NAMES = ['NF', 'FF', 'NH', 'FH'];   // near = the animal's right side, far = its left
 
@@ -80,7 +81,7 @@ test('a move that follows another keeps its speed (walk -> trot does not stop)',
 
 test('same frame for any seek order (animal cases)', () => {
   for (const name of ['case-animal-dog-trot', 'case-animal-dog-bark', 'case-animal-cat-stretch', 'case-animal-bird-hop', 'case-animal-tiger-stalk', 'case-animal-deer-graze', 'case-animal-tiger-deer-chase']) {
-    const src = fs.readFileSync(path.join(ROOT, 'films', name, 'film.char'), 'utf8');
+    const src = fs.readFileSync(repo('stories/films', name, 'film.char'), 'utf8');
     const a = CharStage.compile(CharScript.parse(src), lib), b = CharStage.compile(CharScript.parse(src), lib);
     const times = [0, 0.6, 1.33, 2.1, 2.95, 3.7, 4.4, 4.97];
     const fwd = times.map(t => a.frame(t));

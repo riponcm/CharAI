@@ -1285,7 +1285,7 @@ var G = typeof globalThis !== "undefined" ? globalThis : self;
 });
 }).call(G);
 (function (module, exports, require) {
-// Built by tools/human.cjs from src-human/. Edit those files, not this one.
+// Built by tools/human.cjs from src/modern/. Edit those files, not this one.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(() => require('./rig.js')); else root.CharBody = factory(() => root.CharRig); })(typeof self !== 'undefined' ? self : this, function (CharRigRef) {
 'use strict';
 // ===== 1-svg.js =====
@@ -23546,12 +23546,12 @@ return { prepare, draw, specOf, quad: drawQuad, wild: drawWild, gait: G2, hair: 
 /*! CharAI painted people | https://github.com/riponcm/CharAI
  * Copyright 2026 riponcm and the CharAI contributors | code: Apache License 2.0, people: CC BY 4.0
  * Apps that include this file must keep this notice. */
-/* An add-on: load char.js first. Built by tools/painted-build.cjs from src-painted/. */
+/* An add-on: load char.js first. Built by tools/painted-build.cjs from src/painted/. */
 (function (root) {
 if (!root.CharStage && typeof require === 'function') require('./char.js');
 if (!root.CharStage) throw Error('char-painted.js needs char.js: load char.js first');
 const CharStage = root.CharStage, CharPerform = root.CharPerform;
-// the extra actions (actions/*.js), kept to ourselves: a film page that uses CharActions is left as it was
+// the extra actions (src/actions/*.js), kept to ourselves: a film page that uses CharActions is left as it was
 const HAD = root.CharActions; root.CharActions = {};
 ;(function (g) { (g.CharActions = g.CharActions || {}).armscrossed = {
   channel: 'arms', depth: { cross: 1 }, doc: 'cross the arms and hold', contact: true, hold: 2, release: 0.5,
@@ -24611,7 +24611,7 @@ const HAD = root.CharActions; root.CharActions = {};
     { t: 2.4, lean: 3, bend: 6, head: 8, chest: 0.97, rise: 0, mouth: null, armNear: [10, 20, 0], armFar: [10, 20, 0] },
   ] }; })(typeof self !== 'undefined' ? self : this);
 const ACTS = root.CharActions; if (HAD) root.CharActions = HAD; else delete root.CharActions;
-// ---- src-painted/1-brush.js ----
+// ---- src/painted/1-brush.js ----
 // The paint box: hand-cut edges, tapering lines, dry brush, folds. X is the canvas context being painted on.
 // Every skin tone goes through PAL while a hand is painted. The hook sits on our own contexts only, never on the page's.
 let PAL = null; const own = c => { if (c && !c._painted) { for (const p of ['fillStyle', 'strokeStyle']) { const d = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(c), p); if (!d || !d.set) continue; Object.defineProperty(c, p, { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, PAL && typeof v === 'string' ? PAL(v) : v); } }); } Object.defineProperty(c, '_painted', { value: 1 }); } return c; };
@@ -24691,7 +24691,7 @@ const glow = (x, y, r, c, a) => { const gr = X.createRadialGradient(x, y, 0, x, 
 // a cloth fold: a dark wedge that starts wide at a pinch and dies out, with a light edge beside it
 const fold = (p, w, dark, lite) => { ink(p, w, dark, { t0: .75, t1: .02, peak: .12, wob: 1 }); if (lite) ink(p.map(a => [a[0] + w * .42, a[1] - w * .5]), w * .5, lite, { t0: .3, t1: .02, peak: .25, a: .75, wob: .8 }); };
 
-// ---- src-painted/2-hands.js ----
+// ---- src/painted/2-hands.js ----
 // The locked CharAI hand, seen from any side. Do not change its shape.
 const HandLib = (function () { let g, cam = { s: 875 }, sP = 1, cP = 0, sT = 0, cT = 1, O = [0, 0]; const C = { skin: '#c67a52', nail: '#eab391' }, LW = () => 3.0;
 // Drawing kit shared by the concept films (taken from concept.html). The page sets up: Q, W, H, g, scr, scrC, C.
@@ -24915,7 +24915,7 @@ return { H3, mixH, arm(ctx, o) { g = ctx; const y = (o.yaw === undefined ? 78 : 
   g.save(); g.lineJoin = 'round'; g.strokeStyle = '#4a1f26'; g.lineWidth = 6; all.forEach(p => g.stroke(p)); g.translate(-1.4, 1.4); all.forEach(p => g.stroke(p)); g.restore(); g.fillStyle = C.skin; all.forEach(p => g.fill(p)); hd.details();
   crescent(all, 15, -7, '#a8604e', .5, 'multiply'); crescent(all, 7, -3.5, '#8a4538', .6); crescent(all, -5, 3.5, '#f0b283', .7); if (o.dark) crescent(all, 999, 0, '#3a2040', o.dark); return { all, wr: pj(wr), el: pj(el), F, pt: (x, y, z) => pj(F.o.map((v, q) => v + k * (x * F.x[q] + y * F.y[q] + z * F.z[q]))) }; } }; })();
 
-// ---- src-painted/3-kit.js ----
+// ---- src/painted/3-kit.js ----
 // Measures, the camera, and shapes that keep the same edge from frame to frame.
 const D = Math.PI / 180, ANK = 0.08, BALL = 0.125;   // ankle height and ball of the foot, metres
 function footFrame(l, i) {
@@ -24990,7 +24990,7 @@ form([[508, 430], [530, 396], [560, 386], [596, 430], [640, 388], [676, 392], [6
 
 } };
 
-// ---- src-painted/4-paint.js ----
+// ---- src/painted/4-paint.js ----
 // The painter: reads a person (body, skin, face, hair, wear) and the solved joints, paints the figure.
 let CV = null, MELT = null;   // the canvas being painted, and a spare one for the turn of the head
 const TW = { d: '#5b2a30', s: '#8a4538', b: '#c67a52', l: '#e6a273', h: '#f6c795', r: '#cf5440' }, mulc = (c, k) => '#' + hex(c).map((v, i) => Math.round(clamp(v * k[i], 0, 255)).toString(16).padStart(2, '0')).join(''), lumi = a => .3 * a[0] + .59 * a[1] + .11 * a[2];
@@ -25162,7 +25162,7 @@ function figure(t) {
   function OVER(side, a) { const o = X, L = MELT = MELT || document.createElement('canvas'); if (L.width !== CV.width || L.height !== CV.height) { L.width = CV.width; L.height = CV.height; } X = own(L.getContext('2d')); X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, L.width, L.height); X.setTransform(o.getTransform()); HEAD(side); X = o; X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = a; X.drawImage(L, 0, 0); X.restore(); }
 }
 
-// ---- src-painted/4-rear.js ----
+// ---- src/painted/4-rear.js ----
 // The body from behind: what the clothes look like from the back. figure() hands over its measures (o) and calls these one by one.
 function rearParts(o) {
   const { q, w, m, k, wr, R, VIS, PD, part, tag, surf, surf3, ring, ch, LP, LD, drape, cD, dr, lag, ph, W0, TR, TRAP, bodyC, brush, FAR, nk } = o, r0 = m.AT, shW = m.dims.shW;
@@ -25231,7 +25231,7 @@ function rearParts(o) {
   };
 }
 
-// ---- src-painted/5-parts.js ----
+// ---- src/painted/5-parts.js ----
 // Hair, hats and the parts of the face that change from person to person.
 // Hair, hats, beards and small face things for painted people. Head space: x right, y down, face from the front is centred on x = 8,
 // top of the skull y = -150, brows -30, eyes 5, chin 110. From the side the face looks right: nose x = 98, ear x = -22, back of the head x = -105.
@@ -25297,7 +25297,7 @@ function FACEBITS_S(H) { const { FC, EY, fix, cy } = H; if (FC.bindi) fix(() => 
   if (FC.earring) fix(() => form(Array.from({ length: 10 }, (_, i) => [-26 + 7 * Math.cos(i * TAU / 10), 46 + 9 * Math.sin(i * TAU / 10)]), { c: FC.earring, w: 2.4, grain: 0 }));
   if (FC.glasses) fix(() => { const g = FC.glasses, y = cy(5 + EY.y), P = Array.from({ length: 20 }, (_, i) => { const a = i * TAU / 20; return [60 + 15 * Math.cos(a), y + 25 * EY.size * Math.sin(a)]; }); X.save(); X.globalAlpha *= .16; X.fillStyle = '#eaf6ff'; X.fill(path(P)); X.restore(); ink([...P, P[0], P[1]], 4.6, g, { t0: .9, t1: .9, wob: .3 }); ink([[46, y - 5], [10, y - 8], [-22, y - 4], [-30, y + 10]], 4.6, g, { t0: .8, t1: .6 }); ink([[74, y - 4], [80, y - 7]], 4.6, g, { t0: .8, t1: .8 }); }); }
 
-// ---- src-painted/6-head.js ----
+// ---- src/painted/6-head.js ----
 // The head: front, three-quarter and side.
 // the head, drawn again for every frame. p: yaw (degrees from the still picture), tilt, dy, blink, look [x, y], brow, smile, wind, drag, t
 const ez = u => { u = clamp(u); return u * u * (3 - 2 * u); };
@@ -25462,7 +25462,7 @@ function drawHead(p) { const LP = A.who.face.lips ? [mulc(A.who.face.lips, [.72,
   X.restore();
 }
 
-// ---- src-painted/6-rear.js ----
+// ---- src/painted/6-rear.js ----
 // The head from behind. The skull is a round body in space, so hair, hats, ears and ties keep their place while the head turns.
 // B: 0 = straight from behind, 40 = three-quarter from behind (the face looks away to the right), 90 = the side drawing.
 // Head space: x right, y down, as in 6-head.js. In space: f forward (nose 98, back of the head -105), z his right side (+) or left (-), y down.
@@ -25548,7 +25548,7 @@ function rearHead(p, stage) {
   X.restore();
 }
 
-// ---- src-painted/7-joints.js ----
+// ---- src/painted/7-joints.js ----
 // Takes the joints CharAI solved for every frame and makes them right for a painted person: posture, arms, turning, waving, ways to stand.
 const FPS = 60, PX = 300, ik2 = (S, T, a, b, pole) => { const d = sub(T, S), L0 = Math.hypot(...d), L = Math.min(L0, (a + b) * .997), n = d.map(v => v / L0), m = (a * a - b * b + L * L) / (2 * L), h = Math.sqrt(Math.max(0, a * a - m * m)), kd = pole.reduce((s, v, i) => s + v * n[i], 0), k = nrm(pole.map((v, i) => v - kd * n[i])); return [S.map((v, i) => v + n[i] * m + k[i] * h), S.map((v, i) => v + n[i] * L)]; };
 const headOf = v => v < .45 ? lerp(10, 50, v / .45) : lerp(50, 90, (v - .45) / .55); AWAY = z => z ? 8 / (8 + Math.max(-5, z)) : 1, psiOf = o => { const b = o.pose.back || 0; return b > 0 ? (b < .45 ? lerp(10, -50, b / .45) : lerp(-50, -90, (b - .45) / .55)) : headOf(o.VW); }; let GOT = {};   // AWAY: how small somebody gets who walked z metres away (the camera stands 8 m off)
@@ -25608,7 +25608,7 @@ function toQ(o, w, lag) { if (o.q) return o.q; const m = w.m, k = m.k, off = p =
   if (o.psi < 0) { const a = o.psi * D2, c = Math.cos(a), s = Math.sin(a), sx = p => p[0] * c - p[2] * s, dz = p => p[0] * s + p[2] * c; q.hid = q.arms.map((r, i) => { const u = clamp((r.wr[1] - q.P.y) / (q.head[1] - q.P.y), -.3, 1), b = [lerp(q.P.x, q.head[0], u), 0, lerp(0, q.head[2], u)]; if (RUN(i)) return o.stride.arms[i] > -.6; return dz(r.wr) < dz(b) - lerp(.10, .03, clamp(u * 3)) * k && Math.abs(sx(r.wr) - sx(b)) < lerp(.20 * m.wf, .15, u) * k; }); }
   return o.q = q; }
 
-// ---- src-painted/8-check.js ----
+// ---- src/painted/8-check.js ----
 // Checks a painted person. Every mistake is named, with the words or numbers that are allowed.
 const check = (() => {
 const hexOk = v => /^#[0-9a-f]{6}$/i.test(v);
@@ -25627,7 +25627,7 @@ function check(o) {
   walk(o, SCHEMA, n, bad); return bad; }
 return check; })();
 
-// ---- src-painted/9-api.js ----
+// ---- src/painted/9-api.js ----
 // The public part: CharPainted.film(script) solves a .char script with painted people, draw(canvas, t) paints one moment.
 const PEOPLE = {}, METRE = 300, SCALE = 98.58;   // in a painted script 300 stage units are one metre
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -28868,7 +28868,8 @@ const wB = { o: toB(wm.o), c: dirB(wm.c) }, hA = R.bestHold(A, bodyA(T.out), 'R'
 const a = R.action(A, { side: 'R', kind, opt, body: bodyA, held: [-1, T.let], before: wm, near: -1, keys: [{ t: 0, on: near, phi: hN, shape: GA.shape }, { t: T.out, on: wm, phi: hA, shape: GA.shape, bump: [0, 6, 14] }, { t: T.grab + .1, on: wm, phi: hA, shape: GA.shape }, { t: T.let, on: wm, phi: hA, shape: GA.open, fl: .03 }, { t: T.let + .22, on: wm, phi: hA, off: [-34, 0, -8], shape: GA.open }, { t: T.end, pose: restA, shape: 'rest', bump: [10, 10, 0] }] });
 const b = R.action(B_, { side: 'R', kind, opt, more: () => ({ flip: 1 }), body: bodyB, held: [T.let, 1e9], before: wB, near: -1, keys: [{ t: 0, pose: restB, shape: 'rest' }, { t: .45, pose: restB, shape: 'rest' }, { t: T.reach, on: wB2, phi: hB, off: [-30, 0, -8], shape: GB.open, free: 1, bump: [10, 8, 0] }, { t: T.grab - .12, on: wB2, phi: hB, shape: GB.open }, { t: T.grab, on: wB2, phi: hB, shape: GB.shape, fl: .02 }, { t: T.let + .1, on: wB2, phi: hB, shape: GB.shape }, { t: T.back, on: nearB, phi: o.phiEnd ?? hE, shape: GB.shape, bump: [0, 6, 10] }, { t: T.end, on: nearB, phi: o.phiEnd ?? hE, shape: GB.shape }] });
 return { a: a.at, b: b.at, secs: T.end, T, gap, holder: t => t < T.let ? 'A' : 'B' }; };
-const BOXES = new WeakMap(); R.headBox = (spec, yaw = 0, el = .10) => { const B = R.build(spec), m = BOXES.get(spec) || new Map(), key = Math.round(yaw) + '/' + el.toFixed(2); BOXES.set(spec, m); if (m.has(key)) return m.get(key); const J = R.bones(spec, {}), P = R.view(yaw, el), h = P(J.head), k = .25, w = Math.ceil(B.H * 1.1 * k), top = Math.ceil(B.hh * 1.5 * k), low = Math.ceil(B.hh * .44 * k), c = Object.assign(document.createElement('canvas'), { width: w, height: top + low }), G0 = g, L0 = L, K0 = [SK, SKD]; g = c.getContext('2d', { willReadFrequently: true }); L = 5.5; try { person0(spec, {}, { yaw, el, scale: k, x: w / 2 - h[0] * k, y: top - h[1] * k, shadow: 0 }); } finally { const d = g.getImageData(0, 0, w, top + low).data, rows = []; for (let y = 0; y < top + low; y++) { let a = -1, b = -1; for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 60) { if (a < 0) a = x; b = x; } if (a >= 0) rows.push([(a - w / 2) / k, (b + 1 - w / 2) / k, (top - y) / k]); } g = G0; L = L0; [SK, SKD] = K0; m.set(key, rows); } return m.get(key); };
+const BOXES = new WeakMap(); R.headBox = (spec, yaw = 0, el = .10) => { const B = R.build(spec); if (typeof document === 'undefined') return Array.from({ length: 30 }, (_, i) => { const y = 1.1 - i * .05, w = .42 * Math.sqrt(Math.max(.1, 1 - ((y - .4) / .75) ** 2)); return [-w * B.hh, w * B.hh, y * B.hh]; });   // plain Node has no canvas to measure on: an egg is near enough to read a script
+const m = BOXES.get(spec) || new Map(), key = Math.round(yaw) + '/' + el.toFixed(2); BOXES.set(spec, m); if (m.has(key)) return m.get(key); const J = R.bones(spec, {}), P = R.view(yaw, el), h = P(J.head), k = .25, w = Math.ceil(B.H * 1.1 * k), top = Math.ceil(B.hh * 1.5 * k), low = Math.ceil(B.hh * .44 * k), c = Object.assign(document.createElement('canvas'), { width: w, height: top + low }), G0 = g, L0 = L, K0 = [SK, SKD]; g = c.getContext('2d', { willReadFrequently: true }); L = 5.5; try { person0(spec, {}, { yaw, el, scale: k, x: w / 2 - h[0] * k, y: top - h[1] * k, shadow: 0 }); } finally { const d = g.getImageData(0, 0, w, top + low).data, rows = []; for (let y = 0; y < top + low; y++) { let a = -1, b = -1; for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 60) { if (a < 0) a = x; b = x; } if (a >= 0) rows.push([(a - w / 2) / k, (b + 1 - w / 2) / k, (top - y) / k]); } g = G0; L = L0; [SK, SKD] = K0; m.set(key, rows); } return m.get(key); };
 const waveAt = (n, q, t, o) => { const a = t * 6.28 * (o.speed ?? 1.7), m = o.amp ?? 1, w = o.hold ? 0 : Math.sin(a) * m, l = o.hold ? 0 : Math.sin(a - .7) * m, f = o.hold ? 0 : Math.sin(a - 1.3) * 7 * m, s = R.H.open, v = (k, e) => [q.at[0] + q.lat[0] * k, q.at[1] + q.lat[1] * k, q.at[2] + e]; return { ['arm' + n]: { at: v(13 * w, -2 * Math.abs(w)), pole: q.pole }, ['hand' + n]: { shape: { ...s, f: s.f.map(v => [v[0] + 3 + 2 * Math.abs(f) / 7, v[1] + 4, v[2] + 2]), yaw: [-f, -f, -f, -f] }, aim: [q.aim[0] + q.lat[0] * .24 * l, q.aim[1] + q.lat[1] * .24 * l, 1], palm: q.palm, space: 'chest' } }; };
 const WAVES = new WeakMap(), FREEWAVE = { at: [95, 128, 42], lat: [0, 1], pole: [-.25, .75, -.9], aim: [.10, .10], palm: [1, -.12, -.05] };
 const waveSpot = (spec, n, yaw, el) => { const m = WAVES.get(spec) || {}, key = n + Math.round(yaw / 5) * 5 + '/' + el.toFixed(2); WAVES.set(spec, m); if (m[key]) return m[key]; yaw = Math.round(yaw / 5) * 5; const sd = n === 'R' ? 1 : -1, B = R.build(spec), J = R.bones(spec, {}), P = R.view(yaw, el), rows = R.headBox(spec, yaw, el), h = P(J.head), hs = R.handSize(spec), ar = (B.up + B.fore) / 297, gap = .010 * B.H + 5, C = J.Bc, cam = [Math.cos(yaw * R.D2R), Math.sin(yaw * R.D2R) * sd];

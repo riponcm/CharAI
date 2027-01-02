@@ -1,14 +1,15 @@
 // The character sheets of the cartoon people, on the body the engine draws today: site/img/sheets/cartoon-<name>.webp (1520 x 868) and -small.webp,
 // and the people along the bottom of every page: site/img/cast-cartoon.webp. Animals keep their sheet, which is a picture of its own.
 //   node tools/cartoon-sheets.cjs [name ...]       needs Chrome or Edge, and ffmpeg
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), { execFile } = require('node:child_process'), { launch } = require('./render.cjs'), { PEOPLE } = require('./site/cartoon-data.cjs');
-const ROOT = path.resolve(__dirname, '..'), DIR = path.join(ROOT, 'site/img/sheets'), BG = '#f6efe1';
+const ROOT = path.resolve(__dirname, '..'), DIR = repo('site/img/sheets'), BG = '#f6efe1';
 const webp = (buf, file, q, extra = []) => new Promise((ok, no) => { const p = execFile('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-i', '-', ...extra, '-c:v', 'libwebp', '-q:v', String(q), file], e => e ? no(e) : ok()); p.stdin.end(buf); });
 const FOOT = [['yusuf', 'wave()'], ['pia', 'cheer()'], ['dani', 'hips(emotion=proud)'], ['krishna', 'playflute()'], ['theo', 'explain()'], ['ada', 'crossed()'], ['leo', 'wave()'], ['amara', 'stand(emotion=happy)'], ['shiva', 'bless()'], ['juno', 'hips(emotion=happy)'], ['ganesha', 'wave()'], ['grandma', 'stand(emotion=kind)'], ['chef', 'explain()'], ['tomo', 'cheer()'], ['asuraking', 'crossed()']];
 (async () => {
-  const src = fs.readFileSync(path.join(ROOT, 'dist/char-all.js'), 'utf8').replace('scenery = (name, cam, t, o = {}) => {', 'scenery = (name, cam, t, o = {}) => { if (window.BG) { g.fillStyle = window.BG; g.fillRect(-10, -10, 9999, 9999); } g.save(); g.translate(960, 540); g.scale(cam.z, cam.z); g.translate(-cam.x, -cam.y); if (o.world) o.world(); g.restore(); return;');
+  const src = fs.readFileSync(repo('dist/char-all.js'), 'utf8').replace('scenery = (name, cam, t, o = {}) => {', 'scenery = (name, cam, t, o = {}) => { if (window.BG) { g.fillStyle = window.BG; g.fillRect(-10, -10, 9999, 9999); } g.save(); g.translate(960, 540); g.scale(cam.z, cam.z); g.translate(-cam.x, -cam.y); if (o.world) o.world(); g.restore(); return;');
   const only = process.argv.slice(2), list = PEOPLE.filter(p => !only.length || only.includes(p[0])), b = await launch(), N = 4;
-  const open = async (plain) => { const p = await b.newPage(); p.on('pageerror', e => console.error(e.message)); await p.setContent('<body>'); await p.addScriptTag({ content: plain ? fs.readFileSync(path.join(ROOT, 'dist/char-all.js'), 'utf8') : src }); return p; };
+  const open = async (plain) => { const p = await b.newPage(); p.on('pageerror', e => console.error(e.message)); await p.setContent('<body>'); await p.addScriptTag({ content: plain ? fs.readFileSync(repo('dist/char-all.js'), 'utf8') : src }); return p; };
   await Promise.all(Array.from({ length: N }, async (_, k) => { const p = await open(); for (const [name, title, line] of list.filter((_, i) => i % N === k)) {
     const png = await p.evaluate((name, title, line, BG) => { window.BG = BG; const C = CharCartoon, mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, c = mk(1520, 868), x = c.getContext('2d'), q = mk(1280, 720); x.fillStyle = BG; x.fillRect(0, 0, 1520, 868); x.imageSmoothingQuality = 'high';
       // the whole person: every pose is photographed from the same place, so all stand on one line with one size
@@ -25,7 +26,7 @@ const FOOT = [['yusuf', 'wave()'], ['pia', 'cheer()'], ['dani', 'hips(emotion=pr
       return c.toDataURL('image/png').split(',')[1]; }, name, title, line, BG);
     const buf = Buffer.from(png, 'base64'), f = path.join(DIR, `cartoon-${name}`); await Promise.all([webp(buf, f + '.webp', 86), webp(buf, f + '-small.webp', 82, ['-vf', 'scale=760:-2:flags=lanczos'])]);
   } await p.close(); }));
-  if (!only.length || only.includes('foot')) { const p = await open(), png = await p.evaluate(FOOT => { window.BG = ''; const c = document.createElement('canvas'); c.width = 2400; c.height = 1350; const s = FOOT.map(([n], i) => `actor P${i} { who = cartoon ${n}, size = .5, x = ${Math.round((i - 7) * 203)}${i > 7 ? ', facing = left' : ''} }`).join('\n'), f = CharCartoon.film(`film "s" 4s\n${s}\nscene "s" {\n 0 camera: at(0, y=-200, zoom=.62, cut=1)\n${FOOT.map(([, a], i) => ` 0 P${i}: ${a}`).join('\n')}\n}`, { width: 2400, height: 1350 }); if (f.problems.length) throw Error(f.problems.join()); f.draw(c, 1.15); return c.toDataURL('image/png').split(',')[1]; }, FOOT); await webp(Buffer.from(png, 'base64'), path.join(ROOT, 'site/img/cast-cartoon.webp'), 86, ['-vf', 'crop=2400:500:0:334']); }
+  if (!only.length || only.includes('foot')) { const p = await open(), png = await p.evaluate(FOOT => { window.BG = ''; const c = document.createElement('canvas'); c.width = 2400; c.height = 1350; const s = FOOT.map(([n], i) => `actor P${i} { who = cartoon ${n}, size = .5, x = ${Math.round((i - 7) * 203)}${i > 7 ? ', facing = left' : ''} }`).join('\n'), f = CharCartoon.film(`film "s" 4s\n${s}\nscene "s" {\n 0 camera: at(0, y=-200, zoom=.62, cut=1)\n${FOOT.map(([, a], i) => ` 0 P${i}: ${a}`).join('\n')}\n}`, { width: 2400, height: 1350 }); if (f.problems.length) throw Error(f.problems.join()); f.draw(c, 1.15); return c.toDataURL('image/png').split(',')[1]; }, FOOT); await webp(Buffer.from(png, 'base64'), repo('site/img/cast-cartoon.webp'), 86, ['-vf', 'crop=2400:500:0:334']); }
   // the picture that other websites show for the cartoon page
   if (!only.length || only.includes('lineup')) {
     const p = await open(true), jpg = await p.evaluate(() => {
@@ -33,7 +34,7 @@ const FOOT = [['yusuf', 'wave()'], ['pia', 'cheer()'], ['dani', 'hips(emotion=pr
       const L = [['yusuf', -860, 'wave(emotion=happy)'], ['pia', -640, 'cheer()'], ['dani', -400, 'hips(emotion=proud)'], ['shiva', -80, 'bless()'], ['juno', 200, 'wave(emotion=happy)'], ['leo', 430, 'clap(emotion=happy)'], ['amara', 660, 'stand(emotion=happy)'], ['krishna', 900, 'playflute()']];
       const f = CharCartoon.film(`film "s" 4s\nplace courtyard day\n${L.map(([n, x], i) => `actor P${i} { who = cartoon ${n}, size = .86, x = ${x}${x > 0 ? ', facing = left' : ''} }`).join('\n')}\nscene "s" {\n 0 camera: at(0, zoom=.92, cut=1)\n${L.map(([, , a], i) => ` 0 P${i}: ${a}`).join('\n')}\n}`, { width: 1280, height: 720 });
       if (f.problems.length) throw Error(f.problems.join()); f.draw(c, 1.15); d.getContext('2d').drawImage(c, 0, 12, 1280, 672, 0, 0, 1200, 630); return d.toDataURL('image/jpeg', .88).split(',')[1]; });
-    fs.writeFileSync(path.join(ROOT, 'cartoon/lineup.jpg'), Buffer.from(jpg, 'base64'));
+    fs.writeFileSync(repo('cartoon/lineup.jpg'), Buffer.from(jpg, 'base64'));
   }
   await b.close(); console.log(list.length + ' sheets');
 })().catch(e => { console.error(e.message); process.exit(1); });

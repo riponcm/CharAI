@@ -1,11 +1,12 @@
 // The moving picture of the playground for the readme: docs/img/readme/playground-light.webp and -dark.webp.
 // Usage: node tools/site/play-clip.cjs <folder for the frames> light|dark     (ffmpeg must be on PATH)
 // It uses the real page with its clock in our hand, so every frame is exact, and draws the mouse on top.
+const { repo } = require('../paths.cjs');
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '../..'), { launch } = require('../render.cjs'), [,, dir, mode = 'light'] = process.argv, FPS = 10, W = 1280, H = 900, TOP = 178;
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', svg: 'image/svg+xml' };
 (async () => {
-  const server = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split(/[?#]/)[0])); if (/[\\/]$/.test(f)) f += 'index.html'; if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
+  const server = http.createServer((q, r) => { let f = repo(decodeURIComponent(q.url.split(/[?#]/)[0])); if (/[\\/]$/.test(f)) f += 'index.html'; if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
   const b = await launch(), p = await b.newPage(); fs.mkdirSync(dir, { recursive: true });
   await p.setViewport({ width: W, height: H }); await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: mode }]);
   await p.evaluateOnNewDocument(() => {
@@ -41,6 +42,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp:
   await press('#modes button', 'Stories'); await play(.5);
   await press('#stories button', 'The Chase'); await play(4.5);
   console.log(n + ' frames', await p.evaluate(() => document.querySelector('#msg').textContent)); await b.close(); server.close();
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(dir, 'f%04d.png'), '-vf', 'scale=1000:-2:flags=lanczos', '-c:v', 'libwebp_anim', '-q:v', '68', '-compression_level', '5', '-loop', '0', path.join(ROOT, `docs/img/readme/playground-${mode}.webp`)]);
-  console.log((fs.statSync(path.join(ROOT, `docs/img/readme/playground-${mode}.webp`)).size / 1e6).toFixed(2) + ' MB');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(dir, 'f%04d.png'), '-vf', 'scale=1000:-2:flags=lanczos', '-c:v', 'libwebp_anim', '-q:v', '68', '-compression_level', '5', '-loop', '0', repo(`docs/img/readme/playground-${mode}.webp`)]);
+  console.log((fs.statSync(repo(`docs/img/readme/playground-${mode}.webp`)).size / 1e6).toFixed(2) + ' MB');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -1,10 +1,11 @@
-// node --test tests/animals-more.test.cjs : elephant (src/trunk.js), monkey (src/primate.js), flying bird (src/wing.js).
+// node --test tests/animals-more.test.cjs : elephant (src/core/trunk.js), monkey (src/core/primate.js), flying bird (src/core/wing.js).
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const fs = require('node:fs');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
-const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'demo'));
+const { CharScript, CharStage, lib } = loadEngine(repo('stories/films', 'demo'));
 const T = globalThis.CharTrunk, P = globalThis.CharPrimate, W = globalThis.CharWing, Q = globalThis.CharQuad;
 const el = () => lib.puppets.elephant, mk = () => lib.puppets.monkey, eg = () => lib.puppets.eagle;
 const steady = v => ({ x: 0, y: 0, facing: 1, path: t => ({ x: v * t, y: 0 }), moves: [{ t0: 0, t1: 1e3, from: [0, 0], to: [1e6, 0] }] });
@@ -88,7 +89,7 @@ test('monkey: diagonal-sequence walk, planted hands and feet hold, a bounding lo
 
 test('every new state draws without NaN; same frame for any seek order (new cases)', () => {
   for (const name of ['case-animal-elephant-walk', 'case-animal-monkey-play', 'case-animal-bird-flight', 'case-animal-lion-elephant']) {
-    const src = fs.readFileSync(path.join(ROOT, 'films', name, 'film.char'), 'utf8');
+    const src = fs.readFileSync(repo('stories/films', name, 'film.char'), 'utf8');
     const a = CharStage.compile(CharScript.parse(src), lib), b = CharStage.compile(CharScript.parse(src), lib);
     const times = [0, 0.6, 1.33, 2.1, 2.95, 3.7, 4.4, 4.97];
     const fwd = times.map(t => a.frame(t));

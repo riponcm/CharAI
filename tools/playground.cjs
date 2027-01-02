@@ -1,13 +1,14 @@
 // Regenerates the data block of playground/classic.html from the files themselves:
 //   the roster (name, group, one line)  from the PEOPLE, ANIMALS and CLASSIC_* lists at the top of tools/characters.cjs
-//   what each animal can do             from the puppet files in extras/puppets/ (their states), read by the engine
-//   the files the page can load         from the folders skins/, extras/puppets/, extras/props/, actions/ and scenes/actions/
+//   what each animal can do             from the puppet files in characters/animals/ (their states), read by the engine
+//   the files the page can load         from the folders characters/modern/, characters/animals/, stories/props/, src/actions/ and stories/scenes/actions/
 // The block sits between the two "playground:data" marker comments. Everything else in the page is hand written.
 // Usage: node tools/playground.cjs        (also: npm run playground)
 // Run it after adding or changing a character, a puppet state or an action; tests/playground.test.cjs fails when the block is stale.
+const { repo, filesIn } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
-const PAGE = path.join(ROOT, 'playground', 'classic.html');
+const PAGE = repo('playground', 'classic.html');
 const BEGIN = '/* playground:data:begin (written by tools/playground.cjs: edit that file, not this block) */';
 const END = '/* playground:data:end */';
 
@@ -90,8 +91,8 @@ function data() {
   for (const a of [...R.animals, ...R.creatures]) animal(a);
   for (const [id, desc] of R.classicPeople) person(id, desc, true);
   for (const a of R.classicAnimals) animal(a, true);
-  const ls = (dir, strip) => fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.js')).map(f => f.replace(/[.]js$/, '')).sort();
-  return { chars, skins: ls('skins'), puppets: ls('extras/puppets'), props: ls('extras/props'), actions: ls('actions'), sceneActions: ls('scenes/actions') };
+  const ls = (dir, strip) => filesIn(dir).filter(f => f.endsWith('.js')).map(f => f.replace(/[.]js$/, '')).sort();
+  return { chars, skins: ls('skins'), puppets: ls('extras/puppets'), props: ls('extras/props'), actions: ls('actions'), sceneActions: ls('stories/scenes/actions') };
 }
 
 // ASCII only, and nothing that could close the script element

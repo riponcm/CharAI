@@ -1,12 +1,13 @@
 // node --test tests/playground.test.cjs : the playground page is self-contained, current, and its ready scripts and animal buttons are valid.
 // The buttons for people are in tests/playground-people.test.cjs (slower, so it runs beside this one).
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), vm = require('node:vm');
 const { check, loadEngine, ROOT } = require('../tools/check.cjs');
 const gen = require('../tools/playground.cjs');
 
-const html = fs.readFileSync(path.join(ROOT, 'playground', 'classic.html'), 'utf8').replace(/\r\n/g, '\n');
+const html = fs.readFileSync(repo('playground', 'classic.html'), 'utf8').replace(/\r\n/g, '\n');
 const between = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b); assert.ok(i >= 0 && j > i, 'markers ' + a); return html.slice(i, j + b.length); };
 const evalBlock = (a, b, name) => new Function(between(a, b) + '\nreturn ' + name + ';')();
 const CHARS = evalBlock('/* playground:data:begin', '/* playground:data:end */', 'CHARS');
@@ -23,7 +24,7 @@ test('the page exists and asks for nothing from another host', () => {
   for (const l of linked) assert.match(l, /^<link rel="(?:icon|stylesheet)" href="\.\.\/site\/[^":]+"[^>]*>$/);
   for (const m of loads.matchAll(/<script\b[^>]*\ssrc="([^"]*)"/g)) assert.match(m[1], /^\.\.\/site\//);
   // the shared script and style sheet ask for nothing either
-  for (const shared of ['site/site.js', 'site/site.css']) assert.ok(!/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource|@import|@font-face|url\(\s*["']?(?:https?:)?\/\//.test(fs.readFileSync(path.join(ROOT, shared), 'utf8')), shared);
+  for (const shared of ['site/site.js', 'site/site.css']) assert.ok(!/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource|@import|@font-face|url\(\s*["']?(?:https?:)?\/\//.test(fs.readFileSync(repo(shared), 'utf8')), shared);
   const attrs = [...loads.matchAll(/\b(?:src|href|action|poster|srcset|data|formaction)\s*=\s*["']?([^"'\s>]+)/gi)].map(m => m[1]);
   assert.ok(attrs.length > 5);
   for (const a of attrs) assert.ok(!/^(?:[a-z]+:)?\/\//i.test(a) && !/^(?:https?|ftp|wss?):/i.test(a), 'absolute URL in an attribute: ' + a);
@@ -47,13 +48,13 @@ test('every file the page loads exists, from the folder the page sits in', () =>
   for (const a of html.matchAll(/\bhref="(\.\.\/[^"#]+)/g)) need.push(a[1]);
   // the project's own files linked on GitHub are files that are here
   for (const a of html.matchAll(/\bhref="https:\/\/github\.com\/riponcm\/CharAI\/blob\/main\/([^"#?]+)/g)) need.push('../' + a[1]);
-  for (const f of need) assert.ok(fs.existsSync(path.join(ROOT, 'playground', f.split('?')[0])), 'missing ' + f);
-  assert.ok(fs.existsSync(path.join(ROOT, 'dist', 'char.js')));
+  for (const f of need) assert.ok(fs.existsSync(repo('playground', f.split('?')[0])), 'missing ' + f);
+  assert.ok(fs.existsSync(repo('dist', 'char.js')));
 });
 
 test('the generated data block is current (run: npm run playground)', () => {
   assert.strictEqual(gen.render(html), html, 'playground/index.html is out of date: run npm run playground');
-  assert.ok(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).scripts.playground);
+  assert.ok(JSON.parse(fs.readFileSync(repo('package.json'), 'utf8')).scripts.playground);
 });
 
 const NEW = CHARS.filter(c => !c.classic), OLD = CHARS.filter(c => c.classic);
@@ -79,7 +80,7 @@ test('the starters pass the checker, use the new look, with animals and an encou
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'charai-playground-'));
   try {
     loadEngine(null);   // then the scenes' own actions, as the page loads them for the scripts that use them
-    for (const n of FILES[4]) vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'scenes', 'actions', n + '.js'), 'utf8'));
+    for (const n of FILES[4]) vm.runInThisContext(fs.readFileSync(repo('scenes', 'actions', n + '.js'), 'utf8'));
     let animals = 0, pairs = 0;
     STARTERS.forEach((s, i) => {
       assert.ok(s.name && s.script.startsWith('film '), s.name);

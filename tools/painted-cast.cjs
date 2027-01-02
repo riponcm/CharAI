@@ -1,9 +1,10 @@
 // Pictures of the painted people for the website and the readme: painted/portraits.webp, lineup.webp and lineup.jpg.
 // Usage: node tools/painted-cast.cjs
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), ROOT = path.resolve(__dirname, '..'), { launch } = require('./render.cjs');
 const ORDER = ['wren', 'pip', 'bram', 'oda', 'tilda', 'amos', 'kofi', 'suki', 'mara', 'emil', 'meera', 'finn', 'rosa', 'leo', 'raj', 'amara'];
 (async () => {
-  const b = await launch(), p = await b.newPage(); await p.setContent('<body>'); for (const f of ['char.js', 'char-painted.js']) await p.addScriptTag({ path: path.join(ROOT, 'dist', f) });
+  const b = await launch(), p = await b.newPage(); await p.setContent('<body>'); for (const f of ['char.js', 'char-painted.js']) await p.addScriptTag({ path: repo('dist', f) });
   const out = await p.evaluate(order => {
     const c = document.createElement('canvas'), x = c.getContext('2d'), t = document.createElement('canvas'), S = 220; c.width = S * 8; c.height = S * 2;
     order.forEach((n, i) => { const f = o => CharPainted.film(`film "p" 4s\nactor A = painted ${n} at 0\n0 A: face(happy), turn(to=threequarter)`, { width: S, height: S, background: '#ecdcba', ...o }), j = f({}).joints('A', 2), k = 500 / j.size.head / (n === 'pip' ? 1.18 : 1); f({ view: { zoom: k, at: 0, ground: S * .60 + (j.head[1]) * k } }).draw(t, 1.35); x.drawImage(t, i % 8 * S, (i / 8 | 0) * S); });
@@ -14,6 +15,6 @@ const ORDER = ['wren', 'pip', 'bram', 'oda', 'tilda', 'amos', 'kofi', 'suki', 'm
     const a = row(['mara', 'kofi', 'tilda', 'raj', 'amara'], 3.3, 510, 262, 'hills', 1200, 630), J = L2(a), z = J.getContext('2d'); z.drawImage(a, 0, 0); z.drawImage(row(['oda', 'pip', 'wren', 'suki', 'emil', 'meera'], 3.3, 596, 262, 'none', 1200, 630), 0, 0);
     return [c.toDataURL('image/webp', .86), L.toDataURL('image/webp', .86), J.toDataURL('image/jpeg', .86)];
   }, ORDER);
-  await b.close(); fs.mkdirSync(path.join(ROOT, 'painted'), { recursive: true });
-  ['portraits.webp', 'lineup.webp', 'lineup.jpg'].forEach((f, i) => { const d = Buffer.from(out[i].split(',')[1], 'base64'); fs.writeFileSync(path.join(ROOT, 'painted', f), d); console.log('painted/' + f, (d.length / 1024).toFixed(0) + ' KB'); });
+  await b.close(); fs.mkdirSync(repo('painted'), { recursive: true });
+  ['portraits.webp', 'lineup.webp', 'lineup.jpg'].forEach((f, i) => { const d = Buffer.from(out[i].split(',')[1], 'base64'); fs.writeFileSync(repo('painted', f), d); console.log('painted/' + f, (d.length / 1024).toFixed(0) + ' KB'); });
 })().catch(e => { console.error(e.message); process.exit(1); });

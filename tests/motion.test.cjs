@@ -1,11 +1,12 @@
 // node --test tests/motion.test.cjs : clips (motion as data), spring simulation, soft skin, camera framing.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
-const CharRig = require('../src/rig.js');
-const CharPerform = require('../src/perform.js');
-const kai = require('../skins/classic-kai.js');
-const tess = require('../skins/classic-tess.js');
+const CharRig = require('../src/core/rig.js');
+const CharPerform = require('../src/core/perform.js');
+const kai = require('../characters/classic/classic-kai.js');
+const tess = require('../characters/classic/classic-tess.js');
 
 const env = { ground: 500, x: 300, anchors: { far: 1500 } };
 const ch = CharRig.skinCharacter(kai);
@@ -94,7 +95,7 @@ test('soft skin: a limb is one closed outline; the torso keeps its area when it 
 });
 
 const { loadEngine, ROOT } = require('../tools/check.cjs');
-const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'demo'));
+const { CharScript, CharStage, lib } = loadEngine(repo('stories/films', 'demo'));
 
 test('camera: a set without dolly scales layers as before; with dolly the background grows less', () => {
   const P = CharScript.parse('film "T" 6s\nset hillside\nactor Kai = skin classic-kai at 400\n0 cam: zoom(3, over=0)\n');

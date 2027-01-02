@@ -9,7 +9,7 @@
 //             window.__frame = t => {...} to draw extra DOM (typed text...) per frame; it can read window.__theme (--theme).
 //   --q       WebP quality 0-100 (default 70). Loops forever. Frames are exact (seek(t) per frame), so motion is smooth at any fps.
 // A loop is seamless when the film's first and last frame match: start and end standing still, hair settled.
-// Example: node tools/webploop.cjs films/cast out.webp --from=0 --to=3.5 --w=420 --h=260 --crop=100,250,700,433 --bg=light
+// Example: node tools/webploop.cjs stories/films/cast out.webp --from=0 --to=3.5 --w=420 --h=260 --crop=100,250,700,433 --bg=light
 const fs = require('node:fs'), path = require('node:path'), url = require('node:url'), { spawn } = require('node:child_process');
 const { launch } = require('./render.cjs');
 

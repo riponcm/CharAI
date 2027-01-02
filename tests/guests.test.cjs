@@ -1,10 +1,11 @@
-// Every style in one script: Modern, Classic, Painted people and animals on the stage of the cartoon style (src-cartoon/20-svg.js, 21-guests.js).
+// Every style in one script: Modern, Classic, Painted people and animals on the stage of the cartoon style (src/cartoon/20-svg.js, 21-guests.js).
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), M = require('../tools/cartoon-marks.cjs');
 const e = require('../tools/check.cjs').loadEngine(fs.mkdtempSync(path.join(os.tmpdir(), 'char-'))); M.setup(); const C = require('../dist/char-cartoon.js'), root = path.resolve(__dirname, '..'), norm = s => s.replace(/\r\n/g, '\n');
 C.others({ ...e.lib, CharStage: e.CharStage, CharScript: e.CharScript, painted: require('../dist/char-painted.js') });
 const ok = s => { const f = C.film(s); assert.deepStrictEqual([...f.problems], [], s); return f; }, one = (who, l, head = 'x = 0') => ok(`film "t"\nactor A { who = ${who} ${head} }\nscene "s" {\n${l}\n}`), arms = (a, t) => a.me.sample(a.L(t)).pose.arms;
 
-test('guests: dist/char-all.js is up to date', () => assert.ok(norm(fs.readFileSync(path.join(root, 'dist/char-all.js'), 'utf8')) === norm(require('../tools/all-build.cjs').bundle()), 'run node tools/all-build.cjs'));
+test('guests: dist/char-all.js is up to date', () => assert.ok(norm(fs.readFileSync(repo('dist/char-all.js'), 'utf8')) === norm(require('../tools/all-build.cjs').bundle()), 'run node tools/all-build.cjs'));
 test('guests: everybody is there and can be read', () => {
   const l = C.guests(), n = s => l.filter(w => C.guestOf(w).style === s).length; assert.ok(n('modern') >= 204 && n('classic') >= 20 && n('painted') >= 16 && n('animal') >= 46);
   for (const w of l.filter((w, i) => i % 9 === 0)) { const pet = C.guestOf(w).style === 'animal', f = one(w, `0.2 A: walk(to=300)\nthen A: ${pet ? 'stand' : 'wave'}()`), a = f.cast[0]; assert.ok(Math.abs(a.at(a.cues[1].t) - 300) < 40, w + ' arrives'); }

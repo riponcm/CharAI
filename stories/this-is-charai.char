@@ -1,0 +1,123 @@
+film "This is CharAI"
+
+# ---- who
+actor Juno  { who = cartoon juno, colors { top = red, trousers = navy } }
+actor Dani  { who = cartoon dani }
+actor Leo   { who = cartoon leo }
+actor Theo  { who = cartoon theo }
+actor Nila  { who = cartoon nila }
+actor Amara { who = cartoon amara }
+actor Indra { who = cartoon indra }
+actor King  { who = cartoon asuraking }
+actor Zed   { who = cartoon builder, look = zombie }
+actor Zoe   { who = cartoon nurse, look = zombie }
+# ---- a thing of our own: the flash of a hit
+design flash {
+  path("M0 -150 L34 -46 L140 -60 L58 10 L96 120 L0 54 L-96 120 L-58 10 L-140 -60 L-34 -46 Z", fill=main)
+  path("M0 -84 L18 -24 L78 -30 L32 8 L52 66 L0 32 L-52 66 L-32 8 L-78 -30 L-18 -24 Z", fill=white)
+}
+thing Hit = flash at 90 color=yellow
+thing Cab = taxi at -4300 far=1.5
+thing Van = van at 1150 facing left far=1.5
+
+scene "Drone" 3.4s {
+  place beach evening
+  put Juno at -1050 facing right
+  put Leo at 330 facing left
+  put Dani at 720 facing left
+  0    camera: drone(down, to=170, zoom=0.86, from=-500, for=3)
+  0    Juno: walk(to=-70, emotion=happy, start=go)
+  1.3  Leo: jump(emotion=excited)
+  1.7  Dani: wave(emotion=happy)
+}
+
+scene "Every side" 3.2s {
+  place courtyard day
+  put Dani at 0 facing right
+  0    camera: at(0, zoom=0.9, cut=1)
+  0    Dani: turn(to=back)
+  then Dani: turn(to=front)
+  then Dani: hips(emotion=proud)
+}
+
+scene "Chase" 3s {
+  place grove day
+  put Nila at 0 facing right
+  put Zed at -640 facing right
+  put Zoe at -1060 facing right
+  0    camera: follow(Nila, cut=1)
+  0    Nila: run(to=20000, speed=sprint, emotion=afraid, start=go, end=go)
+  0    Zed: run(to=20000, speed=6.45, start=go, end=go)
+  0    Zoe: run(to=20000, speed=6.5, start=go, end=go)
+}
+
+scene "Fight" 4s {
+  place kailash evening
+  put Indra at -325 facing right
+  put King at 305 facing left
+  0    camera: at(0, zoom=0.73, cut=1)
+  put Hit at 70
+  0    Hit: hide()
+  0    Hit: move(up=640, for=0.1)
+  0.75 Hit: show()
+  0.95 Hit: hide()
+  1.5  Hit: move(to=-140, up=730, for=0.1)
+  2.5  Hit: show()
+  2.7  Hit: hide()
+  2.9  Hit: move(to=70, up=600, for=0.1)
+  3.2  Hit: show()
+  3.4  Hit: hide()
+  0    Indra: windup(item=sword, for=0.4, emotion=angry)
+  0    King: guard(item=mace, hand=both, emotion=angry)
+  0.5  Indra: strike(item=sword)
+  0.6  King: block(item=mace, hand=both)
+  0.8  camera: shake(power=0.6, for=0.4)
+  1.4  King: windup(item=mace, hand=both, for=0.5)
+  2.0  King: strike(item=mace, hand=both)
+  2.0  Indra: block(item=sword)
+  2.5  camera: shake(power=1, for=0.5)
+  2.9  Indra: strike(item=sword)
+  3.0  King: stagger()
+}
+
+scene "Crash" 3.4s {
+  place courtyard evening
+  put Leo at 620 facing left
+  put Amara at 980 facing left
+  0    camera: at(380, zoom=0.66, cut=1)
+  0    Cab: drive(to=Van, speed=14, start=go, end=crash)
+  0.3  Leo, Amara: startle(at=Cab)
+  then camera: shake(power=1)
+  then Cab: burn()
+}
+
+scene "Feelings" 3.8s {
+  place beach day
+  put Leo at -900 facing right
+  put Amara at 900 facing left
+  0    camera: closeup(Leo, zoom=2.5, cut=1)
+  0    Leo: emotion(afraid)
+  0.9  Leo: emotion(laugh)
+  1.0  Amara: emotion(cry)
+  1.9  camera: closeup(Amara, zoom=2.5, cut=1)
+  2.6  Amara: emotion(happy)
+}
+
+scene "Together" 4.6s {
+  place courtyard day
+  put Leo at -860 facing right
+  put Dani at -430 facing right
+  put Juno at 0 facing right
+  put Theo at 430 facing left
+  put Nila at 830 facing left
+  0    camera: at(0, zoom=0.86, cut=1)
+  0    Juno: turn(to=front)
+  0.5  Juno: dance()
+  0    Leo: loop { jump(emotion=excited) }
+  0    Dani: wave(emotion=happy, for=2)
+  then Dani: clap(emotion=happy, for=3)
+  0    Theo: clap(emotion=happy, for=2)
+  then Theo: cheer()
+  0    Nila: cheer()
+  1.5  camera: drone(up, to=0, for=3)
+}

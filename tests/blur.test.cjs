@@ -1,4 +1,5 @@
 // Motion blur for exported video (tools/blur.cjs): the average, the number of moments, exchanged drawings, cuts, captions, and the twos of the cartoon style.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
 const root = path.join(__dirname, '..'), { shutter, angle, open, run, inPage } = require('../tools/blur.cjs');
 // a small picture: a white bar on black whose left edge is at x(u), with soft edges
@@ -42,7 +43,7 @@ test('blur: frames are written in order whatever page is ready first, and a mist
 });
 
 test('blur: a film page can be drawn without its words, and its words alone', () => {
-  const { CharStage, CharScript } = require('../tools/check.cjs').loadEngine(path.join(root, 'examples')), f = CharStage.compile(CharScript.parse('film "t" 6s\nactor K = skin kai at 300\n0 K: walk(to=700)\n1 caption: "Sharp words", for=1\n3 card: "The end", for=1\n5 cam: cut(to=700)\n5.5 cam: pan(to=300)'), { skins: { kai: require('../skins/kai.js') } });
+  const { CharStage, CharScript } = require('../tools/check.cjs').loadEngine(repo('examples')), f = CharStage.compile(CharScript.parse('film "t" 6s\nactor K = skin kai at 300\n0 K: walk(to=700)\n1 caption: "Sharp words", for=1\n3 card: "The end", for=1\n5 cam: cut(to=700)\n5.5 cam: pan(to=300)'), { skins: { kai: require('../characters/modern/kai.js') } });
   const all = f.frame(1.5), scene = f.frame(1.5, 'scene'), words = f.frame(1.5, 'words'), inner = s => s.slice(s.indexOf('<g clip-path'), s.lastIndexOf('</g></svg>'));
   assert.ok(all.includes('Sharp words') && !scene.includes('Sharp words') && words.includes('Sharp words')); assert.ok(all.startsWith(scene.slice(0, scene.lastIndexOf('</g></svg>'))), 'the scene is the first part of the whole frame'); assert.ok(inner(all).length > inner(scene).length);
   assert.strictEqual(f.frame(.5, 'words'), ''); assert.ok(f.frame(3.5, 'words').includes('The end')); assert.ok(!f.frame(3.5, 'scene').includes('The end')); assert.deepStrictEqual(f.cuts, [[5, 5]]);
@@ -53,7 +54,7 @@ test('blur: the cartoon style never shows two held drawings in one frame', () =>
     let log = []; const RET = { getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0, transformPoint: p => p, inverse() { return this; } }), getImageData: () => ({ data: new Uint8ClampedArray(4) }), measureText: () => ({ width: 10 }), isPointInPath: () => false };
     const ctx = c => new Proxy({ canvas: c }, { get: (o, k) => k in o ? o[k] : RET[k] || (/^create/.test(k) ? () => ({ addColorStop() {}, setTransform() {} }) : (...a) => { log.push(k + (k === 'fillText' ? a[0] : a.filter(v => typeof v === 'number'))); }), set: (o, k, v) => (o[k] = v, true) });
     const canvas = () => { const c = { width: 300, height: 300 }, x = ctx(c); c.getContext = () => x; return c; }; globalThis.document = { createElement: canvas }; globalThis.Path2D = class { moveTo() {} lineTo() {} bezierCurveTo() {} quadraticCurveTo() {} arc() {} ellipse() {} rect() {} roundRect() {} closePath() {} addPath() {} }; globalThis.DOMPoint = class { constructor(x, y) { this.x = x; this.y = y; } };
-    const C = require(${JSON.stringify(path.join(root, 'dist/char-cartoon.js'))}), assert = require('assert'), K = C.kit, c = canvas(); K.on(c.getContext('2d'));
+    const C = require(${JSON.stringify(repo('dist/char-cartoon.js'))}), assert = require('assert'), K = C.kit, c = canvas(); K.on(c.getContext('2d'));
     const keys = [[0, {}], [1, { head: { y: -60 } }, .5]], head = (t, hold) => K.beast('mouse', keys, t, hold === undefined ? {} : { hold }).pose.head.y, S = 1 / 48;
     assert.strictEqual(head(1.2), head(1.24), 'without blur a drawing is held on twos'); assert.strictEqual(head(1.2, 1.2), head(1.2), 'the shutter opens on the drawing of the frame');
     const at = 1.24, steps = [0, .25, .5, .75, 1].map(u => head(at + u * S, at)), d = steps.slice(1).map((v, i) => Math.abs(v - steps[i])); assert.ok(at + S > 1.25 && Math.abs(head(1.24) - head(1.2501)) > 4 * Math.max(...d), 'a new held drawing begins inside this shutter'); assert.ok(Math.max(...d) < 2 * Math.min(...d), 'but the blur moves evenly: ' + steps);
@@ -67,7 +68,7 @@ test('blur: the painted style moves between its 60 solved poses a second only wh
     let log = []; const RET = { getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }), getImageData: () => ({ data: new Uint8ClampedArray(4) }), measureText: () => ({ width: 10 }) };
     const ctx = c => new Proxy({ canvas: c }, { get: (o, k) => k in o ? o[k] : RET[k] || (/^create/.test(k) ? () => ({ addColorStop() {} }) : (...a) => { if (k === 'translate') log.push(a[0]); }), set: (o, k, v) => (o[k] = v, true) }), canvas = () => { const c = { width: 300, height: 300 }, x = ctx(c); c.getContext = () => x; return c; };
     globalThis.document = { createElement: canvas }; globalThis.Path2D = class { moveTo() {} lineTo() {} bezierCurveTo() {} quadraticCurveTo() {} arc() {} ellipse() {} rect() {} closePath() {} addPath() {} };
-    const P = require(${JSON.stringify(path.join(root, 'dist/char-painted.js'))}), assert = require('assert'), f = P.film('film "t" 3s\\nactor A = painted meera at 0\\n0 A: run(to=1500)', { width: 640, height: 360, background: 'none' }), c = canvas(), x = (t, between) => { f.draw(c, t, 1, between); log = []; f.draw(c, t, 1, between); return log[0]; };
+    const P = require(${JSON.stringify(repo('dist/char-painted.js'))}), assert = require('assert'), f = P.film('film "t" 3s\\nactor A = painted meera at 0\\n0 A: run(to=1500)', { width: 640, height: 360, background: 'none' }), c = canvas(), x = (t, between) => { f.draw(c, t, 1, between); log = []; f.draw(c, t, 1, between); return log[0]; };
     const a = x(1.5), b = x(1.5 + 1 / 60); assert.ok(b - a > 1, 'she runs'); assert.strictEqual(x(1.5 + .2 / 60), a, 'a normal frame shows the nearest pose'); assert.ok(Math.abs(x(1.5, true) - a) < 1e-6, 'the shutter opens on it'); for (const u of [.25, .5, .75]) assert.ok(Math.abs(x(1.5 + u / 60, true) - a - u * (b - a)) < .01 * (b - a) + 1e-6, 'and then she moves on evenly');`;
   execFileSync(process.execPath, ['-e', code]);
 });

@@ -1,9 +1,10 @@
+const { repo, filesIn } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { ROOT, build } = require('../tools/check.cjs'), { MARK, LINE, needed, message } = require('../tools/credit.cjs');
-const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const read = f => fs.readFileSync(repo(f), 'utf8');
 
 test('every library character starts with the credit comment; the blank bases do not', () => {
-  for (const dir of ['skins', 'extras/puppets']) for (const f of fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.js')))
+  for (const dir of ['skins', 'extras/puppets']) for (const f of filesIn(dir).filter(f => f.endsWith('.js')))
     assert.strictEqual(read(`${dir}/${f}`).startsWith(MARK), !/mannequin/.test(f), `${dir}/${f}`);
 });
 

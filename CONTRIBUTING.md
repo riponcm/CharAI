@@ -6,13 +6,13 @@ First, get it running: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
 ## Ways to contribute
 
-**Draw a character.** The characters are a library of examples, free to reuse and customise, under CC BY 4.0 (`docs/CHARACTERS.md`). A new one should add something the existing ones do not (age, build, clothes, culture, an animal). For a person read `docs/PEOPLE.md`, for an animal `docs/ANIMALS-V2.md`. Make `skins/<name>.js`. Check: `node tools/skincheck.cjs skins/<name>.js`. Show: `node tools/cast.cjs skins/<name>.js name.png`, scale it to 960 px wide into `docs/img/characters/<name>.png`, add a line for it to the roster in `tools/characters.cjs` and run `node tools/characters.cjs`; put the cast sheet in your pull request.
+**Draw a character.** The characters are a library of examples, free to reuse and customise, under CC BY 4.0 (`docs/CHARACTERS.md`). A new one should add something the existing ones do not (age, build, clothes, culture, an animal). For a person read `docs/other-styles/PEOPLE.md`, for an animal `docs/other-styles/ANIMALS-V2.md`. Make `characters/modern/<name>.js`. Check: `node tools/skincheck.cjs characters/modern/<name>.js`. Show: `node tools/cast.cjs characters/modern/<name>.js name.png`, scale it to 960 px wide into `docs/img/characters/<name>.png`, add a line for it to the roster in `tools/characters.cjs` and run `node tools/characters.cjs`; put the cast sheet in your pull request.
 
-**Add an action.** Read `docs/ACTIONS.md`. Make `actions/<name>.js`, a few key poses. Check: `node tools/actioncheck.cjs actions/<name>.js`. Show: `node tools/action.cjs <name> strip.png` on two or three different bodies, and attach the strip.
+**Add an action.** Read `docs/other-styles/ACTIONS.md`. Make `src/actions/<name>.js`, a few key poses. Check: `node tools/actioncheck.cjs src/actions/<name>.js`. Show: `node tools/action.cjs <name> strip.png` on two or three different bodies, and attach the strip.
 
-**Write a scene.** A short film of 5 seconds or less in `scenes/<name>.char` (name it after its character, or `pair-`, `carry-`, `stumble-`, `listen-`, `wild-`). Check it, make a sheet, look at it.
+**Write a scene.** A short film of 5 seconds or less in `stories/scenes/<name>.char` (name it after its character, or `pair-`, `carry-`, `stumble-`, `listen-`, `wild-`). Check it, make a sheet, look at it.
 
-**Write an example film.** Read `docs/AUTHORING.md` and `examples/README.md`. Make `examples/<name>.char`, one file, ideally showing something the others do not. Check: `node tools/check.cjs examples/<name>.char`. Show: `node tools/sheet.cjs examples/<name>.char sheet.png --n=8`, or a short clip.
+**Write an example film.** Read `docs/other-styles/AUTHORING.md` and `stories/examples/README.md`. Make `stories/examples/<name>.char`, one file, ideally showing something the others do not. Check: `node tools/check.cjs stories/examples/<name>.char`. Show: `node tools/sheet.cjs stories/examples/<name>.char sheet.png --n=8`, or a short clip.
 
 **Fix a known issue.** Pick one from `docs/KNOWN-ISSUES.md` and say in an issue that you are on it. Add a test if the fix can be tested. Show a before and after picture.
 
@@ -31,7 +31,7 @@ First, get it running: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
    - **Everything else** is under the Apache License 2.0.
 6. Keep changes small, one idea at a time. Add no runtime dependencies. No scenery.
 
-Be kind in discussions: see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). If an AI agent helped you make your contribution, that is welcome (this project was made that way); you are still responsible for looking at the result.
+Be kind in discussions: see [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md). If an AI agent helped you make your contribution, that is welcome (this project was made that way); you are still responsible for looking at the result.
 
 ## Show what you made
 

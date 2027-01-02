@@ -5,25 +5,43 @@ node_modules/
 *.webm
 *.wav
 *.mov
-films/**/index.html
-films/.action-*/
-# review pictures, contact sheets and strips under films/
-films/**/*.png
+stories/films/**/index.html
+stories/films/.*/
+/films/
+# review pictures, contact sheets and strips under stories/films/
+stories/films/**/*.png
 # docs/img/ and dist/ are tracked on purpose (nothing above matches them)
 # internal working notes, not published
 ROADMAP.md
 RELEASE-CHECKLIST.md
-# scenes/, media/, gallery/ and docs/img/ are tracked on purpose (nothing above matches them)
+# stories/scenes/, website/media/, website/gallery/ and docs/img/ are tracked on purpose (nothing above matches them)
 # the gallery clips are the exception to the *.mp4 rule above
-!media/*.mp4
-!media/cases/*.mp4
-!media/scenes/*.mp4
+!website/media/*.mp4
+!website/media/cases/*.mp4
+!website/media/scenes/*.mp4
 # pages generated next to single-file .char scripts (rebuilt by tools/check.cjs)
-films/mia-and-rex/*.html
-examples/*.html
-!examples/host.html
-!examples/page.html
-!examples/timeline.html
-scenes/*.html
+stories/films/mia-and-rex/*.html
+stories/examples/*.html
+!stories/examples/host.html
+!stories/examples/page.html
+!stories/examples/timeline.html
+stories/scenes/*.html
+stories/*.html
 # owner's notes
 docs/SEO-NOTES.md
+# copies for the website, made by tools/pages.cjs (the addresses that are not in website/)
+/website/dist/
+/website/docs/
+/website/skins/
+/website/extras/
+/website/actions/
+/website/scenes/
+/website/examples/
+/website/characters/
+/website/stories/
+/website/LICENSE
+/website/LICENSE-CHARACTERS
+/website/NOTICE
+/website/README.md
+/website/SKILL.md
+/website/AGENTS.md

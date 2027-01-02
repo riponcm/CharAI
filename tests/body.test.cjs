@@ -2,9 +2,9 @@
 // thin to obese, baby to elder, a long skirt), with every locomotion and the big gestures.
 const test = require('node:test');
 const assert = require('node:assert');
-const CharRig = require('../src/rig.js');
-const CharPerform = require('../src/perform.js');
-const mannequin = require('../skins/classic-mannequin.js');
+const CharRig = require('../src/core/rig.js');
+const CharPerform = require('../src/core/perform.js');
+const mannequin = require('../characters/classic/classic-mannequin.js');
 
 const GROUND = 500;
 const env = { ground: GROUND, x: 300, scale: 50, width: 4000 };

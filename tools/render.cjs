@@ -6,13 +6,14 @@
 // --crf=<n> sets the H.264 quality (default 18). Without --bg the film looks as before.
 // Uses the same headless browser setup as tools/shot.cjs; all frames come from one browser session
 // and are piped straight into ffmpeg as JPEG images.
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), url = require('node:url'), { spawn } = require('node:child_process');
 // puppeteer-core lookup, in order: local node_modules, env CHAR_PUPPETEER, "puppeteer" path in untracked .char-local.json
 function findPuppeteer() {
   try { return require.resolve('puppeteer-core'); } catch (e) { /* not installed locally */ }
   if (process.env.CHAR_PUPPETEER) return process.env.CHAR_PUPPETEER;
   try {
-    const p = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '.char-local.json'), 'utf8')).puppeteer;
+    const p = JSON.parse(fs.readFileSync(repo('.char-local.json'), 'utf8')).puppeteer;
     if (p) return p;
   } catch (e) { /* no local file */ }
   throw Error('puppeteer-core not found. Run "npm install" in the engine folder (or set CHAR_PUPPETEER, or "puppeteer" in .char-local.json).');

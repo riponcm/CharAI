@@ -1,10 +1,10 @@
 // node --test tests/speech.test.cjs : mouth cues from text, tracks and word timings; fallbacks; faces.
 const test = require('node:test');
 const assert = require('node:assert');
-const S = require('../src/speech.js');
-const CharRig = require('../src/rig.js');
-const CharPerform = require('../src/perform.js');
-const mannequin = require('../skins/classic-mannequin.js');
+const S = require('../src/core/speech.js');
+const CharRig = require('../src/core/rig.js');
+const CharPerform = require('../src/core/perform.js');
+const mannequin = require('../characters/classic/classic-mannequin.js');
 
 test('text: m, b and p close the mouth; pauses and the end are at rest; stressed syllables open', () => {
   const dur = 2.2, cs = S.fromText('Mama bought pepper, maybe.', dur);
@@ -53,7 +53,7 @@ test('a skin with only an open and a closed mouth still talks; the mannequin dra
 });
 
 test('talking moves the hands again after a contact action (gasp)', () => {
-  require('../actions/gasp.js');
+  require('../src/actions/gasp.js');
   const travel = style => {
     const P = CharPerform.compile(mannequin, [{ t: 0, action: 'gasp', args: {} }, { t: 5, action: 'say', args: Object.assign({ text: 'I told you this would happen, and nobody listened to me.' }, style) }], { ground: 500, x: 300, scale: 60 });
     let prev, sum = 0;

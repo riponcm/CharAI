@@ -4,10 +4,14 @@
 //   --timeline also prints every statement with its resolved start and end time.
 //   Exit code 1 when there is any error.
 // Also exports { ROOT, loadEngine, build } for tools/sheet.cjs, tools/render.cjs and the tests.
+const { repo, filesIn, SKINS } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
 const KINDS = ['skins', 'sets', 'puppets', 'props', 'actions'];
-const kindDir = (k) => k === 'skins' || k === 'actions' ? path.join(ROOT, k) : path.join(ROOT, 'extras', k);   // sets, puppets, props live in extras/
+// the folders a library kind lives in: skins are characters/modern and characters/classic, puppets are characters/animals, and so on (tools/paths.cjs)
+const kindDirs = k => k === 'skins' ? SKINS : [k === 'actions' ? repo(k) : repo('extras', k)];
+// a skin of Classic and one of Modern, in the order of their names
+const libFiles = k => k === 'skins' ? filesIn('skins').map(f => repo('skins', f)) : filesIn(k === 'actions' ? k : 'extras/' + k).map(f => path.join(kindDirs(k)[0], f));
 
 // Load the engine and every library file into this Node process (the same UMD files the page uses).
 function loadEngine(filmDir) {
@@ -19,13 +23,13 @@ function loadEngine(filmDir) {
     try { vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(file, 'utf8') + '\n})', { filename: file }).call(globalThis); }
     catch (e) { errors.push({ file: path.relative(process.cwd(), file), message: e.message }); }
   };
-  for (const f of ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'drake.js', 'biped.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(path.join(ROOT, 'src', f))) run(path.join(ROOT, 'src', f));
-  for (const kind of KINDS) for (const dir of [kindDir(kind), filmDir && path.join(filmDir, kind)]) {
-    if (!dir || !fs.existsSync(dir)) continue;
-    for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort()) run(path.join(dir, f));
+  for (const f of ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'drake.js', 'biped.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(repo('src/core', f))) run(repo('src/core', f));
+  for (const kind of KINDS) {
+    const dir = filmDir && path.join(filmDir, kind), own = dir && !kindDirs(kind).includes(dir) && fs.existsSync(dir) ? fs.readdirSync(dir).sort().map(f => path.join(dir, f)) : [];
+    for (const f of [...libFiles(kind), ...own]) if (f.endsWith('.js')) run(f);
   }
-  run(path.join(ROOT, 'src', 'script.js'));
-  run(path.join(ROOT, 'src', 'stage.js'));
+  run(repo('src/core', 'script.js'));
+  run(repo('src/core', 'stage.js'));
   const G = globalThis;
   const eng = { CharScript: G.CharScript, CharStage: G.CharStage, lib: { skins: G.CharSkins || {}, sets: G.CharSets || {}, puppets: G.CharPuppets || {}, props: G.CharProps || {} }, errors };
   G.__charEngine = eng;
@@ -34,7 +38,7 @@ function loadEngine(filmDir) {
 
 // Find the file for a library item: the film's own folder first, then the shared one.
 function libFile(filmDir, kind, name) {
-  for (const dir of [path.join(filmDir, kind), kindDir(kind)]) {
+  for (const dir of [path.join(filmDir, kind), ...kindDirs(kind)]) {
     const f = path.join(dir, name + '.js');
     if (fs.existsSync(f)) return f;
   }
@@ -52,7 +56,7 @@ function build(filmDir) {
   const { CharScript } = loadEngine(filmDir);
   const P = CharScript.parse(text);
   const files = [];
-  for (const f of ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'drake.js', 'biped.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(path.join(ROOT, 'src', f))) files.push(path.join(ROOT, 'src', f));
+  for (const f of ['rig.js', 'body.js', 'gait.js', 'poses.js', 'clips.js', 'speech.js', 'perform.js', 'quad.js', 'drake.js', 'biped.js', 'trunk.js', 'primate.js', 'wing.js', 'serpent.js', 'hopper.js']) if (fs.existsSync(repo('src/core', f))) files.push(repo('src/core', f));
   const want = { skins: [], sets: P.sets.map(s => s.name), puppets: P.puppets.map(p => p.kind), props: P.props.map(p => p.kind),
     // action files the script calls, plus the ones the stage adds itself (a step to close a gap, picking up a prop)
     actions: ['stepback', 'pickup'].concat(...P.statements.filter(st => st.kind === 'actor').map(st => st.calls.map(c => c.name))) };
@@ -60,7 +64,7 @@ function build(filmDir) {
   const addSkin = n => { const b = skins[n] && skins[n].extends && loadEngine(filmDir).CharStage.baseName(skins[n], skins); if (b && b !== n) addSkin(b); want.skins.push(n); };   // base skins load first
   for (const a of P.actors) addSkin(a.skin);
   for (const kind of KINDS) for (const name of new Set(want[kind])) { const f = libFile(filmDir, kind, name); if (f) files.push(f); }
-  files.push(path.join(ROOT, 'src', 'script.js'), path.join(ROOT, 'src', 'stage.js'));
+  files.push(repo('src/core', 'script.js'), repo('src/core', 'stage.js'));
   const rel = f => path.relative(filmDir, f).split(path.sep).join('/');
   // speech tracks named by say(track="lines/x.json"): read from the film folder and embedded in the page
   const tracks = {};
@@ -68,7 +72,7 @@ function build(filmDir) {
     try { tracks[c.args.track] = JSON.parse(fs.readFileSync(path.join(filmDir, String(c.args.track)), 'utf8')); } catch (e) { /* the performer falls back to the text */ }
   }
   globalThis.CharTracks = Object.assign(globalThis.CharTracks || {}, tracks);
-  const tpl = fs.readFileSync(path.join(ROOT, 'film.html'), 'utf8');
+  const tpl = fs.readFileSync(repo('tools/film.html'), 'utf8');
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const html = tpl
     .replace('<title>__TITLE__</title>', `<title>${esc(P.film.title || path.basename(filmDir))}</title>`)

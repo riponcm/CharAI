@@ -1,10 +1,11 @@
 // node --test tests/two.test.cjs : a clap opens and meets; a long thing stays in both fists; nothing jumps from one frame to the next.
+const { repo, filesIn } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const ROOT = path.join(__dirname, '..'); globalThis.CharActions = globalThis.CharActions || {};
-for (const f of fs.readdirSync(path.join(ROOT, 'actions'))) { const m = require(path.join(ROOT, 'actions', f)); Object.assign(globalThis.CharActions, m && m.CharActions); }
-const P = require(path.join(ROOT, 'src', 'perform.js')), STOP = {}, sub = (a, b) => a.map((v, i) => v - b[i]), len = a => Math.hypot(...a), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+for (const f of filesIn('actions')) { const m = require(repo('actions', f)); Object.assign(globalThis.CharActions, m && m.CharActions); }
+const P = require(repo('src/core', 'perform.js')), STOP = {}, sub = (a, b) => a.map((v, i) => v - b[i]), len = a => Math.hypot(...a), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
 function run(name, action, front, args = {}) {   // where the hands are, 60 times a second
-  const skin = require(path.join(ROOT, 'skins', name + '.js')), ev = [...(front ? [{ t: 0, action: 'turn', channel: 'body', args: { to: 'front' } }] : []), { t: 1, action, channel: 'arms', args }];
+  const skin = require(repo('skins', name + '.js')), ev = [...(front ? [{ t: 0, action: 'turn', channel: 'body', args: { to: 'front' } }] : []), { t: 1, action, channel: 'arms', args }];
   const r = P.compile(skin, ev, { scale: 98, x: 0, ground: 0, width: 9000, height: 900 }), out = [];
   for (let t = 0.9; t < r.end(ev.length - 1) + 0.4; t += 1 / 60) {
     const s = r.sample(t); let o = null; s._hands = (h, TW, S) => { o = { t, wr: h.map(a => a.wr), G: h.map(a => a.G), arm: h.map(a => len(sub(a.wr, a.sh)) / (S.up + S.fo)), TW, h: S.h }; throw STOP; };

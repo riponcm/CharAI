@@ -1,11 +1,12 @@
 // node --test tests/actions.test.cjs : every action file (actions/) on every drawn cast body, plus moods.
+const { repo, filesIn } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
-const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'cast'));
+const { CharScript, CharStage, lib } = loadEngine(repo('stories/films', 'cast'));
 // the re-test bodies live in another film: register them too
-for (const f of fs.readdirSync(path.join(ROOT, 'films', 'retest', 'skins'))) vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(path.join(ROOT, 'films', 'retest', 'skins', f), 'utf8') + '\n})').call(globalThis);
+for (const f of filesIn('stories/films', 'retest', 'skins')) vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(repo('stories/films', 'retest', 'skins', f), 'utf8') + '\n})').call(globalThis);
 const CharRig = globalThis.CharRig;
 const BODIES = ['classic-tot', 'classic-gramps', 'classic-baker', 'classic-vera', 'classic-titan', 'classic-skye', 'classic-captain', 'classic-duchess'];
 const ACTS = Object.keys(globalThis.CharActions || {}).filter(n => !globalThis.CharActions[n].pair).sort();   // pairs: tests/pairs.test.cjs
@@ -103,7 +104,7 @@ test('an action started while sitting keeps the sit and plays its upper body', (
   for (let t = 2.2; t < 4; t += 0.1) assert.ok(A.sample(t).pose.root[1] < sat + 0.15 * L, `stays seated at ${t.toFixed(1)}`);
 });
 
-// the dances (docs/ACTIONS.md: tempo, vary)
+// the dances (docs/other-styles/ACTIONS.md: tempo, vary)
 const dance = (act, name, body) => {
   const P = CharScript.parse(`film "t" 30s\nstage width=5000 ground=600 scale=60\nactor ${name} = skin ${body} at 800\n0.4 ${name}: ${act}\n`);
   return { P, A: CharStage.compile(P, lib).actors[0] };

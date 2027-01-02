@@ -1,9 +1,10 @@
 // node --test tests/stage.test.cjs : script language, diagnostics, stage determinism.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
-const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'demo'));
+const { CharScript, CharStage, lib } = loadEngine(repo('stories/films', 'demo'));
 
 const HEAD = 'film "T" 20s\nset hillside\nactor Kai = skin classic-tess at 200\npuppet Pip = classic-bird at branch\nprop lantern at 500\n';
 const parse = body => CharScript.parse(HEAD + body);
@@ -148,7 +149,7 @@ test('library diagnostics: set, variant, skin, puppet, state, prop, place', () =
 });
 
 test('seek is order independent (pure function of time)', () => {
-  const src = require('node:fs').readFileSync(path.join(ROOT, 'films', 'demo', 'film.char'), 'utf8');
+  const src = require('node:fs').readFileSync(repo('stories/films', 'demo', 'film.char'), 'utf8');
   const a = CharStage.compile(CharScript.parse(src), lib), b = CharStage.compile(CharScript.parse(src), lib);
   const times = [0, 0.5, 1.37, 3.3, 4.04, 6.2, 7.77, 9.5];
   const fwd = times.map(t => a.frame(t));

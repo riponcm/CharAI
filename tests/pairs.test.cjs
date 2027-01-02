@@ -1,13 +1,14 @@
-// node --test tests/pairs.test.cjs : paired actions (docs/PAIRS.md) and props (docs/PROPS.md) on pairs of
+// node --test tests/pairs.test.cjs : paired actions (docs/other-styles/PAIRS.md) and props (docs/other-styles/PROPS.md) on pairs of
 // drawn bodies of every size: hands meet their targets, torsos stay apart, planted feet stay, and a frame
 // is the same whatever order the frames are asked in.
+const { repo, filesIn } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
-const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'cast'));
-for (const f of fs.readdirSync(path.join(ROOT, 'films', 'retest', 'skins'))) vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(path.join(ROOT, 'films', 'retest', 'skins', f), 'utf8') + '\n})').call(globalThis);
-for (const f of fs.readdirSync(path.join(ROOT, 'extras', 'props'))) vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(path.join(ROOT, 'extras', 'props', f), 'utf8') + '\n})').call(globalThis);
+const { CharScript, CharStage, lib } = loadEngine(repo('stories/films', 'cast'));
+for (const f of filesIn('stories/films', 'retest', 'skins')) vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(repo('stories/films', 'retest', 'skins', f), 'utf8') + '\n})').call(globalThis);
+for (const f of filesIn('extras', 'props')) vm.runInThisContext('(function (module, exports, require) {' + fs.readFileSync(repo('extras', 'props', f), 'utf8') + '\n})').call(globalThis);
 lib.props = Object.assign({}, globalThis.CharProps, lib.props || {});
 const ACTS = globalThis.CharActions;
 const PAIRS = Object.keys(ACTS).filter(n => ACTS[n].pair).sort();

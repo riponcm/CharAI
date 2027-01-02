@@ -1,20 +1,21 @@
 // The home page, index.html.
+const { repo } = require('../paths.cjs');
 const fs = require('node:fs'), path = require('node:path');
 const { root, SITE, GH, esc, page, charHtml, code } = require('./shell.cjs');
 const { DEMO } = require('./demo.cjs'), R = require('./readme-data.cjs'), TOON = require('./cartoon-data.cjs');
-const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-const idx = JSON.parse(fs.readFileSync(path.join(root, 'scenes/index.json'), 'utf8')), scenes = Array.isArray(idx) ? idx : idx.scenes || Object.values(idx).flat();
-const read = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n').trim();
+const pkg = JSON.parse(fs.readFileSync(repo('package.json'), 'utf8'));
+const idx = JSON.parse(fs.readFileSync(repo('stories/scenes/index.json'), 'utf8')), scenes = Array.isArray(idx) ? idx : idx.scenes || Object.values(idx).flat();
+const read = f => fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n').trim();
 const pic = (n, alt, w, h) => `<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/${n}-dark.webp"><img src="docs/img/${n}-light.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy"></picture>`;
 
 exports.build = () => {
-  const cast = { all: TOON.COUNT, people: TOON.COUNT - TOON.BEASTS }, films = JSON.parse(read('watch/films.json')), hello = read('playground/stories/hello.char');
+  const cast = { all: TOON.COUNT, people: TOON.COUNT - TOON.BEASTS }, films = JSON.parse(read('watch/films.json')), hello = read('stories/hello.char');
   // the group pictures of the popular cast, as the readme shows them
   const groups = [...read('README.md').matchAll(/### ([^\n]+)\n\n<a href="[^"#]*#(\w+)"><img src="[^"]*(docs\/img\/[\w\/-]+\.webp)" width="100%" alt="([^"]+)"/g)].map(m => ({ t: m[1], g: m[2], src: m[3], alt: m[4] }));
   const total = scenes.length, title = 'CharAI: 2D character animation engine and AI agent skill';
   const desc = `Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, running and real physics. ${cast.all} characters, ${total} scenes.`;
   // the demo shows only what directs the scene: no stage or camera lines
-  const lines = s => read(`scenes/${s}.char`).split('\n').filter(l => l && !/^(film|stage|#)/.test(l) && !/\bcam:/.test(l)).slice(0, 7).map(l => l.replace(/^(\S+)\s+/, (m, a) => /^[+\d]/.test(a) ? a.padEnd(5) : m)).join('\n');
+  const lines = s => read(`stories/scenes/${s}.char`).split('\n').filter(l => l && !/^(film|stage|#)/.test(l) && !/\bcam:/.test(l)).slice(0, 7).map(l => l.replace(/^(\S+)\s+/, (m, a) => /^[+\d]/.test(a) ? a.padEnd(5) : m)).join('\n');
   const demo = DEMO.map(d => ({ ...d, ...scenes.find(x => x.slug === d.slug), src: lines(d.slug) }));
   const [head, ...rows] = R.saves;
   const soft = { '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', '@id': SITE + '#software', name: 'CharAI', alternateName: 'CharAI animation engine', description: desc, url: SITE, codeRepository: GH, programmingLanguage: 'JavaScript', runtimePlatform: ['Web browser', 'Node.js'], license: 'https://www.apache.org/licenses/LICENSE-2.0', version: pkg.version, image: SITE + 'docs/img/social-preview.png', keywords: '2D character animation, animation engine, AI agent skill, Claude Code skill, text to animation, lip sync', author: { '@type': 'Person', name: 'riponcm', url: 'https://github.com/riponcm' } };
@@ -163,6 +164,6 @@ ${R.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${R.inline(f.a)}</p>
 @media (max-width:960px){.show .cap{grid-template-columns:minmax(0,1fr)}}
 .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;margin-top:40px}.cast a{display:flex;flex-direction:column;background:#f7f4ee;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none}.cast a:hover{border-color:var(--ink)}.cast b{display:block;padding:14px 18px 0;color:#1f1b16;font-weight:600}.cast img{display:block;width:100%;height:auto;margin:auto 0}
 @media (max-width:640px){.row{overflow:hidden}.row img{width:200%;max-width:none}}`;
-  const h = f => { const b = fs.readFileSync(path.join(root, f)); const i = b.indexOf('VP8X'); return b.readUIntLE(i + 15, 3) + 1; };
+  const h = f => { const b = fs.readFileSync(repo(f)); const i = b.indexOf('VP8X'); return b.readUIntLE(i + 15, 3) + 1; };
   return [{ file: 'index.html', priority: 1, html: page({ file: 'index.html', title, desc, body: body.replace('ANIMALS_H', h('site/img/cast-animals.webp')), css, bare: true, ld: [soft, site, faq] }) }];
 };

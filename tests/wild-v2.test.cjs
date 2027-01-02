@@ -1,4 +1,5 @@
 // Animals that react to each other: walking backwards, turning round, looking back, the snake's strike, a hand on a dog's head, and the v2-wild films.
+const { repo, filesIn } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), { loadEngine, ROOT } = require('../tools/check.cjs');
 const { CharScript, CharStage, lib } = loadEngine(), P = lib.puppets, Q = globalThis.CharQuad;
 const film = src => { const F = CharStage.compile(CharScript.parse(`film "x" 12s\nstage width=9000 ground=500 scale=68\n${src}`), lib); assert.deepEqual((F.diagnostics || []).filter(d => d.severity === 'error'), []); return F; };
@@ -53,8 +54,8 @@ test('the snake winds up, lunges past, and comes back', () => {
   for (const e of [0.07, 0.15, 0.22]) assert.ok(at(1 + W + e).jaw > 0.6, 'the mouth is shut in the lunge, ' + e); assert.ok(at(1 + W + 0.6).jaw < 0.1, 'the mouth stays open');
 });
 test('a hand strokes the dog\'s head, back and forth, and stays on it', () => {
-  const dir = path.join(ROOT, 'scenes/actions'); for (const f of fs.readdirSync(dir)) require(path.join(dir, f));
-  const D = P.dog, F = CharStage.compile(CharScript.parse(fs.readFileSync(path.join(ROOT, 'scenes/wild-dog-child.char'), 'utf8')), lib), keep = D.pose;
+  const dir = repo('stories/scenes/actions'); for (const f of fs.readdirSync(dir)) require(path.join(dir, f));
+  const D = P.dog, F = CharStage.compile(CharScript.parse(fs.readFileSync(repo('stories/scenes/wild-dog-child.char'), 'utf8')), lib), keep = D.pose;
   let gap = [], along = [], ctx0 = null; D.pose = (s, since, t, ctx) => { ctx0 = ctx; return keep(s, since, t, ctx); };
   try { for (let t = 2.9; t < 5; t += 0.1) { F.frame(t); const hand = ctx0.place('Mia.hand'), c = D.crown('sit', t), sc = ctx0.scale; gap.push(Math.hypot(hand[0] - (ctx0.x + ctx0.facing * sc * c[0]), hand[1] - (ctx0.y + sc * c[1]))); along.push(hand[0]); } } finally { D.pose = keep; }
   assert.ok(Math.max(...gap) < 26, 'hand to crown, px: ' + gap.map(g => g.toFixed(1)));   // brow to nape
@@ -72,6 +73,6 @@ test('chase(lead=0.5): the camera looks between the hunter and its prey', () => 
 });
 test('a bird can land above the ground', () => { const F = film(`puppet A = bird at 1000\n0.5 A: fly(to=1300, up=200, arc=120)`), U = F.puppets[0]; assert.equal(U.pos(4).y, 300); assert.equal(U.pos(4).x, 1300); assert.ok(Math.min(...[0.8, 1, 1.2, 1.4].map(t => U.pos(t).y)) < 290); });
 test('the wild films compile without errors and last 5 s or less', () => {
-  const dirs = fs.readdirSync(path.join(ROOT, 'scenes')).filter(d => /^wild-.*[.]char$/.test(d)); assert.ok(dirs.length >= 8, dirs.join());
-  for (const d of dirs) { const F = CharStage.compile(CharScript.parse(fs.readFileSync(path.join(ROOT, 'scenes', d), 'utf8')), lib); assert.deepEqual((F.diagnostics || []).filter(x => x.severity === 'error'), [], d); assert.ok(F.duration <= 5.001, d); assert.ok(F.puppets.length >= 1); assert.ok(!/NaN|undefined/.test(F.frame(F.duration * 0.6)), d); }
+  const dirs = filesIn('scenes').filter(d => /^wild-.*[.]char$/.test(d)); assert.ok(dirs.length >= 8, dirs.join());
+  for (const d of dirs) { const F = CharStage.compile(CharScript.parse(fs.readFileSync(repo('scenes', d), 'utf8')), lib); assert.deepEqual((F.diagnostics || []).filter(x => x.severity === 'error'), [], d); assert.ok(F.duration <= 5.001, d); assert.ok(F.puppets.length >= 1); assert.ok(!/NaN|undefined/.test(F.frame(F.duration * 0.6)), d); }
 });

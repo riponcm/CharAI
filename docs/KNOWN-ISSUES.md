@@ -84,10 +84,10 @@ reviewed it line by line.
 - **Handover.** The two hands meet slightly off the object.
 - **Long garments.** A standing ankle-length skirt follows the legs too closely. A large belly overlaps raised thighs.
 - **A beard** hides most mouth movement.
-- **Motion cases** (`docs/cases/`; each note has its own "Not right yet"): a heavy box rides high in the carry walk
+- **Motion cases** (`docs/other-styles/cases/`; each note has its own "Not right yet"): a heavy box rides high in the carry walk
   and looks light; after a pinch a hand dips into the belly for about 0.3 s; when counting and explaining the far
   hand is mostly hidden behind the near arm; the head shake is weak in side view.
-- **Animals** (the notes in `docs/cases/animal-*.md` list each one): far legs are a flat darker copy of the near
+- **Animals** (the notes in `docs/other-styles/cases/animal-*.md` list each one): far legs are a flat darker copy of the near
   legs; the dog's wag is a shortening tail, not a sweep; the pounce and the frog's `turn` are instant flips or
   flat-ground only; birds' wings are a flat fan; the elephant's ears are a flat cheat.
 
@@ -103,7 +103,7 @@ reviewed it line by line.
   while giving, dancing and running.
 - **Animal motion.** The pace shows only from about 490 px/s for the camel. The frog's leap always lasts the same
   time, and a frog cannot see behind it. Monkey: the fruit pops into being at pickup.
-- **Paired actions are long.** With the walk-up they take 3 to 5 seconds or more. `docs/PAIRS.md` gives each length;
+- **Paired actions are long.** With the walk-up they take 3 to 5 seconds or more. `docs/other-styles/PAIRS.md` gives each length;
   use `speed=` or `for=` to change it.
 
 ## Untested
@@ -113,4 +113,4 @@ reviewed it line by line.
 - Any system other than Windows, and Node versions other than the one used to build it (Node 22.12 or newer is
   assumed).
 - `tools/winvoice.cjs` works on Windows only, because it uses Windows speech.
-- Films longer than about one minute. One of 61 seconds was made as 12 separate scenes and joined (`films/mia-and-rex/`).
+- Films longer than about one minute. One of 61 seconds was made as 12 separate scenes and joined (`stories/films/mia-and-rex/`).

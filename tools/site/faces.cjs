@@ -1,9 +1,10 @@
 // Small portraits of every character, drawn by the engine: site/img/faces-<style>.webp (96 x 96 each, 16 in a row) and site/img/faces.json with the names.
 //   node tools/site/faces.cjs            needs Chrome or Edge, and ffmpeg. Run it after adding a character.
+const { repo, ROOT } = require('../paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process'), { launch } = require('../render.cjs');
-const root = path.join(__dirname, '..', '..'), S = 96, COLS = 16;
+const root = ROOT, S = 96, COLS = 16;
 (async () => {
-  const src = fs.readFileSync(path.join(root, 'dist/char-all.js'), 'utf8').replace('scenery = (name, cam, t, o = {}) => {', `scenery = (name, cam, t, o = {}) => { g.fillStyle = '#eadfcb'; g.fillRect(-10, -10, 1940, 1100); g.save(); g.translate(960, 540); g.scale(cam.z, cam.z); g.translate(-cam.x, -cam.y); if (o.world) o.world(); g.restore(); return;`);
+  const src = fs.readFileSync(repo('dist/char-all.js'), 'utf8').replace('scenery = (name, cam, t, o = {}) => {', `scenery = (name, cam, t, o = {}) => { g.fillStyle = '#eadfcb'; g.fillRect(-10, -10, 1940, 1100); g.save(); g.translate(960, 540); g.scale(cam.z, cam.z); g.translate(-cam.x, -cam.y); if (o.world) o.world(); g.restore(); return;`);
   const b = await launch(), names = {};
   await Promise.all(['cartoon', 'modern', 'painted', 'classic', 'animals'].map(async style => {
     const p = await b.newPage(); p.on('pageerror', e => console.log(style, e.message)); await p.setContent('<canvas></canvas>'); await p.addScriptTag({ content: src });
@@ -18,11 +19,11 @@ const root = path.join(__dirname, '..', '..'), S = 96, COLS = 16;
         g.save(); g.beginPath(); g.rect(i % COLS * S, Math.floor(i / COLS) * S, S, S); g.clip(); g.fillStyle = '#eadfcb'; g.fillRect(i % COLS * S, Math.floor(i / COLS) * S, S, S); g.drawImage(q, cx - s / 2, cy - s / 2, s, s, i % COLS * S, Math.floor(i / COLS) * S, S, S); g.restore(); }
       return { names: list.map(x => x[1]), png: out.toDataURL('image/png').split(',')[1], bad, hs };
     }, style, S, COLS);
-    const tmp = path.join(root, `site/img/faces-${style}.png`); fs.writeFileSync(tmp, Buffer.from(r.png, 'base64')); execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', tmp, '-c:v', 'libwebp', '-q:v', '82', tmp.replace('.png', '.webp')]); fs.rmSync(tmp);
+    const tmp = repo(`site/img/faces-${style}.png`); fs.writeFileSync(tmp, Buffer.from(r.png, 'base64')); execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', tmp, '-c:v', 'libwebp', '-q:v', '82', tmp.replace('.png', '.webp')]); fs.rmSync(tmp);
     names[style] = r.names; console.log(style, r.names.length, r.bad.slice(0, 5).join(' | '), process.argv[2] ? r.hs.join(', ') : '');
   })); await b.close();
-  fs.writeFileSync(path.join(root, 'site/img/faces.json'), JSON.stringify(Object.fromEntries(['cartoon', 'modern', 'painted', 'classic', 'animals'].map(s => [s, names[s]]))) + '\n');
+  fs.writeFileSync(repo('site/img/faces.json'), JSON.stringify(Object.fromEntries(['cartoon', 'modern', 'painted', 'classic', 'animals'].map(s => [s, names[s]]))) + '\n');
 })();
 // The first picture of the playground, seen while the engine loads.
 // the pictures of the playground: the page opens with the Explore side (webp), a shared link shows the story Hello (jpg)
-if (!process.argv[2]) for (const [file, t, e, q] of [['explore.char', '1.5', 'webp', ['-c:v', 'libwebp', '-q:v', '84']], ['stories/hello.char', '4.2', 'jpg', ['-q:v', '3']]]) { const out = path.join(root, 'playground/poster.png'); execFileSync('node', [path.join(root, 'tools/cartoon.cjs'), 'shot', out, path.join(root, 'playground', file), t, '--size=1280x720'], { stdio: 'inherit' }); execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, ...q, out.replace('png', e)]); fs.rmSync(out); }
+if (!process.argv[2]) for (const [file, t, e, q] of [['explore.char', '1.5', 'webp', ['-c:v', 'libwebp', '-q:v', '84']], ['stories/hello.char', '4.2', 'jpg', ['-q:v', '3']]]) { const out = repo('playground/poster.png'); execFileSync('node', [repo('tools/cartoon.cjs'), 'shot', out, repo('playground', file), t, '--size=1280x720'], { stdio: 'inherit' }); execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, ...q, out.replace('png', e)]); fs.rmSync(out); }

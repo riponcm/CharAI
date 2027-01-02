@@ -73,7 +73,7 @@ The snippets are in `README.md` itself: copy them from there. The five buttons j
 
 Needs Chrome or Edge, puppeteer-core, and ffmpeg with libwebp.
 
-- `node docs/img/src/gfx-build.cjs [header|buttons|cards|contribute|star|all] [--only=<id>]` rebuilds the header (`films/header`), the feature cards (`films/card-*`), the contribute card (`films/header-contribute`) and the star card (`films/card-star`).
+- `node docs/img/src/gfx-build.cjs [header|buttons|cards|contribute|star|all] [--only=<id>]` rebuilds the header (`stories/films/header`), the feature cards (`stories/films/card-*`), the contribute card (`stories/films/header-contribute`) and the star card (`stories/films/card-star`).
 - `node docs/img/src/one-character-card.cjs [light|dark]` builds the "One character. Every scene." card from the clips in `media/scenes/`.
 - `node docs/img/src/playground-card.cjs light|dark` records the playground being used.
 - `node tools/preview.cjs` makes the small moving previews in `media/scenes/`; `node tools/readme.cjs` puts them into the readme.

@@ -10,5 +10,5 @@ const ANIMALS = [['calf', 'Calf', 'A white calf with big ears.'], ['cow', 'Cow',
 const city = PEOPLE.slice(25).map(p => p[0]), daily = ['juno', ...PEOPLE.slice(17, 25).map(p => p[0])];
 const GROUPS = [['Everyday people', daily], ['People of the city, from The Last Shutter', city], ['Gods and legends of India', PEOPLE.map(p => p[0]).filter(n => !daily.includes(n) && !city.includes(n))], ['Animals', ANIMALS.map(p => p[0])]];
 // every character of every style: the faces the playground shows, and the two blank bases
-const FACES = require('../../site/img/faces.json'), COUNT = Object.values(FACES).flat().length + 2, BEASTS = FACES.animals.length;
+const FACES = require('../../website/site/img/faces.json'), COUNT = Object.values(FACES).flat().length + 2, BEASTS = FACES.animals.length;
 module.exports = { PEOPLE, ANIMALS, GROUPS, COUNT, BEASTS };

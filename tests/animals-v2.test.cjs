@@ -1,4 +1,5 @@
 // The animals in the new look: every one draws every state it has, at several moments, with no broken numbers, facing either way.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), { loadEngine } = require('../tools/check.cjs');
 const { CharScript, CharStage, lib } = loadEngine(), P = lib.puppets, NEW = Object.keys(P).filter(n => P[n].look === 'v2');
 const frames = (name, act, times, side = '') => { const F = CharStage.compile(CharScript.parse(`film "x" 12s\nstage width=6000 ground=500 scale=68\npuppet A = ${name} at 2000${side}\n0.2 A: ${act}\n`), lib); return times.map(t => F.frame(t)); };
@@ -10,10 +11,10 @@ for (const n of NEW) test(`${n} draws every state`, () => {
 test('the classic animals still draw with their own code', () => { for (const n of ['classic-dog', 'classic-elephant', 'classic-monkey', 'classic-eagle', 'classic-frog', 'classic-snake', 'classic-bird']) { const st = P[n].initial, [a] = frames(n, `${st}()`, [0.5]); assert.ok(!/mix-blend-mode/.test(a), n + ' took the new drawing'); } });
 test('drawing the same moment twice gives the same picture', () => { for (const n of ['tiger', 'elephant', 'snake']) { const st = P[n].initial, a = frames(n, `${st}()`, [0.7]), b = frames(n, `${st}()`, [0.7]); assert.equal(a[0], b[0]); } });
 test('each new animal works from its own file alone, as a film page loads it', () => {
-  const fs = require('fs'), path = require('path'), vm = require('vm'), { ROOT } = require('../tools/check.cjs'), src = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const fs = require('fs'), path = require('path'), vm = require('vm'), { ROOT } = require('../tools/check.cjs'), src = f => fs.readFileSync(repo(f), 'utf8');
   const engine = src('dist/char.js');
   for (const n of NEW) {
-    const c = vm.createContext({ console }); vm.runInContext(engine, c); vm.runInContext('CharPuppets = {}', c); vm.runInContext(src(`extras/puppets/${n}.js`), c);
+    const c = vm.createContext({ console }); vm.runInContext(engine, c); vm.runInContext('CharPuppets = {}', c); vm.runInContext(src(`characters/animals/${n}.js`), c);
     const len = vm.runInContext(`(() => { const P = CharPuppets['${n}']; return P ? P.render(P.pose(P.initial, 1, 1, {}), 1, { scale: 1, facing: 1, name: 'a' }).length : 0; })()`, c);
     assert.ok(len > 20000, `${n} needs another file (drew ${len})`);
   }

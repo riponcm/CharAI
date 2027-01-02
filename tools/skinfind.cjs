@@ -1,15 +1,16 @@
 // Finding a skin file for the preview tools (action.cjs, say.cjs).
-// A spec is either a path (anything with a slash or ending in .js: films/talk/skins/baker.js) or a name.
-// A name is looked up in this order: the --film's own skins/, then skins/, then every films/*/skins/.
+// A spec is either a path (anything with a slash or ending in .js: stories/films/talk/skins/baker.js) or a name.
+// A name is looked up in this order: the --film's own skins/, then skins/, then every stories/films/*/skins/.
 // When the name exists in more than one film and no --film is given, the first is used and the others are
 // named in a warning, so the choice is never silent.
+const { repo, SKINS, isSkinDir } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path');
 
 function finder(ROOT, film) {
-  const filmsDir = path.join(ROOT, 'films');
+  const filmsDir = repo('stories/films');
   const filmDirs = fs.readdirSync(filmsDir).filter(f => !f.startsWith('.')).map(f => path.join(filmsDir, f));
   const own = film ? path.join(filmsDir, String(film), 'skins') : null;
-  const dirs = (own ? [own] : []).concat([path.join(ROOT, 'skins')],
+  const dirs = (own ? [own] : []).concat(SKINS,
     filmDirs.map(d => path.join(d, 'skins')).filter(d => fs.existsSync(d) && d !== own));
   const byName = name => dirs.map(d => path.join(d, name + '.js')).filter(f => fs.existsSync(f));
   return {
@@ -22,7 +23,7 @@ function finder(ROOT, film) {
       }
       const all = byName(spec);
       if (!all.length) return null;
-      const warn = !own && all.length > 1 && path.dirname(all[0]) !== path.join(ROOT, 'skins')
+      const warn = !own && all.length > 1 && !isSkinDir(path.dirname(all[0]))
         ? `'${spec}' exists in ${all.map(f => path.relative(ROOT, f)).join(', ')}; using the first (pass a path or --film= to choose)` : '';
       return { name: spec, file: all[0], warn };
     },
@@ -31,7 +32,7 @@ function finder(ROOT, film) {
       const near = path.join(path.dirname(nearFile), name + '.js');
       return fs.existsSync(near) ? near : (byName(name)[0] || null);
     },
-    isRoot: f => path.dirname(f) === path.join(ROOT, 'skins'),
+    isRoot: f => isSkinDir(path.dirname(f)),
   };
 }
 module.exports = { finder };

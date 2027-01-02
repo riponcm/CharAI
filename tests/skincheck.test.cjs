@@ -1,8 +1,9 @@
 // node --test tests/skincheck.test.cjs : tools/skincheck.cjs on one good skin and three broken ones.
+const { repo, filesIn } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), { spawnSync } = require('node:child_process');
-const TOOL = path.join(__dirname, '..', 'tools', 'skincheck.cjs');
+const TOOL = repo('tools', 'skincheck.cjs');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'skincheck-'));
 const wrap = (name, body) => `(function (g) { (g.CharSkins = g.CharSkins || {}).${name} = ${body}; })(typeof self !== 'undefined' ? self : this);`;
 const run = (name, src) => {
@@ -10,7 +11,7 @@ const run = (name, src) => {
   const r = spawnSync(process.execPath, [TOOL, f], { encoding: 'utf8' });
   return { code: r.status, out: r.stdout };
 };
-const mq = path.join(__dirname, '..', 'skins');   // extends 'classic-mannequin' resolves from skins/
+const mq = repo('skins');   // extends 'classic-mannequin' resolves from skins/
 
 test('a correct dressed skin passes', () => {
   const r = run('good', wrap('good', `{ name: 'good', extends: 'classic-mannequin', build: { heads: 6 }, motion: { age: 'elder', weight: 0.6 },
@@ -66,7 +67,7 @@ test('chains need an anchor bone and the right width count; garments need a buil
 test('every worked example skin passes', () => {
   const root = path.join(__dirname, '..');
   const files = [];
-  for (const d of ['skins', 'films/lineup/skins', 'films/rig-example/skins', 'films/recipes/skins', 'films/cast/skins', 'films/retest/skins']) for (const f of fs.readdirSync(path.join(root, d))) if (f.endsWith('.js')) files.push(path.join(root, d, f));
+  for (const d of ['skins', 'stories/films/lineup/skins', 'stories/films/rig-example/skins', 'stories/films/recipes/skins', 'stories/films/cast/skins', 'stories/films/retest/skins']) for (const f of filesIn(d)) if (f.endsWith('.js')) files.push(repo(d, f));
   for (const f of files) { const r = spawnSync(process.execPath, [TOOL, f], { encoding: 'utf8' }); assert.equal(r.status, 0, f + '\n' + r.stdout); }
 });
 

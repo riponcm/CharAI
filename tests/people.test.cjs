@@ -1,19 +1,20 @@
 // People drawn by the second-generation body (look: 'v2'): the locked hands and feet, the built file, the checker, and drawing.
+const { repo, filesIn } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), os = require('node:os');
-const ROOT = path.join(__dirname, '..'), { checkSkinFile } = require('../tools/skincheck.cjs'), P = require('../src/perform.js');
-const people = fs.readdirSync(path.join(ROOT, 'skins')).filter(f => /look: 'v2'/.test(fs.readFileSync(path.join(ROOT, 'skins', f), 'utf8')));
-const lf = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
+const ROOT = path.join(__dirname, '..'), { checkSkinFile } = require('../tools/skincheck.cjs'), P = require('../src/core/perform.js');
+const people = filesIn('skins').filter(f => /look: 'v2'/.test(fs.readFileSync(repo('skins', f), 'utf8')));
+const lf = f => fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n');
 const check = src => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'person-')), f = path.join(d, 'ada.js'); fs.writeFileSync(f, `(function (g) { (g.CharSkins = g.CharSkins || {}).ada = ${src}; })(typeof self !== 'undefined' ? self : this);`); const r = checkSkinFile(f); fs.unlinkSync(f); fs.rmdirSync(d); return r; };
 
 test('the built body holds the locked hand and foot sources unchanged', () => {
-  const body = lf('src/body.js');
-  for (const f of ['src-human/hand3.js', 'src-human/foot3.js']) { const longest = lf(f).split('\n').filter(l => l.length > 200); assert.ok(longest.length > 0, f); for (const l of longest) assert.ok(body.includes(l.trim()), f + ' differs from src/body.js: run node tools/human.cjs'); }
+  const body = lf('src/core/body.js');
+  for (const f of ['src/modern/hand3.js', 'src/modern/foot3.js']) { const longest = lf(f).split('\n').filter(l => l.length > 200); assert.ok(longest.length > 0, f); for (const l of longest) assert.ok(body.includes(l.trim()), f + ' differs from src/core/body.js: run node tools/human.cjs'); }
 });
 test('every person passes the checker and draws without NaN in every core motion', () => {
   assert.ok(people.length >= 3);
   for (const f of people) {
-    const r = checkSkinFile(path.join(ROOT, 'skins', f)); assert.deepEqual(r.errors, [], f);
-    const skin = require(path.join(ROOT, 'skins', f));
+    const r = checkSkinFile(repo('skins', f)); assert.deepEqual(r.errors, [], f);
+    const skin = require(repo('skins', f));
     for (const [action, args] of [['walk', { to: 900 }], ['run', { to: 1400 }], ['wave', {}], ['jump', {}], ['sit', {}]]) {
       const c = P.compile(skin, [{ t: 0, channel: 'body', action, args }], { scale: 90, x: 100, ground: 600, width: 3000 });
       for (const t of [0, 0.6, 1.3]) { const svg = P.draw(skin, c.sample ? c.sample(t) : c.at(t)); assert.ok(svg.length > (skin.stick ? 4000 : 20000) && !/NaN|undefined|Infinity/.test(svg), `${f} ${action} at ${t}`); }
@@ -21,7 +22,7 @@ test('every person passes the checker and draws without NaN in every core motion
   }
 });
 test('body.legs scales the legs instead of replacing them', () => {
-  const B = require('../src/body.js'), h = l => B.specOf({ body: { height: 1.7, legs: l } }).S.hip;
+  const B = require('../src/core/body.js'), h = l => B.specOf({ body: { height: 1.7, legs: l } }).S.hip;
   assert.ok(Math.abs(h(1.1) / h(1) - 1.1) < 1e-6);
 });
 test('the checker names the mistake and the fix', () => {
@@ -29,7 +30,7 @@ test('the checker names the mistake and the fix', () => {
   const m = r.errors.map(e => e.field + ': ' + e.msg).join('\n');
   assert.match(m, /body\.height: 3 is outside 0\.7 to 2\.2/); assert.match(m, /skin: must be a colour like/); assert.match(m, /hair\.style: 'bobb' is not known\. Did you mean 'bob'/); assert.match(m, /wear\.top\.colour: unknown field 'colour'\. Did you mean 'color'/);
 });
-const skinOf = f => require(path.join(ROOT, 'skins', f)), run = (skin, evs) => { const c = P.compile(skin, evs.map(([t, action, args]) => ({ t, channel: 'body', action, args: args || {} })), { scale: 90, x: 300, ground: 600, width: 9000 }); return { at: t => (c.sample ? c.sample(t) : c.at(t)), end: i => c.end(i) }; };
+const skinOf = f => require(repo('skins', f)), run = (skin, evs) => { const c = P.compile(skin, evs.map(([t, action, args]) => ({ t, channel: 'body', action, args: args || {} })), { scale: 90, x: 300, ground: 600, width: 9000 }); return { at: t => (c.sample ? c.sample(t) : c.at(t)), end: i => c.end(i) }; };
 test('turn(to=front) brings everyone round to face the camera, turn(to=side) back again', () => {
   for (const f of people) {
     const c = run(skinOf(f), [[0, 'turn', { to: 'front' }], [2, 'turn', { to: 'side' }]]);

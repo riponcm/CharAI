@@ -1,7 +1,8 @@
 // The playground (playground/index.html, made by tools/site/play.cjs): its ready stories, the words behind its buttons, its links.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
-const root = path.join(__dirname, '..'), P = require('../tools/site/play.cjs'), { LINE } = require('../tools/credit.cjs'), html = fs.readFileSync(path.join(root, 'playground/index.html'), 'utf8');
-const dir = path.join(root, 'playground/stories'), files = fs.readdirSync(dir).filter(f => f.endsWith('.char'));
+const root = path.join(__dirname, '..'), P = require('../tools/site/play.cjs'), { LINE } = require('../tools/credit.cjs'), html = fs.readFileSync(repo('playground/index.html'), 'utf8');
+const dir = repo('stories'), files = fs.readdirSync(dir).filter(f => f.endsWith('.char'));
 
 test('playground: every story in the folder has a button, and no story has a mistake or a note', () => {
   assert.strictEqual(P.STORIES.length, files.length);
@@ -11,7 +12,7 @@ test('playground: every story in the folder has a button, and no story has a mis
 test('playground: the page has the credit line, sends old links to the classic page and asks no other host for anything', () => {
   assert.ok(html.includes(LINE)); assert.ok(html.includes('classic.html'));
   for (const bad of [/\bfetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /sendBeacon/, /@import/, /@font-face/, /<iframe/i, /<(?:img|script|video|source)[^>]+src=["']https?:/i]) assert.ok(!bad.test(html), 'forbidden: ' + bad);
-  for (const m of html.matchAll(/(?:src|poster)="(\.\.?\/[^"#?]+)"/g)) assert.ok(fs.existsSync(path.join(root, 'playground', m[1])), m[1]);
+  for (const m of html.matchAll(/(?:src|poster)="(\.\.?\/[^"#?]+)"/g)) assert.ok(fs.existsSync(repo('playground', m[1])), m[1]);
 });
 
 test('playground: the Explore side opens without a mistake, and every action, feeling, way of moving and camera in its controls is a word of the engine', () => {

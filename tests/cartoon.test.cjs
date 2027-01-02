@@ -1,4 +1,5 @@
-// The cartoon style (src-cartoon/, dist/char-cartoon.js): the files, the script reader, the walk, and that everybody can be drawn.
+// The cartoon style (src/cartoon/, dist/char-cartoon.js): the files, the script reader, the walk, and that everybody can be drawn.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
 const root = path.join(__dirname, '..'), B = require('../tools/cartoon-build.cjs'), { PEOPLE, ANIMALS } = require('../tools/site/cartoon-data.cjs');
 // a canvas that accepts everything and refuses numbers that are not numbers
@@ -14,12 +15,12 @@ globalThis.DOMPoint = globalThis.DOMPoint || class { constructor(x, y) { this.x 
 const C = require('../dist/char-cartoon.js'), names = Object.keys(C.people()), norm = s => s.replace(/\r\n/g, '\n');
 const one = (line, head = 'actor A = cartoon juno at 0') => C.film(`film "t" 9s\n${head}\n${line}`);
 
-test('cartoon: dist/char-cartoon.js is up to date', () => assert.ok(norm(fs.readFileSync(path.join(root, 'dist/char-cartoon.js'), 'utf8')) === norm(B.bundle()), 'run node tools/cartoon-build.cjs'));
+test('cartoon: dist/char-cartoon.js is up to date', () => assert.ok(norm(fs.readFileSync(repo('dist/char-cartoon.js'), 'utf8')) === norm(B.bundle()), 'run node tools/cartoon-build.cjs'));
 
 test('cartoon: 45 people and 5 animals, each with a clean file, a description and a sheet', () => {
   assert.deepStrictEqual([...new Set([...names, ...Object.keys(C.rig.people())])].sort(), PEOPLE.map(p => p[0]).sort()); assert.deepStrictEqual([...C.animals()].sort(), ANIMALS.map(p => p[0]).sort());
   for (const n of names) assert.deepStrictEqual(C.check(n, C.config(n)), [], n);
-  for (const [n] of PEOPLE) for (const s of ['', '-small']) assert.ok(fs.existsSync(path.join(root, `site/img/sheets/cartoon-${n}${s}.webp`)), n + ' has no sheet');
+  for (const [n] of PEOPLE) for (const s of ['', '-small']) assert.ok(fs.existsSync(repo(`site/img/sheets/cartoon-${n}${s}.webp`)), n + ' has no sheet');
 });
 
 test('cartoon: a script with a mistake gets a clear message with its line', () => {
@@ -63,7 +64,7 @@ test('cartoon: everybody and every animal can be drawn, in every place, action, 
 });
 
 test('cartoon: the guide\'s script, person and lists are right', () => {
-  const md = norm(fs.readFileSync(path.join(root, 'docs/CARTOON.md'), 'utf8')), f = C.film(/```\n(film [\s\S]*?)```/.exec(md)[1]); assert.deepStrictEqual([...f.problems, ...f.notes], []);
+  const md = norm(fs.readFileSync(repo('docs/CARTOON.md'), 'utf8')), f = C.film(/```\n(film [\s\S]*?)```/.exec(md)[1]); assert.deepStrictEqual([...f.problems, ...f.notes], []);
   const person = new Function('CAST', /```js\n(CAST\.lena[\s\S]*?)```/.exec(md)[1] + ';return CAST.lena')({}); assert.deepStrictEqual(C.check('lena', person), []);
   const list = md.slice(md.indexOf('### Actions'), md.indexOf('- Short gestures')); for (const a of C.actions()) assert.ok(list.includes('`' + a + '`') || ['go', 'love', 'walk', 'run', 'turn', 'face', 'say'].includes(a), `docs/CARTOON.md does not name ${a}`);
 });
@@ -75,6 +76,6 @@ test('cartoon: every script on the page is accepted', () => {
 });
 
 test('cartoon: the command line checks a script without a browser', () => {
-  const run = (...a) => { try { return [0, execFileSync(process.execPath, [path.join(root, 'tools/cartoon.cjs'), ...a], { encoding: 'utf8', stdio: 'pipe' })]; } catch (e) { return [e.status, String(e.stderr) + e.stdout]; } };
-  assert.match(run('check', path.join(root, 'src-cartoon/example.char')).join(' '), /^0 [\s\S]*ok/); assert.strictEqual(run('check')[0], 1);
+  const run = (...a) => { try { return [0, execFileSync(process.execPath, [repo('tools/cartoon.cjs'), ...a], { encoding: 'utf8', stdio: 'pipe' })]; } catch (e) { return [e.status, String(e.stderr) + e.stdout]; } };
+  assert.match(run('check', repo('src/cartoon/example.char')).join(' '), /^0 [\s\S]*ok/); assert.strictEqual(run('check')[0], 1);
 });

@@ -1,10 +1,11 @@
-// node --test tests/cases.test.cjs : the motion case library features (docs/cases/README.md):
+// node --test tests/cases.test.cjs : the motion case library features (docs/other-styles/cases/README.md):
 // articulated fingers, gait characters, co-speech styles.
+const { repo } = require('../tools/paths.cjs');
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
-const { CharScript, CharStage, lib } = loadEngine(path.join(ROOT, 'films', 'cast'));
+const { CharScript, CharStage, lib } = loadEngine(repo('stories/films', 'cast'));
 const CharRig = globalThis.CharRig, CharGait = globalThis.CharGait, CharSpeech = globalThis.CharSpeech;
 const film = (body, lines, len) => {
   const P = CharScript.parse(`film "t" ${len || 12}s\nstage width=5000 ground=600 scale=60\nactor A = skin ${body} at 800\n${lines}\n`);

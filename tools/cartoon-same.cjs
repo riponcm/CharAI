@@ -1,11 +1,12 @@
 // Proves that the old pictures of the cartoon style did not change: draws the same scenes with two engines and compares every pixel.
 // Usage: node tools/cartoon-same.cjs <other engine folder> [part, for example 2/4]      needs Chrome or Edge; prints the number of pictures and every difference
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), ROOT = path.resolve(__dirname, '..'), { launch } = require('./render.cjs');
 const norm = f => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 // every script of the examples, the guide and the tests, with the moments to draw
 function scenes(C, root = ROOT) {
   const S = [], add = (s, ...t) => S.push([s, t]), line = (l, head = 'actor A = cartoon juno at 0', d = 9) => `film "t" ${d}s\n${head}\n${l}`;
-  for (const f of ['src-cartoon/example.char', 'docs/CARTOON.md']) { const t = norm(path.join(root, f)), s = f.endsWith('.md') ? /```\n(film [\s\S]*?)```/.exec(t)[1] : t; add(s, ...Array.from({ length: 24 }, (_, i) => .2 + i * .5)); }
+  for (const f of ['src/cartoon/example.char', 'docs/CARTOON.md']) { const t = norm(repo(f)), s = f.endsWith('.md') ? /```\n(film [\s\S]*?)```/.exec(t)[1] : t; add(s, ...Array.from({ length: 24 }, (_, i) => .2 + i * .5)); }
   for (const n of Object.keys(C.people())) { add(`film "t" 6s\nactor A = cartoon ${n} at 0 facing left\n0 A: walk(to=300)\n4 A: wave()`, 0, .3, .8, 1.5, 4.6, 5.8); add(`film "t" 6s\nactor A = cartoon ${n} at -400\n0 A: run(to=600, mood=flee)\n3 A: say("Hello you"), explain()\n5 A: sit()`, .2, .9, 1.7, 3.5, 5.8); }
   for (const n of C.animals()) add(`film "t" 4s\nactor A = cartoon ${n} at 0\n0 A: walk(to=300)\n3 A: sleep()`, .2, 1, 3.8);
   for (const p of C.places()) for (const l of ['day', 'evening', 'night']) add(`film "t" 2s\nplace ${p} ${l}\nactor A = cartoon juno at 0\nactor B = cartoon cow at 500`, 1);

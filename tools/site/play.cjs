@@ -1,11 +1,12 @@
 // playground/index.html: the live studio. Every style in one script, drawn by dist/char-all.js.
-// It has two sides: Explore (playground/explore.char: one person, every control writes the script) and Stories (playground/stories/*.char: whole films).
+// It has two sides: Explore (playground/explore.char: one person, every control writes the script) and Stories (stories/*.char: whole films).
 // The small portraits come from tools/site/faces.cjs, the page's own code is play-page.js.
+const { repo } = require('../paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const { SITE, GH, esc, page, root } = require('./shell.cjs'), { COUNT } = require('./cartoon-data.cjs');
-const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
-const read = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n').trim();
-const STORIES = ['hello', 'the-chase', 'two-kings', 'the-runaway-taxi', 'the-hungry-zombie', 'the-pirate-and-the-orange', 'every-feeling', 'party'].map(f => { const text = read(`playground/stories/${f}.char`); return { file: f, title: text.match(/^film "([^"]+)"/)[1], text }; });
+const ver = f => crypto.createHash('sha1').update(fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
+const read = f => fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n').trim();
+const STORIES = ['hello', 'the-chase', 'two-kings', 'the-runaway-taxi', 'the-hungry-zombie', 'the-pirate-and-the-orange', 'every-feeling', 'party', 'this-is-charai'].map(f => { const text = read(`stories/${f}.char`); return { file: f, title: text.match(/^film "([^"]+)"/)[1], text }; });
 // [button, words]. {at} is somebody else in the film, {side} a walk towards the middle
 const EXPLORE = read('playground/explore.char');
 const ACTS = { Move: [['Walk', 'walk(to={side})'], ['Run', 'run(to={side}, speed=panic)'], ['Jump', 'jump()'], ['Turn around', 'turn(to=back)'], ['Face us', 'turn(to=front)'], ['Sit down', 'sit(on=chair)'], ['Dance', 'dance()'], ['Sneak', 'sneak()']],

@@ -1,5 +1,5 @@
 // The "One character. Every scene." card: every scene that Mia is in, playing at once (docs/img/one-character-light.webp and -dark).
-// Usage (from the engine folder): node docs/img/src/one-character-card.cjs        needs the clips in media/scenes and ffmpeg
+// Usage (from the engine folder): node docs/img/src/one-character-card.cjs        needs the clips in website/media/scenes and ffmpeg
 const fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const { launch } = require('../../../tools/render.cjs');
 const ROOT = path.join(__dirname, '..', '..', '..'), IMG = path.join(ROOT, 'docs', 'img'), TMP = path.join(require('node:os').tmpdir(), 'charai-gfx');
@@ -11,10 +11,10 @@ const T = {
 };
 const WHO = 'mia', SEC = 5, FPS = 15, W = 1280, H = 548, PW = 224, PH = 126, X0 = 64, Y0 = 186, GX = 232, GY = 164;
 const ORDER = ['mia-hello', 'mia-skip', 'wild-dog-child', 'carry-mia', 'pair-kneel', 'mia-shy', 'mia-fall', 'pair-comfort', 'listen-three', 'mia-tantrum'];
-const all = fs.readdirSync(path.join(ROOT, 'scenes')).filter(f => f.endsWith('.char') && new RegExp(`skin ${WHO}\\b`).test(fs.readFileSync(path.join(ROOT, 'scenes', f), 'utf8'))).map(f => f.slice(0, -5));
+const all = fs.readdirSync(path.join(ROOT, 'stories/scenes')).filter(f => f.endsWith('.char') && new RegExp(`skin ${WHO}\\b`).test(fs.readFileSync(path.join(ROOT, 'stories/scenes', f), 'utf8'))).map(f => f.slice(0, -5));
 if (all.sort().join() !== [...ORDER].sort().join()) throw Error('the scenes with ' + WHO + ' changed: ' + all);
-const size = f => Buffer.byteLength(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n')), skin = size(`skins/${WHO}.js`), scenes = ORDER.map(n => size(`scenes/${n}.char`));
-const total = skin + scenes.reduce((a, b) => a + b, 0), secs = ORDER.reduce((a, n) => a + parseFloat(fs.readFileSync(path.join(ROOT, 'scenes', n + '.char'), 'utf8').match(/^film ".*?" ([\d.]+)s/m)[1]), 0);
+const size = f => Buffer.byteLength(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n')), skin = size(`characters/modern/${WHO}.js`), scenes = ORDER.map(n => size(`stories/scenes/${n}.char`));
+const total = skin + scenes.reduce((a, b) => a + b, 0), secs = ORDER.reduce((a, n) => a + parseFloat(fs.readFileSync(path.join(ROOT, 'stories/scenes', n + '.char'), 'utf8').match(/^film ".*?" ([\d.]+)s/m)[1]), 0);
 const at = i => [X0 + (i % 5) * GX, Y0 + Math.floor(i / 5) * GY];
 function front(c) {   // the whole card as one picture with ten windows cut out; the clips show through
   const win = ORDER.map((_, i) => { const [x, y] = at(i), r = 10; return `M${x + r} ${y}h${PW - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${PH - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(PW - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(PH - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}z`; }).join('');
@@ -35,13 +35,13 @@ ${ORDER.map((n, i) => { const [x, y] = at(i); return `<rect x="${x + .5}" y="${y
   await b.close();
   await Promise.all(['light', 'dark'].map(th => new Promise((ok, no) => {
     const out = path.join(IMG, `one-character-${th}.webp`), args = ['-y', '-v', 'error', '-f', 'lavfi', '-i', `color=${T[th].panel.replace('#', '0x')}:s=${W}x${H}:r=${FPS}:d=${SEC}`];
-    for (const n of ORDER) args.push('-i', path.join(ROOT, 'media', 'scenes', n + '.mp4'));
+    for (const n of ORDER) args.push('-i', path.join(ROOT, 'website/media', 'stories/scenes', n + '.mp4'));
     args.push('-loop', '1', '-t', String(SEC), '-r', String(FPS), '-i', png[th]);
     let f = '', last = '0:v';
     ORDER.forEach((n, i) => { const [x, y] = at(i); f += `[${i + 1}:v]fps=${FPS},scale=${PW}:${PH}:flags=lanczos,tpad=stop_mode=clone:stop_duration=${SEC},trim=0:${SEC}[v${i}];[${last}][v${i}]overlay=${x}:${y}[o${i}];`; last = 'o' + i; });
     // the front picture brings the rounded corners: outside them the card is transparent
     f += `[${ORDER.length + 1}:v]format=rgba,split[fa][fb];[${last}][fa]overlay=0:0,format=rgba[c];color=black:s=${W}x${H}:r=${FPS}:d=${SEC},format=gray,geq=lum='255*(1-gt(hypot(max(20-X\\,max(X-${W - 21}\\,0))\\,max(20-Y\\,max(Y-${H - 21}\\,0)))\\,20))'[m];[fb]nullsink;[c][m]alphamerge[out]`;
     args.push('-filter_complex', f, '-map', '[out]', '-t', String(SEC), '-c:v', 'libwebp_anim', '-q:v', '50', '-compression_level', '6', '-loop', '0', out);
-    const r = spawn('ffmpeg', args, { stdio: ['ignore', 'inherit', 'inherit'] }); r.on('close', k => k ? no(Error('ffmpeg ' + k)) : (console.log(path.basename(out), (fs.statSync(out).size / 1024).toFixed(0) + ' KB', 'text total', total, 'scenes', scenes.join(' '), 'seconds', secs), ok()));
+    const r = spawn('ffmpeg', args, { stdio: ['ignore', 'inherit', 'inherit'] }); r.on('close', k => k ? no(Error('ffmpeg ' + k)) : (console.log(path.basename(out), (fs.statSync(out).size / 1024).toFixed(0) + ' KB', 'text total', total, 'stories/scenes', scenes.join(' '), 'seconds', secs), ok()));
   })));
 })().catch(e => { console.error(e.message); process.exit(1); });

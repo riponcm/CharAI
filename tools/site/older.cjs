@@ -2,6 +2,7 @@
 // Only the shared parts between <!-- site:NAME --> and <!-- /site:NAME --> are rewritten (head, header, crumbs, footer).
 // The playground's data block belongs to tools/playground.cjs and is left alone.
 //   node tools/site/older.cjs     (tools/site.cjs calls build() too)
+const { repo } = require('../paths.cjs');
 const fs = require('node:fs'), path = require('node:path');
 const { root, SITE, esc, up, head, header, footer, write } = require('./shell.cjs');
 
@@ -26,7 +27,7 @@ function parts(p) {
 }
 
 exports.build = () => PAGES.map(p => {
-  let html = fs.readFileSync(path.join(root, p.file), 'utf8').replace(/\r\n/g, '\n');
+  let html = fs.readFileSync(repo(p.file), 'utf8').replace(/\r\n/g, '\n');
   for (const [name, body] of Object.entries(parts(p))) {
     const a = `<!-- site:${name} -->`, z = `<!-- /site:${name} -->`, i = html.indexOf(a), j = html.indexOf(z);
     if (i < 0 || j < i) throw Error(`${p.file}: no ${a} ... ${z} markers`);

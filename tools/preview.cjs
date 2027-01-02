@@ -1,8 +1,9 @@
 // Makes the small moving previews of the scenes: media/scenes/<name>.webp from media/scenes/<name>.mp4, cropped to where the characters move.
 // Usage: node tools/preview.cjs [name ...]     (no names: every clip)     needs ffmpeg with libwebp_anim
-// A new scene: node tools/render.cjs scenes/x.char media/scenes/x.mp4 --bg=warm, then this, then tools/scenes.cjs and tools/readme.cjs.
+// A new scene: node tools/render.cjs stories/scenes/x.char media/scenes/x.mp4 --bg=warm, then this, then tools/scenes.cjs and tools/readme.cjs.
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
-const DIR = path.join(__dirname, '..', 'media', 'scenes'), W = 160, H = 90;
+const DIR = repo('media', 'scenes'), W = 160, H = 90;
 const names = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(DIR).filter(f => f.endsWith('.mp4')).map(f => f.slice(0, -4));
 const run = args => new Promise((ok, no) => { const p = spawn('ffmpeg', ['-v', 'error', ...args], { stdio: ['ignore', 'pipe', 'inherit'] }), b = []; p.stdout.on('data', d => b.push(d)); p.on('close', k => k ? no(Error('ffmpeg failed: ' + args.join(' '))) : ok(Buffer.concat(b))); });
 async function one(n) {

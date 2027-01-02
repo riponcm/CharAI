@@ -12,9 +12,8 @@ Your videos, your scripts and the characters and objects you design are your
 own.
 
 THE CHARACTERS: Creative Commons Attribution 4.0 International (CC BY 4.0)
-The character files in skins/, extras/puppets/, src-painted/people/ and
-src-cartoon/people/, the cartoon animals and beings, the character sheets in
-site/img/sheets/, and the pictures and clips of all these characters are
+The character files in characters/ and src/cartoon/first-body/, the cartoon animals and beings, the character sheets in
+website/site/img/sheets/, and the pictures and clips of all these characters are
 licensed under CC BY 4.0. See LICENSE-CHARACTERS or
 https://creativecommons.org/licenses/by/4.0/
 Commercial use is allowed.
@@ -32,8 +31,8 @@ website or tool:
 
 If you changed a character, write "Characters (changed): CharAI by riponcm, ...".
 
-Characters you designed yourself need no credit. skins/mannequin.js and
-skins/classic-mannequin.js are blank bases for them: a character you make from
+Characters you designed yourself need no credit. characters/modern/mannequin.js and
+characters/classic/classic-mannequin.js are blank bases for them: a character you make from
 them is yours.
 
 Characters and objects that other people add to this library come under the same

@@ -12,7 +12,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set src src-human src-extra src-painted src-cartoon skins extras actions scenes tools examples films dist docs/cases
+   git sparse-checkout set characters stories src dist tools docs/other-styles
    ```
    This leaves out the gallery videos and pictures, so it downloads about 5 MB instead of well over 100. To get everything later, run `git sparse-checkout disable` in the folder. To update, run `git pull`.
 
@@ -27,7 +27,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    - "Use CharAI to write a 15-second film with two characters: a courier and a baker meet at a door, he hands over a parcel, she is delighted. Render it to an MP4."
    - "Use CharAI to add a new action called `cartwheel`."
 
-   What the agent does: it writes a file, runs the check (`skincheck`, `check` or `actioncheck`), looks at the picture it makes, fixes what it sees, and repeats. You get a skin file in `skins/` and a cast sheet PNG; a film folder with `film.char`, a contact sheet and an MP4; or an action file in `actions/` and a strip image. Costs: [EVIDENCE.md](EVIDENCE.md).
+   What the agent does: it writes a file, runs the check (`skincheck`, `check` or `actioncheck`), looks at the picture it makes, fixes what it sees, and repeats. You get a skin file in `characters/modern/` and a cast sheet PNG; a film folder with `film.char`, a contact sheet and an MP4; or an action file in `src/actions/` and a strip image. Costs: [EVIDENCE.md](EVIDENCE.md).
 
 ## Path B: use the engine yourself
 
@@ -35,17 +35,17 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI CharAI
    cd CharAI
-   git sparse-checkout set src src-human src-extra src-painted src-cartoon skins extras actions scenes tools examples films dist docs/cases
+   git sparse-checkout set characters stories src dist tools docs/other-styles
    npm install
    ```
 2. Check and render the smallest film:
    ```
-   node tools/check.cjs examples/hello.char
-   node tools/render.cjs examples/hello.char hello.mp4
+   node tools/check.cjs stories/examples/hello.char
+   node tools/render.cjs stories/examples/hello.char hello.mp4
    ```
-   You should see `OK: 0 errors, 0 warning(s). Wrote examples\hello.html.`, then `hello.mp4`: eight seconds, a girl walks in, waves and says hello. Open `examples/hello.html` in a browser to play it live.
-3. Edit one line. In `examples/hello.char`, change `Tess: wave()` to `Tess: bow()`, save, and render again. Only the wave becomes a bow.
-4. Make a character. Create `skins/ada.js`:
+   You should see `OK: 0 errors, 0 warning(s). Wrote examples\hello.html.`, then `hello.mp4`: eight seconds, a girl walks in, waves and says hello. Open `stories/examples/hello.html` in a browser to play it live.
+3. Edit one line. In `stories/examples/hello.char`, change `Tess: wave()` to `Tess: bow()`, save, and render again. Only the wave becomes a bow.
+4. Make a character. Create `characters/modern/ada.js`:
    ```js
    (function (root, factory) {
      const skin = factory();
@@ -65,10 +65,10 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    ```
 5. Check it and look at it:
    ```
-   node tools/skincheck.cjs skins/ada.js
-   node tools/cast.cjs skins/ada.js ada.png
+   node tools/skincheck.cjs characters/modern/ada.js
+   node tools/cast.cjs characters/modern/ada.js ada.png
    ```
-   You should see `OK: 0 errors, 0 warnings`, then `ada.png`: one person in six poses (standing, walk, run, jump, wave, sit). Use her: in `examples/hello.char` change `skin tess` to `skin ada`. All the fields: [PEOPLE.md](PEOPLE.md). A new animal: [ANIMALS-V2.md](ANIMALS-V2.md). Ready-made films to copy: the `scenes/` folder ([SCENES.md](SCENES.md)).
+   You should see `OK: 0 errors, 0 warnings`, then `ada.png`: one person in six poses (standing, walk, run, jump, wave, sit). Use her: in `stories/examples/hello.char` change `skin tess` to `skin ada`. All the fields: [PEOPLE.md](other-styles/PEOPLE.md). A new animal: [ANIMALS-V2.md](other-styles/ANIMALS-V2.md). Ready-made films to copy: the `stories/scenes/` folder ([SCENES.md](other-styles/SCENES.md)).
 
 ## Path C: put characters in your own page or tool
 
@@ -79,7 +79,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    <html><head><meta charset="utf-8"><title>My page</title>
    <style>body { margin: 0; background: #f7d6a8; }</style></head>
    <body>
-   <char-stage id="cs" width="1280" height="720" skins="skins/kai.js" autoplay loop controls>
+   <char-stage id="cs" width="1280" height="720" skins="characters/modern/kai.js" autoplay loop controls>
    <script type="text/plain">
    film "Mine" 5s
    stage width=1280 ground=600 scale=90
@@ -103,7 +103,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
 4. For code control, `Char.mount(el, { script, skins })` returns `{ duration, seek(t), destroy() }`; `seek` is a pure function of time, so a timeline can call it in any order.
 5. For a video editor, export with transparency (use a film with no `set` line):
    ```
-   node tools/export.cjs films/bare-test out.webm --format=webm
+   node tools/export.cjs stories/films/bare-test out.webm --format=webm
    ```
    More hosts (Remotion, HyperFrames, GSAP snippets are untested) and the other formats: [HOSTS.md](HOSTS.md).
 

@@ -1,25 +1,26 @@
-// Writes the scene pictures in README.md from scenes/index.json: every scene, one row per character.
+// Writes the scene pictures in README.md from stories/scenes/index.json: every scene, one row per character.
 // Usage: node tools/readme.cjs            (run tools/scenes.cjs first when scenes changed)
 //        node tools/readme.cjs --check    exit 1 when the readme is out of date
 // Every picture address is made absolute, on the website: GitHub's own file server refuses some requests when a page
 // asks for many pictures (503 "max_conn reached"), and visitors then see broken pictures. Links stay relative.
 // It fills the text between <!-- scenes:together --> <!-- scenes:people --> <!-- scenes:animals --> and their closing markers.
+const { repo } = require('./paths.cjs');
 const fs = require('node:fs'), path = require('node:path');
 const { sitePics } = require('./site/shell.cjs');
-const ROOT = path.join(__dirname, '..'), FILE = path.join(ROOT, 'README.md');
-const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'scenes', 'index.json'), 'utf8')), all = Array.isArray(j) ? j : j.scenes;
+const ROOT = path.join(__dirname, '..'), FILE = repo('README.md');
+const j = JSON.parse(fs.readFileSync(repo('scenes', 'index.json'), 'utf8')), all = Array.isArray(j) ? j : j.scenes;
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const clip = (s, w) => `<a href="media/scenes/${s.slug}.mp4"><img src="media/scenes/${s.slug}.webp" width="${w}" alt="${esc(s.title)}" title="${esc(s.title)}"></a>`;
 const groups = new Map(); for (const s of all) groups.set(s.group, [...(groups.get(s.group) || []), s]);
 const SHARED = ['Together', 'Carrying, stumbling, listening', 'Animals together'];
 const row = (g, list) => {
   const id = g.toLowerCase();
-  return `<tr><td><b><a href="docs/CHARACTERS.md#${id}">${id}</a></b><br><sub><a href="docs/SCENES.md#${id}">scripts</a></sub></td><td>${list.map(s => clip(s, 124)).join(' ')}</td></tr>`;
+  return `<tr><td><b><a href="docs/CHARACTERS.md#${id}">${id}</a></b><br><sub><a href="docs/other-styles/SCENES.md#${id}">scripts</a></sub></td><td>${list.map(s => clip(s, 124)).join(' ')}</td></tr>`;
 };
-const person = g => fs.existsSync(path.join(ROOT, 'skins', g.toLowerCase() + '.js'));
+const person = g => fs.existsSync(repo('skins', g.toLowerCase() + '.js'));
 const own = [...groups].filter(([g]) => !SHARED.includes(g));
 const out = {
-  together: SHARED.map(g => `**${g}** · [scripts](docs/SCENES.md#${g.toLowerCase().replace(/,/g, '').replace(/ /g, '-')})\n\n<p>\n${groups.get(g).map(s => clip(s, 158)).join('\n')}\n</p>`).join('\n\n'),
+  together: SHARED.map(g => `**${g}** · [scripts](docs/other-styles/SCENES.md#${g.toLowerCase().replace(/,/g, '').replace(/ /g, '-')})\n\n<p>\n${groups.get(g).map(s => clip(s, 158)).join('\n')}\n</p>`).join('\n\n'),
   people: '<table>\n' + own.filter(([g]) => person(g)).map(([g, l]) => row(g, l)).join('\n') + '\n</table>',
   animals: '<table>\n' + own.filter(([g]) => !person(g)).map(([g, l]) => row(g, l)).join('\n') + '\n</table>',
 };

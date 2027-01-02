@@ -1,9 +1,9 @@
 // Performer tests (STAGE.md sections 2 and 3). Run: node --test tests/perform.test.cjs
 const test = require('node:test');
 const assert = require('node:assert');
-const CharRig = require('../src/rig.js');
-const CharPerform = require('../src/perform.js');
-const tess = require('../skins/classic-tess.js');
+const CharRig = require('../src/core/rig.js');
+const CharPerform = require('../src/core/perform.js');
+const tess = require('../characters/classic/classic-tess.js');
 
 const ch = CharRig.skinCharacter(tess);
 const pr = ch.proportions;

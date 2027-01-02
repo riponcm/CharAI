@@ -1,10 +1,11 @@
 // People in the new look seen from behind: turn(to=back|backquarter), walk and run with view=back|backquarter|front.
+const { filesIn } = require('../tools/paths.cjs');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
 const { CharScript, CharStage, lib } = loadEngine();
 const P = globalThis.CharPerform, Body = globalThis.CharBody, Rig = globalThis.CharRig;
 
-const people = fs.readdirSync(path.join(ROOT, 'skins')).filter(f => f.endsWith('.js') && !/^classic/.test(f)).map(f => f.slice(0, -3)).filter(n => lib.skins[n] && lib.skins[n].look === 'v2');
+const people = filesIn('skins').filter(f => f.endsWith('.js') && !/^classic/.test(f)).map(f => f.slice(0, -3)).filter(n => lib.skins[n] && lib.skins[n].look === 'v2');
 const perf = (skin, ev, o) => P.compile(typeof skin === 'string' ? lib.skins[skin] : skin, ev.map(([t, action, args]) => ({ t, action, args: Object.assign({}, args) })), Object.assign({ scale: 100, x: 600, ground: 600, width: 6000, height: 720 }, o));
 const draw = (skin, s) => P.draw(typeof skin === 'string' ? lib.skins[skin] : skin, s).replace(/\bh[0-9a-z]+_/g, 'h_');   // the ids only name the picture
 const parse = lines => CharScript.parse(['film "t" 12s', 'stage width=6000 ground=600 scale=100', 'actor A = skin nora at 800', ...lines].join('\n') + '\n');
