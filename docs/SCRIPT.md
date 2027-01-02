@@ -59,11 +59,23 @@ Change one thing, for example `cartoon leo` to `cartoon yusuf` or `evening` to `
 actor Juno { who = cartoon juno, x = -500, facing = right, mood = calm, colors { top = red, shoes = white } }
 actor Nila = copy Juno { who = cartoon nila, x = 400 }
 ```
-- `who` is a style and a name: `cartoon juno`, `modern knight`, `painted meera`, `classic kai`, or an animal such as `dog`. Everybody is listed in [CHARACTERS.md](CHARACTERS.md), and `node tools/cartoon.cjs list` prints the cartoon people.
+- `who` is a style and a name: `cartoon juno`, `modern knight`, `painted meera`, `classic kai`, or an animal such as `dog`. Everybody is listed in [CHARACTERS.md](CHARACTERS.md). `node tools/cartoon.cjs list` prints the cartoon people, and `list modern`, `list painted`, `list classic` and `list animals` the others. To choose a style, see [below](#choose-a-style).
 - `x` is the place. 0 is the middle, the picture is 1920 wide, and two people who talk stand about 350 to 450 apart. Somebody who comes in later starts outside, at -1300 or 1300.
 - `colors { }` knows `skin` `hair` `eyes` `top` `bottom` `shoes`, and what the person wears, such as `scarf` or `apron`.
 - `mood`, `intensity` and `style` say how this person is from the first moment. `size` makes them larger or smaller, `far = 3` puts them 3 metres behind the others.
 - `copy` takes everything from somebody else, except what you write.
+
+### Choose a style
+![The four styles of CharAI side by side: Juno in Cartoon, Gran in Modern, Meera in Painted and Kai in Classic](img/four-styles.webp)
+
+| Style | How it looks | Who is there | Choose it for |
+| --- | --- | --- | --- |
+| **1. Cartoon** (the normal one) | bold lines, big faces, lively hands | 45 people, 5 animals: `who = cartoon juno` | stories with feelings, fights, comedy. It can do the most |
+| **2. Modern** | soft shading, round shapes, large heads | 204 people, heroes, jobs, legends: `who = modern gran` | many different characters, children's stories |
+| **3. Painted** | natural bodies, painted light, folded cloth | 16 people: `who = painted meera` | calm, serious, realistic stories |
+| **4. Classic** | flat and simple, seen from the side | 20 people: `who = classic kai` | small, simple, funny films |
+
+To see another style, change only `who`: `cartoon juno`, `modern gran`, `painted meera`, `classic kai`. The rest of the script stays. People of all styles can play together, but a film looks best in one. Only Cartoon people show every feeling with the whole body; what else differs is in [this table](CARTOON.md#every-style-in-one-script). The picture comes from [`stories/four-styles.char`](../stories/four-styles.char).
 
 ## What
 ```

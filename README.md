@@ -571,7 +571,7 @@ Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpe
    npm install
    ```
 2. Start Claude Code in that project.
-3. Ask: "Use CharAI to make a character, a tall grandmother with a silver bun and a green cardigan, and show her walking in and waving."
+3. Ask: "Use CharAI to make a character, a tall grandmother with a silver bun and a green cardigan, and show her walking in and waving." Say the style too, if you like: cartoon, modern, painted or classic. If you do not, Claude shows you the four looks and asks.
 
 **By yourself, with the engine.**
 

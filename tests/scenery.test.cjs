@@ -26,3 +26,8 @@ test('a design of your own lies in the hand, and times() says when every line be
   const T = F.times(); assert.deepStrictEqual(T.map(c => c.who), ['Pia', 'Pia', 'Gus', 'Pia', 'Pia']); assert.match(T[0].what, /^hold\(item=jar/); assert.ok(T.every(c => c.end >= c.t && c.end <= F.duration + 1e-6)); assert.ok(Math.abs(T[2].t - T[1].end) < .02, 'then waits for the walk'); assert.ok(Math.abs(T[4].t - T[2].t - 1) < .02, 'with counts from the line before it');
   assert.match(s('give(item=jar, to=Gus)').problems.join(), /give\(\) cannot take jar.*hold\(item=jar\)/); assert.match(s('drink(item=jar)').problems.join(), /drink\(\) cannot take jar/); assert.match(s('hold(item=jarr)').problems.join(), /jarr/);
 });
+test('the choice of a style: the command of the skill and the people of every style are there', () => {
+  const run = (...a) => require('node:child_process').execFileSync(process.execPath, [path.join(ROOT, 'tools/cartoon.cjs'), ...a], { encoding: 'utf8' }), skill = fs.readFileSync(path.join(ROOT, 'SKILL.md'), 'utf8');
+  assert.match(skill, /stories\/four-styles\.char/); assert.match(run('check', path.join(ROOT, 'stories/four-styles.char')), /: ok/);
+  for (const [style, n] of [['modern', 204], ['painted', 16], ['classic', 20], ['animals', 46]]) assert.strictEqual(run('list', style).split(': ')[1].trim().split(', ').length, n, style);
+});

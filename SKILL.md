@@ -1,15 +1,15 @@
 ---
 name: charai
-description: Make animated 2D cartoon films from a text script, with ready people, animals, places, cars and fire, and draw what is missing. Use when the user wants to animate a character or animal (dog, cat, bird, tiger, elephant, snake), make a short film, story or cartoon of people walking, running, talking, fighting, dancing or crying, two characters acting together, lip sync a line, write or fix a .char file, design a new character (a fat chef, a child, an elder), draw a background or place (a harbour, a farm, a school) or an object (a boat, a lamp, a rocket), add an action, render to MP4, transparent WebM, ProRes, PNG frames or animated SVG, or put characters over Remotion, HyperFrames or a web page. Deterministic engine, Node only. 2D only, no sound.
+description: Make animated 2D cartoon films from a text script, with ready people, animals, places, cars and fire, in a style the user chooses (cartoon, modern, painted, classic), and draw what is missing. Use when the user wants to animate a character or animal (dog, cat, bird, tiger, elephant, snake), make a short film, story or cartoon of people walking, running, talking, fighting, dancing or crying, two characters acting together, lip sync a line, write or fix a .char file, design a new character (a fat chef, a child, an elder), draw a background or place (a harbour, a farm, a school) or an object (a boat, a lamp, a rocket), add an action, render to MP4, transparent WebM, ProRes, PNG frames or animated SVG, or put characters over Remotion, HyperFrames or a web page. Deterministic engine, Node only. 2D only, no sound.
 ---
 
 # CharAI
 
-CharAI is a 2D animation engine. You write a short script (who, what, when); the engine supplies body, motion, hands, faces, clothes, places, camera, cars and fire, and draws the film. 336 ready people and animals in four styles play in the same script. **What is not there, you draw yourself:** a person, a background or an object is a few lines of text.
+CharAI is a 2D animation engine. You write a short script (who, what, when); the engine supplies body, motion, hands, faces, clothes, places, camera, cars and fire, and draws the film. 336 ready people and animals in four styles (Cartoon, Modern, Painted, Classic) play in the same script. **What is not there, you draw yourself:** a person, a background or an object is a few lines of text.
 
 You are the director, not a typist. The user gives an idea, often one sentence. You find the story, choose or draw everything it needs, look at the pictures, and improve them until the film is good.
 
-Run every command from the engine folder, the one with this file. Write the **new script language**, the one with `actor { }` and `scene { }`. Draw new things in the Cartoon style, unless the user asks for another one.
+Run every command from the engine folder, the one with this file. Write the **new script language**, the one with `actor { }` and `scene { }`.
 
 ## Setup
 ```
@@ -33,28 +33,50 @@ MP4 also needs ffmpeg.
 
 Read the pages for the job before you write. They are short, and guessing words costs more time.
 
+## Let the user choose the style
+There are four. The script is the same for all of them; only `who` changes.
+
+| Style | How it looks | Who is there | Choose it for |
+| --- | --- | --- | --- |
+| **1. Cartoon** (the normal one) | bold lines, big faces, lively hands | 45 people, 5 animals: `who = cartoon juno` | stories with feelings, fights, comedy. It can do the most |
+| **2. Modern** | soft shading, round shapes, large heads | 204 people, heroes, jobs, legends: `who = modern gran` | many different characters, children's stories |
+| **3. Painted** | natural bodies, painted light, folded cloth | 16 people: `who = painted meera` | calm, serious, realistic stories |
+| **4. Classic** | flat and simple, seen from the side | 20 people: `who = classic kai` | small, simple, funny films |
+
+- **The user named a style, or described one:** take it and do not ask. "Like a comic" is Cartoon, "realistic" or "like a painting" is Painted, "simple and flat" is Classic.
+- **The user said nothing about it:** ask one short question, and show the four looks in one picture, so that they choose with their eyes:
+```
+node tools/cartoon.cjs shot styles.png stories/four-styles.char 1.5
+```
+  > Which style do you like? 1 Cartoon (my suggestion), 2 Modern, 3 Painted, 4 Classic
+- **No answer, or nobody is there to answer:** take Cartoon, go on, and say so at the end.
+- **One film, one style.** Mix styles only when the user wants it; it works.
+- **Names:** `node tools/cartoon.cjs list` for Cartoon, `list modern`, `list painted`, `list classic` and `list animals` for the others.
+- **What the others cannot do:** they show fewer feelings than Cartoon people, `colors { }` works for Cartoon and Modern only, only Cartoon people throw water, become zombies or make a crowd, and Classic people have no back view. `check` says which action becomes another one. Tell the user when their story needs one of these.
+- **A new person** is drawn in the Cartoon style. If the user wants one in Modern or Painted, follow [FIRST-SCRIPT.md](docs/other-styles/FIRST-SCRIPT.md). Backgrounds and objects that you draw fit all four.
+
 ## Make a film: the whole way
 
 **1. The story.** One sentence: who wants what, and what changes. Then three to six moments, each with one feeling, 3 to 6 seconds each. If the user gave only a topic, choose the story yourself and say it in one sentence.
 
-**2. What it needs.** Make a list: people, place, objects, special movements. For each one:
+**2. The style, and what the film needs.** Settle the [style](#let-the-user-choose-the-style) first. Then make a list: people, place, objects, special movements. For each one:
 - It is there: use it. `node tools/cartoon.cjs list` shows people, places, actions and things.
 - Something near is there: change its colours with `colors { }`.
 - It is not there: **draw it.** Do not change the story, and do not tell the user that it is impossible. A person goes into its own file, a background and objects go into the script.
 
-**3. The script.** Start with the people and the place, then the moments.
+**3. The script.** Start with the people and the place, then the moments. For another style write `who = modern gran` or `who = painted meera` here; the rest stays:
 ```
 film "Good morning"
 place courtyard day
 actor Juno { who = cartoon juno, x = -600 }
-actor Jack { who = modern pirate, x = 300, facing = left }
+actor Yusuf { who = cartoon yusuf, x = 300, facing = left }
 
 scene "Meeting" {
   0.3  Juno: walk(to=-100, emotion=happy)
-  then Juno: wave(at=Jack), say("Good morning, captain!")
+  then Juno: wave(at=Yusuf), say("Good morning, Yusuf!")
   then wait(0.3)
-  then Jack: explain(emotion=proud, intensity=0.8)
-  with camera: push(Jack, zoom=1.2, for=3)
+  then Yusuf: explain(emotion=proud, intensity=0.8)
+  with camera: push(Yusuf, zoom=1.2, for=3)
 }
 ```
 
@@ -69,7 +91,7 @@ node tools/cartoon.cjs shot film.png film.char 0.3 2 4 6 8 10 12 14 16
 
 **6. The video.** `node tools/cartoon.cjs render film.char film.mp4`. Options: `--size=1080x1920` (upright; keep people near the middle) `--fps=48` `--audio=sound.wav` `--captions=no` `--blur` `--people=<folder>` for your own people.
 
-**7. Tell the user** what the film shows, where it is, what you drew yourself, and what is still weak.
+**7. Tell the user** what the film shows, where it is, which style it has, what you drew yourself, and what is still weak.
 
 ## Draw what is missing
 **A person** is a small file with size, face, hair and clothes. The engine draws every side, every step and every feeling from it.

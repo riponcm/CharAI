@@ -34,6 +34,7 @@ npm run pages                                    # makes website/ complete, to o
 
 ## Rules
 - Run the checks and the tests before you say a job is done, and **look at the picture**: hands, feet, faces.
+- Films: let the user choose Cartoon, Modern, Painted or Classic ([`SKILL.md`](SKILL.md#let-the-user-choose-the-style)); Cartoon is the normal one.
 - New characters and new actions go into the Cartoon style. The other styles keep working as they are; change them only when asked.
 - Old scripts must keep working. `rig=old` must draw exactly as before.
 - No sound in the engine, no runtime dependencies. Do not claim host support that nobody tested.

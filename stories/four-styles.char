@@ -1,0 +1,30 @@
+film "Four styles"
+# The four looks of CharAI side by side, to choose one. Every word of the script works the same way for all of them.
+place courtyard day
+
+design sign1 { box(-165, -84, 330, 84, fill=cream, round=18)  text("1 CARTOON", 0, -24, size=46, fill=#14121F) }
+design sign2 { box(-165, -84, 330, 84, fill=cream, round=18)  text("2 MODERN", 0, -24, size=46, fill=#14121F) }
+design sign3 { box(-165, -84, 330, 84, fill=cream, round=18)  text("3 PAINTED", 0, -24, size=46, fill=#14121F) }
+design sign4 { box(-165, -84, 330, 84, fill=cream, round=18)  text("4 CLASSIC", 0, -24, size=46, fill=#14121F) }
+
+actor Juno  { who = cartoon juno, x = -690 }
+actor Gran  { who = modern gran, x = -230 }
+actor Meera { who = painted meera, x = 230, facing = left }
+actor Kai   { who = classic kai, x = 690, facing = left }
+thing One   = sign1 at -690 up=-116
+thing Two   = sign2 at -230 up=-116
+thing Three = sign3 at 230 up=-116
+thing Four  = sign4 at 690 up=-116
+
+scene "Choose one" {
+  0    camera: at(0, zoom=1)
+  0    Meera: turn(to=front)
+  0.3  Juno: wave(emotion=happy)
+  0.8  Meera: wave(emotion=happy)
+  0.9  Gran: explain(emotion=happy)
+  1.2  Kai: point(at=Juno, emotion=happy)
+  3.5  Juno: clap(emotion=happy)
+  3.8  Gran: dance(for=3)
+  4.1  Meera: nod(emotion=happy)
+  4.4  Kai: jump()
+}

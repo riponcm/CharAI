@@ -69,7 +69,7 @@ reviewed it line by line.
 ## Painted people
 
 - Between two views the head melts into the other drawing for a few frames.
-- Hugs, handshakes, holding, carrying and props are not built. Painted and normal characters cannot share a script.
+- Hugs and handshakes are not built. In the first script language, painted people cannot share a script with the others; in the `actor { }` language they can.
 - Some hand gestures miss their place, for example `cry`, `scratchhead`, `salute`, `knock` and `think`. The guide lists the
   actions that were looked at.
 - In side view a waving arm covers the face, and a long coat stays stiff when its owner kneels.

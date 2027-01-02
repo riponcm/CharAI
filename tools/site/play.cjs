@@ -6,7 +6,7 @@ const fs = require('node:fs'), path = require('node:path'), crypto = require('no
 const { SITE, GH, esc, page, root } = require('./shell.cjs'), { COUNT } = require('./cartoon-data.cjs');
 const ver = f => crypto.createHash('sha1').update(fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 const read = f => fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n').trim();
-const STORIES = ['hello', 'the-chase', 'two-kings', 'the-runaway-taxi', 'the-hungry-zombie', 'the-pirate-and-the-orange', 'her-first-book', 'every-feeling', 'party', 'this-is-charai'].map(f => { const text = read(`stories/${f}.char`); return { file: f, title: text.match(/^film "([^"]+)"/)[1], text }; });
+const STORIES = ['hello', 'the-chase', 'two-kings', 'the-runaway-taxi', 'the-hungry-zombie', 'the-pirate-and-the-orange', 'her-first-book', 'four-styles', 'every-feeling', 'party', 'this-is-charai'].map(f => { const text = read(`stories/${f}.char`); return { file: f, title: text.match(/^film "([^"]+)"/)[1], text }; });
 // [button, words]. {at} is somebody else in the film, {side} a walk towards the middle
 const EXPLORE = read('playground/explore.char');
 const ACTS = { Move: [['Walk', 'walk(to={side})'], ['Run', 'run(to={side}, speed=panic)'], ['Jump', 'jump()'], ['Turn around', 'turn(to=back)'], ['Face us', 'turn(to=front)'], ['Sit down', 'sit(on=chair)'], ['Dance', 'dance()'], ['Sneak', 'sneak()']],

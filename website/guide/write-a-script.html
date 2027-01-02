@@ -151,12 +151,21 @@ node tools/cartoon.cjs render orange.char orange.mp4     # the film</code></pre>
 <div class="s-code"><pre tabindex="0"><code>actor Juno { who = cartoon juno, x = -500, facing = right, mood = calm, colors { top = red, shoes = white } }
 actor Nila = copy Juno { who = cartoon nila, x = 400 }</code></pre><button type="button" class="s-copy">Copy</button></div>
 <ul>
-<li><code>who</code> is a style and a name: <code>cartoon juno</code>, <code>modern knight</code>, <code>painted meera</code>, <code>classic kai</code>, or an animal such as <code>dog</code>. Everybody is listed in <a href="https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md">CHARACTERS.md</a>, and <code>node tools/cartoon.cjs list</code> prints the cartoon people.</li>
+<li><code>who</code> is a style and a name: <code>cartoon juno</code>, <code>modern knight</code>, <code>painted meera</code>, <code>classic kai</code>, or an animal such as <code>dog</code>. Everybody is listed in <a href="https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md">CHARACTERS.md</a>. <code>node tools/cartoon.cjs list</code> prints the cartoon people, and <code>list modern</code>, <code>list painted</code>, <code>list classic</code> and <code>list animals</code> the others. To choose a style, see <a href="#choose-a-style">below</a>.</li>
 <li><code>x</code> is the place. 0 is the middle, the picture is 1920 wide, and two people who talk stand about 350 to 450 apart. Somebody who comes in later starts outside, at -1300 or 1300.</li>
 <li><code>colors { }</code> knows <code>skin</code> <code>hair</code> <code>eyes</code> <code>top</code> <code>bottom</code> <code>shoes</code>, and what the person wears, such as <code>scarf</code> or <code>apron</code>.</li>
 <li><code>mood</code>, <code>intensity</code> and <code>style</code> say how this person is from the first moment. <code>size</code> makes them larger or smaller, <code>far = 3</code> puts them 3 metres behind the others.</li>
 <li><code>copy</code> takes everything from somebody else, except what you write.</li>
 </ul>
+<h3 id="choose-a-style">Choose a style</h3>
+<p><img src="../docs/img/four-styles.webp" alt="The four styles of CharAI side by side: Juno in Cartoon, Gran in Modern, Meera in Painted and Kai in Classic" loading="lazy"></p>
+<div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Style</th><th scope="col">How it looks</th><th scope="col">Who is there</th><th scope="col">Choose it for</th></tr></thead><tbody>
+<tr><td><strong>1. Cartoon</strong> (the normal one)</td><td>bold lines, big faces, lively hands</td><td>45 people, 5 animals: <code>who = cartoon juno</code></td><td>stories with feelings, fights, comedy. It can do the most</td></tr>
+<tr><td><strong>2. Modern</strong></td><td>soft shading, round shapes, large heads</td><td>204 people, heroes, jobs, legends: <code>who = modern gran</code></td><td>many different characters, children's stories</td></tr>
+<tr><td><strong>3. Painted</strong></td><td>natural bodies, painted light, folded cloth</td><td>16 people: <code>who = painted meera</code></td><td>calm, serious, realistic stories</td></tr>
+<tr><td><strong>4. Classic</strong></td><td>flat and simple, seen from the side</td><td>20 people: <code>who = classic kai</code></td><td>small, simple, funny films</td></tr>
+</tbody></table></div>
+<p>To see another style, change only <code>who</code>: <code>cartoon juno</code>, <code>modern gran</code>, <code>painted meera</code>, <code>classic kai</code>. The rest of the script stays. People of all styles can play together, but a film looks best in one. Only Cartoon people show every feeling with the whole body; what else differs is in <a href="cartoon-style.html#every-style-in-one-script">this table</a>. The picture comes from <a href="https://github.com/riponcm/CharAI/blob/main/stories/four-styles.char"><code>stories/four-styles.char</code></a>.</p>
 <h2 id="what">What</h2>
 <div class="s-code"><pre tabindex="0"><code>Juno: wave(emotion=happy, intensity=0.8, style=lively, speed=1.2, for=2, at=Leo)</code></pre><button type="button" class="s-copy">Copy</button></div>
 <p>An action without words in the brackets is fine: <code>wave()</code>. Each word makes it more exact.</p>
