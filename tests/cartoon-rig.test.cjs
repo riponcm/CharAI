@@ -238,3 +238,7 @@ test('new body: a flute is one piece, and both hands hold it at the lips', () =>
   for (const who of ['krishna', 'theo', 'pia']) for (const way of ['right', 'left']) { const f = C.film(`film "t" 6s\nplace grove\nactor A = cartoon ${who} at 0 facing ${way}\n0.2 A: playflute()`), a = f.cast[0], p = a.state(3).p; assert.deepStrictEqual(f.problems, []);
     const items = [p.handR, p.handL].map(h => h && h.item), ties = items.filter(i => i && i.by); assert.ok(items.every(i => i && /flute/.test(i.kind)), who + ' has both hands on the flute'); assert.strictEqual(ties.length, 1, who + ': one half of the flute follows the other hand'); }
 });
+
+test('new body: a hat needs only its name and a colour', () => {
+  for (const kind of ['beanie', 'flatcap', 'sunhat', 'hardhat', 'bikehelmet', 'cap', 'phones', 'band', 'wrap', 'flowers']) { const was = R.PEOPLE.nila.hats; R.PEOPLE.nila.hats = [{ kind, c: '#C8452F' }]; try { const f = film('actor A = cartoon nila at 0\n0 A: turn(to=back)', 3); assert.deepStrictEqual(f.problems, []); assert.doesNotThrow(() => { for (const t of [0, .8, 1.5]) f.draw(M.canvas(), t); }, kind); } finally { if (was) R.PEOPLE.nila.hats = was; else delete R.PEOPLE.nila.hats; } }
+});

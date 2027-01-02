@@ -1,0 +1,90 @@
+film "Her First Book"
+# An example with its own background and its own objects, all drawn in this script.
+# docs/DRAW-SCENERY.md explains every line of the harbour.
+place harbour day
+
+# ---------- OBJECTS ----------
+design postbox {
+  colors(main=#C8452F, second=#8E2F20)
+  oval(0, 2, 150, 18, fill=#3A3550, line=none)
+  box(-110, -60, 220, 60, fill=second)
+  path("M-95 -60 L-95 -560 Q-95 -680 0 -680 Q95 -680 95 -560 L95 -60 Z", fill=main)
+  box(-62, -520, 124, 26, fill=#2A2030, round=12)
+  box(-72, -430, 144, 110, fill=cream, round=8)
+  text("POST", 0, -362, size=38, fill=second)
+}
+design boat {
+  colors(main=#3F7D86, second=#F4EBDD)
+  path("M-420 -130 L440 -130 Q380 10 260 30 L-300 30 Q-400 0 -420 -130 Z", fill=main)
+  box(-430, -156, 880, 34, fill=second, round=14)
+  box(-20, -900, 24, 750, fill=#8A5A3C)
+  path("M20 -880 Q330 -560 340 -220 L20 -220 Z", fill=second)
+  path("M-36 -800 Q-250 -520 -270 -220 L-36 -220 Z", fill=#E58F7A)
+}
+design seahouse {
+  box(-300, -760, 600, 760, fill=main)
+  path("M-350 -740 L0 -1060 L350 -740 Z", fill=second)
+  box(-60, -330, 130, 330, fill=#5A4038)
+  box(-220, -560, 120, 150, fill=#CFE6EA)
+  box(120, -560, 120, 150, fill=#CFE6EA)
+}
+
+# ---------- BACKGROUND ----------
+scenery harbour {
+  sky(#86C2E8, #D3EBEE, #FFF1D6)
+  sky(#6E62A6, #F0998A, #FFD08A, at=evening)
+
+  layer(0.08)
+  cloud(-1000, -1020, 560, 130, times=4, gap=760, mix=0.7)
+
+  layer(0.25)
+  hills(-300, 220, fill=#A8C3D0)
+
+  layer(0.5)
+  water(-330, fill=#5FA3C0)
+  use(boat, -620, -240, size=0.42)
+  use(boat, 760, -270, size=0.34, main=#B5533C, flip=yes)
+
+  layer(1)
+  use(seahouse, -1750, -190, main=#F0D9B0, second=#B5533C)
+  use(seahouse, -1050, -190, main=#D98F7A, second=#6E4A5A)
+  use(seahouse, 1500, -190, main=#9DBFC4, second=#3E5E78)
+  ground(-190, fill=#CDB694, edge=#E9D8B6, bumps=3)
+  box(-3800, -214, 7600, 30, fill=#9A7350)
+  use(lamp, -620, -120, times=3, gap=1900)
+  light(-620, -1790, 900, times=3, gap=1900)
+
+  layer(front)
+  rock(-1250, 190, 420, 170)
+  rock(1150, 210, 460, 190)
+}
+
+# ---------- WHO ----------
+actor Nila  { who = cartoon nila,  x = -1250, colors { top = mustard } }
+actor Yusuf { who = cartoon yusuf, x = 450, facing = left, mood = thoughtful }
+thing Box = postbox at 830
+
+# ---------- WHEN ----------
+scene "Harbour" {
+  # where are we: high over the harbour, then down to the people
+  0    camera: drone(down, to=120, zoom=0.85, for=3.5)
+  0    Nila: walk(to=30, speed=brisk, emotion=happy)
+  0.5  Yusuf: lookaround()
+
+  # what happens
+  then Nila: hold(item=book), say("A parcel for you, Yusuf!")
+  then Yusuf: look(at=Nila, emotion=curious), say("For me?")
+  then wait(0.3)
+  then Nila: give(item=book, to=Yusuf)
+  then Yusuf: read(emotion=curious, for=3)
+  with camera: push(Yusuf, zoom=1.15, for=3)
+
+  # what it means to him: first quiet, then joy
+  then wait(0.4)
+  then Yusuf: emotion(moved), say("My daughter wrote this.")
+  then wait(0.5)
+  then camera: pull(for=1.5)
+  with Nila: clasp(emotion=kind)
+  with 0.4 Yusuf: joy()
+  then Yusuf: say("Her first book!", emotion=proud)
+}

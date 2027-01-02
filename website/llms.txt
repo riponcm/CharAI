@@ -5,15 +5,17 @@
 ## The skill
 
 - [docs/GETTING-STARTED.md](https://github.com/riponcm/CharAI/blob/main/docs/GETTING-STARTED.md): Step by step: use it as a Claude Code skill, use the engine yourself, or put characters in your own page.
-- [SKILL.md](https://github.com/riponcm/CharAI/blob/main/SKILL.md): Start here: which page to read for which job, and how to make, check and render a film.
+- [SKILL.md](https://github.com/riponcm/CharAI/blob/main/SKILL.md): Start here: the whole way from an idea to a film, which page to read for which job, and how to draw what is missing.
 - [README.md](https://github.com/riponcm/CharAI/blob/main/README.md): What CharAI is, the .char script, install as an agent skill, FAQ.
 - [AGENTS.md](https://github.com/riponcm/CharAI/blob/main/AGENTS.md): Rules and commands for coding agents working in this repository.
-- [CONTRIBUTING.md](https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md): How to contribute: characters, actions, films, fixes, documents, hosts; the rules.
+- [CONTRIBUTING.md](https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md): How to contribute: characters, backgrounds, objects, stories, fixes, documents, hosts; the rules.
 
 ## Documents
 
 - [docs/SCRIPT.md](https://github.com/riponcm/CharAI/blob/main/docs/SCRIPT.md): The whole script language on one page: actors, actions, scenes, feelings, camera, cars, fire, with a complete film to copy.
-- [docs/DRAW-A-PERSON.md](https://github.com/riponcm/CharAI/blob/main/docs/DRAW-A-PERSON.md): Draw a new person: copy characters/lena.js, every part explained, check it and look at the character sheet.
+- [docs/FILM-CRAFT.md](https://github.com/riponcm/CharAI/blob/main/docs/FILM-CRAFT.md): How to make a good film with it: story, distances, acting, camera, light, and what to look for in the pictures.
+- [docs/DRAW-A-PERSON.md](https://github.com/riponcm/CharAI/blob/main/docs/DRAW-A-PERSON.md): Draw a new person: from a sentence to a file, every part explained, check it and look at the character sheet.
+- [docs/DRAW-SCENERY.md](https://github.com/riponcm/CharAI/blob/main/docs/DRAW-SCENERY.md): Draw a background or an object in a few lines of text: layers, sky, hills, water, trees, lamps, own shapes, the style, and how to share it.
 - [docs/other-styles/FIRST-SCRIPT.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/FIRST-SCRIPT.md): The first script language: Modern and Classic people, wild animals, hugs and handshakes, transparent video.
 - [docs/other-styles/SCENES.md](https://github.com/riponcm/CharAI/blob/main/docs/other-styles/SCENES.md): 206 ready scripts, 5 seconds or less each, in scenes/: copy the nearest one and change it.
 - [docs/CHARACTERS.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md): Character library: 204 people and 31 animals and creatures free to reuse and customise.
@@ -108,11 +110,13 @@
 - [Animation script syntax (.char)](https://charai.dev/guide/char-script.html): How to write a .char animation script: header lines, timing, actor and animal calls, camera moves, captions, sets and the commands that check it.
 - [2D animation with Claude Code](https://charai.dev/guide/claude-code.html): Install CharAI as a Claude Code skill, ask for a character or a film, change one line, keep the character for later, and fix a step that fails.
 - [CharAI vs hand-coded animation](https://charai.dev/guide/comparison.html): CharAI compared with an AI agent that hand-codes each animation: tokens, time, code size and looks, and when you should and should not use it.
+- [Draw a 2D cartoon background in code](https://charai.dev/guide/draw-a-background.html): Draw your own 2D cartoon background or object with a few lines of text: sky, layers, hills, water, trees, lamps and own shapes, with a complete example.
 - [Draw your own 2D character](https://charai.dev/guide/draw-a-person.html): Make your own 2D cartoon character from one small text file: body, face, hair, clothes and walk, with a checker and a character sheet from every side.
 - [AI animation token cost](https://charai.dev/guide/evidence.html): Measured token and time figures for making characters, actions and films with CharAI, how each was measured, and the test where CharAI lost.
 - [Get started with 2D animation](https://charai.dev/guide/getting-started.html): Three ways to start with CharAI: use the skill in Claude Code, run the engine yourself, or put characters in your own page, with each command.
 - [Known issues and limits](https://charai.dev/guide/known-issues.html): What is wrong, missing or untested in CharAI: views and actions not built, drawing faults in people and animals, speech limits and untested hosts.
 - [Keep one character across scenes](https://charai.dev/guide/long-films.html): Keep the same cartoon character through a long video: write short scenes and join them with ffmpeg, or use one script with camera cuts.
+- [How to direct a 2D cartoon](https://charai.dev/guide/make-a-good-film.html): How to turn an idea into a good 2D cartoon: one clear story, where people stand, acting, camera moves, light, and what to look for in the pictures.
 - [Make a 2D cartoon character](https://charai.dev/guide/make-a-person.html): Design a 2D cartoon person in one small file: body sizes, face, hair, hats, clothes, shoes and colours, then check the file and look at the picture.
 - [Make a stick figure animation](https://charai.dev/guide/make-a-stick-figure.html): Make an animated stick figure in one small file: classic line, solid black or big-eyed cartoon, with hair, hats, clothes and every CharAI action.
 - [Make a 2D cartoon animal](https://charai.dev/guide/make-an-animal.html): Make a new cartoon animal by copying the nearest one and changing sizes, colours and head shape, with every field and the faults you may see.

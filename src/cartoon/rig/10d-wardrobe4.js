@@ -13,7 +13,7 @@
   HATS.bikehelmet = { front(H, o) { const t = o.t ?? .155, lo = rim(o, .27, .02), st = o.strap || '#3B3A4C';
     for (const s of [1, -1]) for (const [a, u] of [[72, .16], [104, .06]]) { const q = phis(8, 0, 1).map(k => [mixn(a, 88, sm(0, .5, k)) * (1 - .0 * k), mixn(u, -.30, k)]), l = q.filter(([x, v]) => H.facing(s * x) > .02).map(([x, v]) => xy(H.S(s * x, v, .022))); if (l.length > 1) { line(curve(l), L * 1.7); line(curve(l), L * .8, st); } }
     for (const s of [1, -1]) { const l = phis(9, 0, 1).map(k => [mixn(88, 14, k), mixn(-.30, -.50, sm(0, .8, k))]).filter(([x]) => H.facing(s * x) > .0).map(([x, v]) => xy(H.S(s * x, v, .018))); if (l.length > 1) { line(curve(l), L * 1.7); line(curve(l), L * .8, st); } }
-    const M = dome(H, o, lo, t), p = put(M, o.c); g.save(); g.clip(p); const B = ringBand(H, lo, -.01, .085, t + .004); fill(B.path(), o.d); runs(B.row(0), L * .6, shade(o.d, .3)); g.restore();
+    const M = dome(H, o, lo, t), p = put(M, o.c); g.save(); g.clip(p); const B = ringBand(H, lo, -.01, .085, t + .004); const low = o.d || shade(o.c, .2); fill(B.path(), low); runs(B.row(0), L * .6, shade(low, .3)); g.restore();
     const vent = (a, v0, v1, w) => { const c0 = (v0 + v1) / 2; if (H.P(norm(add(mul(H.nrm(a), 1), H.F.u, .9)))[2] < .12) return; const m = R.mesh(H.P, phis(6, 0, 1).map(k => { const v = mixn(v1, v0, k), h = w * Math.sin(Math.PI * cl(k, .03, .97)) ** .6 * (.6 + 1.1 * sm(.30, .48, v)); return [-1, 0, 1].map(j => on(H, a + j * h, v, t + .004)); })); shape(m.path(), o.vent || st, L * .5); };
     for (const a of [0, 34, -34, 72, -72, 112, -112, 148, -148, 180]) vent(a, (a > 90 || a < -90 ? .17 : .33), .462, 8.5); } };
   // a builder's helmet: c, d = ridges, lamp: 0 = none

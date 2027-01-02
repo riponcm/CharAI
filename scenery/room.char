@@ -1,0 +1,77 @@
+# A warm living room, for stories indoors. The window shows day, evening or night.
+# By riponcm and the CharAI contributors, CC BY 4.0
+design sofa {
+  colors(main=#4F8A8B, second=#3A6A6E)
+  oval(0, 6, 640, 26, fill=#6B4A3A, line=none)
+  box(-520, -640, 1040, 520, fill=main, round=70)
+  box(-490, -370, 490, 180, fill=main, round=40)
+  box(0, -370, 490, 180, fill=main, round=40)
+  box(-620, -460, 170, 430, fill=second, round=60)
+  box(450, -460, 170, 430, fill=second, round=60)
+  box(-470, -200, 940, 170, fill=second, round=20)
+  box(-300, -560, 210, 190, fill=#F2B233, round=34)
+  box(-540, -40, 60, 50, fill=#5A4038)
+  box(480, -40, 60, 50, fill=#5A4038)
+}
+design window {
+  box(-430, -560, 860, 1120, fill=#FBF3E2)
+  box(-380, -510, 360, 1020, fill=#BFE0EC, line=none)
+  box(20, -510, 360, 1020, fill=#BFE0EC, line=none)
+  path("M-380 510 L-380 250 Q-200 130 -20 260 L-20 510 Z", fill=#8DB98A, line=none)
+  path("M20 510 L20 260 Q200 180 380 290 L380 510 Z", fill=#8DB98A, line=none)
+  box(-390, -30, 780, 30, fill=#FBF3E2, line=none)
+  path("M-560 -640 L-300 -640 Q-330 -100 -540 620 L-600 620 Z", fill=#D9776B)
+  path("M560 -640 L300 -640 Q330 -100 540 620 L600 620 Z", fill=#D9776B)
+  box(-640, -680, 1280, 40, fill=#8A5A3C, round=20)
+  box(-470, 560, 940, 50, fill=#F0E2C6)
+}
+design shelf {
+  box(-330, -1500, 660, 1500, fill=#A56B42)
+  box(-290, -1450, 580, 430, fill=#6E442C, line=none)
+  box(-290, -970, 580, 430, fill=#6E442C, line=none)
+  box(-290, -490, 580, 430, fill=#6E442C, line=none)
+  box(-260, -1330, 60, 310, fill=#C8452F)
+  box(-200, -1290, 50, 270, fill=#F2B233)
+  box(-150, -1360, 70, 340, fill=#3F7D86)
+  box(40, -1200, 150, 180, fill=#F7EBD0, round=20)
+  box(-260, -830, 90, 290, fill=#4C7F43)
+  box(-170, -860, 60, 320, fill=#B0508A)
+  box(60, -820, 60, 280, fill=#4F86B8)
+  box(120, -850, 80, 310, fill=#E0A030)
+  box(-240, -260, 480, 200, fill=#D9B27C)
+}
+design floorlamp {
+  oval(0, 0, 110, 20, fill=#3A3550)
+  box(-9, -1150, 18, 1150, fill=#3A3550)
+  path("M-170 -1130 L-90 -1430 L90 -1430 L170 -1130 Z", fill=#FFE3A0)
+}
+design picture {
+  box(-210, -150, 420, 300, fill=#8A5A3C)
+  box(-180, -120, 360, 240, fill=#F4D9A8, line=none)
+  path("M-180 120 L-60 -40 L30 60 L90 0 L180 120 Z", fill=#5E9457, line=none)
+  circle(100, -60, 30, fill=#E58F4C, line=none)
+}
+
+scenery room {
+  sky(#E9CFA6, #F0DDBB, sun=no, stars=no)
+  layer(1)
+  box(-4000, -2400, 8000, 2260, fill=#EBCFA4)
+  box(-3900, -2400, 110, 2200, fill=#E4C495, times=20, gap=400)
+  box(-4000, -290, 8000, 110, fill=#FBF3E2)
+  box(-4000, -180, 8000, 1300, fill=#B87E52)
+  box(-4000, -60, 8000, 7, fill=#9A6440)
+  box(-4000, 90, 8000, 8, fill=#9A6440)
+  box(-4000, 290, 8000, 10, fill=#9A6440)
+  oval(0, 60, 1500, 190, fill=#C8594A)
+  oval(0, 60, 1340, 160, fill=#E8B98E)
+  oval(0, 60, 1240, 144, fill=#C8594A)
+  use(window, -950, -980)
+  use(picture, 150, -1250)
+  use(picture, 700, -1180, size=0.8)
+  use(sofa, 420, -130)
+  use(shelf, 1550, -150)
+  use(floorlamp, -260, -120)
+  light(-260, -1260, 1500, fill=#FFC878)
+  use(shelf, -2250, -150)
+  use(window, 2700, -980)
+}

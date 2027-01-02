@@ -224,8 +224,9 @@ let scenery, addPlace, PKIT;
     };
   };
   for (const [name, layers] of Object.entries({ grove, river, courtyard, kailash })) addPlace(name, layers);
-  PKIT = { rnd, rect, grad, round, P, cloud, leaf, tuft, flower, rock, band, scatter, hex };
+  PKIT = { rnd, rect, grad, round, P, cloud, leaf, tuft, flower, rock, band, scatter, hex, smallTree, bush, pine, range, glints, drift };
 
+  const LAYER = [];
   scenery = (name, cam, t, o = {}) => {
     const spot = PLACES[name]; if (!spot) throw Error('unknown place: ' + name); spot.build();
     g = g || document.getElementById('c').getContext('2d');
@@ -233,7 +234,10 @@ let scenery, addPlace, PKIT;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     g.drawImage(sky(name, spot.sky, light), 0, 0);
     const world = (p, f) => { g.save(); g.translate(960, 540); g.scale(z, z); g.translate(-cam.x * p, -cam.y); f(); g.restore(); };
+    // lamps shine behind the people: the background gets its evening colour and the light first, then people and everything in front of them come from a picture of their own
+    const lit = spot.lamps && light > .05, base = g; let over = null;
     for (const l of spot.built) {
+      if (l === 'world' && lit) { shade(light, spot.tint); scLamps(spot.lamps, cam, light, t, 1); over = LAYER[0] = LAYER[0] || canvas(W, H); g = over.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); }
       if (l === 'world') { if (o.world) world(1, o.world); }
       else if (l.tiles) { const ox = 960 - z * cam.x * l.p, oy = 540 - z * cam.y; for (const q of l.tiles) { const x = ox + z * q.x, y = oy + z * q.y, w = z * q.w, h = z * q.h; if (x < W && y < H && x + w > 0 && y + h > 0) g.drawImage(q.c, x, y, w, h); }
         // no place ends: past its edge a layer goes on as its own mirror image, then as itself again, so somebody can run as far as he likes
@@ -241,6 +245,8 @@ let scenery, addPlace, PKIT;
         for (let k = k0; k <= k1; k++) if (k) { const flip = k & 1, mx = flip ? ox + z * (l.x0 + l.x1 + k * wide) : ox + z * k * wide; g.save(); g.beginPath(); g.rect(Math.floor(ox + z * (l.x0 + k * wide)), 0, Math.ceil(z * wide) + 1, H); g.clip(); g.translate(mx, 0); if (flip) g.scale(-1, 1); for (const q of l.tiles) { const y = oy + z * q.y, h = z * q.h; if (y < H && y + h > 0) g.drawImage(q.c, z * q.x, y, z * q.w, h); } g.restore(); } }
       else world(l.p, () => l.live(t, cam.x * l.p - 960 / z, cam.x * l.p + 960 / z, light));
     }
-    shade(light, spot.tint);
+    if (!over) { shade(light, spot.tint); return; }
+    const c = LAYER[1] = LAYER[1] || canvas(W, H); g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; rect(0, 0, W, H, '#000'); g.drawImage(over, 0, 0); shade(light, spot.tint);
+    g = base; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.drawImage(over, 0, 0); g.globalCompositeOperation = 'lighter'; g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-over'; scLamps(spot.lamps, cam, light, t, .3);
   };
 })();

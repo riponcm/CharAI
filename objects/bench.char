@@ -1,0 +1,13 @@
+# A park bench for two. Main is the wood, second the metal.
+# By riponcm and the CharAI contributors, CC BY 4.0
+design bench {
+  colors(main=#B5743F, second=#3A3550)
+  oval(0, 4, 400, 16, fill=#6B6478, line=none)
+  path("M-360 0 L-340 -250 L-310 -250 L-320 0 Z", fill=second)
+  path("M360 0 L340 -250 L310 -250 L320 0 Z", fill=second)
+  box(-345, -480, 26, 260, fill=second)
+  box(319, -480, 26, 260, fill=second)
+  box(-430, -500, 860, 66, fill=main, round=16)
+  box(-430, -412, 860, 66, fill=main, round=16)
+  box(-440, -276, 880, 52, fill=main, round=16)
+}

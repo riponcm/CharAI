@@ -34,6 +34,8 @@ const RACT = {}, RITEM = {}, RKIT = {};
 
   // ---- things in the hand: the new things of the rig (R.ITEM) have depth; the flat things of the cartoon style (HELD) are turned with the hand
   const PALM = { butter: 22, flower: 26, pot: 72, modak: 0, lotus: 0, toyturtle: 15 }, UP90 = { modak: 1, lotus: 1 };
+  // what somebody drew with design { } lies in the open hand; the same drawing keeps the same name
+  RKIT.own = (name, K) => { let h = 7; for (const q of String(K.text || '')) h = (h * 31 + q.charCodeAt(0)) | 0; const id = `own_${name}_${(h >>> 0).toString(36)}`; if (!(id in PALM)) { Object.defineProperty(PALM, id, { value: 4 }); Object.defineProperty(HELD, id, { value: () => K.draw({ t: 0, color: {}, roll: 0, flip: 1 }) }); } return id; };
   const flat = name => { if (!R.ITEM[name]) R.ITEM[name] = { back(c, a) { if (!(name in PALM)) drawFlat(name, c, a); }, front(c, a) { if (name in PALM) drawFlat(name, c, a); } }; };
   const drawFlat = (name, c, a) => { const hs = R.handSize(c.spec), P = c.P, on = name in PALM, o = P(sum([a.W, 1], [a.X, (on ? 54 : 47) * hs], [a.Z, (on ? 12 : 13) * hs])), k = hs * 1.06; if (on) { place(o[0], o[1], UP90[name] ? -Math.PI / 2 : 0, k, k, () => { g.translate(0, -(UP90[name] ? 0 : PALM[name])); if (UP90[name]) g.translate(16, 0); HELD[name](); }); return; }
     const d = P(sum([a.T, 1], [a.X, .18])), l = Math.hypot(d[0], d[1]), flip = P(a.Z)[2] < 0 ? -1 : 1; place(o[0], o[1], Math.atan2(d[1], d[0]), k * Math.max(.42, Math.min(1, l)), k * flip, () => HELD[name]()); };

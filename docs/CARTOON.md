@@ -2,7 +2,7 @@
 
 Big expressive faces, clean dark outlines and lively hands. One small file describes a person; the engine draws every pose, plans every footstep and keeps the hands natural. You write what happens, in a short script.
 
-The whole language on one page: [SCRIPT.md](SCRIPT.md). This guide explains every word.
+This guide is the long list: every word with all its values. Shorter and easier to begin with: [SCRIPT.md](SCRIPT.md) (the language), [FILM-CRAFT.md](FILM-CRAFT.md) (how to make a good film), [DRAW-A-PERSON.md](DRAW-A-PERSON.md) and [DRAW-SCENERY.md](DRAW-SCENERY.md) (draw what is missing).
 
 Ready to use: 45 people and 5 animals.
 
@@ -36,13 +36,13 @@ node tools/cartoon.cjs check morning.char
 node tools/cartoon.cjs shot morning.png morning.char 1 5 10
 node tools/cartoon.cjs render morning.char morning.mp4
 ```
-`check` names every mistake and suggests the right word. `shot` draws one or more moments. Options for `render`: `--fps=48` for long walks and moving cameras, `--size=1080x1920`, `--from=2 --to=6`, `--captions=no`, `--audio=sound.wav`, `--people=<folder>` for your own people, `--blur` for the motion blur of a film camera (see `docs/other-styles/AUTHORING.md`; drawings held on twos stay on twos). The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.
+`check` names every mistake and suggests the right word. `times` prints when every line begins and ends. `shot` draws one or more moments. Options for `render`: `--fps=48` for long walks and moving cameras, `--size=1080x1920`, `--from=2 --to=6`, `--captions=no`, `--audio=sound.wav`, `--people=<folder>` for your own people, `--blur` for the motion blur of a film camera (see `docs/other-styles/AUTHORING.md`; drawings held on twos stay on twos). The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.
 
 ### The lines
 | Line | What it does |
 | --- | --- |
 | `film "Name" 12s` | the name and the length |
-| `place courtyard evening` | `grove` `river` `courtyard` `kailash` (snow mountain) `svarga` (heaven) `ocean` `sea` `beach` `deep` (under the sea), then `day`, `evening` or `night` |
+| `place courtyard evening` | `grove` `river` `courtyard` `kailash` (snow mountain) `svarga` (heaven) `ocean` `sea` `beach` `deep` (under the sea) `street` (a city street with shops) `room` (indoors), or [your own `scenery { }`](DRAW-SCENERY.md), then `day`, `evening` or `night` |
 | `actor K = cartoon krishna at 0 facing left size 1.1` | puts somebody on the stage. 0 is the middle, the picture is 1920 wide |
 | `2 K: walk(to=400, mood=sad)` | at second 2. Several actions can stand on one line, with commas |
 | `4 K: say("Hello!", for=2)` | shows the words and moves the lips. There is no voice; add a sound file with `--audio` |
@@ -112,7 +112,7 @@ actor Nila = cartoon nila at 620 facing left
 | `knock()` `push()` | knocks three times at a door; pushes something heavy with both hands |
 | `handsup()` `beg()` `blowkiss()` | both hands up, both hands together, a kiss over the hand |
 | `sit(on=chair)` | also `floor` and `cross`; the chair is drawn for you |
-| `hold(item=phone, hand=left)` | more things: `glass` `mug` `phone` `stick` `bag` `book` `key` `ball` `coin` `seed` `lever` `orange` `apple` |
+| `hold(item=phone, hand=left)` | your own [`design`](DRAW-SCENERY.md#an-object) lies in the open hand with `hold(item=jar)` and `holdup(item=jar)`. More ready things: `glass` `mug` `phone` `stick` `bag` `book` `key` `ball` `coin` `seed` `lever` `orange` `apple` |
 | `actor T = cartoon theo at 0 far=4 look=zombie` | `far` starts 4 metres behind the line. `look=zombie` gives grey skin, pale eyes, faded clothes and a dragging walk |
 
 A thing stays in the hand from one action to the next (new body): a stick, a sword, a cup or an orange is still there while he walks, talks, points or waves with the other hand. `stand()`, or an action that needs both hands, such as `clap()`, puts it away. Shiva takes his trident again afterwards.
@@ -240,7 +240,7 @@ A scene may have a length, `scene "Street" 8s { }`; without one it lasts as long
 A thing stands in the scene like an actor, and takes commands like an actor.
 ```
 thing Cab {
-  what   = taxi        # car, taxi, van, fire, smoke, or your own design
+  what   = taxi        # car, taxi, van, fire, smoke, lamp, bench, or your own design
   x      = -3000
   facing = right
   far    = 1.5         # metres behind the line where the people stand
@@ -300,9 +300,12 @@ scene "Start" {
 | `flame(x, y)` `flame(x, y, down)` | where the fire of `burn()` comes out |
 
 - The middle of the bottom is 0, 0. Up is negative. The thing looks to the right. A grown-up is about 1000 units tall, a hand about 90 wide.
-- `fill=` and `line=` take a colour name, a code like `#F6B62F`, `none`, or `main`, `second`, `third`: these are the colours that every thing can change. `width=` is the width of the line.
+- `fill=` and `line=` take a colour name, a code like `#F6B62F`, `none`, or `main`, `second`, `third`: these are the colours that every thing can change. `colors(main=#C8452F, second=#8E2F20)` in the first line gives the design its own colours. `width=` is the width of the line.
 - `spin=1` turns a shape once in a second, `swing=10` swings it by 10 degrees. `px=` and `py=` are the point it turns around.
 - Shapes are drawn in the order of the lines: first the back, last the front.
+
+#### Draw your own place
+`scenery name { }` draws a background with a sky, layers, hills, water, trees and your own designs, and `place name evening` uses it. [DRAW-SCENERY.md](DRAW-SCENERY.md) explains it with a complete example.
 
 On a web page, `CharCartoon.addThing("lamp", { w: 200, h: 600, draw(q) { q.canvas.fillRect(-20, -600, 40, 600); } })` adds a thing that is drawn by your own code. `q.t` is the second, `q.color` the colours.
 

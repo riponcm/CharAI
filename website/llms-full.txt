@@ -579,7 +579,7 @@ Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpe
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set characters stories src dist tools docs/other-styles
+   git sparse-checkout set characters stories scenery objects src dist tools docs/other-styles
    npm install
    ```
 2. Start Claude Code in that project.
@@ -659,7 +659,11 @@ One small file describes a person: age, size, face, hair, clothes, colours and w
 2. **Look.** `node tools/cartoon.cjs look lena.png lena.js` makes her character sheet: every side, walking, running and six feelings. Look at the hands and the face, change the file, and look again.
 3. **Use.** `actor Lena { who = cartoon lena }` and she can do everything the others can.
 
-Somebody is missing? **[Suggest a character](https://github.com/riponcm/CharAI/issues/new)**, or [add yours with a pull request](#contribute) so that everyone can use it.
+**A place or an object is missing?** Draw it in the script, with a few lines of text: a sky, hills, water, trees and your own shapes. Evening light, moon and lamps come by themselves. [Draw a background or an object](docs/DRAW-SCENERY.md) has a complete example, and [`stories/her-first-book.char`](stories/her-first-book.char) is a film with its own harbour, boats and postbox.
+
+**Want a better film?** [Make a good film](docs/FILM-CRAFT.md) shows how to get from an idea to a story that people feel: distances, acting, camera and light.
+
+Somebody is missing? **[Suggest a character, a background or an object](https://github.com/riponcm/CharAI/issues/new/choose)**, or [add yours with a pull request](#contribute) so that everyone can use it.
 
 <br>
 
@@ -712,7 +716,7 @@ So use it when characters come back: series, explainers, stories, games. For a s
 - **Video editors.** MP4, transparent WebM and ProRes, PNG sequence.
 - **Remotion, HyperFrames and GSAP.** Every frame depends only on time (`seek(t)`), as those tools expect. Snippets are in [`docs/HOSTS.md`](docs/HOSTS.md), not yet tested.
 
-The cartoon style brings a few painted places, cars, fire and smoke. Every other background comes from you or your tool.
+The cartoon style brings a few painted places, cars, fire and smoke, and you can [draw your own background](docs/DRAW-SCENERY.md) in the script. Or put the characters over a background from your own tool.
 
 <a id="faq"></a>
 
@@ -753,7 +757,16 @@ Yes, commercial use is free. For YouTubers and other creators credit is optional
 
 ## <img src="https://charai.dev/docs/img/readme/icon-help.svg" width="28" height="28" align="top" alt=""> Contribute
 
-Draw a character, add an action, write an example film or fix a known issue. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
+**New characters, backgrounds and objects are very welcome.** Each one is a small text file, and after your pull request everybody can use it in their films, with your name in the file.
+
+| You drew | Put it in | Guide |
+| --- | --- | --- |
+| a character | `characters/cartoon/` | [Draw a new person](docs/DRAW-A-PERSON.md) |
+| a background | `scenery/` | [Draw a background](docs/DRAW-SCENERY.md#a-background) |
+| an object | `objects/` | [Draw an object](docs/DRAW-SCENERY.md#an-object) |
+| a story | `stories/` | [Write a script](docs/SCRIPT.md) |
+
+You can also add an action or fix a known issue. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 <p align="center">
   <a href="CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/contribute-dark.webp"><img src="https://charai.dev/docs/img/contribute-light.webp" alt="Make CharAI better: draw a character, add an action, write an example film, fix a known issue" width="1280"></picture></a>
@@ -811,7 +824,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set characters stories src dist tools docs/other-styles
+   git sparse-checkout set characters stories scenery objects src dist tools docs/other-styles
    ```
    This leaves out the gallery videos and pictures, so it downloads about 5 MB instead of well over 100. To get everything later, run `git sparse-checkout disable` in the folder. To update, run `git pull`.
 
@@ -834,7 +847,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI CharAI
    cd CharAI
-   git sparse-checkout set characters stories src dist tools docs/other-styles
+   git sparse-checkout set characters stories scenery objects src dist tools docs/other-styles
    npm install
    ```
 2. Check and render the smallest film:
@@ -922,14 +935,16 @@ URL: https://github.com/riponcm/CharAI/blob/main/SKILL.md
 
 ---
 name: charai
-description: Animate 2D cartoon people and animals from a text script. Use when the user wants to animate a character or animal (dog, cat, bird, tiger, elephant, snake), make a short film or cartoon of people walking, running, talking, turning to the camera, hugging, waving or carrying a box, two characters acting together, lip sync a line, write or fix a .char file, design a character (a fat chef, a child, an elder, an animal), add an action such as a cartwheel, render to MP4, transparent WebM, ProRes, PNG frames or animated SVG, or put characters over Remotion, HyperFrames or a web page. Deterministic engine, Node only. Draws characters only; no scenery, no 3D.
+description: Make animated 2D cartoon films from a text script, with ready people, animals, places, cars and fire, and draw what is missing. Use when the user wants to animate a character or animal (dog, cat, bird, tiger, elephant, snake), make a short film, story or cartoon of people walking, running, talking, fighting, dancing or crying, two characters acting together, lip sync a line, write or fix a .char file, design a new character (a fat chef, a child, an elder), draw a background or place (a harbour, a farm, a school) or an object (a boat, a lamp, a rocket), add an action, render to MP4, transparent WebM, ProRes, PNG frames or animated SVG, or put characters over Remotion, HyperFrames or a web page. Deterministic engine, Node only. 2D only, no sound.
 ---
 
 # CharAI
 
-CharAI is a 2D character animation engine. You write a short script (who, what, when); the engine supplies body, motion, hands, faces, clothes, camera, cars and fire, and draws the film. 336 ready people and animals in four styles play in the same script. Run every command from the engine folder, the one with this file.
+CharAI is a 2D animation engine. You write a short script (who, what, when); the engine supplies body, motion, hands, faces, clothes, places, camera, cars and fire, and draws the film. 336 ready people and animals in four styles play in the same script. **What is not there, you draw yourself:** a person, a background or an object is a few lines of text.
 
-**Write the new script language**, the one with `actor { }` and `scene { }`. Draw new people in the Cartoon style, unless the user asks for another one.
+You are the director, not a typist. The user gives an idea, often one sentence. You find the story, choose or draw everything it needs, look at the pictures, and improve them until the film is good.
+
+Run every command from the engine folder, the one with this file. Write the **new script language**, the one with `actor { }` and `scene { }`. Draw new things in the Cartoon style, unless the user asks for another one.
 
 ## Setup
 ```
@@ -942,15 +957,27 @@ MP4 also needs ffmpeg.
 ## Pick your job
 | The user wants | Read | Then |
 | --- | --- | --- |
-| a film, a story, a scene | [docs/SCRIPT.md](docs/SCRIPT.md), one page with the whole language | copy the nearest file in `stories/`, change it |
+| a film, a story, a scene | [docs/SCRIPT.md](docs/SCRIPT.md) (the language) and [docs/FILM-CRAFT.md](docs/FILM-CRAFT.md) (how to make it good) | the workflow below |
 | a new person | [docs/DRAW-A-PERSON.md](docs/DRAW-A-PERSON.md) | copy `characters/lena.js` |
-| a new object (rocket, lamp, bike) | [docs/CARTOON.md](docs/CARTOON.md#draw-your-own-thing) | `design name { path(...) }` in the script |
+| a new place or background | [docs/DRAW-SCENERY.md](docs/DRAW-SCENERY.md) | `scenery name { }` in the script |
+| a new object (boat, lamp, rocket) | [docs/DRAW-SCENERY.md](docs/DRAW-SCENERY.md#an-object) | `design name { }` in the script |
+| one exact word, with all its values | [docs/CARTOON.md](docs/CARTOON.md) | the long reference |
 | to know who is there | [docs/CHARACTERS.md](docs/CHARACTERS.md) | `node tools/cartoon.cjs list` |
 | the film on a web page | [docs/CARTOON.md](docs/CARTOON.md#on-a-web-page) | `dist/char-all.js` |
 | a hug, a handshake, a wild animal, transparent video, a new Modern, Painted or stick person | [docs/other-styles/FIRST-SCRIPT.md](docs/other-styles/FIRST-SCRIPT.md) | the first script language |
 
-## Make a film
-1. Write `film.char`:
+Read the pages for the job before you write. They are short, and guessing words costs more time.
+
+## Make a film: the whole way
+
+**1. The story.** One sentence: who wants what, and what changes. Then three to six moments, each with one feeling, 3 to 6 seconds each. If the user gave only a topic, choose the story yourself and say it in one sentence.
+
+**2. What it needs.** Make a list: people, place, objects, special movements. For each one:
+- It is there: use it. `node tools/cartoon.cjs list` shows people, places, actions and things.
+- Something near is there: change its colours with `colors { }`.
+- It is not there: **draw it.** Do not change the story, and do not tell the user that it is impossible. A person goes into its own file, a background and objects go into the script.
+
+**3. The script.** Start with the people and the place, then the moments.
 ```
 film "Good morning"
 place courtyard day
@@ -960,26 +987,115 @@ actor Jack { who = modern pirate, x = 300, facing = left }
 scene "Meeting" {
   0.3  Juno: walk(to=-100, emotion=happy)
   then Juno: wave(at=Jack), say("Good morning, captain!")
+  then wait(0.3)
   then Jack: explain(emotion=proud, intensity=0.8)
-  with camera: push(Jack, for=3)
+  with camera: push(Jack, zoom=1.2, for=3)
 }
 ```
-2. `node tools/cartoon.cjs check film.char`. It names each mistake with its line and the right word. Fix all, read the notes.
-3. `node tools/cartoon.cjs shot film.png film.char 1 3 6`. **Open the picture and look.** Nobody inside somebody else, every head in the picture, people face the one they talk to.
-4. `node tools/cartoon.cjs render film.char film.mp4`. Options: `--size=1080x1920` `--fps=48` `--audio=sound.wav` `--captions=no` `--blur` `--people=<folder>`.
+
+**4. Check.** `node tools/cartoon.cjs check film.char` names each mistake with its line and the right word. Fix all of them. Read the notes too: they say when somebody is still busy, stands too far away, or has nothing in the hand.
+
+**5. Look.** `times` prints when every line begins and ends. Choose about nine moments from it, also the first and the last second:
+```
+node tools/cartoon.cjs times film.char
+node tools/cartoon.cjs shot film.png film.char 0.3 2 4 6 8 10 12 14 16
+```
+**Open the picture and look at it like a strict viewer**, with the seven questions in [FILM-CRAFT.md](docs/FILM-CRAFT.md#8-look-at-it-and-be-strict). Change one thing and look again. Two or three rounds are normal. A script that passes `check` can still be a bad film.
+
+**6. The video.** `node tools/cartoon.cjs render film.char film.mp4`. Options: `--size=1080x1920` (upright; keep people near the middle) `--fps=48` `--audio=sound.wav` `--captions=no` `--blur` `--people=<folder>` for your own people.
+
+**7. Tell the user** what the film shows, where it is, what you drew yourself, and what is still weak.
+
+## Draw what is missing
+**A person** is a small file with size, face, hair and clothes. The engine draws every side, every step and every feeling from it.
+```
+node tools/cartoon.cjs check mypeople/mina.js
+node tools/cartoon.cjs look mina.png mypeople/mina.js      # five sides, walk, run, gestures, six feelings
+```
+Look at the face, both hands and the feet. Can you read the feelings? Then use it: `who = cartoon mina`, and `--people=mypeople` with **every** command: `check`, `times`, `shot` and `render`.
+
+**An object** is three to eight simple shapes:
+```
+design postbox {
+  colors(main=#C8452F, second=#8E2F20)
+  box(-110, -60, 220, 60, fill=second)
+  path("M-95 -60 L-95 -560 Q-95 -680 0 -680 Q95 -680 95 -560 L95 -60 Z", fill=main)
+  box(-62, -520, 124, 26, fill=#2A2030, round=12)
+}
+thing Box = postbox at 800
+```
+A small one can lie in a hand: `hold(item=jar)` for a `design jar`.
+**A background** is a sky and a few layers, from far to near:
+```
+scenery meadow {
+  sky(#8CC8EA, #D9EEF0, #FFF4D6)
+  layer(0.25)
+  mountains(-300, 480, fill=#C6D3EA, second=#9AAAD0)
+  layer(1)
+  ground(-230, fill=#9CBF63, edge=#C6D98A)
+  tree(-1100, -170, times=3, gap=1300, mix=0.5)
+  layer(front)
+  grass(70, 190)
+}
+place meadow evening
+```
+Evening light, moon, lamps and depth come by themselves.
+
+### The numbers for everything
+One metre is 571 units. The line under the feet is `y = 0`, and up is negative. The middle is `x = 0`, and the picture is 1920 wide. A grown-up is about 1000 tall, a child 700, a door 1150, a table 430, a street lamp 1800.
+
+### Our style
+- **Lines:** near things have a dark line of the same strength all round, colour `#2A2030`, never pure black. Far things have no line.
+- **Colours:** flat and warm, one darker colour for shadows and folds, no photo texture, hardly any gradients. Three main colours for each person and each place.
+- **Far is pale:** lighter, bluer and with fewer details.
+- **People first:** calm shapes behind heads and hands, and clothes that stand out from the background.
+- **One strong idea** for each person: you know who it is from the shape alone.
+- **Original:** no characters, brands or logos that belong to somebody else. If the user asks for a famous one, draw an original of that type.
 
 ## Rules for good acting
+- Feel first, then move, then speak. A short pause before and after a strong moment: `wait(0.5)`.
 - Use `then` and `with` instead of counting seconds.
-- Talking people stand 300 to 450 apart. One metre is 571 units.
+- Talking people stand 350 to 450 apart and look at each other. Who is in danger looks at the danger.
+- Never the same gesture side by side at the same moment. Use `with 0.5` and another gesture.
+- Nobody is frozen: a listener nods, looks or changes the feeling.
 - Right hand for eating, drinking, giving and blessing. The engine does it.
-- Never the same gesture side by side at the same moment. A short pause before a mood changes.
+- Natural speeds: walk 1.3 metres a second, run 3.5, panic 5.
+- The camera needs a reason. Quiet scenes need almost no camera.
 - Gods and saints are sacred to many people: keep them warm and dignified. Real people: invent no quotes.
-- When somebody asks for a famous owned character, draw an original of that type.
+
+## When something is wrong
+| You see | Do |
+| --- | --- |
+| `there is no action "..."` | take the word that the line suggests, or build the movement from two actions in an `action { }` |
+| `is still busy until` | begin the line with `then`, or give the person more time |
+| heads are cut off | a smaller `zoom`, or `camera: all()` |
+| somebody hides somebody else | another `x`, 300 or more apart |
+| a car stands in front of people | `far = 1.5` puts it behind them |
+| it looks stiff | different start times, a feeling for each action, a listener who reacts |
+| a feeling is hard to read | `closeup`, more `intensity`, a hat that leaves the eyebrows free (`band`, `wrap`, `phones`, `bikehelmet`) |
+| a line comes too late | `with 1` counts from the line before it, not from the last `then`; look at `times` |
+| somebody who kneels stands up | only `say` and `emotion` keep the pose |
+| the place looks empty or restless | one more layer; or fewer things behind the heads |
 
 ## Check before you say it is done
 - `check` says `ok`, and you looked at pictures from the beginning, the middle and the end.
-- For a new person: you looked at the sheet from `look`, at the face and at both hands.
+- The story is clear without the words.
+- For a new person: you looked at the sheet, at the face and at both hands.
+- For a new background: you looked at it with two people, in its own light, and from far away.
 - If you changed the engine: `npm run build` and `npm test`.
+
+## Give something back
+If the user likes a new person, background or object, tell them that the library is open: with a pull request everybody can use it, with the user's name in the file. People go to `characters/cartoon/`, backgrounds to `scenery/`, objects to `objects/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps. Never open a pull request without asking the user.
+
+## Examples to learn from
+| File | It shows |
+| --- | --- |
+| `stories/hello.char` | the shortest useful film |
+| `stories/her-first-book.char` | its own harbour, a boat and a postbox; a quiet story with comments |
+| `stories/the-hungry-zombie.char` | actions of its own, panic, a fight, two scenes |
+| `stories/the-runaway-taxi.char` | cars, a crash, fire, camera |
+| `stories/every-feeling.char` | every `emotion=` word |
+| `scenery/street.char`, `scenery/room.char` | a city and a room |
 
 ## Credit
 The engine is under Apache 2.0, the characters under CC BY 4.0. For creators, credit is optional. Companies and apps that show our characters need this line:
@@ -988,7 +1104,7 @@ Characters: CharAI by riponcm, https://github.com/riponcm/CharAI (CC BY 4.0)
 ```
 
 ## Limits
-No sound in the engine. Places are painted from the side, so the camera never looks straight down. People do not step around each other. More: [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md).
+No sound in the engine. Places are painted from the side, so the camera never looks straight down. People do not step around each other. Cartoon people cannot hug or hold hands in a script yet. More: [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md).
 
 
 ========================================
@@ -998,7 +1114,7 @@ URL: https://github.com/riponcm/CharAI/blob/main/docs/SCRIPT.md
 
 # Write a script
 
-A CharAI film is a text file. You say **who** is there, **what** they do and **when**. The engine plans every step, every hand and every face, and draws the film. This page is the whole language in short; [CARTOON.md](CARTOON.md) explains every word.
+A CharAI film is a text file. You say **who** is there, **what** they do and **when**. The engine plans every step, every hand and every face, and draws the film. This page is the whole language. Three more pages help: [FILM-CRAFT.md](FILM-CRAFT.md) shows how to make a good film with it, [DRAW-SCENERY.md](DRAW-SCENERY.md) and [DRAW-A-PERSON.md](DRAW-A-PERSON.md) how to draw what is missing, and [CARTOON.md](CARTOON.md) lists every word with all its values.
 
 ## A complete film
 ```
@@ -1029,9 +1145,28 @@ scene "Courtyard" {
 Save it as `orange.char`, or paste it in the [playground](https://charai.dev/playground/).
 ```
 node tools/cartoon.cjs check orange.char                 # names every mistake and the right word
+node tools/cartoon.cjs times orange.char                 # when every line begins and ends
 node tools/cartoon.cjs shot orange.png orange.char 1 5 12   # pictures of three moments: look at them
 node tools/cartoon.cjs render orange.char orange.mp4     # the film
 ```
+
+### How to read it
+- `film` is the name. `place` is the background and the light.
+- `actor` says who plays and where they stand at the beginning.
+- `action` is a command of your own: here Juno waves and speaks a little later. You write it once and use it for anybody.
+- `scene` is what happens, from the top to the bottom. Every line is *when*, *who*, *what*.
+- `then` waits for the line before, `with` does not. So Leo walks and Juno takes the orange at the same time, and she gives it to him only when both are ready.
+
+Change one thing, for example `cartoon leo` to `cartoon yusuf` or `evening` to `night`, and run `shot` again. That is the quickest way to learn it.
+
+### The order of a file
+1. `film` and `place`
+2. `design { }` and `scenery { }`, if you draw something yourself
+3. `actor` and `thing`: everybody and everything that is there
+4. `action { }`: your own commands
+5. `scene { }`, one or more
+
+`#` starts a comment. Names are short words without spaces: `Juno`, `OldMan`.
 
 ## Who
 ```
@@ -1039,14 +1174,16 @@ actor Juno { who = cartoon juno, x = -500, facing = right, mood = calm, colors {
 actor Nila = copy Juno { who = cartoon nila, x = 400 }
 ```
 - `who` is a style and a name: `cartoon juno`, `modern knight`, `painted meera`, `classic kai`, or an animal such as `dog`. Everybody is listed in [CHARACTERS.md](CHARACTERS.md), and `node tools/cartoon.cjs list` prints the cartoon people.
-- `x` is the place. 0 is the middle, the picture is 1920 wide, and two people who talk stand about 300 to 450 apart.
+- `x` is the place. 0 is the middle, the picture is 1920 wide, and two people who talk stand about 350 to 450 apart. Somebody who comes in later starts outside, at -1300 or 1300.
 - `colors { }` knows `skin` `hair` `eyes` `top` `bottom` `shoes`, and what the person wears, such as `scarf` or `apron`.
+- `mood`, `intensity` and `style` say how this person is from the first moment. `size` makes them larger or smaller, `far = 3` puts them 3 metres behind the others.
 - `copy` takes everything from somebody else, except what you write.
 
 ## What
 ```
 Juno: wave(emotion=happy, intensity=0.8, style=lively, speed=1.2, for=2, at=Leo)
 ```
+An action without words in the brackets is fine: `wave()`. Each word makes it more exact.
 | Word | Meaning |
 | --- | --- |
 | `emotion=` | `calm` `kind` `happy` `laugh` `excited` `proud` `love` `shy` `sad` `cry` `tired` `worried` `afraid` `surprised` `angry` `cross` `curious` `confused` `bored` `hopeful` `cheeky` `relieved` `nervous` and more |
@@ -1063,8 +1200,23 @@ Juno: wave(emotion=happy, intensity=0.8, style=lively, speed=1.2, for=2, at=Leo)
 | Show | `point(at=Leo)` `look(at=Leo)` `wave()` `beckon()` `shrug()` `think()` `hips()` `crossed()` `sign(ok)` |
 | Feel | `cheer()` `clap()` `dance()` `startle()` `cower()` `weep()` `joy()` `anger()` `fear()` `emotion(proud)` |
 | Use things | `give(item=orange, to=Leo)` `eat(item=apple)` `drink(item=cup)` `pickup(item=ball)` `hold(item=phone)` `read()` `phone()` |
-| Fight | `guard(item=stick)` `hit(item=stick)` `strike(item=sword)` `block()` `stagger()` |
-| Change the look | `look = zombie` in the actor |
+| Fight | `guard(item=stick)` `windup(item=stick)`, then `strike(item=stick)`; `block(item=sword)` `stagger()` `fists()` |
+| React | `startle(at=Zed)` `surprised()` `lookaround()` `scratchhead()` `shush()` `handsup()` `beg()` `salute()` `checkwatch()` `yawn()` |
+| Hold your own object | `hold(item=jar)` or `holdup(item=jar)`, if you drew `design jar { }`. It stays in the hand while this person walks and talks |
+| Put things away | `stand()`. Before that, a thing stays in the hand from one action to the next |
+| Be a zombie | `look = zombie` in the actor |
+
+**Is a movement missing?** Build it from two or three that are there:
+```
+action sneeze_attack() {
+  yawn(for=1, speed=1.5)
+  then startle(intensity=0.5)
+  then wipebrow(emotion=relieved)
+}
+```
+**How long does it take?** A gesture takes 1 to 2 seconds, `say` as long as the words need, `walk` and `run` as long as the way is: 571 units are one metre, and a walk is 1.3 metres a second. `give` takes about 3 seconds and `drink` about 7.
+
+**What stays, and what goes back?** `sit`, `kneel`, `squat`, `crossed`, `hips`, `hold` and `guard` stay until the next action; `wave`, `nod`, `point` and other short gestures go back to standing. `say()`, `emotion()` and `face()` change only the face, so somebody who kneels goes on kneeling. A new gesture, also `look(at=...)`, makes them stand up again. So let somebody who sits or kneels speak and feel, and do the gestures before or after it.
 
 Several actions can share a line, with commas: `Leo: walk(to=100), say("Wait!")`.
 
@@ -1078,7 +1230,24 @@ Several actions can share a line, with commas: `Leo: walk(to=100), say("Wait!")`
 | `repeat(3) { }` `loop { }` | three times; until the scene ends |
 | `put Leo at 300 facing left` | where somebody stands when this scene begins |
 
-Use `then` and `with` more than seconds: when you change one action, everything behind it moves too. A film can have many scenes, each with its own `place`.
+Use `then` and `with` more than seconds: when you change one action, everything behind it moves too. `with` counts from the moment when **the line directly before it** began, so two lines `with 0.5` come 0.5 and 1 second later. And `then` waits for everything in the group before it:
+```
+then Juno: say("Look there!")
+with Juno: point(at=Zed)          # at the same moment
+with 0.5 Leo: startle(at=Zed)     # half a second after the line above began
+then Leo: run(to=-1200, speed=panic)   # when all three are finished
+```
+For exact times inside a group, use an `action { }` with plain seconds: there `1.5` means 1.5 seconds after the action began.
+
+**When does what happen?** `node tools/cartoon.cjs times film.char` prints the beginning and the end of every line, and the length of the film. Take the times for `shot` from there.
+A film can have many scenes, each with its own `place` and light. They follow each other with a cut. A person who is not named in a scene is not in it, and `put` gives a new place to somebody who is:
+```
+scene "Night" {
+  place street night
+  put Leo at -300 facing right
+  0.5  Leo: lookaround(emotion=afraid)
+}
+```
 
 ## Camera, cars and fire
 ```
@@ -1093,9 +1262,49 @@ scene "Crash" {
 }
 ```
 - **Camera:** `all()` `follow(Leo)` `closeup(Leo)` `push(Leo)` `pull()` `pan(to=Leo)` `zoom(to=1.6)` `drone(down)` `shake()`. Without a camera line everybody stays in the picture. `cut=1` jumps.
-- **Things:** `car` `taxi` `van` `fire` `smoke`, or your own, drawn with [`design { }`](CARTOON.md#draw-your-own-thing).
-- **Places:** `grove` `river` `courtyard` `kailash` `svarga` `ocean` `sea` `beach` `deep`, with `day`, `evening` or `night`.
+  | The story needs | Write |
+  | --- | --- |
+  | to show where we are | `camera: drone(down, for=4)` at second 0 |
+  | a strong feeling | `camera: closeup(Leo)`, later `camera: all()` |
+  | to run with somebody | `camera: follow(Leo)` |
+  | growing tension | `camera: push(Leo, zoom=1.2, for=4)` |
+  | a quiet end | `camera: pull(for=3)` |
+- `push`, `closeup` and `follow` look only after the person in the brackets. A taller person beside a child loses the head: push to the taller one, or use a small `zoom`, such as 1.15.
+- **Things:** `car` `taxi` `van` `fire` `smoke` `lamp` `bench`, or your own, drawn with [`design { }`](DRAW-SCENERY.md#an-object). They can `drive`, `crash`, `burn`, `move`, `throw`, `fall`, `spin`, `grow`, `hide` and `show`.
+- **Places:** `beach` `grove` `courtyard` `river` `kailash` `svarga` `ocean` `sea` `deep` `street` `room`, with `day`, `evening` or `night`. Your own: [`scenery { }`](DRAW-SCENERY.md#a-background).
+- `far = 1.5` puts a car behind the people. With `far = -1` it is in front and can hide them.
 - One metre is 571 units, so a fast car starts far outside the picture.
+
+## Draw a place and an object
+```
+design kite {
+  colors(main=#E0533D, second=#F6B62F)
+  path("M0 -260 L110 -130 L0 0 L-110 -130 Z", fill=main)
+  path("M0 -260 L110 -130 L0 -130 Z", fill=second)
+}
+scenery meadow {
+  sky(#8CC8EA, #D9EEF0, #FFF4D6)
+  layer(0.5)
+  hills(-270, 170, fill=#A9C98B, trees=#6F9F68)
+  layer(1)
+  ground(-230, fill=#9CBF63, edge=#C6D98A)
+  tree(-900, -170, times=2, gap=1900)
+}
+place meadow day
+thing Kite { what = kite, x = 250, up = 560 }
+```
+All the words, our style and a complete example: [DRAW-SCENERY.md](DRAW-SCENERY.md).
+
+## When `check` says something
+| It says | It means |
+| --- | --- |
+| `there is no action "..."` | the word does not exist; take the one it suggests |
+| `is still busy until 4.2 s` | the next action begins later than you wrote. Use `then` |
+| `has no orange in the hand yet` | `hold(item=orange)` or `pickup(item=orange)` must come before `give` |
+| the two hands do not meet | the two people must stand 290 to 490 apart |
+| `is still speaking when the film ends` | the scene is too short; leave out its length |
+
+A mistake stops the film. A note does not, but it is often the reason why something looks wrong.
 
 ## Before you say it is finished
 1. `check` says `ok`, and you have read its notes.
@@ -1106,7 +1315,151 @@ scene "Crash" {
 There is no sound in the engine. Add a sound file with `--audio=sound.wav`.
 
 ## Ready stories to change
-[`stories/`](../stories/) has films in this language: a chase, a hungry zombie, a taxi on fire, a duel of two kings, and one that shows every feeling. Copy one, change the names and the words, and it is yours. The 206 short scenes in `stories/scenes/` use the [first script language](other-styles/FIRST-SCRIPT.md).
+[`stories/`](../stories/) has films in this language: a chase, a hungry zombie, a taxi on fire, a duel of two kings, and one that shows every feeling, and a quiet one with a harbour that is drawn in the script. Copy one, change the names and the words, and it is yours. The 206 short scenes in `stories/scenes/` use the [first script language](other-styles/FIRST-SCRIPT.md).
+
+
+========================================
+FILE: docs/FILM-CRAFT.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/FILM-CRAFT.md
+========================================
+
+# Make a good film
+
+[SCRIPT.md](SCRIPT.md) explains the words. This page explains how to use them well: from an idea to a film that people understand and feel. It is for people and for AI agents. The numbers come from the films we made.
+
+## 1. One sentence first
+Write the story in one sentence: **who** wants **what**, and what **changes**.
+
+> A postwoman brings an old shopkeeper a parcel, and he finds his daughter's first book in it.
+
+If you cannot say what changes, it is not a story yet. Then write three to six moments, each with one feeling:
+
+| Moment | Who | Feeling |
+| --- | --- | --- |
+| Morning in the harbour, Nila arrives | Nila | happy |
+| "A parcel for you" | Yusuf | curious |
+| He reads, it is very quiet | Yusuf | moved |
+| "Her first book!" | both | joy, proud |
+
+A moment is 3 to 6 seconds. A film of 20 to 40 seconds has four to eight. That is enough for a whole story.
+
+## 2. What do you need, and what is ready?
+| You need | First look | If it is not there |
+| --- | --- | --- |
+| people and animals | `node tools/cartoon.cjs list`, [CHARACTERS.md](CHARACTERS.md) | change the colours of somebody who is near (`colors { }`), or [draw a new person](DRAW-A-PERSON.md) |
+| a place | the list in [DRAW-SCENERY.md](DRAW-SCENERY.md) | [draw a `scenery`](DRAW-SCENERY.md#a-background) |
+| an object | `car` `taxi` `van` `fire` `smoke` `lamp` `bench`; things for the hand are in [CARTOON.md](CARTOON.md#actions) | [draw a `design`](DRAW-SCENERY.md#an-object) |
+| a movement | the actions in [SCRIPT.md](SCRIPT.md#what) | put two or three together in an `action { }` |
+
+Do not change the story because something is missing. Draw it.
+
+People must be easy to tell apart: another height, another shape, another main colour. Put the strongest colour on the most important person.
+
+## 3. Where people stand
+| | Distance in `x` |
+| --- | --- |
+| friends who talk | 350 to 450 |
+| giving something | 290 to 490 |
+| strangers, or a quarrel | 500 to 700 |
+| a fight with a stick or a sword | 420 to 550 |
+| coming in from outside the picture | start at -1300 or 1300 |
+| a car that arrives | start 3000 or more away |
+
+- People who talk look at each other: the left one `facing = right`, the right one `facing = left`.
+- Two people never stop at the same place. Three people: two near each other, one apart.
+- Leave space in front of somebody who walks or runs.
+- When somebody is in danger, they look at the danger: `startle(at=Zed)`. The engine also turns round people who ran away in panic.
+
+## 4. Acting
+**Feel first, then move, then speak.** This one rule makes the biggest difference:
+```
+film "News"
+place room evening
+actor Nila  { who = cartoon nila,  x = -200 }
+actor Yusuf { who = cartoon yusuf, x = 220, facing = left }
+
+scene "News" {
+  0.3  Nila: say("She is coming home.")
+  then wait(0.4)
+  then Yusuf: emotion(surprised, intensity=0.7)
+  then wait(0.5)
+  then Yusuf: clasp(emotion=moved)
+  with 0.4 Yusuf: say("Really?")
+  then Nila: nod(emotion=kind)
+}
+```
+- **One idea at a time.** One person acts, the other listens. A listener is not frozen: `nod()`, `look(at=...)`, another `emotion`.
+- **Show it, do not say it.** `cower()` is better than "I am afraid". A line has at most eight words.
+- **Little, then much.** Begin with `intensity=0.4` and keep `1` for the strongest moment of the film.
+- **Different gestures.** Two people side by side do not wave at the same moment in the same way. One waves, the other one nods half a second later: `with 0.5`.
+- **The way of walking tells the feeling:** `walk(to=300, emotion=sad)` and `walk(to=300, emotion=proud)` are two different people.
+- **Natural speeds:** a walk is 1.3 metres a second, hurry 1.8, a jog 2.5, a run 3.5, panic 5. `speed=stroll`, `brisk`, `jog`, `run`, `panic`.
+- **Right hand** for eating, drinking, giving and blessing. The engine does it.
+
+## 5. Camera
+| Moment | Camera |
+| --- | --- |
+| the film begins: where are we? | `camera: drone(down, for=4)` or `camera: all(zoom=0.7)` |
+| people talk | no camera line, or a slow `camera: push(Leo, zoom=1.15, for=3)` |
+| a strong feeling | `camera: closeup(Leo)`, then 2 seconds of quiet |
+| somebody runs | `camera: follow(Leo)` |
+| something appears | `camera: pan(to=Zed, for=1)` |
+| a crash, a hit | `camera: shake(power=0.6)` |
+| the end | `camera: pull(for=3)` or `camera: drone(up, for=5)` |
+
+- The camera needs a reason. If nothing changes, it stands still.
+- Not two moves at once, and no move shorter than one second, except `cut=1` and `shake`.
+- After a close-up, show everybody again, so that people know where they are.
+- Check that no head is cut off. A tall hat needs more space: a smaller `zoom`.
+
+## 6. Time
+- Use `then` and `with`. Seconds only for the first line of a scene.
+- `say` takes as long as the words need. Do not make it shorter with `for=`.
+- After an important sentence: `wait(0.5)`. After the strongest moment: `wait(1)`.
+- Somebody always moves a little in the first second. A film that begins with everybody standing still looks broken.
+- The last picture stays for at least one second.
+
+## 7. Light and colour
+- `day` is open and friendly, `evening` is warm and a little sad, `night` is dangerous or quiet.
+- Give every scene one light. Change the light when the feeling of the story changes.
+- People must stand out from the background: a light shirt in front of a dark wall, a dark one in front of a light wall. Change it with `colors { top = ... }`.
+
+## 8. Look at it, and be strict
+```
+node tools/cartoon.cjs check film.char
+node tools/cartoon.cjs times film.char
+node tools/cartoon.cjs shot film.png film.char 0.3 2 4 6 8 10 12 14 16
+```
+`times` says when every line begins, so you can choose the right moments, above all the middle of every important action. Open the picture, and answer these questions:
+1. Would somebody understand the story without the words?
+2. Does everybody look at the person they talk to, or at the danger?
+3. Is every head inside the picture, and nobody inside somebody else?
+4. Are the hands free of the face, and does nothing grow out of a head?
+5. Do two people beside each other do different things?
+6. Is anybody frozen for more than two seconds in a busy scene?
+7. Is there one picture that you would use as a poster? If not, the strongest moment is not strong enough yet.
+
+Change one thing, and look again. Two or three rounds are normal. Then make the video:
+```
+node tools/cartoon.cjs render film.char film.mp4 --fps=48
+```
+There is no sound in the engine. Give the finished sound file with `--audio=sound.wav`.
+
+## A whole film to read
+[`stories/her-first-book.char`](../stories/her-first-book.char) is the story from the top of this page: 24 seconds, two people, a harbour and a postbox that are drawn in the script. Each part has a comment that says why it is there.
+
+## Faults we see often
+| You see | Write |
+| --- | --- |
+| Everybody starts to move at the same moment | `with 0.3`, `with 0.6` |
+| Somebody slides or hurries strangely | no `for=` on a walk; more distance, or another `speed=` |
+| The hands do not meet when somebody gives a thing | the two stand 290 to 490 apart, both stand still |
+| The face turns away from a thing that lies close to the feet | `look(at=...)` needs about 200 of distance; or only `emotion=` and no `at=` |
+| A touch, a hug, a hand on the shoulder is not there | let one kneel down to the other, stand close (250), and use `clasp(emotion=love)` |
+| A person walks through another one | let one stop earlier; nobody steps aside by himself |
+| The action is over before people see it | `wait(0.4)` before it and after it |
+| It looks empty | another layer in the scenery, something small that moves: a `loop { }`, `leaves(0.5)` |
+| It looks restless | fewer camera moves, one gesture for each sentence |
 
 
 ========================================
@@ -1136,7 +1489,55 @@ node tools/cartoon.cjs render film.char film.mp4 --people=mypeople
 ```
 On a web page: `CharCartoon.add("mina", { name: "Mina", build: { ... }, ... })`, with the same description.
 
-**With an AI agent**, say: "Read docs/DRAW-A-PERSON.md and make Mina, a tall postwoman of about 30 with short black hair and a yellow jacket. Look at the picture and improve it."
+**With an AI agent**, say: "Read docs/DRAW-A-PERSON.md and make Lena's brother, a thin fisherman of about 50 with a grey beard and a blue jumper. Look at the picture and improve it."
+
+## From a sentence to a person
+Somebody asks for "a tall postwoman of about 30 with short black hair and a yellow jacket". Go through the sentence and turn every part into numbers and words:
+
+| In the sentence | In the file |
+| --- | --- |
+| tall, a woman | `H: 1010`, a little over the 950 of most women; `leg: 1.05`, narrow `waist` and `limb` |
+| about 30 | normal eyes, no wrinkles, `walk` speed 1.5 |
+| short black hair | `style: 'bob', len: -.4`. Not pure black: `#23202E`, with a lighter `l` for the shine |
+| a postwoman | what does she always carry? A bag. It is red, the strongest colour |
+| a yellow jacket | yellow is the main colour. So the trousers are blue and quiet, and the shoes are white |
+
+```js
+// Mina, a postwoman. By <your name>, CC BY 4.0
+RIG.PEOPLE.mina = {
+  name: 'Mina', about: 'about 30, a tall postwoman in a yellow jacket',
+  build: { H: 1010, heads: 6.3, neck: 1.1, neckw: .82, shoulder: .9, hips: .96, waist: .84, chest: .94, bust: .4, limb: .88, arms: .84, hand: .95, foot: .9, leg: 1.05 },
+  skin: { c: '#C98F66', d: '#9A6040' },
+  hair: { style: 'bob', c: '#23202E', l: '#4B4762', len: -.4 },
+  face: { eye: 1.14, lash: 1, lid: -.82, brow: 1, browc: '#23202E', nose: .9, mouth: .66, lips: .45, lip: '#A8483F', jaw: .92, cheek: 1, chinw: .88, blush: .35, iris: ['#4A2E1E', '#8A5A38'] },
+  top: { kind: 'jacket', c: '#F2B233', fold: '#C07F1C', sleeve: 1.5, inner: '#F6F1E4' },
+  bottom: { kind: 'trousers', c: '#2F4A7D', dark: '#263D69', fold: '#1B2C4E', fit: 1.15 },
+  shoes: { kind: 'sneaker', c: '#F6F1E4', sole: '#C8452F' },
+  extras: [{ kind: 'bag', c: '#C8452F', fold: '#8E2F20' }],
+  walk: { text: 'Long, quick steps of somebody with many letters.', speed: 1.5, style: 'normal' }
+};
+```
+The first version also had a blue cap. On the sheet it hid her eyebrows, and "sad" and "angry" looked nearly the same. Without the cap every feeling is clear. That is why you always look at the sheet.
+
+### Look at the sheet in this order
+1. **The shape.** Close your eyes a little. Do you know who it is from the outline?
+2. **The face.** Are the eyes large and clear? Is the skin light or dark enough against the hair?
+3. **The six feelings.** Can you tell them apart without the words below?
+4. **Hands and feet.** Do they fit the body? A strong man needs `hand: 1.05`, a slim woman `.9`.
+5. **From behind.** Is the bag, the plait or the hood there too?
+6. **The run.** Does a long skirt or coat look right?
+
+### If it does not look right
+| You see | Change |
+| --- | --- |
+| looks older than wanted | `eye` larger, `cheek` up, `nose` down, `jaw` down, `lips` down, no `marks` |
+| looks too young | `heads` larger, `eye` smaller, `jaw` larger, `marks: [{ kind: 'crow' }]` |
+| looks angry or stern, also with `emotion=kind` | `browa` down, `brow` thinner, `lid` nearer to -1 |
+| looks sleepy | `lid` nearer to -1 |
+| the head is too big or small | `heads`: a larger number makes the head smaller |
+| like a doll, without weight | `hips`, `limb` and `foot` a little larger |
+| the face disappears | lighter hair, or a light collar |
+| too many colours | take the colour of the trousers again for the shoes or the bag |
 
 ## The parts
 Colours are codes such as `#C58358`. In every part `c` is the colour, `fold`, `dark` or `d` is the same colour darker and a little warmer, and `l` is lighter.
@@ -1164,19 +1565,19 @@ Also `neckw` (width of the neck), `headw` (width of the head), `leg`, `torso` an
 | Nose and mouth | `nose` 0 to 1.5, `mouth` width 0.5 to 0.8, `lips` 0 to 1, `lip` colour |
 | Skin | `blush` 0 to 0.7, `marks: [{ kind: 'freckles' }]` (also `crow` wrinkles, `wide`, `dot`) |
 
-`beard: { kind: 'short', c: '#3A2A22', l: '#6B5040' }`, also `moustache` `full` `stubble`. `facewear: [{ kind: 'glasses', shape: 'round', c: '#3A2A22' }]`.
+`beard: { kind: 'short', c: '#3A2A22', l: '#6B5040' }`, also `moustache` `full` `stubble`. `w` makes it wider (1 is normal); a longer beard is not there yet. `facewear: [{ kind: 'glasses', shape: 'round', c: '#3A2A22' }]`.
 
 ### Hair: `hair`
 `style`: `short` `swept` `combed` `crop` `messy` `bowl` `under` `curls` `wildcurls` `bob` `smooth` `long` `bun` `ponytail` `plait` `bunches` `bald`. `len` is the length of a plait or ponytail, `high` and `size` belong to the bun.
 
-`hats: [{ kind: 'beanie', c: '#C8452F', fold: '#8E2F20' }]`, also `flatcap` `sunhat` `hardhat` `bikehelmet` `cap` `phones` `band` `wrap` `flowers`.
+`hats: [{ kind: 'beanie', c: '#C8452F', fold: '#8E2F20' }]`, also `flatcap` `sunhat` `hardhat` `bikehelmet` `cap` `phones` `band` `wrap` `flowers`. With `bikehelmet`, `phones`, `band`, `wrap` and `flowers` the eyebrows are free, and the feelings are easy to read. `beanie`, `flatcap`, `sunhat`, `hardhat` and `cap` cover them, and so does a `messy` fringe: use those for people whose feelings are not important, or make the mouth and the eyes larger.
 
 ### Clothes
 | Part | `kind` | Also |
 | --- | --- | --- |
-| `top` | `tee` `longtee` `shirt` `hoodie` `cardigan` `jacket` `coat` `tank` `dress` `kurta` `choli` `none` | `sleeve` 0 none, 0.6 short, 1 to the elbow, 1.5 long; `collarc` `button` `inner` |
+| `top` | `tee` `longtee` `shirt` `hoodie` `cardigan` `jacket` `coat` `tank` `dress` `kurta` `choli` `none` | `sleeve` 0 none, 0.6 short, 1 to the elbow, 1.5 below the elbow, 2 long, to the wrist; `collarc` `button` `inner` |
 | `bottom` | `trousers` `jeans` `leggings` `loose` `shorts` `skirt` `dhoti` `bare` | `fit` 1 to 2 (width), `len` for a skirt, `band` |
-| `shoes` | `trainer` `sneaker` `leather` `boot` `sandal` `bare` | `sole` `lace` `shaft` |
+| `shoes` | `trainer` `sneaker` `leather` `boot` `sandal` `bare` | `sole` `lace`; `shaft` is the height of a boot: .26 ankle, .44 half-way to the knee |
 | `extras` (a list) | `apron` `scarf` `backpack` `bag` `belt` `tie` `vest` `necklace` `camera` `badge` `sash` | each with its own `c` and `fold` |
 | `ear` `wrist` | `hoop` `stud` `drop`; `watch` `bangle` `band` `beads` | |
 
@@ -1191,7 +1592,177 @@ Also `neckw` (width of the neck), `headw` (width of the head), `leg`, `torso` an
 - Is something missing, such as a hairstyle? The drawing functions are in `src/cartoon/rig/3-head.js` and `10-wardrobe.js`, and every file in [`characters/cartoon/`](../characters/cartoon/) is an example.
 
 ## Share it
-A person you draw belongs to you. If you want everybody to use it, [open a pull request](../CONTRIBUTING.md) with the file in `characters/cartoon/` and the picture from `look`. Characters in the library are under CC BY 4.0, with your name in the file.
+A person you draw belongs to you. New people are very welcome. If you want everybody to use yours, [open a pull request](../CONTRIBUTING.md) with the file in `characters/cartoon/` and the picture from `look`. Characters in the library are under CC BY 4.0, with your name in the file.
+
+
+========================================
+FILE: docs/DRAW-SCENERY.md
+URL: https://github.com/riponcm/CharAI/blob/main/docs/DRAW-SCENERY.md
+========================================
+
+# Draw a background or an object
+
+Is the place or the thing you need not there? Draw it. A background and an object are a few lines of text in the script, with simple shapes and ready trees, hills and water. You need no picture file, and the evening light, the camera and the depth work by themselves.
+
+First look what is ready:
+
+| Ready places | `beach` `grove` (forest) `courtyard` (village) `river` `kailash` (snow mountain) `svarga` (heaven) `ocean` `sea` `deep` (under water) `street` (city) `room` (indoors) |
+| --- | --- |
+| Ready things | `car` `taxi` `van` `fire` `smoke` `lamp` `bench` |
+
+Every place can be `day`, `evening` or `night`: `place street night`.
+
+## The numbers
+- **y = 0 is the line under the feet.** Up is negative: `-500` is half a person high. `y = 100` is nearer to the camera than the feet.
+- **x = 0 is the middle.** The picture is 1920 wide at normal zoom.
+- **571 is one metre.** A grown-up is about 1000 tall, a child 700. A door is 1150 high, a table 430, a house with one floor about 1800, a street lamp 1800.
+
+## A background
+```
+film "The farm"
+place farm day
+
+design mill {
+  colors(main=#F4EBDD, second=#B5533C)
+  path("M-190 0 L-120 -900 L120 -900 L190 0 Z", fill=main)
+  path("M-150 -890 L0 -1080 L150 -890 Z", fill=second)
+  box(-50, -260, 100, 260, fill=second)
+}
+
+scenery farm {
+  sky(#8CC8EA, #D9EEF0, #FFF4D6)
+  sky(#8A6FA8, #F2A08A, #FFD48A, at=evening)
+
+  layer(0.1)
+  cloud(-1100, -1050, 520, 120, times=4, gap=700, mix=0.7)
+
+  layer(0.25)
+  mountains(-300, 480, fill=#C6D3EA, second=#9AAAD0)
+
+  layer(0.5)
+  hills(-270, 170, fill=#A9C98B, trees=#6F9F68)
+  use(mill, 560, -330, size=0.5)
+
+  layer(1)
+  ground(-230, fill=#9CBF63, edge=#C6D98A)
+  tree(-860, -170)
+  tree(1500, -180, size=0.9)
+  bush(-1250, -150, size=0.6)
+  grass(-190, 500)
+  flowers(-150, 500, second=#F2A7B8)
+
+  layer(front)
+  grass(70, 190, many=50, size=1.3)
+}
+
+actor Nila { who = cartoon nila, x = -250 }
+actor Gus  { who = cartoon gus,  x = 250, facing = left }
+
+scene "Morning" {
+  0.3  Nila: wave(at=Gus), say("Good morning, Gus!")
+  then Gus: nod(emotion=happy)
+}
+```
+Write it from the back to the front, as a painter does.
+
+**1. The sky.** Two or three colours, from the top to the bottom. One line for the day, one with `at=evening` and one with `at=night` if you want them; without them the engine has good ones. The sun, the moon and the stars come by themselves. For a room: `sky(cream, cream, sun=no, stars=no)`.
+
+**2. The layers.** `layer(0.3)` begins a layer, and everything after it belongs to it. The number says how far away it is and how fast it moves with the camera:
+
+| `layer(...)` | What belongs there | Size of a house |
+| --- | --- | --- |
+| `0.1` | clouds | |
+| `0.25` | mountains, the far city | 0.25 |
+| `0.5` | hills, the far side of the water, boats | 0.4 |
+| `0.75` | the other side of a square | 0.7 |
+| `1` | the ground, houses behind the people, trees, lamps | 1 |
+| `front` | grass and stones close to the camera, in front of the people. Only the strip from `y = 40` to `y = 110` is in the picture at normal zoom, down to 200 from far away; what stands lower is never seen | 1.5 |
+
+This is what gives depth. Three or four layers are enough.
+
+**3. Things in a layer.**
+
+| Word | What it draws |
+| --- | --- |
+| `ground(-200, fill=#9CBF63)` | the floor, from this height down to the bottom of the picture. `edge=` colour of its far edge, `bumps=0` quite flat, `spots=0` without spots |
+| `water(-300, fill=#5FA3C0)` | water with moving light |
+| `hills(-270, 170, fill=..., trees=...)` | soft hills: where they stand, how high, and with a colour in `trees=` a forest on them |
+| `mountains(-300, 500, fill=..., second=...)` | mountains with a light and a dark side |
+| `tree(x, y)` `pine(x, y)` `bush(x, y)` | `size=`, for a tree also `fill=` and `trunk=` |
+| `rock(x, y, width, height)` `cloud(x, y, width, height)` | |
+| `grass(from, to)` `flowers(from, to)` | between these two heights; `many=` how many, `size=`, `fill=` and `second=` |
+| `snow(1)` `rain(1)` `leaves(1)` | fall from the sky; 0.5 is little, 2 is much |
+| `light(x, y, radius, fill=#FFD58A)` | the glow of a lamp. It shines only in the evening and at night, and behind the people |
+| `use(mill, x, y)` | one of your designs, or a ready thing (`lamp`, `bench`). `size=`, `main=` `second=` `third=` its colours, `flip=yes` turned round |
+| `box(...)` `path(...)` `circle(...)` `oval(...)` `text(...)` | your own shapes, as in a [design](#an-object). In a scenery they have no dark line; write `line=#2A2030` if you want one |
+
+Many of one thing: `times=8, gap=900, mix=0.4` puts eight in a row, 900 apart, and `mix` makes them different in place and size. It works for `use`, `tree`, `pine`, `bush`, `rock`, `cloud`, `light` and every shape.
+
+**4. Look at it.** `check` names every mistake with its line. `shot` shows it:
+```
+node tools/cartoon.cjs check farm.char
+node tools/cartoon.cjs shot farm.png farm.char 1
+```
+Look at it by day and at night, and once from far away with `0 camera: all(zoom=0.5)`.
+
+## An object
+```
+design boat {
+  colors(main=#3F7D86, second=#F4EBDD)
+  path("M-420 -130 L440 -130 Q380 10 260 30 L-300 30 Q-400 0 -420 -130 Z", fill=main)
+  box(-430, -156, 880, 34, fill=second, round=14)
+  box(-20, -900, 24, 750, fill=#8A5A3C)
+  path("M20 -880 Q330 -560 340 -220 L20 -220 Z", fill=second)
+}
+```
+- **In a background:** `use(boat, 300, -240, size=0.4)`. It stands still.
+- **In the story:** `thing Boat = boat at 300`. Now it can act: `Boat: move(to=900, for=4)`, `spin(by=40)`, `burn()`, `throw(...)`, `hide()`. People can look at it and point at it. Nobody can push it or sit in it: let it move by itself at the same moment.
+- **In a hand:** `Pia: hold(item=jar)` or `holdup(item=jar)`. It lies in the open hand and stays there while she walks and talks. Draw it in its real size: a letter is about 140 wide, a jar 170 high, a small lantern 200. `give()` cannot take it. To hand it over, let both do it at the same moment, in one line each:
+```
+then Pia: stand()
+with Gus: hold(item=jar)
+```
+- **From the floor into the hand:** `Jar: hide()` and `with Pia: hold(item=jar)`, while she kneels or bends.
+
+How to draw one:
+1. The middle of the bottom is `0, 0`, and the object looks to the right.
+2. Think of it as three to eight simple shapes. First the big one, then what lies on top of it.
+3. Shapes: `path("M0 0 L100 0 L50 -80 Z")` is a line in the language of SVG (`M` start, `L` line, `Q` curve, `Z` close), `circle(x, y, radius)`, `oval(x, y, half width, half height)`, `box(x, y, width, height, round=10)` from the corner at the top left, `text("CAFE", x, y, size=60)`, `wheel(x, y, radius)`.
+4. Use `fill=main`, `second` and `third` for the colours that others may want to change, and say your own with `colors(main=..., second=...)`.
+5. A thing throws a shadow on the floor under it, also when it flies or swims. For something in the water use `use(...)` in the background if it need not act.
+6. `spin=0.1` turns a shape round, `swing=10` swings it: a windmill, a clock, a sign in the wind. `px=` and `py=` are the point it turns around.
+
+## How our backgrounds look
+Follow this and your place looks as if it always belonged here.
+- **The people come first.** Keep it calm behind their heads and hands: large quiet shapes, no small pattern.
+- **Far means pale.** The further away, the lighter and bluer the colour, and the fewer details. Strong colours only in layer 1.
+- **Warm and a little soft.** No pure black and no pure white. Dark is `#2A2030`, light is `#FBF6EA`.
+- **Three main colours** and one strong one, for example a red roof.
+- **Dark lines only near.** Objects in layer 1 have them; hills and clouds do not.
+- **Nothing grows out of a head.** Move a lamp or a tree to the side if it stands behind somebody.
+- **Ground between -180 and -260.** Then the feet stand well on it, and the houses begin where the ground begins.
+- **The same size rules for everything.** Put a person beside it and compare.
+
+## For an AI agent
+When the user's story needs a place that is not in the list, do this without asking:
+1. Say in one sentence what the place must tell: poor or rich, warm or cold, safe or dangerous.
+2. List what stands in it, at most seven things, and give each a layer.
+3. Draw the objects first, each as a `design`. Then the `scenery`.
+4. Look at the picture by day, in the light of the scene, and from far away. Compare it with "How our backgrounds look", and change what does not fit. Two or three rounds are normal.
+
+`stories/her-first-book.char` is a whole film with a harbour of its own, a boat, houses and a postbox. `scenery/street.char` and `scenery/room.char` show a city and a room.
+
+## Share it
+Your background and your objects belong to you. If everybody should be able to use them, [open a pull request](../CONTRIBUTING.md):
+- A background: one file `scenery/<name>.char` with `scenery <name> { ... }` and the designs it uses.
+- An object: one file `objects/<name>.char` with `design <name> { ... }`.
+- The first lines say what it is and who made it, with `CC BY 4.0`.
+- See it with two people in it, and attach the pictures:
+```
+node tools/cartoon.cjs shot day.png scenery/harbour.char 1
+node tools/cartoon.cjs shot night.png scenery/harbour.char 1 --light=night --zoom=0.5
+```
+After that, `place harbour` and `thing X = boat` work in everybody's script.
 
 
 ========================================
@@ -1201,7 +1772,7 @@ URL: https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md
 
 # Contributing to CharAI
 
-Thank you for being here. CharAI is small and young, and the best things in it so far came from someone trying to make one more person move. You do not need to be an animator, or an engineer. If you can draw a character, write a short film, or notice that a step in a document does not work, you can help.
+Thank you for being here. CharAI is small and young, and the best things in it so far came from someone trying to make one more person move. **New characters, backgrounds and objects are very welcome.** Each one is a small text file, and with your pull request everybody can use it in their films. You do not need to be an animator, or an engineer. If you can describe a character, write a short film, or notice that a step in a document does not work, you can help.
 
 First, get it running: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
@@ -1209,9 +1780,16 @@ First, get it running: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
 **Draw a character.** The characters are a library of examples, free to reuse and customise, under CC BY 4.0 (`docs/CHARACTERS.md`). A new one should add something the existing ones do not (age, build, clothes, culture). New people are drawn in the Cartoon style: read [docs/DRAW-A-PERSON.md](docs/DRAW-A-PERSON.md), copy `characters/lena.js` to `characters/cartoon/<name>.js`, and put your name in a comment in the first line. Check: `node tools/cartoon.cjs check characters/cartoon/<name>.js`. Show: `node tools/cartoon.cjs look <name>.png characters/cartoon/<name>.js`, and put the picture in your pull request. We add it to the gallery.
 
-**Draw an object.** A car, a lamp, a rocket: write a `design { }` ([how](docs/CARTOON.md#draw-your-own-thing)) in a short script in `stories/`, and attach a picture.
+**Draw a background.** A school, a market, a harbour, a forest in the snow: there are only a few places today, so every good one helps. Read [docs/DRAW-SCENERY.md](docs/DRAW-SCENERY.md) and make `scenery/<name>.char` with one `scenery <name> { }` and the designs it uses. Check: `node tools/cartoon.cjs check scenery/<name>.char`. Show it by day, and at night from far away: `node tools/cartoon.cjs shot day.png scenery/<name>.char 1` and `node tools/cartoon.cjs shot night.png scenery/<name>.char 1 --light=night --zoom=0.5`. Attach both pictures. After that, everybody can write `place <name>`.
 
-**No time to draw?** [Suggest a character](https://github.com/riponcm/CharAI/issues/new) in a few words.
+**Draw an object.** A boat, a bicycle, a street sign, a rocket: make `objects/<name>.char` with one `design <name> { }` ([how](docs/DRAW-SCENERY.md#an-object)). Use `main` and `second` for the colours that others may want to change. Check and show it in the same way as a background. After that, everybody can write `thing X = <name>`.
+
+In all three, the first lines are a comment with what it is, your name and `CC BY 4.0`:
+```
+# A harbour with boats and three houses. By Your Name, CC BY 4.0
+```
+
+**No time to draw?** [Suggest a character, a background or an object](https://github.com/riponcm/CharAI/issues/new/choose) in a few words.
 
 **Add an action.** Read `docs/other-styles/ACTIONS.md`. Make `src/actions/<name>.js`, a few key poses. Check: `node tools/actioncheck.cjs src/actions/<name>.js`. Show: `node tools/action.cjs <name> strip.png` on two or three different bodies, and attach the strip.
 
@@ -1227,14 +1805,14 @@ First, get it running: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
 1. **Tests pass:** `node --test tests/*.cjs`.
 2. **Checks pass** for what you made (the commands above), with no errors.
-3. **Look at the picture.** Open the cast sheet, strip or contact sheet and look at every pose before you ask for review. Attach it.
+3. **Look at the picture.** Open the character sheet, the background or the contact sheet and look at all of it before you ask for review. Attach it. For a person we look at the face, the hands and the feet; for a background at the calm space behind the heads, the right sizes and the night.
 4. **Original designs only.** No copies of existing characters, brands or artwork, and no tracing. Inspired by is fine; the same as is not.
 5. **Licences.** By opening a pull request you say that the work is your own and you agree to this:
-   - **Characters and objects** go into the library under CC BY 4.0. Creators may use them in their videos without credit, as `NOTICE` says. Your name stands in the file.
+   - **Characters, backgrounds and objects** go into the library under CC BY 4.0. Creators may use them in their videos without credit, as `NOTICE` says. Your name stands in the file.
    - **Everything else** is under the Apache License 2.0.
-6. Keep changes small, one idea at a time. Add no runtime dependencies. No scenery.
+6. Keep changes small, one idea at a time. Add no runtime dependencies. No sound in the engine.
 
-Be kind in discussions: see [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md). If an AI agent helped you make your contribution, that is welcome (this project was made that way); you are still responsible for looking at the result.
+Be kind in discussions: see [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md). **If an AI agent helped you** make your contribution, that is welcome (this project was made that way); you are still responsible for looking at the result.
 
 ## Show what you made
 
@@ -1254,10 +1832,11 @@ CharAI is a 2D character animation engine and agent skill. A person is one small
 | Folder | What is in it |
 | --- | --- |
 | `characters/` | every ready person and animal, one file each: `cartoon/` `modern/` `painted/` `classic/` `animals/`, and `lena.js`, the file to copy |
+| `scenery/` `objects/` | backgrounds and objects that every script can use, one `.char` file each. They are built into `dist/` |
 | `stories/` | scripts to copy; `scenes/` `films/` `examples/` use the first script language |
 | `src/` | the engine: `cartoon/` is the style and the script language of today; `core/` `modern/` `painted/` `extra/` are the other styles |
 | `dist/` | the finished engine files, built from `src/` and `characters/`. Never edit them by hand |
-| `docs/` | `SCRIPT.md`, `DRAW-A-PERSON.md` and `CARTOON.md` first; `other-styles/` for the rest |
+| `docs/` | `SCRIPT.md`, `FILM-CRAFT.md`, `DRAW-A-PERSON.md`, `DRAW-SCENERY.md` and `CARTOON.md` first; `other-styles/` for the rest |
 | `tools/` | the commands. `paths.cjs` knows where every website address is in the repository |
 | `tests/` | `npm test` |
 | `website/` | charai.dev. Most pages are made by `tools/site.cjs` and say so in their first lines |
@@ -1265,10 +1844,12 @@ CharAI is a 2D character animation engine and agent skill. A person is one small
 ## Commands
 ```
 npm test                                         # every test
-npm run build                                    # dist/ again, after a change in src/ or characters/
-node tools/cartoon.cjs check x.char              # check a script, or a person: x.js
+npm run build                                    # dist/ again, after a change in src/, characters/, scenery/ or objects/
+node tools/cartoon.cjs check x.char              # check a script, a background, an object, or a person: x.js
+node tools/cartoon.cjs times x.char              # when every line begins and ends
 node tools/cartoon.cjs look x.png x.js           # the character sheet of a person
 node tools/cartoon.cjs shot x.png x.char 1 4 8   # pictures of a film
+node tools/cartoon.cjs shot x.png scenery/x.char 1 --light=night --zoom=0.5   # a background with two people in it
 npm run site                                     # home page, guide, playground, films
 npm run characters                               # gallery pages and tables
 npm run scenes                                   # the scene index and its page
@@ -2336,7 +2917,7 @@ URL: https://github.com/riponcm/CharAI/blob/main/docs/CARTOON.md
 
 Big expressive faces, clean dark outlines and lively hands. One small file describes a person; the engine draws every pose, plans every footstep and keeps the hands natural. You write what happens, in a short script.
 
-The whole language on one page: [SCRIPT.md](SCRIPT.md). This guide explains every word.
+This guide is the long list: every word with all its values. Shorter and easier to begin with: [SCRIPT.md](SCRIPT.md) (the language), [FILM-CRAFT.md](FILM-CRAFT.md) (how to make a good film), [DRAW-A-PERSON.md](DRAW-A-PERSON.md) and [DRAW-SCENERY.md](DRAW-SCENERY.md) (draw what is missing).
 
 Ready to use: 45 people and 5 animals.
 
@@ -2370,13 +2951,13 @@ node tools/cartoon.cjs check morning.char
 node tools/cartoon.cjs shot morning.png morning.char 1 5 10
 node tools/cartoon.cjs render morning.char morning.mp4
 ```
-`check` names every mistake and suggests the right word. `shot` draws one or more moments. Options for `render`: `--fps=48` for long walks and moving cameras, `--size=1080x1920`, `--from=2 --to=6`, `--captions=no`, `--audio=sound.wav`, `--people=<folder>` for your own people, `--blur` for the motion blur of a film camera (see `docs/other-styles/AUTHORING.md`; drawings held on twos stay on twos). The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.
+`check` names every mistake and suggests the right word. `times` prints when every line begins and ends. `shot` draws one or more moments. Options for `render`: `--fps=48` for long walks and moving cameras, `--size=1080x1920`, `--from=2 --to=6`, `--captions=no`, `--audio=sound.wav`, `--people=<folder>` for your own people, `--blur` for the motion blur of a film camera (see `docs/other-styles/AUTHORING.md`; drawings held on twos stay on twos). The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.
 
 ### The lines
 | Line | What it does |
 | --- | --- |
 | `film "Name" 12s` | the name and the length |
-| `place courtyard evening` | `grove` `river` `courtyard` `kailash` (snow mountain) `svarga` (heaven) `ocean` `sea` `beach` `deep` (under the sea), then `day`, `evening` or `night` |
+| `place courtyard evening` | `grove` `river` `courtyard` `kailash` (snow mountain) `svarga` (heaven) `ocean` `sea` `beach` `deep` (under the sea) `street` (a city street with shops) `room` (indoors), or [your own `scenery { }`](DRAW-SCENERY.md), then `day`, `evening` or `night` |
 | `actor K = cartoon krishna at 0 facing left size 1.1` | puts somebody on the stage. 0 is the middle, the picture is 1920 wide |
 | `2 K: walk(to=400, mood=sad)` | at second 2. Several actions can stand on one line, with commas |
 | `4 K: say("Hello!", for=2)` | shows the words and moves the lips. There is no voice; add a sound file with `--audio` |
@@ -2446,7 +3027,7 @@ actor Nila = cartoon nila at 620 facing left
 | `knock()` `push()` | knocks three times at a door; pushes something heavy with both hands |
 | `handsup()` `beg()` `blowkiss()` | both hands up, both hands together, a kiss over the hand |
 | `sit(on=chair)` | also `floor` and `cross`; the chair is drawn for you |
-| `hold(item=phone, hand=left)` | more things: `glass` `mug` `phone` `stick` `bag` `book` `key` `ball` `coin` `seed` `lever` `orange` `apple` |
+| `hold(item=phone, hand=left)` | your own [`design`](DRAW-SCENERY.md#an-object) lies in the open hand with `hold(item=jar)` and `holdup(item=jar)`. More ready things: `glass` `mug` `phone` `stick` `bag` `book` `key` `ball` `coin` `seed` `lever` `orange` `apple` |
 | `actor T = cartoon theo at 0 far=4 look=zombie` | `far` starts 4 metres behind the line. `look=zombie` gives grey skin, pale eyes, faded clothes and a dragging walk |
 
 A thing stays in the hand from one action to the next (new body): a stick, a sword, a cup or an orange is still there while he walks, talks, points or waves with the other hand. `stand()`, or an action that needs both hands, such as `clap()`, puts it away. Shiva takes his trident again afterwards.
@@ -2574,7 +3155,7 @@ A scene may have a length, `scene "Street" 8s { }`; without one it lasts as long
 A thing stands in the scene like an actor, and takes commands like an actor.
 ```
 thing Cab {
-  what   = taxi        # car, taxi, van, fire, smoke, or your own design
+  what   = taxi        # car, taxi, van, fire, smoke, lamp, bench, or your own design
   x      = -3000
   facing = right
   far    = 1.5         # metres behind the line where the people stand
@@ -2634,9 +3215,12 @@ scene "Start" {
 | `flame(x, y)` `flame(x, y, down)` | where the fire of `burn()` comes out |
 
 - The middle of the bottom is 0, 0. Up is negative. The thing looks to the right. A grown-up is about 1000 units tall, a hand about 90 wide.
-- `fill=` and `line=` take a colour name, a code like `#F6B62F`, `none`, or `main`, `second`, `third`: these are the colours that every thing can change. `width=` is the width of the line.
+- `fill=` and `line=` take a colour name, a code like `#F6B62F`, `none`, or `main`, `second`, `third`: these are the colours that every thing can change. `colors(main=#C8452F, second=#8E2F20)` in the first line gives the design its own colours. `width=` is the width of the line.
 - `spin=1` turns a shape once in a second, `swing=10` swings it by 10 degrees. `px=` and `py=` are the point it turns around.
 - Shapes are drawn in the order of the lines: first the back, last the front.
+
+#### Draw your own place
+`scenery name { }` draws a background with a sky, layers, hills, water, trees and your own designs, and `place name evening` uses it. [DRAW-SCENERY.md](DRAW-SCENERY.md) explains it with a complete example.
 
 On a web page, `CharCartoon.addThing("lamp", { w: 200, h: 600, draw(q) { q.canvas.fillRect(-20, -600, 40, 600); } })` adds a thing that is drawn by your own code. `q.t` is the second, `q.color` the colours.
 
@@ -5332,7 +5916,7 @@ URL: https://github.com/riponcm/CharAI/blob/main/docs/HOSTS.md
 
 # Using CharAI from other tools and pages
 
-CharAI draws characters only, on a transparent layer. The host supplies the scenery.
+On this page CharAI draws characters only, on a transparent layer, and the host supplies the scenery. (Cartoon films can also bring their own: [DRAW-SCENERY.md](DRAW-SCENERY.md).)
 
 ## Build
 
@@ -5499,7 +6083,7 @@ URL: https://github.com/riponcm/CharAI/blob/main/docs/COMPARISON.md
 | A one-minute film reusing library characters (v2, Sonnet) | not measured | 166,394 tokens, 17 minutes with rendering, 4.1 KB of scripts |
 | Changing one moment afterwards | prompt again and regenerate; the rest may change too | edit one script line and render again; the same script always gives the same frames, so only what follows from your edit changes |
 | A scenery-rich one-off film (30-second silhouette, Opus) | 318,987 tokens, 24.7 minutes, and the better-looking film | 391,611 tokens, 35.7 minutes: CharAI lost |
-| Scenery, lighting, painted styles | whatever the agent or style library draws | none: characters only, the host supplies scenery |
+| Scenery, lighting, painted styles | whatever the agent or style library draws | a few painted places, and your own flat backgrounds drawn in the script; for more, the host supplies scenery |
 | Views and 3D | anything the agent can code | new-look people turn between side, three-quarter, front and back; no 3D |
 
 These are single runs. The baseline's setup is not counted. The one-time cost of building the engine is on the evidence page and is not in these rows. The 5.9 to 6.3 KB is script plus new actions for episode 2 (2,349 + 3,551 and 2,054 + 4,264 bytes); the 28.6 to 29.1 KB is the baseline's animation code for the same episode.
@@ -5727,7 +6311,8 @@ reviewed it line by line.
 - Hugs, handshakes and other actions with a partner go back to the side view and expect both people at the same distance.
 - `sneak`, `enter` and `jump` have no `view=`. `end=skid` is left out when `view=` is used.
 - Scenery does not know about distance. On a hill or in front of a near wall people who walk far away can look as if they
-  float; set the horizon or keep `far` small.
+  float; set the horizon or keep `far` small. The same is true in a `scenery { }` of your own.
+- A `scenery { }` is flat layers: nobody can walk up its hills or behind its houses, and a door in it does not open.
 
 ## New-look people and animals
 

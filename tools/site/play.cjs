@@ -6,7 +6,7 @@ const fs = require('node:fs'), path = require('node:path'), crypto = require('no
 const { SITE, GH, esc, page, root } = require('./shell.cjs'), { COUNT } = require('./cartoon-data.cjs');
 const ver = f => crypto.createHash('sha1').update(fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 const read = f => fs.readFileSync(repo(f), 'utf8').replace(/\r\n/g, '\n').trim();
-const STORIES = ['hello', 'the-chase', 'two-kings', 'the-runaway-taxi', 'the-hungry-zombie', 'the-pirate-and-the-orange', 'every-feeling', 'party', 'this-is-charai'].map(f => { const text = read(`stories/${f}.char`); return { file: f, title: text.match(/^film "([^"]+)"/)[1], text }; });
+const STORIES = ['hello', 'the-chase', 'two-kings', 'the-runaway-taxi', 'the-hungry-zombie', 'the-pirate-and-the-orange', 'her-first-book', 'every-feeling', 'party', 'this-is-charai'].map(f => { const text = read(`stories/${f}.char`); return { file: f, title: text.match(/^film "([^"]+)"/)[1], text }; });
 // [button, words]. {at} is somebody else in the film, {side} a walk towards the middle
 const EXPLORE = read('playground/explore.char');
 const ACTS = { Move: [['Walk', 'walk(to={side})'], ['Run', 'run(to={side}, speed=panic)'], ['Jump', 'jump()'], ['Turn around', 'turn(to=back)'], ['Face us', 'turn(to=front)'], ['Sit down', 'sit(on=chair)'], ['Dance', 'dance()'], ['Sneak', 'sneak()']],
@@ -22,7 +22,7 @@ const SHOTS = [['Whole body', 'follow({who}, zoom=2)'], ['Half body', 'close({wh
 const CAMERA = [['Everybody', 'all()'], ['Follow', 'follow({who})'], ['Close-up', 'closeup({who})'], ['Slowly nearer', 'push({who}, for=2)'], ['Slowly back', 'pull(for=2)'], ['Drone down', 'drone(down, for=3)'], ['Drone up', 'drone(up, for=3)'], ['Shake', 'shake(power=1)']];
 // [button, name, what it is, line that plays it]
 const THINGS = [['Taxi drives in', 'Taxi', 'taxi at -2600 far=1.5', 'drive(to=-500, speed=9, start=go)'], ['Car drives in', 'Car', 'car at 2600 facing left far=1.5', 'drive(to=500, speed=9, start=go)'], ['Van drives in', 'Van', 'van at 2600 facing left far=1.5', 'drive(to=600, speed=7, start=go)'], ['Fire', 'Fire', 'fire at 820 far=1', 'start()'], ['Smoke', 'Smoke', 'smoke at -820 far=1', 'start()']];
-const PLACES = [['beach', 'Beach'], ['grove', 'Forest'], ['courtyard', 'Village'], ['river', 'River'], ['kailash', 'Snow mountain'], ['svarga', 'Heaven'], ['sea', 'In the sea'], ['deep', 'Under water']];
+const PLACES = [['beach', 'Beach'], ['street', 'City street'], ['room', 'Room'], ['grove', 'Forest'], ['courtyard', 'Village'], ['river', 'River'], ['kailash', 'Snow mountain'], ['svarga', 'Heaven'], ['sea', 'In the sea'], ['deep', 'Under water']];
 const FEELINGS = ['happy', 'laugh', 'excited', 'proud', 'love', 'kind', 'calm', 'curious', 'confused', 'thoughtful', 'bored', 'nervous', 'worried', 'afraid', 'sad', 'cry', 'hurt', 'angry', 'cross', 'disgusted', 'guilty', 'relieved', 'hopeful', 'confident', 'cheeky', 'shy', 'moved'], STYLES = ['soft', 'lively', 'strong', 'formal', 'dramatic'];
 const css = `
 html{overflow-anchor:none} /* the page stays where it is when Explore and Stories change places */

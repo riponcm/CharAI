@@ -23,7 +23,8 @@ reviewed it line by line.
 - Hugs, handshakes and other actions with a partner go back to the side view and expect both people at the same distance.
 - `sneak`, `enter` and `jump` have no `view=`. `end=skid` is left out when `view=` is used.
 - Scenery does not know about distance. On a hill or in front of a near wall people who walk far away can look as if they
-  float; set the horizon or keep `far` small.
+  float; set the horizon or keep `far` small. The same is true in a `scenery { }` of your own.
+- A `scenery { }` is flat layers: nobody can walk up its hills or behind its houses, and a door in it does not open.
 
 ## New-look people and animals
 

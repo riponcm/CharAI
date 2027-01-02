@@ -39,7 +39,7 @@
     $('#pause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Play' : 'Pause'; e.target.setAttribute('aria-pressed', paused); };
     $('#png').onclick = () => cv.toBlob(b => save(b, `charai-${state.name}.png`)); $('#vid').onclick = e => record(e.target); $('#copy').onclick = e => copy(box.value, e.target);
     $('#example').onclick = () => { if (busy) return; box.value = 'EXAMPLE'; go(); make(); cv.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-    $('#ask').onclick = e => copy(`Read https://charai.dev/guide/cartoon-style.html and write one short scene for the CharAI cartoon style, in the same form as the example below. The story: (say it in one sentence). Give me only the script, so I can paste it into https://charai.dev/cartoon/\n\nExample:\n${'EXAMPLE'}`, e.target);
+    $('#ask').onclick = e => copy(`Read https://charai.dev/guide/write-a-script.html and write one short scene for the CharAI cartoon style, in the same form as the example below. The story: (say it in one sentence). Give me only the script, so I can paste it into https://charai.dev/cartoon/\n\nExample:\n${'EXAMPLE'}`, e.target);
     if (window.IntersectionObserver) new IntersectionObserver(x => seen = x[0].isIntersecting).observe(cv);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('#pause').click();
   }).catch(e => { say.textContent = 'The characters did not load: ' + e.message; });

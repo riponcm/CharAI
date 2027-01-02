@@ -1,6 +1,6 @@
 # Using CharAI from other tools and pages
 
-CharAI draws characters only, on a transparent layer. The host supplies the scenery.
+On this page CharAI draws characters only, on a transparent layer, and the host supplies the scenery. (Cartoon films can also bring their own: [DRAW-SCENERY.md](DRAW-SCENERY.md).)
 
 ## Build
 

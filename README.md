@@ -567,7 +567,7 @@ Needs Node 22.12 or newer. For pictures and video also Chrome or Edge, and ffmpe
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/riponcm/CharAI .claude/skills/charai
    cd .claude/skills/charai
-   git sparse-checkout set characters stories src dist tools docs/other-styles
+   git sparse-checkout set characters stories scenery objects src dist tools docs/other-styles
    npm install
    ```
 2. Start Claude Code in that project.
@@ -647,7 +647,11 @@ One small file describes a person: age, size, face, hair, clothes, colours and w
 2. **Look.** `node tools/cartoon.cjs look lena.png lena.js` makes her character sheet: every side, walking, running and six feelings. Look at the hands and the face, change the file, and look again.
 3. **Use.** `actor Lena { who = cartoon lena }` and she can do everything the others can.
 
-Somebody is missing? **[Suggest a character](https://github.com/riponcm/CharAI/issues/new)**, or [add yours with a pull request](#contribute) so that everyone can use it.
+**A place or an object is missing?** Draw it in the script, with a few lines of text: a sky, hills, water, trees and your own shapes. Evening light, moon and lamps come by themselves. [Draw a background or an object](docs/DRAW-SCENERY.md) has a complete example, and [`stories/her-first-book.char`](stories/her-first-book.char) is a film with its own harbour, boats and postbox.
+
+**Want a better film?** [Make a good film](docs/FILM-CRAFT.md) shows how to get from an idea to a story that people feel: distances, acting, camera and light.
+
+Somebody is missing? **[Suggest a character, a background or an object](https://github.com/riponcm/CharAI/issues/new/choose)**, or [add yours with a pull request](#contribute) so that everyone can use it.
 
 <br>
 
@@ -700,7 +704,7 @@ So use it when characters come back: series, explainers, stories, games. For a s
 - **Video editors.** MP4, transparent WebM and ProRes, PNG sequence.
 - **Remotion, HyperFrames and GSAP.** Every frame depends only on time (`seek(t)`), as those tools expect. Snippets are in [`docs/HOSTS.md`](docs/HOSTS.md), not yet tested.
 
-The cartoon style brings a few painted places, cars, fire and smoke. Every other background comes from you or your tool.
+The cartoon style brings a few painted places, cars, fire and smoke, and you can [draw your own background](docs/DRAW-SCENERY.md) in the script. Or put the characters over a background from your own tool.
 
 <a id="faq"></a>
 
@@ -741,7 +745,16 @@ Yes, commercial use is free. For YouTubers and other creators credit is optional
 
 ## <img src="https://charai.dev/docs/img/readme/icon-help.svg" width="28" height="28" align="top" alt=""> Contribute
 
-Draw a character, add an action, write an example film or fix a known issue. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
+**New characters, backgrounds and objects are very welcome.** Each one is a small text file, and after your pull request everybody can use it in their films, with your name in the file.
+
+| You drew | Put it in | Guide |
+| --- | --- | --- |
+| a character | `characters/cartoon/` | [Draw a new person](docs/DRAW-A-PERSON.md) |
+| a background | `scenery/` | [Draw a background](docs/DRAW-SCENERY.md#a-background) |
+| an object | `objects/` | [Draw an object](docs/DRAW-SCENERY.md#an-object) |
+| a story | `stories/` | [Write a script](docs/SCRIPT.md) |
+
+You can also add an action or fix a known issue. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 <p align="center">
   <a href="CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/contribute-dark.webp"><img src="https://charai.dev/docs/img/contribute-light.webp" alt="Make CharAI better: draw a character, add an action, write an example film, fix a known issue" width="1280"></picture></a>

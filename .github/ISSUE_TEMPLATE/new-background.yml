@@ -1,0 +1,34 @@
+name: New background or object
+description: Suggest a place or an object, or say you are drawing one.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options:
+        - A background (a place where a film plays)
+        - An object (something in the scene, or in a hand)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Describe it
+      description: What is it, what stands in it, and which story would use it? For example "a school yard with a big tree and a bell, for stories with children".
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who draws it?
+      options:
+        - I am drawing it (see docs/DRAW-SCENERY.md)
+        - It is an idea, somebody else may draw it
+    validations:
+      required: true
+  - type: textarea
+    id: look
+    attributes:
+      label: Picture or sketch (optional)
+      description: Your own sketch, or a picture from `node tools/cartoon.cjs shot`.

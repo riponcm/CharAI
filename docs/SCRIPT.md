@@ -1,6 +1,6 @@
 # Write a script
 
-A CharAI film is a text file. You say **who** is there, **what** they do and **when**. The engine plans every step, every hand and every face, and draws the film. This page is the whole language in short; [CARTOON.md](CARTOON.md) explains every word.
+A CharAI film is a text file. You say **who** is there, **what** they do and **when**. The engine plans every step, every hand and every face, and draws the film. This page is the whole language. Three more pages help: [FILM-CRAFT.md](FILM-CRAFT.md) shows how to make a good film with it, [DRAW-SCENERY.md](DRAW-SCENERY.md) and [DRAW-A-PERSON.md](DRAW-A-PERSON.md) how to draw what is missing, and [CARTOON.md](CARTOON.md) lists every word with all its values.
 
 ## A complete film
 ```
@@ -31,9 +31,28 @@ scene "Courtyard" {
 Save it as `orange.char`, or paste it in the [playground](https://charai.dev/playground/).
 ```
 node tools/cartoon.cjs check orange.char                 # names every mistake and the right word
+node tools/cartoon.cjs times orange.char                 # when every line begins and ends
 node tools/cartoon.cjs shot orange.png orange.char 1 5 12   # pictures of three moments: look at them
 node tools/cartoon.cjs render orange.char orange.mp4     # the film
 ```
+
+### How to read it
+- `film` is the name. `place` is the background and the light.
+- `actor` says who plays and where they stand at the beginning.
+- `action` is a command of your own: here Juno waves and speaks a little later. You write it once and use it for anybody.
+- `scene` is what happens, from the top to the bottom. Every line is *when*, *who*, *what*.
+- `then` waits for the line before, `with` does not. So Leo walks and Juno takes the orange at the same time, and she gives it to him only when both are ready.
+
+Change one thing, for example `cartoon leo` to `cartoon yusuf` or `evening` to `night`, and run `shot` again. That is the quickest way to learn it.
+
+### The order of a file
+1. `film` and `place`
+2. `design { }` and `scenery { }`, if you draw something yourself
+3. `actor` and `thing`: everybody and everything that is there
+4. `action { }`: your own commands
+5. `scene { }`, one or more
+
+`#` starts a comment. Names are short words without spaces: `Juno`, `OldMan`.
 
 ## Who
 ```
@@ -41,14 +60,16 @@ actor Juno { who = cartoon juno, x = -500, facing = right, mood = calm, colors {
 actor Nila = copy Juno { who = cartoon nila, x = 400 }
 ```
 - `who` is a style and a name: `cartoon juno`, `modern knight`, `painted meera`, `classic kai`, or an animal such as `dog`. Everybody is listed in [CHARACTERS.md](CHARACTERS.md), and `node tools/cartoon.cjs list` prints the cartoon people.
-- `x` is the place. 0 is the middle, the picture is 1920 wide, and two people who talk stand about 300 to 450 apart.
+- `x` is the place. 0 is the middle, the picture is 1920 wide, and two people who talk stand about 350 to 450 apart. Somebody who comes in later starts outside, at -1300 or 1300.
 - `colors { }` knows `skin` `hair` `eyes` `top` `bottom` `shoes`, and what the person wears, such as `scarf` or `apron`.
+- `mood`, `intensity` and `style` say how this person is from the first moment. `size` makes them larger or smaller, `far = 3` puts them 3 metres behind the others.
 - `copy` takes everything from somebody else, except what you write.
 
 ## What
 ```
 Juno: wave(emotion=happy, intensity=0.8, style=lively, speed=1.2, for=2, at=Leo)
 ```
+An action without words in the brackets is fine: `wave()`. Each word makes it more exact.
 | Word | Meaning |
 | --- | --- |
 | `emotion=` | `calm` `kind` `happy` `laugh` `excited` `proud` `love` `shy` `sad` `cry` `tired` `worried` `afraid` `surprised` `angry` `cross` `curious` `confused` `bored` `hopeful` `cheeky` `relieved` `nervous` and more |
@@ -65,8 +86,23 @@ Juno: wave(emotion=happy, intensity=0.8, style=lively, speed=1.2, for=2, at=Leo)
 | Show | `point(at=Leo)` `look(at=Leo)` `wave()` `beckon()` `shrug()` `think()` `hips()` `crossed()` `sign(ok)` |
 | Feel | `cheer()` `clap()` `dance()` `startle()` `cower()` `weep()` `joy()` `anger()` `fear()` `emotion(proud)` |
 | Use things | `give(item=orange, to=Leo)` `eat(item=apple)` `drink(item=cup)` `pickup(item=ball)` `hold(item=phone)` `read()` `phone()` |
-| Fight | `guard(item=stick)` `hit(item=stick)` `strike(item=sword)` `block()` `stagger()` |
-| Change the look | `look = zombie` in the actor |
+| Fight | `guard(item=stick)` `windup(item=stick)`, then `strike(item=stick)`; `block(item=sword)` `stagger()` `fists()` |
+| React | `startle(at=Zed)` `surprised()` `lookaround()` `scratchhead()` `shush()` `handsup()` `beg()` `salute()` `checkwatch()` `yawn()` |
+| Hold your own object | `hold(item=jar)` or `holdup(item=jar)`, if you drew `design jar { }`. It stays in the hand while this person walks and talks |
+| Put things away | `stand()`. Before that, a thing stays in the hand from one action to the next |
+| Be a zombie | `look = zombie` in the actor |
+
+**Is a movement missing?** Build it from two or three that are there:
+```
+action sneeze_attack() {
+  yawn(for=1, speed=1.5)
+  then startle(intensity=0.5)
+  then wipebrow(emotion=relieved)
+}
+```
+**How long does it take?** A gesture takes 1 to 2 seconds, `say` as long as the words need, `walk` and `run` as long as the way is: 571 units are one metre, and a walk is 1.3 metres a second. `give` takes about 3 seconds and `drink` about 7.
+
+**What stays, and what goes back?** `sit`, `kneel`, `squat`, `crossed`, `hips`, `hold` and `guard` stay until the next action; `wave`, `nod`, `point` and other short gestures go back to standing. `say()`, `emotion()` and `face()` change only the face, so somebody who kneels goes on kneeling. A new gesture, also `look(at=...)`, makes them stand up again. So let somebody who sits or kneels speak and feel, and do the gestures before or after it.
 
 Several actions can share a line, with commas: `Leo: walk(to=100), say("Wait!")`.
 
@@ -80,7 +116,24 @@ Several actions can share a line, with commas: `Leo: walk(to=100), say("Wait!")`
 | `repeat(3) { }` `loop { }` | three times; until the scene ends |
 | `put Leo at 300 facing left` | where somebody stands when this scene begins |
 
-Use `then` and `with` more than seconds: when you change one action, everything behind it moves too. A film can have many scenes, each with its own `place`.
+Use `then` and `with` more than seconds: when you change one action, everything behind it moves too. `with` counts from the moment when **the line directly before it** began, so two lines `with 0.5` come 0.5 and 1 second later. And `then` waits for everything in the group before it:
+```
+then Juno: say("Look there!")
+with Juno: point(at=Zed)          # at the same moment
+with 0.5 Leo: startle(at=Zed)     # half a second after the line above began
+then Leo: run(to=-1200, speed=panic)   # when all three are finished
+```
+For exact times inside a group, use an `action { }` with plain seconds: there `1.5` means 1.5 seconds after the action began.
+
+**When does what happen?** `node tools/cartoon.cjs times film.char` prints the beginning and the end of every line, and the length of the film. Take the times for `shot` from there.
+A film can have many scenes, each with its own `place` and light. They follow each other with a cut. A person who is not named in a scene is not in it, and `put` gives a new place to somebody who is:
+```
+scene "Night" {
+  place street night
+  put Leo at -300 facing right
+  0.5  Leo: lookaround(emotion=afraid)
+}
+```
 
 ## Camera, cars and fire
 ```
@@ -95,9 +148,49 @@ scene "Crash" {
 }
 ```
 - **Camera:** `all()` `follow(Leo)` `closeup(Leo)` `push(Leo)` `pull()` `pan(to=Leo)` `zoom(to=1.6)` `drone(down)` `shake()`. Without a camera line everybody stays in the picture. `cut=1` jumps.
-- **Things:** `car` `taxi` `van` `fire` `smoke`, or your own, drawn with [`design { }`](CARTOON.md#draw-your-own-thing).
-- **Places:** `grove` `river` `courtyard` `kailash` `svarga` `ocean` `sea` `beach` `deep`, with `day`, `evening` or `night`.
+  | The story needs | Write |
+  | --- | --- |
+  | to show where we are | `camera: drone(down, for=4)` at second 0 |
+  | a strong feeling | `camera: closeup(Leo)`, later `camera: all()` |
+  | to run with somebody | `camera: follow(Leo)` |
+  | growing tension | `camera: push(Leo, zoom=1.2, for=4)` |
+  | a quiet end | `camera: pull(for=3)` |
+- `push`, `closeup` and `follow` look only after the person in the brackets. A taller person beside a child loses the head: push to the taller one, or use a small `zoom`, such as 1.15.
+- **Things:** `car` `taxi` `van` `fire` `smoke` `lamp` `bench`, or your own, drawn with [`design { }`](DRAW-SCENERY.md#an-object). They can `drive`, `crash`, `burn`, `move`, `throw`, `fall`, `spin`, `grow`, `hide` and `show`.
+- **Places:** `beach` `grove` `courtyard` `river` `kailash` `svarga` `ocean` `sea` `deep` `street` `room`, with `day`, `evening` or `night`. Your own: [`scenery { }`](DRAW-SCENERY.md#a-background).
+- `far = 1.5` puts a car behind the people. With `far = -1` it is in front and can hide them.
 - One metre is 571 units, so a fast car starts far outside the picture.
+
+## Draw a place and an object
+```
+design kite {
+  colors(main=#E0533D, second=#F6B62F)
+  path("M0 -260 L110 -130 L0 0 L-110 -130 Z", fill=main)
+  path("M0 -260 L110 -130 L0 -130 Z", fill=second)
+}
+scenery meadow {
+  sky(#8CC8EA, #D9EEF0, #FFF4D6)
+  layer(0.5)
+  hills(-270, 170, fill=#A9C98B, trees=#6F9F68)
+  layer(1)
+  ground(-230, fill=#9CBF63, edge=#C6D98A)
+  tree(-900, -170, times=2, gap=1900)
+}
+place meadow day
+thing Kite { what = kite, x = 250, up = 560 }
+```
+All the words, our style and a complete example: [DRAW-SCENERY.md](DRAW-SCENERY.md).
+
+## When `check` says something
+| It says | It means |
+| --- | --- |
+| `there is no action "..."` | the word does not exist; take the one it suggests |
+| `is still busy until 4.2 s` | the next action begins later than you wrote. Use `then` |
+| `has no orange in the hand yet` | `hold(item=orange)` or `pickup(item=orange)` must come before `give` |
+| the two hands do not meet | the two people must stand 290 to 490 apart |
+| `is still speaking when the film ends` | the scene is too short; leave out its length |
+
+A mistake stops the film. A note does not, but it is often the reason why something looks wrong.
 
 ## Before you say it is finished
 1. `check` says `ok`, and you have read its notes.
@@ -108,4 +201,4 @@ scene "Crash" {
 There is no sound in the engine. Add a sound file with `--audio=sound.wav`.
 
 ## Ready stories to change
-[`stories/`](../stories/) has films in this language: a chase, a hungry zombie, a taxi on fire, a duel of two kings, and one that shows every feeling. Copy one, change the names and the words, and it is yours. The 206 short scenes in `stories/scenes/` use the [first script language](other-styles/FIRST-SCRIPT.md).
+[`stories/`](../stories/) has films in this language: a chase, a hungry zombie, a taxi on fire, a duel of two kings, and one that shows every feeling, and a quiet one with a harbour that is drawn in the script. Copy one, change the names and the words, and it is yours. The 206 short scenes in `stories/scenes/` use the [first script language](other-styles/FIRST-SCRIPT.md).

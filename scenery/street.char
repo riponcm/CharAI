@@ -1,0 +1,88 @@
+# A street in a city, with shops, houses and lamps that shine in the evening. People walk on the pavement, cars drive on the road in front.
+# By riponcm and the CharAI contributors, CC BY 4.0
+
+# one floor of windows; main is the glass
+design windows {
+  colors(main=#5D7396, second=#F4E6CC)
+  box(-330, -300, 180, 260, fill=second, line=none)
+  box(-314, -284, 148, 228, fill=main, line=none)
+  box(-246, -284, 12, 228, fill=second, line=none)
+  box(-90, -300, 180, 260, fill=second, line=none)
+  box(-74, -284, 148, 228, fill=main, line=none)
+  box(-6, -284, 12, 228, fill=second, line=none)
+  box(150, -300, 180, 260, fill=second, line=none)
+  box(166, -284, 148, 228, fill=main, line=none)
+  box(234, -284, 12, 228, fill=second, line=none)
+}
+# the wall of a house above its shop; main is the wall, second the roof edge
+design house {
+  box(-460, -2300, 920, 2300, fill=main)
+  box(-480, -2360, 960, 90, fill=second)
+  box(-450, -1180, 900, 34, fill=second, line=none)
+}
+# a shop with a big window, a door and a striped awning; main is the awning, second the front
+design shop {
+  box(-430, -1120, 860, 1120, fill=second)
+  box(-380, -860, 500, 660, fill=#FFE9B8)
+  box(-380, -330, 500, 20, fill=#C98F4E, line=none)
+  box(-330, -470, 90, 140, fill=#C8452F, line=none, round=14)
+  box(-200, -430, 120, 100, fill=#4F86B8, line=none, round=14)
+  circle(0, -380, 50, fill=#F2B233, line=none)
+  box(180, -860, 200, 860, fill=#5A4038)
+  box(206, -830, 148, 420, fill=#FFE9B8, line=none)
+  circle(350, -380, 13, fill=#F2B233, line=none)
+  path("M-420 -1010 L420 -1010 L470 -790 L-470 -790 Z", fill=main)
+  path("M-252 -1010 L-84 -1010 L-94 -790 L-282 -790 Z", fill=white, line=none)
+  path("M84 -1010 L252 -1010 L282 -790 L94 -790 Z", fill=white, line=none)
+  path("M-470 -790 Q-423 -740 -376 -790 Q-329 -740 -282 -790 Q-235 -740 -188 -790 Q-141 -740 -94 -790 Q-47 -740 0 -790 Q47 -740 94 -790 Q141 -740 188 -790 Q235 -740 282 -790 Q329 -740 376 -790 Q423 -740 470 -790 Z", fill=main)
+}
+
+scenery street {
+  sky(#8CC4E6, #CFE6EA, #FFF0CF)
+  sky(#5F5A9C, #E58F8C, #FFC97E, at=evening)
+
+  layer(0.08)
+  cloud(-900, -1100, 620, 120, times=4, gap=760, mix=0.6)
+
+  layer(0.25)
+  box(-1900, -1120, 260, 1200, fill=#A9BDD2, times=9, gap=430, mix=0.7)
+  box(-1700, -820, 320, 900, fill=#9DB1CB, times=9, gap=460, mix=0.6)
+
+  layer(0.5)
+  box(-2500, -1250, 420, 1300, fill=#8A9CC0, times=10, gap=560, mix=0.5)
+  box(-2420, -1100, 50, 70, fill=#F6DFA6, times=30, gap=170, mix=0.5)
+  box(-2380, -860, 50, 70, fill=#F6DFA6, times=30, gap=170, mix=0.5)
+
+  layer(1)
+  use(house, -3250, -210, main=#C98A6B, second=#F0DEC0)
+  use(house, -2330, -210, main=#7E9CA8, second=#E9E2D0)
+  use(house, -1410, -210, main=#D9B27C, second=#F6EBD2)
+  use(house, -490, -210, main=#A9665C, second=#EFD9BC)
+  use(house, 430, -210, main=#8FA98C, second=#F2EAD3)
+  use(house, 1350, -210, main=#C9927C, second=#F0DEC0)
+  use(house, 2270, -210, main=#8B8DB3, second=#ECE4D6)
+  use(house, 3190, -210, main=#D3A56E, second=#F6EBD2)
+  use(windows, -3250, -1420, times=8, gap=920)
+  use(windows, -3250, -1840, times=8, gap=920, main=#F7DC96)
+  use(shop, -3250, -210, main=#3F7D86, second=#E8DCC4)
+  use(shop, -2330, -210, main=#C8452F, second=#F0E3CB)
+  use(shop, -1410, -210, main=#4C7F43, second=#E9D9BE)
+  use(shop, -490, -210, main=#E0A030, second=#5E4A58)
+  use(shop, 430, -210, main=#C8452F, second=#EADBC0)
+  use(shop, 1350, -210, main=#3E5E94, second=#F0E3CB)
+  use(shop, 2270, -210, main=#4C7F43, second=#E8DCC4)
+  use(shop, 3190, -210, main=#B0508A, second=#E9D9BE)
+  light(-3490, -640, 560, times=8, gap=920, fill=#FFBE66)
+  light(-3250, -640, 560, times=8, gap=920, fill=#FFBE66)
+
+  # the pavement, its edge and the road
+  ground(-210, fill=#CDBFAE, edge=#A7998C, bumps=0, spots=0.5)
+  box(-3800, 150, 7600, 46, fill=#EDE3D2)
+  box(-3800, 196, 7600, 900, fill=#6F6B7E)
+  box(-3700, 430, 320, 26, fill=#F0E4BE, times=13, gap=600)
+
+  use(lamp, -2870, -110, times=5, gap=1840)
+  light(-2870, -1780, 900, times=5, gap=1840)
+  use(bench, -1870, -120)
+  use(bench, 1810, -120)
+}

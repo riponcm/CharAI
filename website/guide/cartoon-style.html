@@ -76,9 +76,9 @@
 <p class="g-group">Start</p>
 <ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
 <p class="g-group">Direct</p>
-<ul><li><a href="write-a-script.html">Write a script</a></li><li><a href="char-script.html">The first script language</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<ul><li><a href="write-a-script.html">Write a script</a></li><li><a href="make-a-good-film.html">Make a good film</a></li><li><a href="char-script.html">The first script language</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
 <p class="g-group">Draw</p>
-<ul><li><a href="draw-a-person.html">Draw a person</a></li><li><a href="make-a-person.html">Modern people</a></li><li><a href="cartoon-style.html" aria-current="page">The cartoon style</a></li><li><a href="painted-people.html">Painted people</a></li><li><a href="make-a-stick-figure.html">Make a stick figure</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<ul><li><a href="draw-a-person.html">Draw a person</a></li><li><a href="draw-a-background.html">Draw a background</a></li><li><a href="make-a-person.html">Modern people</a></li><li><a href="cartoon-style.html" aria-current="page">The cartoon style</a></li><li><a href="painted-people.html">Painted people</a></li><li><a href="make-a-stick-figure.html">Make a stick figure</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
 <p class="g-group">Use it elsewhere</p>
 <ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
 <p class="g-group">Facts</p>
@@ -89,9 +89,9 @@
 <p class="g-group">Start</p>
 <ul><li><a href="claude-code.html">Use it with Claude Code</a></li><li><a href="getting-started.html">Get started</a></li></ul>
 <p class="g-group">Direct</p>
-<ul><li><a href="write-a-script.html">Write a script</a></li><li><a href="char-script.html">The first script language</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
+<ul><li><a href="write-a-script.html">Write a script</a></li><li><a href="make-a-good-film.html">Make a good film</a></li><li><a href="char-script.html">The first script language</a></li><li><a href="actions.html">Actions and moods</a></li><li><a href="talking.html">Talking and lip sync</a></li><li><a href="two-characters.html">Two characters</a></li><li><a href="props.html">Props</a></li><li><a href="long-films.html">Long films</a></li></ul>
 <p class="g-group">Draw</p>
-<ul><li><a href="draw-a-person.html">Draw a person</a></li><li><a href="make-a-person.html">Modern people</a></li><li><a href="cartoon-style.html" aria-current="page">The cartoon style</a></li><li><a href="painted-people.html">Painted people</a></li><li><a href="make-a-stick-figure.html">Make a stick figure</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
+<ul><li><a href="draw-a-person.html">Draw a person</a></li><li><a href="draw-a-background.html">Draw a background</a></li><li><a href="make-a-person.html">Modern people</a></li><li><a href="cartoon-style.html" aria-current="page">The cartoon style</a></li><li><a href="painted-people.html">Painted people</a></li><li><a href="make-a-stick-figure.html">Make a stick figure</a></li><li><a href="make-an-animal.html">Make an animal</a></li></ul>
 <p class="g-group">Use it elsewhere</p>
 <ul><li><a href="your-own-page.html">Your own page or video</a></li></ul>
 <p class="g-group">Facts</p>
@@ -100,7 +100,7 @@
 <h1>The cartoon style</h1>
 <p class="s-lead">The cartoon style is a drawing style in CharAI with expressive faces, clean outlines and lively hands. This page shows how to write a scene, how to describe a new person, and what is not possible yet.</p>
 <p>Big expressive faces, clean dark outlines and lively hands. One small file describes a person; the engine draws every pose, plans every footstep and keeps the hands natural. You write what happens, in a short script.</p>
-<p>The whole language on one page: <a href="write-a-script.html">SCRIPT.md</a>. This guide explains every word.</p>
+<p>This guide is the long list: every word with all its values. Shorter and easier to begin with: <a href="write-a-script.html">SCRIPT.md</a> (the language), <a href="make-a-good-film.html">FILM-CRAFT.md</a> (how to make a good film), <a href="draw-a-person.html">DRAW-A-PERSON.md</a> and <a href="draw-a-background.html">DRAW-SCENERY.md</a> (draw what is missing).</p>
 <p>Ready to use: 45 people and 5 animals.</p>
 <ul>
 <li>Everyday people: <code>juno</code> <code>theo</code> <code>nila</code> <code>bashir</code> <code>ines</code> <code>gus</code> <code>tomo</code> <code>pia</code> <code>ada</code></li>
@@ -127,11 +127,11 @@ actor Calf = cartoon calf at 760 facing left
 <div class="s-code"><pre tabindex="0"><code>node tools/cartoon.cjs check morning.char
 node tools/cartoon.cjs shot morning.png morning.char 1 5 10
 node tools/cartoon.cjs render morning.char morning.mp4</code></pre><button type="button" class="s-copy">Copy</button></div>
-<p><code>check</code> names every mistake and suggests the right word. <code>shot</code> draws one or more moments. Options for <code>render</code>: <code>--fps=48</code> for long walks and moving cameras, <code>--size=1080x1920</code>, <code>--from=2 --to=6</code>, <code>--captions=no</code>, <code>--audio=sound.wav</code>, <code>--people=&lt;folder&gt;</code> for your own people, <code>--blur</code> for the motion blur of a film camera (see <a href="char-script.html"><code>docs/other-styles/AUTHORING.md</code></a>; drawings held on twos stay on twos). The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.</p>
+<p><code>check</code> names every mistake and suggests the right word. <code>times</code> prints when every line begins and ends. <code>shot</code> draws one or more moments. Options for <code>render</code>: <code>--fps=48</code> for long walks and moving cameras, <code>--size=1080x1920</code>, <code>--from=2 --to=6</code>, <code>--captions=no</code>, <code>--audio=sound.wav</code>, <code>--people=&lt;folder&gt;</code> for your own people, <code>--blur</code> for the motion blur of a film camera (see <a href="char-script.html"><code>docs/other-styles/AUTHORING.md</code></a>; drawings held on twos stay on twos). The page is always drawn for a wide picture; in a tall size its left and right sides are cut away, so keep people near the middle.</p>
 <h3 id="the-lines">The lines</h3>
 <div class="s-table" tabindex="0"><table><thead><tr><th scope="col">Line</th><th scope="col">What it does</th></tr></thead><tbody>
 <tr><td><code>film &quot;Name&quot; 12s</code></td><td>the name and the length</td></tr>
-<tr><td><code>place courtyard evening</code></td><td><code>grove</code> <code>river</code> <code>courtyard</code> <code>kailash</code> (snow mountain) <code>svarga</code> (heaven) <code>ocean</code> <code>sea</code> <code>beach</code> <code>deep</code> (under the sea), then <code>day</code>, <code>evening</code> or <code>night</code></td></tr>
+<tr><td><code>place courtyard evening</code></td><td><code>grove</code> <code>river</code> <code>courtyard</code> <code>kailash</code> (snow mountain) <code>svarga</code> (heaven) <code>ocean</code> <code>sea</code> <code>beach</code> <code>deep</code> (under the sea) <code>street</code> (a city street with shops) <code>room</code> (indoors), or <a href="draw-a-background.html">your own <code>scenery { }</code></a>, then <code>day</code>, <code>evening</code> or <code>night</code></td></tr>
 <tr><td><code>actor K = cartoon krishna at 0 facing left size 1.1</code></td><td>puts somebody on the stage. 0 is the middle, the picture is 1920 wide</td></tr>
 <tr><td><code>2 K: walk(to=400, mood=sad)</code></td><td>at second 2. Several actions can stand on one line, with commas</td></tr>
 <tr><td><code>4 K: say(&quot;Hello!&quot;, for=2)</code></td><td>shows the words and moves the lips. There is no voice; add a sound file with <code>--audio</code></td></tr>
@@ -196,7 +196,7 @@ actor Nila = cartoon nila at 620 facing left
 <tr><td><code>knock()</code> <code>push()</code></td><td>knocks three times at a door; pushes something heavy with both hands</td></tr>
 <tr><td><code>handsup()</code> <code>beg()</code> <code>blowkiss()</code></td><td>both hands up, both hands together, a kiss over the hand</td></tr>
 <tr><td><code>sit(on=chair)</code></td><td>also <code>floor</code> and <code>cross</code>; the chair is drawn for you</td></tr>
-<tr><td><code>hold(item=phone, hand=left)</code></td><td>more things: <code>glass</code> <code>mug</code> <code>phone</code> <code>stick</code> <code>bag</code> <code>book</code> <code>key</code> <code>ball</code> <code>coin</code> <code>seed</code> <code>lever</code> <code>orange</code> <code>apple</code></td></tr>
+<tr><td><code>hold(item=phone, hand=left)</code></td><td>your own <a href="draw-a-background.html#an-object"><code>design</code></a> lies in the open hand with <code>hold(item=jar)</code> and <code>holdup(item=jar)</code>. More ready things: <code>glass</code> <code>mug</code> <code>phone</code> <code>stick</code> <code>bag</code> <code>book</code> <code>key</code> <code>ball</code> <code>coin</code> <code>seed</code> <code>lever</code> <code>orange</code> <code>apple</code></td></tr>
 <tr><td><code>actor T = cartoon theo at 0 far=4 look=zombie</code></td><td><code>far</code> starts 4 metres behind the line. <code>look=zombie</code> gives grey skin, pale eyes, faded clothes and a dragging walk</td></tr>
 </tbody></table></div>
 <p>A thing stays in the hand from one action to the next (new body): a stick, a sword, a cup or an orange is still there while he walks, talks, points or waves with the other hand. <code>stand()</code>, or an action that needs both hands, such as <code>clap()</code>, puts it away. Shiva takes his trident again afterwards.</p>
@@ -305,7 +305,7 @@ scene <span class="s-s">&quot;Street&quot;</span> {
 <h3 id="cars-fire-smoke-and-your-own-things">Cars, fire, smoke and your own things</h3>
 <p>A thing stands in the scene like an actor, and takes commands like an actor.</p>
 <div class="s-code"><pre tabindex="0"><code>thing Cab {
-  what   = taxi        # car, taxi, van, fire, smoke, or your own design
+  what   = taxi        # car, taxi, van, fire, smoke, lamp, bench, or your own design
   x      = -3000
   facing = right
   far    = 1.5         # metres behind the line where the people stand
@@ -358,10 +358,12 @@ scene &quot;Start&quot; {
 </tbody></table></div>
 <ul>
 <li>The middle of the bottom is 0, 0. Up is negative. The thing looks to the right. A grown-up is about 1000 units tall, a hand about 90 wide.</li>
-<li><code>fill=</code> and <code>line=</code> take a colour name, a code like <code>#F6B62F</code>, <code>none</code>, or <code>main</code>, <code>second</code>, <code>third</code>: these are the colours that every thing can change. <code>width=</code> is the width of the line.</li>
+<li><code>fill=</code> and <code>line=</code> take a colour name, a code like <code>#F6B62F</code>, <code>none</code>, or <code>main</code>, <code>second</code>, <code>third</code>: these are the colours that every thing can change. <code>colors(main=#C8452F, second=#8E2F20)</code> in the first line gives the design its own colours. <code>width=</code> is the width of the line.</li>
 <li><code>spin=1</code> turns a shape once in a second, <code>swing=10</code> swings it by 10 degrees. <code>px=</code> and <code>py=</code> are the point it turns around.</li>
 <li>Shapes are drawn in the order of the lines: first the back, last the front.</li>
 </ul>
+<h4 id="draw-your-own-place">Draw your own place</h4>
+<p><code>scenery name { }</code> draws a background with a sky, layers, hills, water, trees and your own designs, and <code>place name evening</code> uses it. <a href="draw-a-background.html">DRAW-SCENERY.md</a> explains it with a complete example.</p>
 <p>On a web page, <code>CharCartoon.addThing(&quot;lamp&quot;, { w: 200, h: 600, draw(q) { q.canvas.fillRect(-20, -600, 40, 600); } })</code> adds a thing that is drawn by your own code. <code>q.t</code> is the second, <code>q.color</code> the colours.</p>
 <h3 id="every-style-in-one-script">Every style in one script</h3>
 <p>One language for everybody. Load <code>dist/char-all.js</code> (about 3.7 MB, every style in one file) and name anyone in <code>who</code>:</p>

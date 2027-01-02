@@ -1,0 +1,13 @@
+# A street lamp, as tall as two people. Main is the metal, second the glass.
+# By riponcm and the CharAI contributors, CC BY 4.0
+design lamp {
+  colors(main=#2E2B45, second=#FFE3A0)
+  oval(0, 0, 90, 16, fill=#3A3550)
+  path("M-34 0 L-24 -120 L24 -120 L34 0 Z", fill=main)
+  box(-11, -1560, 22, 1450, fill=main)
+  box(-30, -190, 60, 34, fill=main, round=8)
+  path("M-52 -1570 L-86 -1790 L86 -1790 L52 -1570 Z", fill=second)
+  path("M-110 -1790 Q0 -1900 110 -1790 Z", fill=main)
+  circle(0, -1870, 16, fill=main)
+  box(-62, -1584, 124, 26, fill=main, round=8)
+}
