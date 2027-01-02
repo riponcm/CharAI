@@ -38,6 +38,6 @@ Sheet, cast, render and export need puppeteer-core (`npm install` only if missin
 - Run the check and the tests before saying a job is done; look at the picture.
 - No scenery; do not claim untested host support.
 - A skin is plain data (`look: 'v2'`); never copy helper code.
-- The engine is Apache 2.0; the character files are CC BY 4.0. A video with a library character needs the credit line in its description, and an app must keep `LICENSE`, `LICENSE-CHARACTERS` and `NOTICE` (`docs/HOSTS.md`).
+- The engine is Apache 2.0; the character files are CC BY 4.0. Credit is optional for creators. A company's video with a library character needs the credit line in its description, and an app must keep `LICENSE`, `LICENSE-CHARACTERS` and `NOTICE` (`docs/HOSTS.md`).
 - A new library character starts with the comment `MARK` from `tools/credit.cjs`; a test checks it.
 - Characters are a library: use one by name, or make a new skin that `extends` it. Add a character to `skins/` or `extras/puppets/`, then run `npm run characters`.

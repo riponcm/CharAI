@@ -1,0 +1,81 @@
+film "The Hungry Zombie"
+place courtyard evening
+
+# ---------- WHO ----------
+actor Juno {
+  who  = cartoon juno
+  x    = -420
+  mood = calm
+  colors { top = red, trousers = navy, shoes = white }
+}
+actor Leo {
+  who    = cartoon leo
+  x      = -120
+  facing = left
+  mood   = happy
+}
+actor Nila = copy Juno { who = nila, x = 200, facing = left, colors { top = green } }
+actor Zed {
+  who    = cartoon theo
+  x      = 1300
+  facing = left
+  look   = zombie
+}
+actor Theo = cartoon theo at 330 facing left
+
+# ---------- WHAT ----------
+action scared_run(place, text) {
+  startle(at=Zed, emotion=afraid), say(text)
+  then run(to=place, speed=panic)
+}
+action hit(power) {
+  windup(item=stick, for=0.5)
+  then strike(item=stick, intensity=power)
+}
+
+# ---------- WHEN ----------
+scene "Evening" {
+  0.3  Leo: explain(emotion=happy), say("What a quiet evening!")
+  1.0  Juno: nod()
+  1.2  Zed: walk(to=620)
+
+  then Nila: scared_run(place=-1000, text="Zombie!")
+  with 0.3 Leo: scared_run(place=-700, text="Run!")
+  with 0.6 Juno: run(to=290, emotion=angry)
+
+  then Juno: guard(item=stick, for=0.8), say("Stay back!")
+  then Juno: hit(power=0.7)
+  with Nila: handsup(for=2)
+  with 0.7 Zed: stagger()
+  then Juno: hit(power=1)
+  with Leo: lookaround()
+  with 0.7 Zed: stagger()
+  then Zed: say("Hun... gry...")
+  then Juno: scratchhead(emotion=confused), say("Hungry?")
+
+  then Juno: walk(to=-130, emotion=curious)
+  with Nila: shakehead(emotion=worried)
+  with Leo: walk(to=290, emotion=kind)
+  then Leo: pickup(item=orange)
+  then Leo: give(item=orange, to=Zed), say("Here. Take it.")
+  then Zed: eat(item=orange)
+  with 0.5 Nila: wipebrow(emotion=relieved)
+  with 0.5 Juno: nod(emotion=relieved)
+}
+
+scene "Morning" {
+  place courtyard day
+  put Nila at -640 facing right
+  put Juno at -330 facing right
+  put Leo at 0 facing right
+
+  0.4  Theo: stretch()
+  then Theo: say("Thank you! I was only hungry.", emotion=happy)
+  then Leo: cheer()
+  with 0.3 Juno: clap(emotion=happy)
+  with 0.6 Nila: emotion(happy)
+  then Leo: say("Next time, just ask!", emotion=cheeky)
+  then Theo, Nila: wave(emotion=happy)
+  with 0.4 Leo: jump()
+  with 0.2 Juno: dance(for=3)
+}

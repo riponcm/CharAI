@@ -1,4 +1,4 @@
-// Regenerates the data block of playground/index.html from the files themselves:
+// Regenerates the data block of playground/classic.html from the files themselves:
 //   the roster (name, group, one line)  from the PEOPLE, ANIMALS and CLASSIC_* lists at the top of tools/characters.cjs
 //   what each animal can do             from the puppet files in extras/puppets/ (their states), read by the engine
 //   the files the page can load         from the folders skins/, extras/puppets/, extras/props/, actions/ and scenes/actions/
@@ -7,7 +7,7 @@
 // Run it after adding or changing a character, a puppet state or an action; tests/playground.test.cjs fails when the block is stale.
 const fs = require('node:fs'), path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
-const PAGE = path.join(ROOT, 'playground', 'index.html');
+const PAGE = path.join(ROOT, 'playground', 'classic.html');
 const BEGIN = '/* playground:data:begin (written by tools/playground.cjs: edit that file, not this block) */';
 const END = '/* playground:data:end */';
 
@@ -116,7 +116,7 @@ function block() {
 function render(html) {
   const crlf = html.includes('\r\n'), text = html.replace(/\r\n/g, '\n');
   const i = text.indexOf(BEGIN), j = text.indexOf(END);
-  if (i < 0 || j < 0) throw Error('playground/index.html has no playground:data markers');
+  if (i < 0 || j < 0) throw Error('playground/classic.html has no playground:data markers');
   const out = text.slice(0, i) + block() + text.slice(j + END.length);
   return crlf ? out.replace(/\n/g, '\r\n') : out;
 }
@@ -127,5 +127,5 @@ if (require.main === module) {
   const html = fs.readFileSync(PAGE, 'utf8'), out = render(html);
   if (out !== html) fs.writeFileSync(PAGE, out);
   const d = data();
-  console.log(`playground/index.html data block ${out !== html ? 'updated' : 'already current'}: ${d.chars.length} characters, ${d.skins.length} skins, ${d.puppets.length} puppets, ${d.props.length} props, ${d.actions.length} actions`);
+  console.log(`playground/classic.html data block ${out !== html ? 'updated' : 'already current'}: ${d.chars.length} characters, ${d.skins.length} skins, ${d.puppets.length} puppets, ${d.props.length} props, ${d.actions.length} actions`);
 }

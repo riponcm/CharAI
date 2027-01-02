@@ -1,0 +1,65 @@
+film "The Runaway Taxi"
+place courtyard evening
+
+# ---- the people
+actor Leo  { who = cartoon leo,  x = 160,  facing = left }
+actor Dani { who = cartoon dani, x = -520 }
+
+# ---- our own things, drawn with words
+design kite {
+  path("M0 -170 L95 -40 L0 70 L-95 -40 Z", fill=main)
+  path("M0 -170 L0 70 M-95 -40 L95 -40", fill=none, width=5)
+  path("M0 70 Q45 140 0 210 Q-40 270 10 330", fill=none, swing=10, px=0, py=70)
+}
+design cart {
+  box(-330, -330, 660, 190, round=20, fill=main)
+  box(-360, -380, 720, 60, round=20, fill=second)
+  circle(-230, -420, 48, fill=orange)
+  circle(-120, -430, 52, fill=red)
+  circle(0, -425, 48, fill=orange)
+  circle(115, -430, 50, fill=red)
+  circle(230, -420, 48, fill=orange)
+  wheel(-210, -110, 110)
+  wheel(210, -110, 110)
+}
+
+# ---- the things in the scene
+thing Kite   { what = kite, x = 560, up = 900, color = purple }
+thing Cart   { what = cart, x = 1900, far = 1.5, color = green }
+thing Taxi   { what = taxi, x = -3900, far = 1.5 }
+
+scene "The Yard" {
+  # a quiet evening, seen from high up
+  0    camera: drone(down, to=-100, zoom=0.85, for=3.5)
+  0    Kite: loop { move(up=980, for=1.4); then move(up=900, for=1.4) }
+  0.5  Leo: lookfar()
+  1.5  Dani: wave()
+  then Dani: say("Nice kite, Leo!", emotion=happy)
+  with Leo: wave(at=Dani, emotion=happy)
+  then Taxi: smoke()
+  with Taxi: lights(on)
+
+  # the taxi cannot stop
+  then Dani: startle(at=Taxi)
+  with Leo: startle(at=Taxi)
+  with camera: pan(to=560, for=1)
+  with Taxi: drive(to=Cart, speed=12, start=go, end=crash)
+  then camera: shake(power=1, for=0.7)
+  with Cart: throw(to=2700, high=200)
+  with Leo: turn(to=right)
+  then 0.3 Taxi: burn()
+  then camera: push(Leo, for=1.5)
+  with Leo: startle(at=Taxi, emotion=afraid), say("Fire!")
+
+  # Leo is brave: he takes the bucket and throws the water on the fire
+  then camera: at(620, zoom=0.72)
+  with Dani: point(at=Taxi, emotion=afraid)
+  with Leo: pickup(item=bucket)
+  then Leo: run(to=400, emotion=serious)
+  then Leo: splash(at=Taxi)
+  then Leo: cheer(emotion=happy)
+  with Dani: clap(emotion=relieved)
+  then Dani: say("Well done, Leo!", emotion=happy)
+  with Leo: nod(at=Dani, emotion=happy)
+  with camera: drone(up, for=4)
+}

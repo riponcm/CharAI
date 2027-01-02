@@ -2,9 +2,11 @@
 
 Big expressive faces, clean dark outlines and lively hands. One small file describes a person; the engine draws every pose, plans every footstep and keeps the hands natural. You write what happens, in a short script.
 
-Ready to use: 17 people and 5 animals.
+Ready to use: 45 people and 5 animals.
 
-- People: `krishna` `radha` `balram` `yashoda` `shiva` `parvati` `ganesha` `kartikeya` `juno` `indra` `deva1` `deva2` `deva3` `asuraking` `asura1` `asura2` `asura3`
+- Everyday people: `juno` `theo` `nila` `bashir` `ines` `gus` `tomo` `pia` `ada`
+- People of the city, from The Last Shutter: `dani` `leo` `amara` `yusuf` `grant` `moe` `otis` `jun` `priya` `worker` `office` `builder` `nurse` `oldman` `jogger` `chef` `tourist` `headphones` `business` `grandma`
+- Gods and legends of India: `krishna` `radha` `balram` `yashoda` `shiva` `parvati` `ganesha` `kartikeya` `indra` `deva1` `deva2` `deva3` `asuraking` `asura1` `asura2` `asura3`
 - Animals: `calf` `cow` `nandi` `peacock` `mouse`
 
 Try them on the [cartoon page](https://charai.dev/cartoon/), and see every one on its [character sheet](https://charai.dev/gallery/characters.html#cartoon).
@@ -103,7 +105,8 @@ actor Nila = cartoon nila at 620 facing left
 | `shush()` `salute()` `scratchhead()` `wipebrow()` | one hand at the lips, the forehead, the hair or above the eyes. The face stays free |
 | `stretch()` `yawn()` `checkwatch()` | getting up, being tired, waiting |
 | `phone()` `usephone()` `read()` | a phone at the ear, a phone in front of him, a book |
-| `pickup()` | `pickup(item=ball)`: it lies on the floor in front of him from the start; he goes down, takes it and keeps it. Also `orange` `apple` `book` `key` `coin` `phone` |
+| `pickup()` | `pickup(item=ball)`: it lies on the floor in front of him from the start; he goes down, takes it and keeps it. Also `orange` `apple` `book` `key` `coin` `phone` `bucket` |
+| `splash()` | `splash(at=Cab)` throws the water out of a bucket. It flies in an arc, and where it lands it puts the fire out. Take the bucket first: `pickup(item=bucket)`, then walk to about 2 metres from the fire (1 metre is 571), then `splash(at=Cab)`. More than 3 metres is too far, and the script says so. After that he holds an `emptybucket` until `stand()` |
 | `knock()` `push()` | knocks three times at a door; pushes something heavy with both hands |
 | `handsup()` `beg()` `blowkiss()` | both hands up, both hands together, a kiss over the hand |
 | `sit(on=chair)` | also `floor` and `cross`; the chair is drawn for you |
@@ -250,6 +253,8 @@ scene "Crash" {
   then Cab: burn()
 }
 ```
+People face what matters: `startle(at=Cab)` and `look(at=Cab)` turn to the fire when the car burns, and who runs away from a zombie in panic turns round to it when he stops. `turn(to=left)` or `at=` decides it yourself.
+
 A thing knows `what`, `x`, `up` (how high above the floor), `far`, `facing`, `size`, `seed`, `color` or `colors { main = red, second = white }`, and `copy`.
 
 | command | what it does |
@@ -354,6 +359,7 @@ Lines one after another flow together: `wave()` at 0.3, `point()` at 1.8 and `ex
 ```js
 const film = CharCartoon.film(script, { width: 1280, height: 720 });
 film.draw(canvas, 2.5);   // draws the moment 2.5 s
+film.joints("Juno", 2.5);    // where her joints are in the 1920 x 1080 picture: { spine, armR, armL, legR, legL }
 ```
 `film.duration`, `film.problems` (mistakes), `film.notes` (things that may surprise you) and `film.says` (who speaks when) are ready at once. The same time always gives the same picture, so a video tool can ask for any frame. `CharCartoon.kit` holds the drawing functions for people who write code.
 

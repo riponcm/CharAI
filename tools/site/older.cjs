@@ -6,9 +6,9 @@ const fs = require('node:fs'), path = require('node:path');
 const { root, SITE, esc, up, head, header, footer, write } = require('./shell.cjs');
 
 const PAGES = [
-  { file: 'playground/index.html', active: 'playground', title: 'CharAI playground: click an action and watch it act',
-    desc: 'Try CharAI in your browser. Pick one of 235 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.',
-    ld: d => [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'CharAI playground', description: d, url: SITE + 'playground/', applicationCategory: 'MultimediaApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }] },
+  { file: 'playground/classic.html', active: 'playground', title: 'CharAI classic playground: the first script language',
+    desc: 'The first CharAI playground, with the older script language: people and animals without scenery. Old share links open here.',
+    ld: d => [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'CharAI classic playground', description: d, url: SITE + 'playground/classic.html', applicationCategory: 'MultimediaApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }] },
   { file: 'gallery/index.html', title: 'CharAI gallery: scenes, characters, films and classics',
     desc: 'The CharAI gallery in one place: ready scenes with their scripts, the character library, films, the playground and the classic v1 pages.' },
   { file: 'gallery/classic.html', title: 'CharAI classic gallery: films made with v1.x characters',

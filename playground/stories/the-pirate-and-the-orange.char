@@ -1,0 +1,33 @@
+film "The Pirate and the Orange"
+place courtyard day
+
+actor Jack { who = pirate  x = -1500 }
+actor Juno { who = cartoon juno  x = 60  facing = left  colors { top = red, trousers = navy } }
+actor Meera { who = painted meera  x = 420  facing = left  mood = calm }
+actor Kai { who = classic kai  x = 780  facing = left }
+actor Rex { who = dog  x = 1230  facing = left }
+thing Cab = taxi at 3000 facing left
+
+action show_off(line) {
+  raise(item=sword, for=2.6)
+  with say(line, emotion=angry)
+}
+
+scene "The village" {
+  0.3  Jack: walk(to=-370, speed=brisk, emotion=angry)
+  0.3  Juno: explain(for=2)
+  then Jack: show_off(line="Give me all your gold!")
+  with Juno: startle(at=Jack)
+  with Kai: cower(for=3)
+  then Meera: shakehead()
+  with Jack: stand()
+  then Juno: say("We have no gold. Are you hungry?", emotion=kind)
+  with Kai: stand()
+  then Juno: give(item=orange, to=Jack)
+  then Jack: eat(item=orange, emotion=happy)
+  then Jack: say("Best treasure ever!", emotion=happy)
+  with Juno, Meera, Kai: clap(for=2)
+  then Cab: drive(to=2700, speed=9)
+  with Rex: bark()
+  then Jack, Juno, Meera, Kai: wave(emotion=happy)
+}

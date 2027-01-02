@@ -95,10 +95,16 @@ Made with CharAI by riponcm: https://github.com/riponcm/CharAI (engine Apache 2.
 
 ## Credit CharAI in your video
 
-A video with our ready-made characters, changed or not, needs this line in its description. It does not have to be in the video itself:
+For YouTubers and every other creator credit is optional, also when they earn money. If you like, write:
+
+```text
+Made with CharAI 2D Animation Engine
+```
+
+Companies, adverts and paid work with our ready-made characters, changed or not, need this line in the video's description. It does not have to be in the video itself:
 
 ```text
 Characters: CharAI by riponcm, https://github.com/riponcm/CharAI (CC BY 4.0)
 ```
 
-The video tool prints the line when it is needed. A video with only characters you designed yourself needs no credit.
+The video tool prints the line when a film has our characters. A video with only characters you designed yourself needs no credit.

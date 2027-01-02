@@ -1,0 +1,18 @@
+film "Every Feeling"
+place courtyard day
+
+actor Amara { who = cartoon amara, x = -260 }
+actor Leo   { who = cartoon leo,   x = 260, facing = left }
+
+scene "Faces" {
+  0    camera: closeup(Leo, zoom=2.2)
+  0    Leo: emotion(curious)
+  1.2  Leo: emotion(afraid)
+  2.4  Leo: emotion(laugh)
+  3.6  camera: closeup(Amara, zoom=2.2, cut=1)
+  3.6  Amara: emotion(worried)
+  4.8  Amara: emotion(cry)
+  6.0  Amara: emotion(moved)
+  7.2  camera: pull(for=1.5)
+  7.4  Amara, Leo: love(emotion=happy)
+}

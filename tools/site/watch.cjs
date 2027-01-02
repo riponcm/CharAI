@@ -1,5 +1,6 @@
 // The Films section: watch/index.html and one page per film, from watch/films.json.
 // To add a film: put the mp4 in media/<slug>.mp4, add an entry to watch/films.json, run `node tools/site.cjs`.
+// A film that is only on YouTube has "youtube": its id, and "size": [w, h]; its poster is put in by hand, and YouTube is asked for nothing before the click.
 // A missing poster is made then, from the frame at `posterAt` (needs ffmpeg).
 const { PEOPLE, ANIMALS } = require('./cartoon-data.cjs');
 const fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
@@ -7,7 +8,7 @@ const { root, SITE, GH, esc, page, charHtml, code } = require('./shell.cjs');
 const films = () => JSON.parse(fs.readFileSync(path.join(root, 'watch/films.json'), 'utf8'));
 const posterFile = f => `site/img/film-${f.slug}.jpg`;
 // A tall film (9:16) has two posters: the wide one for cards, cut from the frame at `posterY` (0 top, 1 bottom), and a whole frame for its player.
-const tallFile = f => `site/img/film-${f.slug}-tall.jpg`, isTall = f => { const [w, h] = videoSize(`media/${f.slug}.mp4`); return h > w; };
+const tallFile = f => `site/img/film-${f.slug}-tall.jpg`, isTall = f => { if (f.youtube) return false; const [w, h] = videoSize(`media/${f.slug}.mp4`); return h > w; };
 
 // The poster: 1280x720, kept under 90 KB.
 function poster(f) {
@@ -115,12 +116,16 @@ const PAGECSS = `
 .pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media (max-width:520px){.facts{grid-template-columns:minmax(0,1fr);gap:2px}.facts dd{margin-bottom:10px}}`;
 
+const YTCSS = `
+.yt{position:relative;display:block}.yt img,.ytf{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line)}
+.play{position:absolute;left:24px;bottom:24px;width:clamp(56px,8vw,92px);aspect-ratio:1;border-radius:50%;background:var(--accent);display:grid;place-items:center}.play svg{width:34px;height:34px;fill:var(--on);margin-left:5px}.ytn{color:var(--second);margin:12px 0 0}`;
+const YTJS = `document.getElementById('yt').addEventListener('click', e => { const a = e.currentTarget, f = document.createElement('iframe'); if (e.ctrlKey || e.metaKey || location.protocol === 'file:') return; e.preventDefault(); f.className = 'ytf'; f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0'; f.title = a.getAttribute('aria-label').replace('Play ', ''); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; a.replaceWith(f); });`;
 // character sheets: f.sheets = [[id, name], ...], pictures in site/img/sheets/cartoon-<id>.webp and -small.webp. The first one is the whole cast.
 const sheets = f => { if (!f.sheets) return ''; const pic = ([id, name], i) => { const p = `../site/img/sheets/cartoon-${id}`, [w, h] = i ? [760, 434] : [1400, 980];
   return `<li><a href="${p}.webp"><img src="${p}-small.webp" alt="Character sheet: ${esc(name)}" width="${w}" height="${h}" loading="lazy"><span>${esc(name)}</span></a></li>`; };
   return `<section class="s-sec" aria-labelledby="h-sheets"><h2 id="h-sheets">Character sheets</h2><p>Every person in the film, with faces, gestures, hands, feet and colours. Choose a sheet to see it in full size.</p><ul class="sheets">\n${f.sheets.map(pic).join('\n')}\n</ul></section>`; };
 function filmPage(f, prev, next) {
-  const file = `watch/${f.slug}.html`, src = `media/${f.slug}.mp4`, [w, h] = videoSize(src), len = length(f.seconds);
+  const file = `watch/${f.slug}.html`, src = `media/${f.slug}.mp4`, [w, h] = f.youtube ? f.size : videoSize(src), yt = f.youtube && `https://www.youtube.com/watch?v=${f.youtube}`, len = length(f.seconds);
   const scripts = f.scripts.map(s => { const text = fs.readFileSync(path.join(root, s), 'utf8').replace(/\r\n/g, '\n').trim(); return { s, text, name: (text.match(/^film\s+"([^"]*)"/m) || [])[1] || path.basename(s) }; });
   const many = scripts.length > 1;
   const facts = [['Length', len], ['Picture', `${w} x ${h}`], ['Sound', f.sound ? 'Yes' : 'No sound'], ['Look', { v1: 'Version 1 (classic)', concept: 'The film the version 2 look came from', cartoon: 'Cartoon style' }[f.look] || 'Version 2'], ['Added', day(f.date)]];
@@ -129,7 +134,7 @@ function filmPage(f, prev, next) {
   if (f.rights) facts.push(['Rights', f.rights]);
   const body = `
 <div class="head"><h1>${esc(f.title)}</h1><p>${len}, ${f.sound ? 'with sound' : 'no sound'}</p></div>
-${h > w ? '<div class="beside">' : ''}<video class="player${h > w ? ' tall' : ''}" controls playsinline preload="metadata" poster="../${h > w ? tallFile(f) : posterFile(f)}" width="${w}" height="${h}" src="../${src}" aria-label="${esc(f.title)}"><a href="../${src}">Download the film</a></video>
+${yt ? `<a class="yt" id="yt" href="${yt}" data-id="${f.youtube}" aria-label="Play ${esc(f.title)}"><img src="../${posterFile(f)}" alt="" width="1280" height="720"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></a><p class="ytn">The player comes from YouTube and loads when you press play. <a href="${yt}">Watch it in 4K on YouTube</a>.</p>` : ''}${h > w ? '<div class="beside">' : ''}${yt ? '' : `<video class="player${h > w ? ' tall' : ''}" controls playsinline preload="metadata" poster="../${h > w ? tallFile(f) : posterFile(f)}" width="${w}" height="${h}" src="../${src}" aria-label="${esc(f.title)}"><a href="../${src}">Download the film</a></video>`}
 <div class="about"><p>${esc(f.story)}</p></div>${h > w ? '</div>' : ''}
 ${f.cast.length ? `<section class="s-sec" aria-labelledby="h-cast"><h2 id="h-cast">Cast</h2><ul class="cast">${f.cast.map(c => `<li>${castLink(c)}</li>`).join('')}</ul>${f.castNote ? `<p>${esc(f.castNote)}</p>` : ''}</section>` : ''}
 ${sheets(f)}
@@ -140,12 +145,12 @@ ${scripts.length ? `<section class="s-sec scripts" aria-labelledby="h-script"><h
 ${scripts.map((s, i) => `<details${i ? '' : ' open'}><summary>${many ? `Scene ${i + 1}: ${esc(s.name)}` : esc(s.name)}</summary>${code(charHtml(s.text))}</details>`).join('\n')}
 </section>` : ''}
 <nav class="s-sec pn" aria-label="Other films">${prev ? `<a class="s-btn" href="${prev.slug}.html">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="s-btn" href="${next.slug}.html">Next: ${esc(next.title)}</a>` : ''}</nav>`;
-  const thumb = SITE + posterFile(f), url = SITE + src;
+  const thumb = SITE + posterFile(f), embed = `https://www.youtube-nocookie.com/embed/${f.youtube}`, url = yt ? embed : SITE + src;
   const kind = f.slug === 'trailer' ? '2D animation engine' : `${Math.round(f.seconds) === 61 ? 'a one-minute' : 'a short'} 2D animated film`;
   const title = [...(/\?$/.test(f.title) ? [`${f.title} A 2D animated film | CharAI`] : []), `${f.title}, ${kind} | CharAI`, `${f.title}, a 2D animated film | CharAI`, `${f.title} | CharAI`].find(t => t.length < 60) || f.title;
-  const ld = { '@context': 'https://schema.org', '@type': 'VideoObject', name: f.title, description: f.desc, thumbnailUrl: thumb, uploadDate: f.date, duration: iso(f.seconds), contentUrl: url, width: w, height: h, isFamilyFriendly: true, ...(f.rights ? {} : { license: 'https://creativecommons.org/licenses/by/4.0/' }) };
-  const og = [['og:video', url], ['og:video:secure_url', url], ['og:video:type', 'video/mp4'], ['og:video:width', w], ['og:video:height', h]].map(([p, c]) => `<meta property="${p}" content="${c}">`).join('');
-  return { file, html: page({ file, active: 'films', title, ogTitle: f.title, desc: f.desc, type: 'video.other', og, image: posterFile(f), crumbs: [['Films', 'watch/'], [f.title]], css: PAGECSS, ld: [ld], body }), video: { thumb, title: f.title, desc: f.desc, src: url, seconds: f.seconds } };
+  const ld = { '@context': 'https://schema.org', '@type': 'VideoObject', name: f.title, description: f.desc, thumbnailUrl: thumb, uploadDate: f.date, duration: iso(f.seconds), ...(yt ? { embedUrl: embed } : { contentUrl: url }), width: w, height: h, isFamilyFriendly: true, ...(f.rights ? {} : { license: 'https://creativecommons.org/licenses/by/4.0/' }) };
+  const og = [['og:video', url], ['og:video:secure_url', url], ['og:video:type', yt ? 'text/html' : 'video/mp4'], ['og:video:width', w], ['og:video:height', h]].map(([p, c]) => `<meta property="${p}" content="${c}">`).join('');
+  return { file, html: page({ file, active: 'films', title, ogTitle: f.title, desc: f.desc, type: 'video.other', og, image: posterFile(f), crumbs: [['Films', 'watch/'], [f.title]], css: PAGECSS + (yt ? YTCSS : ''), script: yt ? YTJS : '', ld: [ld], body }), video: { thumb, title: f.title, desc: f.desc, src: url, embed: !!yt, seconds: f.seconds } };
 }
 
 exports.films = films; exports.poster = poster;

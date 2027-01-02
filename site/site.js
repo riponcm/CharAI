@@ -33,8 +33,8 @@
     if (!still) v.play().catch(() => {});
   }
   // the big film: plays while it is on screen, unless the visitor paused it or asked for less motion
-  const film = $('.show video'), hold = $('.show .hold');
-  if (film && hold) {
+  for (const box of $$('.promo, .show')) {
+    const film = $('video', box), hold = $('.hold', box); if (!film || !hold) continue;
     let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
     const go = () => { if (seen && !stopped) film.play().catch(() => {}); else film.pause(); hold.textContent = stopped ? 'Play' : 'Pause'; };
     hold.hidden = false; hold.addEventListener('click', () => { stopped = !stopped; go(); });

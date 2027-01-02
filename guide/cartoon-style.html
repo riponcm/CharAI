@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site/site.css?v=19710b4d">
-<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=925b7075" defer></script>
+<script>document.documentElement.classList.add('js')</script><script src="../site/site.js?v=78d2b447" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The cartoon style","description":"Make a 2D cartoon from a short script: 22 ready characters, ten walks, over fifty actions and many faces, plus how to draw your own person and render a video.","url":"https://charai.dev/guide/cartoon-style.html","inLanguage":"en","isPartOf":{"@id":"https://charai.dev/#site"},"about":{"@id":"https://charai.dev/#software"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CharAI","item":"https://charai.dev/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://charai.dev/guide/"},{"@type":"ListItem","position":3,"name":"The cartoon style","item":"https://charai.dev/guide/cartoon-style.html"}]}</script>
 <style>
@@ -100,9 +100,11 @@
 <h1>The cartoon style</h1>
 <p class="s-lead">The cartoon style is a drawing style in CharAI with expressive faces, clean outlines and lively hands. This page shows how to write a scene, how to describe a new person, and what is not possible yet.</p>
 <p>Big expressive faces, clean dark outlines and lively hands. One small file describes a person; the engine draws every pose, plans every footstep and keeps the hands natural. You write what happens, in a short script.</p>
-<p>Ready to use: 17 people and 5 animals.</p>
+<p>Ready to use: 45 people and 5 animals.</p>
 <ul>
-<li>People: <code>krishna</code> <code>radha</code> <code>balram</code> <code>yashoda</code> <code>shiva</code> <code>parvati</code> <code>ganesha</code> <code>kartikeya</code> <code>juno</code> <code>indra</code> <code>deva1</code> <code>deva2</code> <code>deva3</code> <code>asuraking</code> <code>asura1</code> <code>asura2</code> <code>asura3</code></li>
+<li>Everyday people: <code>juno</code> <code>theo</code> <code>nila</code> <code>bashir</code> <code>ines</code> <code>gus</code> <code>tomo</code> <code>pia</code> <code>ada</code></li>
+<li>People of the city, from The Last Shutter: <code>dani</code> <code>leo</code> <code>amara</code> <code>yusuf</code> <code>grant</code> <code>moe</code> <code>otis</code> <code>jun</code> <code>priya</code> <code>worker</code> <code>office</code> <code>builder</code> <code>nurse</code> <code>oldman</code> <code>jogger</code> <code>chef</code> <code>tourist</code> <code>headphones</code> <code>business</code> <code>grandma</code></li>
+<li>Gods and legends of India: <code>krishna</code> <code>radha</code> <code>balram</code> <code>yashoda</code> <code>shiva</code> <code>parvati</code> <code>ganesha</code> <code>kartikeya</code> <code>indra</code> <code>deva1</code> <code>deva2</code> <code>deva3</code> <code>asuraking</code> <code>asura1</code> <code>asura2</code> <code>asura3</code></li>
 <li>Animals: <code>calf</code> <code>cow</code> <code>nandi</code> <code>peacock</code> <code>mouse</code></li>
 </ul>
 <p>Try them on the <a href="../cartoon/">cartoon page</a>, and see every one on its <a href="../gallery/characters.html#cartoon">character sheet</a>.</p>
@@ -188,7 +190,8 @@ actor Nila = cartoon nila at 620 facing left
 <tr><td><code>shush()</code> <code>salute()</code> <code>scratchhead()</code> <code>wipebrow()</code></td><td>one hand at the lips, the forehead, the hair or above the eyes. The face stays free</td></tr>
 <tr><td><code>stretch()</code> <code>yawn()</code> <code>checkwatch()</code></td><td>getting up, being tired, waiting</td></tr>
 <tr><td><code>phone()</code> <code>usephone()</code> <code>read()</code></td><td>a phone at the ear, a phone in front of him, a book</td></tr>
-<tr><td><code>pickup()</code></td><td><code>pickup(item=ball)</code>: it lies on the floor in front of him from the start; he goes down, takes it and keeps it. Also <code>orange</code> <code>apple</code> <code>book</code> <code>key</code> <code>coin</code> <code>phone</code></td></tr>
+<tr><td><code>pickup()</code></td><td><code>pickup(item=ball)</code>: it lies on the floor in front of him from the start; he goes down, takes it and keeps it. Also <code>orange</code> <code>apple</code> <code>book</code> <code>key</code> <code>coin</code> <code>phone</code> <code>bucket</code></td></tr>
+<tr><td><code>splash()</code></td><td><code>splash(at=Cab)</code> throws the water out of a bucket. It flies in an arc, and where it lands it puts the fire out. Take the bucket first: <code>pickup(item=bucket)</code>, then walk to about 2 metres from the fire (1 metre is 571), then <code>splash(at=Cab)</code>. More than 3 metres is too far, and the script says so. After that he holds an <code>emptybucket</code> until <code>stand()</code></td></tr>
 <tr><td><code>knock()</code> <code>push()</code></td><td>knocks three times at a door; pushes something heavy with both hands</td></tr>
 <tr><td><code>handsup()</code> <code>beg()</code> <code>blowkiss()</code></td><td>both hands up, both hands together, a kiss over the hand</td></tr>
 <tr><td><code>sit(on=chair)</code></td><td>also <code>floor</code> and <code>cross</code>; the chair is drawn for you</td></tr>
@@ -315,6 +318,7 @@ scene &quot;Crash&quot; {
   then camera: shake(power=1)
   then Cab: burn()
 }</code></pre><button type="button" class="s-copy">Copy</button></div>
+<p>People face what matters: <code>startle(at=Cab)</code> and <code>look(at=Cab)</code> turn to the fire when the car burns, and who runs away from a zombie in panic turns round to it when he stops. <code>turn(to=left)</code> or <code>at=</code> decides it yourself.</p>
 <p>A thing knows <code>what</code>, <code>x</code>, <code>up</code> (how high above the floor), <code>far</code>, <code>facing</code>, <code>size</code>, <code>seed</code>, <code>color</code> or <code>colors { main = red, second = white }</code>, and <code>copy</code>.</p>
 <div class="s-table" tabindex="0"><table><thead><tr><th scope="col">command</th><th scope="col">what it does</th></tr></thead><tbody>
 <tr><td><code>drive(to=600)</code></td><td>only for <code>car</code>, <code>taxi</code>, <code>van</code>. <code>to=</code> is a place or another thing. <code>speed=</code> is <code>slow</code> <code>normal</code> <code>fast</code> <code>chase</code> or metres in a second. <code>start=go</code> comes in at full speed. <code>end=</code> is <code>stop</code>, <code>brake</code> (hard), <code>crash</code> or <code>go</code> (drives on at full speed)</td></tr>
@@ -403,7 +407,8 @@ scene <span class="s-s">&quot;Meeting&quot;</span> {
 </ul>
 <h2 id="on-a-web-page">On a web page</h2>
 <div class="s-code"><pre tabindex="0"><code>const film = CharCartoon.film(script, { width: 1280, height: 720 });
-film.draw(canvas, 2.5);   // draws the moment 2.5 s</code></pre><button type="button" class="s-copy">Copy</button></div>
+film.draw(canvas, 2.5);   // draws the moment 2.5 s
+film.joints(&quot;Juno&quot;, 2.5);    // where her joints are in the 1920 x 1080 picture: { spine, armR, armL, legR, legL }</code></pre><button type="button" class="s-copy">Copy</button></div>
 <p><code>film.duration</code>, <code>film.problems</code> (mistakes), <code>film.notes</code> (things that may surprise you) and <code>film.says</code> (who speaks when) are ready at once. The same time always gives the same picture, so a video tool can ask for any frame. <code>CharCartoon.kit</code> holds the drawing functions for people who write code.</p>
 <h2 id="draw-a-new-person">Draw a new person</h2>
 <p>Write one file, <code>lena.js</code>. The file name and the name after <code>CAST.</code> are the same, small letters only.</p>
@@ -468,12 +473,12 @@ node tools/cartoon.cjs look lena.png lena.js</code></pre><button type="button" c
 </div>
 </main>
 <footer class="s-foot">
-<div class="s-cast"><img src="../site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-cast"><img src="../site/img/cast-cartoon.webp" alt="Fifteen CharAI cartoon people side by side: a shopkeeper, children, a bike courier, Krishna, Shiva, Juno, Ganesha and a demon king" width="2400" height="500" loading="lazy"></div>
 <div class="s-ground"><div class="s-in"><div class="s-cols">
 <div><a class="s-logo" href="../"><img src="../site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
 <div><h2>Explore</h2><ul><li><a href="../playground/">Playground</a></li><li><a href="../gallery/characters.html">Characters</a></li><li><a href="../cartoon/">Cartoon style</a></li><li><a href="../painted/">Painted people</a></li><li><a href="../gallery/scenes.html">Scenes</a></li><li><a href="../watch/">Films</a></li><li><a href="../gallery/classic.html">Classic (v1)</a></li></ul></div>
 <div><h2>Learn</h2><ul><li><a href="../guide/">Guide</a></li><li><a href="../guide/claude-code.html">Use it with Claude Code</a></li><li><a href="../guide/getting-started.html">Get started</a></li><li><a href="../guide/make-a-person.html">Make a person</a></li><li><a href="../guide/evidence.html">What it saves</a></li></ul></div>
 <div><h2>Project</h2><ul><li><a href="https://github.com/riponcm/CharAI">GitHub</a></li><li><a href="https://github.com/riponcm/CharAI/releases">Releases</a></li><li><a href="https://github.com/riponcm/CharAI/discussions">Discussions</a></li><li><a href="https://github.com/riponcm/CharAI/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="../guide/known-issues.html">Known issues</a></li></ul></div>
-</div><div class="s-legal"><span>Engine: Apache 2.0. Characters: CC BY 4.0, <a href="../guide/your-own-page.html#credit-charai-in-your-video">credit required</a>.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
+</div><div class="s-legal"><span>Engine: Apache 2.0. Characters: CC BY 4.0. Creators: free, credit optional. <a href="../guide/your-own-page.html#credit-charai-in-your-video">Companies and apps: credit required</a>.</span><a href="../llms.txt">llms.txt for AI agents</a></div></div></div>
 </footer>
 </body></html>

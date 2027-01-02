@@ -58,7 +58,7 @@ const TAXI = `film "The Runaway Taxi"
 place courtyard evening
 
 # ---- the people
-actor Leo  { who = cartoon leo,  x = 260,  facing = left }
+actor Leo  { who = cartoon leo,  x = 160,  facing = left }
 actor Dani { who = cartoon dani, x = -520 }
 
 # ---- our own things, drawn with words
@@ -78,17 +78,11 @@ design cart {
   wheel(-210, -110, 110)
   wheel(210, -110, 110)
 }
-design bucket {
-  path("M-62 -130 L62 -130 L46 0 L-46 0 Z", fill=main)
-  path("M-62 -130 Q0 -230 62 -130", fill=none, width=7)
-  oval(0, -130, 62, 14, fill=sky)
-}
 
 # ---- the things in the scene
 thing Kite   { what = kite, x = 560, up = 900, color = purple }
-thing Cart   { what = cart, x = 1500, far = 1.5, color = green }
+thing Cart   { what = cart, x = 1900, far = 1.5, color = green }
 thing Taxi   { what = taxi, x = -3900, far = 1.5 }
-thing Bucket { what = bucket, x = 20, far = 0, color = blue }
 
 scene "The Yard" {
   # a quiet evening, seen from high up
@@ -97,29 +91,32 @@ scene "The Yard" {
   0.5  Leo: lookfar()
   1.5  Dani: wave()
   then Dani: say("Nice kite, Leo!", emotion=happy)
+  with Leo: wave(at=Dani, emotion=happy)
   then Taxi: smoke()
   with Taxi: lights(on)
 
   # the taxi cannot stop
   then Dani: startle(at=Taxi)
   with Leo: startle(at=Taxi)
-  with camera: pan(to=480, for=1)
+  with camera: pan(to=560, for=1)
   with Taxi: drive(to=Cart, speed=12, start=go, end=crash)
   then camera: shake(power=1, for=0.7)
-  with Cart: throw(to=2300, high=200)
+  with Cart: throw(to=2700, high=200)
+  with Leo: turn(to=right)
   then 0.3 Taxi: burn()
   then camera: push(Leo, for=1.5)
-  with Leo: say("Fire!", emotion=afraid)
+  with Leo: startle(at=Taxi, emotion=afraid), say("Fire!")
 
-  # Leo is brave
-  then camera: at(450, zoom=0.75)
+  # Leo is brave: he takes the bucket and throws the water on the fire
+  then camera: at(620, zoom=0.72)
   with Dani: point(at=Taxi, emotion=afraid)
-  then 0.3 Bucket: throw(to=620, high=900)
-  with Leo: cheer()
-  then Taxi: stop()
-  then Leo: jump(emotion=happy)
+  with Leo: pickup(item=bucket)
+  then Leo: run(to=400, emotion=serious)
+  then Leo: splash(at=Taxi)
+  then Leo: cheer(emotion=happy)
   with Dani: clap(emotion=relieved)
   then Dani: say("Well done, Leo!", emotion=happy)
+  with Leo: nod(at=Dani, emotion=happy)
   with camera: drone(up, for=4)
 }`;
 A['film: taxi, fire and camera'] = TAXI;
@@ -135,7 +132,7 @@ actor Rex { who = dog  x = 1230  facing = left }
 thing Cab = taxi at 3000 facing left
 
 action show_off(line) {
-  raise(item=sword)
+  raise(item=sword, for=2.6)
   with say(line, emotion=angry)
 }
 
@@ -144,14 +141,16 @@ scene "The village" {
   0.3  Juno: explain(for=2)
   then Jack: show_off(line="Give me all your gold!")
   with Juno: startle(at=Jack)
-  with Kai: cower()
+  with Kai: cower(for=3)
   then Meera: shakehead()
+  with Jack: stand()
   then Juno: say("We have no gold. Are you hungry?", emotion=kind)
+  with Kai: stand()
   then Juno: give(item=orange, to=Jack)
   then Jack: eat(item=orange, emotion=happy)
   then Jack: say("Best treasure ever!", emotion=happy)
   with Juno, Meera, Kai: clap(for=2)
-  then Cab: drive(to=2000, speed=9)
+  then Cab: drive(to=2700, speed=9)
   with Rex: bark()
   then Jack, Juno, Meera, Kai: wave(emotion=happy)
 }`;

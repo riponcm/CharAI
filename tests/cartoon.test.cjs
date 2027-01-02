@@ -16,9 +16,10 @@ const one = (line, head = 'actor A = cartoon juno at 0') => C.film(`film "t" 9s\
 
 test('cartoon: dist/char-cartoon.js is up to date', () => assert.ok(norm(fs.readFileSync(path.join(root, 'dist/char-cartoon.js'), 'utf8')) === norm(B.bundle()), 'run node tools/cartoon-build.cjs'));
 
-test('cartoon: 17 people and 5 animals, each with a clean file, a description and a sheet', () => {
-  assert.deepStrictEqual([...names].sort(), PEOPLE.map(p => p[0]).sort()); assert.deepStrictEqual([...C.animals()].sort(), ANIMALS.map(p => p[0]).sort());
-  for (const n of names) { assert.deepStrictEqual(C.check(n, C.config(n)), [], n); for (const s of ['', '-small']) assert.ok(fs.existsSync(path.join(root, `site/img/sheets/cartoon-${n}${s}.webp`)), n + ' has no sheet'); }
+test('cartoon: 45 people and 5 animals, each with a clean file, a description and a sheet', () => {
+  assert.deepStrictEqual([...new Set([...names, ...Object.keys(C.rig.people())])].sort(), PEOPLE.map(p => p[0]).sort()); assert.deepStrictEqual([...C.animals()].sort(), ANIMALS.map(p => p[0]).sort());
+  for (const n of names) assert.deepStrictEqual(C.check(n, C.config(n)), [], n);
+  for (const [n] of PEOPLE) for (const s of ['', '-small']) assert.ok(fs.existsSync(path.join(root, `site/img/sheets/cartoon-${n}${s}.webp`)), n + ' has no sheet');
 });
 
 test('cartoon: a script with a mistake gets a clear message with its line', () => {

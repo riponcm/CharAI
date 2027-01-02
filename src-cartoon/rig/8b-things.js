@@ -41,6 +41,14 @@
   // fruit: held like a ball
   for (const [n, r, c, st] of [['orange', 27, '#F28A1E', '#4E7A35'], ['apple', 27, '#CF3A3C', '#6B4426']]) R.ITEM[n] = { ...R.ITEM.ball, size: { r, c }, prims: (P, F, s) => pic(P, [cone(F, [0, 0, 0], [0, 0, .1], s.r, 'Iball', s.c), (up => cone(F, mul(up, s.r * .9), mul(up, s.r * 1.07), 2.3, 'Istem', st))([F.a[2], F.b[2], F.c[2]])]), round: 1 };
 
+  // a bucket of water: it hangs on its handle and can turn there. The zero point is the top of the handle; tilt = the way its opening looks (left out: up)
+  R.ITEM.bucket = { ...R.ITEM.bag, size: { r0: 47, r1: 66, h: 112, c: '#4C86C6', level: .8 }, prims(P, F, s) { const Rb = s.r1 + 5, c = s.tilt ? norm(s.tilt) : F.c, a = norm(perp(F.a, c)), B = frame(F.at([0, 0, -Rb]), a, cross(c, a), c), H = s.h, r = z => s.r1 + (s.r1 - s.r0) * z / H, n = 40, o = [], hc = '#8C93A2', up = [B.a[2], B.b[2], B.c[2]];
+    for (let i = 1; i <= 16; i++) { const q = j => { const t = j / 16 * Math.PI; return [Rb * Math.cos(t), 0, -Rb + Rb * Math.sin(t)]; }; o.push(...pic(P, [cone(F, q(i - 1), q(i), 3.6, 'Ibail', hc, i)])); }
+    o.push(TM(P, [disc(B, -H, s.r0), disc(B, -H * .5, r(-H * .5)), disc(B, 0, s.r1)], { part: 'Iout', col: s.c, cap0: 1, n }), TM(P, [disc(B, -H + 4, s.r0 - 4), disc(B, 0, s.r1 - 4)], { part: 'Iin', col: shade(s.c, .42), cap0: 1, n, lw: .8 }), TM(P, [disc(B, 0, s.r1), disc(B, 0, s.r1 - 4)], { part: 'Irim', join: 'rim', col: blend(s.c, '#FFFFFF', .4), n, lw: .8 }));
+    for (const z of [-.16, -.72]) o.push(TM(P, [disc(B, H * (z - .045), r(H * (z - .045)) + .5), disc(B, H * (z + .045), r(H * (z + .045)) + .5)], { part: 'Iout', col: shade(s.c, .2), n }));
+    if (s.level > .05 && up[2] > .3) { const z0 = -H * (1 - s.level), v = [], f = []; for (let i = 0; i < n; i++) { const t = i / n * 6.28319, x = Math.cos(t), y = Math.sin(t), q = r(z0) - 4, z = Math.min(-2, z0 - q * (x * up[0] + y * up[1]) / up[2]), e = r(z) - 4; v.push(P(B.at([x * e, y * e, z]))); } v.push([0, 1, 2].map(j => v.reduce((t, p) => t + p[j], 0) / n)); for (let i = 0; i < n; i++) f.push([n, i, (i + 1) % n]); o.push({ v, f, seg: 0, part: 'Iliq', col: '#8FD3F0', lw: .7 }); } return o; } };
+  R.ITEM.emptybucket = { ...R.ITEM.bucket, size: { ...R.ITEM.bucket.size, level: 0 } };
+
   // ---- closing the hand: every finger bends until a bone touches; the joints beyond go on until they touch too
   const closeFinger = (sh, i, sdf, max, hold0, rate = [1, .9, .55]) => { const r = R.FN[i][6], f = sh.f[i].slice(), rad = [[1, .98], [1, .95], [.95, .8]], S = { ...sh, f: sh.f.slice() }, hit = j0 => { S.f[i] = f; const { P } = R.finger(S, i); for (let j = j0; j < 3; j++) for (const t of j ? [.3, .6, .9, 1] : [.45, .7, .95]) if (sdf(mixv(P[j], P[j + 1], t)) < r * (rad[j][0] + (rad[j][1] - rad[j][0]) * t) - .7) return j; return -1; }; let j0 = hold0 ? 1 : 0; for (let n = 0; n < 420 && j0 < 3; n++) { let moved = 0; const old = f.slice(); for (let j = j0; j < 3; j++) { const v = Math.min(max[j], f[j] + rate[j] * .7); if (v > f[j] + 1e-6) moved = 1; f[j] = v; } if (!moved) break; const h = hit(j0); if (h >= 0) { for (let j = 0; j < 3; j++) f[j] = old[j]; j0 = h + 1; } } return f; };
   const memo = new Map();
@@ -58,9 +66,10 @@
     if (o.flip) { fa = mul(fa, -1); fb = mul(fb, -1); }
     if (it.hang) { const up = [0, 0, 1]; fa = norm(perp(fa, up)); fc = up; fb = cross(up, fa); }
     else if (it.upright && !o.tip) { const up = [0, 0, 1], ang = Math.acos(Math.max(-1, Math.min(1, dot(fc, up)))) / R.D2R; if (ang > .1 && ang < 24) { const m = add(fo, fc, G.size.h * .5), k = ang < 14 ? 1 : (24 - ang) / 10, n = norm(mixv(fc, up, k)); fa = norm(perp(fa, n)); fb = norm(perp(perp(fb, n), fa)); fc = n; fo = add(m, fc, -G.size.h * .5); } }
-    return { it, s: G.size.level !== undefined && o.level !== undefined ? { ...G.size, level: o.level } : G.size, F: frame(fo, fa, fb, fc) }; };
-  const strip = o => { const { level, tip, flip, ...q } = o; return q; };
-  R.things = (c, a, h, T3, hs) => { const q = R.thingFrame(a, h.item, hs); return q && { prims: q.it.prims(c.P, q.F, q.s) }; };
+    return { it, s: G.size.level !== undefined && o.level !== undefined ? { ...G.size, level: o.level } : G.size, F: frame(fo, fa, fb, fc), tilt: o.tilt }; };
+  const strip = o => { const { level, tip, flip, tilt, ...q } = o; return q; };
+  // item.by = 'R' or 'L': this part of a thing in two hands lies where the other hand holds it, so a flute never breaks in two
+  R.things = (c, a, h, T3, hs) => { const by = h.item.by && c.J && c.J['arm' + h.item.by], q = R.thingFrame(by || a, by ? { ...h.item, ...h.item.as } : h.item, hs); if (by && q) q.s = { ...q.s, ...h.item.cut }; if (q && q.tilt) q.s = { ...q.s, tilt: q.tilt }; return q && { prims: q.it.prims(c.P, q.F, q.s) }; };
   // a thing standing alone: R.drawThing(P, 'cup', { o, a, c }, opts)
   R.drawThing = (P, kind, w, o = {}) => { const it = R.ITEM[kind], s = sizeOf(kind, o), F = frame(w.o, w.a || [1, 0, 0], w.b || cross(w.c || [0, 0, 1], w.a || [1, 0, 0]), w.c || [0, 0, 1]), l = it.prims(P, F, s), solid = l.filter(p => !(p.alpha < 1)); if (solid.length) R.paint3(solid, {}); if (solid.length < l.length) R.paint3(l.filter(p => p.alpha < 1), {}); };
   // shapes made by the solver, by name, for a grown-up hand

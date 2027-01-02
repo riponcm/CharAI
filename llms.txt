@@ -1,6 +1,6 @@
 # CharAI
 
-> CharAI is an open-source (engine Apache 2.0, characters CC BY 4.0) 2D character animation engine and agent skill. An AI agent, or a person, writes a person or an animal as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. 235 characters in the new look: 204 people and 31 animals and creatures, from everyday people to knights, wizards, robots and dragons (the v1 characters are kept as classic-<name>) and 206 short ready scenes. Characters only (the host supplies scenery); people turn between side, three-quarter, front and back; no runtime dependencies, one script file `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version 2.3.0.
+> CharAI is an open-source (engine Apache 2.0, characters CC BY 4.0) 2D character animation engine and agent skill. An AI agent, or a person, writes a person or an animal as a small data file and directs it with a short `.char` script; the engine supplies skeleton, motion, physics, moods, lip sync and speech, two-character contact and props. 336 characters in four styles that can play in one film: 45 cartoon people and 5 cartoon animals (the style new work goes into), 204 modern people, 16 painted people, 20 classic people and 46 more animals and creatures, and 206 short ready scenes. Scripts can use actor { }, action { } and scene { } blocks, feelings, camera moves, cars, fire and smoke (docs/CARTOON.md). Characters only (the host supplies scenery); people turn between side, three-quarter, front and back; no runtime dependencies, one script file: `dist/char-all.js` for every style, or `dist/char.js`. Exports MP4, transparent WebM and ProRes, PNG sequence and animated SVG. Version 2.3.0.
 
 ## The skill
 
@@ -16,7 +16,7 @@
 - [docs/CHARACTERS.md](https://github.com/riponcm/CharAI/blob/main/docs/CHARACTERS.md): Character library: 204 people and 31 animals and creatures free to reuse and customise.
 - [docs/CLASSIC.md](https://github.com/riponcm/CharAI/blob/main/docs/CLASSIC.md): The classic (v1) characters, used as classic-<name>.
 - [docs/PEOPLE.md](https://github.com/riponcm/CharAI/blob/main/docs/PEOPLE.md): Make a new-look person: one data file of sizes, colours and clothes by name.
-- [docs/CARTOON.md](https://github.com/riponcm/CharAI/blob/main/docs/CARTOON.md): The cartoon style: 17 people and 5 animals with big expressions, a short script language, the new body that turns all the way round, crowds, and how to write a new person.
+- [docs/CARTOON.md](https://github.com/riponcm/CharAI/blob/main/docs/CARTOON.md): The cartoon style: 45 people and 5 animals with big expressions, a short script language, the new body that turns all the way round, crowds, and how to write a new person.
 - [docs/PAINTED.md](https://github.com/riponcm/CharAI/blob/main/docs/PAINTED.md): Painted people: a second style with natural proportions. Use the 16 ready people or write a new one as a small JSON file.
 - [docs/STICK.md](https://github.com/riponcm/CharAI/blob/main/docs/STICK.md): Make a stick figure: the same bones and actions, drawn with simple lines.
 - [docs/ANIMALS-V2.md](https://github.com/riponcm/CharAI/blob/main/docs/ANIMALS-V2.md): Make a new-look animal: copy the nearest file, change numbers and colours.
@@ -90,9 +90,9 @@
 
 ## Website
 
-- [CharAI: 2D character animation engine and AI agent skill](https://charai.dev/): Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, hugging and physics. 235 characters, 206 scenes.
-- [CharAI playground: click an action and watch it act](https://charai.dev/playground/): Try CharAI in your browser. Pick one of 235 characters, click actions or edit the .char script, and watch it replay. There is nothing to install.
-- [Cartoon style: expressive 2D characters drawn by code](https://charai.dev/cartoon/): 17 people and 5 animals with big expressions, drawn live by code. Pick one, make them walk, talk, dance and laugh, edit the script, and save a picture or a video.
+- [CharAI: 2D character animation engine and AI agent skill](https://charai.dev/): Open-source 2D character animation for AI agents. Describe a person or animal once, direct it with a short script, and get walking, talking, running and real physics. 336 characters, 206 scenes.
+- [CharAI playground: make a 2D animated film in your browser](https://charai.dev/playground/): Make a 2D animated film in your browser. Pick from 336 characters in four styles, click actions, feelings and camera moves, change the script and save the video. Free, nothing to install.
+- [Cartoon style: expressive 2D characters drawn by code](https://charai.dev/cartoon/): 45 people and 5 animals with big expressions, drawn live by code and seen from every side. Pick one, make them walk, talk, dance and laugh, edit the script, and save a picture or a video.
 - [Painted people: natural 2D characters drawn by code](https://charai.dev/painted/): Sixteen painted people with natural proportions, drawn live by code. Pick one, make them walk, talk and dance, change the text file, and save a picture or video.
 - [CharAI characters: 235 people, animals and creatures to use](https://charai.dev/gallery/characters.html): 235 free 2D characters: 204 people and 31 animals and creatures, from knights and Hindu gods to dragons. Copy a script line or a prompt for your agent.
 - [CharAI scenes: 206 short films to copy and change](https://charai.dev/gallery/scenes.html): 206 CharAI scenes, each a small text script of 5 seconds or less with its clip. Copy the script, or a ready prompt for your AI agent.
@@ -134,6 +134,7 @@
 - [The Butter Pot, a short 2D animated film](https://charai.dev/watch/the-butter-pot.html): The Butter Pot, a 48-second 2D cartoon without words: little Krishna steals butter, Radha catches him, and the calf gets the blame.
 - [The Firefly, a short 2D animated film](https://charai.dev/watch/the-firefly.html): The Firefly, an 11-second 2D animated film drawn in code by Claude Opus 5.6: a girl, a cat and a firefly above a city at dusk.
 - [The Pencil S01E01: The Last Bit of Pencil](https://charai.dev/watch/the-last-bit-of-pencil.html): The Last Bit of Pencil, a 38-second 2D animated stick-figure film without words: episode 1 of The Pencil. A boy draws a friend, and the pencil breaks before her smile.
+- [The Last Shutter (Part 1), a 2D animated film](https://charai.dev/watch/the-last-shutter.html): The Last Shutter, Part 1: a 2D animated zombie short film in 4K, with voices and music. A boy, a bike courier and the last open door in the street.
 - [The Shy Calf, a short 2D animated film](https://charai.dev/watch/the-shy-calf.html): The Shy Calf, a 50-second 2D cartoon without words: a shy calf takes Krishna's flute in Vrindavan, and learns to trust him.
 - [The Universe in His Mouth, a 2D animated film](https://charai.dev/watch/the-universe-in-his-mouth.html): The Universe in His Mouth, a 52-second 2D animated film with voices and music: little Krishna, the mud, and what his mother Yashoda saw.
 - [The Pencil S01E02: The Wrong End](https://charai.dev/watch/the-wrong-end.html): The Wrong End, a 30-second 2D animated stick-figure film without words, episode 2 of The Pencil: an eraser, a lost smile and a crooked new one.

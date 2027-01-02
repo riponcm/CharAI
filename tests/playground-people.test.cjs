@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('node:fs'), path = require('node:path');
 const { loadEngine, ROOT } = require('../tools/check.cjs');
 
-const html = fs.readFileSync(path.join(ROOT, 'playground', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
+const html = fs.readFileSync(path.join(ROOT, 'playground', 'classic.html'), 'utf8').replace(/\r\n/g, '\n');
 const evalBlock = (a, b, name) => { const i = html.indexOf(a), j = html.indexOf(b); assert.ok(i >= 0 && j > i, 'markers ' + a); return new Function(html.slice(i, j + b.length) + '\nreturn ' + name + ';')(); };
 const CHARS = evalBlock('/* playground:data:begin', '/* playground:data:end */', 'CHARS');
 const PERSON = evalBlock('/* playground:people:begin */', '/* playground:people:end */', 'PERSON_ACTS');

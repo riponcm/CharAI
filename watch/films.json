@@ -9,7 +9,6 @@
     "look": "v2",
     "date": "2026-12-24",
     "sound": false,
-    "featured": true,
     "cast": ["mia", {"name": "Rex", "id": "dog"}, "baker", {"name": "Tom", "id": "cat"}, {"name": "Woolly", "id": "lamb"}, {"name": "Pip", "id": "bird"}],
     "scripts": [
       "films/mia-and-rex/01.char",
@@ -346,5 +345,24 @@
     "scripts": [],
     "madeBy": "Claude Opus 5.6, in JavaScript that draws every frame. The places, the music and the sounds were made in code too. No image or video model was used.",
     "posterAt": 10.2
+  },
+  {
+    "slug": "the-last-shutter",
+    "title": "The Last Shutter (Part 1)",
+    "summary": "Zombies climb out of the subway. A boy, a bike courier and one old shopkeeper run for the last open door.",
+    "story": "It is sunset in a big city. Leo and his mother have a secret knock. Then zombies climb out of the subway, people run, cars crash and every shop closes its shutter. Leo loses his mother in the crowd, and Dani, a bike courier, turns back for him. Old Yusuf holds the last shutter open until they are inside. Then it is dark and quiet, and somebody knocks. There is no blood in this film.",
+    "desc": "The Last Shutter, Part 1: a 2D animated zombie short film in 4K, with voices and music. A boy, a bike courier and the last open door in the street.",
+    "seconds": 156.4,
+    "look": "cartoon",
+    "date": "2027-01-01",
+    "sound": true,
+    "featured": true,
+    "youtube": "wxyQ1k1nRzw",
+    "size": [3840, 2160],
+    "cast": [{"name": "Leo", "toon": "leo"}, {"name": "Dani", "toon": "dani"}, {"name": "Amara", "toon": "amara"}, {"name": "Yusuf", "toon": "yusuf"}, {"name": "Officer Grant", "toon": "grant"}, {"name": "Moe", "toon": "moe"}, {"name": "Otis", "toon": "otis"}, {"name": "Jun", "toon": "jun"}, {"name": "Priya", "toon": "priya"}, {"name": "The subway worker", "toon": "worker"}],
+    "castNote": "All of them, and ten people of the crowd, are in the library. One word in a script turns each of them into a zombie.",
+    "scripts": [],
+    "madeBy": "Directed by Ripon C Malo. The people are CharAI cartoon characters. The city, the cars, the fire and the camera were drawn in code for this film.",
+    "rights": "Copyright 2026 riponcm, all rights reserved. The library characters in it keep their own licence."
   }
 ]

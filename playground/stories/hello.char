@@ -1,0 +1,19 @@
+film "Hello"
+place beach evening
+
+# who is in the film
+actor Juno { who = cartoon juno, x = -900, colors { top = red, trousers = navy } }
+actor Leo  { who = cartoon leo,  x = 330, facing = left }
+actor Dani { who = cartoon dani, x = 700, facing = left }
+
+# what happens
+scene "On the beach" {
+  0    camera: drone(down, to=100, zoom=0.9, for=3)
+  0    Juno: walk(to=-130, emotion=happy, start=go)
+  1    Leo: wave(emotion=happy)
+  then Juno: say("Hello! Change my words.", emotion=happy)
+  then Leo: jump(emotion=excited)
+  with Dani: clap(emotion=happy)
+  then Juno, Dani: dance()
+  with Leo: cheer()
+}

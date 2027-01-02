@@ -443,9 +443,9 @@ const ldOf = o => [{ '@context': 'https://schema.org', '@type': 'CollectionPage'
 
 // the cartoon style has its own drawing code (src-cartoon/): its cards show the character sheets
 const TOON = require('./site/cartoon-data.cjs'), toonCard = (n, t, d, pic) => `<article class="card" data-toon="${n}"><a class="pic" href="../site/img/sheets/cartoon-${pic}.webp"><img src="../site/img/sheets/cartoon-${pic}-small.webp" width="760" height="434" loading="lazy" alt="${esc(t)}: character sheet" style="aspect-ratio:7/4"></a>
-<div class="cap"><h3>${esc(t)}</h3><p>${esc(d)}</p>\n<pre class="use" tabindex="0">${esc(`actor ${n[0].toUpperCase() + n.slice(1)} = cartoon ${n} at 0`)}</pre>\n<div class="btns"><a href="../cartoon/#${n}">Try ${esc(t)} live</a></div></div></article>`;
-const toons = `<section aria-labelledby="h-cartoon"><h2 id="cartoon"><span id="h-cartoon">New: the cartoon style</span> (${TOON.PEOPLE.length + TOON.ANIMALS.length})</h2>
-<p>A style of its own, with bigger faces and livelier hands. Choose a sheet to see it in full size, or <a href="../cartoon/">play with them live</a>. These characters use <code>char-cartoon.js</code>, so they cannot share a script with the characters below. <a href="../guide/cartoon-style.html">How to use them</a>.</p>
+<div class="cap"><h3>${esc(t)}</h3><p>${esc(d)}</p>\n<pre class="use" tabindex="0">${esc(`actor ${n[0].toUpperCase() + n.slice(1)} { who = cartoon ${n} }`)}</pre>\n<div class="btns"><a href="../cartoon/#${n}">Try ${esc(t)} live</a></div></div></article>`;
+const toons = `<section aria-labelledby="h-cartoon"><h2 id="cartoon"><span id="h-cartoon">The cartoon style</span> (${TOON.PEOPLE.length + TOON.ANIMALS.length})</h2>
+<p>A style of its own, with bigger faces and livelier hands. Choose a sheet to see it in full size, or <a href="../cartoon/">play with them live</a>. They can act in one film with all the characters below. <a href="../guide/cartoon-style.html">How to use them</a>.</p>
 <div class="grid">\n${TOON.PEOPLE.map(([n, t, d]) => toonCard(n, t, d, n)).join('\n')}\n${TOON.ANIMALS.map(([n, t, d]) => toonCard(n, t, d, 'animals')).join('\n')}\n</div></section>`;
 const body = o => `<div class="s-top">
   <h1>${o.h1}</h1>

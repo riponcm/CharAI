@@ -298,7 +298,7 @@ Hand shapes for `hands:` relaxed open flat cup curl fist grip point pinch thumb 
 
 Transparent output needs a bare-stage film (a `set` line paints scenery). Keep the host's ground line at the script's `ground=`. Remotion, HyperFrames and GSAP snippets are untested: `docs/HOSTS.md`.
 
-**Credit.** The library characters are CC BY 4.0: every video or picture that shows one, changed or not, must credit CharAI in its description or caption, not in the video itself. `render.cjs` and `export.cjs` print the line when it is needed (`node tools/credit.cjs films/<name>` prints it again). Always give it to the user with the finished video, ready to paste, and put it in any description you write:
+**Credit.** The library characters are CC BY 4.0. For YouTubers and other creators credit is optional, also when they earn money: offer them `Made with CharAI 2D Animation Engine`. A company, an advert or paid work with a library character, changed or not, must put the line below in the description or caption, not in the video itself. `render.cjs` and `export.cjs` print it when a film has our characters (`node tools/credit.cjs films/<name>` prints it again). Give it to the user with the finished video, ready to paste, and say when it is required:
 
 ```text
 Characters: CharAI by riponcm, https://github.com/riponcm/CharAI (CC BY 4.0)
@@ -308,7 +308,7 @@ A film with only characters you drew yourself needs no credit; when you copy a l
 
 ## Check before you say it is done
 
-- [ ] The user has the credit line, if the film uses a library character.
+- [ ] The user has the credit line and knows when it is required, if the film uses a library character.
 - [ ] `node tools/check.cjs` prints `OK: 0 errors`, and every warning was read.
 - [ ] You opened the sheet (films) or the look/cast picture (characters) and looked at it.
 - [ ] No actor is outside the frame while it acts.
@@ -339,8 +339,8 @@ Warnings do not fail the check. `camera wants x=5000 but stops at x=760` means t
 - New-look people turn to every side, also their back, and walk away from and toward the camera (`docs/PEOPLE.md`, "Seen from behind"). Classic characters are side view; animals are side view except short turns.
 - Flat cartoon characters; believable, not simulated, physics. No scenery beyond the one `hillside` set.
 - Not built: walking hand in hand, carrying a child, three or more people in one action, contact between animals.
-- Cartoon style: no back view, no hugs or handshakes in a script, flat ground only.
-- Painted people: no back view, no touching or holding, no animals.
+- Cartoon style: animals are side view only, no hugs or handshakes in a script, flat ground only.
+- Painted people: no touching or holding, no animals.
 - Speech is text-driven, not polished. Details: `docs/KNOWN-ISSUES.md`.
 
 ## Where to read more

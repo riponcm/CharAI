@@ -37,7 +37,8 @@ test('website: structured data parses, and every film page describes its video',
   for (const p of pages.filter(x => x.file.startsWith('watch/') && x.file !== 'watch/index.html')) {
     const v = [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(j => j['@type'] === 'VideoObject');
     assert.ok(v, p.file + ': no VideoObject'); assert.match(v.uploadDate, /^\d{4}-\d\d-\d\d/); assert.match(v.duration, /^PT(\d+M)?(\d+S)?$/);
-    for (const u of [v.contentUrl, [].concat(v.thumbnailUrl)[0]]) assert.ok(u.startsWith(SITE) && fs.existsSync(path.join(root, u.slice(SITE.length))), `${p.file}: ${u}`);
+    if (v.embedUrl) assert.match(v.embedUrl, /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/);
+    for (const u of [...(v.embedUrl ? [] : [v.contentUrl]), [].concat(v.thumbnailUrl)[0]]) assert.ok(u.startsWith(SITE) && fs.existsSync(path.join(root, u.slice(SITE.length))), `${p.file}: ${u}`);
   }
 });
 
@@ -54,6 +55,8 @@ test('website: internal links, pictures and anchors exist', () => {
       if (clean.endsWith('/') || f === '.' || f === '') f = path.posix.join(f, 'index.html');
       if (!fs.existsSync(path.join(root, f)) || fs.statSync(path.join(root, f)).isDirectory()) { bad.push(`${p.file}: ${raw}`); continue; }
       // scenes.html and characters.html also accept a character's name after the #, handled by their script
+      // the playground opens a ready story: #story=hello
+      if (f === 'playground/index.html' && /^story=/.test(hash || '')) { if (!fs.existsSync(path.join(root, 'playground/stories', hash.slice(6) + '.char'))) bad.push(`${p.file}: ${raw} (no such story)`); continue; }
       if (hash && f.endsWith('.html') && !idsOf(f).has(decodeURIComponent(hash)) && !/^gallery\/scenes\.html$/.test(f)) bad.push(`${p.file}: ${raw} (no such anchor)`);
     }
   }

@@ -40,13 +40,13 @@ function header(active, b) {
 function footer(b) {
   const col = (t, l) => `<div><h2>${t}</h2><ul>${l.map(([n, h]) => `<li><a href="${/^https/.test(h) ? h : b + h}">${n}</a></li>`).join('')}</ul></div>`;
   return `<footer class="s-foot">
-<div class="s-cast"><img src="${b}site/img/cast-people.webp" alt="Thirteen CharAI people side by side, from a toddler to a tall baker" width="2400" height="426" loading="lazy"></div>
+<div class="s-cast"><img src="${b}site/img/cast-cartoon.webp" alt="Fifteen CharAI cartoon people side by side: a shopkeeper, children, a bike courier, Krishna, Shiva, Juno, Ganesha and a demon king" width="2400" height="500" loading="lazy"></div>
 <div class="s-ground"><div class="s-in"><div class="s-cols">
 <div><a class="s-logo" href="${b || './'}"><img src="${b}site/img/logo.svg" alt="" width="30" height="30">CharAI</a><p>An open-source 2D character animation engine, and a skill that teaches AI agents to use it.</p></div>
 ${col('Explore', [['Playground', 'playground/'], ['Characters', 'gallery/characters.html'], ['Cartoon style', 'cartoon/'], ['Painted people', 'painted/'], ['Scenes', 'gallery/scenes.html'], ['Films', 'watch/'], ['Classic (v1)', 'gallery/classic.html']])}
 ${col('Learn', [['Guide', 'guide/'], ['Use it with Claude Code', 'guide/claude-code.html'], ['Get started', 'guide/getting-started.html'], ['Make a person', 'guide/make-a-person.html'], ['What it saves', 'guide/evidence.html']])}
 ${col('Project', [['GitHub', GH], ['Releases', GH + '/releases'], ['Discussions', GH + '/discussions'], ['Contribute', GH + '/blob/main/CONTRIBUTING.md'], ['Known issues', 'guide/known-issues.html']])}
-</div><div class="s-legal"><span>Engine: Apache 2.0. Characters: CC BY 4.0, <a href="${b}guide/your-own-page.html#credit-charai-in-your-video">credit required</a>.</span><a href="${b}llms.txt">llms.txt for AI agents</a></div></div></div>
+</div><div class="s-legal"><span>Engine: Apache 2.0. Characters: CC BY 4.0. Creators: free, credit optional. <a href="${b}guide/your-own-page.html#credit-charai-in-your-video">Companies and apps: credit required</a>.</span><a href="${b}llms.txt">llms.txt for AI agents</a></div></div></div>
 </footer>`;
 }
 // A whole page. body goes inside <main>; `css` and `script` are for that page only; `bare` leaves out <main>'s width class.

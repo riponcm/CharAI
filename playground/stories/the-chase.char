@@ -1,0 +1,16 @@
+film "The Chase"
+place grove evening
+
+actor Nila { who = cartoon nila,    x = 0 }
+actor Zed  { who = cartoon builder, x = -640,  look = zombie }
+actor Zoe  { who = cartoon nurse,   x = -1060, look = zombie }
+
+scene "Run" {
+  0    camera: follow(Nila)
+  0    Nila: run(to=16000, speed=sprint, emotion=afraid, start=go)
+  0    Zed: run(to=14600, speed=6.1, start=go)
+  0    Zoe: run(to=14100, speed=6.1, start=go)
+  then camera: closeup(Nila)
+  then Nila: turn(to=left)
+  then Nila: wipebrow(emotion=relieved)
+}

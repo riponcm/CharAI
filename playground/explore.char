@@ -1,0 +1,9 @@
+film "Explore"
+place beach evening
+
+actor Juno { who = cartoon juno }
+
+scene "Try it" {
+  0    camera: follow(Juno, zoom=2)
+  0.3  Juno: run(to=3000, emotion=happy, intensity=0.8)
+}

@@ -221,3 +221,20 @@ test('camera: follow keeps up with a sprinter, with room in front of him', () =>
   const f = C.film('film "t" 5s\nplace grove\nactor A = cartoon theo at 0\n0 camera: follow(A, cut=1)\n0 A: run(to=30000, speed=sprint, start=go, end=go)');
   for (let t = 0; t < 4.5; t += .25) { const d = f.camera(t).x - f.at('A', t); assert.ok(d > -60 && d < 350, `at ${t} s the camera is ${Math.round(d)} away`); }
 });
+
+test('things: water from a bucket puts the fire out, and who stands too far away is told so', () => {
+  const s = x => `film "t" 14s\nplace courtyard\nactor Leo = cartoon leo at ${x}\nthing F = fire at 700\n0.2 Leo: pickup(item=bucket)\n4 Leo: splash(at=F)`, near = C.film(s(-100)), [leo, fire] = ['Leo', 'F'].map(n => near.cast.find(a => a.id === n));
+  assert.deepStrictEqual([near.problems, near.notes], [[], []]); assert.ok(fire.state(3.9).burn > .5); assert.ok(fire.state(7.5).burn < .02, 'the fire is out');
+  const k = t => { const p = leo.state(t).p; return [p.handR, p.handL].map(h => h && h.item && h.item.kind).find(Boolean); }; assert.strictEqual(k(3.6), 'bucket'); assert.strictEqual(k(6.5), 'emptybucket');
+  assert.match(C.film(s(-1900)).notes.join(' | '), /line 6: Leo stands too far away/);
+});
+
+test('new body: who runs away in panic or is startled turns round to the zombie', () => {
+  const f = C.film('film "t" 9s\nplace courtyard\nactor Z = cartoon theo at -900 look=zombie\nactor A = cartoon juno at -200\nactor B = cartoon leo at 700\n0.2 A: run(to=500, speed=panic)\n3 B: startle()'), g = n => f.cast.find(a => a.id === n); assert.deepStrictEqual(f.problems, []);
+  for (const n of ['A', 'B']) assert.strictEqual(g(n).now.dir, -1, n + ' looks at the zombie');
+});
+
+test('new body: a flute is one piece, and both hands hold it at the lips', () => {
+  for (const who of ['krishna', 'theo', 'pia']) for (const way of ['right', 'left']) { const f = C.film(`film "t" 6s\nplace grove\nactor A = cartoon ${who} at 0 facing ${way}\n0.2 A: playflute()`), a = f.cast[0], p = a.state(3).p; assert.deepStrictEqual(f.problems, []);
+    const items = [p.handR, p.handL].map(h => h && h.item), ties = items.filter(i => i && i.by); assert.ok(items.every(i => i && /flute/.test(i.kind)), who + ' has both hands on the flute'); assert.strictEqual(ties.length, 1, who + ': one half of the flute follows the other hand'); }
+});

@@ -92,14 +92,14 @@ Most AI animation draws the character again for every clip, and you pay for it a
 
 <a href="https://charai.dev/playground/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/playground-dark.webp">
-    <img src="https://charai.dev/docs/img/playground-light.webp" width="100%" alt="The CharAI playground in use: a character is chosen, named, and made to act by clicking buttons.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://charai.dev/docs/img/readme/playground-dark.webp">
+    <img src="https://charai.dev/docs/img/readme/playground-light.webp" width="100%" alt="The CharAI playground in use: a boy runs along a beach, gets afraid, shows his bones and dances while the script writes itself. One word turns evening into night, then a story starts with a chase.">
   </picture>
 </a>
 
 **[Open the playground](https://charai.dev/playground/)**: nothing to install, it runs in your browser.
 
-<sub>**Things to try:** pick a character, give it a name and click its actions · add a second one and click hug · turn a person to the camera · pair a tiger with a deer and click chase · type in the script box and the film replays · click "Copy share link" to send your scene to someone, or "Download video" to save it as an MP4.</sub>
+<sub>**Things to try:** pick one of 336 characters, an action and a feeling, and watch the script write itself · show the bones · click "Surprise me" · open a ready story and add a close-up, a taxi or a fire · change one word in the script, such as `evening` to `night` · click "Copy link" to send your film to someone, or "Download video" to save it in full HD.</sub>
 
 ## Painted people
 
@@ -440,7 +440,7 @@ No scenery, no 3D. Walking hand in hand and carrying a child are not built. Know
 The engine is under the Apache License 2.0. The ready-made characters are under CC BY 4.0. It has no runtime dependencies.
 
 **Can I use it commercially, and do I have to give credit?**
-Yes, commercial use is free. A video with our ready-made characters, changed or not, must credit CharAI with one line and a link in its description; nothing has to appear in the video itself. A video with only characters you designed yourself needs no credit. If you put CharAI in an app, website or tool that you share or sell, keep the licence files and the notice, which links to the CharAI repository.
+Yes, commercial use is free. For YouTubers and other creators credit is optional, also when they earn money. Companies and apps that use our ready-made characters must give credit. If you put the engine in an app, website or tool that you share or sell, keep the licence files and the notice with it. Your videos, your scripts and the characters you design are yours.
 
 ## Contribute
 
@@ -452,14 +452,18 @@ Draw a character, add an action, write an example film or fix a known issue. Sta
 
 ## Licence and credit
 
-Commercial use is free. The engine is Apache 2.0 ([`LICENSE`](LICENSE)). The ready-made characters are CC BY 4.0 ([`LICENSE-CHARACTERS`](LICENSE-CHARACTERS)). [`NOTICE`](NOTICE) has the details.
+CharAI is open source. The engine is Apache 2.0, free for everyone ([`LICENSE`](LICENSE)). The ready-made characters are CC BY 4.0 ([`LICENSE-CHARACTERS`](LICENSE-CHARACTERS)). [`NOTICE`](NOTICE) has the details.
 
-| You make | Credit |
-| --- | --- |
-| A video with our ready-made characters, changed or not | **Required.** Put the line below in the description. It does not have to be in the video. |
-| A video with only characters you designed yourself | Not needed. |
-| An app, website or tool that includes CharAI's code or characters | **Required.** Keep `LICENSE`, `LICENSE-CHARACTERS` and `NOTICE` with it, and show the line below on an About page, in the footer or in your readme. |
+**YouTube and every other creator:** free, also when you earn money. Credit is optional:
+
+```text
+Made with CharAI 2D Animation Engine
+```
+
+**Companies and apps that use our characters:** credit is required:
 
 ```text
 Characters: CharAI by riponcm, https://github.com/riponcm/CharAI (CC BY 4.0)
 ```
+
+**Made your own character or object? Please share it.** Everything in our library is under CC BY 4.0, with the name of the person who drew it, so the next film maker can use it too. [`CONTRIBUTING.md`](CONTRIBUTING.md) shows how.

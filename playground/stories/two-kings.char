@@ -1,0 +1,22 @@
+film "Two Kings"
+place kailash evening
+
+actor Indra { who = cartoon indra,     x = -325 }
+actor King  { who = cartoon asuraking, x = 305, facing = left }
+
+scene "The fight" {
+  0    camera: at(0, zoom=0.73)
+  0    Indra: windup(item=sword, for=0.5, emotion=angry)
+  0    King: guard(item=mace, hand=both, emotion=angry)
+  0.6  Indra: strike(item=sword)
+  0.7  King: block(item=mace, hand=both)
+  0.9  camera: shake(power=0.5, for=0.4)
+  1.5  King: windup(item=mace, hand=both, for=0.5)
+  2.1  King: strike(item=mace, hand=both)
+  2.1  Indra: block(item=sword)
+  2.6  camera: shake(power=0.7, for=0.5)
+  3.0  Indra: strike(item=sword)
+  3.1  King: stagger()
+  then King: say("Enough. You win.", emotion=guilty)
+  then Indra: say("Then let us be friends.", emotion=kind)
+}

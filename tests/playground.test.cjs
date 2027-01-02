@@ -6,7 +6,7 @@ const fs = require('node:fs'), path = require('node:path'), os = require('node:o
 const { check, loadEngine, ROOT } = require('../tools/check.cjs');
 const gen = require('../tools/playground.cjs');
 
-const html = fs.readFileSync(path.join(ROOT, 'playground', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
+const html = fs.readFileSync(path.join(ROOT, 'playground', 'classic.html'), 'utf8').replace(/\r\n/g, '\n');
 const between = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b); assert.ok(i >= 0 && j > i, 'markers ' + a); return html.slice(i, j + b.length); };
 const evalBlock = (a, b, name) => new Function(between(a, b) + '\nreturn ' + name + ';')();
 const CHARS = evalBlock('/* playground:data:begin', '/* playground:data:end */', 'CHARS');
@@ -16,7 +16,7 @@ const STARTERS = evalBlock('/* playground:starters:begin */', '/* playground:sta
 test('the page exists and asks for nothing from another host', () => {
   // Two kinds of absolute address load nothing and are allowed: the canonical address of this page, and links a visitor
   // follows to the project on GitHub. Every other attribute must be relative.
-  const loads = html.replace('<link rel="canonical" href="https://charai.dev/playground/">', '')
+  const loads = html.replace('<link rel="canonical" href="https://charai.dev/playground/classic.html">', '')
     .replace(/(<a\b[^>]*?)\shref="https:\/\/github\.com\/riponcm\/CharAI(?:\/[^"]*)?"/g, '$1');
   // the only <link>s are the site's own icon and style sheet, and the only script files are its own
   const linked = [...loads.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]);

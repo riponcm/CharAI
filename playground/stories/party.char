@@ -1,0 +1,20 @@
+film "Everybody Dances"
+place courtyard evening
+
+# four styles and a dog in one film
+actor Ninja  { who = ninja,         x = -900 }
+actor Juno   { who = cartoon juno,  x = -400 }
+actor Rex    { who = dog,           x = 0 }
+actor Priya  { who = cartoon priya, x = 400, facing = left }
+actor Knight { who = knight,        x = 960, facing = left }
+
+scene "Party" {
+  0    camera: at(0, zoom=0.74)
+  0.2  camera: zoom(0.78, for=5)
+  0    Ninja, Juno, Priya, Knight: dance()
+  0    Rex: jump()
+  then Rex: dance()
+  then Ninja, Juno, Priya, Knight: cheer()
+  with Rex: bark()
+  with camera: drone(up, for=3)
+}
