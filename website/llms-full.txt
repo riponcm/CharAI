@@ -855,7 +855,7 @@ CharAI has only been tried with Claude models. Any agent that can read a skill f
    node tools/check.cjs stories/examples/hello.char
    node tools/render.cjs stories/examples/hello.char hello.mp4
    ```
-   You should see `OK: 0 errors, 0 warning(s). Wrote examples\hello.html.`, then `hello.mp4`: eight seconds, a girl walks in, waves and says hello. Open `stories/examples/hello.html` in a browser to play it live.
+   You should see `OK: 0 errors, 0 warning(s). Wrote stories\examples\hello.html.`, then `hello.mp4`: eight seconds, a girl walks in, waves and says hello. Open `stories/examples/hello.html` in a browser to play it live.
 3. Edit one line. In `stories/examples/hello.char`, change `Tess: wave()` to `Tess: bow()`, save, and render again. Only the wave becomes a bow.
 4. Make a character. Create `characters/modern/ada.js`:
    ```js

@@ -15,7 +15,7 @@
 </style></head>
 <body>
 <div id="scene"><div id="hills"></div><div id="ground"></div>
-<char-stage id="cs" width="1280" height="720" skins="../skins/mannequin.js ../skins/kai.js ../skins/baker.js" loop autoplay>
+<char-stage id="cs" width="1280" height="720" skins="../../characters/modern/mannequin.js ../../characters/modern/kai.js ../../characters/modern/baker.js" loop autoplay>
 <script type="text/plain">
 film "Page" 6s
 stage width=1280 ground=600 scale=90
@@ -26,7 +26,7 @@ actor Baker = skin baker at 320
 +0.2 Kai: wave()
 </script>
 </char-stage></div>
-<script src="../dist/char.js"></script>
+<script src="../../dist/char.js"></script>
 <script>
 (function () {
   const q = new URLSearchParams(location.search), cs = document.getElementById('cs');

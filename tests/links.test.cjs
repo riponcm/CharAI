@@ -20,3 +20,10 @@ test('every complete script in SKILL.md and the guides has no mistake', () => {
 test('no private file is in the repository: AI tool settings, project memory, secrets', () => {
   const all = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n'); assert.deepStrictEqual(all.filter(f => /(^|\/)(\.(claude|projectmem|cursor|codex|vscode|idea)\/|\.env|CLAUDE(\.local)?\.md$|ROADMAP\.md$|RELEASE-CHECKLIST\.md$|SEO-NOTES\.md$)/.test(f)), []);
 });
+test('a small install (the sparse checkout of the readme) has every file that its commands load', () => {
+  const have = /git sparse-checkout set (.+)/.exec(text('README.md'))[1].trim().split(/\s+/), seen = new Set(), walk = f => { if (seen.has(f)) return; seen.add(f); for (const m of fs.readFileSync(f, 'utf8').matchAll(/require\(['"](\.[^'"]+)['"]\)/g)) { const p = require.resolve(path.resolve(path.dirname(f), m[1])), r = path.relative(ROOT, p).replace(/\\/g, '/'); if (/faces\.json$/.test(r)) { assert.match(fs.readFileSync(f, 'utf8'), /=> require\([^)]*faces\.json/, 'only loaded when somebody asks'); continue; } assert.ok(have.some(d => r.startsWith(d + '/')) || !r.includes('/'), `${path.relative(ROOT, f)} loads ${r}, which a small install does not have`); if (/^tools\/.*\.c?js$/.test(r)) walk(p); } };
+  for (const t of ['cartoon', 'check', 'render', 'sheet', 'painted', 'action', 'export']) { const f = path.join(ROOT, 'tools', t + '.cjs'); assert.ok(fs.existsSync(f), t); walk(f); } assert.ok(seen.size > 9);
+});
+test('the web pages in stories/examples/ load files that exist', () => {
+  for (const f of ['host', 'page', 'timeline'].map(n => path.join(ROOT, 'stories/examples', n + '.html'))) { const s = fs.readFileSync(f, 'utf8'), L = [...s.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).concat([...s.matchAll(/skins="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/))); assert.ok(L.length, f); for (const u of L) assert.ok(fs.existsSync(path.resolve(path.dirname(f), u)), `${path.basename(f)}: ${u}`); }
+});
